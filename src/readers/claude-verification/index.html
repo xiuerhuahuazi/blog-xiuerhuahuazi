@@ -1170,6 +1170,44 @@ html{scroll-padding-top:calc(var(--mast) + var(--bar) + 12px)}
     ticking = true;
     window.requestAnimationFrame(check);
   }, { passive: true });
+
+  // ---------------------------------------------------------------- 阅读交互
+  // 每页最多各记一次，避免一个读者刷出几十条事件。
+  var once = {};
+  function onceEvent(key, path, title) {
+    if (once[key]) return;
+    once[key] = 1;
+    trackEvent(path, title);
+  }
+
+  var lastMode = null;
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var modeBtn = t.closest('button[data-mode]');
+    if (modeBtn) {
+      var m = modeBtn.getAttribute('data-mode');
+      if (m && m !== lastMode) {
+        lastMode = m;
+        trackEvent('reader/mode-' + m, 'Reader mode: ' + m);
+      }
+    }
+    if (t.closest('.term')) onceEvent('term', 'reader/term', 'Term card opened');
+    if (t.closest('sup.tn')) onceEvent('note', 'reader/note', 'Translator note opened');
+    if (t.closest('figure img, .fig img')) onceEvent('figure', 'reader/figure', 'Figure viewer opened');
+    if (t.closest('[data-theme-toggle], .sm-theme')) {
+      setTimeout(function () {
+        var theme = document.documentElement.getAttribute('data-theme') || 'light';
+        onceEvent('theme', 'theme/' + theme, 'Theme: ' + theme);
+      }, 200);
+    }
+  });
+
+  // 键盘用户用 Tab 聚焦术语卡，跟点击一样算一次
+  document.addEventListener('focusin', function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('.term')) onceEvent('term', 'reader/term', 'Term card opened');
+  });
 })();
 </script>
 </body>
