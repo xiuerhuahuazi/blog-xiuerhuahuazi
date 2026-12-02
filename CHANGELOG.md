@@ -6,7 +6,7 @@
 
 ### Added
 
-- 访问统计（默认关闭）：\`src/site.json\` 新增 \`analytics\`（provider / code），base.html 的 head 与精读页共用同一段 GoatCounter 脚本（\`analytics_head()\` 生成，guard \`id="site-analytics"\`）；\`site.js\` 增外链点击与阅读深度（25/50/75/100）事件，脚本设 \`no_events\` 避免与手写事件重复计数。页脚、about 文案、AGENTS.md / README / ARCHITECTURE 的「零外部请求」改为按配置描述；新增 \`tests/test_analytics.py\`。
+- 访问统计（默认关闭）：`src/site.json` 新增 `analytics`（provider / code），base.html 的 head 与精读页共用同一段 GoatCounter 脚本（`analytics_head()` 生成，guard `id="site-analytics"`）；新增 `assets/track.js`（站内页引用、精读页内联，同一份源码）记外链点击与阅读深度（25/50/75/100）事件，统计脚本设 `no_events` 避免与手写事件重复计数。页脚、about 文案、AGENTS.md / README / ARCHITECTURE 的「零外部请求」改为按配置描述；新增 `tests/test_analytics.py`。
 
 - 首页「本期精读」换为《你的野心，才是智能体的瓶颈》（2026-12-02）；原常驻智能体那篇回到下方列表。
 

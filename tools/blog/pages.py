@@ -46,6 +46,8 @@ def render_page(path, title, desc, body, *, active="", extra="", bodyclass="",
         "footer_nav": nav_html(depth, ""), "tagline": txt(SITE["tagline"]),
         "year": TODAY[:4], "content": body,
         "analytics": analytics_head(), "foot_note": analytics_note(),
+        "track": (f'\n<script src="{rel(depth)}assets/track.js" defer></script>'
+                  if analytics_head() else ""),
     })
 
 

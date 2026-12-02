@@ -7,7 +7,7 @@ tools/import_readers.py 的拼接顺序原样使用；inject() 与 hero_numbers(
 import html
 import re
 
-from .config import BASE, SITE, TEMPLATES, analytics_head
+from .config import BASE, SITE, STATIC, TEMPLATES, analytics_head
 from .template import Templates
 
 SHELL = TEMPLATES / "readers-shell"
@@ -23,6 +23,9 @@ NAV_STYLE = read("nav.css")
 NAV_LINK = NAV_MARK + read("nav.html")
 
 A11Y_SCRIPT = read("a11y.js")
+
+# 行为埋点（外链点击、阅读深度）：与站内页面共用同一份源码
+TRACK_JS = (STATIC / "assets" / "track.js").read_text(encoding="utf-8")
 
 MAST_MARK = "<!-- site-mast -->"
 MAST_BOOT = read("mast-boot.html")
@@ -90,4 +93,7 @@ def inject(page: str, slug: str, title: str, desc: str, cover: str) -> str:
     snippet = analytics_head()
     if snippet and 'id="site-analytics"' not in page:
         page = page.replace("</body>", snippet + "\n</body>", 1)
+    if snippet and 'id="site-analytics-events"' not in page:
+        page = page.replace(
+            "</body>", '<script id="site-analytics-events">\n' + TRACK_JS + "</script>\n</body>", 1)
     return page
