@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>你的野心，才是智能体的瓶颈｜Your Ambition is your Agent's Bottleneck.</title>
+<meta name="description" content="你的野心，才是智能体的瓶颈｜Your Ambition is your Agent's Bottleneck.：英文原文 + 中文逐句对照，附术语卡、图片解读与延伸阅读地图。">
+<style>/* ============================================================
+   双语对照阅读器 · 样式
+   设计原则：正文永远是主角；所有"补充层"只在需要时出现
+   ============================================================ */
+
+:root{
+  --paper:#fbf8f3;
+  --paper-2:#f4efe7;
+  --card:#fffdf9;
+  --ink:#241f1a;
+  --ink-2:#574e45;
+  --ink-3:#8c8175;
+  --rule:#e6ded1;
+  --rule-2:#d8cfc0;
+  --accent:#b0512b;
+  --accent-2:#8f3f1f;
+  --accent-soft:#f7ebdf;
+  --hl:rgba(203,124,66,.17);
+  --term:#7d6a3c;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Songti SC","Noto Serif CJK SC",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --fs-en:18.5px;
+  --fs-zh:16.5px;
+  --lh-en:1.72;
+  --lh-zh:1.95;
+  --reader:1420px;
+  --gap:64px;
+  --bar:46px;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  counter-reset:none;
+}
+::selection{background:rgba(176,81,43,.18)}
+a{color:inherit}
+
+/* ---------- 顶部条 ---------- */
+#progress{
+  position:fixed;top:0;left:0;height:2px;width:0;
+  background:linear-gradient(90deg,var(--accent),#d99a63);
+  z-index:90;transition:width .1s linear;
+}
+.topbar{
+  position:sticky;top:0;z-index:80;height:var(--bar);
+  background:rgba(251,248,243,.88);
+  backdrop-filter:blur(12px) saturate(1.2);
+  border-bottom:1px solid var(--rule);
+}
+.topbar-in{max-width:var(--reader);margin:0 auto;height:100%;padding:0 28px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);
+  text-decoration:none;white-space:nowrap}
+.brand b{color:var(--ink);font-weight:700;letter-spacing:.06em}
+.ctrls{display:flex;align-items:center;gap:10px}
+.seg{display:flex;border:1px solid var(--rule-2);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg button{
+  appearance:none;border:0;background:transparent;font:600 12px/1 var(--sans);
+  color:var(--ink-3);padding:7px 11px;cursor:pointer;transition:.15s;letter-spacing:.02em;
+}
+.seg button:hover{color:var(--ink);background:rgba(0,0,0,.03)}
+.seg button.on{background:var(--ink);color:#fdfbf7}
+.pill{
+  appearance:none;border:1px solid var(--rule-2);background:var(--card);border-radius:999px;
+  font:600 12px/1 var(--sans);color:var(--ink-2);padding:8px 13px;cursor:pointer;transition:.15s;
+}
+.pill:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- 正文容器 ---------- */
+main{max-width:var(--reader);margin:0 auto;padding:0 28px}
+
+/* ---------- 封面 ---------- */
+.hero{padding:56px 0 10px;border-bottom:1px solid var(--rule)}
+.kicker{font:600 11.5px/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 18px}
+.hero h1{margin:0}
+.h1-wrap{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap);align-items:start}
+.h1-en{display:block;text-wrap:balance;font:400 clamp(24px,2.6vw,36px)/1.24 var(--serif);letter-spacing:-.01em}
+.h1-zh{display:block;text-wrap:balance;font:700 clamp(20px,2vw,27px)/1.46 var(--sans);color:var(--ink);
+  letter-spacing:.01em;padding-top:2px}
+body[data-mode="en"] .h1-wrap,
+body[data-mode="zh"] .h1-wrap{grid-template-columns:1fr}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 0;color:var(--ink-3);
+  font-size:12.5px;letter-spacing:.02em;padding-bottom:26px}
+.hero-meta span{display:inline-flex;align-items:center;gap:6px}
+.hero-meta i{font-style:normal;color:var(--accent)}
+
+/* ---------- 题图 ---------- */
+.cover{margin:18px 0 0;padding:0;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--card)}
+.cover img{display:block;width:100%;height:auto}
+.cover figcaption{padding:9px 14px 11px;color:var(--ink-3);font-size:12px;line-height:1.7}
+
+/* ---------- 速览 ---------- */
+.overview{margin:40px 0 8px;padding:26px 28px 24px;background:var(--card);
+  border:1px solid var(--rule);border-radius:14px}
+.overview > h2{margin:0 0 4px;font:700 15px/1.4 var(--sans);letter-spacing:.02em}
+.ov-sub{margin:0 0 18px;font-size:12px;color:var(--ink-3);letter-spacing:.02em}
+.ov-list{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.ov-list li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.85;color:var(--ink-2)}
+.ov-list li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;
+  border-radius:50%;background:var(--accent);opacity:.55}
+.ov-list b{color:var(--ink);font-weight:700}
+.ov-foot{margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--rule-2);
+  font-size:12.5px;line-height:1.8;color:var(--ink-3)}
+
+/* 5 层 vs 1 循环 对比卡 */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 0}
+.cmp{border:1px solid var(--rule);border-radius:12px;padding:15px 16px;background:var(--paper-2)}
+.cmp.win{background:#fdf3ea;border-color:#eccdb8}
+.cmp h3{margin:0 0 10px;font:700 12.5px/1.4 var(--sans);letter-spacing:.04em;color:var(--ink-2)}
+.cmp.win h3{color:var(--accent-2)}
+.cmp ol{margin:0;padding-left:17px;font-size:12.5px;line-height:1.95;color:var(--ink-2)}
+.cmp.win ol{color:var(--ink)}
+
+/* ---------- 阅读区：双栏 ---------- */
+.reader{margin-top:34px;padding-bottom:20px}
+.colheads{
+  position:sticky;top:var(--bar);z-index:40;display:grid;grid-template-columns:1fr 1fr;
+  column-gap:var(--gap);padding:10px 0 9px;margin-bottom:10px;
+  background:var(--paper);border-bottom:1px solid var(--rule);
+}
+.colheads span{font:700 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+.colheads span:last-child{color:var(--accent);opacity:.75}
+
+.sec{margin-top:54px}
+.sec-head{display:flex;gap:16px;align-items:baseline;padding:0 0 12px;border-bottom:1px solid var(--rule-2)}
+.sec-num{font:700 12px/1 var(--mono);color:var(--accent);letter-spacing:.06em;padding-top:2px}
+.sec-head h2{margin:0}
+.h-en{display:block;font:600 11px/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:5px}
+.h-zh{display:block;text-wrap:balance;font:700 clamp(20px,2vw,26px)/1.42 var(--sans);letter-spacing:.01em}
+.gist{
+  margin:16px 0 8px;padding:13px 16px 13px 15px;background:var(--accent-soft);
+  border-left:2px solid var(--accent);border-radius:0 8px 8px 0;
+}
+.gist-label{display:block;font:700 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent-2);margin-bottom:7px;opacity:.85}
+.gist p{margin:0;font-size:13.5px;line-height:1.86;color:#4a3a2e}
+
+/* 行：一句一行对齐 */
+.row{position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap);
+  margin:0 0 26px}
+.row::before{content:"";position:absolute;left:50%;top:2px;bottom:2px;width:1px;
+  background:repeating-linear-gradient(var(--rule) 0 6px,transparent 6px 12px);opacity:.9}
+.row.wide::before{display:none}
+.row.wide{grid-template-columns:1fr;column-gap:0}
+.cell{min-width:0}
+
+/* 英文 */
+.cell.en{font-family:var(--serif);font-size:var(--fs-en);line-height:var(--lh-en);
+  color:#2a251f;text-wrap:pretty;hyphens:auto}
+/* 中文 */
+.cell.zh{font-family:var(--sans);font-size:var(--fs-zh);line-height:var(--lh-zh);
+  color:#332c25;letter-spacing:.012em;text-align:justify;text-justify:inter-ideograph}
+
+.para{margin:0}
+.para + .para{margin-top:.7em}
+
+/* 句子：悬停联动的最小单位 */
+.s{
+  border-radius:3px;
+  transition:background-color .16s ease, box-shadow .16s ease, opacity .16s ease;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
+.s.hl{background:var(--hl);box-shadow:inset 2px 0 0 var(--accent)}
+.row.focus .s:not(.hl){opacity:.46}
+.s.pin{background:rgba(203,124,66,.10);box-shadow:inset 2px 0 0 rgba(176,81,43,.55)}
+
+/* 链接：极轻的下划虚线与箭头，不抢戏 */
+a.lnk{border-bottom:1px solid rgba(176,81,43,.42);padding-bottom:.5px;text-decoration:none;
+  transition:background .15s, border-color .15s}
+a.lnk:hover{background:rgba(176,81,43,.09);border-bottom-color:var(--accent-2)}
+a.lnk::after{content:"↗";font-family:var(--sans);font-size:.62em;vertical-align:.32em;
+  margin-left:.14em;opacity:.5;border:0}
+.cell.zh a.lnk::after{content:"";margin:0}
+
+/* 术语 */
+.term{border-bottom:1px dotted var(--term);cursor:help;transition:background .15s}
+.term:hover{background:rgba(125,106,60,.1)}
+
+/* 译注角标 */
+sup.tn{font:700 .58em/1 var(--sans);color:var(--accent);background:var(--accent-soft);
+  border-radius:3px;padding:1px 4px;margin-left:2px;cursor:help;vertical-align:.45em;
+  border:1px solid #eccdb8}
+sup.tn:hover{background:var(--accent);color:#fff}
+
+/* 原文笔误 */
+.typo{border-bottom:1px dotted #c0392b;cursor:help}
+.typo:hover{background:rgba(192,57,43,.08)}
+
+/* ---------- 列表 ---------- */
+.cell ul.para,.cell ol.para{margin:0;padding-left:19px}
+.cell ul.para li,.cell ol.para li{margin-bottom:.42em}
+.cell ul.para li::marker,.cell ol.para li::marker{color:var(--accent);opacity:.7}
+.row.nested{margin-top:-16px;margin-bottom:24px}
+.row.nested .cell{padding-left:22px;border-left:1px solid var(--rule)}
+.row.nested .cell ul.para li::marker,.row.nested .cell ol.para li::marker{color:var(--ink-3)}
+
+/* ---------- 小标题 h3 ---------- */
+.row.h3row{margin:36px 0 18px}
+.row.h3row::before{display:none}
+.h3-en{display:block;font:600 10.5px/1.4 var(--sans);letter-spacing:.11em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:5px}
+.h3-zh{display:block;font:700 18.5px/1.5 var(--sans);letter-spacing:.01em}
+.h3-zh::before{content:"§";color:var(--accent);font-weight:400;margin-right:8px;opacity:.7;font-size:.85em}
+
+/* ---------- 图片 ---------- */
+.fig{margin:36px 0 40px}
+.fig-media{position:relative;background:#fff;border:1px solid var(--rule-2);border-radius:12px;
+  overflow:hidden;cursor:zoom-in}
+.fig-media img{display:block;width:100%;height:auto}
+.fig-media img.still[hidden]{display:none}
+.fig-bar{position:absolute;top:10px;right:10px;display:flex;gap:6px;opacity:0;transition:.18s}
+.fig:hover .fig-bar,.fig-bar:focus-within{opacity:1}
+.fig-bar button{
+  appearance:none;border:1px solid var(--rule-2);background:rgba(255,253,249,.94);
+  border-radius:8px;font:600 11px/1 var(--sans);color:var(--ink-2);padding:6px 9px;cursor:pointer;
+  backdrop-filter:blur(6px);
+}
+.fig-bar button:hover{border-color:var(--accent);color:var(--accent)}
+.fig-bar button.on{background:var(--ink);color:#fdfbf7;border-color:var(--ink)}
+figcaption{margin-top:15px;padding-left:15px;border-left:2px solid #eccdb8}
+.cap-zh{font-size:13.5px;line-height:1.85;color:var(--ink-2);margin:0}
+.cap-zh b{color:var(--ink)}
+.cap-en{margin:6px 0 0;font:italic 12px/1.7 var(--serif);color:var(--ink-3)}
+.howto{margin-top:12px;background:var(--paper-2);border:1px solid var(--rule);border-radius:10px;
+  padding:0 14px}
+.howto summary{cursor:pointer;padding:11px 0;font:700 12.5px/1.4 var(--sans);color:var(--accent-2);
+  list-style:none;display:flex;align-items:center;gap:8px}
+.howto summary::-webkit-details-marker{display:none}
+.howto summary::before{content:"▸";transition:.2s;color:var(--accent)}
+.howto[open] summary::before{transform:rotate(90deg)}
+.howto ol{margin:0 0 12px;padding-left:18px;font-size:13px;line-height:1.88;color:var(--ink-2)}
+.howto ol li{margin-bottom:.4em}
+.howto ol b{color:var(--ink)}
+.takeaway{margin:10px 0 12px;font-size:12.5px;color:var(--accent-2);font-weight:600}
+
+/* ---------- 前置提示框 ---------- */
+.lede{background:var(--paper-2);border:1px solid var(--rule);border-left:2px solid var(--accent);
+  border-radius:0 10px 10px 0;padding:20px 22px;margin:6px 0 30px}
+.lede-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--gap)}
+.lede .cell.en{font-size:calc(var(--fs-en) - 1.5px);font-style:italic;color:var(--ink-2)}
+.lede .cell.zh{font-size:calc(var(--fs-zh) - .5px);color:var(--ink-2)}
+@media (max-width:1080px){.lede-grid{grid-template-columns:1fr;row-gap:12px}}
+
+/* ---------- 耐久原则块 ---------- */
+.row.principle{margin:24px 0 32px}
+.principle-box{background:var(--accent-soft);border-left:2px solid var(--accent);
+  border-radius:0 10px 10px 0;padding:15px 20px 14px}
+.principle-box .lab{display:block;font:700 10.5px/1 var(--sans);letter-spacing:.15em;
+  text-transform:uppercase;color:var(--accent-2);margin-bottom:9px;opacity:.8}
+.principle-box .lab-en{display:none}
+.principle-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap)}
+.principle-grid .cell.en{font-size:calc(var(--fs-en) - .5px)}
+.principle-grid .cell.zh{font-size:calc(var(--fs-zh) - .5px)}
+body[data-mode="en"] .principle-box .lab-zh{display:none}
+body[data-mode="en"] .principle-box .lab-en{display:block}
+body[data-mode="en"] .principle-grid,
+body[data-mode="zh"] .principle-grid{grid-template-columns:1fr}
+@media (max-width:1080px){.principle-grid{grid-template-columns:1fr;row-gap:10px}}
+
+/* ---------- 悬停卡片 ---------- */
+.card{
+  position:absolute;z-index:200;width:min(390px,calc(100vw - 20px));
+  background:var(--card);border:1px solid var(--rule-2);border-radius:12px;
+  box-shadow:0 18px 44px -12px rgba(60,40,20,.28),0 3px 10px rgba(60,40,20,.08);
+  padding:14px 16px 13px;opacity:0;transform:translateY(5px) scale(.99);
+  transition:opacity .14s ease,transform .14s ease;pointer-events:none;
+}
+.card.show{opacity:1;transform:none}
+.card .k{font:700 10px/1.4 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);
+  display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.chip{font:700 10px/1 var(--sans);letter-spacing:.04em;padding:3px 6px;border-radius:4px;
+  background:var(--paper-2);color:var(--ink-3);border:1px solid var(--rule)}
+.chip.must{background:#fbe4d6;color:#8f3f1f;border-color:#eccdb8}
+.chip.bg{background:#eaf0e2;color:#4b5c2f;border-color:#d8e0c8}
+.card h4{margin:0 0 4px;font:700 15px/1.45 var(--sans);color:var(--ink)}
+.card .url{font:400 11px/1.5 var(--mono);color:var(--ink-3);word-break:break-all;margin:0 0 9px}
+.card .body{font-size:13px;line-height:1.74;color:var(--ink-2);margin:0}
+.card .body + .body{margin-top:8px}
+.card .body b{color:var(--ink)}
+.card .foot{margin-top:10px;padding-top:9px;border-top:1px dashed var(--rule-2);
+  font-size:11.5px;line-height:1.6;color:var(--ink-3);display:flex;gap:6px;align-items:center}
+.card .foot i{font-style:normal;color:var(--accent)}
+
+/* ---------- 灯箱 ---------- */
+.lb{position:fixed;inset:0;z-index:300;background:rgba(30,25,20,.93);display:none;
+  overscroll-behavior:contain}
+.lb.show{display:block}
+.lb-scroll{position:absolute;inset:44px 0 0;overflow:auto;padding:0 20px 30px}
+.lb img{display:block;width:min(1900px,100%);height:auto;margin:0 auto;background:#fff;border-radius:8px}
+.lb-bar{position:absolute;top:0;left:0;right:0;height:44px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 18px;color:#e9e2d8;font-size:12.5px}
+.lb-bar button{appearance:none;border:1px solid rgba(255,255,255,.28);background:transparent;
+  color:#f2ece2;border-radius:7px;padding:6px 12px;font:600 12px/1 var(--sans);cursor:pointer}
+.lb-bar button:hover{background:rgba(255,255,255,.12)}
+
+/* ---------- 目录抽屉 ---------- */
+.toc{position:fixed;inset:0;z-index:250;display:none}
+.toc.show{display:block}
+.toc-bg{position:absolute;inset:0;background:rgba(30,25,20,.34);backdrop-filter:blur(2px)}
+.toc-panel{position:absolute;top:0;right:0;bottom:0;width:min(380px,90vw);background:var(--paper);
+  border-left:1px solid var(--rule);padding:20px 22px;overflow:auto;
+  box-shadow:-20px 0 50px rgba(40,25,10,.16)}
+.toc-panel h3{margin:0 0 14px;font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3)}
+.toc-panel a{display:block;text-decoration:none;font-size:13.5px;line-height:1.6;padding:7px 0;
+  border-bottom:1px solid rgba(230,222,209,.7);color:var(--ink-2)}
+.toc-panel a:hover{color:var(--accent)}
+.toc-panel a.l2{font-weight:600;color:var(--ink)}
+.toc-panel a.l3{padding-left:16px;font-size:12.5px}
+.toc-panel .dot{color:var(--accent);margin-right:7px;font-size:10px}
+
+/* ---------- 附录 ---------- */
+.appendix{margin-top:86px;border-top:1px solid var(--rule-2);padding-top:40px}
+.app-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.app-head h2{margin:0;font:700 22px/1.4 var(--sans)}
+.app-sub{margin:0 0 26px;font-size:13px;line-height:1.8;color:var(--ink-3)}
+.app-sect{margin:46px 0 0}
+.app-sect > h3{margin:0 0 4px;font:700 17px/1.45 var(--sans)}
+.app-sect > .desc{margin:0 0 20px;font-size:12.5px;line-height:1.75;color:var(--ink-3)}
+
+/* 延伸阅读卡片 */
+.lnk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.lnk-card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:15px 16px;
+  display:flex;flex-direction:column;gap:9px;transition:.18s;text-decoration:none}
+.lnk-card:hover{border-color:#e0c3ae;box-shadow:0 10px 26px -14px rgba(80,50,20,.28);transform:translateY(-1px)}
+.lnk-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.lnk-id{font:700 10.5px/1 var(--mono);color:var(--ink-3);letter-spacing:.04em}
+.lnk-card h4{margin:0;font:700 14.5px/1.5 var(--sans)}
+.lnk-site{font:400 11px/1.4 var(--mono);color:var(--ink-3);overflow-wrap:anywhere;word-break:normal}
+.lnk-card p{margin:0;font-size:12.5px;line-height:1.78;color:var(--ink-2)}
+.lnk-card p b{color:var(--ink)}
+.lnk-anchors{font-size:11.5px;line-height:1.7;color:var(--ink-3)}
+.lnk-anchors em{font-style:normal;background:var(--paper-2);border-radius:4px;padding:1px 5px;margin-right:4px}
+.lnk-card details{margin-top:2px;border-top:1px dashed var(--rule);padding-top:8px}
+.lnk-card details summary{cursor:pointer;font:600 11.5px/1.5 var(--sans);color:var(--accent-2);list-style:none}
+.lnk-card details summary::-webkit-details-marker{display:none}
+.lnk-card details summary::before{content:"＋ ";font-weight:400}
+.lnk-card details[open] summary::before{content:"－ "}
+.lnk-card details ul{margin:8px 0 0;padding-left:16px;font-size:12px;line-height:1.8;color:var(--ink-2)}
+.lnk-open{margin-top:auto;font:600 11.5px/1 var(--sans);color:var(--accent);text-decoration:none}
+.lnk-open:hover{text-decoration:underline}
+
+/* 术语表 */
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0;
+  border-top:1px solid var(--rule)}
+.gl-item{padding:16px 18px 16px 0;border-bottom:1px solid var(--rule)}
+.gl-head{display:flex;align-items:baseline;gap:9px;margin-bottom:6px;flex-wrap:wrap}
+.gl-en{font:700 13px/1.4 var(--mono);color:var(--ink);letter-spacing:.01em}
+.gl-zh{font:700 13px/1.4 var(--sans);color:var(--accent-2)}
+.gl-def{margin:0;font-size:12.5px;line-height:1.82;color:var(--ink-2)}
+.gl-ana{margin:7px 0 0;font-size:12px;line-height:1.75;color:var(--ink-3)}
+.gl-ana::before{content:"比方说：";color:var(--accent);font-weight:600}
+
+/* 译注 / 笔误 */
+.note-item{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:15px 0;
+  border-bottom:1px solid var(--rule)}
+.note-n{font:700 12px/1.6 var(--mono);color:var(--accent)}
+.note-item h4{margin:0 0 5px;font:700 14px/1.5 var(--sans)}
+.note-item p{margin:0;font-size:13px;line-height:1.85;color:var(--ink-2)}
+.typo-item{padding:14px 0;border-bottom:1px solid var(--rule)}
+.typo-item code{display:block;font:400 12px/1.7 var(--mono);background:var(--paper-2);
+  border:1px solid var(--rule);border-radius:6px;padding:8px 10px;margin-bottom:8px;color:#8f3f1f;
+  word-break:break-word}
+.typo-item p{margin:0;font-size:12.5px;line-height:1.8;color:var(--ink-2)}
+
+footer{margin:70px 0 0;padding:26px 0 60px;border-top:1px solid var(--rule);color:var(--ink-3);
+  font-size:12px;line-height:1.9}
+footer a{color:var(--ink-2)}
+
+/* ---------- 模式 ---------- */
+body[data-mode="en"] .cell.zh,
+body[data-mode="en"] .h-zh,
+body[data-mode="en"] .h1-zh,
+body[data-mode="en"] .gist,
+body[data-mode="en"] .cap-zh,
+body[data-mode="en"] .overview,
+body[data-mode="en"] .appendix,
+body[data-mode="en"] .howto{display:none}
+body[data-mode="en"] .row{grid-template-columns:1fr}
+body[data-mode="en"] .row::before{display:none}
+body[data-mode="en"] .colheads{grid-template-columns:1fr}
+body[data-mode="en"] .colheads span:last-child{display:none}
+body[data-mode="en"] .cell.en{font-size:calc(var(--fs-en) + 1.5px)}
+body[data-mode="en"] .row:not(.wide),
+body[data-mode="zh"] .row:not(.wide){max-width:760px;margin-left:auto;margin-right:auto}
+
+body[data-mode="zh"] .cell.en,
+body[data-mode="zh"] .h-en,
+body[data-mode="zh"] .h1-en,
+body[data-mode="zh"] .cap-en{display:none}
+body[data-mode="zh"] .row{grid-template-columns:1fr}
+body[data-mode="zh"] .row::before{display:none}
+body[data-mode="zh"] .colheads{grid-template-columns:1fr}
+body[data-mode="zh"] .colheads span:first-child{display:none}
+body[data-mode="zh"] .cell.zh{font-size:calc(var(--fs-zh) + 1.5px)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1080px){
+  :root{--gap:34px;--fs-en:17px;--fs-zh:15.5px}
+  .h1-wrap{grid-template-columns:1fr;row-gap:14px}
+  .row{grid-template-columns:1fr;row-gap:10px}
+  .row::before{display:none}
+  .cell.zh{padding-left:14px;border-left:2px solid var(--rule);opacity:.96}
+  .colheads{display:none}
+  .sec{margin-top:44px}
+}
+@media (max-width:720px){
+  main{padding:0 18px}
+  .topbar-in{padding:0 14px}
+  .brand{display:none}
+  .hero{padding:36px 0 6px}
+  .overview{padding:20px 18px;border-radius:12px}
+  .compare{grid-template-columns:1fr}
+  .row.wide{grid-column:1/-1}
+  .cell.zh{padding-left:12px}
+  .lnk-grid,.gloss{grid-template-columns:1fr}
+}
+
+/* ---------- 打印 ---------- */
+@media print{
+  body{background:#fff;--fs-en:10.5pt;--fs-zh:9.6pt}
+  #progress,.topbar,.card,.lb,.toc,.fig-bar,.colheads{display:none!important}
+  .row{page-break-inside:avoid}
+  .gist,.overview{background:#fff;border:1px solid #ddd}
+  .sec{page-break-before:auto}
+  main{max-width:none;padding:0}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+
+/* ---------- 脚注条（原文脚注，非译者注） ---------- */
+.row.foot{margin:14px 0 30px}
+.foot-in{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 2px 12px}
+.foot-n{display:block;font:700 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:9px}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--gap)}
+.foot-grid .cell{font-size:calc(var(--fs-en) - 3px);line-height:1.78;color:var(--ink-2)}
+body[data-mode="en"] .foot-grid,
+body[data-mode="zh"] .foot-grid{grid-template-columns:1fr}
+sup.fn{font:600 .62em/1 var(--sans);color:var(--accent);padding:0 1px;vertical-align:super}
+@media (max-width:1080px){.foot-grid{grid-template-columns:1fr;row-gap:10px}}
+
+/* ---------- 数据表（原文表格的双语呈现） ---------- */
+.row.tblrow{margin:26px 0 36px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:12px;background:var(--card)}
+table.bt{width:100%;border-collapse:collapse;font-size:13px;line-height:1.7}
+table.bt th,table.bt td{padding:11px 15px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+table.bt thead th{background:var(--paper-2);font:700 12.5px/1.5 var(--sans);color:var(--ink)}
+table.bt tbody tr:last-child td{border-bottom:0}
+table.bt tbody tr:hover td{background:#fdf8f1}
+.th-en,.td-en{display:block;color:var(--ink);font-weight:600}
+.th-zh,.td-zh{display:block;margin-top:2px;font-size:11.8px;line-height:1.7;color:var(--ink-3);font-weight:400}
+.th-zh{color:var(--accent-2);opacity:.88}
+table.bt code{font:400 .9em var(--mono);background:var(--paper-2);border:1px solid var(--rule);
+  border-radius:4px;padding:0 4px;color:#8f3f1f;word-break:break-word}
+table.bt b{color:var(--ink)}
+body[data-mode="en"] .th-zh,body[data-mode="en"] .td-zh{display:none}
+body[data-mode="zh"] .th-en,body[data-mode="zh"] .td-en{display:none}
+body[data-mode="zh"] .th-zh,body[data-mode="zh"] .td-zh{font-weight:600}
+@media (max-width:720px){table.bt{font-size:12.5px}table.bt th,table.bt td{padding:9px 11px}}
+
+/* ---------- 附录代码块（保留英文原文，可折叠） ---------- */
+.row.coderow{margin:26px 0 40px}
+.code-box{border:1px solid var(--rule);border-radius:12px;background:var(--card);overflow:hidden}
+.code-box summary{cursor:pointer;list-style:none;padding:14px 18px;font:700 13px/1.5 var(--sans);color:var(--ink);
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;background:var(--paper-2)}
+.code-box summary::-webkit-details-marker{display:none}
+.code-box summary::before{content:"▸";color:var(--accent);transition:.2s}
+.code-box[open] summary::before{transform:rotate(90deg)}
+.code-box .code-note{font:400 11.5px/1.6 var(--sans);color:var(--ink-3)}
+.code-box pre{margin:0;padding:18px 20px;background:var(--paper-2);
+  border-top:1px solid var(--rule);font:12.5px/1.75 var(--mono);color:var(--ink-2);
+  white-space:pre-wrap;overflow-x:auto;max-height:560px;overflow-y:auto}
+
+/* ---------- 视频图：播放入口 ---------- */
+.fig-bar .vbtn{
+  appearance:none;border:1px solid #eccdb8;background:rgba(253,243,234,.96);border-radius:8px;
+  font:600 11px/1 var(--sans);color:var(--accent-2);padding:6px 9px;cursor:pointer;
+  text-decoration:none;backdrop-filter:blur(6px);
+}
+.fig-bar .vbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- 内嵌视频（demo：mp4 base64 进单文件） ---------- */
+fig.has-video .fig-media{background:#0b0b0b;cursor:default}
+.fig-media.has-video{position:relative}
+.fig-media .video-poster{display:block;width:100%;height:auto}
+.video-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;
+  align-items:center;gap:6px;padding:16px 26px;border:1px solid rgba(255,255,255,.28);border-radius:14px;
+  background:rgba(16,13,10,.72);color:#fbf8f3;cursor:pointer;backdrop-filter:blur(6px);transition:.18s}
+.video-play:hover{background:rgba(176,81,43,.86);border-color:rgba(255,255,255,.5)}
+.video-play b{font:700 15px/1.2 var(--sans);letter-spacing:.04em}
+.video-play small{font:400 11.5px/1 var(--sans);opacity:.8;letter-spacing:.02em}
+.fig-video{display:block;width:100%;height:auto;background:#0b0b0b}
+fig.has-video .fig-bar{opacity:1;top:auto;bottom:10px}
+.fig-bar .vtag{
+  font:600 10.5px/1 var(--sans);letter-spacing:.06em;color:#f2ece2;background:rgba(20,16,12,.72);
+  padding:7px 10px;border-radius:999px;backdrop-filter:blur(4px)
+}
+.cap-video{margin:9px 0 0;font-size:12px;line-height:1.7;color:var(--ink-3)}
+.cap-video a{color:var(--accent);text-decoration:none;border-bottom:1px dotted #eccdb8}
+.cap-video a:hover{border-bottom-color:var(--accent)}
+
+</style>
+<script id="site-theme-boot">(function(){try{if(localStorage.getItem('site-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark')}}catch(e){}})();</script>
+<style id="site-mast-style">
+/* ---------- 站点顶栏（阅读页） ---------- */
+:root{--mast:52px}
+html{scroll-padding-top:calc(var(--mast) + var(--bar) + 12px)}
+@media (min-width:1081px){html{scroll-padding-top:calc(var(--mast) + var(--bar) + 43px)}}
+.site-mast{
+  position:sticky;top:0;z-index:85;height:var(--mast);
+  background:rgba(251,248,243,.92);border-bottom:1px solid var(--rule);
+  -webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);
+}
+[data-theme="dark"] .site-mast{background:rgba(21,19,15,.92)}
+.site-mast-in{max-width:var(--reader);margin:0 auto;height:100%;padding:0 28px;
+  display:flex;align-items:center;gap:clamp(16px,3vw,34px)}
+.sm-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
+.sm-mark{display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid var(--accent);
+  border-radius:7px;color:var(--accent);font:italic 400 15px/1 var(--serif);flex:none}
+.sm-word{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:lowercase}
+.sm-nav{display:flex;align-items:center;gap:clamp(16px,2.4vw,28px);font-size:14.5px}
+.sm-nav a{position:relative;color:var(--ink-2);text-decoration:none;padding:4px 0;transition:color .2s}
+.sm-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);
+  transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.22,.61,.36,1)}
+.sm-nav a:hover{color:var(--ink)}
+.sm-nav a:hover::after,.sm-nav a.on::after{transform:scaleX(1)}
+.sm-nav a.on{color:var(--ink)}
+.sm-theme{margin-left:auto;display:inline-grid;place-items:center;width:32px;height:32px;
+  border:1px solid var(--rule-2);border-radius:50%;background:transparent;color:var(--ink-2);
+  cursor:pointer;transition:color .2s,border-color .2s,transform .3s}
+.sm-theme:hover{color:var(--accent);border-color:var(--accent);transform:rotate(12deg)}
+.sm-theme svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.sm-theme .i-moon{display:none}
+[data-theme="dark"] .sm-theme .i-moon{display:block}
+[data-theme="dark"] .sm-theme .i-sun{display:none}
+/* 阅读页自己的工具条挪到站点顶栏之下 */
+.topbar{top:var(--mast)}
+.topbar-in>.blogback{flex:none}
+.colheads{top:calc(var(--mast) + var(--bar))}
+@media (min-width:901px){.topbar-in>.brand.blogback{display:none!important}}
+@media (max-width:900px){.sm-nav{display:none}}
+@media (max-width:640px){:root{--mast:48px}}
+@media (max-width:359px){.sm-word{display:none}}
+
+/* ---------- 跨页过渡（Chrome 126+ 生效，其余浏览器照常跳转） ---------- */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@keyframes sm-vt-out{to{opacity:0}}
+@keyframes sm-vt-in{from{opacity:0}}
+@keyframes sm-vt-theme{
+  from{clip-path:circle(0 at var(--vt-x,50%) var(--vt-y,50%))}
+  to{clip-path:circle(var(--vt-r,120vmax) at var(--vt-x,50%) var(--vt-y,50%))}
+}
+@media (prefers-reduced-motion:no-preference){
+  /* 旧页退场与新页入场重叠，避免中间出现近空屏 */
+  ::view-transition-group(root){background:var(--paper)}
+  ::view-transition-old(root){animation:sm-vt-out .18s ease both}
+  ::view-transition-new(root){animation:sm-vt-in .24s ease both}
+  html.theme-vt::view-transition-old(root){animation:none}
+  html.theme-vt::view-transition-new(root){animation:sm-vt-theme .5s cubic-bezier(.22,.61,.36,1) both}
+}
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+}
+
+/* ---------- 深色主题：先换变量，再补少量写死的浅色 ---------- */
+[data-theme="dark"]{
+  --paper:#15130f;--paper-2:#1c1a15;--card:#1a1813;
+  --ink:#efe9dd;--ink-2:#b4ab9c;--ink-3:#8b8274;
+  --rule:#2c2822;--rule-2:#3a352c;
+  --accent:#e0906a;--accent-2:#f0a780;--accent-soft:#2a211a;
+  --hl:rgba(224,144,106,.16);--term:#c9b07a;
+  color-scheme:dark;
+}
+[data-theme="dark"] ::selection{background:rgba(224,144,106,.24)}
+[data-theme="dark"] #progress{background:linear-gradient(90deg,var(--accent),#c98a5e)}
+[data-theme="dark"] .topbar{background:rgba(21,19,15,.9)}
+[data-theme="dark"] .seg button:hover{background:rgba(255,255,255,.06)}
+[data-theme="dark"] .seg button.on{background:var(--ink);color:#15130f}
+[data-theme="dark"] .cmp.win{background:#241d16;border-color:#43301f}
+[data-theme="dark"] .gist p{color:var(--ink-2)}
+[data-theme="dark"] .cell.en,[data-theme="dark"] .cell.zh{color:var(--ink)}
+[data-theme="dark"] figcaption{border-left-color:#43301f}
+[data-theme="dark"] sup.tn{border-color:#43301f}
+[data-theme="dark"] .chip.must{background:#3a2a20;color:#f0a780;border-color:#43301f}
+[data-theme="dark"] .chip.bg{background:#232a1c;color:#b7c98f;border-color:#37402c}
+[data-theme="dark"] .lnk-card:hover{border-color:#43301f}
+[data-theme="dark"] .fig-bar button{background:rgba(21,19,15,.9);color:var(--ink);border-color:#43301f}
+[data-theme="dark"] .fig-bar button.on{background:var(--ink);color:#15130f;border-color:var(--ink)}
+[data-theme="dark"] .toc-panel{border-left-color:var(--rule);box-shadow:-20px 0 50px rgba(0,0,0,.5)}
+[data-theme="dark"] .toc-panel a{border-bottom-color:rgba(255,255,255,.08)}
+[data-theme="dark"] .toc-bg{background:rgba(0,0,0,.5)}
+[data-theme="dark"] .card{box-shadow:0 18px 44px -12px rgba(0,0,0,.6),0 3px 10px rgba(0,0,0,.4)}
+[data-theme="dark"] table.bt tbody tr:hover td{background:#221f19}
+[data-theme="dark"] .typo{border-bottom-color:#e57373}
+[data-theme="dark"] .typo:hover{background:rgba(229,115,115,.12)}
+[data-theme="dark"] a.lnk{border-bottom-color:rgba(224,144,106,.5)}
+[data-theme="dark"] .s.pin{background:rgba(224,144,106,.16);box-shadow:inset 2px 0 0 rgba(224,144,106,.6)}
+[data-theme="dark"] .term:hover{background:rgba(201,176,122,.14)}
+[data-theme="dark"] .cap-video a{border-bottom-color:#43301f}
+@media print{
+  .site-mast{display:none!important}
+  [data-theme="dark"]{
+    --paper:#fff;--paper-2:#f5f5f5;--card:#fff;
+    --ink:#000;--ink-2:#333;--ink-3:#555;
+    --rule:#ddd;--rule-2:#ccc;
+    --accent:#8f3f1f;--accent-2:#7a3518;--accent-soft:#f2f2f2;
+    --hl:transparent;--term:#6b5a2e;
+    color-scheme:light;
+  }
+  [data-theme="dark"] .chip.must{background:#fbe4d6;color:#8f3f1f;border-color:#eccdb8}
+  [data-theme="dark"] .chip.bg{background:#eaf0e2;color:#4b5c2f;border-color:#d8e0c8}
+  [data-theme="dark"] .cmp.win{background:var(--paper);border-color:var(--rule)}
+}
+</style>
+<style id="site-nav-style">
+.topbar-in{justify-content:flex-start!important}
+.topbar-in>.brand{margin-right:18px}
+.topbar-in>.ctrls{margin-left:auto}
+.blogback{color:var(--accent)!important;letter-spacing:.02em}
+.blogback:hover{text-decoration:underline;text-underline-offset:3px}
+.topbar-in{flex-wrap:nowrap}
+.bb-short{display:none}
+@media (max-width:720px){
+  .topbar-in>.brand:not(.blogback){display:none}
+  .topbar-in>.blogback{display:inline-flex!important;margin-right:10px}
+  .bb-full{display:none}
+  .bb-short{display:inline}
+}
+@media print{.blogback{display:none!important}}
+</style>
+<link rel="canonical" href="https://xiuerhuahuazi.github.io/blog-xiuerhuahuazi/readers/ambition-agent-bottleneck/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="xiuerhuahuazi">
+<meta property="og:title" content="你的野心，才是智能体的瓶颈">
+<meta property="og:description" content="Addy Osmani 谈 2 倍到 100 倍：换马达不够，得把机器挪走">
+<meta property="og:url" content="https://xiuerhuahuazi.github.io/blog-xiuerhuahuazi/readers/ambition-agent-bottleneck/">
+<meta property="og:image" content="https://xiuerhuahuazi.github.io/blog-xiuerhuahuazi/readers/ambition-agent-bottleneck/media/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-mode="both">
+
+<!-- site-mast -->
+<header class="site-mast">
+  <div class="site-mast-in">
+    <a class="sm-brand" href="../../" aria-label="回到首页">
+      <span class="sm-mark" aria-hidden="true">x</span>
+      <span class="sm-word">xiuerhuahuazi</span>
+    </a>
+    <nav class="sm-nav" aria-label="主导航">
+      <a href="../../readers/" class="on">双语书架</a>
+      <a href="../../notes/">技术手记</a>
+      <a href="../../about/">关于</a>
+    </nav>
+    <button class="sm-theme" type="button" data-theme-toggle aria-label="切换深色模式" aria-pressed="false">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.6 8.6 0 1 1 9.7 3.5a7 7 0 0 0 10.8 10.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div id="progress"></div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <!-- site-nav --><a class="brand blogback" href="../" title="返回双语书架" aria-label="返回双语书架"><span aria-hidden="true">←</span><span class="bb-full">双语书架</span><span class="bb-short">书架</span></a>
+    <a class="brand" href="#top">EN <b>/</b> 中 · 逐句对照阅读</a>
+    <div class="ctrls">
+      <div class="seg" id="modeSeg" role="group" aria-label="显示模式">
+        <button data-mode="both" class="on">双语</button>
+        <button data-mode="en">EN</button>
+        <button data-mode="zh">中</button>
+      </div>
+      <div class="seg" id="fontSeg" role="group" aria-label="字号">
+        <button id="fMinus" aria-label="缩小字号">A−</button>
+        <button id="fPlus" aria-label="放大字号">A+</button>
+      </div>
+      <button id="tocBtn" class="pill" aria-haspopup="true">目录</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero"><p class="kicker">Addy Osmani · 2026-12-02</p><h1 class="h1-wrap"><span class="h1-en" lang="en">Your Ambition is your Agent's Bottleneck.</span><span class="h1-zh">你的野心，才是智能体的瓶颈</span></h1><div class="hero-meta"><span>原文 3820 词</span><span>中文 7300 字</span><span>逐句对照 <i>264</i> 句</span><span>预计 18 分钟</span><span><a href="https://x.com/addyosmani/article/2128026328871952420" target="_blank" rel="noopener" class="lnk">原文地址</a></span></div></section><figure class="cover"><img src="media/cover.jpg" alt="Your Ambition is your Agent's Bottleneck 标题卡：2x 5x 10x 100X，Every zero is a new bottleneck"><figcaption>标题卡：2x / 5x / 10x / 100X——每一个零，都是一道新瓶颈。</figcaption></figure><section class="overview" id="overview"><h2>60 秒速览：这篇文章在说什么</h2><p class="ov-sub">译者所加，不是原文的一部分 —— 读完这 7 条，再看原文会快很多。</p><ul class="ov-list"><li>这篇文章的靶子是一句常见抱怨：「AI 只能做小事。」Addy Osmani 说，问题常常不在模型，而在你给它的任务有多大、以及你有没有建好验证它的那一层。</li><li>1900 年的美国工厂把蒸汽机换成电动机，生产率几十年不动——因为厂房还是围绕传动轴设计的。今天把智能体塞进旧流程，是同一件事：换马达不挪机器，结果一样。</li><li>有两道估算要越过：你的，和模型自己的。模型关于工时的判断，往往只是从人类文本里学来的谨慎反射，而不是物理定律——有时它是对的。</li><li>每加一个零，瓶颈就换一个位置：2 倍是工具，5 倍是流程，10 倍是验证，100 倍是决策。所以「野心」不是许愿，是找瓶颈的习惯。</li><li>文章给了四个具体动作：清空待办清单、做二十次实验而不是争一次、去建你还不确定答案的东西、以及假装自己是一家要取代你的创业公司。</li><li>工程提速之后，墙挪到了验证、决策、砍掉这三件事上；缺这一层，团队其实是在开仓库——做完、没上线、放到过期。</li><li>最后它给了一个可执行的自检：挑一个你一直拖着的大项目，把估算除以 30，再问「要怎样才能赶上那个日期」。挡路的，大多不是写代码。</li></ul><div class="compare"><div class="cmp"><h3>做小事的智能体</h3><ol><li>任务：小的、无害的、边界清晰的</li><li>判断标准：它在这一个任务上的表现</li><li>产出：五十个看起来合理的功能</li><li>周五能上线的：远不到五十</li></ol></div><div class="cmp win"><h3>当真做大的智能体</h3><ol><li>任务：你能检查的最难版本</li><li>判断标准：你事先写下的完成定义</li><li>产出：十个真原型、五个用户、一次 A/B</li><li>周五能上线的：少数，但你敢署名</li></ol></div></div><p class="ov-foot cmp-foot">差别不在模型，在你给的任务大小、以及你建没建验证它的那一层。</p><p class="ov-foot">全文 264 个句对、约 3,800 英文词，13 节、18 张配图；速览 3 分钟，通读约 18 分钟。</p></section><div class="colheads"><span>English original</span><span>中文译文</span></div>
+<div id="reader">
+<section class="sec" id="s-intro">
+<div class="gist"><span class="gist-label">导读</span><p>作者的主张可以压成一句：今天你能拿到的上限，多半取决于你敢开多大的目标——以及你有没有把验证、决策、砍掉这三件事做成基础设施。</p></div>
+<div class="reader-body">
+<div class="row" data-rid="intro-b0"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="intro-b0-0">The 10-100x more <span class='term' data-term='ambition'>ambitious</span> version of your goals may be more achievable with today's models than you think.</span> <span class="s" data-k="intro-b0-1">You may be holding yourself back.</span> <span class="s" data-k="intro-b0-2">That's because you need to overcome not just your own but also the model's <span class='term' data-term='estimate'>estimate</span> of its capabilities.</span> <span class="s" data-k="intro-b0-3">If you do, you will rarely be blocked by its ability to do the work; you'll be blocked by the need to verify it, make decisions about it, or kill it.</span> <span class="s" data-k="intro-b0-4">So the essay is mostly about these.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="intro-b0-0">把目标放大到 10 到 100 倍的那个更有<span class='term' data-term='ambition'>野心</span>的版本，用今天的模型做起来可能比你想象得更可行。</span><span class="s" data-k="intro-b0-1">真正拖住你的，可能就是你自己的估计。</span><span class="s" data-k="intro-b0-2">因为你需要越过的，不只是你自己的<span class='term' data-term='estimate'>估算</span>，还有模型对自己能力的估算。</span><span class="s" data-k="intro-b0-3">越过这两道估算之后，你极少会被它“做不做得了”卡住；卡住你的，是验证它、为它做决定，以及在不值的时候把它砍掉。</span><span class="s" data-k="intro-b0-4">所以这篇文章主要谈的就是这三件事。</span></p></div></div>
+</div>
+</section>
+<section class="sec" id="s-engine">
+<div class="sec-head"><span class="sec-num">01</span><h2><span class="h-en">The engine and the motor</span><span class="h-zh">引擎与马达</span></h2></div><div class="gist"><span class="gist-label">本节要点</span><p>1900 年前后的美国工厂把蒸汽机换成了电动机，生产率却几十年不动；直到厂房按“一台机器一个电机”重排，曲线才抬起来。把智能体塞进旧流程，是同一件事：换动力不换布局，结果一样。</p></div>
+<div class="reader-body">
+<div class="row" data-rid="engine-b0"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="engine-b0-0">Starting around 1900, US factories began swapping steam engines for electric motors.</span> <span class="s" data-k="engine-b0-1">But many kept the old layout which was line shafts and belts running through the building and multiple floors to keep every machine close to a shaft.</span> <span class="s" data-k="engine-b0-2">Productivity didn't change much!</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="engine-b0-0">大约从 1900 年起，美国工厂开始把蒸汽机换成电动机。</span><span class="s" data-k="engine-b0-1">但很多工厂保留了旧布局：传动轴和皮带贯穿整栋厂房、穿过多个楼层，只为了让每台机器都紧挨着一根轴。</span><span class="s" data-k="engine-b0-2">生产率几乎没怎么变。</span></p></div></div>
+<div class="row" data-rid="engine-b1"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="engine-b1-0">It wasn't until the 1920s that factories were widely built around the motor (one per machine), single stories, and layouts designed for the workflow.</span> <span class="s" data-k="engine-b1-1">The economic historian Paul David<sup class='tn' data-note='N1'>1</sup> uses this example in his 1990 paper <a class='lnk' href='http://www.dklevine.com/archive/refs4115.pdf' target='_blank' rel='noopener' data-link='L3'>The Dynamo and the Computer</a> to explain why computers were also failing to turn up in productivity stats.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="engine-b1-0">直到 1920 年代，工厂才普遍围绕电动机来规划：一台机器配一个电机、单层厂房、布局按工序流向来设计。</span><span class="s" data-k="engine-b1-1">经济史学家 Paul David<sup class='tn' data-note='N1'>1</sup>在 1990 年的论文<a class='lnk' href='http://www.dklevine.com/archive/refs4115.pdf' target='_blank' rel='noopener' data-link='L3'>《发电机与计算机》（The Dynamo and the Computer）</a>里用了这个例子，解释为什么计算机当年也没能在生产率统计里显形。</span></p></div></div>
+<figure class="row wide fig" id="fig1" data-cap="换了电机，传动轴没换"><div class="fig-media"><img class="still" src="media/fig01.png" loading="lazy" decoding="async" alt="Line-shaft factory drawing where the steam engine is gone and an electric motor has replaced it"><div class="fig-bar"><button data-act="zoom">放大</button></div></div><figcaption><p class="cap-zh"><b>换了电机，传动轴没换</b>　1900 年前后，工厂把蒸汽机换成电动机，却留下了天轴、皮带和楼层布局。作者用这张图说明：真正的瓶颈常常不是动力源，而是围绕旧动力源长出来的整套结构。</p><p class="cap-en">原文图注：Line-shaft factory drawing where the steam engine is gone and an electric motor has replaced it</p><details class="howto" open><summary>这张图怎么看（3 条）</summary><ol><li>左侧虚线框标 “steam engine (gone)”，蒸汽机搬走了，框和管道还在原地。</li><li>左下角红字 “electric motor” 指向新电机，动力换了，位置没换。</li><li>右侧结构标 “old line shaft and belts”，天轴、皮带、楼层都没动。</li></ol><p class="takeaway">一句话：换掉动力源容易，拆掉围着它长出来的结构才难。</p></details></figcaption></figure>
+<div class="row" data-rid="engine-b3"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="engine-b3-0">If you put a new motor in the same building as the old engine, you get the same old results.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="engine-b3-0">把新电动机装进和旧蒸汽机同一栋楼里，你得到的还是老结果。</span></p></div></div>
+<div class="row" data-rid="engine-b4"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="engine-b4-0">The common take is about process.</span> <span class="s" data-k="engine-b4-1">David's explanation is partly economic: it often didn't pay to replace a plant that still worked.</span> <span class="s" data-k="engine-b4-2">The factory owners weren't stupid.</span> <span class="s" data-k="engine-b4-3">But I think there's a lesson about courage here for us, because trying a new design now costs far less than rebuilding a factory.</span> <span class="s" data-k="engine-b4-4">Swapping the engine still feels like the obvious choice, and a completely new design still feels unreasonable.</span> <span class="s" data-k="engine-b4-5">Every week, I see teams do the same with <span class='term' data-term='agent'>agents</span>: "We'll get a 3x speedup, this is going to take 30 days instead of 90." They keep the same plan, same three features, but faster.</span> <span class="s" data-k="engine-b4-6">They give the agent the same small task they'd give an intern, and judge it by its performance on that.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="engine-b4-0">常见的解读落在流程上。</span><span class="s" data-k="engine-b4-1">David 的解释有一部分是经济账：一座还在正常运转的工厂，换掉它往往并不划算。</span><span class="s" data-k="engine-b4-2">工厂主并不蠢。</span><span class="s" data-k="engine-b4-3">但我认为这里有一条关于勇气的教训：今天试一套新设计的成本，远低于重建一座工厂。</span><span class="s" data-k="engine-b4-4">换电动机依然像那个显而易见的选择，彻底重画一套设计依然显得不切实际。</span><span class="s" data-k="engine-b4-5">每周我都能看到团队对<span class='term' data-term='agent'>智能体</span>做同样的事：“我们能拿到 3 倍加速，这事 30 天就能做完，不用 90 天。”计划不变，还是那三个功能，只是更快。</span><span class="s" data-k="engine-b4-6">他们交给智能体的，还是原本会给实习生的那种小任务，然后用它在这一个任务上的表现来评判它。</span></p></div></div>
+<div class="row" data-rid="engine-b5"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="engine-b5-0"><a class='lnk' href='https://www.wired.com/2013/02/moonshots-matter-heres-how-to-make-them-happen/' target='_blank' rel='noopener' data-link='L4'>Astro Teller</a><sup class='tn' data-note='N2'>2</sup>, who runs X, Alphabet's <span class='term' data-term='moonshot'>moonshot</span> factory, has been saying for years that a 10x improvement is often easier than a 10% one.</span> <span class="s" data-k="engine-b5-1">A 10% improvement is in the same framework, but a 10x is a different framework.</span> <span class="s" data-k="engine-b5-2">There was a time when this was advice for a few moonshot teams.</span> <span class="s" data-k="engine-b5-3">It's now normal for any team building a product.</span> <span class="s" data-k="engine-b5-4">So the essay says plainly: be more ambitious than feels reasonable with agents.</span> <span class="s" data-k="engine-b5-5">Often, you can get the 10x or 100x version of your goal with today's models, but both you and the model think it won't work.</span> <span class="s" data-k="engine-b5-6">We'll explore why and what you have to build to make sure it doesn't end up as scaled-up <span class='term' data-term='slop'>slop</span>.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="engine-b5-0">掌管 Alphabet <span class='term' data-term='moonshot'>登月</span>工厂 X 的 <a class='lnk' href='https://www.wired.com/2013/02/moonshots-matter-heres-how-to-make-them-happen/' target='_blank' rel='noopener' data-link='L4'>Astro Teller</a><sup class='tn' data-note='N2'>2</sup>多年来一直在说：做出 10 倍改进，往往比做出 10% 的改进更容易。</span><span class="s" data-k="engine-b5-1">10% 的改进还在同一个框架里，10 倍则换了一个框架。</span><span class="s" data-k="engine-b5-2">这话曾只适用于少数几个登月团队。</span><span class="s" data-k="engine-b5-3">现在它对任何做产品的团队都是常态。</span><span class="s" data-k="engine-b5-4">所以这篇文章把话说白：对智能体，要开出比“感觉合理”更大的野心。</span><span class="s" data-k="engine-b5-5">你往往能用今天的模型拿到目标的 10 倍甚至 100 倍版本，只是你和模型都认为这行不通。</span><span class="s" data-k="engine-b5-6">下面我们来拆解：为什么，以及你还要建什么，才能保证结果不是一份规模放大的<span class='term' data-term='slop'>垃圾产出</span>。</span></p></div></div>
+<div class="row" data-rid="engine-b6"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="engine-b6-0">10x production is easy these days, but I'd say 10x <span class='term' data-term='validation'>validated</span> production is the goal now.</span> <span class="s" data-k="engine-b6-1">By validation, I mean doing well on three things: verifying that the work is right, deciding whether it's worth shipping and killing it when it isn't. <span class='typo' data-typo='0'>colleague Felix Rieseberg's essay,</span> <a class='lnk' href='https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/' target='_blank' rel='noopener' data-link='L1'>How to be more ambitious: A tutorial for humans with models</a>)</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="engine-b6-0">如今做出 10 倍的产出很容易，但我认为现在的目标是 10 倍“已<span class='term' data-term='validation'>验证</span>”的产出。</span><span class="s" data-k="engine-b6-1">我说的验证，指在三件事上做得好：确认工作本身是对的、判断它值不值得上线、以及在不值的时候把它砍掉。另外可以看我的同事 Felix Rieseberg 这篇随笔<a class='lnk' href='https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/' target='_blank' rel='noopener' data-link='L1'>《How to be more ambitious: A tutorial for humans with models》</a>，讲的就是同一件事。</span></p></div></div>
+</div>
+</section>
+<section class="sec" id="s-limit">
+<div class="sec-head"><span class="sec-num">02</span><h2><span class="h-en">You're usually the limiting factor</span><span class="h-zh">你通常才是那个限制因素</span></h2></div><div class="gist"><span class="gist-label">本节要点</span><p>你交给智能体的任务有多大，就是你能测到它能力的天花板；而模型对“这活要多久”的估计，只是它从人类文本里继承来的谨慎反射。两道估算，都得由你亲手往下压。</p></div>
+<div class="reader-body">
+<div class="row" data-rid="limit-b0"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="limit-b0-0">There's a pattern I've seen dozens of times.</span> <span class="s" data-k="limit-b0-1">Someone asks an agent to do something small, benign and bounded.</span> <span class="s" data-k="limit-b0-2">The agent does well, so they feel good and ask it to do another small, benign task.</span> <span class="s" data-k="limit-b0-3">Six months later, they describe the agent as "good for small stuff." Your agent is only 'good for small stuff' because that's all you've asked it to do.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="limit-b0-0">有个模式我见过几十次。</span><span class="s" data-k="limit-b0-1">有人让智能体做一件小事：小、无害、边界清晰。</span><span class="s" data-k="limit-b0-2">智能体干得不错，于是他们感觉良好，又让它做另一件同样小而无害的事。</span><span class="s" data-k="limit-b0-3">六个月后，他们对智能体的评价是“做小事还行”。而它之所以只“擅长小事”，是因为你只让它做过小事。</span></p></div></div>
+<div class="row" data-rid="limit-b1"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="limit-b1-0">We tend to hobble our agents by being under ambitious with the tasks we give them.</span> <span class="s" data-k="limit-b1-1">The job we give an agent is the ceiling for what we can discover about its ability.</span> <span class="s" data-k="limit-b1-2">If we only ever ask for something small, we won't discover the ability to build the more ambitious features or products.</span> <span class="s" data-k="limit-b1-3">If we don't try to discover that ability, it looks like it doesn't exist.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="limit-b1-0">我们往往因为交给它的任务野心太小，而把自己的智能体绑成了瘸子。</span><span class="s" data-k="limit-b1-1">我们交给智能体的那个任务，就是我们能发现它能力的天花板。</span><span class="s" data-k="limit-b1-2">如果我们永远只要小东西，就永远发现不了它做出更有野心的功能或产品的能力。</span><span class="s" data-k="limit-b1-3">不去试着发现，那项能力看起来就像不存在。</span></p></div></div>
+<figure class="row wide fig" id="fig2" data-cap="给多大任务，见多大能力"><div class="fig-media"><img class="still" src="media/fig02.png" loading="lazy" decoding="async" alt="Two stacks of business, product, feature and small task, one under a small-task frame and one under a superintelligent frame"><div class="fig-bar"><button data-act="zoom">放大</button></div></div><figcaption><p class="cap-zh"><b>给多大任务，见多大能力</b>　左列写 “good for small stuff”，右列标 “the superintelligent version”，红箭头是 “the task you give”。作者说：给 agent 的任务层级，决定你能探到它能力的哪一层。</p><p class="cap-en">原文图注：Two stacks of business, product, feature and small task, one under a small-task frame and one under a superintelligent frame</p><details class="howto" open><summary>这张图怎么看（3 条）</summary><ol><li>左列 business、product、feature 是虚线框，最下面的 small task 是实心块——虚线是你事后才知道的范围，实心块是你真正递出去的那个任务。</li><li>右列 business 被涂红、整摞变实线，标着 “the superintelligent version”。</li><li>两处 “what you found out” 在底部两侧，指你实际测到的能力。</li></ol><p class="takeaway">一句话：任务给到哪一层，你对模型能力的认知就停在哪一层。</p></details></figcaption></figure>
+<div class="row" data-rid="limit-b3"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="limit-b3-0">Pretend your agent is a superintelligence.</span> <span class="s" data-k="limit-b3-1">It doesn't matter if you believe it's true, just run that superintelligent version of the task.</span> <span class="s" data-k="limit-b3-2">If you assume they have super intelligence (whether you believe that or not), more often than not they can surprise you at what they can complete.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="limit-b3-0">假装你的智能体是一个超级智能。</span><span class="s" data-k="limit-b3-1">你真信不信不重要，只要按那个超级智能的版本来布置任务。</span><span class="s" data-k="limit-b3-2">如果你假设它具备超级智能（信不信都无所谓），那么在它能完成什么这件事上，它往往能给你惊喜。</span></p></div></div>
+<div class="row" data-rid="limit-b4"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="limit-b4-0">The model's own estimates are another thing to watch out for.</span> <span class="s" data-k="limit-b4-1">Models learned what work is from humans, so at times they just recite our memory of how long things take.</span> <span class="s" data-k="limit-b4-2">The same inheritance makes models modest about scope.</span> <span class="s" data-k="limit-b4-3">Sometimes it's an intelligent thing to do, but often it's just the reflex of cautious humans who wrote the texts they learned from.</span> <span class="s" data-k="limit-b4-4">You should push models further than even they might suggest they can go.</span> <span class="s" data-k="limit-b4-5">So there are two estimates to get past both yours and the model's.</span> <span class="s" data-k="limit-b4-6">Give the agent the bigger goal, <span class='term' data-term='guardrails'>guardrails</span>, and a clear <span class='term' data-term='dod'>definition of done</span>.</span> <span class="s" data-k="limit-b4-7">Don't script the steps.</span> <span class="s" data-k="limit-b4-8"><span class='typo' data-typo='1'>Let a real thought out check help decide.</span></span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="limit-b4-0">模型自己的估算，是另一个要当心的地方。</span><span class="s" data-k="limit-b4-1">模型是从人类文本里学会“干活是怎么回事”的，所以它有时只是在复述我们对“这活要多久”的记忆。</span><span class="s" data-k="limit-b4-2">同一份继承也让模型在任务范围上偏保守。</span><span class="s" data-k="limit-b4-3">有时这是明智的，但往往只是那些写下训练文本的谨慎人类留下的反射。</span><span class="s" data-k="limit-b4-4">你应该把模型推得比它自己建议的终点更远。</span><span class="s" data-k="limit-b4-5">所以要越过两道估算：你的，和模型的。</span><span class="s" data-k="limit-b4-6">给智能体更大的目标、<span class='term' data-term='guardrails'>护栏</span>，以及一份清晰的<span class='term' data-term='dod'>完成定义</span>。</span><span class="s" data-k="limit-b4-7">不要写死步骤。</span><span class="s" data-k="limit-b4-8">让一次真正过脑的检查来帮你定。</span></p></div></div>
+</div>
+</section>
+<section class="sec" id="s-slop">
+<div class="sec-head"><span class="sec-num">03</span><h2><span class="h-en">Slop also scales</span><span class="h-zh">垃圾产出也是会放大的</span></h2></div><div class="gist"><span class="gist-label">本节要点</span><p>让“做对”变便宜的因素，同样让“做错”变便宜，而且降得更狠——因为根本没人验证。印刷机花了两百年才把瓶颈从生产移到验证；这一次，那条曲线被压成了几年。</p></div>
+<div class="reader-body">
+<div class="row" data-rid="slop-b0"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="slop-b0-0">This subject is awkwardly symmetric: any factor that reduces the cost of getting things right also reduces the cost of getting things wrong - and, actually, more than reduces it, because no one is validating anything.</span> <span class="s" data-k="slop-b0-1">There is plenty of evidence that slop is now 1000x cheaper to build than it was two years ago.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="slop-b0-0">这个话题有一种尴尬的对称性：任何降低“做对”成本的因素，同样降低“做错”的成本——而且降得更多，因为根本没有人在验证。</span><span class="s" data-k="slop-b0-1">有充分证据表明，垃圾产出今天的建造成本只相当于两年前的 1/1000。</span></p></div></div>
+<div class="row" data-rid="slop-b1"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="slop-b1-0">Ambition sets the target you're after and verification helps the agent know how well its reached it.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="slop-b1-0">野心决定你追的那个目标，验证则让智能体知道自己完成到了什么程度。</span></p></div></div>
+<div class="row" data-rid="slop-b2"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="slop-b2-0">In fact, we've seen this before.</span> <span class="s" data-k="slop-b2-1">It was some decades after the invention of the printing press that books became cheap, but it took the same amount of time for confident gibberish to also become cheap.</span> <span class="s" data-k="slop-b2-2">And then it took another couple centuries to build the infrastructure for validating good books (editors, trustworthy publishers, eventually peer-reviewed scientific publications) — the <span class='term' data-term='bottleneck'>bottleneck</span> moved from production to validation.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="slop-b2-0">事实上，这一幕我们见过。</span><span class="s" data-k="slop-b2-1">印刷机发明之后又过了几十年，书才变便宜；而同样用了这么久，自信的胡言乱语也变便宜了。</span><span class="s" data-k="slop-b2-2">然后又花了两个世纪，才建起“确认一本书是好书”的基础设施（编辑、可信任的出版方，最终是同行评议的学术出版）——<span class='term' data-term='bottleneck'>瓶颈</span>从生产移到了验证。</span></p></div></div>
+<figure class="row wide fig" id="fig3" data-cap="印刷快了，验证慢了两百年"><div class="fig-media"><img class="still" src="media/fig03.png" loading="lazy" decoding="async" alt="Printing press beside a tall stack of printed books and a short stack of validated ones"><div class="fig-bar"><button data-act="zoom">放大</button></div></div><figcaption><p class="cap-zh"><b>印刷快了，验证慢了两百年</b>　左边是印刷机 press，中间一摞高得多的 printed，右边只剩薄薄一叠 validated，上方一个红色对勾。作者借此对比：产出成本骤降之后，验证与确认才是真正拖时间的环节。</p><p class="cap-en">原文图注：Printing press beside a tall stack of printed books and a short stack of validated ones</p><details class="howto" open><summary>这张图怎么看（3 条）</summary><ol><li>机器下方标 “press”，中间那摞明显更高的书标 “printed”，代表产量。</li><li>右侧矮得多的一摞标 “validated”，配红色对勾，代表真正确认可用的部分。</li><li>图注前半句说 “Books got cheap”，后半句说验证多花了两百年。</li></ol><p class="takeaway">一句话：生产成本降下来之后，验证成本就会浮出水面。</p></details></figcaption></figure>
+<div class="row" data-rid="slop-b4"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="slop-b4-0">For product teams, validation means more than the tests passing:</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="slop-b4-0">对产品团队来说，验证远不止测试通过：</span></p></div></div>
+<figure class="row wide fig" id="fig4" data-cap="四层验证：从测试到写清规格"><div class="fig-media"><img class="still" src="media/fig04.png" loading="lazy" decoding="async" alt="Table of four verification layers from automated rejection to a spec written down first"><div class="fig-bar"><button data-act="zoom">放大</button></div></div><figcaption><p class="cap-zh"><b>四层验证：从测试到写清规格</b>　两列表格 Layer 与 What it looks like，列出自动拒绝、安全暴露、真实信号、先写规格四层。作者的意思是：要让 agent 提速，得先把“怎么算对”做成机器能执行的分层检查。</p><p class="cap-en">原文图注：Table of four verification layers from automated rejection to a spec written down first</p><details class="howto" open><summary>这张图怎么看（3 条）</summary><ol><li>首行 “Automated rejection” 对应 Tests、evals、type systems 这些自动门。</li><li>第二行 “Safe exposure” 是 preview 环境、feature flag、kill switch。</li><li>末行要求先写清 “What good means”，括号说团队最常跳过这一步。</li></ol><p class="takeaway">一句话：验证要分层建，最容易被跳过的是先把“好”写清楚。</p></details></figcaption></figure>
+<div class="row" data-rid="slop-b6"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="slop-b6-0">Many of the "AI just produces slop" complaints I hear are from orgs who don't have a spec for what "good" is, so there's nothing to check the result against and the model guesses.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="slop-b6-0">我听到的很多“AI 只会产出垃圾”的抱怨，都来自那些从没写清“好”是什么规格的组织：结果没有东西可以对，模型只能猜。</span></p></div></div>
+<div class="row" data-rid="slop-b7"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="slop-b7-0">If an agent wrote fifty reasonable-looking features for you, how many of those would you be able to ship to production this Friday and say "this is my product, I stand by it"?</span> <span class="s" data-k="slop-b7-1">Not fifty.</span> <span class="s" data-k="slop-b7-2">That's your real velocity.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="slop-b7-0">如果一个智能体给你写了五十个看起来合理的功能，这周五你能把其中几个上线，并且说“这是我的产品，我为它负责”？</span><span class="s" data-k="slop-b7-1">不是五十个。</span><span class="s" data-k="slop-b7-2">那才是你真实的速度。</span></p></div></div>
+</div>
+</section>
+<section class="sec" id="s-ladder">
+<div class="sec-head"><span class="sec-num">04</span><h2><span class="h-en">The ladder: 2x, 5x, 10x, 100x</span><span class="h-zh">阶梯：2 倍、5 倍、10 倍、100 倍</span></h2></div><div class="gist"><span class="gist-label">本节要点</span><p>2 倍是更快的打字，5 倍要改流程，10 倍要改建检查，100 倍要换计划。每加一个零，瓶颈就换一个位置——所以野心是找瓶颈的习惯，不是许愿。</p></div>
+<div class="reader-body">
+<div class="row" data-rid="ladder-b0"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="ladder-b0-0">When I get asked how to be more ambitious, I ask the person to choose a multiplier.</span> <span class="s" data-k="ladder-b0-1">Not as a productivity statement, but as a question: if this was 2x, 5x, 10x or 100x cheaper to make, what would I do?</span> <span class="s" data-k="ladder-b0-2">What is helpful about using multipliers is that they break at different points.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="ladder-b0-0">每当有人问我怎么才更有野心，我都会请对方先选一个倍数。</span><span class="s" data-k="ladder-b0-1">这不是一句生产力宣言，而是一个提问：如果做它的成本只有原来的 1/2、1/5、1/10、1/100，我会做什么？</span><span class="s" data-k="ladder-b0-2">用倍数的好处在于：它们会在不同的地方断掉。</span></p></div></div>
+<figure class="row wide fig" id="fig5" data-cap="每一档倍数，撞不同的墙"><div class="fig-media"><img class="still" src="media/fig05.png" loading="lazy" decoding="async" alt="Ladder showing 2x tools, 5x process, 10x verification and 100x decisions"><div class="fig-bar"><button data-act="zoom">放大</button></div></div><figcaption><p class="cap-zh"><b>每一档倍数，撞不同的墙</b>　阶梯从下往上标 2x、5x、10x、100x，右侧 “what breaks” 依次写着 tools、process、verification、decisions，10x 那一级用红字标出。作者用它说明：每加一个零，瓶颈就换一个位置。</p><p class="cap-en">原文图注：Ladder showing 2x tools, 5x process, 10x verification and 100x decisions</p><details class="howto" open><summary>这张图怎么看（3 条）</summary><ol><li>最底层 “2x” 对应 “tools”：只换工具，做的事和以前一样。</li><li>往上 “5x” 对 “process”、“100x” 对 “decisions”，越往上越不是工具问题。</li><li>10x 一行的 “verification” 被标红，是全文重点：多数团队第一次卡在这里。</li></ol><p class="takeaway">一句话：倍数每加一档，瓶颈就从工具挪到流程、验证和判断。</p></details></figcaption></figure>
+<div class="row" data-rid="ladder-b2"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="ladder-b2-0">You can't get to 5x if you just double down on the 2x approach.</span> <span class="s" data-k="ladder-b2-1">You have to change something.</span> <span class="s" data-k="ladder-b2-2">What that something is is a sign of where the bottleneck actually is.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="ladder-b2-0">你没法只在 2 倍的做法上加倍下注就到达 5 倍。</span><span class="s" data-k="ladder-b2-1">你必须改变点什么。</span><span class="s" data-k="ladder-b2-2">而改变的那个东西是什么，正指示了瓶颈真正在哪。</span></p></div></div>
+<figure class="row wide fig" id="fig6" data-cap="四档倍数各自要改什么"><div class="fig-media"><img class="still" src="media/fig06.png" loading="lazy" decoding="async" alt="Table mapping each multiplier to what changes, where the bottleneck moves and the question to ask"><div class="fig-bar"><button data-act="zoom">放大</button></div></div><figcaption><p class="cap-zh"><b>四档倍数各自要改什么</b>　表格把 2x、5x、10x、100x 拆成“真正在做什么、要改什么、瓶颈移到哪、该问什么”。作者的关键判断是：倍数越高，要改的东西越靠人这一侧，从工具一路改到决策与品味。</p><p class="cap-en">原文图注：Table mapping each multiplier to what changes, where the bottleneck moves and the question to ask</p><details class="howto" open><summary>这张图怎么看（3 条）</summary><ol><li>2x 行要改的是 “Your tools”，问题栏写 “What can I delegate?”。</li><li>10x 行改成 “Your verification”，瓶颈从 coordinating 移到 checking。</li><li>100x 行要改 “Your decisions”，瓶颈落到 “judgment and taste”。</li></ol><p class="takeaway">一句话：倍数越高，要改的越不是工具，而是验证和决策方式。</p></details></figcaption></figure>
+<div class="row" data-rid="ladder-b4"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="ladder-b4-0">The bottleneck column is really a plot of the next few years of software.</span> <span class="s" data-k="ladder-b4-1">Two rows line up with Felix's framing: 2x (doing the same thing faster) is his Speed, and 100x (asking different questions) is close to his Range.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="ladder-b4-0">“瓶颈”那一列，其实就是未来几年软件业的剧情走向。</span><span class="s" data-k="ladder-b4-1">其中有两行正好对上 Felix 的框架：2 倍（把同样的事做得更快）是他的 Speed，100 倍（问不同的问题）接近他的 Range。</span></p></div></div>
+<div class="row" data-rid="ladder-b5"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="ladder-b5-0">Every zero is a new bottleneck to go hunt.</span> <span class="s" data-k="ladder-b5-1">Ambition is the habit of finding the bottleneck.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="ladder-b5-0">每一个零，都是一道要去追猎的新瓶颈。</span><span class="s" data-k="ladder-b5-1">野心，就是找瓶颈的习惯。</span></p></div></div>
+<div class="row" data-rid="ladder-b6"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="ladder-b6-0">A few takeaways from the table above:</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="ladder-b6-0">从上面这张表里可以带走几点：</span></p></div></div>
+<div class="row" data-rid="ladder-b7"><div class="cell en" lang="en"><ul class='para'><li><span class="s" data-k="ladder-b7-0-0">Most people I talk to are at 2x but they think they're at 10x.</span> <span class="s" data-k="ladder-b7-0-1">I don't mean this as a criticism. 2x is real and important, and that's where everyone starts.</span> <span class="s" data-k="ladder-b7-0-2">But if a team is at 2x but thinks they're at 10x, they'll never build the verification needed to be at 10x, then conclude that AI just produces slop.</span></li><li><span class="s" data-k="ladder-b7-1-0">Start with the hardest version you can check.</span> <span class="s" data-k="ladder-b7-1-1">You can skip rungs, but you can't skip the checks.</span> <span class="s" data-k="ladder-b7-1-2">A team that jumps straight to twenty experiments but doesn't have a way to coordinate them will get eaten alive by coordination problems.</span> <span class="s" data-k="ladder-b7-1-3">A team that tries 10x but doesn't have automated validation will get eaten alive by review problems.</span></li><li><span class="s" data-k="ladder-b7-2-0">The top two rows are the product world. 2x and 5x are just a faster pair of hands.</span> <span class="s" data-k="ladder-b7-2-1">At 10x, the plan changes.</span> <span class="s" data-k="ladder-b7-2-2">At 100x, the company changes.</span> <span class="s" data-k="ladder-b7-2-3">It's a product problem, not an engineering problem.</span></li></ul></div><div class="cell zh"><ul class='para'><li><span class="s" data-k="ladder-b7-0-0">跟我聊过的人里，大多数其实停在 2 倍这一档，却以为自己已经在 10 倍。</span><span class="s" data-k="ladder-b7-0-1">我不是在批评。2 倍是真实的、重要的，每个人都是从那里开始的。</span><span class="s" data-k="ladder-b7-0-2">但一个团队如果实际在 2 倍、却以为自己在 10 倍，它就绝不会去建 10 倍所需的验证，最后只会得出结论：AI 只会产出垃圾。</span></li><li><span class="s" data-k="ladder-b7-1-0">从你能检查的最难版本开始。</span><span class="s" data-k="ladder-b7-1-1">台阶可以跳，检查不能跳。</span><span class="s" data-k="ladder-b7-1-2">一个直接跳到二十次实验、却没有办法把实验协调起来的团队，会被协调问题生吞活剥。</span><span class="s" data-k="ladder-b7-1-3">一个要冲 10 倍、却没有自动验证的团队，会被评审问题生吞活剥。</span></li><li><span class="s" data-k="ladder-b7-2-0">最上面两行属于产品世界：2 倍和 5 倍只是给你换了一双更快的手。</span><span class="s" data-k="ladder-b7-2-1">到 10 倍，计划要变。</span><span class="s" data-k="ladder-b7-2-2">到 100 倍，公司要变。</span><span class="s" data-k="ladder-b7-2-3">这是产品问题，不是工程问题。</span></li></ul></div></div>
+</div>
+</section>
+<section class="sec" id="s-why">
+<div class="sec-head"><span class="sec-num">05</span><h2><span class="h-en">Why not tomorrow?</span><span class="h-zh">为什么不是明天？</span></h2></div><div class="gist"><span class="gist-label">本节要点</span><p>人们口中的「有野心」，往往只是给一个数字打了个折：30 天代替 90 天，听着大胆，其实还是按人手打字的速度算的。把估算除以 30，再问「要怎样才能在那天做到」，真正的障碍会立刻现形。</p></div>
+<div class="reader-body">
+<div class="row" data-rid="why-b0"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="why-b0-0">When people talk about ambitious things, it usually translates to a "respectable" discount.</span> <span class="s" data-k="why-b0-1">"With AI, we can build this in 30 days instead of 90." Everyone nods.</span> <span class="s" data-k="why-b0-2">It sounds ambitious, but it's usually a 3x efficiency gain on a human-typing approach, and nobody questions why it can't be done in three days.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="why-b0-0">人们口中的「有野心」，往往只是一个「体面」的折扣。</span><span class="s" data-k="why-b0-1">「有了 AI，我们 30 天就能做完，不用 90 天。」所有人点头。</span><span class="s" data-k="why-b0-2">听着很有野心，但那多半只是在「人打字」的做法上拿到 3 倍效率；没人追问：为什么不能三天做完。</span></p></div></div>
+<div class="row" data-rid="why-b1"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="why-b1-0">Estimates are a recollection of the past.</span> <span class="s" data-k="why-b1-1">Everything you've ever heard about "how long something takes" is a series of stories based on how many sprints it took to do the same thing before, which were based on how long it takes a human to type.</span> <span class="s" data-k="why-b1-2">But if implementation costs go down, your estimates don't update automatically; they just get discounted.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="why-b1-0">估算，其实是对过去的回忆。</span><span class="s" data-k="why-b1-1">你听过的所有「这事要多久」，都是一串基于旧事的故事：以前做同样的事花几个冲刺，而那几个冲刺又基于人手打字要多久。</span><span class="s" data-k="why-b1-2">但实现成本降下来之后，你的估算不会自动更新，它只是被打了个折。</span></p></div></div>
+<div class="row" data-rid="why-b2"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="why-b2-0">Here's an exercise you can use on any individual estimate.</span> <span class="s" data-k="why-b2-1">Take the estimate and divide by 30: three months becomes three days, three weeks becomes tomorrow.</span> <span class="s" data-k="why-b2-2">Don't commit to this estimate, instead ask yourself "what would it take to make this happen by (date)?" Write down all the answers, and notice that they fall into three categories:</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="why-b2-0">这里有个练习，可以用在任何一个估算上。</span><span class="s" data-k="why-b2-1">把这个估算除以 30：三个月变成三天，三周变成明天。</span><span class="s" data-k="why-b2-2">不要把它当成承诺，而是问自己「要怎样才能在那个日期之前做到？」把所有答案写下来，你会发现它们分成三类：</span></p></div></div>
+<figure class="row wide fig" id="fig7" data-cap="把“限制”分成三堆"><div class="fig-media"><img class="still" src="media/fig07.png" loading="lazy" decoding="async" alt="Table sorting constraints into real, inherited and verification piles"><div class="fig-bar"><button data-act="zoom">放大</button></div></div><figcaption><p class="cap-zh"><b>把“限制”分成三堆</b>　三列表格 Pile、Sounds like、What to do with it，把限制分成真实约束、继承约束、验证约束。建议很具体：真实约束立刻并行开工，继承约束逐条质询，验证约束才是该投资的真天花板。</p><p class="cap-en">原文图注：Table sorting constraints into real, inherited and verification piles</p><details class="howto" open><summary>这张图怎么看（3 条）</summary><ol><li>“Real constraints” 举 “Legal has to review it.”，结论是今天就并行开工。</li><li>“Inherited constraints” 举 “design review first”，要逐条质询。</li><li>第三行 “Verification constraints” 的处理栏是 “Invest here.”，后面还有一句：这是你能跑多快的真正天花板。</li></ol><p class="takeaway">一句话：多数所谓限制是继承来的，真正该投资的是验证能力。</p></details></figcaption></figure>
+<div class="row" data-rid="why-b4"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="why-b4-0">Let's take a very boring example: adding SSO to support enterprise customers.</span> <span class="s" data-k="why-b4-1">The project is scoped for a quarter.</span> <span class="s" data-k="why-b4-2">Divided by 30, it's clear that the development portion isn't the constraint - an agent can have a working integration with a test IdP in a day.</span> <span class="s" data-k="why-b4-3">The real constraints are security review and coordination with your enterprise customers' IT admins.</span> <span class="s" data-k="why-b4-4">You can start on those today.</span> <span class="s" data-k="why-b4-5">The assumed constraint is a two-round design doc process, designed for a feature you couldn't <span class='term' data-term='prototype'>prototype</span>.</span> <span class="s" data-k="why-b4-6">The missing verification is automated tests against real IdP sandboxes.</span> <span class="s" data-k="why-b4-7">It might take two weeks instead of three days, but it definitely isn't a quarter, and now you know why.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="why-b4-0">举个最无聊的例子：为了服务企业客户，加 SSO 单点登录。</span><span class="s" data-k="why-b4-1">这个项目排了一个季度。</span><span class="s" data-k="why-b4-2">除以 30 之后就很清楚：开发部分根本不是约束——智能体用一天就能做出一个能跑通测试 IdP 的集成。</span><span class="s" data-k="why-b4-3">真正的约束是安全评审，以及和企业客户的 IT 管理员协调。</span><span class="s" data-k="why-b4-4">这两件事今天就能开始。</span><span class="s" data-k="why-b4-5">被误当成约束的，是那个两轮设计文档流程；它是为一个你当时没法做<span class='term' data-term='prototype'>原型</span>的功能设计的。</span><span class="s" data-k="why-b4-6">缺失的验证，是针对真实 IdP 沙箱的自动化测试。</span><span class="s" data-k="why-b4-7">最后可能要两周，而不是三天；但它绝不是一季度，而且现在你知道为什么了。</span></p></div></div>
+<div class="row" data-rid="why-b5"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="why-b5-0"><a class='lnk' href='https://www.esbnyc.com/about/history' target='_blank' rel='noopener' data-link='L7'>The Empire State Building</a> took about thirteen months to build.</span> <span class="s" data-k="why-b5-1">In fact, the steel framework went up several floors a week.</span> <span class="s" data-k="why-b5-2">That wasn't because of some super-human engineering feat; it was because the entire project was designed for speed.</span> <span class="s" data-k="why-b5-3">Materials were carefully timed to arrive on-site when they were needed.</span> <span class="s" data-k="why-b5-4">Components were pre-cut and designed for a fast assembly.</span> <span class="s" data-k="why-b5-5">Work was coordinated so that workers weren't waiting on each other.</span> <span class="s" data-k="why-b5-6">Speed was a property of the plan, not of the people.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="why-b5-0"><a class='lnk' href='https://www.esbnyc.com/about/history' target='_blank' rel='noopener' data-link='L7'>帝国大厦</a>盖起来大概用了十三个月。</span><span class="s" data-k="why-b5-1">事实上，它的钢结构一周就能起好几层。</span><span class="s" data-k="why-b5-2">这不是靠某些超人级的工程壮举，而是整个项目就是按速度来设计的。</span><span class="s" data-k="why-b5-3">材料经过精心排期，刚好在需要的时候到工地。</span><span class="s" data-k="why-b5-4">构件预先切割好，是按快速装配来设计的。</span><span class="s" data-k="why-b5-5">工序经过协调，工人之间不会互相等。</span><span class="s" data-k="why-b5-6">速度是计划自带的属性，不是人自带的。</span></p></div></div>
+<figure class="row wide fig" id="fig8" data-cap="帝国大厦：材料按需到场"><div class="fig-media"><img class="still" src="media/fig08.png" loading="lazy" decoding="async" alt="Steel truck delivering on schedule to a skyscraper rising several floors a week"><div class="fig-bar"><button data-act="zoom">放大</button></div></div><figcaption><p class="cap-zh"><b>帝国大厦：材料按需到场</b>　卡车旁标着 “steel on schedule”，楼体右侧写 “several floors a week”。图注说帝国大厦只用了大约十三个月，因为材料在需要时刚好到场。作者用这个例子说明：速度快来自节拍对齐。</p><p class="cap-en">原文图注：Steel truck delivering on schedule to a skyscraper rising several floors a week</p><details class="howto" open><summary>这张图怎么看（3 条）</summary><ol><li>左下卡车上方红字 “steel on schedule”，强调钢材按计划到场。</li><li>楼体右上方灰字 “several floors a week”，是这座楼的施工节拍。</li><li>图注说 “took about thirteen months”，材料在需要时到场。</li></ol><p class="takeaway">一句话：提速的关键是让供给对上节拍，而不是铺开更多活。</p></details></figcaption></figure>
+<div class="row" data-rid="why-b7"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="why-b7-0">A few caveats.</span> <span class="s" data-k="why-b7-1">First, don't see this as a commitment; it's an experiment.</span> <span class="s" data-k="why-b7-2">Try the "tomorrow" version under the radar.</span> <span class="s" data-k="why-b7-3">At minimum, it will show you where the three weeks of work was.</span> <span class="s" data-k="why-b7-4">It's better than you can hope for with most estimates.</span> <span class="s" data-k="why-b7-5">Second, remember that speed matters because of what it means.</span> <span class="s" data-k="why-b7-6">If you can ship in a day instead of a month, you'll have a month of real users, not a month of speculating.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="why-b7-0">几点提醒。</span><span class="s" data-k="why-b7-1">第一，别把它当成承诺，它是一次实验。</span><span class="s" data-k="why-b7-2">偷偷试一下「明天版」。</span><span class="s" data-k="why-b7-3">至少，它会让你看到那三周的工作原来藏在哪儿。</span><span class="s" data-k="why-b7-4">对大多数估算来说，这已经比你能指望的更好。</span><span class="s" data-k="why-b7-5">第二，别忘了速度之所以重要，是因为它意味着什么。</span><span class="s" data-k="why-b7-6">如果一天就能上线，而不是花一个月，你就多出一个月和真实用户在一起，而不是多出一个月空想。</span></p></div></div>
+<div class="row" data-rid="why-b8"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="why-b8-0">Speed isn't the point.</span> <span class="s" data-k="why-b8-1">It gets you evidence sooner, so you can decide sooner what to keep and what to kill.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="why-b8-0">速度不是重点。</span><span class="s" data-k="why-b8-1">它让你更早拿到证据，于是你能更早决定留什么、砍什么。</span></p></div></div>
+</div>
+</section>
+<section class="sec" id="s-backlog">
+<div class="sec-head"><span class="sec-num">06</span><h2><span class="h-en">Product ambition 1: Clear out your agreed-upon backlog</span><span class="h-zh">产品野心之一：把已达成共识的待办清单清空</span></h2></div><div class="gist"><span class="gist-label">本节要点</span><p>待办清单是一份「已经决定要做、然后没做」的名单。既然产能变了，就该问：清空前五十项需要什么？堵在那里的从来不是写代码。</p></div>
+<div class="reader-body">
+<div class="row" data-rid="backlog-b0"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="backlog-b0-0">All product teams have a <span class='term' data-term='backlog'>backlog</span>.</span> <span class="s" data-k="backlog-b0-1">The backlog is a prioritized list of items that have been specified, estimated, and agreed upon.</span> <span class="s" data-k="backlog-b0-2">Your backlog is a list of things you already decided were worth doing, and then didn't.</span> <span class="s" data-k="backlog-b0-3">It was a capacity issue, and that capacity changed.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="backlog-b0-0">所有产品团队都有一份<span class='term' data-term='backlog'>待办清单</span>。</span><span class="s" data-k="backlog-b0-1">它是一份按优先级排好的清单：每一条都写清了规格、估过工时、达成过共识。</span><span class="s" data-k="backlog-b0-2">你的待办清单，就是一份「你已经认定值得做、然后没做」的清单。</span><span class="s" data-k="backlog-b0-3">这曾是产能问题，而产能已经变了。</span></p></div></div>
+<div class="row" data-rid="backlog-b1"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="backlog-b1-0">Instead of asking "which three can we do next?", the ambitious question is "what would it take to ship the top fifty items on our backlog in a month?" Once you really think about it, you'll see a lot of things that stand in the way of next month's top fifty.</span> <span class="s" data-k="backlog-b1-1">Fifty code reviews.</span> <span class="s" data-k="backlog-b1-2">Vague specifications ("improve onboarding").</span> <span class="s" data-k="backlog-b1-3">Conflicting requirements.</span> <span class="s" data-k="backlog-b1-4">Customers who can't absorb fifty changes.</span> <span class="s" data-k="backlog-b1-5">None of these are "write the code."</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="backlog-b1-0">与其问「下三个做哪个」，有野心的问题是「要怎样才能在一个月内把待办清单前五十项全部上线？」认真一想，你会发现拦在「下个月前五十项」前面的东西有很多。</span><span class="s" data-k="backlog-b1-1">五十次代码评审。</span><span class="s" data-k="backlog-b1-2">模糊的规格（「优化新用户引导」）。</span><span class="s" data-k="backlog-b1-3">互相冲突的需求。</span><span class="s" data-k="backlog-b1-4">消化不了五十个变化的客户。</span><span class="s" data-k="backlog-b1-5">这些没有一项是「把代码写出来」。</span></p></div></div>
+<figure class="row wide fig" id="fig9" data-cap="按风险与可验证性分四格"><div class="fig-media"><img class="still" src="media/fig09.png" loading="lazy" decoding="async" alt="Four-quadrant matrix of risk versus ease of verification with four response modes"><div class="fig-bar"><button data-act="zoom">放大</button></div></div><figcaption><p class="cap-zh"><b>按风险与可验证性分四格</b>　横轴是 “easy to verify” 到 “hard to verify”，纵轴是 “low risk” 到 “high risk”，四格按可批量、试放、看证据、留给人分。作者要求按这两维给待办排序。</p><p class="cap-en">原文图注：Four-quadrant matrix of risk versus ease of verification with four response modes</p><details class="howto" open><summary>这张图怎么看（3 条）</summary><ol><li>左上格 “batch it” 画了十二个小方块，易验证、低风险的事可以成批交。</li><li>右上格 “ship small, watch” 只有两个实心方块加一个虚线方块。</li><li>右下格 “your human time” 单独一个红色方块，唯一留给人亲自做。</li></ol><p class="takeaway">一句话：先按风险与可验证性分格，再决定哪些事不该占人。</p></details></figcaption></figure>
+<div class="row" data-rid="backlog-b3"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="backlog-b3-0">Try organizing your backlog by priority, but also by risk and verification.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="backlog-b3-0">试试按优先级整理待办清单，同时也按风险和「好不好验证」整理。</span></p></div></div>
+<figure class="row wide fig" id="fig10" data-cap="四格落成具体做法"><div class="fig-media"><img class="still" src="media/fig10.png" loading="lazy" decoding="async" alt="Table turning the risk and verification matrix into concrete tactics"><div class="fig-bar"><button data-act="zoom">放大</button></div></div><figcaption><p class="cap-zh"><b>四格落成具体做法</b>　与上一张矩阵同构的表格，把四格写成可执行动作：低风险又易验证的批量交 agent 加自动门禁，高风险难验证的“真产品工作”明确留给人。作者用例子说明分格不是分类游戏，而是排班表。</p><p class="cap-en">原文图注：Table turning the risk and verification matrix into concrete tactics</p><details class="howto" open><summary>这张图怎么看（3 条）</summary><ol><li>Low risk 与 Easy to verify 交叉格写 “Batch it”，例子是纸屑级小修。</li><li>Low risk、Hard to verify 格写的是 “Ship small to a subset of users, watch, keep or roll back.”：先小范围放出去，看着，再留或回滚。</li><li>高风险格点名 pricing、core UX，写 “Spend your human time here.”。</li></ol><p class="takeaway">一句话：人的时间要花在难验证又高风险的判断上，其余交给系统。</p></details></figcaption></figure>
+<div class="row" data-rid="backlog-b5"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="backlog-b5-0">So much of the backlog is the top left.</span> <span class="s" data-k="backlog-b5-1">Teams often go years without working on it because it feels too small to bring up in sprint planning.</span> <span class="s" data-k="backlog-b5-2">Many companies try to make up for it with a yearly "fixit week".</span> <span class="s" data-k="backlog-b5-3">But with agents and good verification you can make this a nightly habit.</span> <span class="s" data-k="backlog-b5-4">The point isn't to ship 50 things for the sake of it.</span> <span class="s" data-k="backlog-b5-5">It's to let good verification carry the 45 routine ones, so your judgment goes to the 5 that need it.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="backlog-b5-0">待办清单里很大一块，都落在左上角。</span><span class="s" data-k="backlog-b5-1">团队常常好几年都不碰它，因为在冲刺计划会上提出来显得太小。</span><span class="s" data-k="backlog-b5-2">很多公司想用一个年度「修修补补周」来补偿。</span><span class="s" data-k="backlog-b5-3">但有了智能体和好的验证，你可以把它变成每晚的习惯。</span><span class="s" data-k="backlog-b5-4">重点不是为凑数上线五十个东西。</span><span class="s" data-k="backlog-b5-5">而是让好的验证扛起其中四十五个常规项，把你的判断力留给真正需要它的那五个。</span></p></div></div>
+</div>
+</section>
+<section class="sec" id="s-experiment">
+<div class="sec-head"><span class="sec-num">07</span><h2><span class="h-en">Product ambition 2: Experiment 20 times, don't argue once</span><span class="h-zh">产品野心之二：做二十次实验，别争一次</span></h2></div><div class="gist"><span class="gist-label">本节要点</span><p>为选一个方案开三周会，只在「做一个版本要一个冲刺」的年代成立。建造时间短于开会时间，就别开会——把二十次实验压成一条漏斗：十个原型、全员试用、五个用户、假门测试，最后才 A/B。</p></div>
+<div class="reader-body">
+<div class="row" data-rid="experiment-b0"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="experiment-b0-0">We've all been here: a meeting to decide on a new onboarding UX, where there are three ideas under consideration.</span> <span class="s" data-k="experiment-b0-1">The designer has created two wireframes, and a senior leader has a hard belief in the third.</span> <span class="s" data-k="experiment-b0-2">Four meetings over three weeks end with a decision to ship one of the three.</span> <span class="s" data-k="experiment-b0-3">The next sprint is spent building that one, and we never find out if the other two ideas would have been better.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="experiment-b0-0">这种场面大家都经历过：开会定一套新的新用户引导，桌上有三个方案在考虑。</span><span class="s" data-k="experiment-b0-1">设计师画了两张线框图，一位高层则坚信第三个。</span><span class="s" data-k="experiment-b0-2">三周开了四次会，最后决定上线其中一个。</span><span class="s" data-k="experiment-b0-3">下一个冲刺用来做那一个，然后我们从未得知另外两个会不会更好。</span></p></div></div>
+<div class="row" data-rid="experiment-b1"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="experiment-b1-0">This model made sense when it took a sprint to build a variant.</span> <span class="s" data-k="experiment-b1-1">It makes less sense when it takes an afternoon.</span> <span class="s" data-k="experiment-b1-2">When build time < meeting time, don't have the meeting.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="experiment-b1-0">在「做一个变体要一个冲刺」的年代，这套做法是合理的。</span><span class="s" data-k="experiment-b1-1">当它只要一个下午，就不那么合理了。</span><span class="s" data-k="experiment-b1-2">当建造时间短于开会时间，就别开这个会。</span></p></div></div>
+<div class="row" data-rid="experiment-b2"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="experiment-b2-0">It's embarrassing to learn, but <a class='lnk' href='https://www.exp-platform.com/Documents/ExPThinkWeek2009Public.pdf' target='_blank' rel='noopener' data-link='L5'>Ronny Kohavi</a><sup class='tn' data-note='N3'>3</sup>, who ran personalization at Amazon and Microsoft, says that more than half of the changes Amazon tested didn't move the metrics they were trying to move.</span> <span class="s" data-k="experiment-b2-1">And these were changes that had already passed the prioritization filter.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="experiment-b2-0">说出来有点难堪：在亚马逊和微软负责个性化业务的 <a class='lnk' href='https://www.exp-platform.com/Documents/ExPThinkWeek2009Public.pdf' target='_blank' rel='noopener' data-link='L5'>Ronny Kohavi</a><sup class='tn' data-note='N3'>3</sup>说，亚马逊测过的改动里，超过一半并没有推动他们想推动的指标。</span><span class="s" data-k="experiment-b2-1">而这些改动已经通过了优先级筛选。</span></p></div></div>
+<div class="row" data-rid="experiment-b3"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="experiment-b3-0"><a class='lnk' href='https://booking.com/' target='_blank' rel='noopener' data-link='L2'>Booking.com</a> took this level of humility and embedded it in their product culture.</span> <span class="s" data-k="experiment-b3-1">As their engineers describe it, they're running over a thousand tests at any given time.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="experiment-b3-0"><a class='lnk' href='https://booking.com/' target='_blank' rel='noopener' data-link='L2'>Booking.com</a> 把这种程度的谦卑写进了产品文化。</span><span class="s" data-k="experiment-b3-1">按他们工程师的说法，任何时候都有一千多个测试在跑。</span></p></div></div>
+<div class="row" data-rid="experiment-b4"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="experiment-b4-0">But we aren't all <a class='lnk' href='https://booking.com/' target='_blank' rel='noopener' data-link='L2'>Booking.com</a>.</span> <span class="s" data-k="experiment-b4-1">In the past, this was a good enough answer.</span> <span class="s" data-k="experiment-b4-2">But now that build time is no longer the constraint, the only legitimate objection is "but you probably don't have enough traffic to run twenty different <span class='term' data-term='abtest'>A/B test</span>s".</span> <span class="s" data-k="experiment-b4-3">Which is true.</span> <span class="s" data-k="experiment-b4-4">So don't.</span> <span class="s" data-k="experiment-b4-5">But test in a funnel.</span> <span class="s" data-k="experiment-b4-6">Use a cheaper test at each stage:</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="experiment-b4-0">但我们不都是 <a class='lnk' href='https://booking.com/' target='_blank' rel='noopener' data-link='L2'>Booking.com</a>。</span><span class="s" data-k="experiment-b4-1">过去，这个回答就够了。</span><span class="s" data-k="experiment-b4-2">但现在建造时间不再是约束，唯一还站得住的反对意见是：「你大概没有足够的流量跑二十个不同的 <span class='term' data-term='abtest'>A/B 测试</span>」。</span><span class="s" data-k="experiment-b4-3">这是实话。</span><span class="s" data-k="experiment-b4-4">那就别跑。</span><span class="s" data-k="experiment-b4-5">但要在一个漏斗里测。</span><span class="s" data-k="experiment-b4-6">每个阶段用更便宜的测法：</span></p></div></div>
+<div class="row" data-rid="experiment-b5"><div class="cell en" lang="en"><ul class='para'><li><span class="s" data-k="experiment-b5-0-0">Build ten real prototypes, not wireframes.</span> <span class="s" data-k="experiment-b5-0-1">They should be real code, with a working UI, real backend interactions, running in a sandbox.</span></li><li><span class="s" data-k="experiment-b5-1-0"><span class='term' data-term='dogfooding'>Dogfood</span> all ten for a day.</span> <span class="s" data-k="experiment-b5-1-1">Chances are you'll kill five of them, and probably for reasons you wouldn't have imagined from the wireframes.</span></li><li><span class="s" data-k="experiment-b5-2-0">Run five real-user tests for each of the remaining.</span> <span class="s" data-k="experiment-b5-2-1">The classic <a class='lnk' href='https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/' target='_blank' rel='noopener' data-link='L6'>Jakob Nielsen</a> wisdom that you find most usability problems when you test five users still holds up, though he has always been more focused on the cheap iterations than the number five.</span></li><li><span class="s" data-k="experiment-b5-3-0">Test the final two or three with a <span class='term' data-term='fakedoor'>fake-door</span> or small cohort test and track early metrics.</span></li><li><span class="s" data-k="experiment-b5-4-0">A/B test the final one against the current version, with the traffic you have.</span></li></ul></div><div class="cell zh"><ul class='para'><li><span class="s" data-k="experiment-b5-0-0">做十个真原型，不是线框图。</span><span class="s" data-k="experiment-b5-0-1">它们要是真代码：有能用的界面、真实的后端交互，跑在沙箱里。</span></li><li><span class="s" data-k="experiment-b5-1-0">十个全都<span class='term' data-term='dogfooding'>内部试用</span>一天。</span><span class="s" data-k="experiment-b5-1-1">你多半会砍掉五个，而且理由大概是你从线框图里想不到的。</span></li><li><span class="s" data-k="experiment-b5-2-0">对剩下的每个跑五个真实用户测试。</span><span class="s" data-k="experiment-b5-2-1"><a class='lnk' href='https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/' target='_blank' rel='noopener' data-link='L6'>Jakob Nielsen</a> 那条经典经验——测五个用户就能发现大部分可用性问题——依然站得住；不过他一直是更看重「便宜地多迭代」，而不是「五」这个数字。</span></li><li><span class="s" data-k="experiment-b5-3-0">最后两三个用<span class='term' data-term='fakedoor'>假门测试</span>或小范围人群测试，并跟踪早期指标。</span></li><li><span class="s" data-k="experiment-b5-4-0">最后把这一个和现版本做 A/B 测试，用你手头有的流量。</span></li></ul></div></div>
+<figure class="row wide fig" id="fig11" data-cap="十个点子只剩一个做 A/B"><div class="fig-media"><img class="still" src="media/fig11.png" loading="lazy" decoding="async" alt="Funnel from ten built to five dogfooded to two or three in a cohort to one A/B test"><div class="fig-bar"><button data-act="zoom">放大</button></div></div><figcaption><p class="cap-zh"><b>十个点子只剩一个做 A/B</b>　漏斗从上到下是 10 built、5 after dogfooding、2-3 to a small cohort、1 to A/B test。作者想说明：多数想法应在内部试用和小样本测试里被砍掉，越早砍越省，而不是全做到上线再比。</p><p class="cap-en">原文图注：Funnel from ten built to five dogfooded to two or three in a cohort to one A/B test</p><details class="howto" open><summary>这张图怎么看（3 条）</summary><ol><li>顶层 “10 built” 十个方块，代表全量想法。</li><li>第二层 “5 after dogfooding” 剩五个，内部试用已经砍掉一半。</li><li>最底层 “1 to A/B test” 只剩一个红方块，图注说多数想法在上半段被砍。</li></ol><p class="takeaway">一句话：漏斗的价值在上半段：越早砍，越省验证和决策成本。</p></details></figcaption></figure>
+<div class="row" data-rid="experiment-b7"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="experiment-b7-0">Most ideas get cut at the top, in the dogfooding and five-user-test<sup class='tn' data-note='N4'>4</sup> stage.</span> <span class="s" data-k="experiment-b7-1">You're not a spec-writer anymore.</span> <span class="s" data-k="experiment-b7-2">You're designing the test funnel, setting the thresholds and success criteria.</span> <span class="s" data-k="experiment-b7-3">The prototype is your spec.</span> <span class="s" data-k="experiment-b7-4">The learning log becomes your PRD.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="experiment-b7-0">大多数想法都在漏斗上半段就被砍掉了：内部试用和五个用户测试<sup class='tn' data-note='N4'>4</sup>这两步。</span><span class="s" data-k="experiment-b7-1">你不再是写规格的人。</span><span class="s" data-k="experiment-b7-2">你是在设计测试漏斗，设定阈值和成功标准。</span><span class="s" data-k="experiment-b7-3">原型就是你的规格。</span><span class="s" data-k="experiment-b7-4">学习日志变成你的产品需求文档。</span></p></div></div>
+</div>
+</section>
+<section class="sec" id="s-unknown">
+<div class="sec-head"><span class="sec-num">08</span><h2><span class="h-en">Product ambition 3: Build what you don't know</span><span class="h-zh">产品野心之三：去做你不知道答案的东西</span></h2></div><div class="gist"><span class="gist-label">本节要点</span><p>过去「搞清楚」和「下决心」一样贵，所以我们靠类比和辩论做决定。现在「搞清楚」几乎不要钱；但另一半同样成立：建得便宜，不意味着维护得便宜。</p></div>
+<div class="reader-body">
+<div class="row" data-rid="unknown-b0"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="unknown-b0-0">Product orgs often have a list of possible features they might do in the future.</span> <span class="s" data-k="unknown-b0-1">Should we have a public API?</span> <span class="s" data-k="unknown-b0-2">Should we build a mobile app?</span> <span class="s" data-k="unknown-b0-3">Three of our competitors have done a Slack integration, so should we?</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="unknown-b0-0">产品组织往往有一张单子，列着未来可能做的功能。</span><span class="s" data-k="unknown-b0-1">我们要不要开放公共 API？</span><span class="s" data-k="unknown-b0-2">要不要做一个移动 App？</span><span class="s" data-k="unknown-b0-3">三个竞争对手都做了 Slack 集成，那我们是不是也该做？</span></p></div></div>
+<div class="row" data-rid="unknown-b1"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="unknown-b1-0">It sits in the planning docs for months or years.</span> <span class="s" data-k="unknown-b1-1">In the past, the cost of discovery was nearly equal to the cost of commitment.</span> <span class="s" data-k="unknown-b1-2">So we made decisions by arguing and analogizing.</span> <span class="s" data-k="unknown-b1-3">"Competitor X has this, so we should do this too." Analogy, not data.</span> <span class="s" data-k="unknown-b1-4">They're going all-in for their users.</span> <span class="s" data-k="unknown-b1-5">But now, the cost of discovery is almost zero.</span> <span class="s" data-k="unknown-b1-6">Just build a decent guess, flag it, show it to the users who asked for it, and you know a week later.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="unknown-b1-0">它就在规划文档里躺几个月，甚至几年。</span><span class="s" data-k="unknown-b1-1">过去，「搞清楚」的成本和「下决心做」的成本差不多。</span><span class="s" data-k="unknown-b1-2">所以我们靠辩论和类比来做决定。</span><span class="s" data-k="unknown-b1-3">「对手 X 有，所以我们也该有。」这是类比，不是数据。</span><span class="s" data-k="unknown-b1-4">他们在为用户全力以赴。</span><span class="s" data-k="unknown-b1-5">但现在，「搞清楚」的成本几乎是零。</span><span class="s" data-k="unknown-b1-6">只要做一个像样的猜测、打上标记、拿给提出需求的用户看，一周后你就知道了。</span></p></div></div>
+<div class="row" data-rid="unknown-b2"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="unknown-b2-0">Being cheap to build means being cheap to know.</span> <span class="s" data-k="unknown-b2-1">Now, for the real counter and counter-counter-argument: being cheap to build does not mean being cheap to maintain.</span> <span class="s" data-k="unknown-b2-2">Every feature you build, you're also adding support ticket volume, documentation, edge cases, security exposure, and one more thing that your users are going to ignore.</span> <span class="s" data-k="unknown-b2-3">It's rare for a product to be expensive to build, but it's common for a product to be expensive to maintain.</span> <span class="s" data-k="unknown-b2-4">That means that any organization that builds everything that's cheap to build is quickly going to be left with a bunch of features, a bunch of confusion, and a bunch of incomprehensible product.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="unknown-b2-0">建得便宜，就意味着知道得便宜。</span><span class="s" data-k="unknown-b2-1">现在说真正的反驳，以及对这个反驳的反驳：建得便宜，不代表维护得便宜。</span><span class="s" data-k="unknown-b2-2">你每建一个功能，同时也增加了客服工单量、文档、边界情况、安全暴露面，以及又多了一个用户会忽略的东西。</span><span class="s" data-k="unknown-b2-3">很少有产品是「建起来贵」，但「维护起来贵」的产品很常见。</span><span class="s" data-k="unknown-b2-4">这意味着，任何「凡是建得便宜就都建」的组织，很快就会剩下一堆功能、一堆困惑，和一个没人看得懂的产品。</span></p></div></div>
+<div class="row" data-rid="unknown-b3"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="unknown-b3-0">Code is cheap.</span> <span class="s" data-k="unknown-b3-1">Promises aren't.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="unknown-b3-0">代码很便宜。</span><span class="s" data-k="unknown-b3-1">承诺不是。</span></p></div></div>
+<div class="row" data-rid="unknown-b4"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="unknown-b4-0">Here's a path forward that explicitly distinguishes between build for learning and build for maintaining:</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="unknown-b4-0">下面这条路，明确区分了「为了学习而建」和「为了维护而建」：</span></p></div></div>
+<div class="row" data-rid="unknown-b5"><div class="cell en" lang="en"><ul class='para'><li><span class="s" data-k="unknown-b5-0-0">Put your metrics upfront: "If 15% of requesters are actively using this weekly after 30 days, we'll keep it." Document the metric.</span> <span class="s" data-k="unknown-b5-0-1">Date it.</span> <span class="s" data-k="unknown-b5-0-2">Before you launch.</span></li><li><span class="s" data-k="unknown-b5-1-0">Put a kill date on it: "If we don't keep it by [date], it gets killed." And by default, it gets killed.</span> <span class="s" data-k="unknown-b5-1-1">If you've planned for it, killing is cheap too.</span></li><li><span class="s" data-k="unknown-b5-2-0">Minimize blast radius: Mark it, put it in a cohort, label it "experimental," make it explicit.</span></li><li><span class="s" data-k="unknown-b5-3-0">Celebrate the kill: Teller's lab at X is famous for incentivizing people to kill their own ideas early, rather than the norm across companies of quietly frowning on it.</span> <span class="s" data-k="unknown-b5-3-1">If killing is a career-impacting activity, nobody is going to really run an experiment.</span></li></ul></div><div class="cell zh"><ul class='para'><li><span class="s" data-k="unknown-b5-0-0">把指标写在前面：「如果三十天后，提出需求的用户里有 15% 每周都在用它，我们就保留。」把这个指标写进文档。</span><span class="s" data-k="unknown-b5-0-1">写上日期。</span><span class="s" data-k="unknown-b5-0-2">在上线之前。</span></li><li><span class="s" data-k="unknown-b5-1-0">给它一个死亡日期：「如果到某日期我们还没决定保留，它就下掉。」默认结果是下掉。</span><span class="s" data-k="unknown-b5-1-1">如果你提前计划好了，下掉也很便宜。</span></li><li><span class="s" data-k="unknown-b5-2-0">把爆炸半径压到最小：打上标记、放进一个小人群、标明「实验性」，明说。</span></li><li><span class="s" data-k="unknown-b5-3-0">为「砍掉」庆祝：X 的 Teller 实验室以奖励人们早早砍掉自己的想法而出名，而不是行业常态那样暗暗不赞成。</span><span class="s" data-k="unknown-b5-3-1">如果砍掉会伤到职业前途，就没人会真去做实验。</span></li></ul></div></div>
+</div>
+</section>
+<section class="sec" id="s-next">
+<div class="sec-head"><span class="sec-num">09</span><h2><span class="h-en">Product ambition 4: The next product, the next business</span><span class="h-zh">产品野心之四：下一个产品，下一个生意</span></h2></div><div class="gist"><span class="gist-label">本节要点</span><p>1985 年，Grove 用一个问题把 Intel 从内存芯片里捞出来：「如果董事会换了个新 CEO，他会做什么？」100 倍的问题是同一个：今天有一支小团队带着 AI 从零起步，会做出什么，把现在的你赶出城？</p></div>
+<div class="reader-body">
+<div class="row" data-rid="next-b0"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="next-b0-0">In 1985, <a class='lnk' href='https://www.npr.org/2012/04/06/150057676/intel-legends-moore-and-grove-making-it-last' target='_blank' rel='noopener' data-link='L8'>Intel</a><sup class='tn' data-note='N5'>5</sup> was in a deep hole.</span> <span class="s" data-k="next-b0-1">Their core business – the memory chip market they'd started in – was becoming a commodity, an unprofitable death spiral.</span> <span class="s" data-k="next-b0-2">So Andy Grove asked Gordon Moore the question that is now management legend: if we got fired, and the board hired a new CEO, what would they do?</span> <span class="s" data-k="next-b0-3">Moore answered instantly: they'd get out of the memory business.</span> <span class="s" data-k="next-b0-4">Grove then said basically, "why don't we just get up from our desks, walk out of the room, come back in, and do that?"</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="next-b0-0">1985 年，<a class='lnk' href='https://www.npr.org/2012/04/06/150057676/intel-legends-moore-and-grove-making-it-last' target='_blank' rel='noopener' data-link='L8'>Intel</a><sup class='tn' data-note='N5'>5</sup> 陷在一个深坑里。</span><span class="s" data-k="next-b0-1">它的核心业务——它起家的内存芯片市场——正在沦为大宗商品，一个不赚钱的死亡螺旋。</span><span class="s" data-k="next-b0-2">于是 Andy Grove 问了 Gordon Moore 一个如今已成管理传奇的问题：如果我们被解雇，董事会请来一位新 CEO，他会做什么？</span><span class="s" data-k="next-b0-3">Moore 立刻回答：他会退出内存业务。</span><span class="s" data-k="next-b0-4">Grove 大意是说：「那我们为什么不干脆就从桌子前站起来，走出房间，再走回来，然后就这么干？」</span></p></div></div>
+<div class="row" data-rid="next-b1"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="next-b1-0">And that's how Intel became a microprocessor business.</span> <span class="s" data-k="next-b1-1">That's the 100x question: what would a new team in your market build?</span> <span class="s" data-k="next-b1-2">Not another feature – but a new product if you started today?</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="next-b1-0">Intel 就是这样变成微处理器公司的。</span><span class="s" data-k="next-b1-1">这就是那个 100 倍的问题：在你这个市场里，一支新团队会做什么？</span><span class="s" data-k="next-b1-2">不是又一个功能——而是今天从零开始，会做出什么新产品？</span></p></div></div>
+<figure class="row wide fig" id="fig12" data-cap="走出去，再走回来问一次"><div class="fig-media"><img class="still" src="media/fig12.png" loading="lazy" decoding="async" alt="A person walks out of a door and comes back in, asking what a new team would build"><div class="fig-bar"><button data-act="zoom">放大</button></div></div><figcaption><p class="cap-zh"><b>走出去，再走回来问一次</b>　一个人穿过门 “walk out”，绕一圈又从 “come back in” 回来，门上方的问句是 “what would a new team build?”。作者借这个动作提出一种自查：假装从零开始，你会砍掉什么、重建什么。</p><p class="cap-en">原文图注：A person walks out of a door and comes back in, asking what a new team would build</p><details class="howto" open><summary>这张图怎么看（3 条）</summary><ol><li>两条箭头分别标 “walk out” 与 “come back in”，构成一次离开再回来。</li><li>上方唯一的问题是 “what would a new team build?”，才是这张图的重点。</li><li>图注 “Walk out, come back in” 把动作和问题绑在一起。</li></ol><p class="takeaway">一句话：用“新团队会怎么建”重问一遍，才看得出哪些包袱该扔。</p></details></figcaption></figure>
+<div class="row" data-rid="next-b3"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="next-b3-0">Look at the internal tools that are secretly products (Slack started as a chat tool for a failing game studio, Basecamp as a project tool for a web design agency), and at the workarounds your customers run around you: the Monday CSV export, the Zapier automation, the intern manually porting data between your product and the other one.</span> <span class="s" data-k="next-b3-1">Every workaround is a half-assed product someone really needed.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="next-b3-0">看看那些其实是产品的内部工具（Slack 起初是一家失败游戏工作室的聊天工具，Basecamp 起初是一家网页设计公司的项目工具），再看看客户绕着你搞的替代方案：周一导出的 CSV、Zapier 自动化、实习生在你和另一个产品之间手动搬数据。</span><span class="s" data-k="next-b3-1">每一个替代方案，都是一个真有人需要的、半成品的产品。</span></p></div></div>
+<div class="row" data-rid="next-b4"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="next-b4-0">And look at the startup that'd run you out of town.</span> <span class="s" data-k="next-b4-1">Imagine you were a startup today.</span> <span class="s" data-k="next-b4-2">How'd you pitch the company that'd take you out of business?</span> <span class="s" data-k="next-b4-3">Imagine that startup had a small team, and AI agents built into the core.</span> <span class="s" data-k="next-b4-4">Now imagine what that startup's early prototype would look like.</span> <span class="s" data-k="next-b4-5">Not a strategy slide deck, but a piece of code that you prototype over a few weeks, with one or two engineers.</span> <span class="s" data-k="next-b4-6">Run that up against your product and see what you learn.</span> <span class="s" data-k="next-b4-7">If you learn that someone could build a better product, that's the single most important thing you learn this year.</span> <span class="s" data-k="next-b4-8">It's way better to learn that than to watch someone's launch.</span> <span class="s" data-k="next-b4-9">Build the company that'll replace you before someone else does.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="next-b4-0">再看看那个会把你赶出城的创业公司。</span><span class="s" data-k="next-b4-1">想象你今天是一家创业公司。</span><span class="s" data-k="next-b4-2">你会怎么推销那家能让你倒闭的公司？</span><span class="s" data-k="next-b4-3">想象那家创业公司团队很小，AI 智能体嵌在核心。</span><span class="s" data-k="next-b4-4">再想象那家创业公司早期原型会是什么样。</span><span class="s" data-k="next-b4-5">不是一份战略幻灯片，而是一段代码——一两个工程师，用几周做出原型。</span><span class="s" data-k="next-b4-6">把它和你的产品放在一起比，看看你学到什么。</span><span class="s" data-k="next-b4-7">如果你发现有人能做出更好的产品，那就是你今年学到的最重要的一件事。</span><span class="s" data-k="next-b4-8">这比看着别人发布要好得多。</span><span class="s" data-k="next-b4-9">在别人动手之前，先建出那个会取代你自己的公司。</span></p></div></div>
+<div class="row" data-rid="next-b5"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="next-b5-0">Obviously you can fool yourself here.</span> <span class="s" data-k="next-b5-1">It's still hard work to do the expensive parts: distribution, trust, sales, support, and a thousand other judgment calls on what not to build.</span> <span class="s" data-k="next-b5-2">Building was never the only hard part.</span> <span class="s" data-k="next-b5-3">Now it's a much smaller one.</span> <span class="s" data-k="next-b5-4">Now, you don't have to raise money or spin up a division to explore if a new idea is worth the expensive parts.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="next-b5-0">当然，这里很容易骗自己。</span><span class="s" data-k="next-b5-1">那些贵的部分依然是苦活：分发、信任、销售、支持，以及一千个「不做什么」的判断。</span><span class="s" data-k="next-b5-2">建造从来就不曾是唯一难的部分。</span><span class="s" data-k="next-b5-3">现在它变成了小得多的那部分。</span><span class="s" data-k="next-b5-4">现在你不需要融资、也不需要新开一个部门，就能探明一个新想法值不值得去做那些贵的部分。</span></p></div></div>
+</div>
+</section>
+<section class="sec" id="s-stops">
+<div class="sec-head"><span class="sec-num">10</span><h2><span class="h-en">What actually stops you at 10x and 100x</span><span class="h-zh">10 倍和 100 倍时，真正卡住你的是什么</span></h2></div><div class="gist"><span class="gist-label">本节要点</span><p>工程提速之后，墙挪到了验证、决策和砍掉这三件事上。缺了这一层，团队其实是在开仓库——做完、没上线、放到过期。</p></div>
+<div class="reader-body">
+<div class="row" data-rid="stops-b0"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="stops-b0-0">As building gets cheaper, the constraint moves to verifying the work, deciding what deserves to ship, and killing what doesn't.</span> <span class="s" data-k="stops-b0-1">Agents can help with all three, but people still own the judgment.</span> <span class="s" data-k="stops-b0-2">This is the factory floor we opened with.</span> <span class="s" data-k="stops-b0-3">Spin up the motor, leave the floor alone, and here's where you run into the walls.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="stops-b0-0">随着建造变便宜，约束就移到了三件事上：验证工作、决定什么值得上线、把不值得的砍掉。</span><span class="s" data-k="stops-b0-1">智能体在这三件事上都能帮上忙，但判断依然归人。</span><span class="s" data-k="stops-b0-2">这就是开头那座厂房。</span><span class="s" data-k="stops-b0-3">只开动马达、不动车间，你就会在这几个地方撞墙。</span></p></div></div>
+<figure class="row wide fig" id="fig13" data-cap="agent 修不了的五种约束"><div class="fig-media"><img class="still" src="media/fig13.png" loading="lazy" decoding="async" alt="Table of five constraints agents do not fix: customer attention, decision cadence, rest of the company, collisions, taste"><div class="fig-bar"><button data-act="zoom">放大</button></div></div><figcaption><p class="cap-zh"><b>agent 修不了的五种约束</b>　三列表格列 Constraint、Why agents don't fix it、What to do about it，五行是客户注意力、决策节奏、公司其他部门、并行冲突和品味。作者在说：工程提速后，瓶颈会整块搬到组织与判断上。</p><p class="cap-en">原文图注：Table of five constraints agents do not fix: customer attention, decision cadence, rest of the company, collisions, taste</p><details class="howto" open><summary>这张图怎么看（3 条）</summary><ol><li>“Decision cadence” 说季度决策时，建得越快只是越多成品等批准。</li><li>“Collisions” 说二十条并行流会互相踩脚，解法是讲清归属和接口。</li><li>“Taste” 一行写的是 “Knowing what not to build doesn't get easier. It gets more valuable.”：知道什么不该做并没有变简单，只是更值钱了。</li></ol><p class="takeaway">一句话：工程之外的五种约束不会因 agent 变松，反而更值钱。</p></details></figcaption></figure>
+<div class="row" data-rid="stops-b2"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="stops-b2-0">Lean manufacturing has a great phrase for the second row: "<a class='lnk' href='https://www.lean.org/lexicon-terms/inventory/' target='_blank' rel='noopener' data-link='L9'>inventory</a><sup class='tn' data-note='N6'>6</sup>".</span> <span class="s" data-k="stops-b2-1">The stuff that's done, but hasn't shipped yet.</span> <span class="s" data-k="stops-b2-2">Not a great thing to leave sitting there, not going anywhere, until it expires.</span> <span class="s" data-k="stops-b2-3">Many of the teams taking this path are about to find out they're actually operating a warehouse.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="stops-b2-0">精益制造对第二行有个很妙的说法：<a class='lnk' href='https://www.lean.org/lexicon-terms/inventory/' target='_blank' rel='noopener' data-link='L9'>库存</a><sup class='tn' data-note='N6'>6</sup>。</span><span class="s" data-k="stops-b2-1">做完了、但还没上线的东西。</span><span class="s" data-k="stops-b2-2">让它就那么放着、哪儿也去不了、直到过期，可不是什么好事。</span><span class="s" data-k="stops-b2-3">很多走这条路的团队，即将发现自己其实是在经营一个仓库。</span></p></div></div>
+<figure class="row wide fig" id="fig14" data-cap="做完没上线，就是库存"><div class="fig-media"><img class="still" src="media/fig14.png" loading="lazy" decoding="async" alt="Warehouse shelves stacked with finished boxes labeled inventory, done not shipped"><div class="fig-bar"><button data-act="zoom">放大</button></div></div><figcaption><p class="cap-zh"><b>做完没上线，就是库存</b>　三层货架堆满纸箱，右侧红字写 “inventory”，下面补一句 “done, not shipped”。作者把做完却卡在评审或发布前的成果直接类比成库存：占着资金和注意力，却不产生任何用户价值。</p><p class="cap-en">原文图注：Warehouse shelves stacked with finished boxes labeled inventory, done not shipped</p><details class="howto" open><summary>这张图怎么看（3 条）</summary><ol><li>三层货架码满箱子，中间一层有一个被涂红，代表被点出的库存。</li><li>右侧 “inventory” 下方两行小字 “done, not shipped” 给出定义。</li><li>图注把话写死：done but not shipped is inventory。</li></ol><p class="takeaway">一句话：做完而没交付的活不是进度，是压着的库存。</p></details></figcaption></figure>
+<div class="row" data-rid="stops-b4"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="stops-b4-0">The row I think about most is the last one.</span> <span class="s" data-k="stops-b4-1">When it was expensive to build, scarcity did a lot of our decision-making for us.</span> <span class="s" data-k="stops-b4-2">It made sense that we didn't build everything.</span> <span class="s" data-k="stops-b4-3">Now we don't have to rely on scarcity.</span> <span class="s" data-k="stops-b4-4">We need new ways to force discipline, and they're all rooted in humans with judgment, and the guts to use it.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="stops-b4-0">我最常想的是最后一行。</span><span class="s" data-k="stops-b4-1">建造还很贵的年代，稀缺替我们做了大量决定。</span><span class="s" data-k="stops-b4-2">不是什么都做，是有道理的。</span><span class="s" data-k="stops-b4-3">现在我们不必再依赖稀缺。</span><span class="s" data-k="stops-b4-4">我们需要新的方式来强制纪律，而它们都扎根于有判断力、并且有胆量用这份判断力的人。</span></p></div></div>
+<div class="row" data-rid="stops-b5"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="stops-b5-0">The stuff you choose not to build is the product.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="stops-b5-0">你选择不做的东西，才是产品。</span></p></div></div>
+</div>
+</section>
+<section class="sec" id="s-earning">
+<div class="sec-head"><span class="sec-num">11</span><h2><span class="h-en">Earning each zero</span><span class="h-zh">把每一个零挣到手</span></h2></div><div class="gist"><span class="gist-label">本节要点</span><p>每加一个零都要有凭证：先看回滚率，再看决策耗时，最后看你是否真的按时砍掉该砍的东西。检查跟不上，就别加零。</p></div>
+<div class="reader-body">
+<figure class="row wide fig" id="fig15" data-cap="每一档的前置条件与到位信号"><div class="fig-media"><img class="still" src="media/fig15.png" loading="lazy" decoding="async" alt="Table of prerequisites and arrival signals for each multiplier from 2x to 100x"><div class="fig-bar"><button data-act="zoom">放大</button></div></div><figcaption><p class="cap-zh"><b>每一档的前置条件与到位信号</b>　三列表 Next level、Prerequisites、You've arrived when，逐档写清 2x 到 100x 要先建什么、怎么算真到位。作者的用意是把它当自检表：先说清“到了”长什么样，再谈提速。</p><p class="cap-en">原文图注：Table of prerequisites and arrival signals for each multiplier from 2x to 100x</p><details class="howto" open><summary>这张图怎么看（3 条）</summary><ol><li>2x 行的前置是“写清任务、本地测试、审查 diff”；到位信号是“对边界清晰的简单任务，你敢信 agent 的 diff”。</li><li>10x 行要求 evals、visual regression，到位信号是 revert rate 不上升。</li><li>100x 行要求 “weekly rather than quarterly decisions”，到位是没人争结果。</li></ol><p class="takeaway">一句话：先定义“到位”长什么样，再一档一档往上加零。</p></details></figcaption></figure>
+<div class="row" data-rid="earning-b1"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="earning-b1-0">Track one signal for each constraint: <span class='term' data-term='revert'>revert rate</span> for verification, time from evidence to decision for deciding, and the share of missed-threshold experiments you actually kill on time for killing.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="earning-b1-0">每个约束各追一个信号：验证看<span class='term' data-term='revert'>回滚率</span>，决策看从拿到证据到拍板的时间，砍掉看「没达阈值、又真按时砍掉」的实验占比。</span></p></div></div>
+<div class="row" data-rid="earning-b2"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="earning-b2-0">Revert rate is your slop meter, so watch it first.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="earning-b2-0">回滚率是你的垃圾产出计量表，先盯它。</span></p></div></div>
+<figure class="row wide fig" id="fig16" data-cap="跳过检查，回滚率随倍数上扬"><div class="fig-media"><img class="still" src="media/fig16.png" loading="lazy" decoding="async" alt="Line chart of revert rate: checks skipped rises with the multiplier while checks built stays flat"><div class="fig-bar"><button data-act="zoom">放大</button></div></div><figcaption><p class="cap-zh"><b>跳过检查，回滚率随倍数上扬</b>　纵轴是 “revert rate”，横轴从 2x 到 100x。虚线 “checks skipped” 随倍数一路陡升，实线 “checks built” 几乎贴地。作者用两条线的分叉说明：提速本身不抬回滚率，省掉检查才抬。</p><p class="cap-en">原文图注：Line chart of revert rate: checks skipped rises with the multiplier while checks built stays flat</p><details class="howto" open><summary>这张图怎么看（3 条）</summary><ol><li>纵轴只标 “revert rate”，横轴四档是 “2x、5x、10x、100x”。</li><li>橙色虚线标 “checks skipped”，从 5x 起就开始抬升，10x 之后差距最大。</li><li>黑线 “checks built” 到 100x 仍水平，图注说逐档加零并盯回滚率。</li></ol><p class="takeaway">一句话：回滚率的分叉来自检查建没建，而不是倍数本身。</p></details></figcaption></figure>
+<div class="row" data-rid="earning-b4"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="earning-b4-0">If you're adding a zero and the revert rate is climbing, go back a level and build the checks you skipped.</span> <span class="s" data-k="earning-b4-1">Only add zeros as fast as your checks can keep up.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="earning-b4-0">如果你正在加一个零、而回滚率在爬升，就退回去一级，把跳过的检查补上。</span><span class="s" data-k="earning-b4-1">加零的速度，只能和检查跟得上的速度一样快。</span></p></div></div>
+</div>
+</section>
+<section class="sec" id="s-impossible">
+<div class="sec-head"><span class="sec-num">12</span><h2><span class="h-en">Keep an impossible list</span><span class="h-zh">留一份不可能清单</span></h2></div><div class="gist"><span class="gist-label">本节要点</span><p>把智能体试过并失败的活记成 IMPOSSIBLE.md。它就是你对「AI 到底行不行」最硬的证据，也是几个月后最容易被推翻的那份记录——所以定期重跑，用结果抬自己的野心。</p></div>
+<div class="reader-body">
+<div class="row" data-rid="impossible-b0"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="impossible-b0-0">Keep an IMPOSSIBLE.md in your repo: what your agent tried and failed at, with the task, the prompt, the context and the check that failed.</span> <span class="s" data-k="impossible-b0-1">When someone asks you, "but can the AI really make the leap?", the best thing you can say is your impossible list and how your list has evolved.</span> <span class="s" data-k="impossible-b0-2">Models are changing every few months.</span> <span class="s" data-k="impossible-b0-3">If someone says confidently "this agent can't do X" it's likely that in three months they will be wrong.</span> <span class="s" data-k="impossible-b0-4">The next time you re-run your impossible list, try a better input and a better check, because many things that are impossible are simply underspecified.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="impossible-b0-0">在仓库里留一份 IMPOSSIBLE.md：记下智能体试过并且失败的事——任务、提示词、上下文，以及是哪个检查没过。</span><span class="s" data-k="impossible-b0-1">当有人问「AI 真能跨过这一步吗」，你能给出的最好回答，就是你的不可能清单，以及这份清单是怎么演化的。</span><span class="s" data-k="impossible-b0-2">模型每隔几个月就在变。</span><span class="s" data-k="impossible-b0-3">如果有人很笃定地说「这个智能体做不了 X」，三个月后他很可能就错了。</span><span class="s" data-k="impossible-b0-4">下次重跑不可能清单时，换更好的输入和更好的检查——因为很多「不可能」，只是没把话说清。</span></p></div></div>
+<div class="row" data-rid="impossible-b1"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="impossible-b1-0">Your impossible list tests both estimates, yours and the model's, against what actually happened.</span> <span class="s" data-k="impossible-b1-1">As models and your checks improve, rerun it and let your ambition rise with the results.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="impossible-b1-0">你的不可能清单，用实际发生的事来检验两道估算：你的，和模型的。</span><span class="s" data-k="impossible-b1-1">随着模型和你的检查变好，重跑它，让你的野心跟着结果一起上涨。</span></p></div></div>
+<div class="row" data-rid="impossible-b2"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="impossible-b2-0">Some prompts I'd use to push a plan:</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="impossible-b2-0">我会用这几句提示词去推一个计划：</span></p></div></div>
+<figure class="row wide fig" id="fig17" data-cap="一段可以直接拿去问的提示"><div class="fig-media"><img class="still" src="media/fig17.png" loading="lazy" decoding="async" alt="Prompt card asking an agent to rewrite the roadmap as if building were ten times cheaper"><div class="fig-bar"><button data-act="zoom">放大</button></div></div><figcaption><p class="cap-zh"><b>一段可以直接拿去问的提示</b>　灰色代码块里是一段完整提示：先给 roadmap 和 backlog，再假设构建成本降到十分之一、评审与用户注意力不变，要求重写路线图、把估算除以 30、并分清三类约束。它是可照抄的工具。</p><p class="cap-en">原文图注：Prompt card asking an agent to rewrite the roadmap as if building were ten times cheaper</p><details class="howto" open><summary>这张图怎么看（3 条）</summary><ol><li>开头要求填入 “[roadmap]” 与 “[backlog]”，把上下文交给 agent。</li><li>核心假设是构建便宜十倍，但 “same review capacity” 不变。</li><li>动作是 “Divide each estimate by 30”，再分清三类约束。</li></ol><p class="takeaway">一句话：把假设写成具体问题，agent 才会给出突破当前节奏的答案。</p></details></figcaption></figure>
+</div>
+</section>
+<section class="sec" id="s-move">
+<div class="sec-head"><span class="sec-num">13</span><h2><span class="h-en">Move the machines</span><span class="h-zh">把机器挪走</span></h2></div><div class="gist"><span class="gist-label">本节要点</span><p>挑一个你一直拖着的大项目，估计除以 30，问要怎样才能赶上那个日期，把挡路的写下来。有些障碍只是因为建造曾经很慢；先把它们去掉，再把目标交给智能体。</p></div>
+<div class="reader-body">
+<div class="row" data-rid="move-b0"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="move-b0-0">Pick a project soon, ideally one you've been putting off because it seems too big.</span> <span class="s" data-k="move-b0-1">Take the estimate and divide it by a number like 30.</span> <span class="s" data-k="move-b0-2">Then ask what would have to be true to hit that date.</span> <span class="s" data-k="move-b0-3">Write down everything in the way.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="move-b0-0">尽快挑一个项目，最好是那个因为「看着太大」而一直拖着没做的。</span><span class="s" data-k="move-b0-1">把那个估算除以 30 这样的数。</span><span class="s" data-k="move-b0-2">然后问：要满足什么条件，才能在这个日期前做到？</span><span class="s" data-k="move-b0-3">把所有挡路的东西写下来。</span></p></div></div>
+<div class="row" data-rid="move-b1"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="move-b1-0">Start on those today.</span> <span class="s" data-k="move-b1-1">Some of it will be there because building used to be slow.</span> <span class="s" data-k="move-b1-2">Try the project without those steps.</span> <span class="s" data-k="move-b1-3">The rest will be checks you don't have yet.</span> <span class="s" data-k="move-b1-4">Build those first.</span> <span class="s" data-k="move-b1-5">Then give the agent the goal, along with guardrails, a clear definition of done and a way to check its work.</span> <span class="s" data-k="move-b1-6">See how far it gets.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="move-b1-0">今天就开始处理它们。</span><span class="s" data-k="move-b1-1">其中有些障碍存在，只是因为过去建造很慢。</span><span class="s" data-k="move-b1-2">试着把这些步骤去掉做这个项目。</span><span class="s" data-k="move-b1-3">剩下的，是你还没有的检查。</span><span class="s" data-k="move-b1-4">先把那些建起来。</span><span class="s" data-k="move-b1-5">然后再把目标交给智能体，同时给它护栏、清晰的完成定义，以及检查它工作的方式。</span><span class="s" data-k="move-b1-6">看它能走多远。</span></p></div></div>
+<div class="row" data-rid="move-b2"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="move-b2-0">If it works, try something bigger!</span> <span class="s" data-k="move-b2-1">If it doesn't, find out why.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="move-b2-0">如果成了，就试个更大的！</span><span class="s" data-k="move-b2-1">如果没成，搞清楚为什么。</span></p></div></div>
+<div class="row" data-rid="move-b3"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="move-b3-0">Maybe the goal was vague, the checks were missing or the model can't do it yet.</span> <span class="s" data-k="move-b3-1">Fix what you can, add the rest to IMPOSSIBLE.md, and try again when the next model comes out.</span> <span class="s" data-k="move-b3-2">Keep an eye on your revert rate, how long decisions take, and whether you kill things on time.</span> <span class="s" data-k="move-b3-3">If reverts start climbing, fix your checks before you add another zero.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="move-b3-0">也许是目标太模糊、检查缺失，或者模型确实还做不到。</span><span class="s" data-k="move-b3-1">能修的修掉，剩下的写进 IMPOSSIBLE.md，等下一个模型出来再试。</span><span class="s" data-k="move-b3-2">盯住你的回滚率、决策耗时，以及你是否按时砍掉该砍的东西。</span><span class="s" data-k="move-b3-3">如果回滚率开始爬升，先修检查，再加下一个零。</span></p></div></div>
+<div class="row" data-rid="move-b4"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="move-b4-0">Electric motors helped factories, but many still had layouts built around the old shafts.</span> <span class="s" data-k="move-b4-1">To get more out of the motors, they had to move the machines.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="move-b4-0">电动机帮到了工厂，但很多厂房依然沿用围绕旧传动轴设计的布局。</span><span class="s" data-k="move-b4-1">要从电动机里榨出更多，他们必须把机器挪走。</span></p></div></div>
+<div class="row" data-rid="move-b5"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="move-b5-0">Your plan was probably made when building was expensive.</span> <span class="s" data-k="move-b5-1">Before you ask an agent to do it faster, ask if you'd still make the same plan today.</span> <span class="s" data-k="move-b5-2">If you wouldn't, start there.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="move-b5-0">你的计划，多半是在建造还很贵的时候做出来的。</span><span class="s" data-k="move-b5-1">在让智能体把它做快之前，先问：今天你还会做同样的计划吗？</span><span class="s" data-k="move-b5-2">如果不会，就从那里开始。</span></p></div></div>
+<div class="row" data-rid="move-b6"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="move-b6-0">I know I'm writing this from the perspective of someone at an AI lab and most folks have to think about a token budget.</span> <span class="s" data-k="move-b6-1">I'm not suggesting you burn through these.</span> <span class="s" data-k="move-b6-2">Pick one ambitious task on your existing plan that would teach you most about what your agent can do and start there.</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="move-b6-0">我知道我是站在 AI 实验室的人的视角写这些，而大多数人得盘算 token 预算。</span><span class="s" data-k="move-b6-1">我不是在建议你把它们烧光。</span><span class="s" data-k="move-b6-2">在现有计划里挑一个最有野心、也最能让你看清智能体能做什么的任务，从那里开始。</span></p></div></div>
+<figure class="row wide fig" id="fig18" data-cap="文末的人写检测结果"><div class="fig-media"><img class="still" src="media/fig18.png" loading="lazy" decoding="async" alt="Pangram badge showing the text is 99 percent human-written"><div class="fig-bar"><button data-act="zoom">放大</button></div></div><figcaption><p class="cap-zh"><b>文末的人写检测结果</b>　一张 Pangram 检测卡片：标题 “Fully Human-Written”，进度条几乎全绿，标注 AI 1%、AI-assisted 0%、Human 99%。这是全文最后一张配图，用来公示这篇文章本身由人写成，而不是模型代笔。</p><p class="cap-en">原文图注：Pangram badge showing the text is 99 percent human-written</p><details class="howto" open><summary>这张图怎么看（3 条）</summary><ol><li>顶部标题 “Fully Human-Written”，下方一条几乎填满的绿色进度条。</li><li>图例三行分别是 “AI 1%”、“AI-assisted 0%”、“Human 99%”。</li><li>底部一行是 Pangram 的结论：this text was written by a human。</li></ol><p class="takeaway">一句话：一张检测截图，用来证明这篇长文是人写的。</p></details></figcaption></figure>
+</div>
+</section>
+</div>
+<section class="appendix" id="appendix"><div class="app-head"><h2>补充材料</h2></div><p class="app-sub">下面几块都是译者所加，用来补上原文没展开的部分。正文里的虚线链接、虚线术语、上标数字，都能悬停看卡片；这里给出完整的清单，方便你事后再回头查。</p><div class="app-sect" id="links"><h3>延伸阅读地图</h3><p class="desc">原文 10 处正文引用，指向 9 个不同链接；另有 19 张配图未计入。按「不读会不会误解本文」分成三档：必读 / 背景 / 可选，建议顺序即卡片上标注的数字。每条都写了「不点开也能拿到的重点」，所以你可以完全不跳转地读完这篇文章。</p><div class="lnk-grid"><div class="lnk-card" id="link-L3"><div class="lnk-top"><span class="lnk-id">L3</span><span class="chip must">必读</span><span class="chip">建议第 1 个读</span></div><h4>发电机与计算机：现代生产率悖论的历史视角</h4><p class="lnk-site">dklevine.com · The Dynamo and the Computer: An Historical Perspective on the Modern Productivity Paradox</p><p class="lnk-anchors">正文对应：<em>《发电机与计算机》（The Dynamo and the Computer）</em></p><p><b>这是什么：</b>经济史学家 Paul David 1990 年发表于《美国经济评论》的经典论文：电力花了几十年才真正变成生产率。</p><p><b>为什么值得点：</b>正文用它解释「换电机不等于换工厂」。这篇给出完整证据链：收益要等到厂房按电力重新设计之后才出现，也就是本文说的流程重写。</p><p><b>访问说明：</b>AER 官网与 JSTOR 正版入口有付费墙或人机校验；这条是同一篇论文的公开 PDF 镜像（JSTOR 扫描版，AER 80(2), 1990, pp.355-361）。</p><details open><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>核心观察：美国工厂 1890 年代就开始装电动机，但生产率的跃升要等到 1920 年代。原因是工厂仍按蒸汽时代布局——中央传动轴、多层楼、机器围着动力源摆，换了动力却没换流程。等到「一台机器一个电机」、单层厂房、按工序流布置成为常态，收益才兑现。David 由此提出生产率悖论的历史类比：技术就位与组织重组之间隔着几十年的学习曲线。</p><ul><li>1890 年代装电机，1920 年代才见生产率</li><li>瓶颈不是技术，是厂房布局与组织流程</li><li>「一台机器一个电机 + 单层 + 按流程布局」才算真正重设计</li><li>作者明确把它类比为计算机时代的生产率悖论</li></ul></details><a class="lnk-open" href="http://www.dklevine.com/archive/refs4115.pdf" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L4"><div class="lnk-top"><span class="lnk-id">L4</span><span class="chip must">必读</span><span class="chip">建议第 2 个读</span></div><h4>Google X 负责人谈登月：10 倍比 10% 更容易</h4><p class="lnk-site">wired.com · Google X Head on Moonshots: 10X Is Easier Than 10 Percent</p><p class="lnk-anchors">正文对应：<em>Astro Teller</em></p><p><b>这是什么：</b>Wired 2013 年专访 Astro Teller：为什么「改进 10%」比「做到 10 倍」更难。</p><p><b>为什么值得点：</b>正文直接引他「10x 常常比 10% 更容易」，这篇是本人展开讲的原始出处：10% 只会在同一套假设里加资源，10x 逼你换框架。</p><details open><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>Teller 的说法是：定 10% 的目标时，你会自然沿用现有工具和假设，最后靠加班、加钱、加人硬凑；定 10 倍的目标时，现有路径直接失效，你被迫去找「勇气和创造力」那条路。文中用肯尼迪的登月演讲作类比：目标定得足够离谱，才会逼出全新的组织方式。这也是 X 看人看项目的标准——能不能把「不可能」拆成可验证的假设。</p><ul><li>10% 目标 = 在旧框架里加资源</li><li>10x 目标 = 换框架，逼出创造力</li><li>登月演讲是「用目标倒逼组织」的原型</li><li>X 的做法：先找出最大风险，再快速证伪</li></ul></details><a class="lnk-open" href="https://www.wired.com/2013/02/moonshots-matter-heres-how-to-make-them-happen/" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L1"><div class="lnk-top"><span class="lnk-id">L1</span><span class="chip must">必读</span><span class="chip">建议第 3 个读</span></div><h4>如何更有野心：写给人类与模型的教程</h4><p class="lnk-site">felixrieseberg.com · How to be more ambitious: A tutorial for humans with models</p><p class="lnk-anchors">正文对应：<em>《How to be more ambitious: A tutorial for humans with models》</em></p><p><b>这是什么：</b>Anthropic 工程师 Felix Rieseberg 的随笔：把「野心」拆成速度、高度、深度、广度四类。</p><p><b>为什么值得点：</b>正文那句「用今天的模型，你常常能拿到 10x 或 100x 的目标，只是你和模型都觉得不行」在这篇里有实操版：它讲清了「更有野心」具体该长什么样。</p><details open><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>作者先引 Terence Tao：模型的能力增长是「锯齿状」的——某些方向惊人，另一些方向完全不够用。所以给模型加野心不是调参，而是换命题：从「修掉这个崩溃」到「让整个 app 不再崩溃」，从「填好季度汇报模板」到「搭一套比季度汇报更早发现问题的机制」。文章把野心分成 Speed、Altitude、Depth、Range 四类，重点在 Altitude 和 Depth，并给出可复制的 prompt 模板，其中一条是「不要让模型给自己打分，去找外部裁判」。结尾用四分钟一英里、两小时马拉松和 Linux「只是个爱好」提醒：先例一破，能力边界就移动了。</p><ul><li>模型不是均匀变强，野心要按能力形状下注</li><li>Altitude：先问「你到底想发生什么」，再把目标抬一层</li><li>Depth：让模型用领域专家的方法（数据库、统计建模），而不是漂亮的 markdown 表</li><li>验证靠外部裁判，别让模型自评</li><li>先例效应：四分钟一英里被破后 46 天就有人跟上</li></ul></details><a class="lnk-open" href="https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L7"><div class="lnk-top"><span class="lnk-id">L7</span><span class="chip bg">背景</span><span class="chip">建议第 4 个读</span></div><h4>帝国大厦简史：1928 年至今</h4><p class="lnk-site">esbnyc.com · Empire State Building History: 1928 to Today</p><p class="lnk-anchors">正文对应：<em>帝国大厦</em></p><p><b>这是什么：</b>帝国大厦官网的历史时间线：从 1928 年设计到 1931 年落成，含施工速度的官方口径。</p><p><b>为什么值得点：</b>正文说它「十三个月建成、钢结构每周起好几层，速度是计划的属性」；官网时间线给出同一组事实：破纪录的一年零 45 天、每周约 4.5 层。</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>官方时间线记录：1930 年 3 月 17 日开工，1931 年 5 月 1 日由胡佛总统点灯启用，以「破纪录的一年零 45 天」完工，共 102 层。施工高峰期钢结构每周上升约四层半，靠的是材料按时到场、构件预制、工序穿插——也就是正文那句「速度写在计划里，不在人身上」。</p><ul><li>1930-03-17 开工，1931-05-01 启用</li><li>一年零 45 天完工，共 102 层</li><li>钢结构峰值每周约上升 4.5 层</li><li>速度来自计划、预制与工序协同</li></ul></details><a class="lnk-open" href="https://www.esbnyc.com/about/history" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L5"><div class="lnk-top"><span class="lnk-id">L5</span><span class="chip bg">背景</span><span class="chip">建议第 5 个读</span></div><h4>在线对照实验：导论、经验与令人沮丧的统计</h4><p class="lnk-site">exp-platform.com · Online Controlled Experiments: Introduction, Learnings, and Humbling Statistics</p><p class="lnk-anchors">正文对应：<em>Ronny Kohavi</em></p><p><b>这是什么：</b>Ronny Kohavi 的演讲幻灯片：亚马逊与 Bing 大规模 A/B 测试的经验和「成功率不到一半」的统计。</p><p><b>为什么值得点：</b>正文那句「亚马逊测试的改动超过一半没有提升指标」就出自这份材料，它补上了「为什么必须靠验证而不是靠品味」的数据底座。</p><p><b>访问说明：</b>PDF 幻灯片；同一份材料的汇总页在 exp-platform.com/experiments-at-microsoft/。</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>幻灯片给出的核心数字是：在亚马逊，几乎每个新功能都会被评估，但成功率低于 50%；在 Microsoft 和 Bing 的多数实验里，约只有三分之一改进了目标指标。作者据此论证：直觉命中率低得惊人，所以组织要把「先做小实验再放大」变成默认动作。文中还举了 Greg Linden 的购物车推荐（被高层否掉、靠实验翻案）和「延迟 100 毫秒损失约 1% 销售」这类反直觉结果。</p><ul><li>亚马逊新功能成功率低于 50%</li><li>Microsoft/Bing 约三分之一实验为正</li><li>先定 OEC（总体评估标准）再看结果</li><li>购物车推荐被否后靠实验翻案</li><li>性能也是指标：100ms 约等于 1% 销售</li></ul></details><a class="lnk-open" href="https://www.exp-platform.com/Documents/ExPThinkWeek2009Public.pdf" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L2"><div class="lnk-top"><span class="lnk-id">L2</span><span class="chip bg">背景</span><span class="chip">建议第 6 个读</span></div><h4>Booking.com 官网</h4><p class="lnk-site">booking.com · Booking.com — Official Site</p><p class="lnk-anchors">正文对应：<em>Booking.com</em></p><p><b>这是什么：</b>全球最大的在线住宿预订平台官网。正文把它当作「实验文化已经写进产品基因」的样板。</p><p><b>为什么值得点：</b>正文说它同时跑着一千多个实验；点开官网你会看到这家公司长什么样——一个把 A/B 测试当日常运营、而不是当项目的组织。</p><p><b>访问说明：</b>脚本抓取会撞 AWS WAF 人机校验（HTTP 202、空响应）；浏览器正常打开。</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>Booking.com 是总部在阿姆斯特丹的在线旅行平台，覆盖酒店、民宿、机票与租车。正文引用它「任何时候都在跑上千个实验」来描述一种把实验嵌进产品文化的组织：不是做完实验再上线，而是产品本身就由实验驱动。这也是本文反驳「我们不是 Booking.com」时的参照物。</p><ul><li>在线住宿与旅行预订平台，总部阿姆斯特丹</li><li>正文用它对照「我们不是 Booking.com」这种推脱</li><li>站点有 AWS WAF 人机校验，自动化抓取会被拦</li></ul></details><a class="lnk-open" href="https://booking.com/" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L6"><div class="lnk-top"><span class="lnk-id">L6</span><span class="chip bg">背景</span><span class="chip">建议第 7 个读</span></div><h4>为什么只需要 5 个用户做测试</h4><p class="lnk-site">nngroup.com · Why You Only Need to Test with 5 Users</p><p class="lnk-anchors">正文对应：<em>Jakob Nielsen</em></p><p><b>这是什么：</b>Nielsen Norman Group 2000 年的经典文章：用一条公式说明 5 个用户就能暴露大部分可用性问题。</p><p><b>为什么值得点：</b>正文把它当作「小样本也能拿到大部分信号」的依据；这篇给出那条曲线的推导，也解释了为什么「多轮 5 人」比「一轮 15 人」划算。</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>文章用「发现问题数 = N(1-(1-L)^n)」说明：单个用户平均能发现约 31% 的可用性问题，测到第 5 个用户时累计覆盖约 85%。所以最划算的做法是测 5 个用户、修完再测下一轮，而不是一次找 15 个人。作者也提醒：5 人是「每个同质用户群」的下限，用户群差异大就要分组各测。</p><ul><li>单用户平均发现约 31% 的可用性问题</li><li>5 个用户累计约 85%</li><li>多轮小样本优于一轮大样本</li><li>不同用户群要分别测</li></ul></details><a class="lnk-open" href="https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L8"><div class="lnk-top"><span class="lnk-id">L8</span><span class="chip bg">背景</span><span class="chip">建议第 8 个读</span></div><h4>英特尔传奇摩尔与格鲁夫：如何让辉煌持续</h4><p class="lnk-site">npr.org · Intel Legends Moore And Grove: Making It Last</p><p class="lnk-anchors">正文对应：<em>Intel</em></p><p><b>这是什么：</b>NPR 口述史：1985 年英特尔被日本存储芯片逼到墙角，随后弃存储转处理器。</p><p><b>为什么值得点：</b>正文引的「如果被开除、新 CEO 会怎么做」就出自这段；它把本文的「100x 问题」还原成一个真实的董事会时刻——不是优化现有业务，而是换掉它。</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>节目讲的是 1980 年代中期：日本厂商用更低的价格和更高的质量把 DRAM 变成大宗商品，英特尔的核心业务陷入亏损。格鲁夫问摩尔：如果董事会把我们开除、换个新 CEO，他会怎么做？摩尔立刻回答：退出存储业务。格鲁夫接着说，那为什么我们不自己走出这扇门、再走回来做这件事？随后英特尔关厂、大规模裁员，把资源压向微处理器。</p><ul><li>日本厂商把 DRAM 打成大宗商品</li><li>1985 年英特尔存储业务深度亏损</li><li>「新 CEO 会怎么做」这一问促成转向</li><li>关厂裁员后全力押注微处理器</li></ul></details><a class="lnk-open" href="https://www.npr.org/2012/04/06/150057676/intel-legends-moore-and-grove-making-it-last" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L9"><div class="lnk-top"><span class="lnk-id">L9</span><span class="chip">可选</span><span class="chip">建议第 9 个读</span></div><h4>库存（精益词典条目）</h4><p class="lnk-site">lean.org · Inventory — Lean Lexicon</p><p class="lnk-anchors">正文对应：<em>库存</em></p><p><b>这是什么：</b>精益企业研究院（LEI）词典对「库存」的定义：价值流中停留在工序之间的物料与信息。</p><p><b>为什么值得点：</b>正文用 inventory 形容第二行里那些「做完了但还没发布」的东西；这条给出精益的原始定义，并说明降库存的前提是先降波动。</p><p><b>访问说明：</b>站点对脚本抓取返回人机校验页（HTTP 200 但正文是 Client Challenge），浏览器可正常打开。</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>LEI 的定义很克制：「价值流中两个加工步骤之间存在的物料（和信息）」。库存按位置分为原材料、在制品、成品，按用途分为缓冲库存、安全库存、发运库存，同一批货可以同时属于多个类别。条目里最实用的一句是：要降库存，先降低下游需求的波动、再提升上游工序的能力，否则只会让客户失望——这正是正文警告的「别把做完的活堆成仓库」。</p><ul><li>库存 = 工序之间停留的物料与信息</li><li>按位置分：原材料 / 在制品 / 成品</li><li>按用途分：缓冲 / 安全 / 发运</li><li>降库存的前提是先降波动、提能力</li></ul></details><a class="lnk-open" href="https://www.lean.org/lexicon-terms/inventory/" target="_blank" rel="noopener">打开原文 ↗</a></div></div></div><div class="app-sect" id="glossary"><h3>术语表</h3><p class="desc">正文里带虚线底线的词，悬停即出解释；这里是完整 15 条，可当速查用。</p><div class="gloss"><div class="gl-item"><div class="gl-head"><span class="gl-en">Agent</span><span class="gl-zh">智能体</span></div><p class="gl-def">能自己规划、调用工具、反复迭代直到完成任务的 AI 执行体；和「聊天机器人」的区别是它会动手。</p><p class="gl-ana">像一个能自己找工具、自己验收的实习生。</p></div><div class="gl-item"><div class="gl-head"><span class="gl-en">Ambition</span><span class="gl-zh">野心</span></div><p class="gl-def">这里指「给智能体开多大的目标」，而不是情绪上的上进心。</p></div><div class="gl-item"><div class="gl-head"><span class="gl-en">Validation</span><span class="gl-zh">验证</span></div><p class="gl-def">确认产物是对的三件事：工作本身正确、值得上线、不值得时能砍掉。</p></div><div class="gl-item"><div class="gl-head"><span class="gl-en">Slop</span><span class="gl-zh">垃圾产出</span></div><p class="gl-def">AI 批量生成、看起来合理、经不起检查的内容或功能。</p><p class="gl-ana">像流水线灌出来的注水肉：量大、看着像、嚼不动。</p></div><div class="gl-item"><div class="gl-head"><span class="gl-en">Bottleneck</span><span class="gl-zh">瓶颈</span></div><p class="gl-def">当前真正限制产出的那一环；每加一个零，它就换一个位置。</p></div><div class="gl-item"><div class="gl-head"><span class="gl-en">Backlog</span><span class="gl-zh">待办清单</span></div><p class="gl-def">已经写清规格、估过工时、达成共识，然后一直没做的功能清单。</p></div><div class="gl-item"><div class="gl-head"><span class="gl-en">Dogfooding</span><span class="gl-zh">内部试用</span></div><p class="gl-def">团队自己先用自己做的功能，比交给用户更快暴露问题。</p><p class="gl-ana">自家狗粮自家先吃。</p></div><div class="gl-item"><div class="gl-head"><span class="gl-en">Prototype</span><span class="gl-zh">原型</span></div><p class="gl-def">能跑的真代码版本（不是线框图），用来替代争论。</p></div><div class="gl-item"><div class="gl-head"><span class="gl-en">A/B test</span><span class="gl-zh">A/B 测试</span></div><p class="gl-def">把两个版本同时给不同用户，用数据判断哪个更好。</p></div><div class="gl-item"><div class="gl-head"><span class="gl-en">Fake-door test</span><span class="gl-zh">假门测试</span></div><p class="gl-def">先放一个能点的入口但不真的实现，看有多少人愿意点。</p><p class="gl-ana">先挂个门牌，看有没有人敲门。</p></div><div class="gl-item"><div class="gl-head"><span class="gl-en">Guardrails</span><span class="gl-zh">护栏</span></div><p class="gl-def">给智能体划的边界：能改哪里、不能碰什么、什么算越界。</p></div><div class="gl-item"><div class="gl-head"><span class="gl-en">Revert rate</span><span class="gl-zh">回滚率</span></div><p class="gl-def">上线后被撤掉的改动占比；用来看产出里有多少是垃圾。</p></div><div class="gl-item"><div class="gl-head"><span class="gl-en">Moonshot</span><span class="gl-zh">登月</span></div><p class="gl-def">目标大到必须换一套做法才可能实现的项目。</p></div><div class="gl-item"><div class="gl-head"><span class="gl-en">Estimate</span><span class="gl-zh">估算</span></div><p class="gl-def">对「这活要多久」的判断；多数是从过去人手打字的经验里继承来的。</p></div><div class="gl-item"><div class="gl-head"><span class="gl-en">Definition of done</span><span class="gl-zh">完成定义</span></div><p class="gl-def">事先写清「怎样才算做完」，否则智能体只能猜。</p></div></div></div><div class="app-sect" id="notes"><h3>译者注</h3><p class="desc">正文中上标数字对应这里，解释的是「直译会看不懂」或「原文本身含糊」的地方。</p><div class="note-item"><div class="note-n">01</div><div><h4>Paul David 与「发电机与计算机」</h4><p>经济史学家 Paul David 在 1990 年的论文里用电力举例：电动机 1900 年前后就普及了，但美国工厂的生产率直到 1920 年代才抬起来，因为厂房布局、单层化、流程才刚围绕电机重排。他借此解释「计算机为什么没出现在生产率统计里」——即所谓生产率悖论。</p></div></div><div class="note-item"><div class="note-n">02</div><div><h4>Astro Teller 的「10 倍更容易」</h4><p>掌管 Alphabet 登月工厂 X 的 Astro Teller 反复讲：10% 的改进还在同一个框架里优化，要跟既有惯性抢资源；10 倍则必须换框架，反而更容易说服人从零重来。</p></div></div><div class="note-item"><div class="note-n">03</div><div><h4>Ronny Kohavi 与「一半改动无效」</h4><p>Ronny Kohavi 曾在亚马逊和微软负责个性化与实验体系。他多次公开说：亚马逊测过的改动里超过一半没有推动目标指标——而这些已经是过了优先级筛选的改动。</p></div></div><div class="note-item"><div class="note-n">04</div><div><h4>Jakob Nielsen 的「五个用户」</h4><p>Jakob Nielsen 的经典结论是：五个用户就能暴露大部分可用性问题。他自己后来强调的重点是「便宜地多迭代」，而不是「五」这个数字本身有魔力。</p></div></div><div class="note-item"><div class="note-n">05</div><div><h4>Intel 1985：走出房间再走回来</h4><p>1985 年 Intel 的内存业务被日本厂商打成大宗商品。Andy Grove 问 Gordon Moore：如果董事会换掉我们，新 CEO 会做什么？答案是退出内存。Grove 说：那我们为什么不自己走出去、再走回来，做那件事。之后 Intel 转向微处理器。</p></div></div><div class="note-item"><div class="note-n">06</div><div><h4>inventory：仓库里的库存</h4><p>精益制造里的「库存」指已经做完、但还没卖出去的东西：它占资金、占空间、还会过期。本文借它说：做完但没上线的功能，同样是库存。</p></div></div></div><div class="app-sect" id="typos"><h3>原文笔误与图文问题</h3><p class="desc">原文有 2 处笔误或图文问题，中文按语义翻译、英文照录原文，并在此备案，方便对照核查。不在正文里改动原文。</p><div class="typo-item"><code>colleague Felix Rieseberg's essay,</code><p>原文此处渲染缺损：缺前括号与句首大写，右括号孤悬在链接之后。按原样照录，仅在正文标出。</p></div><div class="typo-item"><code>Let a real thought out check help decide.</code><p>疑为 thought-out（带连字符的形容词）之误，语义应为「一次真正过脑的检查」。按原样照录，不静默修改。</p></div></div></section><footer><p>原文：Addy Osmani，2026-12-02 发布于 X。本页为逐句中英对照＋注释版，英文逐字保留，中文为译者所译。</p><p>原文：<a href="https://x.com/addyosmani/article/2128026328871952420" target="_blank" rel="noopener">Your Ambition is your Agent's Bottleneck.</a>　·　本页由译文与补充材料构成，供学习阅读使用。</p></footer>
+</main>
+
+<div id="card" class="card" role="tooltip" aria-hidden="true"></div>
+
+<div id="lb" class="lb" aria-hidden="true">
+  <div class="lb-bar"><span id="lbCap"></span><button id="lbClose">关闭（ESC）</button></div>
+  <div class="lb-scroll"><img id="lbImg" alt=""></div>
+</div>
+
+<div id="toc" class="toc" aria-hidden="true">
+  <div class="toc-bg" data-close></div>
+  <nav class="toc-panel"><h3>目录</h3><a class="l2" href="#s-engine"><span class="dot">●</span>引擎与马达</a><a class="l2" href="#s-limit"><span class="dot">●</span>你通常才是那个限制因素</a><a class="l2" href="#s-slop"><span class="dot">●</span>垃圾产出也是会放大的</a><a class="l2" href="#s-ladder"><span class="dot">●</span>阶梯：2 倍、5 倍、10 倍、100 倍</a><a class="l2" href="#s-why"><span class="dot">●</span>为什么不是明天？</a><a class="l2" href="#s-backlog"><span class="dot">●</span>产品野心之一：把已达成共识的待办清单清空</a><a class="l2" href="#s-experiment"><span class="dot">●</span>产品野心之二：做二十次实验，别争一次</a><a class="l2" href="#s-unknown"><span class="dot">●</span>产品野心之三：去做你不知道答案的东西</a><a class="l2" href="#s-next"><span class="dot">●</span>产品野心之四：下一个产品，下一个生意</a><a class="l2" href="#s-stops"><span class="dot">●</span>10 倍和 100 倍时，真正卡住你的是什么</a><a class="l2" href="#s-earning"><span class="dot">●</span>把每一个零挣到手</a><a class="l2" href="#s-impossible"><span class="dot">●</span>留一份不可能清单</a><a class="l2" href="#s-move"><span class="dot">●</span>把机器挪走</a></nav>
+</div>
+
+<script>window.CARDS={"links":{"L3":{"title_zh":"发电机与计算机：现代生产率悖论的历史视角","title_en":"The Dynamo and the Computer: An Historical Perspective on the Modern Productivity Paradox","site":"dklevine.com","what_zh":"经济史学家 Paul David 1990 年发表于《美国经济评论》的经典论文：电力花了几十年才真正变成生产率。","why_zh":"正文用它解释「换电机不等于换工厂」。这篇给出完整证据链：收益要等到厂房按电力重新设计之后才出现，也就是本文说的流程重写。","tier":"必读","order":1,"url":"http://www.dklevine.com/archive/refs4115.pdf"},"L4":{"title_zh":"Google X 负责人谈登月：10 倍比 10% 更容易","title_en":"Google X Head on Moonshots: 10X Is Easier Than 10 Percent","site":"wired.com","what_zh":"Wired 2013 年专访 Astro Teller：为什么「改进 10%」比「做到 10 倍」更难。","why_zh":"正文直接引他「10x 常常比 10% 更容易」，这篇是本人展开讲的原始出处：10% 只会在同一套假设里加资源，10x 逼你换框架。","tier":"必读","order":2,"url":"https://www.wired.com/2013/02/moonshots-matter-heres-how-to-make-them-happen/"},"L1":{"title_zh":"如何更有野心：写给人类与模型的教程","title_en":"How to be more ambitious: A tutorial for humans with models","site":"felixrieseberg.com","what_zh":"Anthropic 工程师 Felix Rieseberg 的随笔：把「野心」拆成速度、高度、深度、广度四类。","why_zh":"正文那句「用今天的模型，你常常能拿到 10x 或 100x 的目标，只是你和模型都觉得不行」在这篇里有实操版：它讲清了「更有野心」具体该长什么样。","tier":"必读","order":3,"url":"https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/"},"L7":{"title_zh":"帝国大厦简史：1928 年至今","title_en":"Empire State Building History: 1928 to Today","site":"esbnyc.com","what_zh":"帝国大厦官网的历史时间线：从 1928 年设计到 1931 年落成，含施工速度的官方口径。","why_zh":"正文说它「十三个月建成、钢结构每周起好几层，速度是计划的属性」；官网时间线给出同一组事实：破纪录的一年零 45 天、每周约 4.5 层。","tier":"背景","order":4,"url":"https://www.esbnyc.com/about/history"},"L5":{"title_zh":"在线对照实验：导论、经验与令人沮丧的统计","title_en":"Online Controlled Experiments: Introduction, Learnings, and Humbling Statistics","site":"exp-platform.com","what_zh":"Ronny Kohavi 的演讲幻灯片：亚马逊与 Bing 大规模 A/B 测试的经验和「成功率不到一半」的统计。","why_zh":"正文那句「亚马逊测试的改动超过一半没有提升指标」就出自这份材料，它补上了「为什么必须靠验证而不是靠品味」的数据底座。","tier":"背景","order":5,"url":"https://www.exp-platform.com/Documents/ExPThinkWeek2009Public.pdf"},"L2":{"title_zh":"Booking.com 官网","title_en":"Booking.com — Official Site","site":"booking.com","what_zh":"全球最大的在线住宿预订平台官网。正文把它当作「实验文化已经写进产品基因」的样板。","why_zh":"正文说它同时跑着一千多个实验；点开官网你会看到这家公司长什么样——一个把 A/B 测试当日常运营、而不是当项目的组织。","tier":"背景","order":6,"url":"https://booking.com/"},"L6":{"title_zh":"为什么只需要 5 个用户做测试","title_en":"Why You Only Need to Test with 5 Users","site":"nngroup.com","what_zh":"Nielsen Norman Group 2000 年的经典文章：用一条公式说明 5 个用户就能暴露大部分可用性问题。","why_zh":"正文把它当作「小样本也能拿到大部分信号」的依据；这篇给出那条曲线的推导，也解释了为什么「多轮 5 人」比「一轮 15 人」划算。","tier":"背景","order":7,"url":"https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/"},"L8":{"title_zh":"英特尔传奇摩尔与格鲁夫：如何让辉煌持续","title_en":"Intel Legends Moore And Grove: Making It Last","site":"npr.org","what_zh":"NPR 口述史：1985 年英特尔被日本存储芯片逼到墙角，随后弃存储转处理器。","why_zh":"正文引的「如果被开除、新 CEO 会怎么做」就出自这段；它把本文的「100x 问题」还原成一个真实的董事会时刻——不是优化现有业务，而是换掉它。","tier":"背景","order":8,"url":"https://www.npr.org/2012/04/06/150057676/intel-legends-moore-and-grove-making-it-last"},"L9":{"title_zh":"库存（精益词典条目）","title_en":"Inventory — Lean Lexicon","site":"lean.org","what_zh":"精益企业研究院（LEI）词典对「库存」的定义：价值流中停留在工序之间的物料与信息。","why_zh":"正文用 inventory 形容第二行里那些「做完了但还没发布」的东西；这条给出精益的原始定义，并说明降库存的前提是先降波动。","tier":"可选","order":9,"url":"https://www.lean.org/lexicon-terms/inventory/"}},"terms":{"agent":{"en":"Agent","zh":"智能体","def_zh":"能自己规划、调用工具、反复迭代直到完成任务的 AI 执行体；和「聊天机器人」的区别是它会动手。","analogy_zh":"像一个能自己找工具、自己验收的实习生。"},"ambition":{"en":"Ambition","zh":"野心","def_zh":"这里指「给智能体开多大的目标」，而不是情绪上的上进心。"},"validation":{"en":"Validation","zh":"验证","def_zh":"确认产物是对的三件事：工作本身正确、值得上线、不值得时能砍掉。"},"slop":{"en":"Slop","zh":"垃圾产出","def_zh":"AI 批量生成、看起来合理、经不起检查的内容或功能。","analogy_zh":"像流水线灌出来的注水肉：量大、看着像、嚼不动。"},"bottleneck":{"en":"Bottleneck","zh":"瓶颈","def_zh":"当前真正限制产出的那一环；每加一个零，它就换一个位置。"},"backlog":{"en":"Backlog","zh":"待办清单","def_zh":"已经写清规格、估过工时、达成共识，然后一直没做的功能清单。"},"dogfooding":{"en":"Dogfooding","zh":"内部试用","def_zh":"团队自己先用自己做的功能，比交给用户更快暴露问题。","analogy_zh":"自家狗粮自家先吃。"},"prototype":{"en":"Prototype","zh":"原型","def_zh":"能跑的真代码版本（不是线框图），用来替代争论。"},"abtest":{"en":"A/B test","zh":"A/B 测试","def_zh":"把两个版本同时给不同用户，用数据判断哪个更好。"},"fakedoor":{"en":"Fake-door test","zh":"假门测试","def_zh":"先放一个能点的入口但不真的实现，看有多少人愿意点。","analogy_zh":"先挂个门牌，看有没有人敲门。"},"guardrails":{"en":"Guardrails","zh":"护栏","def_zh":"给智能体划的边界：能改哪里、不能碰什么、什么算越界。"},"revert":{"en":"Revert rate","zh":"回滚率","def_zh":"上线后被撤掉的改动占比；用来看产出里有多少是垃圾。"},"moonshot":{"en":"Moonshot","zh":"登月","def_zh":"目标大到必须换一套做法才可能实现的项目。"},"estimate":{"en":"Estimate","zh":"估算","def_zh":"对「这活要多久」的判断；多数是从过去人手打字的经验里继承来的。"},"dod":{"en":"Definition of done","zh":"完成定义","def_zh":"事先写清「怎样才算做完」，否则智能体只能猜。"}},"notes":{"N1":{"title_zh":"Paul David 与「发电机与计算机」","body_zh":"经济史学家 Paul David 在 1990 年的论文里用电力举例：电动机 1900 年前后就普及了，但美国工厂的生产率直到 1920 年代才抬起来，因为厂房布局、单层化、流程才刚围绕电机重排。他借此解释「计算机为什么没出现在生产率统计里」——即所谓生产率悖论。"},"N2":{"title_zh":"Astro Teller 的「10 倍更容易」","body_zh":"掌管 Alphabet 登月工厂 X 的 Astro Teller 反复讲：10% 的改进还在同一个框架里优化，要跟既有惯性抢资源；10 倍则必须换框架，反而更容易说服人从零重来。"},"N3":{"title_zh":"Ronny Kohavi 与「一半改动无效」","body_zh":"Ronny Kohavi 曾在亚马逊和微软负责个性化与实验体系。他多次公开说：亚马逊测过的改动里超过一半没有推动目标指标——而这些已经是过了优先级筛选的改动。"},"N4":{"title_zh":"Jakob Nielsen 的「五个用户」","body_zh":"Jakob Nielsen 的经典结论是：五个用户就能暴露大部分可用性问题。他自己后来强调的重点是「便宜地多迭代」，而不是「五」这个数字本身有魔力。"},"N5":{"title_zh":"Intel 1985：走出房间再走回来","body_zh":"1985 年 Intel 的内存业务被日本厂商打成大宗商品。Andy Grove 问 Gordon Moore：如果董事会换掉我们，新 CEO 会做什么？答案是退出内存。Grove 说：那我们为什么不自己走出去、再走回来，做那件事。之后 Intel 转向微处理器。"},"N6":{"title_zh":"inventory：仓库里的库存","body_zh":"精益制造里的「库存」指已经做完、但还没卖出去的东西：它占资金、占空间、还会过期。本文借它说：做完但没上线的功能，同样是库存。"}},"typos":[{"quote_en":"colleague Felix Rieseberg's essay,","body_zh":"原文此处渲染缺损：缺前括号与句首大写，右括号孤悬在链接之后。按原样照录，仅在正文标出。"},{"quote_en":"Let a real thought out check help decide.","body_zh":"疑为 thought-out（带连字符的形容词）之误，语义应为「一次真正过脑的检查」。按原样照录，不静默修改。"}]};</script>
+<script>/* ============================================================
+   交互层：句级联动 / 悬停卡片 / 图切换与放大 / 模式与字号
+   ============================================================ */
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------------- 阅读进度 ---------------- */
+  var bar = $("#progress");
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    hideCard();
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------------- 句级联动 ---------------- */
+  var reader = $("#reader");
+  var current = null;   // 当前悬停的 data-k
+  var pinned = null;    // 点击钉住的 data-k
+
+  function pairsOf(k) {
+    return $$('.s[data-k="' + k + '"]', reader);
+  }
+  function paint(k) {
+    $$(".s.hl", reader).forEach(function (el) {
+      el.classList.remove("hl");
+      var row = el.closest(".row");
+      if (row) row.classList.remove("focus");
+    });
+    if (!k) return;
+    var ps = pairsOf(k);
+    if (!ps.length) return;
+    ps.forEach(function (el) {
+      el.classList.add("hl");
+      var row = el.closest(".row");
+      if (row) row.classList.add("focus");
+    });
+  }
+  function pin(k) {
+    $$(".s.pin", reader).forEach(function (el) { el.classList.remove("pin"); });
+    if (k) pairsOf(k).forEach(function (el) { el.classList.add("pin"); });
+  }
+
+  if (reader) {
+    reader.addEventListener("pointerover", function (e) {
+      var s = e.target.closest ? e.target.closest(".s") : null;
+      if (!s) return;
+      var k = s.getAttribute("data-k");
+      if (k === current) return;
+      current = k;
+      paint(k);
+    });
+    reader.addEventListener("pointerout", function (e) {
+      var s = e.target.closest ? e.target.closest(".s") : null;
+      if (!s) return;
+      if (e.relatedTarget && s.contains(e.relatedTarget)) return;
+      current = null;
+      paint(pinned);
+    });
+    reader.addEventListener("click", function (e) {
+      var s = e.target.closest ? e.target.closest(".s") : null;
+      if (!s) return;
+      if (e.target.closest("a")) return;              // 点链接不钉住
+      var k = s.getAttribute("data-k");
+      if (pinned === k) { pinned = null; paint(current); }
+      else { pinned = k; paint(k); }
+      pin(pinned);
+    });
+  }
+
+  /* ---------------- 悬停卡片 ---------------- */
+  var card = $("#card");
+  var CARD_SEL = "[data-link],[data-term],[data-note],[data-typo]";
+  var chipTier = { "必读": "", "背景": "", "可选": "" };
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function buildCard(el) {
+    var C = window.CARDS || {};
+    var html = "";
+    var link = el.getAttribute("data-link");
+    var term = el.getAttribute("data-term");
+    var note = el.getAttribute("data-note");
+    var typo = el.getAttribute("data-typo");
+
+    if (link && C.links && C.links[link]) {
+      var L = C.links[link];
+      var cls = L.tier === "必读" ? " must" : (L.tier === "背景" ? " bg" : "");
+      html += '<div class="k">延伸阅读 · ' + esc(link) +
+        '<span class="chip' + cls + '">' + esc(L.tier || "可选") + '</span>' +
+        (L.order ? '<span class="chip">建议 ' + esc(L.order) + '</span>' : "") + "</div>";
+      html += "<h4>" + esc(L.title_zh || L.title_en || L.url) + "</h4>";
+      html += '<p class="url">' + esc(L.site || "") + "</p>";
+      if (L.what_zh) html += '<p class="body"><b>这是什么：</b>' + esc(L.what_zh) + "</p>";
+      if (L.why_zh) html += '<p class="body"><b>为什么值得点：</b>' + esc(L.why_zh) + "</p>";
+      html += '<div class="foot"><i>↗</i> 点击正文里的链接会在新标签页打开原文</div>';
+    } else if (term && C.terms && C.terms[term]) {
+      var T = C.terms[term];
+      html += '<div class="k">术语<span class="chip">TERM</span></div>';
+      html += "<h4>" + esc(T.en) + (T.zh ? " · " + esc(T.zh) : "") + "</h4>";
+      html += '<p class="body">' + esc(T.def_zh) + "</p>";
+      if (T.analogy_zh) html += '<p class="body"><b>打个比方：</b>' + esc(T.analogy_zh) + "</p>";
+    } else if (note && C.notes && C.notes[note]) {
+      var N = C.notes[note];
+      html += '<div class="k">译者注<span class="chip">NOTE</span></div>';
+      html += "<h4>" + esc(N.title_zh) + "</h4>";
+      html += '<p class="body">' + esc(N.body_zh) + "</p>";
+    } else if (typo !== null && typo !== undefined && C.typos && C.typos[typo]) {
+      var Y = C.typos[typo];
+      html += '<div class="k">原文如此<span class="chip">TYPO</span></div>';
+      html += '<p class="url">' + esc(Y.quote_en) + "</p>";
+      html += '<p class="body">' + esc(Y.body_zh) + "</p>";
+    } else { return false; }
+    card.innerHTML = html;
+    return true;
+  }
+
+  function placeCard(el) {
+    card.classList.add("show");
+    var r = el.getBoundingClientRect();
+    var cw = card.offsetWidth, ch = card.offsetHeight;
+    var sx = window.pageXOffset || 0, sy = window.pageYOffset || 0;
+    var vx = r.right + 14;
+    if (vx + cw > window.innerWidth - 12) vx = r.left - cw - 14;
+    if (vx < 12) vx = Math.max(12, window.innerWidth - cw - 12);
+    var vy = r.top + r.height / 2 - ch / 2;
+    vy = Math.max(12, Math.min(vy, window.innerHeight - ch - 12));
+    card.style.left = Math.round(vx + sx) + "px";
+    card.style.top = Math.round(vy + sy) + "px";
+  }
+
+  var cardTimer = null;
+  function hideCard() {
+    clearTimeout(cardTimer);
+    if (!card) return;
+    if (card.classList.contains("show")) card.classList.remove("show");
+  }
+  function showCard(el) {
+    clearTimeout(cardTimer);
+    if (!buildCard(el)) return;
+    card.classList.remove("show");
+    card.style.left = "-9999px"; card.style.top = "-9999px";
+    cardTimer = setTimeout(function () { placeCard(el); }, 70);
+  }
+
+  document.addEventListener("pointerover", function (e) {
+    var el = e.target.closest ? e.target.closest(CARD_SEL) : null;
+    if (!el) return;
+    if (el === card) return;
+    showCard(el);
+  });
+  document.addEventListener("pointerout", function (e) {
+    var el = e.target.closest ? e.target.closest(CARD_SEL) : null;
+    if (!el) return;
+    if (e.relatedTarget && el.contains(e.relatedTarget)) return;
+    hideCard();
+  });
+
+  /* ---------------- 图片：静帧/动图、放大 ---------------- */
+  $$(".fig").forEach(function (fig) {
+    var gif = $("img.anim", fig), still = $("img.still", fig);
+    var bStill = $('[data-act="still"]', fig), bAnim = $('[data-act="anim"]', fig);
+    var cap = fig.getAttribute("data-cap") || "";
+    if (gif && still && bStill && bAnim) {
+      bStill.classList.add("on");
+      bStill.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        still.hidden = false; gif.hidden = true;
+        bStill.classList.add("on"); bAnim.classList.remove("on");
+      });
+      bAnim.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        still.hidden = true; gif.hidden = false;
+        bAnim.classList.add("on"); bStill.classList.remove("on");
+      });
+    }
+    var media = $(".fig-media", fig);
+    if (media) {
+      media.addEventListener("click", function (ev) {
+        if (ev.target.closest("a,button")) return;
+        var img = $("img:not([hidden])", media);
+        if (!img) return;
+        openLB(img.getAttribute("src"), cap);
+      });
+    }
+  });
+
+  var lb = $("#lb"), lbImg = $("#lbImg"), lbCap = $("#lbCap");
+  function openLB(src, cap) {
+    lbImg.src = src;
+    lbCap.textContent = cap || "";
+    lb.classList.add("show");
+    lb.setAttribute("aria-hidden", "false");
+    $(".lb-scroll", lb).scrollTop = 0;
+  }
+  function closeLB() {
+    lb.classList.remove("show");
+    lb.setAttribute("aria-hidden", "true");
+    setTimeout(function () { lbImg.removeAttribute("src"); }, 200);
+  }
+  $("#lbClose").addEventListener("click", closeLB);
+  lb.addEventListener("click", function (e) { if (e.target === lb || e.target.classList.contains("lb-scroll")) closeLB(); });
+
+  /* ---------------- 内嵌视频（demo）：点播才把 base64 解成 Blob URL ---------------- */
+  function initInlineVideos() {
+    $$(".video-play").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-video");
+        var src = btn.getAttribute("data-src");
+        var holder = document.getElementById("vid-" + id);
+        var url;
+        if (src) {
+          url = src;
+        } else if (holder) {
+          var b64 = holder.textContent.replace(/\s/g, "");
+          var bin = atob(b64), n = bin.length, u8 = new Uint8Array(n);
+          for (var i = 0; i < n; i++) u8[i] = bin.charCodeAt(i);
+          url = URL.createObjectURL(new Blob([u8], { type: "video/mp4" }));
+        } else return;
+        var fig = btn.closest("figure");
+        var media = btn.parentNode;
+        var v = document.createElement("video");
+        v.className = "fig-video";
+        v.controls = true;
+        v.autoplay = true;
+        v.playsInline = true;
+        v.setAttribute("playsinline", "");
+        v.src = url;
+        media.insertBefore(v, btn);
+        var poster = media.querySelector(".video-poster");
+        if (poster) poster.remove();
+        btn.remove();
+        if (holder) holder.remove();
+        v.play().catch(function () {});
+      });
+    });
+  }
+  initInlineVideos();
+
+  /* ---------------- 模式 / 字号 ---------------- */
+  function setMode(m) {
+    document.body.setAttribute("data-mode", m);
+    $$("#modeSeg button").forEach(function (b) {
+      b.classList.toggle("on", b.getAttribute("data-mode") === m);
+    });
+    try { localStorage.setItem("mode", m); } catch (e) {}
+  }
+  $$("#modeSeg button").forEach(function (b) {
+    b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); });
+  });
+  try {
+    var savedMode = localStorage.getItem("mode");
+    if (savedMode) setMode(savedMode);
+  } catch (e) {}
+
+  var BASE = { en: 18.5, zh: 16.5 };
+  var scale = 1;
+  try { scale = parseFloat(localStorage.getItem("scale")) || 1; } catch (e) {}
+  function applyScale() {
+    scale = Math.max(0.85, Math.min(1.32, scale));
+    document.documentElement.style.setProperty("--fs-en", (BASE.en * scale).toFixed(2) + "px");
+    document.documentElement.style.setProperty("--fs-zh", (BASE.zh * scale).toFixed(2) + "px");
+    try { localStorage.setItem("scale", String(scale)); } catch (e) {}
+  }
+  applyScale();
+  $("#fPlus").addEventListener("click", function () { scale += 0.06; applyScale(); });
+  $("#fMinus").addEventListener("click", function () { scale -= 0.06; applyScale(); });
+
+  /* ---------------- 目录 ---------------- */
+  var toc = $("#toc");
+  function openTOC() { toc.classList.add("show"); toc.setAttribute("aria-hidden", "false"); }
+  function closeTOC() { toc.classList.remove("show"); toc.setAttribute("aria-hidden", "true"); }
+  $("#tocBtn").addEventListener("click", openTOC);
+  toc.addEventListener("click", function (e) {
+    if (e.target.hasAttribute("data-close") || e.target.tagName === "A") closeTOC();
+  });
+
+  /* ---------------- 键盘 ---------------- */
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { closeLB(); closeTOC(); hideCard(); }
+  });
+  window.addEventListener("resize", hideCard);
+})();
+</script>
+<script id="site-mast-script">
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var KEY = 'site-theme';
+  var btn = document.querySelector('[data-theme-toggle]');
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function isDark() { return root.getAttribute('data-theme') === 'dark'; }
+  function sync() {
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', isDark() ? 'true' : 'false');
+    btn.setAttribute('aria-label', isDark() ? '切换到浅色模式' : '切换到深色模式');
+  }
+  function commit(dark) {
+    try { localStorage.setItem(KEY, dark ? 'dark' : 'light'); } catch (e) {}
+    sync();
+  }
+  if (!btn) return;
+  sync();
+  btn.addEventListener('click', function () {
+    var dark = !isDark();
+    function set() {
+      if (dark) { root.setAttribute('data-theme', 'dark'); } else { root.removeAttribute('data-theme'); }
+    }
+    if (typeof document.startViewTransition !== 'function' || (reduce && reduce.matches)) {
+      set(); commit(dark); return;
+    }
+    var r = btn.getBoundingClientRect();
+    var x = r.left + r.width / 2;
+    var y = r.top + r.height / 2;
+    var rad = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    root.style.setProperty('--vt-x', x + 'px');
+    root.style.setProperty('--vt-y', y + 'px');
+    root.style.setProperty('--vt-r', rad + 'px');
+    root.classList.add('theme-vt');
+    var vt = document.startViewTransition(function () { set(); commit(dark); });
+    function done() { root.classList.remove('theme-vt'); }
+    vt.finished.then(done, done);
+  });
+})();
+</script>
+<script id="site-a11y">
+(function () {
+  if (!window.PointerEvent) return;
+  var els = document.querySelectorAll("[data-term],[data-note],[data-typo]");
+  Array.prototype.forEach.call(els, function (el) {
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+    if (!el.getAttribute("aria-label")) {
+      el.setAttribute("aria-label", "查看注释：立即阅读");
+    }
+    el.addEventListener("focus", function () {
+      el.dispatchEvent(new PointerEvent("pointerover", { bubbles: true }));
+    });
+    el.addEventListener("blur", function () {
+      el.dispatchEvent(new PointerEvent("pointerout", { bubbles: true }));
+    });
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") el.blur();
+    });
+  });
+})();
+</script>
+</body>
+</html>
