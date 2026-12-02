@@ -12,7 +12,7 @@ src/
   content/
     posts/*.json            技术手记正文（唯一数据源）
     readers.json            精读索引（由 import_readers.py 生成）
-    readers_curated.json    精读策展：分类、一句话导读、本期推荐
+    readers_curated.json    精读策展：分类、一句话导读、本期精读（首页主推）
   readers/<slug>/           精读成品页（导入物，构建时原样复制）
   static/                   构建时原样复制到 dist/
     assets/site.css|js      全站样式与交互

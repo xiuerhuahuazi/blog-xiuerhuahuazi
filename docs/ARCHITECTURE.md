@@ -109,6 +109,10 @@ python3 -m http.server -d dist 8000
 - 新手记：`tools/new_post.py` 写 `src/content/posts/<slug>.json`，自动 build + check。正文图片用 `{{ROOT}}img/...`，构建时按页面层级替换；不要写 `/img/...`。
 - 手记页两个可选块：`related`（相关文章 slug 列表，始终补足 3 篇：显式优先 → 标签重合度 → 日期；桌面渲染在左栏目录下的星座小球，≤1024px 移到文末）与 `files`（`{href,name,desc}`，文件放 `src/static/files/`，构建时算体积；正文以弹框预览纯文本、可复制，行内另有「下载」链接）。
 - 新精读：先在 `bilingual-readers` 生成 `cloud/`，再 `import_readers.py --force`，然后 build。分类、导读、`featured` 改 `src/content/readers_curated.json`。
+- 首页「本期精读」的编辑判据（2026-12-02 定）：位置只有一篇，由 `readers_curated.json` 的 `featured` 指定 slug；未指定时落到最新一篇，全空则首页不渲染这张卡（`blog/pages.py` 的 `FEATURED`）。被选中那篇会从首页下方列表剔除，并接管首页 og:image。
+  - 「本期」指**这一轮更新**，不是自然月或自然周：站点不定刊，新一轮精读进来就应重新点名，不按日期自动轮换。
+  - 判据四条，按顺序看：①读完能改变做法——读者会回去重估手里的活，而非只多知道一件事；②咬住站点主线——优先补书架空位、能把既有篇目串起来的那类；③无前置知识也能读进去（长文自带入口，如具体故事或场景）；④时机——话题还新，且与站内既有篇目不重复。
+  - 不按「最新」自动选，也不按阅读量（站点无统计、零外部请求）：自动排序会把编辑判断退化成时间排序，卡片随之失去信息量。
 - 导入预检：`import_readers.py` 会校验 `meta.json` 必需字段、`meta.cover.asset` 指向的媒体文件、`glossary.json` / `figures.json` 的结构；缺 glossary / figures 会告警并按 0 计，不再静默。
 - 老文章：`tools/oneoff/import_legacy.py` 只对 Butterfly 时期原始页面有效，正常维护不要跑。
 
