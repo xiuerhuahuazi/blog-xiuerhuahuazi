@@ -7,7 +7,7 @@ tools/import_readers.py 的拼接顺序原样使用；inject() 与 hero_numbers(
 import html
 import re
 
-from .config import BASE, SITE, TEMPLATES
+from .config import BASE, SITE, TEMPLATES, analytics_head
 from .template import Templates
 
 SHELL = TEMPLATES / "readers-shell"
@@ -86,4 +86,8 @@ def inject(page: str, slug: str, title: str, desc: str, cover: str) -> str:
     # 术语卡与译注角标支持键盘聚焦
     if 'id="site-a11y"' not in page:
         page = page.replace("</body>", A11Y_SCRIPT + "\n</body>", 1)
+    # 访问统计：与站内页面同一段脚本；未配置时整段不注入
+    snippet = analytics_head()
+    if snippet and 'id="site-analytics"' not in page:
+        page = page.replace("</body>", snippet + "\n</body>", 1)
     return page

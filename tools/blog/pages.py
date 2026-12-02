@@ -12,7 +12,8 @@ import shutil
 import sys
 from datetime import date
 
-from .config import BASE, DIST, READERS_SRC, ROOT, SITE, STATIC, TEMPLATES, load_readers
+from .config import (BASE, DIST, READERS_SRC, ROOT, SITE, STATIC, TEMPLATES,
+                      analytics_head, analytics_note, load_readers)
 from .content import load_posts
 from .template import Templates
 from .utils import abs_url, depth_of, esc, human_date, nav_html, rel, txt
@@ -44,6 +45,7 @@ def render_page(path, title, desc, body, *, active="", extra="", bodyclass="",
         "extra": extra, "bodyclass": bodyclass, "nav": nav_html(depth, active),
         "footer_nav": nav_html(depth, ""), "tagline": txt(SITE["tagline"]),
         "year": TODAY[:4], "content": body,
+        "analytics": analytics_head(), "foot_note": analytics_note(),
     })
 
 

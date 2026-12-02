@@ -4,7 +4,7 @@
 
 ## 这是什么
 
-个人站点：双语精读（逐句英中对照）+ 技术手记。纯静态，Python 3 标准库生成，无第三方运行时依赖，零外部请求。部署在 GitHub Pages 子路径 `/blog-xiuerhuahuazi/`。
+个人站点：双语精读（逐句英中对照）+ 技术手记。纯静态，Python 3 标准库生成，无第三方运行时依赖；默认零外部请求，只有显式开启统计时才加载一份 GoatCounter 脚本。部署在 GitHub Pages 子路径 `/blog-xiuerhuahuazi/`。
 
 ## 目录约定
 
@@ -20,7 +20,7 @@
 ## 不变量
 
 1. **URL 不变**：`/`、`/readers/`、`/readers/<slug>/`、`/notes/`、`/<年>/<月>/<日>/<slug>/`、`/about/`、`/404.html`。
-2. **零外部请求**：不引 CDN、字体、图标库、统计脚本。
+2. **外部请求收紧**：不引 CDN、字体、图标库；统计只允许 GoatCounter 一份，且必须由 `src/site.json` 的 `analytics.code` 显式开启——空值时整页零外部请求。
 3. 只用系统字体；页面不依赖 JS 也能读。
 4. 生成结果必须通过 `python3 tools/check.py`：链接/资源存在、目录有 `index.html`、站内绝对路径带 `/blog-xiuerhuahuazi/` 前缀、同页/跨页锚点存在、canonical 等于当前页地址。
 5. 模板槽位缺失必须报错，不静默替换空串；替换值不二次扫描。

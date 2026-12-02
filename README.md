@@ -1,6 +1,6 @@
 # blog-xiuerhuahuazi
 
-个人站点：**双语精读** + **技术手记**。纯静态页面，Python 生成，零外部请求（没有 CDN、没有统计脚本），直接托管在 GitHub Pages。
+个人站点：**双语精读** + **技术手记**。纯静态页面，Python 生成，没有 CDN、没有第三方库；统计默认关闭（`src/site.json` 的 `analytics.code`），开启后只加载一份 GoatCounter 脚本。直接托管在 GitHub Pages。
 
 线上地址：<https://xiuerhuahuazi.github.io/blog-xiuerhuahuazi/>
 

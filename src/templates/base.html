@@ -20,7 +20,7 @@
 <script>(function(){try{if(localStorage.getItem('site-theme')==='dark'){document.documentElement.dataset.theme='dark'}}catch(e){}})();</script>
 <script>(function(){try{var d=document.documentElement;if(!('IntersectionObserver' in window)||!window.matchMedia)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('js-motion');setTimeout(function(){if(!d.getAttribute('data-motion-ready'))d.classList.remove('js-motion')},3000)}catch(e){}})();</script>
 {{extra}}
-</head>
+{{analytics}}</head>
 <body class="{{bodyclass}}">
 <a class="skip" href="#main">跳到正文</a>
 <header class="masthead">
@@ -48,7 +48,7 @@
       </div>
     </div>
     <nav class="foot-nav" aria-label="页脚导航">{{footer_nav}}</nav>
-    <p class="foot-meta">© {{year}} · 纯静态页面 · 无第三方脚本与统计</p>
+    <p class="foot-meta">© {{year}} · 纯静态页面 · {{foot_note}}</p>
   </div>
 </footer>
 <script src="{{root}}assets/site.js" defer></script>

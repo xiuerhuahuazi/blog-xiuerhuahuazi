@@ -5,7 +5,7 @@
 ## 目标与约束
 
 - 纯静态站点：Python 3 标准库生成，无第三方运行时依赖。
-- 零外部请求：不引 CDN、外部字体、图标库、统计脚本。
+- 外部请求收紧：不引 CDN、外部字体、图标库；统计只有 GoatCounter 一份，`src/site.json` 的 `analytics.code` 为空时页面零外部请求。
 - 子路径部署：`https://xiuerhuahuazi.github.io/blog-xiuerhuahuazi/`。
 - URL 不变：首页、书架、精读页、手记、关于、404 的既有路径都要保持。
 - 页面不依赖 JS 也能读；JS 只做主题、进度条、目录高亮等增强。

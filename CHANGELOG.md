@@ -6,6 +6,8 @@
 
 ### Added
 
+- 访问统计（默认关闭）：\`src/site.json\` 新增 \`analytics\`（provider / code），base.html 的 head 与精读页共用同一段 GoatCounter 脚本（\`analytics_head()\` 生成，guard \`id="site-analytics"\`）；\`site.js\` 增外链点击与阅读深度（25/50/75/100）事件，脚本设 \`no_events\` 避免与手写事件重复计数。页脚、about 文案、AGENTS.md / README / ARCHITECTURE 的「零外部请求」改为按配置描述；新增 \`tests/test_analytics.py\`。
+
 - 首页「本期精读」换为《你的野心，才是智能体的瓶颈》（2026-12-02）；原常驻智能体那篇回到下方列表。
 
 - 文档：`docs/ARCHITECTURE.md` 补「首页本期精读」的编辑判据（四条标准、「本期」= 这一轮、不按最新或阅读量自动选），README 的「本期推荐」统一为「本期精读」。
