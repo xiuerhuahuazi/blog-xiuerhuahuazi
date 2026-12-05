@@ -13,17 +13,20 @@ import sys
 from datetime import date
 
 from .config import (BASE, DIST, READERS_SRC, ROOT, SITE, STATIC, TEMPLATES,
-                      analytics_head, analytics_note, load_readers)
+                      analytics_head, analytics_note, load_readers, load_terms)
 from .content import load_posts
+from .markdown import convert
 from .template import Templates
 from .utils import abs_url, depth_of, esc, human_date, nav_html, rel, txt
 
 READERS = load_readers()
+FAMILIES, TERMS = load_terms()
 FEATURED = next((r for r in READERS if r.get("featured")), READERS[0] if READERS else None)
 TODAY = date.today().isoformat()
 
 T = Templates(TEMPLATES)
 PARTIALS = Templates(TEMPLATES / "partials")
+FAMILY_NAMES = {f["id"]: f["name"] for f in FAMILIES}
 
 
 def render_page(path, title, desc, body, *, active="", extra="", bodyclass="",
@@ -89,6 +92,17 @@ def note_row(p, href, tag="h3", index=0):
     })
 
 
+def term_row(t, href, index=0, show_family=False):
+    """show_family=True 用于首页这类不按族分组的列表；分组里再挂族名是重复信息。"""
+    family_span = (f'<span class="term-fam">{txt(FAMILY_NAMES[t["family"]])}</span>'
+                   if show_family else "")
+    return PARTIALS.render("term-row.html", {
+        "i": min(index, 5), "href": esc(href), "term": txt(t["term"]),
+        "zh": txt(t["zh"]), "one_line": txt(t["one_line"]),
+        "family_span": family_span, "rowclass": "" if show_family else " no-fam",
+    })
+
+
 def section_head(title, count, more_href=None, more_label="全部"):
     more = (PARTIALS.render("section-more.html", {"href": more_href, "label": more_label})
             if more_href else "")
@@ -125,6 +139,8 @@ def build_home(posts):
     latest = [r for r in READERS if not r.get("featured")][:5]
     rows = "".join(reader_row(r, i + 1, f"readers/{r['slug']}/") for i, r in enumerate(latest))
     note_rows = "".join(note_row(p, p["path"] + "/", index=i) for i, p in enumerate(posts[:4]))
+    term_rows = "".join(term_row(t, f"terms/{t['slug']}/", index=i, show_family=True)
+                        for i, t in enumerate(TERMS[:4]))
     body = T.render("home.html", {
         "readers": len(READERS), "pairs": f"{total_pairs:,}", "terms": total_terms,
         "notes": len(posts), "feature": _feature_html(),
@@ -132,6 +148,8 @@ def build_home(posts):
         "rows": rows, "more_count": max(len(READERS) - len(latest), 0),
         "head_notes": section_head("技术手记", len(posts), "notes/", "全部"),
         "note_rows": note_rows,
+        "head_terms": section_head("词表", len(TERMS), "terms/", "全部"),
+        "term_rows": term_rows, "terms_total": len(TERMS),
     })
     cover = (FEATURED or {}).get("cover") or ""
     og = f"readers/{FEATURED['slug']}/{cover}" if FEATURED and cover else None
@@ -157,6 +175,67 @@ def build_notes_index(posts):
     body = T.render("notes.html", {"rows": rows})
     return render_page("notes/index.html", "技术手记", "系统、模型与工具的实操记录。", body,
                        active="notes/")
+
+
+def build_terms_index(families, terms):
+    groups = []
+    for f in families:
+        members = [t for t in terms if t["family"] == f["id"]]
+        rows = "".join(term_row(t, f"{t['slug']}/", index=i)
+                       for i, t in enumerate(members))
+        groups.append(PARTIALS.render("term-family.html", {
+            "head": section_head(txt(f["name"]), len(members)),
+            "blurb": txt(f["blurb"]),
+            "rows": rows,
+        }))
+    body = T.render("terms.html", {
+        "groups": "".join(groups),
+        "source_url": "https://x.com/poteto/status/2128224903812006072",
+    })
+    return render_page("terms/index.html", "词表",
+                       "定义留一句，重点在能派出去的要求。", body, active="terms/")
+
+
+def term_neighbours(t, terms, limit=6):
+    """同族优先、related 次之；一个都没有就不渲染这一块，不硬凑。"""
+    by_slug = {q["slug"]: q for q in terms}
+    picked, seen = [], {t["slug"]}
+    for q in terms:
+        if q["family"] == t["family"] and q["slug"] not in seen:
+            picked.append(q)
+            seen.add(q["slug"])
+    for slug in t.get("related") or []:
+        q = by_slug[slug]
+        if q["slug"] not in seen:
+            picked.append(q)
+            seen.add(q["slug"])
+    return picked[:limit]
+
+
+def build_term(t, families, terms):
+    family = next(f for f in families if f["id"] == t["family"])
+    depth = depth_of(f"terms/{t['slug']}/index.html")
+    sources_html = ""
+    if t.get("sources"):
+        rows = "".join(PARTIALS.render("term-source.html", {
+            "url": esc(s["url"]), "title": txt(s["title"]),
+        }) for s in t["sources"])
+        sources_html = PARTIALS.render("term-sources.html", {"rows": rows})
+    chips = "".join(PARTIALS.render("term-chip.html", {
+        "href": rel(depth) + f"terms/{q['slug']}/",
+        "term": txt(q["term"]), "zh": txt(q["zh"]),
+    }) for q in term_neighbours(t, terms))
+    related_html = (PARTIALS.render("term-related.html", {"chips": chips})
+                    if chips else "")
+    body = T.render("term.html", {
+        "root": rel(depth), "family": txt(family["name"]),
+        "term": txt(t["term"]), "zh": txt(t["zh"]), "one_line": txt(t["one_line"]),
+        "ask": PARTIALS.render("term-ask.html", {"ask": txt(t["ask"])}),
+        "detail": convert(t["detail"], {}),
+        "sources": sources_html, "related": related_html,
+    })
+    return render_page(f"terms/{t['slug']}/index.html", t["term"], t["one_line"],
+                       body, active="terms/", bodyclass="is-term")
 
 
 def build_about():
@@ -382,8 +461,10 @@ def build_404():
 
 
 def build_sitemap(posts):
-    urls = [("", "1.0"), ("readers/", "0.9"), ("notes/", "0.7"), ("about/", "0.4")]
+    urls = [("", "1.0"), ("readers/", "0.9"), ("terms/", "0.8"),
+            ("notes/", "0.7"), ("about/", "0.4")]
     urls += [(f"readers/{r['slug']}/", "0.8") for r in READERS]
+    urls += [(f"terms/{t['slug']}/", "0.5") for t in TERMS]
     urls += [(p["path"] + "/", "0.6") for p in posts]
     items = "".join(
         f"<url><loc>{abs_url(u)}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>"
@@ -405,6 +486,9 @@ def main():
     pages.append(("index.html", build_home(posts)))
     pages.append(("readers/index.html", build_readers_index()))
     pages.append(("notes/index.html", build_notes_index(posts)))
+    pages.append(("terms/index.html", build_terms_index(FAMILIES, TERMS)))
+    for t in TERMS:
+        pages.append((f"terms/{t['slug']}/index.html", build_term(t, FAMILIES, TERMS)))
     pages.append(("about/index.html", build_about()))
     for i, p in enumerate(posts):
         prev = posts[i + 1] if i + 1 < len(posts) else None

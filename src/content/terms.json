@@ -1,0 +1,180 @@
+{
+  "families": [
+    {
+      "id": "game-feel",
+      "name": "游戏手感",
+      "blurb": "时间与反馈的像素级调音：容差、顿感、跃变。"
+    },
+    {
+      "id": "perception",
+      "name": "用户感知",
+      "blurb": "等待、失败、复杂度，是被怎么感觉到的。"
+    },
+    {
+      "id": "correctness",
+      "name": "系统正确性",
+      "blurb": "并发与一致性里，那些说得清、也断言得了的词。"
+    },
+    {
+      "id": "logic",
+      "name": "逻辑",
+      "blurb": "识别「因为没测所以全绿」。"
+    }
+  ],
+  "terms": [
+    {
+      "slug": "coyote-time",
+      "term": "coyote time",
+      "zh": "土狼时间",
+      "family": "game-feel",
+      "one_line": "已经走出平台边缘，仍然允许起跳的那几帧。",
+      "ask": "手滑、误点、滑出边界之后，100–150ms 内仍然按成功处理。",
+      "detail": "名字来自《BB 鸟》：土狼跑出悬崖，还能悬空几秒才掉下去。游戏里就是给玩家的一点宽容——脚已经离开了平台，但起跳仍然算数。\n\n它是**旋钮，不是常数**。评论区有人指出大乱斗 Melee 的土狼时间是负的：滑出边缘时跳跃根本不触发。这不是 bug，是另一种设计选择，说明窗口可正、可负、可为零。\n\n验收的样子：宽容窗口写成一个毫秒数，面板里能改，并且有一条断言卡在边界上（掉出 120ms 内成功、121ms 后失败）。",
+      "sources": [
+        {
+          "title": "Gamerant：Celeste 的土狼时间",
+          "url": "https://gamerant.com/celeste-coyote-time-mechanic-platforming-impact-hidden-mechanics/"
+        }
+      ],
+      "related": ["hitstop", "impact-frame"],
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "hitstop",
+      "term": "hitstop",
+      "zh": "顿帧",
+      "family": "game-feel",
+      "one_line": "命中瞬间双方定格几帧，让打击有重量。",
+      "ask": "删除、支付这类不可逆操作命中时，给 80–120ms 的定格与压缩，而不是只弹一条 toast。",
+      "detail": "格斗游戏里也叫 hit lag：攻击命中的一瞬间，双方动作冻结几十毫秒，配合音效与轻微压缩，重量感就出来了。\n\n误用很常见：给所有交互都加停顿，界面就变成卡顿。判据是**只有不可逆的操作配得上顿帧**——删库、支付、提交，别的用普通过渡。\n\n验收的样子：顿帧时长是常量、可配，且不阻塞输入队列（暂停渲染，不暂停事件）。",
+      "related": ["coyote-time", "impact-frame"],
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "impact-frame",
+      "term": "impact frame",
+      "zh": "冲击帧",
+      "family": "game-feel",
+      "one_line": "冲击瞬间插入的一帧高对比画面，把打击感放大。",
+      "ask": "关键状态跃变用一帧硬切，不要一律淡入淡出。",
+      "detail": "动画里的做法：在命中那一刻塞一张（或几帧）高对比、常带反色或变形的画面，《海贼王》《咒术回战》里常被观众逐帧截图。\n\n搬到界面上，它对应的是**跃变**：状态从 A 到 B 不需要过渡，需要一帧强硬的分界。全站都在用 200ms 缓动时，一帧硬切反而是最响的那个。\n\n验收的样子：跃变帧不参与过渡时长，且 respects `prefers-reduced-motion`——该关的时候关掉，不是删掉。",
+      "sources": [
+        {
+          "title": "Know Your Meme：Impact Frames",
+          "url": "https://knowyourmeme.com/memes/cultures/impact-frames"
+        },
+        {
+          "title": "Vincent Chansard 访谈（Japan Expo）",
+          "url": "https://www.japan-expo-paris.com/en/menu/guests-list_101511/invites/vincent-chansard_4703.htm"
+        }
+      ],
+      "related": ["hitstop"],
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "perceived-latency",
+      "term": "perceived latency",
+      "zh": "感知延迟",
+      "family": "perception",
+      "one_line": "人感觉到的等待，和系统真实的耗时不是一回事。",
+      "ask": "所有超过 100ms 的操作都要有即时反馈：按钮态、骨架、进度，三者选一个。",
+      "detail": "真实延迟 300ms，但界面在 16ms 内动了，人就觉得快；反过来，真实延迟只有 100ms，界面一动不动，就像卡死。\n\n所以「压后端耗时」和「让人觉得不卡」是两件事，可以分开做，也该分开测。要测的是**反馈延迟**（点击到第一帧变化），不是接口耗时。\n\n老游戏里有个极端例子：SimCity 启动时那句 Reticulating Splines，在真活儿开始前先把进度条演出来——很诚实的不诚实。",
+      "related": ["optimistic-ui", "graceful-degradation"],
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "optimistic-ui",
+      "term": "optimistic UI",
+      "zh": "乐观界面",
+      "family": "perception",
+      "one_line": "先按成功渲染，失败了再回滚。",
+      "ask": "点赞、评论、提交即时上屏，失败时给出可见的回滚与重试。",
+      "detail": "用户点下去的那一刻，界面就当它成功了——不等服务端返回。省掉的是那一整段等待。\n\n两个坑：回滚必须**看得见**（静默失败等于数据凭空消失）；连续点击要合并（否则回滚时不知道退回哪一版）。\n\n验收的样子：断网点击，界面先成功、再明确变灰并给出重试；恢复网络后不会重复提交。",
+      "related": ["perceived-latency", "graceful-degradation"],
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "graceful-degradation",
+      "term": "graceful degradation",
+      "zh": "优雅降级",
+      "family": "perception",
+      "one_line": "依赖挂掉之后，核心功能还在。",
+      "ask": "接口超时先出缓存，并显式标出数据的时间。",
+      "detail": "不是「挂了也还能跑」，是「挂了要退到一个定义过的形态」：只读、缓存、排队重试、功能关闭但入口留说明。\n\n前提是先写下**最低可用形态**——这个页面在什么都不能用时，至少要能干什么？写不出来，降级就只能是空白页。\n\n验收的样子：把依赖全断，逐页走一遍，每一页都还能回答「现在是什么状态、我能做什么」。",
+      "related": ["perceived-latency", "optimistic-ui"],
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "progressive-disclosure",
+      "term": "progressive disclosure",
+      "zh": "渐进披露",
+      "family": "perception",
+      "one_line": "默认只给主路径，细节按需展开。",
+      "ask": "首屏只放三个必填项，其余配置折叠；高级选项不删，只是不挡路。",
+      "detail": "复杂度不会消失，只会转移。渐进披露是把它从「所有人每次都要付」变成「需要的人自己打开」。\n\n判据：首屏信息量 = 主路径所需的最小集合。做不到时，通常是主路径本身还没定下来。\n\n反例：把关键信息也折起来，用户找不到——那不是披露，是藏。",
+      "related": ["information-scent"],
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "information-scent",
+      "term": "information scent",
+      "zh": "信息气味",
+      "family": "perception",
+      "one_line": "链接上的字，和用户心里那句话有多像，决定他点不点。",
+      "ask": "导航和按钮文案用用户嘴里的词，不用系统内部的模块名。",
+      "detail": "来自信息觅食理论（Pirolli & Card，1999）：人在网上找信息，像动物找食物——沿着气味走，气味淡了就换路。气味就是标签、链接文字、摘要与目标的语义相似度。\n\n它解释了一个常见现象：功能都在，用户三下就迷路。不是路径太长，是每一步的气味都对不上。\n\n验收的样子：让没读过你代码的人，只看导航，说出「点哪里能退款」。说错的那个词就是该改的文案。",
+      "sources": [
+        {
+          "title": "Information Foraging（ScienceDirect 主题页）",
+          "url": "https://www.sciencedirect.com/topics/computer-science/information-foraging"
+        }
+      ],
+      "related": ["progressive-disclosure"],
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "liveness",
+      "term": "liveness",
+      "zh": "活性",
+      "family": "correctness",
+      "one_line": "「好事最终会发生」，与 safety（坏事永不发生）成对。",
+      "ask": "描述系统时别说「不会出错」，要说「最终会好，多久之内好」。",
+      "detail": "并发理论把承诺分成两半：safety 说的是永远不会有坏状态，liveness 说的是迟早会到好状态。死锁、饥饿、活锁，全是 liveness 的失败。\n\n工程上的用处是逼出时间量：一个没有时限的「最终一致」，在验收里等于没说。\n\n验收的样子：写清收敛窗口（比如「重试后 30 秒内一致」），并且有一条测试能等它。",
+      "related": ["deadlock-freedom", "linearizability"],
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "deadlock-freedom",
+      "term": "deadlock freedom",
+      "zh": "无死锁",
+      "family": "correctness",
+      "one_line": "不存在一组进程互相等着、谁都不动。",
+      "ask": "并发路径上不许有循环等待：给出锁顺序，或者给出超时与放弃。",
+      "detail": "死锁不需要所有进程参与——两个互相等锁的线程就够，剩下的照常运行。所以判据是「不存在循环等待」，不是「大家都没卡住」。\n\n两种修法：全局锁顺序（理论保证，代码里靠约定），或者超时放弃（工程上更常见，代价是要处理放弃后的状态）。\n\n验收的样子：并发用例能卡住复现，修复后卡不住；或者锁顺序写在代码旁边，review 时能对照。",
+      "related": ["liveness", "linearizability"],
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "linearizability",
+      "term": "linearizability",
+      "zh": "线性一致性",
+      "family": "correctness",
+      "one_line": "每个操作都像在调用与返回之间的某一点，原子地生效。",
+      "ask": "说清「这个队列保证线性一致」，比说「线程安全」有用得多。",
+      "detail": "Herlihy 与 Wing 在 1990 年给出的定义：并发操作可以按某个顺序排成一列，让每个操作看起来是在自己的调用与返回之间瞬间完成的，且符合真实时间顺序。\n\n它是单对象的强一致语义，也是「分布式锁到底保证了什么」的常用口径。说「线程安全」是模糊的，说「线性一致」是可以被验证的。\n\n验收的样子：拿一个线性一致性检查器跑历史；或者退一步，在文档里写明「不保证」，别含糊。",
+      "related": ["liveness", "deadlock-freedom"],
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "vacuously-true",
+      "term": "vacuously true",
+      "zh": "空真",
+      "family": "logic",
+      "one_line": "前件为假时，蕴含式整体为真——没有独角兽，「所有独角兽都会飞」就成立。",
+      "ask": "抓空真绿：让 CI 报跳过了几条，而不是只报通过。",
+      "detail": "逻辑上无懈可击，工程上极其危险：测试没跑、用例集是空的、循环体一次都没进——所有断言都「通过」，因为它们没被执行。\n\n这类绿比红色更难发现，因为它长得和成功一样。\n\n验收的样子：测试输出带「跑了多少 / 跳过多少 / 空集合多少」，把 0 条也当成结果报出来。",
+      "related": [],
+      "added": "2026-12-05"
+    }
+  ]
+}

@@ -6,6 +6,8 @@
 
 ### Added
 
+- 新增内容类型「词表」：`src/content/terms.json`（4 个族、12 个词）驱动 `/terms/` 索引与 `/terms/<slug>/` 详情页；每行给出英文词、中文小字、一句话与族标签，详情页含「能要什么」、Markdown 释义、出处与同族/相关链接。首页在技术手记后加词表条（前 4 行 + 全部链接），导航、sitemap、about 文案同步；`load_terms()` 校验必填字段、族归属与 related 悬空，失败时指出 slug 与字段。
+
 - 访问统计的事件补齐：阅读模式切换（`reader/mode-en|zh|both`，同一模式不重复记）、术语卡（`reader/term`）、译注（`reader/note`）、大图（`reader/figure`）、主题切换（`theme/dark|light`）；后四类每页最多各一条，键盘聚焦术语同样计数。
 
 - 访问统计（默认关闭）：`src/site.json` 新增 `analytics`（provider / code），base.html 的 head 与精读页共用同一段 GoatCounter 脚本（`analytics_head()` 生成，guard `id="site-analytics"`）；新增 `assets/track.js`（站内页引用、精读页内联，同一份源码）记外链点击与阅读深度（25/50/75/100）事件，统计脚本设 `no_events` 避免与手写事件重复计数。页脚、about 文案、AGENTS.md / README / ARCHITECTURE 的「零外部请求」改为按配置描述；新增 `tests/test_analytics.py`。

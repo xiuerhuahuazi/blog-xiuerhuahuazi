@@ -19,6 +19,7 @@ src/
     posts/*.json            技术手记正文（唯一数据源）
     readers.json            精读索引（由 import_readers.py 生成）
     readers_curated.json    精读策展：分类、一句话导读、featured
+    terms.json              词表：族、一句话、能要什么、出处与相关词
   readers/<slug>/           精读成品页（导入物，构建时原样复制）
   static/                   构建时原样复制到 dist/
     assets/site.css|js
@@ -26,7 +27,7 @@ src/
     .nojekyll
   templates/
     base.html               全站外壳
-    home.html / readers.html / notes.html / post.html / about.html / 404.html
+    home.html / readers.html / notes.html / post.html / terms.html / term.html / about.html / 404.html
     partials/               可复用片段（列表行、feature 卡、TOC、上下篇……）
     readers-shell/          注入精读成品页的 CSS / JS / 顶栏 / meta 模板
 tools/
@@ -53,7 +54,7 @@ docs/
 
 ## 数据流
 
-1. `src/content` 是内容唯一来源；`src/readers` 是导入成品。
+1. `src/content` 是内容唯一来源（手记、精读索引/策展、`terms.json` 词表）；`src/readers` 是导入成品。
 2. `tools/build.py` 清空 `dist/`，先复制 `src/static/` 与 `src/readers/`，再用 `src/templates/` 渲染页面。
 3. `tools/check.py` 检查 `dist/` 的链接、资源、锚点与 canonical。
 4. CI 跑 build + check + 单元测试，把 `dist/` 作为 Pages 产物上传。
@@ -96,13 +97,13 @@ python3 -m http.server -d dist 8000
 - 图片尺寸、颜色对比度、性能指标。
 - `404.html` 的 canonical / description 按设计跳过。
 
-## 当前验收基线（2026-12-02 实测）
+## 当前验收基线（2026-12-05 实测）
 
-- build：23 个生成页（含 16 篇手记；其中 sitemap.xml / robots.txt 也计入这 23 项），**生成侧** HTML 合计 420 KB——不含导入的 27 篇精读页；`dist/` 全部 48 个 HTML 合计约 5.5 MiB。
-- check：48 个页面 / 1364 个引用，exit 0（`OK：链接、资源、锚点与 canonical 都正常`）。
-- tests：9 条（`tests/test_sitecheck.py`），全过。
+- build：36 个生成页（含 16 篇手记与 13 个词表页；其中 sitemap.xml / robots.txt 也计入这 36 项），**生成侧**合计 497 KB（build 输出口径）——不含导入的 27 篇精读页；`dist/` 全部 61 个 HTML 合计约 5.57 MiB。
+- check：61 个页面 / 1699 个引用，exit 0（`OK：链接、资源、锚点与 canonical 都正常`）。
+- tests：13 条（`tests/test_sitecheck.py` 9 条 + `tests/test_analytics.py` 4 条），全过。
 - 精读：27 篇（`src/readers/` 与 `readers.json` 各 27）；2026-12-02 全量重导（`--force`）已跑，随后 build / check / 单测全绿。
-- 数字随内容与模板变化；每次改版后重跑并更新本节（上一版基线是 2026-11-28：47 页 / 1323 引用 / 26 篇精读）。
+- 数字随内容与模板变化；每次改版后重跑并更新本节（上一版基线是 2026-12-02：48 页 / 1364 引用 / 27 篇精读）。
 
 ## 内容工作流
 

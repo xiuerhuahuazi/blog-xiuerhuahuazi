@@ -5,6 +5,7 @@
   DIST             构建产物（每次构建全量重建）
   CONTENT          src/content
   POSTS            src/content/posts
+  TERMS            src/content/terms.json
   STATIC           src/static
   READERS_SRC      src/readers
   TEMPLATES        src/templates
@@ -20,6 +21,7 @@ SRC = ROOT / "src"
 DIST = ROOT / "dist"
 CONTENT = SRC / "content"
 POSTS = CONTENT / "posts"
+TERMS = CONTENT / "terms.json"
 STATIC = SRC / "static"
 READERS_SRC = SRC / "readers"
 TEMPLATES = SRC / "templates"
@@ -34,6 +36,40 @@ def load_readers():
     if not path.is_file():
         raise SystemExit(f"找不到 {path.relative_to(ROOT)}：先跑 tools/import_readers.py 导入精读")
     return json.loads(path.read_text(encoding="utf-8"))["readers"]
+
+
+TERMS_REQUIRED = ("slug", "term", "zh", "family", "one_line", "ask")
+
+
+def load_terms():
+    """读取词表数据；缺必填字段、族不存在或 related 悬空时指出词条并终止。"""
+    path = TERMS
+    if not path.is_file():
+        raise SystemExit(f"找不到 {path.relative_to(ROOT)}")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    families = data.get("families") or []
+    terms = data.get("terms") or []
+    family_ids = {f["id"] for f in families}
+    slugs = set()
+    for t in terms:
+        slug = t.get("slug")
+        if not slug:
+            raise SystemExit(f"{path.relative_to(ROOT)}：有词条缺少字段 slug")
+        for key in TERMS_REQUIRED[1:]:
+            if not t.get(key):
+                raise SystemExit(f"{path.relative_to(ROOT)}：词条 {slug} 缺少字段 {key}")
+        if t["family"] not in family_ids:
+            raise SystemExit(
+                f"{path.relative_to(ROOT)}：词条 {slug} 的 family {t['family']!r} 不在 families 里")
+        if slug in slugs:
+            raise SystemExit(f"{path.relative_to(ROOT)}：slug {slug!r} 重复")
+        slugs.add(slug)
+    for t in terms:
+        for related_slug in t.get("related") or []:
+            if related_slug not in slugs:
+                raise SystemExit(
+                    f"{path.relative_to(ROOT)}：词条 {t['slug']} 的 related 指向不存在的 slug {related_slug!r}")
+    return families, terms
 
 
 ANALYTICS = SITE.get("analytics") or {}
