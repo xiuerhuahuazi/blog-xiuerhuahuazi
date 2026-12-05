@@ -586,7 +586,33 @@ h1, h2, h3, h4 { font-weight: 400; }
 }
 
 /* ---------- 词表 ---------- */
+.term-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 clamp(28px, 4vw, 44px);
+}
+.term-filter[hidden] { display: none; }
+.term-filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--rule-2);
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.term-filter-btn:hover,
+.term-filter-btn[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
 .term-family + .term-family { margin-top: clamp(34px, 4.5vw, 54px); }
+.term-family[hidden] + .term-family { margin-top: 0; }
 .term-blurb {
   margin: 0 0 14px;
   max-width: 46em;
@@ -683,7 +709,7 @@ h1, h2, h3, h4 { font-weight: 400; }
   font-size: clamp(17px, 1.9vw, 21px);
   line-height: 1.75;
 }
-.term-sources, .term-related {
+.term-sources, .term-related, .term-readers {
   max-width: 42em;
   margin-top: clamp(30px, 4vw, 44px);
   padding-top: 20px;
@@ -696,7 +722,7 @@ h1, h2, h3, h4 { font-weight: 400; }
   text-transform: uppercase;
   color: var(--ink-3);
 }
-.term-source-list {
+.term-source-list, .term-reader-list {
   display: grid;
   gap: 8px;
   margin: 0;
@@ -704,15 +730,33 @@ h1, h2, h3, h4 { font-weight: 400; }
   list-style: none;
   font-size: 14px;
 }
-.term-source-list a {
+.term-source-list a, .term-reader-list a {
   color: var(--accent-2);
   text-decoration: underline;
   text-decoration-color: var(--rule-2);
   text-underline-offset: 3px;
   overflow-wrap: anywhere;
 }
-.term-source-list a:hover { text-decoration-color: var(--accent); }
-[data-theme="dark"] .term-source-list a { color: var(--accent); }
+.term-source-list a:hover, .term-reader-list a:hover { text-decoration-color: var(--accent); }
+[data-theme="dark"] .term-source-list a,
+[data-theme="dark"] .term-reader-list a { color: var(--accent); }
+.term-reader-note {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+.term-reader-list li, .term-reader-list a { min-width: 0; }
+.term-reader-list a { display: block; }
+.term-reader-title { display: block; font-size: 14px; }
+.term-reader-en {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .term-chip-list {
   display: flex;
   flex-wrap: wrap;

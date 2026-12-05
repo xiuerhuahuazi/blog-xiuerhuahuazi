@@ -99,17 +99,18 @@ python3 -m http.server -d dist 8000
 
 ## 当前验收基线（2026-12-05 实测）
 
-- build：36 个生成页（含 16 篇手记与 13 个词表页；其中 sitemap.xml / robots.txt 也计入这 36 项），**生成侧**合计 497 KB（build 输出口径）——不含导入的 27 篇精读页；`dist/` 全部 61 个 HTML 合计约 5.57 MiB。
-- check：61 个页面 / 1699 个引用，exit 0（`OK：链接、资源、锚点与 canonical 都正常`）。
-- tests：13 条（`tests/test_sitecheck.py` 9 条 + `tests/test_analytics.py` 4 条），全过。
+- build：51 个生成页（含 16 篇手记与 28 个词表页；其中 sitemap.xml / robots.txt 也计入这 51 项），**生成侧**合计 584 KB（build 输出口径）——不含导入的 27 篇精读页；`dist/` 全部 76 个 HTML 合计约 5.67 MiB。
+- check：76 个页面 / 2068 个引用，exit 0（`OK：链接、资源、锚点与 canonical 都正常`）。
+- tests：16 条（`tests/test_sitecheck.py` 9 条 + `tests/test_analytics.py` 4 条 + `tests/test_terms.py` 3 条），全过。
 - 精读：27 篇（`src/readers/` 与 `readers.json` 各 27）；2026-12-02 全量重导（`--force`）已跑，随后 build / check / 单测全绿。
-- 数字随内容与模板变化；每次改版后重跑并更新本节（上一版基线是 2026-12-02：48 页 / 1364 引用 / 27 篇精读）。
+- 数字随内容与模板变化；每次改版后重跑并更新本节（上一版基线是词表刚落地时：36 个生成页、61 页 / 1699 引用 / 27 篇精读）。
 
 ## 内容工作流
 
 - 新手记：`tools/new_post.py` 写 `src/content/posts/<slug>.json`，自动 build + check。正文图片用 `{{ROOT}}img/...`，构建时按页面层级替换；不要写 `/img/...`。
 - 手记页两个可选块：`related`（相关文章 slug 列表，始终补足 3 篇：显式优先 → 标签重合度 → 日期；桌面渲染在左栏目录下的星座小球，≤1024px 移到文末）与 `files`（`{href,name,desc}`，文件放 `src/static/files/`，构建时算体积；正文以弹框预览纯文本、可复制，行内另有「下载」链接）。
 - 新精读：先在 `bilingual-readers` 生成 `cloud/`，再 `import_readers.py --force`，然后 build。分类、导读、`featured` 改 `src/content/readers_curated.json`。
+- 词表：改 `src/content/terms.json`；`readers` 字段只填真在该精读里出现过的 slug（构建时 `load_terms()` 校验，不在 `readers.json` 里就报错并指出两边的 slug），详情页据此渲染「在读过的文章里」。索引页的族筛选是 JS 渐进增强：无 JS 时筛选条隐藏、各族照常全部显示。
 - 首页「本期精读」的编辑判据（2026-12-02 定）：位置只有一篇，由 `readers_curated.json` 的 `featured` 指定 slug；未指定时落到最新一篇，全空则首页不渲染这张卡（`blog/pages.py` 的 `FEATURED`）。被选中那篇会从首页下方列表剔除，并接管首页 og:image。
   - 「本期」指**这一轮更新**，不是自然月或自然周：站点不定刊，新一轮精读进来就应重新点名，不按日期自动轮换。
   - 判据四条，按顺序看：①读完能改变做法——读者会回去重估手里的活，而非只多知道一件事；②咬住站点主线——优先补书架空位、能把既有篇目串起来的那类；③无前置知识也能读进去（长文自带入口，如具体故事或场景）；④时机——话题还新，且与站内既有篇目不重复。

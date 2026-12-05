@@ -1,4 +1,4 @@
-/* 站点交互：主题切换（含圆形揭示）、滚动渐入、阅读进度、目录高亮。无依赖。 */
+/* 站点交互：主题切换（含圆形揭示）、滚动渐入、阅读进度、目录高亮、词表族筛选。无依赖。 */
 (function () {
   'use strict';
 
@@ -561,4 +561,33 @@
       }
     });
   }
+})();
+
+/* 词表索引：按族筛选。脚本没跑时筛选条不出现（模板里带 hidden），各族照常全部展开。 */
+(function () {
+  'use strict';
+
+  var bar = document.querySelector('[data-term-filters]');
+  if (!bar) return;
+  var buttons = bar.querySelectorAll('[data-term-filter]');
+  var families = document.querySelectorAll('.term-family[data-family]');
+  if (!buttons.length || !families.length) return;
+
+  function apply(value) {
+    Array.prototype.forEach.call(buttons, function (btn) {
+      var on = btn.getAttribute('data-term-filter') === value;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(families, function (el) {
+      el.hidden = value !== '' && el.getAttribute('data-family') !== value;
+    });
+  }
+
+  Array.prototype.forEach.call(buttons, function (btn) {
+    btn.addEventListener('click', function () {
+      apply(btn.getAttribute('data-term-filter'));
+    });
+  });
+
+  bar.hidden = false;
 })();

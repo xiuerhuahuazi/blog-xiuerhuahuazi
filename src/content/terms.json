@@ -16,9 +16,14 @@
       "blurb": "并发与一致性里，那些说得清、也断言得了的词。"
     },
     {
-      "id": "logic",
-      "name": "逻辑",
-      "blurb": "识别「因为没测所以全绿」。"
+      "id": "storage",
+      "name": "存储与缓存",
+      "blurb": "写下去之后会发生什么：落盘、过期、删除与多数派。"
+    },
+    {
+      "id": "judgment",
+      "name": "工程判断",
+      "blurb": "范围、边界与承重：什么时候该停、该拆、该重做。"
     }
   ],
   "terms": [
@@ -36,7 +41,10 @@
           "url": "https://gamerant.com/celeste-coyote-time-mechanic-platforming-impact-hidden-mechanics/"
         }
       ],
-      "related": ["hitstop", "impact-frame"],
+      "related": [
+        "hitstop",
+        "impact-frame"
+      ],
       "added": "2026-12-05"
     },
     {
@@ -47,7 +55,10 @@
       "one_line": "命中瞬间双方定格几帧，让打击有重量。",
       "ask": "删除、支付这类不可逆操作命中时，给 80–120ms 的定格与压缩，而不是只弹一条 toast。",
       "detail": "格斗游戏里也叫 hit lag：攻击命中的一瞬间，双方动作冻结几十毫秒，配合音效与轻微压缩，重量感就出来了。\n\n误用很常见：给所有交互都加停顿，界面就变成卡顿。判据是**只有不可逆的操作配得上顿帧**——删库、支付、提交，别的用普通过渡。\n\n验收的样子：顿帧时长是常量、可配，且不阻塞输入队列（暂停渲染，不暂停事件）。",
-      "related": ["coyote-time", "impact-frame"],
+      "related": [
+        "coyote-time",
+        "impact-frame"
+      ],
       "added": "2026-12-05"
     },
     {
@@ -68,7 +79,9 @@
           "url": "https://www.japan-expo-paris.com/en/menu/guests-list_101511/invites/vincent-chansard_4703.htm"
         }
       ],
-      "related": ["hitstop"],
+      "related": [
+        "hitstop"
+      ],
       "added": "2026-12-05"
     },
     {
@@ -79,7 +92,10 @@
       "one_line": "人感觉到的等待，和系统真实的耗时不是一回事。",
       "ask": "所有超过 100ms 的操作都要有即时反馈：按钮态、骨架、进度，三者选一个。",
       "detail": "真实延迟 300ms，但界面在 16ms 内动了，人就觉得快；反过来，真实延迟只有 100ms，界面一动不动，就像卡死。\n\n所以「压后端耗时」和「让人觉得不卡」是两件事，可以分开做，也该分开测。要测的是**反馈延迟**（点击到第一帧变化），不是接口耗时。\n\n老游戏里有个极端例子：SimCity 启动时那句 Reticulating Splines，在真活儿开始前先把进度条演出来——很诚实的不诚实。",
-      "related": ["optimistic-ui", "graceful-degradation"],
+      "related": [
+        "optimistic-ui",
+        "graceful-degradation"
+      ],
       "added": "2026-12-05"
     },
     {
@@ -90,7 +106,10 @@
       "one_line": "先按成功渲染，失败了再回滚。",
       "ask": "点赞、评论、提交即时上屏，失败时给出可见的回滚与重试。",
       "detail": "用户点下去的那一刻，界面就当它成功了——不等服务端返回。省掉的是那一整段等待。\n\n两个坑：回滚必须**看得见**（静默失败等于数据凭空消失）；连续点击要合并（否则回滚时不知道退回哪一版）。\n\n验收的样子：断网点击，界面先成功、再明确变灰并给出重试；恢复网络后不会重复提交。",
-      "related": ["perceived-latency", "graceful-degradation"],
+      "related": [
+        "perceived-latency",
+        "graceful-degradation"
+      ],
       "added": "2026-12-05"
     },
     {
@@ -101,7 +120,10 @@
       "one_line": "依赖挂掉之后，核心功能还在。",
       "ask": "接口超时先出缓存，并显式标出数据的时间。",
       "detail": "不是「挂了也还能跑」，是「挂了要退到一个定义过的形态」：只读、缓存、排队重试、功能关闭但入口留说明。\n\n前提是先写下**最低可用形态**——这个页面在什么都不能用时，至少要能干什么？写不出来，降级就只能是空白页。\n\n验收的样子：把依赖全断，逐页走一遍，每一页都还能回答「现在是什么状态、我能做什么」。",
-      "related": ["perceived-latency", "optimistic-ui"],
+      "related": [
+        "perceived-latency",
+        "optimistic-ui"
+      ],
       "added": "2026-12-05"
     },
     {
@@ -112,8 +134,14 @@
       "one_line": "默认只给主路径，细节按需展开。",
       "ask": "首屏只放三个必填项，其余配置折叠；高级选项不删，只是不挡路。",
       "detail": "复杂度不会消失，只会转移。渐进披露是把它从「所有人每次都要付」变成「需要的人自己打开」。\n\n判据：首屏信息量 = 主路径所需的最小集合。做不到时，通常是主路径本身还没定下来。\n\n反例：把关键信息也折起来，用户找不到——那不是披露，是藏。",
-      "related": ["information-scent"],
-      "added": "2026-12-05"
+      "related": [
+        "information-scent"
+      ],
+      "added": "2026-12-05",
+      "readers": [
+        "seeing-like-an-agent",
+        "claude-subagent-loop"
+      ]
     },
     {
       "slug": "information-scent",
@@ -129,7 +157,9 @@
           "url": "https://www.sciencedirect.com/topics/computer-science/information-foraging"
         }
       ],
-      "related": ["progressive-disclosure"],
+      "related": [
+        "progressive-disclosure"
+      ],
       "added": "2026-12-05"
     },
     {
@@ -140,8 +170,14 @@
       "one_line": "「好事最终会发生」，与 safety（坏事永不发生）成对。",
       "ask": "描述系统时别说「不会出错」，要说「最终会好，多久之内好」。",
       "detail": "并发理论把承诺分成两半：safety 说的是永远不会有坏状态，liveness 说的是迟早会到好状态。死锁、饥饿、活锁，全是 liveness 的失败。\n\n工程上的用处是逼出时间量：一个没有时限的「最终一致」，在验收里等于没说。\n\n验收的样子：写清收敛窗口（比如「重试后 30 秒内一致」），并且有一条测试能等它。",
-      "related": ["deadlock-freedom", "linearizability"],
-      "added": "2026-12-05"
+      "related": [
+        "deadlock-freedom",
+        "linearizability"
+      ],
+      "added": "2026-12-05",
+      "readers": [
+        "super-agent-design"
+      ]
     },
     {
       "slug": "deadlock-freedom",
@@ -151,7 +187,10 @@
       "one_line": "不存在一组进程互相等着、谁都不动。",
       "ask": "并发路径上不许有循环等待：给出锁顺序，或者给出超时与放弃。",
       "detail": "死锁不需要所有进程参与——两个互相等锁的线程就够，剩下的照常运行。所以判据是「不存在循环等待」，不是「大家都没卡住」。\n\n两种修法：全局锁顺序（理论保证，代码里靠约定），或者超时放弃（工程上更常见，代价是要处理放弃后的状态）。\n\n验收的样子：并发用例能卡住复现，修复后卡不住；或者锁顺序写在代码旁边，review 时能对照。",
-      "related": ["liveness", "linearizability"],
+      "related": [
+        "liveness",
+        "linearizability"
+      ],
       "added": "2026-12-05"
     },
     {
@@ -162,18 +201,252 @@
       "one_line": "每个操作都像在调用与返回之间的某一点，原子地生效。",
       "ask": "说清「这个队列保证线性一致」，比说「线程安全」有用得多。",
       "detail": "Herlihy 与 Wing 在 1990 年给出的定义：并发操作可以按某个顺序排成一列，让每个操作看起来是在自己的调用与返回之间瞬间完成的，且符合真实时间顺序。\n\n它是单对象的强一致语义，也是「分布式锁到底保证了什么」的常用口径。说「线程安全」是模糊的，说「线性一致」是可以被验证的。\n\n验收的样子：拿一个线性一致性检查器跑历史；或者退一步，在文档里写明「不保证」，别含糊。",
-      "related": ["liveness", "deadlock-freedom"],
-      "added": "2026-12-05"
+      "related": [
+        "liveness",
+        "deadlock-freedom"
+      ],
+      "added": "2026-12-05",
+      "readers": [
+        "super-agent-design"
+      ]
     },
     {
       "slug": "vacuously-true",
       "term": "vacuously true",
       "zh": "空真",
-      "family": "logic",
+      "family": "judgment",
       "one_line": "前件为假时，蕴含式整体为真——没有独角兽，「所有独角兽都会飞」就成立。",
       "ask": "抓空真绿：让 CI 报跳过了几条，而不是只报通过。",
       "detail": "逻辑上无懈可击，工程上极其危险：测试没跑、用例集是空的、循环体一次都没进——所有断言都「通过」，因为它们没被执行。\n\n这类绿比红色更难发现，因为它长得和成功一样。\n\n验收的样子：测试输出带「跑了多少 / 跳过多少 / 空集合多少」，把 0 条也当成结果报出来。",
       "related": [],
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "idempotent",
+      "term": "idempotent",
+      "zh": "幂等",
+      "family": "correctness",
+      "one_line": "同一个操作执行一次和执行两次，结果一样。",
+      "ask": "让重试、webhook、迁移都重放安全：重复执行不会二次扣款。",
+      "detail": "幂等不是「不会出错」，是「出错重来也不会多算一次」。这正是重试的前提：网络抖动导致的重复请求，在生产里是常态而不是意外。\n\n坑在 HTTP 上：GET 天然幂等，POST 默认不是。要幂等就得带幂等键（idempotency key），服务端记住这个键已经处理过。\n\n验收的样子：同一条请求连发两遍，断言账户余额只变一次；或者断言第二次返回的是第一次的结果。",
+      "sources": [],
+      "related": [
+        "wait-freedom",
+        "conformance"
+      ],
+      "added": "2026-12-05",
+      "readers": [
+        "claude-verification"
+      ]
+    },
+    {
+      "slug": "wait-freedom",
+      "term": "wait-freedom",
+      "zh": "无等待",
+      "family": "correctness",
+      "one_line": "每个操作都能在有限步内完成，不管别人多慢、多不走运。",
+      "ask": "说清并发结构的强度：无等待 > 无锁 > 无死锁，别只写「线程安全」。",
+      "detail": "这是并发里的强度阶梯：wait-free 保证每个线程都在有限步内完成；lock-free 保证系统整体有进展（个别线程可能饿死）；obstruction-free 只在没有竞争时保证进展。无死锁只是最低的那一档。\n\n评论区有人用「wait freedom > deadlock freedom」点出这层关系——系统不会卡住，不等于你的那一次调用会返回。\n\n代价要说清：无等待通常靠 CAS 循环或单写者设计，实现和证明都更贵。要求它之前先问值不值。",
+      "sources": [],
+      "related": [
+        "deadlock-freedom",
+        "liveness"
+      ],
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "conformance",
+      "term": "conformance",
+      "zh": "符合性",
+      "family": "correctness",
+      "one_line": "实现与规范逐条对得上，并且每一条都有测试可指。",
+      "ask": "要一份符合性清单：规范第几条对应哪一条测试，缺的标出来。",
+      "detail": "「测试都过了」证明不了符合性——它只证明测过的那部分对。符合性要的是反向覆盖：规范里每一条都能指到一个检查点。\n\n适合用在协议、编解码、兼容层这类「有外部契约」的地方。没有外部契约时，先写契约再谈符合。\n\n验收的样子：规范文档按条编号，测试名里带编号；跑一遍能数出缺口。",
+      "sources": [],
+      "related": [
+        "idempotent",
+        "linearizability"
+      ],
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "orthogonality",
+      "term": "orthogonality",
+      "zh": "正交性",
+      "family": "judgment",
+      "one_line": "两个维度互不牵动：改一个，另一个的行为不变。",
+      "ask": "把功能拆成互不干扰的维度，别让一个开关悄悄改掉三个行为。",
+      "detail": "判据很硬：任意两个维度的组合都必须有意义——笛卡尔积里不能有空洞。出现「A 和 B 不能同时开」时，通常说明这两个维度没拆对。\n\n正交的收益是可预测：用户（和 agent）能独立推理每个开关，不用背例外表。代价是设计时要多花一次拆解的功夫。",
+      "sources": [],
+      "related": [
+        "gold-plating",
+        "load-bearing"
+      ],
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "gold-plating",
+      "term": "gold-plating",
+      "zh": "镀金",
+      "family": "judgment",
+      "one_line": "超出需求范围的打磨，成本记在自己账上。",
+      "ask": "明确「这次不做什么」，把超范围的好点子记成待办，不顺手做。",
+      "detail": "镀金不是「质量要求高」，是范围失控：功能已经够了，还在加没人要的边角。它的隐性成本是后续每次维护都要养着它。\n\n判据只有一条：这行改动能不能追溯到某条需求或某次实测？追不到就是在镀金。\n\n评论区把它列进「该学的词」，正是因为它能被说出来、当场否决。",
+      "sources": [],
+      "related": [
+        "load-bearing",
+        "directionally-bad"
+      ],
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "load-bearing",
+      "term": "load-bearing",
+      "zh": "承重",
+      "family": "judgment",
+      "one_line": "这块在承担结构重量——动它，别处会塌。",
+      "ask": "改动前先问「这是承重的吗」，是的话先补测试再动手。",
+      "detail": "借自建筑：装饰墙可以敲，承重墙不行。代码里判断承重看三样——多少地方引用它、坏掉时谁会先红、有没有替代路径。\n\n危险的是「看起来像垃圾」的承重件：没人引用的旧接口，其实是外部调用方在靠它。\n\n验收的样子：动之前有一条测试能证明它现在是对的，动之后那条测试仍然过。",
+      "sources": [],
+      "related": [
+        "gold-plating",
+        "orthogonality"
+      ],
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "directionally-bad",
+      "term": "directionally bad",
+      "zh": "方向性错误",
+      "family": "judgment",
+      "one_line": "不是差一点，是往错的方向走——继续优化只会更远。",
+      "ask": "评审时区分「不够好」和「方向不对」：后者重做，不要打磨。",
+      "detail": "判据：继续投入能不能收敛到目标？能，是程度问题；不能，是方向问题。把这两件事分开，才能让「停下来重做」变成一个可命名的决定，而不是情绪化的否定。\n\n最常见的浪费不是做得差，是把方向错的方案打磨得很精致。",
+      "sources": [],
+      "related": [
+        "gold-plating",
+        "load-bearing"
+      ],
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "stale-while-revalidate",
+      "term": "stale-while-revalidate",
+      "zh": "过期先给、后台刷新",
+      "family": "storage",
+      "one_line": "先把过期的旧数据交出去，同时在后台刷新。",
+      "ask": "让列表页秒开：缓存先出、标上时间，后台拉到新的再替换。",
+      "detail": "这既是 HTTP 的 `Cache-Control` 指令名，也是一类前端策略：宁可给出略旧的答案，也不要让用户盯着空白。\n\n关键不在技术，在诚实——不标「这是多久以前的数据」，就是拿旧数据骗人。\n\n验收的样子：断网打开仍有内容，并且明确写着「上次更新 3 分钟前」。",
+      "sources": [],
+      "related": [
+        "tail-latency",
+        "tombstone"
+      ],
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "tail-latency",
+      "term": "tail latency",
+      "zh": "尾部延迟",
+      "family": "storage",
+      "one_line": "平均值好看没用，慢的那 1% 决定体验。",
+      "ask": "报 p95 / p99 而不是平均；一个请求卡住就是整个页面卡住。",
+      "detail": "一个页面要等最慢的那个请求，所以延迟的分布比均值重要得多。规模越大，尾部越难压：一千个分片里只要有一个慢，99% 的请求都会被它拖住。\n\n验收的样子：用直方图看分布，不看平均值；一次压测同时报 p50 / p95 / p99。",
+      "sources": [],
+      "related": [
+        "perceived-latency",
+        "stale-while-revalidate"
+      ],
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "torn-write",
+      "term": "torn write",
+      "zh": "撕裂写",
+      "family": "storage",
+      "one_line": "写到一半断电，落盘的是半个新、半个旧。",
+      "ask": "关键写入要原子：写临时文件 + fsync + rename，或者加校验和。",
+      "detail": "文件系统通常只保证单块的原子性，跨块的覆盖写没有这个承诺；数据库则在应用层用 WAL 或双写来补。\n\n最容易被忽略的是「顺序」：先写数据再写元数据，中间断电就会留下指向垃圾的指针。\n\n验收的样子：断电注入测试；退一步，至少确认写入路径是 rename 而不是原地覆盖。",
+      "sources": [],
+      "related": [
+        "fsync-lies",
+        "tombstone"
+      ],
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "fsync-lies",
+      "term": "fsync lies",
+      "zh": "fsync 撒谎",
+      "family": "storage",
+      "one_line": "fsync 返回成功，不代表数据真的到了盘上。",
+      "ask": "对「必须不丢」的写入，确认 fsync 语义与硬件写缓存设置，别只信返回值。",
+      "detail": "磁盘缓存、RAID 控制器缓存、文件系统模式、虚拟化层，任何一层都可能把这次 fsync 吞掉。它返回的常常是「内核收到了」，不是「介质记住了」。\n\n这也是很多数据库在掉电后丢掉最后几条写入的原因——不是没调 fsync，是调了也不算数。\n\n验收的样子：知道你这块盘 write cache 开没开；对关键写入，接受「要么确认，要么承认可能丢」。",
+      "sources": [],
+      "related": [
+        "torn-write",
+        "quorum"
+      ],
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "tombstone",
+      "term": "tombstone",
+      "zh": "墓碑",
+      "family": "storage",
+      "one_line": "删除不是删掉，是留一个「这里死过」的标记。",
+      "ask": "分布式删除要留墓碑并定期回收（TTL），否则删掉的记录会复活。",
+      "detail": "删一条记录时，如果只删本地副本，别的副本同步回来就会把它「复活」。墓碑就是一条比原记录更新的「已删除」事实，让删除能传播。\n\n代价是墓碑会堆积：查询要过滤、空间要回收，回收早了又会复活。所以它有 TTL，而不是永久保留。\n\n验收的样子：删完让副本重新同步，记录不会回来。",
+      "sources": [],
+      "related": [
+        "stale-while-revalidate",
+        "torn-write"
+      ],
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "quorum",
+      "term": "quorum",
+      "zh": "法定人数",
+      "family": "storage",
+      "one_line": "读写各要凑够一定数量的节点，才算数。",
+      "ask": "写 W + 读 R > N 才保证读到最新，把这个不等式写进配置说明。",
+      "detail": "经典配置是 N=3、W=2、R=2：任意一次读和任意一次写至少共享一个节点，所以读得到最新的那次写。\n\n反例最危险：W=1 却想要强一致——配置自洽，语义却是空的。\n\n验收的样子：把 N/W/R 写成一行注释，附上这个不等式；改任何一个数字时有人能看懂它在保证什么。",
+      "sources": [],
+      "related": [
+        "linearizability",
+        "tombstone"
+      ],
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "input-buffering",
+      "term": "input buffering",
+      "zh": "输入缓冲",
+      "family": "game-feel",
+      "one_line": "在动作结束前就把你按下的下一招存住，结束后立刻放出来。",
+      "ask": "快节奏操作不丢输入：把动作结束前 100–200ms 内的指令排队，而不是丢弃。",
+      "detail": "没有缓冲时，玩家在收招的几十毫秒里按键会被吞掉，手感立刻变「粘」。缓冲把这段死时间变成可感知的连续。\n\n它是旋钮：短了没用，长了会出现「我按一次它自己动两下」的失控感。\n\n验收的样子：收招窗口内连续两次按键，预期动作恰好执行两次；窗口外按键不排入队列。",
+      "sources": [],
+      "related": [
+        "coyote-time",
+        "hitstop"
+      ],
+      "added": "2026-12-05"
+    },
+    {
+      "slug": "tla-plus",
+      "term": "TLA+",
+      "zh": "时序逻辑动作语言",
+      "family": "correctness",
+      "one_line": "用数学规格描述并发系统，再让模型检查器把状态空间跑一遍。",
+      "ask": "对关键协议先写规格、跑模型检查，再写代码。",
+      "detail": "Lamport 的形式化规格语言：先把「系统应该怎样」写成状态机与不变式，再由 TLC 穷举状态空间找反例。它擅长的是设计层的错——两阶段提交、复制、锁协议在写代码之前就能被证伪。\n\n要说清它证明的是什么：规格里没有这个错误；它不证明代码实现了这个规格。\n\n它适合「错一次代价很高、状态空间又不大」的场景，不适合所有模块。",
+      "sources": [],
+      "related": [
+        "liveness",
+        "linearizability"
+      ],
       "added": "2026-12-05"
     }
   ]

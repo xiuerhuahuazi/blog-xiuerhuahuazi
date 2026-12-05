@@ -42,7 +42,7 @@ TERMS_REQUIRED = ("slug", "term", "zh", "family", "one_line", "ask")
 
 
 def load_terms():
-    """读取词表数据；缺必填字段、族不存在或 related 悬空时指出词条并终止。"""
+    """读取词表数据；缺必填字段、族不存在、related / readers 悬空时指出词条并终止。"""
     path = TERMS
     if not path.is_file():
         raise SystemExit(f"找不到 {path.relative_to(ROOT)}")
@@ -64,11 +64,16 @@ def load_terms():
         if slug in slugs:
             raise SystemExit(f"{path.relative_to(ROOT)}：slug {slug!r} 重复")
         slugs.add(slug)
+    reader_slugs = {r["slug"] for r in load_readers()}
     for t in terms:
         for related_slug in t.get("related") or []:
             if related_slug not in slugs:
                 raise SystemExit(
                     f"{path.relative_to(ROOT)}：词条 {t['slug']} 的 related 指向不存在的 slug {related_slug!r}")
+        for reader_slug in t.get("readers") or []:
+            if reader_slug not in reader_slugs:
+                raise SystemExit(
+                    f"{path.relative_to(ROOT)}：词条 {t['slug']} 的 readers 指向不存在的精读 slug {reader_slug!r}")
     return families, terms
 
 

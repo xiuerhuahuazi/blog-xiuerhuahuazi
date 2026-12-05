@@ -22,6 +22,7 @@ from .utils import abs_url, depth_of, esc, human_date, nav_html, rel, txt
 READERS = load_readers()
 FAMILIES, TERMS = load_terms()
 FEATURED = next((r for r in READERS if r.get("featured")), READERS[0] if READERS else None)
+READER_BY_SLUG = {r["slug"]: r for r in READERS}
 TODAY = date.today().isoformat()
 
 T = Templates(TEMPLATES)
@@ -178,17 +179,25 @@ def build_notes_index(posts):
 
 
 def build_terms_index(families, terms):
+    filter_buttons = PARTIALS.render("term-filter-button.html", {
+        "id": "", "label": "全部", "pressed": "true",
+    })
     groups = []
     for f in families:
         members = [t for t in terms if t["family"] == f["id"]]
         rows = "".join(term_row(t, f"{t['slug']}/", index=i)
                        for i, t in enumerate(members))
+        filter_buttons += PARTIALS.render("term-filter-button.html", {
+            "id": esc(f["id"]), "label": txt(f["name"]), "pressed": "false",
+        })
         groups.append(PARTIALS.render("term-family.html", {
+            "family": esc(f["id"]),
             "head": section_head(txt(f["name"]), len(members)),
             "blurb": txt(f["blurb"]),
             "rows": rows,
         }))
     body = T.render("terms.html", {
+        "filter_buttons": filter_buttons,
         "groups": "".join(groups),
         "source_url": "https://x.com/poteto/status/2128224903812006072",
     })
@@ -221,6 +230,14 @@ def build_term(t, families, terms):
             "url": esc(s["url"]), "title": txt(s["title"]),
         }) for s in t["sources"])
         sources_html = PARTIALS.render("term-sources.html", {"rows": rows})
+    readers_html = ""
+    if t.get("readers"):
+        rows = "".join(PARTIALS.render("term-reader.html", {
+            "href": rel(depth) + f"readers/{slug}/",
+            "title": txt(READER_BY_SLUG[slug]["title_zh"]),
+            "en": txt(READER_BY_SLUG[slug]["title_en"]),
+        }) for slug in t["readers"])
+        readers_html = PARTIALS.render("term-readers.html", {"rows": rows})
     chips = "".join(PARTIALS.render("term-chip.html", {
         "href": rel(depth) + f"terms/{q['slug']}/",
         "term": txt(q["term"]), "zh": txt(q["zh"]),
@@ -233,6 +250,7 @@ def build_term(t, families, terms):
         "ask": PARTIALS.render("term-ask.html", {"ask": txt(t["ask"])}),
         "detail": convert(t["detail"], {}),
         "sources": sources_html, "related": related_html,
+        "readers": readers_html,
     })
     return render_page(f"terms/{t['slug']}/index.html", t["term"], t["one_line"],
                        body, active="terms/", bodyclass="is-term")
