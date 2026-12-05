@@ -99,8 +99,8 @@ python3 -m http.server -d dist 8000
 
 ## 当前验收基线（2026-12-05 实测）
 
-- build：51 个生成页（含 16 篇手记与 28 个词表页；其中 sitemap.xml / robots.txt 也计入这 51 项），**生成侧**合计 584 KB（build 输出口径）——不含导入的 27 篇精读页；`dist/` 全部 76 个 HTML 合计约 5.67 MiB。
-- check：76 个页面 / 2068 个引用，exit 0（`OK：链接、资源、锚点与 canonical 都正常`）。
+- build：51 个生成页（含 16 篇手记与 28 个词表页；其中 sitemap.xml / robots.txt 也计入这 51 项），**生成侧**合计 591 KB（build 输出口径）——不含导入的 27 篇精读页；`dist/` 全部 76 个 HTML 合计约 5.67 MiB。
+- check：76 个页面 / 2069 个引用，exit 0（`OK：链接、资源、锚点与 canonical 都正常`）。
 - tests：16 条（`tests/test_sitecheck.py` 9 条 + `tests/test_analytics.py` 4 条 + `tests/test_terms.py` 3 条），全过。
 - 精读：27 篇（`src/readers/` 与 `readers.json` 各 27）；2026-12-02 全量重导（`--force`）已跑，随后 build / check / 单测全绿。
 - 数字随内容与模板变化；每次改版后重跑并更新本节（上一版基线是词表刚落地时：36 个生成页、61 页 / 1699 引用 / 27 篇精读）。

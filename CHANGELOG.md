@@ -6,6 +6,8 @@
 
 ### Added
 
+- 词表补齐出处：24/27 个词给出经过核对的来源页（RFC/NIST/ACM/NN/g 官方文档等），`orthogonality` / `load-bearing` / `directionally-bad` 三个词核不到合适页面，宁缺不写；索引页注明这条口径。`load-bearing` 补一条精读反查（harness-reader）。
+
 - 词表扩充到 5 个族 / 27 个词：新增 15 个词与 2 个族（`storage` 存储与缓存、`judgment` 工程判断，原 `logic` 逻辑改为工程判断口径）；带 `readers` 的词条在详情页反查精读（`load_terms()` 校验 slug 在 `readers.json` 里，块标题「在读过的文章里」，无 `readers` 不渲染），索引页加按族筛选（`aria-pressed` 同步；无 JS 时筛选条隐藏、各族照常全部显示）。
 
 - 新增内容类型「词表」：`src/content/terms.json`（4 个族、12 个词）驱动 `/terms/` 索引与 `/terms/<slug>/` 详情页；每行给出英文词、中文小字、一句话与族标签，详情页含「能要什么」、Markdown 释义、出处与同族/相关链接。首页在技术手记后加词表条（前 4 行 + 全部链接），导航、sitemap、about 文案同步；`load_terms()` 校验必填字段、族归属与 related 悬空，失败时指出 slug 与字段。

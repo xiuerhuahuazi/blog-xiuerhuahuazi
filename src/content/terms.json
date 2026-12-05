@@ -59,7 +59,13 @@
         "coyote-time",
         "impact-frame"
       ],
-      "added": "2026-12-05"
+      "added": "2026-12-05",
+      "sources": [
+        {
+          "title": "论文《What Features Influence Impact Feel?》（arXiv，含 hit stop 的定义与帧数实例）",
+          "url": "https://arxiv.org/html/2208.06155v2"
+        }
+      ]
     },
     {
       "slug": "impact-frame",
@@ -96,7 +102,13 @@
         "optimistic-ui",
         "graceful-degradation"
       ],
-      "added": "2026-12-05"
+      "added": "2026-12-05",
+      "sources": [
+        {
+          "title": "ACM 论文 · 多模态反馈如何缓解用户感知延迟",
+          "url": "https://dl.acm.org/doi/10.1145/3652988.3673965"
+        }
+      ]
     },
     {
       "slug": "optimistic-ui",
@@ -110,7 +122,13 @@
         "perceived-latency",
         "graceful-degradation"
       ],
-      "added": "2026-12-05"
+      "added": "2026-12-05",
+      "sources": [
+        {
+          "title": "Flutter 官方文档 · Optimistic state",
+          "url": "https://docs.flutter.dev/app-architecture/design-patterns/optimistic-state"
+        }
+      ]
     },
     {
       "slug": "graceful-degradation",
@@ -124,7 +142,13 @@
         "perceived-latency",
         "optimistic-ui"
       ],
-      "added": "2026-12-05"
+      "added": "2026-12-05",
+      "sources": [
+        {
+          "title": "ScienceDirect · Graceful degradation（含 TCP 与 Web 的例子）",
+          "url": "https://www.sciencedirect.com/topics/computer-science/graceful-degradation"
+        }
+      ]
     },
     {
       "slug": "progressive-disclosure",
@@ -141,6 +165,12 @@
       "readers": [
         "seeing-like-an-agent",
         "claude-subagent-loop"
+      ],
+      "sources": [
+        {
+          "title": "Nielsen Norman Group · Progressive Disclosure",
+          "url": "https://www.nngroup.com/articles/progressive-disclosure/"
+        }
       ]
     },
     {
@@ -177,6 +207,12 @@
       "added": "2026-12-05",
       "readers": [
         "super-agent-design"
+      ],
+      "sources": [
+        {
+          "title": "ACM 论文（dBFT 协议）里的 liveness 定义",
+          "url": "https://dl.acm.org/doi/10.1145/3568314"
+        }
       ]
     },
     {
@@ -191,7 +227,13 @@
         "liveness",
         "linearizability"
       ],
-      "added": "2026-12-05"
+      "added": "2026-12-05",
+      "sources": [
+        {
+          "title": "ScienceDirect · Deadlock Freedom",
+          "url": "https://www.sciencedirect.com/topics/computer-science/deadlock-freedom"
+        }
+      ]
     },
     {
       "slug": "linearizability",
@@ -208,6 +250,12 @@
       "added": "2026-12-05",
       "readers": [
         "super-agent-design"
+      ],
+      "sources": [
+        {
+          "title": "Herlihy & Wing, 1990 · Linearizability: a correctness condition for concurrent objects（ACM TOPLAS）",
+          "url": "https://dl.acm.org/doi/abs/10.1145/78969.78972"
+        }
       ]
     },
     {
@@ -219,7 +267,13 @@
       "ask": "抓空真绿：让 CI 报跳过了几条，而不是只报通过。",
       "detail": "逻辑上无懈可击，工程上极其危险：测试没跑、用例集是空的、循环体一次都没进——所有断言都「通过」，因为它们没被执行。\n\n这类绿比红色更难发现，因为它长得和成功一样。\n\n验收的样子：测试输出带「跑了多少 / 跳过多少 / 空集合多少」，把 0 条也当成结果报出来。",
       "related": [],
-      "added": "2026-12-05"
+      "added": "2026-12-05",
+      "sources": [
+        {
+          "title": "EPFL GraphSearch · Vacuous truth",
+          "url": "https://graphsearch.epfl.ch/en/concept/51672"
+        }
+      ]
     },
     {
       "slug": "idempotent",
@@ -229,7 +283,12 @@
       "one_line": "同一个操作执行一次和执行两次，结果一样。",
       "ask": "让重试、webhook、迁移都重放安全：重复执行不会二次扣款。",
       "detail": "幂等不是「不会出错」，是「出错重来也不会多算一次」。这正是重试的前提：网络抖动导致的重复请求，在生产里是常态而不是意外。\n\n坑在 HTTP 上：GET 天然幂等，POST 默认不是。要幂等就得带幂等键（idempotency key），服务端记住这个键已经处理过。\n\n验收的样子：同一条请求连发两遍，断言账户余额只变一次；或者断言第二次返回的是第一次的结果。",
-      "sources": [],
+      "sources": [
+        {
+          "title": "IETF · Idempotency-Key 草案（幂等与 HTTP 方法）",
+          "url": "https://www.ietf.org/archive/id/draft-idempotency-header-00.txt"
+        }
+      ],
       "related": [
         "wait-freedom",
         "conformance"
@@ -247,7 +306,12 @@
       "one_line": "每个操作都能在有限步内完成，不管别人多慢、多不走运。",
       "ask": "说清并发结构的强度：无等待 > 无锁 > 无死锁，别只写「线程安全」。",
       "detail": "这是并发里的强度阶梯：wait-free 保证每个线程都在有限步内完成；lock-free 保证系统整体有进展（个别线程可能饿死）；obstruction-free 只在没有竞争时保证进展。无死锁只是最低的那一档。\n\n评论区有人用「wait freedom > deadlock freedom」点出这层关系——系统不会卡住，不等于你的那一次调用会返回。\n\n代价要说清：无等待通常靠 CAS 循环或单写者设计，实现和证明都更贵。要求它之前先问值不值。",
-      "sources": [],
+      "sources": [
+        {
+          "title": "CACM · The Balancing Act of Choosing Nonblocking Features（非阻塞进展的强度阶梯）",
+          "url": "https://cacm.acm.org/practice/the-balancing-act-of-choosing-nonblocking-features/"
+        }
+      ],
       "related": [
         "deadlock-freedom",
         "liveness"
@@ -262,7 +326,12 @@
       "one_line": "实现与规范逐条对得上，并且每一条都有测试可指。",
       "ask": "要一份符合性清单：规范第几条对应哪一条测试，缺的标出来。",
       "detail": "「测试都过了」证明不了符合性——它只证明测过的那部分对。符合性要的是反向覆盖：规范里每一条都能指到一个检查点。\n\n适合用在协议、编解码、兼容层这类「有外部契约」的地方。没有外部契约时，先写契约再谈符合。\n\n验收的样子：规范文档按条编号，测试名里带编号；跑一遍能数出缺口。",
-      "sources": [],
+      "sources": [
+        {
+          "title": "NIST · Conformance Testing（符合性的定义与测试程序）",
+          "url": "https://www.nist.gov/itl/ai/applied-ai-research-group/conformance-testing"
+        }
+      ],
       "related": [
         "idempotent",
         "linearizability"
@@ -292,7 +361,12 @@
       "one_line": "超出需求范围的打磨，成本记在自己账上。",
       "ask": "明确「这次不做什么」，把超范围的好点子记成待办，不顺手做。",
       "detail": "镀金不是「质量要求高」，是范围失控：功能已经够了，还在加没人要的边角。它的隐性成本是后续每次维护都要养着它。\n\n判据只有一条：这行改动能不能追溯到某条需求或某次实测？追不到就是在镀金。\n\n评论区把它列进「该学的词」，正是因为它能被说出来、当场否决。",
-      "sources": [],
+      "sources": [
+        {
+          "title": "Microsoft 博客 · Feature creep, gold plating, and the Product Backlog",
+          "url": "https://learn.microsoft.com/zh-tw/archive/blogs/jsocha/feature-creep-gold-plating-and-the-product-backlog"
+        }
+      ],
       "related": [
         "load-bearing",
         "directionally-bad"
@@ -312,7 +386,10 @@
         "gold-plating",
         "orthogonality"
       ],
-      "added": "2026-12-05"
+      "added": "2026-12-05",
+      "readers": [
+        "harness-reader"
+      ]
     },
     {
       "slug": "directionally-bad",
@@ -337,7 +414,12 @@
       "one_line": "先把过期的旧数据交出去，同时在后台刷新。",
       "ask": "让列表页秒开：缓存先出、标上时间，后台拉到新的再替换。",
       "detail": "这既是 HTTP 的 `Cache-Control` 指令名，也是一类前端策略：宁可给出略旧的答案，也不要让用户盯着空白。\n\n关键不在技术，在诚实——不标「这是多久以前的数据」，就是拿旧数据骗人。\n\n验收的样子：断网打开仍有内容，并且明确写着「上次更新 3 分钟前」。",
-      "sources": [],
+      "sources": [
+        {
+          "title": "RFC 5861 · HTTP Cache-Control 扩展（stale-while-revalidate）",
+          "url": "https://httpwg.org/specs/rfc5861.html"
+        }
+      ],
       "related": [
         "tail-latency",
         "tombstone"
@@ -352,7 +434,12 @@
       "one_line": "平均值好看没用，慢的那 1% 决定体验。",
       "ask": "报 p95 / p99 而不是平均；一个请求卡住就是整个页面卡住。",
       "detail": "一个页面要等最慢的那个请求，所以延迟的分布比均值重要得多。规模越大，尾部越难压：一千个分片里只要有一个慢，99% 的请求都会被它拖住。\n\n验收的样子：用直方图看分布，不看平均值；一次压测同时报 p50 / p95 / p99。",
-      "sources": [],
+      "sources": [
+        {
+          "title": "NSF · RobinHood: Tail Latency Aware Caching（p99 尾延迟）",
+          "url": "https://par.nsf.gov/biblio/10097236/media/xml"
+        }
+      ],
       "related": [
         "perceived-latency",
         "stale-while-revalidate"
@@ -367,7 +454,12 @@
       "one_line": "写到一半断电，落盘的是半个新、半个旧。",
       "ask": "关键写入要原子：写临时文件 + fsync + rename，或者加校验和。",
       "detail": "文件系统通常只保证单块的原子性，跨块的覆盖写没有这个承诺；数据库则在应用层用 WAL 或双写来补。\n\n最容易被忽略的是「顺序」：先写数据再写元数据，中间断电就会留下指向垃圾的指针。\n\n验收的样子：断电注入测试；退一步，至少确认写入路径是 rename 而不是原地覆盖。",
-      "sources": [],
+      "sources": [
+        {
+          "title": "Microsoft Learn · Prevent torn writes（撕裂写的定义）",
+          "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-torn-write-prevention"
+        }
+      ],
       "related": [
         "fsync-lies",
         "tombstone"
@@ -382,7 +474,12 @@
       "one_line": "fsync 返回成功，不代表数据真的到了盘上。",
       "ask": "对「必须不丢」的写入，确认 fsync 语义与硬件写缓存设置，别只信返回值。",
       "detail": "磁盘缓存、RAID 控制器缓存、文件系统模式、虚拟化层，任何一层都可能把这次 fsync 吞掉。它返回的常常是「内核收到了」，不是「介质记住了」。\n\n这也是很多数据库在掉电后丢掉最后几条写入的原因——不是没调 fsync，是调了也不算数。\n\n验收的样子：知道你这块盘 write cache 开没开；对关键写入，接受「要么确认，要么承认可能丢」。",
-      "sources": [],
+      "sources": [
+        {
+          "title": "PostgreSQL 文档 · Write Ahead Log（fsync 与掉电丢最后几条）",
+          "url": "https://www.postgresql.org/message-id/attachment/78449/wal-configuration.html"
+        }
+      ],
       "related": [
         "torn-write",
         "quorum"
@@ -397,7 +494,12 @@
       "one_line": "删除不是删掉，是留一个「这里死过」的标记。",
       "ask": "分布式删除要留墓碑并定期回收（TTL），否则删掉的记录会复活。",
       "detail": "删一条记录时，如果只删本地副本，别的副本同步回来就会把它「复活」。墓碑就是一条比原记录更新的「已删除」事实，让删除能传播。\n\n代价是墓碑会堆积：查询要过滤、空间要回收，回收早了又会复活。所以它有 TTL，而不是永久保留。\n\n验收的样子：删完让副本重新同步，记录不会回来。",
-      "sources": [],
+      "sources": [
+        {
+          "title": "Apache Cassandra FAQ · 删除留下的 tombstone",
+          "url": "https://apache.googlesource.com/cassandra-website/+/6d522089c5327a655b259124e598e26ab44d759a/src/doc/4.0-rc2/faq/index.html"
+        }
+      ],
       "related": [
         "stale-while-revalidate",
         "torn-write"
@@ -412,7 +514,12 @@
       "one_line": "读写各要凑够一定数量的节点，才算数。",
       "ask": "写 W + 读 R > N 才保证读到最新，把这个不等式写进配置说明。",
       "detail": "经典配置是 N=3、W=2、R=2：任意一次读和任意一次写至少共享一个节点，所以读得到最新的那次写。\n\n反例最危险：W=1 却想要强一致——配置自洽，语义却是空的。\n\n验收的样子：把 N/W/R 写成一行注释，附上这个不等式；改任何一个数字时有人能看懂它在保证什么。",
-      "sources": [],
+      "sources": [
+        {
+          "title": "CASSANDRA-13645 · quorum 读写的副本数与 R+W>N",
+          "url": "https://issues.apache.org/jira/browse/CASSANDRA-13645"
+        }
+      ],
       "related": [
         "linearizability",
         "tombstone"
@@ -427,7 +534,12 @@
       "one_line": "在动作结束前就把你按下的下一招存住，结束后立刻放出来。",
       "ask": "快节奏操作不丢输入：把动作结束前 100–200ms 内的指令排队，而不是丢弃。",
       "detail": "没有缓冲时，玩家在收招的几十毫秒里按键会被吞掉，手感立刻变「粘」。缓冲把这段死时间变成可感知的连续。\n\n它是旋钮：短了没用，长了会出现「我按一次它自己动两下」的失控感。\n\n验收的样子：收招窗口内连续两次按键，预期动作恰好执行两次；窗口外按键不排入队列。",
-      "sources": [],
+      "sources": [
+        {
+          "title": "Hutong Games 文档 · Buffered Input",
+          "url": "https://docs.hutonggames.com/actions/input-actions/buffered-input/"
+        }
+      ],
       "related": [
         "coyote-time",
         "hitstop"
@@ -442,7 +554,12 @@
       "one_line": "用数学规格描述并发系统，再让模型检查器把状态空间跑一遍。",
       "ask": "对关键协议先写规格、跑模型检查，再写代码。",
       "detail": "Lamport 的形式化规格语言：先把「系统应该怎样」写成状态机与不变式，再由 TLC 穷举状态空间找反例。它擅长的是设计层的错——两阶段提交、复制、锁协议在写代码之前就能被证伪。\n\n要说清它证明的是什么：规格里没有这个错误；它不证明代码实现了这个规格。\n\n它适合「错一次代价很高、状态空间又不大」的场景，不适合所有模块。",
-      "sources": [],
+      "sources": [
+        {
+          "title": "Leslie Lamport · TLA+ 手册（PDF）",
+          "url": "https://lamport.azurewebsites.net/tla/p-manual.pdf"
+        }
+      ],
       "related": [
         "liveness",
         "linearizability"
