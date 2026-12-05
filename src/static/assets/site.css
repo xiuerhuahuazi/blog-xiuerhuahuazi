@@ -516,6 +516,7 @@ h1, h2, h3, h4 { font-weight: 400; }
   background: var(--paper);
   white-space: nowrap;
 }
+.chip-note { color: var(--accent); border-color: var(--accent); }
 .more-link {
   display: inline-block;
   margin-top: 26px;
@@ -697,11 +698,37 @@ h1, h2, h3, h4 { font-weight: 400; }
   border-left: 2px solid var(--accent);
   border-radius: 0 12px 12px 0;
 }
-.term-ask-title {
+.term-ask-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
   margin: 0 0 10px;
+}
+.term-ask-title {
+  margin: 0;
   font: 600 11.5px/1 var(--sans);
   letter-spacing: .2em;
   color: var(--accent);
+}
+.term-copy {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border: 1px solid var(--rule-2);
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.term-copy:hover { color: var(--accent); border-color: var(--accent); }
+.term-copy[data-copied="1"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 .term-ask-text {
   margin: 0;

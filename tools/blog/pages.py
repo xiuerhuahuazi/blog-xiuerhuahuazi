@@ -16,6 +16,7 @@ from .config import (BASE, DIST, READERS_SRC, ROOT, SITE, STATIC, TEMPLATES,
                       analytics_head, analytics_note, load_readers, load_terms)
 from .content import load_posts
 from .markdown import convert
+from .reader_notes import load_notes, render as render_note
 from .template import Templates
 from .utils import abs_url, depth_of, esc, human_date, nav_html, rel, txt
 
@@ -23,6 +24,10 @@ READERS = load_readers()
 FAMILIES, TERMS = load_terms()
 FEATURED = next((r for r in READERS if r.get("featured")), READERS[0] if READERS else None)
 READER_BY_SLUG = {r["slug"]: r for r in READERS}
+NOTES = load_notes({r["slug"] for r in READERS})
+NOTE_SLUGS = set(NOTES)
+NOTE_CHIP = '<span class="chip chip-note">读后笔记</span>'
+NOTE_CSS = (TEMPLATES / "readers-shell" / "note.css").read_text(encoding="utf-8")
 TODAY = date.today().isoformat()
 
 T = Templates(TEMPLATES)
@@ -62,6 +67,31 @@ def write(path, content):
     return len(content)
 
 
+# ---------------------------------------------------------------- 读后笔记
+
+def inject_reader_notes():
+    """在复制完精读成品后，把笔记与 note.css 注入 dist 里的精读页。
+
+    读后笔记是 build 时的二次注入，不改 src/readers/，所以改笔记不必重跑导入。
+    """
+    for slug, note in NOTES.items():
+        page_path = DIST / "readers" / slug / "index.html"
+        if not page_path.is_file():
+            raise SystemExit(f"读后笔记：找不到 {page_path.relative_to(ROOT)}（成品与笔记不一致）")
+
+        page = page_path.read_text(encoding="utf-8")
+        main_hits = page.count("</main>")
+        if main_hits != 1:
+            raise SystemExit(f"读后笔记：{slug} 的 </main> 应恰好 1 个，实际 {main_hits} 个")
+        if page.count("</head>") != 1:
+            raise SystemExit(f"读后笔记：{slug} 的 </head> 不唯一，无法注入 note.css")
+
+        page = page.replace("</main>", render_note(slug, note) + "\n</main>", 1)
+        if 'id="site-note-style"' not in page:
+            page = page.replace("</head>", NOTE_CSS + "\n</head>", 1)
+        page_path.write_text(page, encoding="utf-8")
+
+
 # ---------------------------------------------------------------- 组件
 
 def meta_chips(r):
@@ -71,6 +101,7 @@ def meta_chips(r):
     stats.append(f'{r["read_min"]} 分钟')
     return PARTIALS.render("reader-meta.html", {
         "category": txt(r["category"]),
+        "note": NOTE_CHIP if r["slug"] in NOTE_SLUGS else "",
         "stats": " · ".join(stats),
     })
 
@@ -247,7 +278,7 @@ def build_term(t, families, terms):
     body = T.render("term.html", {
         "root": rel(depth), "family": txt(family["name"]),
         "term": txt(t["term"]), "zh": txt(t["zh"]), "one_line": txt(t["one_line"]),
-        "ask": PARTIALS.render("term-ask.html", {"ask": txt(t["ask"])}),
+        "ask": PARTIALS.render("term-ask.html", {"ask": txt(t["ask"]), "copy": esc(t["ask"])}),
         "detail": convert(t["detail"], {}),
         "sources": sources_html, "related": related_html,
         "readers": readers_html,
@@ -531,6 +562,9 @@ def main():
     DIST.mkdir()
     shutil.copytree(STATIC, DIST, dirs_exist_ok=True)
     shutil.copytree(READERS_SRC, DIST / "readers")
+    inject_reader_notes()
+    if NOTES:
+        print(f"注入读后笔记 {len(NOTES)} 篇")
 
     for path, content in pages:
         write(path, content)

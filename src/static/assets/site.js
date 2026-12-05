@@ -591,3 +591,26 @@
 
   bar.hidden = false;
 })();
+
+/* 词表：复制「能要什么」。没有 clipboard 或非安全上下文时，按钮保持 hidden。 */
+(function () {
+  'use strict';
+
+  var buttons = document.querySelectorAll('[data-copy]');
+  if (!buttons.length || !navigator.clipboard || !navigator.clipboard.writeText) return;
+
+  Array.prototype.forEach.call(buttons, function (btn) {
+    var label = btn.textContent;
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      navigator.clipboard.writeText(btn.getAttribute('data-copy') || '').then(function () {
+        btn.textContent = '已复制';
+        btn.setAttribute('data-copied', '1');
+        setTimeout(function () {
+          btn.textContent = label;
+          btn.removeAttribute('data-copied');
+        }, 1600);
+      }, function () {});
+    });
+  });
+})();

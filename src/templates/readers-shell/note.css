@@ -1,0 +1,73 @@
+<style id="site-note-style">
+.ro-note{
+  max-width:900px;
+  margin:64px auto 12px;
+  padding:30px 32px 24px;
+  border:1px solid var(--rule-2);
+  border-radius:16px;
+  background:var(--paper-2);
+  color:var(--ink);
+}
+.ro-title{
+  margin:0 0 22px;
+  font:600 clamp(19px,2vw,23px)/1.35 var(--serif);
+  color:var(--ink);
+}
+.ro-title::after{
+  content:"";
+  display:block;
+  width:34px;
+  height:3px;
+  margin-top:10px;
+  border-radius:999px;
+  background:var(--accent);
+}
+.ro-group{margin-top:22px}
+.ro-group:first-of-type{margin-top:0}
+.ro-group-title{
+  display:inline-block;
+  margin:0 0 10px;
+  padding:2px 9px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font:700 12px/1.6 var(--sans);
+  letter-spacing:.14em;
+}
+.ro-list{
+  margin:0;
+  padding:0 0 0 1.15em;
+  list-style:disc;
+}
+.ro-list li{
+  margin:0 0 7px;
+  color:var(--ink-2);
+  font-size:15px;
+  line-height:1.9;
+  overflow-wrap:anywhere;
+}
+.ro-list li:last-child{margin-bottom:0}
+.ro-list li::marker{color:var(--accent)}
+.ro-meta{
+  margin:26px 0 0;
+  padding-top:14px;
+  border-top:1px dashed var(--rule-2);
+  color:var(--ink-3);
+  font-size:12px;
+  line-height:1.7;
+}
+@media (max-width:720px){
+  .ro-note{
+    margin:44px 0 8px;
+    padding:22px 18px 18px;
+    border-radius:12px;
+  }
+  .ro-list li{font-size:14.5px;line-height:1.85}
+}
+@media (max-width:390px){
+  .ro-note{padding:20px 14px 16px;border-radius:10px}
+}
+@media print{
+  .ro-note{break-inside:avoid}
+}
+</style>
