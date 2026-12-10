@@ -15,6 +15,7 @@ from datetime import date
 from .config import (BASE, DIST, READERS_SRC, ROOT, SITE, STATIC, TEMPLATES,
                       analytics_head, analytics_note, load_readers, load_terms)
 from .content import load_posts
+from .links import domain, load_links
 from .markdown import convert
 from .reader_notes import load_notes, render as render_note
 from .template import Templates
@@ -22,6 +23,7 @@ from .utils import abs_url, depth_of, esc, human_date, nav_html, rel, txt
 
 READERS = load_readers()
 FAMILIES, TERMS = load_terms()
+LINKS = load_links()
 FEATURED = next((r for r in READERS if r.get("featured")), READERS[0] if READERS else None)
 READER_BY_SLUG = {r["slug"]: r for r in READERS}
 NOTES = load_notes({r["slug"] for r in READERS})
@@ -287,6 +289,19 @@ def build_term(t, families, terms):
                        body, active="terms/", bodyclass="is-term")
 
 
+def build_links(links):
+    rows = "".join(PARTIALS.render("link-row.html", {
+        "i": min(i, 5), "url": esc(l["url"]), "title": txt(l["title"]),
+        "domain": txt(domain(l["url"])), "why": txt(l["why"]),
+        "tags": "".join(PARTIALS.render("tag.html", {"text": txt(t)})
+                        for t in l.get("tags") or []),
+    }) for i, l in enumerate(links))
+    body = T.render("links.html", {"rows": rows})
+    return render_page("links/index.html", "外链",
+                       "站外值得反复打开的地方。点开就走，不在本站中转。", body,
+                       active="links/")
+
+
 def build_about():
     a = SITE["about"]
     paras = "".join(PARTIALS.render("paragraph.html", {"text": txt(p)}) for p in a["paras"])
@@ -511,7 +526,7 @@ def build_404():
 
 def build_sitemap(posts):
     urls = [("", "1.0"), ("readers/", "0.9"), ("terms/", "0.8"),
-            ("notes/", "0.7"), ("about/", "0.4")]
+            ("notes/", "0.7"), ("links/", "0.5"), ("about/", "0.4")]
     urls += [(f"readers/{r['slug']}/", "0.8") for r in READERS]
     urls += [(f"terms/{t['slug']}/", "0.5") for t in TERMS]
     urls += [(p["path"] + "/", "0.6") for p in posts]
@@ -538,6 +553,7 @@ def main():
     pages.append(("terms/index.html", build_terms_index(FAMILIES, TERMS)))
     for t in TERMS:
         pages.append((f"terms/{t['slug']}/index.html", build_term(t, FAMILIES, TERMS)))
+    pages.append(("links/index.html", build_links(LINKS)))
     pages.append(("about/index.html", build_about()))
     for i, p in enumerate(posts):
         prev = posts[i + 1] if i + 1 < len(posts) else None

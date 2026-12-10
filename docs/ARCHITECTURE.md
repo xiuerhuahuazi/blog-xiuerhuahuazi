@@ -21,6 +21,7 @@ src/
     readers_curated.json    精读策展：分类、一句话导读、featured
     reader_notes.json       读后笔记（可选，build 时注入精读页，不碰 src/readers/）
     terms.json              词表：族、一句话、能要什么、出处与相关词
+    links.json              外链：站外值得反复打开的地方
   readers/<slug>/           精读成品页（导入物，构建时原样复制）
   static/                   构建时原样复制到 dist/
     assets/site.css|js
@@ -41,6 +42,7 @@ tools/
   oneoff/import_legacy.py   一次性抽取 Butterfly 老文章（历史脚本）
   blog/
     config.py               路径与站点配置
+    links.py                外链读取与校验
     utils.py                转义、相对路径、日期、导航
     template.py             单遍 {{key}} 模板渲染器
     content.py              读取手记
@@ -58,7 +60,7 @@ docs/
 
 ## 数据流
 
-1. `src/content` 是内容唯一来源（手记、精读索引/策展、`reader_notes.json` 读后笔记、`terms.json` 词表）；`src/readers` 是导入成品。
+1. `src/content` 是内容唯一来源（手记、精读索引/策展、`reader_notes.json` 读后笔记、`terms.json` 词表、`links.json` 外链）；`src/readers` 是导入成品。
 2. `tools/build.py` 清空 `dist/`，先复制 `src/static/` 与 `src/readers/`，再用 `src/templates/` 渲染页面。复制完精读后按 `reader_notes.json` 对 `dist/readers/<slug>/index.html` 做一次二次注入（`</main>` 前插笔记、`</head>` 前插 `note.css`），不改 `src/readers/`。
 3. `tools/check.py` 检查 `dist/` 的链接、资源、锚点与 canonical。
 4. CI 跑 build + check + 单元测试，把 `dist/` 作为 Pages 产物上传。
@@ -101,14 +103,15 @@ python3 -m http.server -d dist 8000
 - 图片尺寸、颜色对比度、性能指标。
 - `404.html` 的 canonical / description 按设计跳过。
 
-## 当前验收基线（2026-12-05 实测）
+## 当前验收基线（2026-12-10 实测）
 
-- build：51 个生成页（含 16 篇手记与 28 个词表页；其中 sitemap.xml / robots.txt 也计入这 51 项），**生成侧**合计 595 KB（build 输出口径）——不含导入的 27 篇精读页；`dist/` 全部 76 个 HTML 合计约 5.67 MiB。
-- check：76 个页面 / 2069 个引用，exit 0（`OK：链接、资源、锚点与 canonical 都正常`）。
-- tests：21 条（`tests/test_sitecheck.py` 9 条 + `tests/test_analytics.py` 4 条 + `tests/test_terms.py` 3 条 + `tests/test_reader_notes.py` 5 条），全过。
-- 读后笔记：`src/content/reader_notes.json` 为空（`{"notes": {}}`）时，build 对精读页零注入；`dist/readers/` 与改前逐字节一致（`diff -r` 无输出）。
-- 精读：27 篇（`src/readers/` 与 `readers.json` 各 27）；2026-12-02 全量重导（`--force`）已跑，随后 build / check / 单测全绿。
-- 数字随内容与模板变化；每次改版后重跑并更新本节（上一版基线是词表刚落地时：36 个生成页、61 页 / 1699 引用 / 27 篇精读）。
+- build：52 个生成页（含 16 篇手记、28 个词表页与 1 个外链页；其中 sitemap.xml / robots.txt 也计入这 52 项），**生成侧**合计 603 KB（build 输出口径）——不含导入的 28 篇精读页；`dist/` 全部 78 个 HTML 合计约 5.82 MiB。
+- check：78 个页面 / 2199 个引用，exit 0（`OK：链接、资源、锚点与 canonical 都正常`）。
+- tests：27 条（`tests/test_sitecheck.py` 9 条 + `tests/test_analytics.py` 4 条 + `tests/test_terms.py` 3 条 + `tests/test_reader_notes.py` 5 条 + `tests/test_links.py` 6 条），全过。
+- 读后笔记：2 篇（`claude-code-review`、`super-agent-design`）在 build 时注入 `dist/readers/<slug>/index.html`，不改 `src/readers/`。
+- 精读：28 篇（`src/readers/` 与 `readers.json` 各 28）；最近新增《好写作，用不用智能体都一样》（2026-12-08），build / check / 单测全绿。
+- 外链：`src/content/links.json` 1 条（`poteto-fyi`）；导航在「词表」与「关于」之间，sitemap 含 `links/`。
+- 数字随内容与模板变化；每次改版后重跑并更新本节（上一版基线是 2026-12-05：51 个生成页、76 页 / 2069 引用 / 27 篇精读）。
 
 ## 内容工作流
 
@@ -117,6 +120,7 @@ python3 -m http.server -d dist 8000
 - 新精读：先在 `bilingual-readers` 生成 `cloud/`，再 `import_readers.py --force`，然后 build。分类、导读、`featured` 改 `src/content/readers_curated.json`。
 - 读后笔记：改 `src/content/reader_notes.json` → build；build 时把笔记注入 `dist/readers/<slug>/index.html`，**不需要重新导入精读**。四个列表（`understood` / `dig` / `apply` / `open`）可缺省或为空，但整条至少一项非空；slug 必须在 `readers.json` 里，`updated` 为 `YYYY-MM-DD`。文件不存在时按「没有笔记」处理，不让 build 失败。
 - 词表：改 `src/content/terms.json`；`readers` 字段只填真在该精读里出现过的 slug（构建时 `load_terms()` 校验，不在 `readers.json` 里就报错并指出两边的 slug），详情页据此渲染「在读过的文章里」。索引页的族筛选是 JS 渐进增强：无 JS 时筛选条隐藏、各族照常全部显示。
+- 外链：改 `src/content/links.json` → build。每条需 `slug` / `title` / `url` / `why`，`url` 为 http(s) 绝对地址，slug 唯一；`tags` 与 `added` 可选（`added` 为 `YYYY-MM-DD`），按 `added` 倒序、同日期保持文件顺序。文件缺失直接失败——外链是主内容，不是可选项。
 - 首页「本期精读」的编辑判据（2026-12-02 定）：位置只有一篇，由 `readers_curated.json` 的 `featured` 指定 slug；未指定时落到最新一篇，全空则首页不渲染这张卡（`blog/pages.py` 的 `FEATURED`）。被选中那篇会从首页下方列表剔除，并接管首页 og:image。
   - 「本期」指**这一轮更新**，不是自然月或自然周：站点不定刊，新一轮精读进来就应重新点名，不按日期自动轮换。
   - 判据四条，按顺序看：①读完能改变做法——读者会回去重估手里的活，而非只多知道一件事；②咬住站点主线——优先补书架空位、能把既有篇目串起来的那类；③无前置知识也能读进去（长文自带入口，如具体故事或场景）；④时机——话题还新，且与站内既有篇目不重复。

@@ -6,6 +6,8 @@
 
 ### Added
 
+- 新增内容板块「外链」：`src/content/links.json`（首条 `poteto-fyi`）驱动 `/links/`，整张卡外链新窗口打开，显示标题、域名、一句推荐与标签，无 JS 可读；`tools/blog/links.py` 校验必填字段、http(s) 绝对地址、slug 唯一、tags 与 added 格式，文件缺失即失败，按 added 倒序。导航在「词表」后加「外链」，sitemap 加 `links/`；词表页脚补一句整理版在 poteto.fyi；新增 `tests/test_links.py`（6 条）。
+
 - 精读《好写作，用不用智能体都一样》：Addy Osmani 2026-12-08 的 X 长文，170 句对照、7 张术语卡、6 条延伸阅读、3 条译注，分节「有用 / 清晰 / 属于你的 / 成篇 / 落到纸面上」；书架新增分类「写作与表达」。
 
 - 词表「能要什么」加复制按钮：按钮默认 `hidden`，仅当 `navigator.clipboard.writeText` 可用时显示，点击后短暂变「已复制」；不支持或无 JS 时按钮不出现，文字照常可选中复制。
