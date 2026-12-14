@@ -1,40 +1,58 @@
-/* 站点交互：主题切换（含圆形揭示）、滚动渐入、阅读进度、目录高亮、词表族筛选。无依赖。 */
+/* 站点交互：主题切换（默认夜，含圆形揭示）、句对联动、阅读进度、目录高亮、文档预览、图集弹框、词表族筛选、复制。无依赖。 */
 (function () {
   'use strict';
 
   var root = document.documentElement;
   var KEY = 'site-theme';
+  var THEME_COLOR = { dark: '#20222e', light: '#eef0f4' };
   var toggle = document.querySelector('[data-theme-toggle]');
   var reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+  // 默认夜：只有显式的 light 才算浅色；缺失、旧值 'dark' 或其它一律归到 dark。
+  if (root.dataset.theme !== 'light') root.dataset.theme = 'dark';
 
   function isDark() { return root.dataset.theme === 'dark'; }
   function prefersReduced() { return !!(reduceQuery && reduceQuery.matches); }
 
   function syncButton() {
     if (!toggle) return;
+    // 固定名「深色模式」+ aria-pressed 表示当前是否处于深色：
+    // 读屏得到「深色模式，已按下 / 未按下」，不再出现「切换到浅色模式，已按下」的自相矛盾播报。
+    toggle.setAttribute('aria-label', '深色模式');
     toggle.setAttribute('aria-pressed', isDark() ? 'true' : 'false');
-    toggle.setAttribute('aria-label', isDark() ? '切换到浅色模式' : '切换到深色模式');
   }
 
-  function commitTheme() {
-    try { localStorage.setItem(KEY, isDark() ? 'dark' : 'light'); } catch (e) {}
+  function syncChrome() {
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', isDark() ? '#15130f' : '#fbf8f3');
+    if (meta) meta.setAttribute('content', isDark() ? THEME_COLOR.dark : THEME_COLOR.light);
     syncButton();
   }
+
+  syncChrome();
 
   if (toggle) {
-    syncButton();
+    // intended 是「最近一次请求的目标主题」。View Transition 的更新回调是异步的，
+    // 连点时 dataset.theme 还没写入，不能拿它推导下一次目标；每次点击从 intended 取反，
+    // 由最后一次过渡（token === seq）负责把主题落地，被取代的旧过渡不再写状态。
+    var intended = isDark() ? 'dark' : 'light';
+    var seq = 0;
+
     toggle.addEventListener('click', function () {
-      var dark = !isDark();
-      function set() {
-        if (dark) { root.dataset.theme = 'dark'; } else { root.removeAttribute('data-theme'); }
+      var target = intended === 'dark' ? 'light' : 'dark';
+      intended = target;
+      var token = ++seq;
+
+      function apply() {
+        root.dataset.theme = target;
+        try { localStorage.setItem(KEY, target); } catch (e) {}
+        syncChrome();
       }
+      function cleanup() { if (token === seq) root.classList.remove('theme-vt'); }
 
       // 支持 View Transitions 时，从按钮位置扩散一个圆把新主题揭开
       if (typeof document.startViewTransition !== 'function' || prefersReduced()) {
-        set();
-        commitTheme();
+        root.classList.remove('theme-vt');
+        apply();
         return;
       }
 
@@ -47,58 +65,105 @@
       root.style.setProperty('--vt-r', r + 'px');
       root.classList.add('theme-vt');
 
-      var vt = document.startViewTransition(function () {
-        set();
-        commitTheme();
-      });
-      function cleanup() { root.classList.remove('theme-vt'); }
-      vt.finished.then(cleanup, cleanup);
+      var vt;
+      try {
+        vt = document.startViewTransition(function () {
+          if (token === seq) apply();
+        });
+      } catch (e) {
+        cleanup();
+        apply();
+        return;
+      }
+      // 被后一次快速点击跳过时 ready 会以 AbortError 拒绝，必须接住，否则变成未捕获 Promise 拒绝。
+      // 只有自己仍是最新请求、且更新回调没能落地时，才兜底应用目标。
+      if (vt.ready && typeof vt.ready.then === 'function') {
+        vt.ready.then(null, function () {
+          if (token === seq && root.dataset.theme !== target) apply();
+        });
+      }
+      if (vt.finished && typeof vt.finished.then === 'function') {
+        vt.finished.then(cleanup, cleanup);
+      }
     });
   }
 
-  // 跨页过渡：新页首绘时首屏内容还没入场，快照会拍成近空屏；
-  // 只把首屏内会入场的元素直接呈现，首屏以下仍走滚动渐入。
+  // 跨页过渡：内容默认已可见，没有「入场前」的隐藏态；只给首屏正在动画的元素关掉动画，
+  // 免得新页快照拍到入场中途（CSS 若没有 .vt-snap 规则，这里只多一个无害的 class）。
   addEventListener('pagereveal', function (e) {
-    if (!e.viewTransition) return;
-    var vh = window.innerHeight || document.documentElement.clientHeight;
-    var els = document.querySelectorAll('[data-reveal],' +
-      '.page-head .eyebrow, .page-head h1, .page-head .page-lede,' +
-      '.post-head .back-link, .post-head .post-kicker, .post-head h1, .post-head .post-lede,' +
-      '.hero .eyebrow, .hero h1, .hero .line, .hero .line-in, .hero .lede, .hero .stats > div, .specimen');
-    Array.prototype.forEach.call(els, function (el) {
-      var r = el.getBoundingClientRect();
-      if (r.top >= vh || r.bottom <= 0) return;
-      el.classList.add('vt-snap');
-      if (el.hasAttribute('data-reveal')) el.classList.add('is-in');
+    if (!e.viewTransition || typeof document.getAnimations !== 'function') return;
+    var vh = window.innerHeight || root.clientHeight;
+    try {
+      document.getAnimations().forEach(function (anim) {
+        var el = anim.effect && anim.effect.target;
+        if (!el || !el.getBoundingClientRect || el === root || el === document.body) return;
+        var r = el.getBoundingClientRect();
+        if (r.top >= vh || r.bottom <= 0) return;
+        el.classList.add('vt-snap');
+      });
+    } catch (err) {}
+  });
+})();
+
+/* 句对联动：悬停/聚焦/点击任一侧，同组对侧同步点亮。
+   CSS :has() 是主路径；这里给不支持 :has() 的浏览器和点击/触摸固定兜底：
+   被操作侧加 is-active，同容器其他侧加 is-peer；失焦/离开/点容器外时移除。 */
+(function () {
+  'use strict';
+
+  var pairs = document.querySelectorAll('[data-pair]');
+  if (!pairs.length) return;
+
+  Array.prototype.forEach.call(pairs, function (pair) {
+    var sides = Array.prototype.slice.call(pair.querySelectorAll('[data-side="en"], [data-side="zh"]'));
+    if (sides.length < 2) return;
+    var state = { hover: null, focus: null, pinned: null };
+
+    function apply() {
+      var active = state.hover || state.focus || state.pinned;
+      sides.forEach(function (side) {
+        var on = side.getAttribute('data-side') === active;
+        side.classList.toggle('is-active', on);
+        side.classList.toggle('is-peer', !!active && !on);
+      });
+    }
+
+    sides.forEach(function (side) {
+      var value = side.getAttribute('data-side');
+      side.addEventListener('mouseenter', function () { state.hover = value; apply(); });
+      side.addEventListener('mouseleave', function () {
+        if (state.hover === value) state.hover = null;
+        apply();
+      });
+      side.addEventListener('focusin', function () { state.focus = value; apply(); });
+      side.addEventListener('focusout', function (e) {
+        if (e.relatedTarget && side.contains(e.relatedTarget)) return;
+        if (state.focus === value) state.focus = null;
+        apply();
+      });
+      side.addEventListener('click', function () {
+        state.pinned = state.pinned === value ? null : value;
+        apply();
+      });
+    });
+
+    // 点击容器外：取消固定；指针/焦点已不在句对上时一并清掉，避免触摸后留灯。
+    document.addEventListener('click', function (e) {
+      var insideSide = sides.some(function (side) { return side.contains(e.target); });
+      if (insideSide || (!state.pinned && !state.hover && !state.focus)) return;
+      state.pinned = null;
+      state.hover = null;
+      state.focus = null;
+      apply();
     });
   });
+})();
 
-  // 滚动渐入：head 内联脚本已经判定过浏览器能力与 reduced-motion
-  var revealEls = document.querySelectorAll('[data-reveal]');
-  if (root.classList.contains('js-motion') && revealEls.length && 'IntersectionObserver' in window) {
-    var reveal = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        en.target.classList.add('is-in');
-        reveal.unobserve(en.target);
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: .05 });
+/* 阅读进度、目录跟随、文档预览、图集轮播与看图器：既有钩子语义保持不变。 */
+(function () {
+  'use strict';
 
-    Array.prototype.forEach.call(revealEls, function (el) { reveal.observe(el); });
-    root.dataset.motionReady = '1';
-  }
-
-  if (reduceQuery) {
-    var onReduceChange = function () {
-      if (!reduceQuery.matches) return;
-      root.classList.remove('js-motion');
-      Array.prototype.forEach.call(document.querySelectorAll('[data-reveal]'), function (el) {
-        el.classList.add('is-in');
-      });
-    };
-    if (reduceQuery.addEventListener) { reduceQuery.addEventListener('change', onReduceChange); }
-    else if (reduceQuery.addListener) { reduceQuery.addListener(onReduceChange); }
-  }
+  var root = document.documentElement;
 
   // 阅读进度条
   var bar = document.querySelector('.progress i');

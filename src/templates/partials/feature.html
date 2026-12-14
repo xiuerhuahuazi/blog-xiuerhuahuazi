@@ -1,16 +1,23 @@
-
-<section class="feature-wrap">
+<section class="block" id="featured" aria-labelledby="featured-title">
   <div class="wrap">
-    <a class="feature" href="{{href}}" data-reveal>
-      {{media}}
-      <div class="feature-body">
-        <p class="kicker">本期精读 · {{date}}</p>
-        <h2 class="feature-title">{{title}}</h2>
+    <div class="sec-head">
+      <h2 class="sec-title" id="featured-title">本期灯下</h2>
+      <p class="sec-note">{{note}}</p>
+    </div>
+    <article class="spread">
+      <div class="spread-page spread-left">
+        <p class="page-label"><span>本期精读 · {{date}}</span><span>{{org}}</span></p>
+        <h3 class="feature-title">{{title}}</h3>
         <p class="feature-en" lang="en">{{title_en}}</p>
         <p class="feature-blurb">{{blurb}}</p>
-        <div class="feature-meta">{{meta}}</div>
-        <span class="cta">进入阅读 <span aria-hidden="true">→</span></span>
+        <ul class="feature-meta">{{meta}}</ul>
+        <a class="cta" href="{{href}}">进入本期精读 <span aria-hidden="true">→</span></a>
       </div>
-    </a>
+      <div class="spread-page spread-right">
+        <p class="page-label"><span>先读两句</span><span class="lang">EN / 中</span></p>
+        {{pairs}}
+        <p class="pair-foot">悬停或聚焦任意一侧，另一侧会亮起来。这两句来自正文的 ladder 与 engine 两节。</p>
+      </div>
+    </article>
   </div>
 </section>

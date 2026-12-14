@@ -7,6 +7,7 @@
 dist/readers/ → 写 15 个页面（含 sitemap.xml 与 robots.txt）。
 """
 import argparse
+import base64
 import re
 import shutil
 import sys
@@ -35,6 +36,13 @@ TODAY = date.today().isoformat()
 T = Templates(TEMPLATES)
 PARTIALS = Templates(TEMPLATES / "partials")
 FAMILY_NAMES = {f["id"]: f["name"] for f in FAMILIES}
+# 早期开站文，不进现在的手记主列表。以 posts JSON 的 archived 标记为准，
+# 这里再按 slug 兜底（内容编辑还没加标记时也不会把它们放回主列表）。
+ARCHIVED_SLUGS = {"欢迎来到我的博客", "hello-world", "ffmpeg安装教程（windows）"}
+
+
+def is_archived(p):
+    return bool(p.get("archived")) or p.get("slug") in ARCHIVED_SLUGS
 
 
 def render_page(path, title, desc, body, *, active="", extra="", bodyclass="",
@@ -96,74 +104,88 @@ def inject_reader_notes():
 
 # ---------------------------------------------------------------- 组件
 
-def meta_chips(r):
-    stats = [f'{r["pairs"]} 句对']
+def meta_stats(r):
+    """条目右上的体量数据：用独立的 span 呈现，不再串成一串中点。"""
+    stats = [f'<span>{r["pairs"]} 句对</span>']
     if r["terms"]:
-        stats.append(f'{r["terms"]} 术语')
-    stats.append(f'{r["read_min"]} 分钟')
-    return PARTIALS.render("reader-meta.html", {
-        "category": txt(r["category"]),
-        "note": NOTE_CHIP if r["slug"] in NOTE_SLUGS else "",
-        "stats": " · ".join(stats),
-    })
+        stats.append(f'<span>{r["terms"]} 术语</span>')
+    stats.append(f'<span>{r["read_min"]} 分钟</span>')
+    return "".join(stats)
 
 
 def reader_row(r, index, href, tag="h3"):
     return PARTIALS.render("reader-row.html", {
-        "i": min(index - 1, 5), "num": f"{index:02d}", "tag": tag, "href": href,
+        "num": f"{index:02d}", "tag": tag, "href": href,
         "title_zh": txt(r["title_zh"]), "title_en": txt(r["title_en"]),
-        "blurb": txt(r["blurb"]), "meta": meta_chips(r),
-        "date": human_date(r["published"]),
+        "blurb": txt(r["blurb"]),
+        "category": txt(r["category"]),
+        "note": NOTE_CHIP if r["slug"] in NOTE_SLUGS else "",
+        "stats": meta_stats(r),
+        "date": human_date(r["published"]), "date_iso": esc(r["published"]),
     })
 
 
-def note_row(p, href, tag="h3", index=0):
+def note_row(p, href, tag="h3"):
     tags = "".join(PARTIALS.render("tag.html", {"text": txt(t)}) for t in p["tags"])
     return PARTIALS.render("note-row.html", {
-        "i": min(index, 5), "date": p["date"], "human_date": human_date(p["date"]),
+        "date": p["date"], "human_date": human_date(p["date"]),
         "tag": tag, "href": href, "title": txt(p["title"]),
         "description": txt(p["description"]), "tags": tags,
     })
 
 
-def term_row(t, href, index=0, show_family=False):
-    """show_family=True 用于首页这类不按族分组的列表；分组里再挂族名是重复信息。"""
-    family_span = (f'<span class="term-fam">{txt(FAMILY_NAMES[t["family"]])}</span>'
-                   if show_family else "")
+def term_row(t, href):
     return PARTIALS.render("term-row.html", {
-        "i": min(index, 5), "href": esc(href), "term": txt(t["term"]),
+        "href": esc(href), "term": txt(t["term"]),
         "zh": txt(t["zh"]), "one_line": txt(t["one_line"]),
-        "family_span": family_span, "rowclass": "" if show_family else " no-fam",
     })
 
 
-def section_head(title, count, more_href=None, more_label="全部"):
+def term_card(t, href):
+    """首页词表的四张小卡：英文斜体 + 中文 + 一句实话 + 族名。"""
+    return PARTIALS.render("term-card.html", {
+        "href": esc(href), "term": txt(t["term"]), "zh": txt(t["zh"]),
+        "one_line": txt(t["one_line"]), "family": txt(FAMILY_NAMES[t["family"]]),
+    })
+
+
+def section_head(title, count, more_href=None, more_label="全部", note=""):
     more = (PARTIALS.render("section-more.html", {"href": more_href, "label": more_label})
             if more_href else "")
     count_html = PARTIALS.render("section-count.html", {"count": count}) if count else ""
+    note_html = f'<p class="sec-note">{note}</p>' if note else ""
     return PARTIALS.render("section-head.html", {
-        "title": title, "count": count_html, "more": more,
+        "title": title, "count": count_html, "note": note_html, "more": more,
     })
 
 
 # ---------------------------------------------------------------- 页面
 
 def _feature_html():
-    """首页「本期精读」卡片；没有 featured 时返回空串。"""
+    """首页「本期灯下」摊开的两页；没有 featured 时返回空串。"""
     if not FEATURED:
         return ""
-    cover = FEATURED.get("cover") or ""
-    media = (PARTIALS.render("feature-media.html", {
-        "src": f'readers/{FEATURED["slug"]}/{esc(cover)}',
-    }) if cover else "")
+    meta_items = [txt(FEATURED["category"]), f'{FEATURED["pairs"]} 句对']
+    if FEATURED["terms"]:
+        meta_items.append(f'{FEATURED["terms"]} 张术语卡')
+    meta_items.append(f'{FEATURED["read_min"]} 分钟')
+    meta = "".join(f"<li>{item}</li>" for item in meta_items)
+    pairs = "".join(
+        PARTIALS.render("specimen-pair.html", {
+            "no": f"{i:02d}", "en": esc(p["en"]), "zh": esc(p["zh"]),
+        })
+        for i, p in enumerate((SITE.get("home_specimen") or [])[:2], 1)
+    )
     return PARTIALS.render("feature.html", {
         "href": f'readers/{FEATURED["slug"]}/',
-        "media": media,
         "date": human_date(FEATURED["published"]),
+        "org": txt(FEATURED.get("org", "")),
+        "note": f'{FEATURED["pairs"]} 句对，{FEATURED["figures"]} 张图，慢慢读。',
         "title": txt(FEATURED["title_zh"]),
         "title_en": txt(FEATURED["title_en"]),
         "blurb": txt(FEATURED["blurb"]),
-        "meta": meta_chips(FEATURED),
+        "meta": meta,
+        "pairs": pairs,
     })
 
 
@@ -172,18 +194,23 @@ def build_home(posts):
     total_terms = sum(r["terms"] for r in READERS)
     latest = [r for r in READERS if not r.get("featured")][:5]
     rows = "".join(reader_row(r, i + 1, f"readers/{r['slug']}/") for i, r in enumerate(latest))
-    note_rows = "".join(note_row(p, p["path"] + "/", index=i) for i, p in enumerate(posts[:4]))
-    term_rows = "".join(term_row(t, f"terms/{t['slug']}/", index=i, show_family=True)
-                        for i, t in enumerate(TERMS[:4]))
+    note_rows = "".join(note_row(p, p["path"] + "/") for p in posts[:4])
+    term_cards = "".join(term_card(t, f"terms/{t['slug']}/") for t in TERMS[:4])
     body = T.render("home.html", {
-        "readers": len(READERS), "pairs": f"{total_pairs:,}", "terms": total_terms,
+        "root": "", "readers": len(READERS), "pairs": f"{total_pairs:,}", "terms": total_terms,
         "notes": len(posts), "feature": _feature_html(),
-        "head_readers": section_head("双语精读", len(READERS), "readers/", f"全部 {len(READERS)} 篇"),
-        "rows": rows, "more_count": max(len(READERS) - len(latest), 0),
-        "head_notes": section_head("技术手记", len(posts), "notes/", "全部"),
+        "head_readers": section_head(
+            "双语书架", f"{len(READERS)} 篇 · {total_pairs:,} 句对", "readers/",
+            f"全部 {len(READERS)} 篇", note="新读完的先摆在上面"),
+        "rows": rows,
+        "head_notes": section_head(
+            "技术手记", f"{len(posts)} 篇", "notes/", f"全部 {len(posts)} 篇",
+            note="踩过的坑，能复现的才写下来。"),
         "note_rows": note_rows,
-        "head_terms": section_head("词表", len(TERMS), "terms/", "全部"),
-        "term_rows": term_rows, "terms_total": len(TERMS),
+        "head_terms": section_head(
+            "词表", f"{len(TERMS)} 个词 · {len(FAMILIES)} 族", "terms/",
+            f"全部 {len(TERMS)} 个词", note="不解释词，只记每个词能让你要到什么。"),
+        "term_cards": term_cards,
     })
     cover = (FEATURED or {}).get("cover") or ""
     og = f"readers/{FEATURED['slug']}/{cover}" if FEATURED and cover else None
@@ -204,8 +231,7 @@ def build_readers_index():
 
 
 def build_notes_index(posts):
-    rows = "".join(note_row(p, rel(1) + p["path"] + "/", tag="h2", index=i)
-                   for i, p in enumerate(posts))
+    rows = "".join(note_row(p, rel(1) + p["path"] + "/", tag="h2") for p in posts)
     body = T.render("notes.html", {"rows": rows})
     return render_page("notes/index.html", "技术手记", "系统、模型与工具的实操记录。", body,
                        active="notes/")
@@ -218,14 +244,13 @@ def build_terms_index(families, terms):
     groups = []
     for f in families:
         members = [t for t in terms if t["family"] == f["id"]]
-        rows = "".join(term_row(t, f"{t['slug']}/", index=i)
-                       for i, t in enumerate(members))
+        rows = "".join(term_row(t, f"{t['slug']}/") for t in members)
         filter_buttons += PARTIALS.render("term-filter-button.html", {
             "id": esc(f["id"]), "label": txt(f["name"]), "pressed": "false",
         })
         groups.append(PARTIALS.render("term-family.html", {
             "family": esc(f["id"]),
-            "head": section_head(txt(f["name"]), len(members)),
+            "head": section_head(txt(f["name"]), f"{len(members)} 个词"),
             "blurb": txt(f["blurb"]),
             "rows": rows,
         }))
@@ -291,12 +316,16 @@ def build_term(t, families, terms):
 
 def build_links(links):
     rows = "".join(PARTIALS.render("link-row.html", {
-        "i": min(i, 5), "url": esc(l["url"]), "title": txt(l["title"]),
+        "url": esc(l["url"]), "title": txt(l["title"]),
         "domain": txt(domain(l["url"])), "why": txt(l["why"]),
         "tags": "".join(PARTIALS.render("tag.html", {"text": txt(t)})
                         for t in l.get("tags") or []),
-    }) for i, l in enumerate(links))
-    body = T.render("links.html", {"rows": rows})
+    }) for l in links)
+    body = T.render("links.html", {
+        "rows": rows,
+        "list_class": "link-list is-single" if len(links) == 1 else "link-list",
+        "issue_url": esc(SITE["repo"] + "/issues/new"),
+    })
     return render_page("links/index.html", "外链",
                        "站外值得反复打开的地方。点开就走，不在本站中转。", body,
                        active="links/")
@@ -313,15 +342,6 @@ def build_about():
     })
     return render_page("about/index.html", "关于", "关于 xiuerhuahuazi 与这个站点。", body,
                        active="about/")
-
-
-RELATED_DOTS = [
-    (20, 23, 13, "#c9a597"),
-    (73, 13, 13, "#9aa896"),
-    (128, 24, 13, "#cdbd9c"),
-    (183, 12, 13, "#8d99a5"),
-    (234, 21, 13, "#bd8e7d"),
-]
 
 
 def related_posts(p, posts, limit=3):
@@ -422,6 +442,9 @@ def render_figures(content, p, depth):
 
 
 def build_post(p, prev, nxt, posts):
+    archived = is_archived(p)
+    if archived:
+        prev, nxt = None, None
     depth = depth_of(p["path"] + "/index.html")
     content = p["content"].replace("{{ROOT}}", rel(depth))
     toc_items = [t for t in p.get("toc", []) if t.get("id")]
@@ -451,13 +474,12 @@ def build_post(p, prev, nxt, posts):
 
     related_html = ""
     related_end_html = ""
-    rel_posts = related_posts(p, posts)
+    rel_posts = [] if archived else related_posts(p, posts)
     if rel_posts:
         dots = []
-        for i, q in enumerate(rel_posts):
+        for q in rel_posts:
             dots.append(PARTIALS.render("related-dot.html", {
                 "href": rel(depth) + q["path"] + "/",
-                "color": RELATED_DOTS[i % len(RELATED_DOTS)][3],
                 "label": txt(q["title"]),
                 "meta": txt((q["tags"][0] if q.get("tags") else "技术手记") +
                             " · " + human_date(q["date"])),
@@ -502,26 +524,57 @@ def build_post(p, prev, nxt, posts):
                             "可直接下载；文中的示例地址与主机名已做脱敏。")),
         })
 
+    archive_html = ""
+    if archived:
+        archive_html = PARTIALS.render("post-archive.html", {
+            "date": human_date(p["date"]), "root": rel(depth),
+        })
+
     body = T.render("post.html", {
         "root": rel(depth), "date": p["date"], "human_date": human_date(p["date"]),
         "tags": tags, "title": txt(p["title"]), "description": txt(p["description"]),
         "toc": toc, "content": content, "nav_links": nav_links,
         "related": related_html, "related_end": related_end_html,
         "prompt_modal": prompt_modal_html, "files": files_html,
+        "archive": archive_html,
     })
+    extra = '<meta name="robots" content="noindex, follow">' if archived else ""
     return render_page(p["path"] + "/index.html", p["title"], p["description"], body,
-                       active="notes/", ogtype="article", extra="", bodyclass="is-post")
+                       active="notes/", ogtype="article", extra=extra, bodyclass="is-post")
 
 
 def build_404():
-    body = T.render("404.html", {})
-    html_404 = render_page("404.html", "页面不存在", "404", body)
+    body = T.render("404.html", {"root": ""})
+    html_404 = render_page(
+        "404.html", "页面不存在",
+        "这一页没有通过校样——回首页或去双语书架挑一篇。", body)
 
     # 404 可能从任意深度被请求：把站内相对地址一律换成站点绝对地址
     def absolutize(doc):
         return re.sub(r'(href|src)="(?!https?:|mailto:|#|data:)([^"]*)"',
                       lambda m: f'{m.group(1)}="{BASE}/{m.group(2)}"', doc)
-    return absolutize(html_404)
+    doc = absolutize(html_404)
+
+    # 站点样式与脚本对 404 内联：无论被部署在任意深度的未知路径下，
+    # 还是在本地 dist 根直接打开 /404.html，都不再依赖站点前缀。
+    assets = STATIC / "assets"
+    css = (assets / "site.css").read_text(encoding="utf-8")
+    js = (assets / "site.js").read_text(encoding="utf-8")
+    doc = doc.replace(f'<link rel="stylesheet" href="{BASE}/assets/site.css">',
+                      f"<style>{css}</style>")
+    doc = doc.replace(f'<script src="{BASE}/assets/site.js" defer></script>',
+                      f"<script>{js}</script>")
+    track = assets / "track.js"
+    if track.is_file():
+        track_js = track.read_text(encoding="utf-8")
+        doc = doc.replace(f'<script src="{BASE}/assets/track.js" defer></script>',
+                          f"<script>{track_js}</script>")
+    favicon = STATIC / "img" / "favicon.ico"
+    if favicon.is_file():
+        icon = base64.b64encode(favicon.read_bytes()).decode("ascii")
+        doc = doc.replace(f'href="{BASE}/img/favicon.ico"',
+                          f'href="data:image/x-icon;base64,{icon}"')
+    return doc
 
 
 def build_sitemap(posts):
@@ -542,7 +595,8 @@ def main():
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
 
-    posts = load_posts()
+    all_posts = load_posts()
+    posts = [p for p in all_posts if not is_archived(p)]
     if not READERS:
         sys.exit("src/content/readers.json 为空：先跑 tools/import_readers.py")
 
@@ -555,7 +609,12 @@ def main():
         pages.append((f"terms/{t['slug']}/index.html", build_term(t, FAMILIES, TERMS)))
     pages.append(("links/index.html", build_links(LINKS)))
     pages.append(("about/index.html", build_about()))
-    for i, p in enumerate(posts):
+    active_index = {p["slug"]: i for i, p in enumerate(posts)}
+    for p in all_posts:
+        if is_archived(p):
+            pages.append((p["path"] + "/index.html", build_post(p, None, None, [])))
+            continue
+        i = active_index[p["slug"]]
         prev = posts[i + 1] if i + 1 < len(posts) else None
         nxt = posts[i - 1] if i > 0 else None
         pages.append((p["path"] + "/index.html", build_post(p, prev, nxt, posts)))
