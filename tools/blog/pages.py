@@ -334,11 +334,10 @@ def build_links(links):
 def build_about():
     a = SITE["about"]
     paras = "".join(PARTIALS.render("paragraph.html", {"text": txt(p)}) for p in a["paras"])
-    facts = "".join(PARTIALS.render("fact.html", {"key": txt(f["k"]), "value": txt(f["v"])})
-                    for f in a["facts"])
     body = T.render("about.html", {
-        "lead": txt(a["lead"]), "paras": paras, "facts": facts,
+        "lead": txt(a["lead"]), "paras": paras,
         "root": rel(1), "github": esc(SITE["github"]), "repo": esc(SITE["repo"]),
+        "bilibili": esc(SITE["bilibili"]),
     })
     return render_page("about/index.html", "关于", "关于 xiuerhuahuazi 与这个站点。", body,
                        active="about/")
