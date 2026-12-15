@@ -62,6 +62,7 @@
 
 ### Changed
 
+- **R3 反馈修复（2026-12-15）**：首页删除「作者手绘 · 本站头像」图注（只留手写题句）；按秀儿「动效不见了」恢复并扩成「夜读手账」动效体系——首屏纯 CSS 入场（标题遮罩上浮、月黄马克笔扫过「读透」、账本错峰、月窗呼吸）、内页页头入场、`js-motion` + `[data-reveal]` 滚动渐入（19 个首页 reveal + 全站列表/词卡/分区，`--i` stagger）、跨页 View Transition 淡入淡出；无 JS / reduced-motion / print 全部直接可见；`site.js` 727 行，verify 163/163。
 - **全站视觉改版「夜读手账 / Moonlit Journal」**（2026-12-15）：色板取自作者手绘夜景头像（墨蓝 `#20222e`、月黄 `#ece576`、月白 `#edeef4`）；默认夜主题、昼主题为完整第二套；首页重排为「两行大标题 + 四格账本 + 月窗头像 + 本期灯下（左导览 / 右两则真实句对 `home_specimen`）+ 编号书架 + 手记 + 2×2 词卡 + 关于条」。`site.css` 整体重写（1,070 行；旧暖纸/赭红/斜体点词/大写 eyebrow/圆角胶囊/滚动淡入清零），模板与 partial 全部换新；句对 `[data-pair]` 以 CSS `:has()` 为主路径、`site.js` 为触摸/键盘后备。所有 `[data-reveal]`/`js-motion` 隐藏态删除，内容默认可见。
 - **精读页并入夜读手账**：`src/templates/readers-shell/*` 重写（夜/昼令牌与站内对齐、默认夜、无模糊玻璃顶栏、h1 宋体 900 / 英文 Iowan、眉标去大写、导读块改中性底、cover 压到 340px）；28 篇 `src/readers/*/index.html` 的注入层全部刷新（正文/元数据不变）；读后笔记与返回导航样式换新；精读页对比度失败 54 处 → 0，焦点环统一并实测 12/12。
 - **旧文归档**：`src/content/posts` 的 3 篇旧站模板/搬运文（欢迎来到我的博客、hello-world、ffmpeg安装教程（windows））加 `"archived": true`；不再进 notes 首页/计数、sitemap、上下篇与相关推荐（首页账本「技术手记 13 篇」），原 URL 保留、页面顶部加「早期存档」说明条并 `noindex, follow`。

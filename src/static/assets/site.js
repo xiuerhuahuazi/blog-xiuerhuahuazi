@@ -88,11 +88,57 @@
     });
   }
 
-  // 跨页过渡：内容默认已可见，没有「入场前」的隐藏态；只给首屏正在动画的元素关掉动画，
-  // 免得新页快照拍到入场中途（CSS 若没有 .vt-snap 规则，这里只多一个无害的 class）。
+  // 滚动渐入：head 里的 boot 只在「支持 IntersectionObserver 且未开 reduce」时加 js-motion，
+  // CSS 也只在 html.js-motion 下才隐藏 [data-reveal]；没有 js-motion（无 JS / reduce / 老浏览器）
+  // 时内容默认可见，这里不主动加隐藏态。
+  var revealEls = document.querySelectorAll('[data-reveal]');
+  function showAllReveal() {
+    Array.prototype.forEach.call(revealEls, function (el) { el.classList.add('is-in'); });
+  }
+  if (root.classList.contains('js-motion')) {
+    if (!('IntersectionObserver' in window) || prefersReduced()) {
+      // 不支持 IO，或 boot 之后用户偏好已变成 reduce：撤掉隐藏能力，立即全部呈现
+      root.classList.remove('js-motion');
+      showAllReveal();
+    } else {
+      var revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          en.target.classList.add('is-in');
+          revealObserver.unobserve(en.target);
+        });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+
+      Array.prototype.forEach.call(revealEls, function (el) { revealObserver.observe(el); });
+      // 告诉 head 的 3s 兜底：observer 已就位，别再移除 js-motion（否则会闪一下）
+      root.dataset.motionReady = '1';
+
+      if (reduceQuery) {
+        var onReduceChange = function () {
+          if (!reduceQuery.matches) return;
+          root.classList.remove('js-motion');
+          try { revealObserver.disconnect(); } catch (e) {}
+          showAllReveal();
+        };
+        if (reduceQuery.addEventListener) { reduceQuery.addEventListener('change', onReduceChange); }
+        else if (reduceQuery.addListener) { reduceQuery.addListener(onReduceChange); }
+      }
+    }
+  }
+
+  // 跨页过渡：新页首屏的 [data-reveal] 直接呈现（is-in + vt-snap），否则新页快照会拍到隐藏态；
+  // 同时给首屏正在动画的元素关掉动画，免得快照拍到入场中途（CSS 若没有 .vt-snap 规则，只多一个无害 class）。
   addEventListener('pagereveal', function (e) {
-    if (!e.viewTransition || typeof document.getAnimations !== 'function') return;
+    if (!e.viewTransition) return;
     var vh = window.innerHeight || root.clientHeight;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-reveal]'), function (el) {
+      if (el.classList.contains('is-in')) return;
+      var r = el.getBoundingClientRect();
+      if (r.top >= vh) return;
+      el.classList.add('is-in');
+      el.classList.add('vt-snap');
+    });
+    if (typeof document.getAnimations !== 'function') return;
     try {
       document.getAnimations().forEach(function (anim) {
         var el = anim.effect && anim.effect.target;

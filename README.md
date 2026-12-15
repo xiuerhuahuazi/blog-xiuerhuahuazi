@@ -116,7 +116,7 @@ python3 tools/build.py
 
 - 全站（含精读页）同一套语言「夜读手账 / Moonlit Journal」：墨蓝 `#20222e`、月黄 `#ece576`、月白 `#edeef4`——色板取自作者手绘夜景头像；**默认夜主题**，昼主题是第二套完整配色，手动切换并持久化（`localStorage['site-theme']` 为 `dark` / `light`），不跟随系统。
 - 只用系统字体：Songti SC 900 展示、PingFang / Hiragino 正文、Iowan Old Style 英文原文、Menlo 数据与代码、Hannotate 只作非关键批注；不加载任何外部字体与图标。
-- 页面不依赖 JS 也能读，所有内容默认可见（不做滚动淡入）；JS 只负责主题切换（View Transition 圆形揭示）、句对联动（`[data-pair]`，`:has()` 为主路径、JS 为触摸/键盘后备）、阅读进度条、目录、弹框与词族筛选。
+- 页面不依赖 JS 也能读：无 JS / 不支持 IntersectionObserver / `prefers-reduced-motion` 时所有内容直接可见；滚动渐入（`html.js-motion` + `[data-reveal].is-in`）只是增强。首屏入场（标题遮罩上浮、月黄马克笔扫过、月窗呼吸）纯 CSS；JS 还负责主题切换（View Transition 圆形揭示）、句对联动（`[data-pair]`，`:has()` 为主路径、JS 为触摸/键盘后备）、阅读进度条、目录、弹框与词族筛选；跨页用 View Transition 轻淡入淡出。
 - 页面模板只放静态 HTML 与 `{{槽位}}`；条件、循环、转义都在 `tools/blog/` 里，模板缺槽位会直接报错。
 - 视觉验收用 design-shot（Chrome，1440 + 390，夜 + 昼）：横向溢出 0、对比度失败 0、焦点环 12/12、reduced-motion 下无隐藏内容。评审与评分见 [`docs/REVIEW-2026-12.md`](docs/REVIEW-2026-12.md)。
 

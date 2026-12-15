@@ -19,7 +19,7 @@
 {{ogimage}}<meta name="twitter:card" content="{{twcard}}">
 <link rel="stylesheet" href="{{root}}assets/site.css">
 <script>try{if(localStorage.getItem('site-theme')==='light'){document.documentElement.dataset.theme='light';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#eef0f4')}}catch(e){}</script>
-{{extra}}
+{{extra}}<script>(function(){try{var d=document.documentElement;if(!('IntersectionObserver' in window)||!window.matchMedia)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('js-motion');setTimeout(function(){if(!d.dataset.motionReady)d.classList.remove('js-motion')},3000)}catch(e){}})();</script>
 {{analytics}}</head>
 <body class="{{bodyclass}}">
 <a class="skip" href="#main">跳到正文</a>

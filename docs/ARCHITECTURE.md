@@ -81,7 +81,7 @@ docs/
 - **字体**（全部系统，无 `@font-face`）：Songti SC 900 展示；PingFang / Hiragino 正文；Iowan Old Style 英文原文；Menlo 只给数据与代码；Hannotate 只作非关键批注。
 - **颜色纪律**：月黄只作底色/点亮（`--accent` + `--accent-ink` 压字）；昼主题的强调文字用 `--hand` / `--accent-text` 深墨黄 `#5f5306`。`src/static/assets/site.css` 是站内唯一 CSS；精读页样式在 `src/templates/readers-shell/mast.css`，同名令牌值与站内对齐（`--card`、`--accent-soft`、`--ease` 等）。
 - **句对联动**：`[data-pair]` 容器内两侧 `[data-side="en"|"zh"]`；CSS `:has(:hover, :focus-visible)` 是主路径，`site.js` 给触摸/键盘加 `.is-peer` 后备。首页样张来自 `src/site.json` 的 `home_specimen`（真实句对）。
-- **无隐藏式动效**：所有内容默认可见，没有 `[data-reveal]` / `js-motion` / 滚动淡入；JS 只做主题切换圆形揭示、句对联动、进度条、目录、弹框、图集、词族筛选。
+- **动效**：首屏纯 CSS 入场（`hero-line-in` / `mark-sweep` / `moonwin-in` / `moon-breath`）与内页页头入场；滚动渐入由 head 内联 boot 加 `html.js-motion`（仅非 `prefers-reduced-motion` 且支持 IntersectionObserver；3 秒 `motionReady` 兜底），`site.js` 给 `[data-reveal]` 加 `.is-in`（`--i` 由父级 nth-child 设 0..5，`reveal-in .42s`）；无 JS / reduce 时无隐藏。跨页 View Transition 淡入淡出 + 主题圆形揭示；`pagereveal` 给首屏 `[data-reveal]` 补 `is-in` + `vt-snap`，快照不会空白。长正文段落不逐段 reveal。
 - **精读页**：`src/readers/*` 内是上一次导入时注入的 `readers-shell` 快照；改 `readers-shell/*` 后必须刷新 28 篇的注入层（重跑 `import_readers.py --force`，或只替换注入块并保留正文/元数据的幂等替换）。2026-12-15 的改版用幂等注入替换，之后跑了 `tools/oneoff/patch_reader_meta.py --apply`：按 `readers.json` 的 `title_zh` + `blurb` 逐篇重写 `<meta name="description">`（figures=0 的不提图注解读）；**重导精读后要再跑一次**（`--apply` 幂等）。`tools/oneoff/patch_finding_unknowns_alt.py` 同理把该篇封面空 alt 补上描述。
 - **旧文归档**：`src/content/posts/*.json` 可写 `"archived": true`。归档页仍按原 URL 生成，但带「早期存档」说明条 + `noindex, follow`，不出现相关推荐/上下篇，不进 notes 索引、首页、sitemap，也不计入首页 `{{notes}}`。
 - **404**：`build_404()` 把 CSS / JS / favicon 内联，页面任意深度可自包含打开；其余资源仍走正常引用。
