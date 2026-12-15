@@ -1,13 +1,13 @@
-<article class="read-row" data-reveal style="--i:{{i}}">
+<a class="read-row" href="{{href}}" data-reveal>
   <span class="row-num" aria-hidden="true">{{num}}</span>
   <div class="row-main">
-    <{{tag}} class="row-title"><a href="{{href}}">{{title_zh}}</a></{{tag}}>
+    <div class="row-kicker"><span class="row-cat">{{category}}</span>{{note}}<time datetime="{{date_iso}}">{{date}}</time></div>
+    <{{tag}} class="row-title">{{title_zh}}</{{tag}}>
     <p class="row-en" lang="en">{{title_en}}</p>
     <p class="row-blurb">{{blurb}}</p>
   </div>
-  <div class="row-meta">
-    {{meta}}
-    <span class="row-date">{{date}}</span>
-    <span class="row-go" aria-hidden="true">↗</span>
+  <div class="row-side">
+    <span class="row-stats">{{stats}}</span>
+    <span class="row-go" aria-hidden="true"></span>
   </div>
-</article>
+</a>

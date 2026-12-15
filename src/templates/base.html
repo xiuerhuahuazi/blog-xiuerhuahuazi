@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="{{lang}}" data-theme="light">
+<html lang="{{lang}}" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{title}}</title>
 <meta name="description" content="{{desc}}">
 <meta name="author" content="{{author}}">
-<meta name="theme-color" content="#fbf8f3">
+<meta name="theme-color" content="#20222e">
+<meta name="color-scheme" content="dark light">
 <link rel="canonical" href="{{canonical}}">
 <link rel="icon" href="{{root}}img/favicon.ico" sizes="any">
 <meta property="og:type" content="{{ogtype}}">
@@ -17,22 +18,22 @@
 <meta property="og:locale" content="zh_CN">
 {{ogimage}}<meta name="twitter:card" content="{{twcard}}">
 <link rel="stylesheet" href="{{root}}assets/site.css">
-<script>(function(){try{if(localStorage.getItem('site-theme')==='dark'){document.documentElement.dataset.theme='dark'}}catch(e){}})();</script>
-<script>(function(){try{var d=document.documentElement;if(!('IntersectionObserver' in window)||!window.matchMedia)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('js-motion');setTimeout(function(){if(!d.getAttribute('data-motion-ready'))d.classList.remove('js-motion')},3000)}catch(e){}})();</script>
-{{extra}}
+<script>try{if(localStorage.getItem('site-theme')==='light'){document.documentElement.dataset.theme='light';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#eef0f4')}}catch(e){}</script>
+{{extra}}<script>(function(){try{var d=document.documentElement;if(!('IntersectionObserver' in window)||!window.matchMedia)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('js-motion');setTimeout(function(){if(!d.dataset.motionReady)d.classList.remove('js-motion')},3000)}catch(e){}})();</script>
 {{analytics}}</head>
 <body class="{{bodyclass}}">
 <a class="skip" href="#main">跳到正文</a>
-<header class="masthead">
-  <div class="wrap masthead-in">
-    <a class="brand" href="{{root}}" aria-label="回到首页">
-      <span class="brand-mark" aria-hidden="true">x</span>
-      <span class="brand-word">xiuerhuahuazi</span>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="{{root}}" aria-label="xiuerhuahuazi 夜读手账 · 回到首页">
+      <span class="brand-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.6 14.9A8.2 8.2 0 0 1 9.1 4.4a7.2 7.2 0 1 0 10.5 10.5z" fill="currentColor"/></svg></span>
+      <span class="brand-name">xiuerhuahuazi</span>
+      <span class="brand-sub">夜读手账</span>
     </a>
     <nav class="nav" aria-label="主导航">{{nav}}</nav>
-    <button class="theme-btn" type="button" data-theme-toggle aria-label="切换深色模式" aria-pressed="false">
-      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
-      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.6 8.6 0 1 1 9.7 3.5a7 7 0 0 0 10.8 10.8z"/></svg>
+    <button class="theme-btn" type="button" data-theme-toggle aria-label="深色模式" aria-pressed="true">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 1 1 9.4 3.8a6.8 6.8 0 0 0 10.8 10.8z"/></svg>
     </button>
   </div>
 </header>
@@ -41,14 +42,12 @@
 <footer class="site-foot">
   <div class="wrap foot-in">
     <div class="foot-brand">
-      <span class="brand-mark" aria-hidden="true">x</span>
-      <div>
-        <p class="foot-name">xiuerhuahuazi</p>
-        <p class="foot-line">{{tagline}}</p>
-      </div>
+      <span class="brand-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.6 14.9A8.2 8.2 0 0 1 9.1 4.4a7.2 7.2 0 1 0 10.5 10.5z" fill="currentColor"/></svg></span>
+      <span class="foot-name">xiuerhuahuazi</span>
     </div>
+    <p class="foot-tag">{{tagline}}</p>
     <nav class="foot-nav" aria-label="页脚导航">{{footer_nav}}</nav>
-    <p class="foot-meta">© {{year}} · 纯静态页面 · {{foot_note}}</p>
+    <p class="foot-meta">© {{year}} · 纯静态页面 · <span class="foot-note">{{foot_note}}</span></p>
   </div>
 </footer>
 <script src="{{root}}assets/site.js" defer></script>{{track}}

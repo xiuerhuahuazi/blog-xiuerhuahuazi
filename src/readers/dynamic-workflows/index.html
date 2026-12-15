@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>为每个任务现搭一套运行框架：Claude Code 的动态工作流｜A harness for every task: dynamic workflows in Claude Code</title>
-<meta name="description" content="为每个任务现搭一套运行框架：Claude Code 的动态工作流｜A harness for every task: dynamic workflows in Claude Code：英文原文 + 中文逐句对照，附术语卡、图片解读与延伸阅读地图。">
+<meta name="description" content="为每个任务现搭一套运行框架：Claude Code 的动态工作流｜与其让 Claude 在一个上下文窗口里既计划又执行，不如让它现写一段脚本，把活派给一群上下文独立的子智能体：六种可组合模式、十类场景，以及什么时候根本不该用。116 句对照，12 张术语卡、9 张图注解读。">
 <style>/* ============================================================
    双语对照阅读器 · 样式
    设计原则：正文永远是主角；所有"补充层"只在需要时出现
@@ -521,49 +521,240 @@ fig.has-video .fig-bar{opacity:1;top:auto;bottom:10px}
 .cap-video a:hover{border-bottom-color:var(--accent)}
 
 </style>
-<script id="site-theme-boot">(function(){try{if(localStorage.getItem('site-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark')}}catch(e){}})();</script>
+<script id="site-theme-boot">(function(){var d='dark';try{if(localStorage.getItem('site-theme')==='light'){d='light'}}catch(e){}var h=document.documentElement;h.setAttribute('data-theme',d);try{var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.setAttribute('name','theme-color');document.head.appendChild(m)}m.setAttribute('content',d==='light'?'#eef0f4':'#20222e')}catch(e){}})();</script>
 <style id="site-mast-style">
-/* ---------- 站点顶栏（阅读页） ---------- */
-:root{--mast:52px}
+/* ============================================================
+   精读页外壳 · 夜读手账（与站内同一套语言）
+   ------------------------------------------------------------
+   1. 令牌：默认夜（无 localStorage 也是夜），localStorage=light 才走昼
+   2. 站点顶栏：墨蓝 + 月黄，月徽用内联 SVG，不做玻璃模糊、不做胶囊
+   3. 阅读工具条：压在站点顶栏之下，退成一条安静的窄条
+   4. 正文覆盖：把成品页写死的暖纸/赭红换成 token；黄色只作底色，
+      文字强调用 --accent-text（昼主题是深墨黄，不是黄色小字）
+   5. 焦点环 / 打印 / 减少动效
+   ============================================================ */
+
+/* ---------- 1. 令牌 ---------- */
+/* 与站内 src/static/assets/site.css 同名同值（R2 对齐项）：
+   --paper / --paper-2 / --card / --ink / --ink-2 / --ink-3 / --rule / --rule-2
+   --accent / --accent-ink / --accent-soft / --accent-text / --hand / --surface / --shadow
+   成品页原变量名 → 站内/外壳名 对照：
+   --serif（英文原文）→ --f-latin  --sans（中文正文）→ --f-sans
+   --mono（数据/代码）→ --f-mono  --accent-2（成品页只当字色）→ --accent-text
+   站内没有、外壳补的：--accent-fill（当底色用的月黄）、--hl（句对高亮底）、
+   --term / --typo（术语下划线 / 笔误下划线）、--veil（浮层底）、--ease（缓动） */
+
+/* 夜（默认）：data-theme 为 dark 或没写，都是这一套 */
+:root:not([data-theme="light"]){
+  --paper:#20222e;
+  --paper-2:#1a1c26;
+  --card:#1a1c26;
+  --ink:#edeef4;
+  --ink-2:#c7cbd8;
+  --ink-3:#9aa0b4;
+  --rule:rgba(237,238,244,.15);
+  --rule-2:rgba(237,238,244,.32);
+  --accent:#ece576;          /* 月黄：只作底色/标记 */
+  --accent-ink:#20222e;      /* 压在月黄上的字 */
+  --accent-text:#ece576;     /* 当文字用的强调色 */
+  --accent-2:#ece576;        /* 成品页里 --accent-2 只当字色用，跟着 --accent-text 走 */
+  --accent-soft:rgba(236,229,118,.14);
+  --accent-fill:#ece576;
+  --hand:#ece576;
+  --hl:rgba(236,229,118,.18);
+  --term:#d6d3a2;
+  --typo:#e58b7b;
+  --shadow:0 30px 70px -38px rgba(0,0,0,.8);
+  --veil:rgba(37,40,56,.94);
+  --mast-bg:#20222e;
+  --surface:rgba(237,238,244,.05);
+  color-scheme:dark;
+}
+/* 昼 */
+html[data-theme="light"]{
+  --paper:#eef0f4;
+  --paper-2:#e3e7ee;
+  --card:#fafaf7;
+  --ink:#1e2130;
+  --ink-2:#3a3f52;
+  --ink-3:#545b70;
+  --rule:rgba(30,33,48,.15);
+  --rule-2:rgba(30,33,48,.34);
+  --accent:#f0e26c;
+  --accent-ink:#1e2130;
+  --accent-text:#5f5306;
+  --accent-2:#5f5306;
+  --accent-soft:rgba(240,226,108,.28);
+  --accent-fill:#f0e26c;
+  --hand:#5f5306;
+  --hl:rgba(240,226,108,.42);
+  --term:#6b5a2e;
+  --typo:#c0392b;
+  --shadow:0 30px 60px -40px rgba(30,33,48,.35);
+  --veil:rgba(250,250,247,.96);
+  --mast-bg:#eef0f4;
+  --surface:#fafaf7;
+  color-scheme:light;
+}
+/* 两套主题共用的字体与尺寸（不随主题变） */
+:root{
+  --f-display:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  --f-hand:"Hannotate SC","HanziPen SC","Kaiti SC","STKaiti","KaiTi",cursive;
+  --f-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-latin:"Iowan Old Style","Palatino","Palatino Linotype",Georgia,serif;
+  --mono:Menlo,"SF Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  /* 成品页这三个名字继续可用，值指向站内同一套字体 */
+  --serif:var(--f-latin);
+  --sans:var(--f-sans);
+  --mast:56px;
+  --bar:42px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+/* ---------- 2. 基础 ---------- */
 html{scroll-padding-top:calc(var(--mast) + var(--bar) + 12px)}
 @media (min-width:1081px){html{scroll-padding-top:calc(var(--mast) + var(--bar) + 43px)}}
+body{background:var(--paper);color:var(--ink)}
+::selection{background:var(--accent-soft);color:var(--ink)}
+#progress{background:linear-gradient(90deg,var(--accent-fill),var(--accent-text))}
+
+/* ---------- 3. 站点顶栏 ---------- */
 .site-mast{
   position:sticky;top:0;z-index:85;height:var(--mast);
-  background:rgba(251,248,243,.92);border-bottom:1px solid var(--rule);
-  -webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);
+  background:var(--paper);
 }
-[data-theme="dark"] .site-mast{background:rgba(21,19,15,.92)}
 .site-mast-in{max-width:var(--reader);margin:0 auto;height:100%;padding:0 28px;
-  display:flex;align-items:center;gap:clamp(16px,3vw,34px)}
-.sm-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
-.sm-mark{display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid var(--accent);
-  border-radius:7px;color:var(--accent);font:italic 400 15px/1 var(--serif);flex:none}
-.sm-word{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:lowercase}
-.sm-nav{display:flex;align-items:center;gap:clamp(16px,2.4vw,28px);font-size:14.5px}
-.sm-nav a{position:relative;color:var(--ink-2);text-decoration:none;padding:4px 0;transition:color .2s}
-.sm-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);
-  transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.22,.61,.36,1)}
+  display:flex;align-items:center;gap:clamp(14px,2.4vw,30px)}
+.sm-brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);flex:none}
+.sm-mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  background:#1c1e29;color:#ece576;box-shadow:inset 0 0 0 1px rgba(236,229,118,.28);flex:none}
+.sm-mark svg{width:18px;height:18px;display:block;fill:currentColor}
+.sm-word{font-family:var(--f-display);font-weight:700;font-size:19px;line-height:1;letter-spacing:.01em}
+.sm-sub{font-family:var(--f-hand);font-size:14px;color:var(--hand);margin-left:2px;
+  transform:rotate(-3deg);transform-origin:left bottom}
+.sm-nav{display:flex;align-items:center;gap:clamp(12px,1.9vw,26px);margin-left:auto;font-size:14.5px}
+.sm-nav a{position:relative;color:var(--ink-2);text-decoration:none;padding:7px 1px;
+  letter-spacing:.01em;transition:color .2s}
+.sm-nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;
+  background:var(--accent-fill);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 .sm-nav a:hover{color:var(--ink)}
 .sm-nav a:hover::after,.sm-nav a.on::after{transform:scaleX(1)}
 .sm-nav a.on{color:var(--ink)}
-.sm-theme{margin-left:auto;display:inline-grid;place-items:center;width:32px;height:32px;
-  border:1px solid var(--rule-2);border-radius:50%;background:transparent;color:var(--ink-2);
-  cursor:pointer;transition:color .2s,border-color .2s,transform .3s}
-.sm-theme:hover{color:var(--accent);border-color:var(--accent);transform:rotate(12deg)}
-.sm-theme svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.sm-theme{flex:none;display:grid;place-items:center;
+  width:36px;height:36px;border:1px solid var(--rule-2);border-radius:50%;
+  background:var(--surface);color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,transform .3s var(--ease)}
+.sm-theme:hover{background:var(--accent-soft);border-color:var(--rule-2);transform:rotate(-12deg)}
+.sm-theme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+/* 夜 → 显示太阳（点了变昼）；昼 → 显示月亮 */
 .sm-theme .i-moon{display:none}
-[data-theme="dark"] .sm-theme .i-moon{display:block}
-[data-theme="dark"] .sm-theme .i-sun{display:none}
-/* 阅读页自己的工具条挪到站点顶栏之下 */
-.topbar{top:var(--mast)}
-.topbar-in>.blogback{flex:none}
-.colheads{top:calc(var(--mast) + var(--bar))}
+html[data-theme="light"] .sm-theme .i-sun{display:none}
+html[data-theme="light"] .sm-theme .i-moon{display:block}
+
+/* ---------- 4. 阅读工具条（压在站点顶栏之下，退成一条窄条） ---------- */
+.topbar{top:var(--mast);background:var(--paper);border-bottom:1px solid var(--rule);
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+.topbar-in>.brand{font-size:13px;letter-spacing:.02em;text-transform:none;color:var(--ink-3)}
+.topbar-in>.brand b{color:var(--ink-2);font-weight:700;letter-spacing:0}
+.seg{border-radius:9px;background:var(--card)}
+.seg button{color:var(--ink-2)}
+.seg button:hover{color:var(--ink);background:var(--accent-soft)}
+.seg button.on{background:var(--accent-fill);color:var(--accent-ink)}
+.pill{border-radius:9px;color:var(--ink-2);background:var(--card)}
+.pill:hover{border-color:var(--rule-2);color:var(--accent-text)}
+.colheads{top:calc(var(--mast) + var(--bar));background:var(--paper)}
 @media (min-width:901px){.topbar-in>.brand.blogback{display:none!important}}
 @media (max-width:900px){.sm-nav{display:none}}
 @media (max-width:640px){:root{--mast:48px}}
-@media (max-width:359px){.sm-word{display:none}}
+@media (max-width:380px){.sm-sub{display:none}.sm-word{font-size:16px}}
 
-/* ---------- 跨页过渡（Chrome 126+ 生效，其余浏览器照常跳转） ---------- */
+/* ---------- 5. 正文覆盖：暖纸清理 + 对比度 ---------- */
+/* 5.1 正文与译文 */
+.cell.en{color:var(--ink)}
+.cell.zh{color:var(--ink)}
+.gist p{color:var(--ink)}
+.lede .cell.en,.lede .cell.zh{color:var(--ink-2)}
+.row.focus .s:not(.hl){opacity:.58}
+/* 来源行不再用大写吼叫，也不再抢月黄 */
+.kicker{text-transform:none;letter-spacing:.04em;font-size:12.5px;color:var(--ink-3)}
+/* 章节眉标去掉大写等宽腔调 */
+.h-en,.h3-en,.colheads span{text-transform:none;letter-spacing:.02em}
+
+/* 5.1b 标题：中文回站内展示体（宋体 900），英文回 Iowan 衬线，字号抬到与站内 H1 同一档 */
+.h1-zh{font-family:var(--f-display);font-weight:900;
+  font-size:clamp(21px,2.1vw,30px);line-height:1.42;letter-spacing:.01em}
+.h1-en{font-family:var(--f-latin);font-weight:400;
+  font-size:clamp(25px,2.8vw,40px);line-height:1.26;letter-spacing:-.01em}
+
+/* 5.1c 题图：内容资产不能改，但版式上把它压下去（裁图不裁 caption） */
+.cover img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover;object-position:center}
+.cover figcaption{padding:10px 16px 12px}
+
+/* 5.2 黄色只作底色：这些位置原来拿 --accent 当字色，昼主题会看不见 */
+.kicker,.hero-meta i,.sec-num,.foot-n,sup.fn,.note-n,.card .k,.card .foot i,
+.gl-ana::before,.howto summary::before,.code-box summary::before,.toc-panel .dot,
+.lnk-open,.cap-video a,.toc-panel a:hover,.fig-bar button:hover,.fig-bar .vbtn:hover,
+sup.tn,.cell ul.para li::marker,.cell ol.para li::marker,.h3-zh::before{
+  color:var(--accent-text);
+}
+.ov-list li::before{background:var(--accent-fill);opacity:.5}
+.s.hl{box-shadow:inset 2px 0 0 var(--accent-fill)}
+.s.pin{background:var(--hl);box-shadow:inset 2px 0 0 var(--accent-fill)}
+.seg button.on{background:var(--accent-fill);color:var(--accent-ink)}
+.fig-bar button.on{background:var(--accent-fill);color:var(--accent-ink);border-color:var(--accent-fill)}
+/* 标签类小字自带 opacity，压到 1 才够对比 */
+.gist-label,.principle-box .lab,.colheads span:last-child{color:var(--accent-text);opacity:1}
+/* 译注角标：字色跟强调色走，悬停时反色 */
+sup.tn{background:var(--accent-soft);color:var(--accent-text)}
+sup.tn:hover{background:var(--accent-fill);color:var(--accent-ink)}
+
+/* 5.3 左边线改成中性分隔线（暖赭色条 → 规则线，不留彩色装饰边） */
+.gist{background:var(--paper-2);border-left:2px solid var(--rule-2)}
+.lede{background:var(--paper-2);border-left:2px solid var(--rule-2)}
+.principle-box{background:var(--paper-2);border-left:2px solid var(--rule-2)}
+figcaption{border-left:2px solid var(--rule-2)}
+sup.tn{border-color:var(--rule-2)}
+.cap-video a{border-bottom-color:var(--rule-2)}
+
+/* 5.4 写死的暖色块 */
+.cmp.win{background:var(--surface);border-color:var(--rule-2)}
+.chip.must{background:var(--surface);color:var(--accent-text);border-color:var(--rule-2)}
+.chip.bg{background:var(--paper-2);color:var(--ink-2);border-color:var(--rule)}
+.typo{border-bottom-color:var(--typo)}
+.typo-item code{color:var(--accent-text)}
+table.bt code{color:var(--accent-text)}
+table.bt tbody tr:hover td{background:var(--paper-2)}
+.th-zh{color:var(--accent-text);opacity:1}
+.lnk-card:hover{border-color:var(--rule-2);box-shadow:var(--shadow);transform:none}
+.card{box-shadow:var(--shadow)}
+.toc-panel{box-shadow:var(--shadow)}
+.toc-panel a{border-bottom-color:var(--rule)}
+.toc-bg{background:rgba(14,16,22,.55)}
+.lb{background:rgba(14,16,22,.94)}
+.lb-bar{color:#edeef4}
+.lb-bar button{color:#edeef4;border-color:rgba(237,238,244,.32)}
+
+/* 5.5 浮层与图片工具条 */
+.fig-bar button{background:var(--veil);border-color:var(--rule-2);color:var(--ink-2)}
+.fig-bar .vbtn{border-color:var(--rule-2);background:var(--veil)}
+.video-play{background:rgba(10,12,18,.78);color:#edeef4}
+.video-play:hover{background:var(--accent-fill);color:var(--accent-ink);border-color:var(--accent-fill)}
+.fig-bar .vtag{background:rgba(10,12,18,.78);color:#edeef4}
+
+/* 5.6 链接：下划线改成中性规则色，↗ 提亮 */
+a.lnk{border-bottom-color:var(--rule-2)}
+a.lnk:hover{background:var(--accent-soft);border-bottom-color:var(--accent-text)}
+a.lnk::after{opacity:.72}
+
+/* 5.7 中文标题用站内的展示体（Songti 900） */
+.h1-zh,.h-zh,.h3-zh{font-family:var(--f-display);font-weight:900}
+
+/* ---------- 6. 焦点环 ---------- */
+:focus-visible{
+  outline:2px solid var(--accent-text);
+  outline-offset:3px;
+}
+
+/* ---------- 7. 跨页过渡（Chrome 126+ 生效，其余浏览器照常跳转） ---------- */
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 @keyframes sm-vt-out{to{opacity:0}}
@@ -573,7 +764,6 @@ html{scroll-padding-top:calc(var(--mast) + var(--bar) + 12px)}
   to{clip-path:circle(var(--vt-r,120vmax) at var(--vt-x,50%) var(--vt-y,50%))}
 }
 @media (prefers-reduced-motion:no-preference){
-  /* 旧页退场与新页入场重叠，避免中间出现近空屏 */
   ::view-transition-group(root){background:var(--paper)}
   ::view-transition-old(root){animation:sm-vt-out .18s ease both}
   ::view-transition-new(root){animation:sm-vt-in .24s ease both}
@@ -584,61 +774,30 @@ html{scroll-padding-top:calc(var(--mast) + var(--bar) + 12px)}
   ::view-transition-old(root),::view-transition-new(root){animation:none!important}
 }
 
-/* ---------- 深色主题：先换变量，再补少量写死的浅色 ---------- */
-[data-theme="dark"]{
-  --paper:#15130f;--paper-2:#1c1a15;--card:#1a1813;
-  --ink:#efe9dd;--ink-2:#b4ab9c;--ink-3:#8b8274;
-  --rule:#2c2822;--rule-2:#3a352c;
-  --accent:#e0906a;--accent-2:#f0a780;--accent-soft:#2a211a;
-  --hl:rgba(224,144,106,.16);--term:#c9b07a;
-  color-scheme:dark;
-}
-[data-theme="dark"] ::selection{background:rgba(224,144,106,.24)}
-[data-theme="dark"] #progress{background:linear-gradient(90deg,var(--accent),#c98a5e)}
-[data-theme="dark"] .topbar{background:rgba(21,19,15,.9)}
-[data-theme="dark"] .seg button:hover{background:rgba(255,255,255,.06)}
-[data-theme="dark"] .seg button.on{background:var(--ink);color:#15130f}
-[data-theme="dark"] .cmp.win{background:#241d16;border-color:#43301f}
-[data-theme="dark"] .gist p{color:var(--ink-2)}
-[data-theme="dark"] .cell.en,[data-theme="dark"] .cell.zh{color:var(--ink)}
-[data-theme="dark"] figcaption{border-left-color:#43301f}
-[data-theme="dark"] sup.tn{border-color:#43301f}
-[data-theme="dark"] .chip.must{background:#3a2a20;color:#f0a780;border-color:#43301f}
-[data-theme="dark"] .chip.bg{background:#232a1c;color:#b7c98f;border-color:#37402c}
-[data-theme="dark"] .lnk-card:hover{border-color:#43301f}
-[data-theme="dark"] .fig-bar button{background:rgba(21,19,15,.9);color:var(--ink);border-color:#43301f}
-[data-theme="dark"] .fig-bar button.on{background:var(--ink);color:#15130f;border-color:var(--ink)}
-[data-theme="dark"] .toc-panel{border-left-color:var(--rule);box-shadow:-20px 0 50px rgba(0,0,0,.5)}
-[data-theme="dark"] .toc-panel a{border-bottom-color:rgba(255,255,255,.08)}
-[data-theme="dark"] .toc-bg{background:rgba(0,0,0,.5)}
-[data-theme="dark"] .card{box-shadow:0 18px 44px -12px rgba(0,0,0,.6),0 3px 10px rgba(0,0,0,.4)}
-[data-theme="dark"] table.bt tbody tr:hover td{background:#221f19}
-[data-theme="dark"] .typo{border-bottom-color:#e57373}
-[data-theme="dark"] .typo:hover{background:rgba(229,115,115,.12)}
-[data-theme="dark"] a.lnk{border-bottom-color:rgba(224,144,106,.5)}
-[data-theme="dark"] .s.pin{background:rgba(224,144,106,.16);box-shadow:inset 2px 0 0 rgba(224,144,106,.6)}
-[data-theme="dark"] .term:hover{background:rgba(201,176,122,.14)}
-[data-theme="dark"] .cap-video a{border-bottom-color:#43301f}
+/* ---------- 8. 打印：白底黑字，藏掉顶栏 ---------- */
 @media print{
   .site-mast{display:none!important}
-  [data-theme="dark"]{
-    --paper:#fff;--paper-2:#f5f5f5;--card:#fff;
+  :root:not([data-theme="light"]),html[data-theme="light"]{
+    --paper:#fff;--paper-2:#fff;--card:#fff;
     --ink:#000;--ink-2:#333;--ink-3:#555;
-    --rule:#ddd;--rule-2:#ccc;
-    --accent:#8f3f1f;--accent-2:#7a3518;--accent-soft:#f2f2f2;
-    --hl:transparent;--term:#6b5a2e;
+    --rule:#ddd;--rule-2:#bbb;
+    --accent:#000;--accent-ink:#000;--accent-text:#000;--accent-fill:#fff;--accent-soft:transparent;
+    --hand:#000;--hl:transparent;--term:#555;--typo:#000;
+    --shadow:none;--veil:#fff;--mast-bg:#fff;
     color-scheme:light;
   }
-  [data-theme="dark"] .chip.must{background:#fbe4d6;color:#8f3f1f;border-color:#eccdb8}
-  [data-theme="dark"] .chip.bg{background:#eaf0e2;color:#4b5c2f;border-color:#d8e0c8}
-  [data-theme="dark"] .cmp.win{background:var(--paper);border-color:var(--rule)}
+  body{background:#fff!important;color:#000!important}
+  .card{box-shadow:none!important}
+  .fig-bar,.lb,.toc,.topbar,.site-mast{display:none!important}
 }
 </style>
+
 <style id="site-nav-style">
+/* 返回书架：与站内顶栏同一套语言 */
 .topbar-in{justify-content:flex-start!important}
 .topbar-in>.brand{margin-right:18px}
 .topbar-in>.ctrls{margin-left:auto}
-.blogback{color:var(--accent)!important;letter-spacing:.02em}
+.blogback{color:var(--accent-text)!important;letter-spacing:.02em;text-transform:none}
 .blogback:hover{text-decoration:underline;text-underline-offset:3px}
 .topbar-in{flex-wrap:nowrap}
 .bb-short{display:none}
@@ -663,18 +822,21 @@ html{scroll-padding-top:calc(var(--mast) + var(--bar) + 12px)}
 <!-- site-mast -->
 <header class="site-mast">
   <div class="site-mast-in">
-    <a class="sm-brand" href="../../" aria-label="回到首页">
-      <span class="sm-mark" aria-hidden="true">x</span>
+    <a class="sm-brand" href="../../" aria-label="xiuerhuahuazi 夜读手账 · 回到首页">
+      <span class="sm-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.6 14.9A8.2 8.2 0 0 1 9.1 4.4a7.2 7.2 0 1 0 10.5 10.5z" fill="currentColor"/></svg></span>
       <span class="sm-word">xiuerhuahuazi</span>
+      <span class="sm-sub">夜读手账</span>
     </a>
     <nav class="sm-nav" aria-label="主导航">
       <a href="../../readers/" class="on">双语书架</a>
       <a href="../../notes/">技术手记</a>
+      <a href="../../terms/">词表</a>
+      <a href="../../links/">外链</a>
       <a href="../../about/">关于</a>
     </nav>
-    <button class="sm-theme" type="button" data-theme-toggle aria-label="切换深色模式" aria-pressed="false">
-      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
-      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.6 8.6 0 1 1 9.7 3.5a7 7 0 0 0 10.8 10.8z"/></svg>
+    <button class="sm-theme" type="button" data-theme-toggle aria-label="深色模式" aria-pressed="true">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 1 1 9.4 3.8a6.8 6.8 0 0 0 10.8 10.8z"/></svg>
     </button>
   </div>
 </header>
@@ -1140,37 +1302,81 @@ html{scroll-padding-top:calc(var(--mast) + var(--bar) + 12px)}
   var KEY = 'site-theme';
   var btn = document.querySelector('[data-theme-toggle]');
   var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var COLOR = { dark: '#20222e', light: '#eef0f4' };
+
+  // 默认夜：与站内 site.js 同一语义——只有显式的 light 才算浅色，
+  // 缺失、旧值 'dark' 或其它一律归到 dark。
+  if (root.getAttribute('data-theme') !== 'light') root.setAttribute('data-theme', 'dark');
+
   function isDark() { return root.getAttribute('data-theme') === 'dark'; }
+  function prefersReduced() { return !!(reduce && reduce.matches); }
+
   function sync() {
-    if (!btn) return;
-    btn.setAttribute('aria-pressed', isDark() ? 'true' : 'false');
-    btn.setAttribute('aria-label', isDark() ? '切换到浅色模式' : '切换到深色模式');
+    if (btn) {
+      // 固定名「深色模式」+ aria-pressed 表示当前是否处于深色：
+      // 读屏得到「深色模式，已按下 / 未按下」，不会出现「切换到浅色模式，已按下」的自相矛盾播报。
+      btn.setAttribute('aria-label', '深色模式');
+      btn.setAttribute('aria-pressed', isDark() ? 'true' : 'false');
+    }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', isDark() ? COLOR.dark : COLOR.light);
   }
-  function commit(dark) {
-    try { localStorage.setItem(KEY, dark ? 'dark' : 'light'); } catch (e) {}
-    sync();
-  }
-  if (!btn) return;
   sync();
+  if (!btn) return;
+
+  // intended 是「最近一次请求的目标主题」。View Transition 的更新回调是异步的，
+  // 连点时 data-theme 还没写入，不能拿它推导下一次目标；每次点击从 intended 取反，
+  // 由最后一次过渡（token === seq）负责把主题落地，被取代的旧过渡不再写状态。
+  var intended = isDark() ? 'dark' : 'light';
+  var seq = 0;
+
   btn.addEventListener('click', function () {
-    var dark = !isDark();
-    function set() {
-      if (dark) { root.setAttribute('data-theme', 'dark'); } else { root.removeAttribute('data-theme'); }
+    var target = intended === 'dark' ? 'light' : 'dark';
+    intended = target;
+    var token = ++seq;
+
+    function apply() {
+      root.setAttribute('data-theme', target);
+      try { localStorage.setItem(KEY, target); } catch (e) {}
+      sync();
     }
-    if (typeof document.startViewTransition !== 'function' || (reduce && reduce.matches)) {
-      set(); commit(dark); return;
+    function cleanup() { if (token === seq) root.classList.remove('theme-vt'); }
+
+    if (typeof document.startViewTransition !== 'function' || prefersReduced()) {
+      root.classList.remove('theme-vt');
+      apply();
+      return;
     }
-    var r = btn.getBoundingClientRect();
-    var x = r.left + r.width / 2;
-    var y = r.top + r.height / 2;
+
+    var rect = btn.getBoundingClientRect();
+    var x = rect.left + rect.width / 2;
+    var y = rect.top + rect.height / 2;
     var rad = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
     root.style.setProperty('--vt-x', x + 'px');
     root.style.setProperty('--vt-y', y + 'px');
     root.style.setProperty('--vt-r', rad + 'px');
     root.classList.add('theme-vt');
-    var vt = document.startViewTransition(function () { set(); commit(dark); });
-    function done() { root.classList.remove('theme-vt'); }
-    vt.finished.then(done, done);
+
+    var vt;
+    try {
+      vt = document.startViewTransition(function () {
+        if (token === seq) apply();
+      });
+    } catch (e) {
+      cleanup();
+      apply();
+      return;
+    }
+    // 被后一次快速点击跳过时 ready 会以 AbortError 拒绝，必须接住，否则变成未捕获 Promise 拒绝。
+    // 只有自己仍是最新请求、且更新回调没能落地时，才兜底应用目标。
+    if (vt && vt.ready && typeof vt.ready.then === 'function') {
+      vt.ready.then(null, function () {
+        if (token === seq && root.getAttribute('data-theme') !== target) apply();
+      });
+    }
+    if (vt && vt.finished && typeof vt.finished.then === 'function') {
+      vt.finished.then(cleanup, cleanup);
+    }
   });
 })();
 </script>

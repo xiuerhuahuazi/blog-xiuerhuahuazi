@@ -74,6 +74,18 @@ docs/
 - `blog/markdown.py`：只做手记需要的 Markdown 子集，不追求 CommonMark。
 - `blog/reader_shell.py`：读取 `readers-shell/` 资源，负责向第三方精读成品页注入站点外壳。
 
+## 视觉系统（夜读手账 / Moonlit Journal，2026-12-15 起）
+
+- **来源**：色板取自作者手绘夜景头像 `src/static/img/avatar.jpg`——墨蓝 `#20222e`、月黄 `#ece576`、月白 `#edeef4`；「夜读手账」与题句「故事好好写，然后想成真」都从这张图和它的手写文字来。首页月窗就是这张原图，不另造图。
+- **两套主题**：`<html data-theme="dark">` 为默认；head 内联 boot 只在 `localStorage['site-theme'] === 'light'` 时切 `light`。`site.js` / readers-shell 的 `mast.js` 都把 `dataset.theme` 写成 `dark` / `light`，并同步 `meta[name=theme-color]`（夜 `#20222e`、昼 `#eef0f4`）与主题按钮（固定 `aria-label="深色模式"` + `aria-pressed` 表示当前是否深色）。
+- **字体**（全部系统，无 `@font-face`）：Songti SC 900 展示；PingFang / Hiragino 正文；Iowan Old Style 英文原文；Menlo 只给数据与代码；Hannotate 只作非关键批注。
+- **颜色纪律**：月黄只作底色/点亮（`--accent` + `--accent-ink` 压字）；昼主题的强调文字用 `--hand` / `--accent-text` 深墨黄 `#5f5306`。`src/static/assets/site.css` 是站内唯一 CSS；精读页样式在 `src/templates/readers-shell/mast.css`，同名令牌值与站内对齐（`--card`、`--accent-soft`、`--ease` 等）。
+- **句对联动**：`[data-pair]` 容器内两侧 `[data-side="en"|"zh"]`；CSS `:has(:hover, :focus-visible)` 是主路径，`site.js` 给触摸/键盘加 `.is-peer` 后备。首页样张来自 `src/site.json` 的 `home_specimen`（真实句对）。
+- **动效**：首屏纯 CSS 入场（`hero-line-in` / `mark-sweep` / `moonwin-in` / `moon-breath`）与内页页头入场；滚动渐入由 head 内联 boot 加 `html.js-motion`（仅非 `prefers-reduced-motion` 且支持 IntersectionObserver；3 秒 `motionReady` 兜底），`site.js` 给 `[data-reveal]` 加 `.is-in`（`--i` 由父级 nth-child 设 0..5，`reveal-in .42s`）；无 JS / reduce 时无隐藏。跨页 View Transition 淡入淡出 + 主题圆形揭示；`pagereveal` 给首屏 `[data-reveal]` 补 `is-in` + `vt-snap`，快照不会空白。长正文段落不逐段 reveal。
+- **精读页**：`src/readers/*` 内是上一次导入时注入的 `readers-shell` 快照；改 `readers-shell/*` 后必须刷新 28 篇的注入层（重跑 `import_readers.py --force`，或只替换注入块并保留正文/元数据的幂等替换）。2026-12-15 的改版用幂等注入替换，之后跑了 `tools/oneoff/patch_reader_meta.py --apply`：按 `readers.json` 的 `title_zh` + `blurb` 逐篇重写 `<meta name="description">`（figures=0 的不提图注解读）；**重导精读后要再跑一次**（`--apply` 幂等）。`tools/oneoff/patch_finding_unknowns_alt.py` 同理把该篇封面空 alt 补上描述。
+- **旧文归档**：`src/content/posts/*.json` 可写 `"archived": true`。归档页仍按原 URL 生成，但带「早期存档」说明条 + `noindex, follow`，不出现相关推荐/上下篇，不进 notes 索引、首页、sitemap，也不计入首页 `{{notes}}`。
+- **404**：`build_404()` 把 CSS / JS / favicon 内联，页面任意深度可自包含打开；其余资源仍走正常引用。
+
 ## 命令
 
 ```bash
@@ -103,21 +115,24 @@ python3 -m http.server -d dist 8000
 - 图片尺寸、颜色对比度、性能指标。
 - `404.html` 的 canonical / description 按设计跳过。
 
-## 当前验收基线（2026-12-10 实测）
+## 当前验收基线（2026-12-15 实测）
 
-- build：52 个生成页（含 16 篇手记、28 个词表页与 1 个外链页；其中 sitemap.xml / robots.txt 也计入这 52 项），**生成侧**合计 603 KB（build 输出口径）——不含导入的 28 篇精读页；`dist/` 全部 78 个 HTML 合计约 5.82 MiB。
-- check：78 个页面 / 2199 个引用，exit 0（`OK：链接、资源、锚点与 canonical 都正常`）。
+- build：52 个生成页（含 16 篇手记页面——13 篇现役 + 3 篇 `archived` 旧站存档——28 个词表页与 1 个外链页；其中 sitemap.xml / robots.txt 也计入这 52 项），**生成侧**合计 704 KB（build 输出口径）——不含导入的 28 篇精读页；`dist/` 全部 78 个 HTML 合计约 6.0 MiB（`dist` 总字节 31.2 MB，含精读媒体）。
+- check：78 个页面 / 2218 个引用，exit 0（`OK：链接、资源、锚点与 canonical 都正常`）。
 - tests：27 条（`tests/test_sitecheck.py` 9 条 + `tests/test_analytics.py` 4 条 + `tests/test_terms.py` 3 条 + `tests/test_reader_notes.py` 5 条 + `tests/test_links.py` 6 条），全过。
 - 读后笔记：2 篇（`claude-code-review`、`super-agent-design`）在 build 时注入 `dist/readers/<slug>/index.html`，不改 `src/readers/`。
-- 精读：28 篇（`src/readers/` 与 `readers.json` 各 28）；最近新增《好写作，用不用智能体都一样》（2026-12-08），build / check / 单测全绿。
+- 精读：28 篇（`src/readers/` 与 `readers.json` 各 28）；最近新增《好写作，用不用智能体都一样》（2026-12-08）；28 篇 meta description 已按 `title_zh` + `blurb` 逐篇重写。
+- 手记：16 个 JSON——13 篇现役、3 篇旧站存档（`archived: true`，`/notes/` 只列 13 篇；首页账本「技术手记 13 篇」）。
 - 外链：`src/content/links.json` 1 条（`poteto-fyi`）；导航在「词表」与「关于」之间，sitemap 含 `links/`。
-- 数字随内容与模板变化；每次改版后重跑并更新本节（上一版基线是 2026-12-05：51 个生成页、76 页 / 2069 引用 / 27 篇精读）。
+- 视觉验收（design-shot，Chrome 158）：10 类页面 × 1440 / 390、夜 / 昼、若干 768 / 1024 响应式截图——横向溢出 0、对比度失败 0、焦点环 12/12、reduced-motion 低透明度 0；唯一外部请求是已开启的 GoatCounter `count.js`。原 54 处精读页对比度失败清零（夜 6.06 / 昼 5.92 代旧 3.60）。
+- 交互回归：`site.js` 115 条无头 Chrome 断言（主题快速连点 / 句对 hover·focus·click / 词族筛选 / 目录 / 进度条 / 弹框 / 图集 / 复制）全过。
+- 数字随内容与模板变化；每次改版后重跑并更新本节（上一版基线是 2026-12-10：52 个生成页、603 KB、78 页 / 2199 引用 / 16 篇手记；设计评审与评分见 `docs/REVIEW-2026-12.md`）。
 
 ## 内容工作流
 
 - 新手记：`tools/new_post.py` 写 `src/content/posts/<slug>.json`，自动 build + check。正文图片用 `{{ROOT}}img/...`，构建时按页面层级替换；不要写 `/img/...`。
 - 手记页两个可选块：`related`（相关文章 slug 列表，始终补足 3 篇：显式优先 → 标签重合度 → 日期；桌面渲染在左栏目录下的星座小球，≤1024px 移到文末）与 `files`（`{href,name,desc}`，文件放 `src/static/files/`，构建时算体积；正文以弹框预览纯文本、可复制，行内另有「下载」链接）。
-- 新精读：先在 `bilingual-readers` 生成 `cloud/`，再 `import_readers.py --force`，然后 build。分类、导读、`featured` 改 `src/content/readers_curated.json`。
+- 新精读：先在 `bilingual-readers` 生成 `cloud/`，再 `import_readers.py --force`，然后 build。分类、导读、`featured` 改 `src/content/readers_curated.json`。重导后**必须**再跑 `python3 tools/oneoff/patch_reader_meta.py --apply`（按 `title_zh` + `blurb` 重写 28 篇的 meta description；幂等）与 `patch_finding_unknowns_alt.py --apply`（封面空 alt 兜底）。
 - 读后笔记：改 `src/content/reader_notes.json` → build；build 时把笔记注入 `dist/readers/<slug>/index.html`，**不需要重新导入精读**。四个列表（`understood` / `dig` / `apply` / `open`）可缺省或为空，但整条至少一项非空；slug 必须在 `readers.json` 里，`updated` 为 `YYYY-MM-DD`。文件不存在时按「没有笔记」处理，不让 build 失败。
 - 词表：改 `src/content/terms.json`；`readers` 字段只填真在该精读里出现过的 slug（构建时 `load_terms()` 校验，不在 `readers.json` 里就报错并指出两边的 slug），详情页据此渲染「在读过的文章里」。索引页的族筛选是 JS 渐进增强：无 JS 时筛选条隐藏、各族照常全部显示。
 - 外链：改 `src/content/links.json` → build。每条需 `slug` / `title` / `url` / `why`，`url` 为 http(s) 绝对地址，slug 唯一；`tags` 与 `added` 可选（`added` 为 `YYYY-MM-DD`），按 `added` 倒序、同日期保持文件顺序。文件缺失直接失败——外链是主内容，不是可选项。
@@ -127,6 +142,7 @@ python3 -m http.server -d dist 8000
   - 不按「最新」自动选，也不按阅读量（站点无统计、零外部请求）：自动排序会把编辑判断退化成时间排序，卡片随之失去信息量。
 - 导入预检：`import_readers.py` 会校验 `meta.json` 必需字段、`meta.cover.asset` 指向的媒体文件、`glossary.json` / `figures.json` 的结构；缺 glossary / figures 会告警并按 0 计，不再静默。
 - 老文章：`tools/oneoff/import_legacy.py` 只对 Butterfly 时期原始页面有效，正常维护不要跑。
+- 旧文处理：不想要的手记不要删 JSON（会断 URL）——给它加 `"archived": true`，它就从主列表/首页/sitemap/相关推荐里消失，原 URL 仍可访问并显示「早期存档」说明。
 
 ## 测试与验收
 

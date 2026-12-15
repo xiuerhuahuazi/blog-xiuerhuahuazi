@@ -62,6 +62,15 @@
 
 ### Changed
 
+- **R4/R5 反馈修复（2026-12-15）**：首页与关于页删除「—— 作者画在头像里的那句话」（`.hand-src` / `.about-hand-src`）；**重写关于页文案**——先审计「关于页应该如何写」（NN/g 研究 + 5 个个人站样本，见 `.agents/redesign/about/ABOUT-AUDIT.md`），把旧「四样东西」清单/底本免责段/事实规格表改成第一人称 5 短段（358 汉字、0 破折号、0「一是」、0「不是…而是」），保留精读与底本例外、手记与真实机器、词表/外链、夜读手账来历、GitHub issue 联系；删除 `about.facts`（含 `pages.py` 传参、`about.html`、`fact.html`、CSS）、页头重复 kicker 与 `about-card-handle`；头像侧栏取景放大 ~1.25×；新增 **Bilibili 小电视线条 logo** 入口 `https://space.bilibili.com/6194573`（内联 SVG、`aria-label`、新窗口、40px 可点区，不撑版面）。
+- **R3 反馈修复（2026-12-15）**：首页删除「作者手绘 · 本站头像」图注（只留手写题句）；按秀儿「动效不见了」恢复并扩成「夜读手账」动效体系——首屏纯 CSS 入场（标题遮罩上浮、月黄马克笔扫过「读透」、账本错峰、月窗呼吸）、内页页头入场、`js-motion` + `[data-reveal]` 滚动渐入（19 个首页 reveal + 全站列表/词卡/分区，`--i` stagger）、跨页 View Transition 淡入淡出；无 JS / reduced-motion / print 全部直接可见；`site.js` 727 行，verify 163/163。
+- **全站视觉改版「夜读手账 / Moonlit Journal」**（2026-12-15）：色板取自作者手绘夜景头像（墨蓝 `#20222e`、月黄 `#ece576`、月白 `#edeef4`）；默认夜主题、昼主题为完整第二套；首页重排为「两行大标题 + 四格账本 + 月窗头像 + 本期灯下（左导览 / 右两则真实句对 `home_specimen`）+ 编号书架 + 手记 + 2×2 词卡 + 关于条」。`site.css` 整体重写（1,070 行；旧暖纸/赭红/斜体点词/大写 eyebrow/圆角胶囊/滚动淡入清零），模板与 partial 全部换新；句对 `[data-pair]` 以 CSS `:has()` 为主路径、`site.js` 为触摸/键盘后备。所有 `[data-reveal]`/`js-motion` 隐藏态删除，内容默认可见。
+- **精读页并入夜读手账**：`src/templates/readers-shell/*` 重写（夜/昼令牌与站内对齐、默认夜、无模糊玻璃顶栏、h1 宋体 900 / 英文 Iowan、眉标去大写、导读块改中性底、cover 压到 340px）；28 篇 `src/readers/*/index.html` 的注入层全部刷新（正文/元数据不变）；读后笔记与返回导航样式换新；精读页对比度失败 54 处 → 0，焦点环统一并实测 12/12。
+- **旧文归档**：`src/content/posts` 的 3 篇旧站模板/搬运文（欢迎来到我的博客、hello-world、ffmpeg安装教程（windows））加 `"archived": true`；不再进 notes 首页/计数、sitemap、上下篇与相关推荐（首页账本「技术手记 13 篇」），原 URL 保留、页面顶部加「早期存档」说明条并 `noindex, follow`。
+- **文案与口径**：首页/关于去掉「不是机翻，每一句都过了一遍」的绝对话，改为如实说明 1 篇原文为中文/官方机翻；about 补 Mac mini M6/24GB、NAS/雷雳桥对端与「夜读手账」来处等可核对信息，facts 的「可直接离线打开」改为「禁用 JS 也能读完」；links 的「12 个词」改为不写死数字；统一「4,869 句对」；外链页单条做成编辑式推荐卡；词条页改双栏加宽；404 说明与 meta description 补全；主题按钮改固定 `aria-label="深色模式"` + `aria-pressed`。
+- **28 篇精读 meta description 去模板化**：新增 `tools/oneoff/patch_reader_meta.py`，按 `title_zh` + `blurb` 逐篇重写（28/28 唯一；figures=0 的 3 篇不提图注解读），`og:description` 不动；该篇封面空 alt 由 `patch_finding_unknowns_alt.py` 补上。重导精读后需再跑这两个脚本。
+- **清理**：删除 `RELATED_DOTS` 五元组/`--dot`/`.rel-dot:nth-child(4|5)`、未用槽位与 `i` 参数、从未渲染的 `partials/gallery.html`；顶栏去掉 `backdrop-filter` 改纯色；`.sec-title::before` 昼色圆点改用 `--hand`；390 页脚不再出现孤字换行。
+- **文档**：`README.md` 设计约定、`docs/ARCHITECTURE.md` 新增「视觉系统」与 2026-12-15 验收基线（52 生成页 / 704 KB / 78 页 2218 引用 / 27 测试 / 手记 13 篇现役）；新增 `docs/REVIEW-2026-12.md`（设计研究、三方向、两轮独立审计与多维评分）。
 - **2026-11-28 验收基线刷新（文档）**：`docs/ARCHITECTURE.md` 的「当前验收基线」按当日实测更新——build 23 页 / HTML 420 KB、check 47 页 / 1323 引用、单测 9 条、精读 26 篇、手记 16 篇；原基线停在 2026-11-16（44 页 / 1136 引用 / 13 篇精读）。只改文档，未动代码与产物。
 
 - 四篇 Krea 手记改写为过程叙事（判断、失败版本、参数取舍），图片从文末「图片与提示词」区移回正文原位：单图用 `{{fig}}`、同批多版本用 `{{deck}}`；文末分区与 `gallery_note` 废弃，`post.html` 槽位改为 `{{files}}` + `{{prompt_modal}}`。`gslide` 侧卡改为按可用空隙定尺寸、与主卡留 14px 间距，修复重叠；主卡与画布由 `site.js` 按当前图比例实时计算（含 resize 重排），消除卡片内上下留白；切换补上宽度 / 高度 / 位移过渡与说明文字淡入淡出。另修正 `doujie-eye` 的宽高比声明（2.0 → 2.355）。
@@ -79,6 +88,9 @@
 
 ### Fixed
 
+- **主题按钮快速连点竞态**（`site.js` 与 readers-shell `mast.js`）：`next` 不再在 View Transition 异步回调前按旧状态计算，改为按最近一次请求的目标取反并用序号令牌保证最后一次落地；接住 `vt.ready` 的 `AbortError` 拒绝，补 `try/catch` 与 `theme-vt` 清理。双击/三连点结果正确、控制台 0 未捕获异常。
+- 修复昼主题 `.sec-title::before` 圆点黄 on 浅蓝仅 1.16:1（改 `--hand` 后 6.75:1）、390 页脚「无 Cookie）」孤字换行、归档页相关推荐噪声。
+- 精读页 54 处低对比文本（旧 `--ink-3` 3.60 等）清零；主题按钮不再出现「切换到浅色模式，已按下」的语义混搭；空封面 alt 补描述；SSH 手记 `~/.bash_profile` 重复改 `~/.bash_login`；404 favicon 不再走线上域名。
 - 正文链接加 `overflow-wrap: anywhere`：11-15 那篇手记里两条以裸长 URL 作链接文本的引用（claude.com 63 字符、站内 76 字符），在 390px 宽会把整页撑到 418px；现在按需断行，页面回到 375px，1280 宽无变化；两条裸 URL 的链接文本在 `/` 后补了 `<wbr>`，断行落在斜杠后而不是词中间。
 - `tools/check.py` 补齐 4 类语义检查：站内绝对路径必须带 `/blog-xiuerhuahuazi/` 前缀；目录链接必须有 `index.html`；跨页锚点必须存在于目标页；非 404 页的 canonical 必须等于当前页地址。
 - `tools/import_readers.py` 导入前预检 `meta.json` 必需字段、`meta.cover.asset` 指向的媒体文件、`glossary.json` / `figures.json` 结构；缺 glossary / figures 会告警并按 0 计，不再静默。

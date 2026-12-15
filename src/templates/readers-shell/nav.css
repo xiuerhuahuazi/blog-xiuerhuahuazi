@@ -1,8 +1,9 @@
 <style id="site-nav-style">
+/* 返回书架：与站内顶栏同一套语言 */
 .topbar-in{justify-content:flex-start!important}
 .topbar-in>.brand{margin-right:18px}
 .topbar-in>.ctrls{margin-left:auto}
-.blogback{color:var(--accent)!important;letter-spacing:.02em}
+.blogback{color:var(--accent-text)!important;letter-spacing:.02em;text-transform:none}
 .blogback:hover{text-decoration:underline;text-underline-offset:3px}
 .topbar-in{flex-wrap:nowrap}
 .bb-short{display:none}
