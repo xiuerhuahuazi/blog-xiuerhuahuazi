@@ -24,6 +24,16 @@
       "id": "judgment",
       "name": "工程判断",
       "blurb": "范围、边界与承重：什么时候该停、该拆、该重做。"
+    },
+    {
+      "id": "business-analytics",
+      "name": "经营分析",
+      "blurb": "从数据来源、统计口径到可以核对的指标。"
+    },
+    {
+      "id": "dashboard-design",
+      "name": "看板设计",
+      "blurb": "组织信息、选择图表，让总览到明细的路径可走、可验证。"
     }
   ],
   "terms": [
@@ -565,6 +575,518 @@
         "linearizability"
       ],
       "added": "2026-12-05"
+    },
+    {
+      "slug": "requirements-reframing",
+      "term": "requirements reframing",
+      "zh": "需求重构",
+      "family": "judgment",
+      "one_line": "把最初的功能诉求重新表述为需要解决的用户问题。",
+      "ask": "先问这屏要支持什么决策，再决定需要哪些指标和图表。",
+      "detail": "例如，把「再加一张趋势图」改写成「发现与预期不符时，能否快速定位变化来自哪里」。重构需求不是擅自改范围；要把新的问题表述和验收目标交回需求方确认。",
+      "related": [
+        "high-fidelity-prototype",
+        "information-architecture"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "requirements-elicitation",
+      "term": "requirements elicitation",
+      "zh": "需求获取与澄清",
+      "family": "judgment",
+      "one_line": "通过访谈、观察或原型，把隐含需求问清楚并记录下来。",
+      "ask": "列出使用者、典型决策、例外情况和还未确认的假设，逐条确认。",
+      "detail": "「用户说要实时」仍可能指每小时更新、事件后即时更新，或只是要看到数据更新时间。先让需求方描述最近一次真实操作，再把含糊词转成可验收的条件。",
+      "related": [
+        "requirements-reframing"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "information-architecture",
+      "term": "information architecture (IA)",
+      "zh": "信息架构",
+      "family": "dashboard-design",
+      "one_line": "决定信息如何分组、命名、导航，以及各层之间如何到达。",
+      "ask": "先画出总览、分析和明细的路径，再排版。",
+      "detail": "信息架构回答「东西该放在哪、怎么找」。信息层级回答「在同一个界面上，什么应该先被看见」。二者相关，但不能用调整字号代替重组导航。",
+      "related": [
+        "information-hierarchy",
+        "progressive-disclosure"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "information-hierarchy",
+      "term": "information hierarchy",
+      "zh": "信息层级",
+      "family": "dashboard-design",
+      "one_line": "让重要程度不同的信息在阅读顺序上有明确先后。",
+      "ask": "拿一张截图，让新用户指出首要信息和下一步操作。",
+      "detail": "主指标、解释它的趋势、以及用于核对的明细不必同样醒目。位置、字号、留白和对比度一起建立阅读顺序；不能只依靠颜色。",
+      "related": [
+        "information-architecture",
+        "visual-encoding"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "high-fidelity-prototype",
+      "term": "high-fidelity interactive prototype",
+      "zh": "高保真交互原型",
+      "family": "judgment",
+      "one_line": "用近似成品的视觉和交互验证关键流程。",
+      "ask": "用模拟数据做出一条可操作链路，并标出没有真实接入的部分。",
+      "detail": "高保真描述体验的贴近程度，不意味着底层可靠、权限齐全或已经能上线。交付时把真实实现、模拟行为和未验证项分开。",
+      "related": [
+        "rapid-prototyping",
+        "regression-testing"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "rapid-prototyping",
+      "term": "rapid prototyping",
+      "zh": "快速原型开发",
+      "family": "judgment",
+      "one_line": "尽快做出可体验的版本，用来验证尚不确定的设计。",
+      "ask": "先做一条最能检验假设的路径，只补验证需要的细节。",
+      "detail": "如果最大风险是用户不知道从哪儿看起，一屏可点的原型通常比完整接入后台更有用。快速原型强调验证速度，高保真强调相似程度，不是同一个维度。",
+      "related": [
+        "high-fidelity-prototype",
+        "requirements-reframing"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "business-intelligence",
+      "term": "business intelligence (BI)",
+      "zh": "商业智能",
+      "family": "business-analytics",
+      "one_line": "把数据整理、分析并表达成可用于业务决策的信息。",
+      "ask": "先指定要支持的决策和负责核对口径的人，再定展示形式。",
+      "detail": "图表只是表现层。可用的 BI 还包括明确的数据来源、指标定义、更新过程和从异常回到明细的路径。",
+      "related": [
+        "business-performance-dashboard",
+        "metric-definition"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "business-performance-dashboard",
+      "term": "business performance dashboard",
+      "zh": "经营分析看板",
+      "family": "business-analytics",
+      "one_line": "在同一视图查看经营目标、表现、变化原因及其明细。",
+      "ask": "为每张主卡写一句它要回答的问题，并标清期间与比较基准。",
+      "detail": "总览要便于发现异常，后续视图要支持解释和核对。按页面上有多少图衡量完成度，会漏掉从发现问题到找到原因的路径。",
+      "related": [
+        "key-performance-indicator",
+        "drill-down"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "key-performance-indicator",
+      "term": "key performance indicator (KPI)",
+      "zh": "关键绩效指标",
+      "family": "business-analytics",
+      "one_line": "用来判断关键业务目标是否推进的可量化指标。",
+      "ask": "为每个 KPI 写清它服务的目标、计算周期和负责人。",
+      "detail": "不是每个可计算的数字都是 KPI。辅助指标可以解释变化，关键指标则对应需要负责和跟进的目标。",
+      "related": [
+        "metrics-framework",
+        "target-attainment-rate"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "metrics-framework",
+      "term": "metrics framework",
+      "zh": "指标体系",
+      "family": "business-analytics",
+      "one_line": "按目标和业务关系组织指标，以及用于解释它们的辅助量。",
+      "ask": "把目标、结果指标、驱动因素和诊断明细画在同一张图上。",
+      "detail": "一张指标清单只告诉你算什么；指标体系还要交代各指标怎样用于解释同一问题。无法相加或并非因果的关系不要画成公式。",
+      "related": [
+        "key-performance-indicator",
+        "metric-definition"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "metric-definition",
+      "term": "metric definition standardization",
+      "zh": "指标口径统一",
+      "family": "business-analytics",
+      "one_line": "让同名指标始终采用一致的范围、周期、单位和计算规则。",
+      "ask": "给每个指标一张口径卡：来源、公式、筛选、缺失规则、舍入及生效版本。",
+      "detail": "汇总一个比例时，通常应先合计分子和分母再计算，而不是直接平均各组的百分比。用同一套小样本核对卡片、图表和明细。",
+      "related": [
+        "metrics-framework",
+        "data-reconciliation"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "multidimensional-analysis",
+      "term": "multidimensional analysis",
+      "zh": "多维分析",
+      "family": "business-analytics",
+      "one_line": "用时间、类别或地区等不同维度观察同一指标。",
+      "ask": "固定一项指标和一个时间范围，比较两种分组的合计和明细。",
+      "detail": "换维度改变「按什么分组」，不应无意中改变指标口径。审计时标明各维度支持的粒度、过滤规则和未归类记录。",
+      "sources": [
+        {
+          "title": "W3C · Data Cube Vocabulary",
+          "url": "https://www.w3.org/TR/vocab-data-cube/"
+        }
+      ],
+      "related": [
+        "data-granularity",
+        "dimension-switching"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "year-over-year",
+      "term": "year-over-year analysis (YoY)",
+      "zh": "同比分析",
+      "family": "business-analytics",
+      "one_line": "把当前期间与上一年对应期间比较，而不是与紧邻期间比较。",
+      "ask": "同比同时写清本期、上年同期和差额；上年为零或负值时明确展示规则。",
+      "detail": "常见增幅为（本期−上年同期）÷上年同期。零基数无法按该公式计算，负基数也可能让百分比方向难懂；此时优先展示绝对差及解释。",
+      "related": [
+        "variance-analysis"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "composition-analysis",
+      "term": "composition analysis",
+      "zh": "结构分析",
+      "family": "business-analytics",
+      "one_line": "观察总量由哪些部分组成，以及各部分所占比例。",
+      "ask": "每个占比都明确分母，筛选后能看到合计口径。",
+      "detail": "结构分析回答「总量里各项占多少」；贡献度分析问「总量为什么变了」。可加且互斥的类别才适合直接按总和解释构成。",
+      "related": [
+        "contribution-analysis",
+        "visual-encoding"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "contribution-analysis",
+      "term": "contribution analysis",
+      "zh": "贡献度分析",
+      "family": "business-analytics",
+      "one_line": "把整体变化分解成各组成项的带符号变动。",
+      "ask": "让各项贡献加总等于总差额，不能解释的部分单列。",
+      "detail": "规模大的组成项不一定是变化的主要来源。若总变化接近零或各项互相抵消，用绝对贡献比用「占总变化百分比」更清楚。",
+      "related": [
+        "composition-analysis",
+        "waterfall-chart"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "variance-analysis",
+      "term": "variance analysis",
+      "zh": "差异分析",
+      "family": "business-analytics",
+      "one_line": "比较实际值和目标、预算或历史基准，再解释差异。",
+      "ask": "先统一口径和单位，标明差额的计算方向以及正负的业务含义。",
+      "detail": "差异通常可写作实际减基准，但正数不总表示更好。对于成本和收入，应分别说明「高于基准」意味着什么。",
+      "related": [
+        "year-over-year",
+        "target-attainment-rate"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "target-attainment-rate",
+      "term": "target attainment rate",
+      "zh": "目标达成率",
+      "family": "business-analytics",
+      "one_line": "实际完成值相对于目标值的比例。",
+      "ask": "同时展示实际值、目标值和期间；目标为零时不要生成百分比。",
+      "detail": "在适合用比率衡量的目标上，可用实际值÷目标值。若比较达成率和计划进度，用百分点说明差值；有季节性时，优先用分期计划而不是假定全年均匀完成。",
+      "related": [
+        "key-performance-indicator",
+        "variance-analysis"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "single-source-of-truth",
+      "term": "single source of truth (SSOT)",
+      "zh": "单一事实来源",
+      "family": "business-analytics",
+      "one_line": "为一类数据指定发生冲突时以谁为准。",
+      "ask": "明确权威来源、快照版本、加工规则和谁负责纠错。",
+      "detail": "物理上只有一个表不保证数据正确。也可以有缓存、导出和展示副本，只要它们能追溯到同一权威版本，且没人把副本当另一套口径。",
+      "related": [
+        "metric-definition",
+        "data-reconciliation"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "data-granularity",
+      "term": "data granularity",
+      "zh": "数据粒度",
+      "family": "business-analytics",
+      "one_line": "一条记录代表的最细单位，例如「一天 × 一个类别」。",
+      "ask": "在表旁写出「每一行是什么」，连接和下钻都不能承诺比原始粒度更细。",
+      "detail": "一张按月汇总的表不能还原日明细。将不同粒度的表连接时，先聚合到共同粒度或声明连接规则，避免重复计数。",
+      "sources": [
+        {
+          "title": "Microsoft Learn · Star schema",
+          "url": "https://learn.microsoft.com/power-bi/guidance/star-schema"
+        }
+      ],
+      "related": [
+        "multidimensional-analysis",
+        "data-aggregation"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "data-mapping",
+      "term": "data mapping",
+      "zh": "数据映射",
+      "family": "business-analytics",
+      "one_line": "定义源字段或类别怎样进入目标模型。",
+      "ask": "列出源字段、目标字段、类型转换、单位和未知分类的处理。",
+      "detail": "映射不仅是改列名。源单位、时间格式和空值含义都会影响计算；没有映射上的记录应显式进入待核对项。",
+      "related": [
+        "metric-definition",
+        "data-reconciliation"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "data-aggregation",
+      "term": "data aggregation",
+      "zh": "数据聚合",
+      "family": "business-analytics",
+      "one_line": "按指定维度和规则把多条记录合成为汇总结果。",
+      "ask": "改分组后用同一批样本逐层验算，避免重复计数和平均值的平均。",
+      "detail": "金额可能可以求和，去重用户数和比例一般不能跨组直接相加。先讲清汇总函数，再讨论图表形态。",
+      "related": [
+        "data-granularity",
+        "data-reconciliation"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "data-reconciliation",
+      "term": "data reconciliation",
+      "zh": "数据勾稽核对",
+      "family": "business-analytics",
+      "one_line": "用可解释的关系核对两套明细、汇总或独立来源。",
+      "ask": "输出差额、允许的舍入误差和未匹配项，不要无声补平。",
+      "detail": "如果明细合计与权威总额不同，先分清时间范围、排除项和精度，再留一行可追踪的未解释差额。对上并不等于两边都正确。",
+      "related": [
+        "single-source-of-truth",
+        "metric-definition"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "visual-encoding",
+      "term": "visual encoding",
+      "zh": "视觉编码",
+      "family": "dashboard-design",
+      "one_line": "用位置、长度、颜色或形状把数据映射到可以看见的差别。",
+      "ask": "给每个视觉变量一个明确任务；量的比较优先考虑共享尺度上的位置或长度。",
+      "detail": "同一个颜色在不同图里尽量保持同一个含义。正负、选择或异常还应有位置、文字或符号等线索，不只依靠色相。",
+      "related": [
+        "information-hierarchy",
+        "linked-highlighting"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "stacked-column-chart",
+      "term": "stacked column chart",
+      "zh": "堆积柱状图",
+      "family": "dashboard-design",
+      "one_line": "把各部分垂直堆成柱，用于同时看总量及构成。",
+      "ask": "用普通堆积展示总量变化，用百分比堆积展示占比；把口径写在图上。",
+      "detail": "中间柱段没有共同基线，跨组精确比较并不容易。关键分项需要精准比较时，可补一张并排柱图或明细表。",
+      "related": [
+        "composition-analysis",
+        "visual-encoding"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "waterfall-chart",
+      "term": "waterfall chart",
+      "zh": "瀑布图",
+      "family": "dashboard-design",
+      "one_line": "从起始值出发，用一连串正负变动连接到结束值。",
+      "ask": "标出起点、增减项和终点，并核对起点加全部变动等于终点。",
+      "detail": "适合解释变化，而不是拿不相干类别画成累计效果。变动项的顺序、正负和小计要显式标出；别只用颜色区分。",
+      "related": [
+        "contribution-analysis",
+        "variance-analysis"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "long-tail-aggregation",
+      "term": "long-tail aggregation",
+      "zh": "长尾聚合",
+      "family": "dashboard-design",
+      "one_line": "把很多较小类别合并显示为「其他」，降低图表拥挤。",
+      "ask": "公布排序和合并规则；「其他」可以展开或在明细里核对。",
+      "detail": "累计占比阈值适合用在非负、可加总的量上。正负混合或合计接近零时，应更换明确的分组基准，避免覆盖率误导。",
+      "related": [
+        "composition-analysis",
+        "progressive-disclosure"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "drill-down",
+      "term": "drill-down",
+      "zh": "数据下钻",
+      "family": "dashboard-design",
+      "one_line": "沿既定层级从汇总进入更细的分组或明细。",
+      "ask": "下钻保留当前筛选，并显示路径和清楚的返回入口。",
+      "detail": "它不是随意跳到另一页。常见对比是 drill-through：打开为当前对象过滤的另一张明细页。能下钻到哪一层由数据粒度决定。",
+      "sources": [
+        {
+          "title": "Microsoft Learn · Drill mode",
+          "url": "https://learn.microsoft.com/en-us/power-bi/consumer/end-user-drill"
+        }
+      ],
+      "related": [
+        "data-granularity",
+        "progressive-disclosure"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "dimension-switching",
+      "term": "dimension switching",
+      "zh": "维度切换",
+      "family": "dashboard-design",
+      "one_line": "让同一个指标能按不同的维度分组查看。",
+      "ask": "切换后明确显示当前分组，保留仍适用的时间范围和筛选。",
+      "detail": "维度切换改变分组轴，下钻是在一个轴的层级里向下走。如果某个过滤值在新维度不存在，解释为何重置，不要静默改口径。",
+      "related": [
+        "multidimensional-analysis",
+        "drill-down"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "linked-highlighting",
+      "term": "linked highlighting / cross-highlighting",
+      "zh": "图表联动高亮",
+      "family": "dashboard-design",
+      "one_line": "在一个视图选中数据后，强调其他视图中对应的部分。",
+      "ask": "让图表和表格用同一个选择键联动，保留未选部分作比较，并支持清空选择。",
+      "detail": "联动高亮强调对应部分，交叉筛选会重算或隐藏未选部分；两者会给出不同的上下文。若悬停有明显作用，也应为点击或键盘焦点设计等价反馈。",
+      "sources": [
+        {
+          "title": "Microsoft Learn · Report interactions",
+          "url": "https://learn.microsoft.com/en-us/power-bi/explore-reports/end-user-interactions"
+        }
+      ],
+      "related": [
+        "visual-encoding",
+        "control-scope"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "control-scope",
+      "term": "control scope",
+      "zh": "控件作用域",
+      "family": "dashboard-design",
+      "one_line": "明确一个控件影响哪张图、哪个区域或整页。",
+      "ask": "只影响一张图的控件放进图卡；全局筛选放在公共区域，并显示有效范围。",
+      "detail": "局部刷新可以减少干扰，但它只是一种实现方式。哪怕只重绘一个区域，也要让用户知道变了什么，并尽量保留焦点与滚动锚点。",
+      "related": [
+        "dimension-switching",
+        "context-preservation"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "context-preservation",
+      "term": "context preservation",
+      "zh": "上下文保持",
+      "family": "perception",
+      "one_line": "执行操作时保住用户的当前位置、筛选和任务线索。",
+      "ask": "切组或回到总览后，保留仍有效的筛选和位置；重置时写明缘由。",
+      "detail": "上下文可以只在一次操作中保留，不一定要写入存储。它的验收点是用户能否从上一步继续，而不是界面是否完全不变。",
+      "related": [
+        "state-persistence",
+        "state-restoration"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "state-persistence",
+      "term": "state persistence",
+      "zh": "状态持久化",
+      "family": "storage",
+      "one_line": "让选定状态跨越刷新、关闭或其他指定边界仍可读回。",
+      "ask": "明确哪些状态存储到 URL、本地或服务端，以及能保留多久。",
+      "detail": "先定义承诺的范围：URL、浏览器或账号同步是不同边界。用真实刷新或对应的独立读取验证，不把提示成功当作写入证据。",
+      "related": [
+        "state-restoration",
+        "context-preservation"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "state-restoration",
+      "term": "state restoration",
+      "zh": "状态恢复",
+      "family": "perception",
+      "one_line": "在重进界面时，用保存的信息重建尽可能有效的工作状态。",
+      "ask": "先恢复数据和布局，再回放筛选或滚动；旧选项失效时给出安全回退。",
+      "detail": "存下状态并不等于能恢复。测试数据或布局已经变化时，应用该保留有效部分，对已不存在的选项给出可理解的默认值。",
+      "related": [
+        "state-persistence",
+        "context-preservation"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "human-ai-co-design",
+      "term": "human–AI co-design",
+      "zh": "人机协同设计",
+      "family": "judgment",
+      "one_line": "由人定义问题、做取舍，由 AI 扩展备选、实现原型并帮助验证。",
+      "ask": "每轮写清楚人做了什么决策、AI改了什么、最终通过什么证据验收。",
+      "detail": "让 AI 提方案不等于把需求确认交给 AI。尤其在含业务口径的设计里，人应确认语义与边界，AI 的输出仍需要独立核对。",
+      "related": [
+        "requirements-reframing",
+        "regression-testing"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "slug": "regression-testing",
+      "term": "regression testing",
+      "zh": "回归测试",
+      "family": "correctness",
+      "one_line": "修改后重新检查原本应当成立的行为。",
+      "ask": "除新需求外，用相同输入复测一条未改的用户链路和一个边界情况。",
+      "detail": "脚本直接调用处理函数，只能证明函数行为；从真实入口操作才能验证接线、焦点或反馈。验收要写出预期、实际、环境和未覆盖范围。",
+      "related": [
+        "conformance",
+        "high-fidelity-prototype"
+      ],
+      "added": "2026-12-17"
     }
   ]
 }
