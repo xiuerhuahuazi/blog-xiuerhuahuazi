@@ -1,0 +1,26 @@
+/* Glossary task routes, examples and case studies. */
+.practice-index-link { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 15px; }
+.practice-index-link a, .practice-content a, .term-contrast a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.practice-index-link a { font-size: 14px; padding: 8px 2px; }
+.practice-index-link a span { margin-left: 2px; }
+.practice-kicker { margin: 14px 0 6px; color: var(--accent-text); font: 13px/1.6 var(--f-mono); }
+.practice-content { max-width: min(calc(100% - 2 * var(--gutter)), 780px); padding: 8px 0 clamp(42px, 6vw, 76px); }
+.practice-routes { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.practice-routes li { padding: 14px 17px; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); }
+.practice-routes h2 { margin: 0; font: 700 clamp(18px, 3.5vw, 24px)/1.4 var(--f-display); }
+.practice-routes p { color: var(--ink-2); margin: 5px 0 2px; }
+.practice-routes li > a { font-size: 14px; }
+.practice-option { overflow-wrap: anywhere; border: 1px solid var(--rule); border-radius: 10px; margin: 0 0 10px; background: var(--surface); }
+.practice-option summary { padding: 11px 14px; cursor: pointer; min-height: 44px; font-weight: 700; }
+.practice-option summary:focus-visible { outline-offset: -4px; }
+.practice-option summary::marker { color: var(--accent-text); }
+.practice-option[open] summary { border-bottom: 1px solid var(--rule); }
+.practice-option-body { padding: 9px 14px 12px; color: var(--ink-2); }
+.practice-option-body p { margin: 5px 0; }
+.practice-option-body .term-ask-head { margin: 0; }
+.practice-option-body .term-copy { flex-shrink: 0; min-height: 44px; }
+.term-contexts { margin: 22px 0 0; min-width: 0; }
+.term-contexts h2 { font: 700 clamp(21px, 3vw, 28px)/1.35 var(--f-display); margin: 0 0 10px; }
+.term-contrast { margin: 0; color: var(--ink-2); font-size: 14px; }
+@media (min-width: 820px) { .term-body .term-contexts { grid-column: 1; } }
+@media (max-width: 550px) { .practice-index-link a { padding: 2px 0; } }

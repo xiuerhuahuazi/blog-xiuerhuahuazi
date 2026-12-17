@@ -1,0 +1,46 @@
+<article class="practice-page">
+  <header class="page-head"><div class="wrap">
+    <a class="back-link" href="{{root}}terms/tasks/">← 按任务找词</a>
+    <p class="practice-kicker">公开案例 / 01 · AI 辅助原型</p>
+    <h1>同一个经营看板，怎么讲清楚</h1>
+    <p class="page-lede">下面用模拟数据和通用场景，展示四种交付说法。它是原型方法，不是生产系统、实际财务结果或上线承诺。</p>
+  </div></header>
+  <div class="wrap practice-content">
+    <details class="practice-option" open>
+      <summary>产品 · 先说要支持什么决策</summary>
+      <div class="practice-option-body">
+        <p><strong>一句话：</strong>围绕经营决策梳理用户问题、关键指标和分析路径，交付可操作的看板原型。</p>
+        <p><strong>可以这样问：</strong>以「什么时候需要追查差异」为场景，用模拟数据列出用户角色、三项决策问题、每项所需指标和明细入口。先出信息结构，不写代码。</p>
+        <p><strong>怎么验：</strong>给一位没看过设计的读者一条差异，检查他能否找到对应的指标和下一步。</p>
+        <p><a href="{{root}}terms/requirements-reframing/">需求重构</a> · <a href="{{root}}terms/metrics-framework/">指标体系</a></p>
+      </div>
+    </details>
+    <details class="practice-option">
+      <summary>数据 · 让汇总能和明细核对</summary>
+      <div class="practice-option-body">
+        <p><strong>一句话：</strong>统一指标的统计口径，让不同分组、汇总和明细能在同一份输入上复算。</p>
+        <p><strong>可以这样问：</strong>用一份模拟明细表定义期间、统计范围、分组、分母和空值规则。给出手算样例，另造一行无法匹配的数据，展示差额怎样标注。</p>
+        <p><strong>怎么验：</strong>选同一期间，逐层核对总览、图表和明细；遇到未匹配项显示差额，不静默补平。</p>
+        <p><a href="{{root}}terms/metric-definition/">指标口径统一</a> · <a href="{{root}}terms/data-reconciliation/">数据勾稽核对</a></p>
+      </div>
+    </details>
+    <details class="practice-option">
+      <summary>交互 · 看见异常后能追查、能返回</summary>
+      <div class="practice-option-body">
+        <p><strong>一句话：</strong>让用户从总览发现异常、下钻定位明细，再回到原来的分析状态。</p>
+        <p><strong>可以这样问：</strong>用模拟数据画出「看见差异 → 下钻 → 返回」三步。标明哪些筛选与位置要保留、无数据怎么提示、筛选失效怎么回退。</p>
+        <p><strong>怎么验：</strong>选时间和分组后下钻再返回，比对筛选和位置；再测一次内层没有数据的情况。</p>
+        <p><a href="{{root}}terms/drill-down/">数据下钻</a> · <a href="{{root}}terms/state-restoration/#term-contexts">状态恢复</a></p>
+      </div>
+    </details>
+    <details class="practice-option">
+      <summary>研发协作 · 区分实现、模拟和已验证</summary>
+      <div class="practice-option-body">
+        <p><strong>一句话：</strong>用 AI 辅助设计和开发，在人工确认需求与口径的前提下，把方案做成可交互、可复测的原型。</p>
+        <p><strong>可以这样问：</strong>用固定的模拟输入做出一条关键链路。逐项标注真实实现、模拟逻辑和未验证项，并用相同输入复测一个原来就能用的操作。</p>
+        <p><strong>怎么验：</strong>记录版本、操作步骤、预期和实际结果。界面出现成功提示，只验证了反馈；如果声称已保存，还要重新读取。</p>
+        <p><a href="{{root}}terms/human-ai-co-design/">人机协同设计</a> · <a href="{{root}}terms/regression-testing/">回归测试</a></p>
+      </div>
+    </details>
+  </div>
+</article>

@@ -284,7 +284,7 @@ def build_terms_index(families, terms, page=1):
         return f'<a href="{esc(href)}" rel="{relation}">{label}</a>'
 
     body = T.render("terms.html", {
-        "filter_buttons": "".join(filter_buttons), "filter_options": "".join(filter_options),
+        "root": prefix, "filter_buttons": "".join(filter_buttons), "filter_options": "".join(filter_options),
         "groups": groups_for(visible), "catalog": groups_for(ordered),
         "term_count": len(terms), "family_count": len(families),
         "page": page, "page_size": TERMS_PAGE_SIZE, "page_total": pages,
@@ -296,6 +296,7 @@ def build_terms_index(families, terms, page=1):
     title = "词表" if page == 1 else f"词表 · 第 {page} 页"
     return render_page(path, title, "支持中英搜索与主题筛选的技术词表。", body, active="terms/",
                        extra=(f'<link rel="stylesheet" href="{prefix}assets/glossary-compact.css">'
+                              f'<link rel="stylesheet" href="{prefix}assets/term-practice.css">'
                               f'<script src="{prefix}assets/glossary.js?v=compact-1" defer></script>'))
 
 
@@ -338,16 +339,36 @@ def build_term(t, families, terms):
     }) for q in term_neighbours(t, terms))
     related_html = (PARTIALS.render("term-related.html", {"chips": chips})
                     if chips else "")
+    contexts = "".join(PARTIALS.render("term-context.html", {
+        "title": txt(c["title"]), "ask": txt(c["ask"]), "check": txt(c["check"]),
+        "copy": esc(c["ask"] + "\n验收：" + c["check"]), "open": " open" if index == 0 else "",
+    }) for index, c in enumerate(t.get("contexts") or []))
+    if contexts:
+        contexts = ('<section class="term-contexts" id="term-contexts"><h2>在不同场景怎么用</h2>'
+                    + contexts + '</section>')
+    contrast_html = ""
+    if t.get("contrast"):
+        contrast = next(q for q in terms if q["slug"] == t["contrast"])
+        contrast_html = (f'<p class="term-contrast">同名不同义：<a href="../{esc(contrast["slug"])}/">'
+                         f'{txt(contrast["zh"])}</a></p>')
     body = T.render("term.html", {
         "root": rel(depth), "family": txt(family["name"]),
         "term": txt(t["term"]), "zh": txt(t["zh"]), "one_line": txt(t["one_line"]),
         "ask": PARTIALS.render("term-ask.html", {"ask": txt(t["ask"]), "copy": esc(t["ask"])}),
         "detail": convert(t["detail"], {}),
         "sources": sources_html, "related": related_html,
-        "readers": readers_html,
+        "readers": readers_html, "contexts": contexts, "contrast": contrast_html,
     })
     return render_page(f"terms/{t['slug']}/index.html", t["term"], t["one_line"],
-                       body, active="terms/", bodyclass="is-term")
+                       body, active="terms/", bodyclass="is-term",
+                       extra=f'<link rel="stylesheet" href="{rel(depth)}assets/term-practice.css">'
+                       if contexts or contrast_html else "")
+
+
+def build_terms_guide(path, template, title, desc):
+    root = rel(depth_of(path))
+    return render_page(path, title, desc, T.render(template, {"root": root}), active="terms/",
+                       extra=f'<link rel="stylesheet" href="{root}assets/term-practice.css">')
 
 
 def build_links(links):
@@ -616,6 +637,7 @@ def build_sitemap(posts):
     urls = [("", "1.0"), ("readers/", "0.9"), ("terms/", "0.8"),
             ("notes/", "0.7"), ("links/", "0.5"), ("about/", "0.4")]
     urls += [(f"readers/{r['slug']}/", "0.8") for r in READERS]
+    urls += [("terms/tasks/", "0.7"), ("terms/cases/dashboard/", "0.6")]
     urls += [(f"terms/{t['slug']}/", "0.5") for t in TERMS]
     urls += [(p["path"] + "/", "0.6") for p in posts]
     items = "".join(
@@ -641,6 +663,12 @@ def main():
     pages.append(("notes/index.html", build_notes_index(posts)))
     for page in range(1, max(1, (len(TERMS) + TERMS_PAGE_SIZE - 1) // TERMS_PAGE_SIZE) + 1):
         pages.append((terms_index_path(page), build_terms_index(FAMILIES, TERMS, page)))
+    for path, template, title, desc in [
+        ("terms/tasks/index.html", "terms-tasks.html", "按任务找词", "从手头的任务出发，找到说法和验收示例。"),
+        ("terms/cases/dashboard/index.html", "terms-case-dashboard.html", "同一个经营看板，怎么讲清楚",
+         "用模拟场景从产品、数据、交互和研发协作四种视角写清看板原型。"),
+    ]:
+        pages.append((path, build_terms_guide(path, template, title, desc)))
     for t in TERMS:
         pages.append((f"terms/{t['slug']}/index.html", build_term(t, FAMILIES, TERMS)))
     pages.append(("links/index.html", build_links(LINKS)))
