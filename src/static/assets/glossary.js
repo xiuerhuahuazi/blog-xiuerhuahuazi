@@ -127,7 +127,11 @@
 
     if (query) {
       var fragment = document.createDocumentFragment();
-      visible.forEach(function (record) { fragment.appendChild(record.node.cloneNode(true)); });
+      visible.forEach(function (record) {
+        var card = record.node.cloneNode(true);
+        card.hidden = false;
+        fragment.appendChild(card);
+      });
       results.appendChild(fragment);
     } else {
       var shown = new Set(visible.map(function (record) { return record.node; }));
