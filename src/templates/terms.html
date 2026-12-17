@@ -24,7 +24,7 @@
     </aside>
     <div class="glossary-main">
       <div class="glossary-result-bar">
-        <h2 data-glossary-label>按主题浏览</h2>
+        <h2 data-glossary-label tabindex="-1">按主题浏览</h2>
         <p data-glossary-status role="status" aria-atomic="true">{{term_count}} 个词</p>
       </div>
       <div data-glossary-browse>{{groups}}</div>
@@ -34,6 +34,11 @@
         <p>试试更短的词，或把范围切回全部主题。</p>
         <button type="button" data-glossary-reset>清空搜索与筛选</button>
       </div>
+      <nav class="glossary-pagination" data-glossary-pagination aria-label="词表分页" hidden>
+        <button type="button" data-glossary-prev>上一页</button>
+        <span data-glossary-page></span>
+        <button type="button" data-glossary-next>下一页</button>
+      </nav>
       <p class="term-credit">早期词条受 Lauren（@poteto）的 <a href="{{source_url}}" target="_blank" rel="noopener">learn new words</a> 启发。后来也整理了看板、数据与交互设计里的常用说法。</p>
     </div>
   </div>
