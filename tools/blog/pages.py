@@ -134,10 +134,10 @@ def note_row(p, href, tag="h3"):
     })
 
 
-def term_row(t, href):
+def term_row(t, href, family):
     return PARTIALS.render("term-row.html", {
         "href": esc(href), "term": txt(t["term"]),
-        "zh": txt(t["zh"]), "one_line": txt(t["one_line"]),
+        "zh": txt(t["zh"]), "one_line": txt(t["one_line"]), "family": txt(family),
     })
 
 
@@ -239,28 +239,30 @@ def build_notes_index(posts):
 
 def build_terms_index(families, terms):
     filter_buttons = PARTIALS.render("term-filter-button.html", {
-        "id": "", "label": "全部", "pressed": "true",
+        "id": "", "label": "全部主题", "pressed": "true", "count": len(terms),
     })
     groups = []
     for f in families:
         members = [t for t in terms if t["family"] == f["id"]]
-        rows = "".join(term_row(t, f"{t['slug']}/") for t in members)
+        rows = "".join(term_row(t, f"{t['slug']}/", f["name"]) for t in members)
         filter_buttons += PARTIALS.render("term-filter-button.html", {
-            "id": esc(f["id"]), "label": txt(f["name"]), "pressed": "false",
+            "id": esc(f["id"]), "label": txt(f["name"]), "pressed": "false", "count": len(members),
         })
         groups.append(PARTIALS.render("term-family.html", {
             "family": esc(f["id"]),
-            "head": section_head(txt(f["name"]), f"{len(members)} 个词"),
+            "name": txt(f["name"]), "count": len(members),
             "blurb": txt(f["blurb"]),
             "rows": rows,
         }))
     body = T.render("terms.html", {
         "filter_buttons": filter_buttons,
         "groups": "".join(groups),
+        "term_count": len(terms), "family_count": len(families),
         "source_url": "https://x.com/poteto/status/2128224903812006072",
     })
     return render_page("terms/index.html", "词表",
-                       "定义留一句，重点在能派出去的要求。", body, active="terms/")
+                       "支持中英搜索与主题筛选的技术词表。", body, active="terms/",
+                       extra='<script src="../assets/glossary.js" defer></script>')
 
 
 def term_neighbours(t, terms, limit=6):

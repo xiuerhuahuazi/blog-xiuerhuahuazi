@@ -1,13 +1,40 @@
-<header class="page-head">
-  <div class="wrap">
-    <h1>词表</h1>
-    <p class="page-lede">这里不解释词，只记每个词能让你要到什么——定义留一句，重点在能派出去的要求。</p>
+<div class="glossary" data-glossary>
+  <header class="glossary-head">
+    <div class="wrap glossary-head-in">
+      <div>
+        <p class="glossary-kicker">夜读手账 / FIELD NOTES</p>
+        <h1>技术词表</h1>
+        <p class="glossary-lede">查一个词，也找到一句可以直接写进需求的话。</p>
+      </div>
+      <p class="glossary-edition"><strong>{{term_count}}</strong> 个词 <span>／</span> {{family_count}} 个主题</p>
+    </div>
+  </header>
+  <div class="wrap glossary-layout">
+    <aside class="glossary-sidebar" data-glossary-tools hidden>
+      <div class="glossary-search" role="search" aria-label="词表搜索">
+        <label for="glossary-query">查术语</label>
+        <div class="glossary-input">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input id="glossary-query" type="search" placeholder="例如：数据下钻、KPI" aria-describedby="glossary-hint" autocomplete="off" spellcheck="false" maxlength="100">
+          <button class="glossary-clear" type="button" data-glossary-clear hidden>清空</button>
+        </div>
+        <p id="glossary-hint">支持中文片段、英文缩写和少量拼写错误。</p>
+      </div>
+      <nav class="term-filter" aria-label="按主题筛选">{{filter_buttons}}</nav>
+    </aside>
+    <div class="glossary-main">
+      <div class="glossary-result-bar">
+        <h2 data-glossary-label>按主题浏览</h2>
+        <p data-glossary-status role="status" aria-atomic="true">{{term_count}} 个词</p>
+      </div>
+      <div data-glossary-browse>{{groups}}</div>
+      <div class="term-list glossary-matches" data-glossary-matches hidden></div>
+      <div class="glossary-empty" data-glossary-empty hidden>
+        <strong>没找到匹配的词</strong>
+        <p>试试更短的词，或把范围切回全部主题。</p>
+        <button type="button" data-glossary-reset>清空搜索与筛选</button>
+      </div>
+      <p class="term-credit">早期词条受 Lauren（@poteto）的 <a href="{{source_url}}" target="_blank" rel="noopener">learn new words</a> 启发。后来也整理了看板、数据与交互设计里的常用说法。</p>
+    </div>
   </div>
-</header>
-<section class="block block-list">
-  <div class="wrap">
-    <nav class="term-filter" data-term-filters hidden aria-label="按族筛选">{{filter_buttons}}</nav>
-    {{groups}}
-    <p class="term-credit">词来自 Lauren（@poteto）那条「learn new words」的帖（<a href="{{source_url}}" target="_blank" rel="noopener">原帖</a>）；她的工程全书整理在 <a href="https://poteto.fyi/" target="_blank" rel="noopener">poteto.fyi</a>；「能要什么」是按本站口径重写的；每个词的出处只列能确认在讲这个词的页面，核不到就不写。</p>
-  </div>
-</section>
+</div>
