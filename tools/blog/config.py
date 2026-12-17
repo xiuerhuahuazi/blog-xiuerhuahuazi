@@ -67,6 +67,17 @@ def load_terms():
         slugs.add(slug)
     reader_slugs = {r["slug"] for r in load_readers()}
     for t in terms:
+        if "contrast" in t and (not isinstance(t["contrast"], str)
+                                or t["contrast"] not in slugs or t["contrast"] == t["slug"]):
+            raise SystemExit(f"{path.relative_to(ROOT)}：词条 {t['slug']} 的 contrast 无效")
+        if "contexts" in t:
+            contexts = t["contexts"]
+            if not isinstance(contexts, list) or not contexts or any(
+                not isinstance(c, dict) or any(
+                    not isinstance(c.get(k), str) or not c[k].strip() for k in ("title", "ask", "check")
+                ) for c in contexts
+            ):
+                raise SystemExit(f"{path.relative_to(ROOT)}：词条 {t['slug']} 的 contexts 需要标题、用法和验收")
         for related_slug in t.get("related") or []:
             if related_slug not in slugs:
                 raise SystemExit(

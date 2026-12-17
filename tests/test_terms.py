@@ -1,4 +1,4 @@
-"""load_terms() 的回归测试：readers 指向不存在的精读时必须指出两边的 slug 并终止。"""
+"""词表数据的链接与场景字段校验。"""
 import json
 import sys
 import tempfile
@@ -32,9 +32,9 @@ class TermsReadersTest(unittest.TestCase):
         config.TERMS = self._old_terms
         config.ROOT = self._old_root
 
-    def write(self, readers):
+    def write(self, readers, **extra):
         data = {"families": [{"id": "game-feel", "name": "游戏手感"}],
-                "terms": [term(readers=readers)]}
+                "terms": [term(readers=readers, **extra)]}
         config.TERMS.write_text(json.dumps(data), encoding="utf-8")
 
     def test_unknown_reader_slug_exits_with_both_slugs(self):
@@ -55,6 +55,24 @@ class TermsReadersTest(unittest.TestCase):
         self.write([])
         _, terms = config.load_terms()
         self.assertEqual(terms[0]["slug"], "demo")
+
+    def test_context_requires_check(self):
+        self.write([], contexts=[{"title": "看板", "ask": "保留筛选"}])
+        with self.assertRaisesRegex(SystemExit, "demo.*contexts"):
+            config.load_terms()
+
+    def test_complete_context_passes(self):
+        context = {"title": "看板", "ask": "保留筛选", "check": "下钻返回后核对筛选"}
+        self.write([], contexts=[context])
+        _, terms = config.load_terms()
+        self.assertEqual(terms[0]["contexts"], [context])
+
+    def test_contrast_must_point_to_another_term(self):
+        for contrast in ("demo", "missing"):
+            with self.subTest(contrast=contrast):
+                self.write([], contrast=contrast)
+                with self.assertRaisesRegex(SystemExit, "demo.*contrast"):
+                    config.load_terms()
 
 
 if __name__ == "__main__":
