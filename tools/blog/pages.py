@@ -237,32 +237,66 @@ def build_notes_index(posts):
                        active="notes/")
 
 
-def build_terms_index(families, terms):
-    filter_buttons = PARTIALS.render("term-filter-button.html", {
-        "id": "", "label": "全部主题", "pressed": "true", "count": len(terms),
-    })
-    groups = []
-    for f in families:
-        members = [t for t in terms if t["family"] == f["id"]]
-        rows = "".join(term_row(t, f"{t['slug']}/", f["name"]) for t in members)
-        filter_buttons += PARTIALS.render("term-filter-button.html", {
-            "id": esc(f["id"]), "label": txt(f["name"]), "pressed": "false", "count": len(members),
-        })
-        groups.append(PARTIALS.render("term-family.html", {
-            "family": esc(f["id"]),
-            "name": txt(f["name"]), "count": len(members),
-            "blurb": txt(f["blurb"]),
-            "rows": rows,
+TERMS_PAGE_SIZE = 8
+
+
+def terms_index_path(page):
+    return "terms/index.html" if page == 1 else f"terms/page/{page}/index.html"
+
+
+def build_terms_index(families, terms, page=1):
+    path = terms_index_path(page)
+    prefix = rel(depth_of(path))
+    pages = max(1, (len(terms) + TERMS_PAGE_SIZE - 1) // TERMS_PAGE_SIZE)
+    ordered = [t for f in families for t in terms if t["family"] == f["id"]]
+    start = (page - 1) * TERMS_PAGE_SIZE
+    visible = ordered[start:start + TERMS_PAGE_SIZE]
+
+    def groups_for(items):
+        groups = []
+        for f in families:
+            members = [t for t in items if t["family"] == f["id"]]
+            if not members:
+                continue
+            count = sum(t["family"] == f["id"] for t in terms)
+            rows = "".join(term_row(t, f"{prefix}terms/{t['slug']}/", f["name"]) for t in members)
+            groups.append(PARTIALS.render("term-family.html", {
+                "family": esc(f["id"]), "name": txt(f["name"]),
+                "count": f"{len(members)} / {count}" if len(members) < count else str(count),
+                "blurb": txt(f["blurb"]), "rows": rows,
+            }))
+        return "".join(groups)
+
+    filter_buttons, filter_options = [], []
+    choices = [("", "全部主题", len(terms))] + [
+        (f["id"], f["name"], sum(t["family"] == f["id"] for t in terms)) for f in families
+    ]
+    for key, name, count in choices:
+        filter_buttons.append(PARTIALS.render("term-filter-button.html", {
+            "id": esc(key), "label": txt(name), "pressed": "false" if key else "true", "count": count,
         }))
+        filter_options.append(f'<option value="{esc(key)}">{txt(name)}（{count}）</option>')
+
+    def page_link(target, label, relation):
+        if not 1 <= target <= pages:
+            return f'<span>{label}</span>'
+        href = prefix + terms_index_path(target).removesuffix("index.html")
+        return f'<a href="{esc(href)}" rel="{relation}">{label}</a>'
+
     body = T.render("terms.html", {
-        "filter_buttons": filter_buttons,
-        "groups": "".join(groups),
+        "filter_buttons": "".join(filter_buttons), "filter_options": "".join(filter_options),
+        "groups": groups_for(visible), "catalog": groups_for(ordered),
         "term_count": len(terms), "family_count": len(families),
+        "page": page, "page_size": TERMS_PAGE_SIZE, "page_total": pages,
+        "range_label": f"{start + 1}–{start + len(visible)} / {len(terms)}" if pages > 1 else str(len(terms)),
+        "static_prev": page_link(page - 1, "上一页", "prev"),
+        "static_next": page_link(page + 1, "下一页", "next"),
         "source_url": "https://x.com/poteto/status/2128224903812006072",
     })
-    return render_page("terms/index.html", "词表",
-                       "支持中英搜索与主题筛选的技术词表。", body, active="terms/",
-                       extra='<script src="../assets/glossary.js" defer></script>')
+    title = "词表" if page == 1 else f"词表 · 第 {page} 页"
+    return render_page(path, title, "支持中英搜索与主题筛选的技术词表。", body, active="terms/",
+                       extra=(f'<link rel="stylesheet" href="{prefix}assets/glossary-compact.css">'
+                              f'<script src="{prefix}assets/glossary.js?v=compact-1" defer></script>'))
 
 
 def term_neighbours(t, terms, limit=6):
@@ -605,7 +639,8 @@ def main():
     pages.append(("index.html", build_home(posts)))
     pages.append(("readers/index.html", build_readers_index()))
     pages.append(("notes/index.html", build_notes_index(posts)))
-    pages.append(("terms/index.html", build_terms_index(FAMILIES, TERMS)))
+    for page in range(1, max(1, (len(TERMS) + TERMS_PAGE_SIZE - 1) // TERMS_PAGE_SIZE) + 1):
+        pages.append((terms_index_path(page), build_terms_index(FAMILIES, TERMS, page)))
     for t in TERMS:
         pages.append((f"terms/{t['slug']}/index.html", build_term(t, FAMILIES, TERMS)))
     pages.append(("links/index.html", build_links(LINKS)))

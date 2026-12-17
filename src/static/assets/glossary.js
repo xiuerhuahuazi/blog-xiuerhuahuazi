@@ -8,6 +8,10 @@
   var input = root.querySelector('#glossary-query');
   var browse = root.querySelector('[data-glossary-browse]');
   var results = root.querySelector('[data-glossary-matches]');
+  var catalog = root.querySelector('[data-glossary-catalog]');
+  var staticPager = root.querySelector('[data-glossary-static]');
+  var topicSelect = root.querySelector('[data-glossary-select]');
+  if (!catalog || !staticPager || !topicSelect) return;
   var status = root.querySelector('[data-glossary-status]');
   var heading = root.querySelector('[data-glossary-label]');
   var empty = root.querySelector('[data-glossary-empty]');
@@ -18,11 +22,11 @@
   var next = root.querySelector('[data-glossary-next]');
   var pageLabel = root.querySelector('[data-glossary-page]');
   var buttons = Array.from(root.querySelectorAll('[data-term-filter]'));
-  var groups = Array.from(browse.querySelectorAll('[data-family]'));
+  var groups = Array.from(catalog.content.cloneNode(true).querySelectorAll('[data-family]'));
   var saved = history.state && history.state.glossary;
   var active = saved && buttons.some(function (b) { return b.dataset.termFilter === saved.family; }) ? saved.family : '';
-  var page = saved && Number.isSafeInteger(saved.page) && saved.page > 0 ? saved.page : 1;
-  var pageSize = 12;
+  var page = saved && Number.isSafeInteger(saved.page) && saved.page > 0 ? saved.page : Number(root.dataset.initialPage);
+  var pageSize = Number(root.dataset.pageSize);
   var composing = false;
   if (saved && typeof saved.query === 'string') input.value = saved.query.slice(0, 100);
 
@@ -108,6 +112,8 @@
       button.setAttribute('aria-pressed', String(button.dataset.termFilter === active));
     });
 
+    topicSelect.value = active;
+
     var found = records.filter(function (record) { return !active || active === record.family; });
     if (query) {
       found = found.map(function (record) { return {record: record, score: rank(record, query)}; })
@@ -134,15 +140,24 @@
       });
       results.appendChild(fragment);
     } else {
-      var shown = new Set(visible.map(function (record) { return record.node; }));
-      records.forEach(function (record) { record.node.hidden = !shown.has(record.node); });
-      groups.forEach(function (group) {
-        var rows = group.querySelectorAll('.term-row');
-        var onPage = group.querySelectorAll('.term-row:not([hidden])').length;
-        group.hidden = !onPage;
-        var count = group.querySelector('.glossary-family-count');
-        count.textContent = onPage + (onPage < rows.length ? ' / ' + rows.length : '') + ' 个词';
+      var visibleGroups = new Map();
+      visible.forEach(function (record) {
+        if (!visibleGroups.has(record.family)) visibleGroups.set(record.family, []);
+        visibleGroups.get(record.family).push(record.node);
       });
+      var fragment = document.createDocumentFragment();
+      groups.forEach(function (group) {
+        var cards = visibleGroups.get(group.dataset.family);
+        if (!cards) return;
+        var section = group.cloneNode(true);
+        var grid = section.querySelector('.term-list');
+        var fullCount = grid.childElementCount;
+        grid.replaceChildren.apply(grid, cards.map(function (card) { return card.cloneNode(true); }));
+        section.querySelector('.glossary-family-count').textContent =
+          cards.length + (cards.length < fullCount ? ' / ' + fullCount : '') + ' 个词';
+        fragment.appendChild(section);
+      });
+      browse.replaceChildren(fragment);
     }
 
     var label = query ? '搜索结果' : (active ? '主题词条' : '按主题浏览');
@@ -180,6 +195,7 @@
   buttons.forEach(function (button) {
     button.addEventListener('click', function () { active = button.dataset.termFilter; resetPage(); });
   });
+  topicSelect.addEventListener('change', function () { active = topicSelect.value; resetPage(); });
   function turnPage(delta) {
     page += delta;
     draw();
@@ -189,5 +205,6 @@
   previous.addEventListener('click', function () { turnPage(-1); });
   next.addEventListener('click', function () { turnPage(1); });
   draw();
+  staticPager.hidden = true;
   tools.hidden = false;
 })();

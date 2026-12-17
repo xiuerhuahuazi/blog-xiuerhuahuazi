@@ -1,4 +1,4 @@
-<div class="glossary" data-glossary>
+<div class="glossary" data-glossary data-initial-page="{{page}}" data-page-size="{{page_size}}">
   <header class="glossary-head">
     <div class="wrap glossary-head-in">
       <div>
@@ -21,13 +21,15 @@
         <p id="glossary-hint">支持中文片段、英文缩写和少量拼写错误。</p>
       </div>
       <nav class="term-filter" aria-label="按主题筛选">{{filter_buttons}}</nav>
+      <label class="glossary-mobile-filter">主题 <select data-glossary-select>{{filter_options}}</select></label>
     </aside>
     <div class="glossary-main">
       <div class="glossary-result-bar">
         <h2 data-glossary-label tabindex="-1">按主题浏览</h2>
-        <p data-glossary-status role="status" aria-atomic="true">{{term_count}} 个词</p>
+        <p data-glossary-status role="status" aria-atomic="true">{{range_label}} 个词</p>
       </div>
       <div data-glossary-browse>{{groups}}</div>
+      <template data-glossary-catalog>{{catalog}}</template>
       <div class="term-list glossary-matches" data-glossary-matches hidden></div>
       <div class="glossary-empty" data-glossary-empty hidden>
         <strong>没找到匹配的词</strong>
@@ -38,6 +40,9 @@
         <button type="button" data-glossary-prev>上一页</button>
         <span data-glossary-page></span>
         <button type="button" data-glossary-next>下一页</button>
+      </nav>
+      <nav class="glossary-pagination glossary-static-pagination" data-glossary-static aria-label="词表分页">
+        {{static_prev}}<span>第 {{page}} / {{page_total}} 页</span>{{static_next}}
       </nav>
       <p class="term-credit">早期词条受 Lauren（@poteto）的 <a href="{{source_url}}" target="_blank" rel="noopener">learn new words</a> 启发。后来也整理了看板、数据与交互设计里的常用说法。</p>
     </div>
