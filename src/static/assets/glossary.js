@@ -13,10 +13,18 @@
   var empty = root.querySelector('[data-glossary-empty]');
   var clear = root.querySelector('[data-glossary-clear]');
   var reset = root.querySelector('[data-glossary-reset]');
+  var pager = root.querySelector('[data-glossary-pagination]');
+  var previous = root.querySelector('[data-glossary-prev]');
+  var next = root.querySelector('[data-glossary-next]');
+  var pageLabel = root.querySelector('[data-glossary-page]');
   var buttons = Array.from(root.querySelectorAll('[data-term-filter]'));
   var groups = Array.from(browse.querySelectorAll('[data-family]'));
-  var active = '';
+  var saved = history.state && history.state.glossary;
+  var active = saved && buttons.some(function (b) { return b.dataset.termFilter === saved.family; }) ? saved.family : '';
+  var page = saved && Number.isSafeInteger(saved.page) && saved.page > 0 ? saved.page : 1;
+  var pageSize = 12;
   var composing = false;
+  if (saved && typeof saved.query === 'string') input.value = saved.query.slice(0, 100);
 
   function normalize(value) {
     return value.normalize('NFKC').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
@@ -95,51 +103,87 @@
 
   function draw() {
     var query = normalize(input.value);
-    var total = 0;
     clear.hidden = !input.value;
     buttons.forEach(function (button) {
       button.setAttribute('aria-pressed', String(button.dataset.termFilter === active));
     });
-    browse.hidden = Boolean(query);
-    results.hidden = !query;
-    results.replaceChildren();
+
+    var found = records.filter(function (record) { return !active || active === record.family; });
     if (query) {
-      var found = records.filter(function (record) { return !active || active === record.family; })
-        .map(function (record) { return {record: record, score: rank(record, query)}; })
+      found = found.map(function (record) { return {record: record, score: rank(record, query)}; })
         .filter(function (item) { return item.score > 0; })
-        .sort(function (a, b) { return b.score - a.score; });
-      var fragment = document.createDocumentFragment();
-      found.forEach(function (item) { fragment.appendChild(item.record.node.cloneNode(true)); });
-      results.appendChild(fragment);
-      total = found.length;
-    } else {
-      groups.forEach(function (group) { group.hidden = !!active && group.dataset.family !== active; });
-      total = records.filter(function (record) { return !active || active === record.family; }).length;
+        .sort(function (a, b) { return b.score - a.score; })
+        .map(function (item) { return item.record; });
     }
+
+    var total = found.length;
+    var pages = Math.max(1, Math.ceil(total / pageSize));
+    page = Math.min(page, pages);
+    var start = (page - 1) * pageSize;
+    var visible = found.slice(start, start + pageSize);
+    browse.hidden = Boolean(query);
+    results.hidden = !query || !total;
+    results.replaceChildren();
+
+    if (query) {
+      var fragment = document.createDocumentFragment();
+      visible.forEach(function (record) { fragment.appendChild(record.node.cloneNode(true)); });
+      results.appendChild(fragment);
+    } else {
+      var shown = new Set(visible.map(function (record) { return record.node; }));
+      records.forEach(function (record) { record.node.hidden = !shown.has(record.node); });
+      groups.forEach(function (group) {
+        var rows = group.querySelectorAll('.term-row');
+        var onPage = group.querySelectorAll('.term-row:not([hidden])').length;
+        group.hidden = !onPage;
+        var count = group.querySelector('.glossary-family-count');
+        count.textContent = onPage + (onPage < rows.length ? ' / ' + rows.length : '') + ' 个词';
+      });
+    }
+
     var label = query ? '搜索结果' : (active ? '主题词条' : '按主题浏览');
-    var message = query ? '找到 ' + total + ' 个词' : total + ' 个词';
+    var message = pages > 1 ? (start + 1) + '–' + (start + visible.length) + ' / ' + total + ' 个词' :
+      (query ? '找到 ' : '') + total + ' 个词';
     if (heading.textContent !== label) heading.textContent = label;
     if (status.textContent !== message) status.textContent = message;
     empty.hidden = !query || total > 0;
-    if (!empty.hidden) results.hidden = true;
+    pager.hidden = pages < 2;
+    previous.disabled = page === 1;
+    next.disabled = page === pages;
+    pageLabel.textContent = '第 ' + page + ' / ' + pages + ' 页';
+    try {
+      history.replaceState(Object.assign({}, history.state, {
+        glossary: {family: active, page: page, query: input.value}
+      }), '');
+    } catch (_) { /* The controls still work if the browser disallows history writes. */ }
   }
 
-  input.addEventListener('input', function (event) { if (!composing && !event.isComposing) draw(); });
+  function resetPage() { page = 1; draw(); }
+
+  input.addEventListener('input', function (event) { if (!composing && !event.isComposing) resetPage(); });
   input.addEventListener('compositionstart', function () { composing = true; });
-  input.addEventListener('compositionend', function () { composing = false; draw(); });
+  input.addEventListener('compositionend', function () { composing = false; resetPage(); });
   input.addEventListener('keydown', function (event) {
     if (event.key === 'Escape' && !event.isComposing && !composing && input.value) {
       event.preventDefault();
       input.value = '';
-      draw();
+      resetPage();
     }
   });
-  function clearQuery() { input.value = ''; draw(); input.focus(); }
+  function clearQuery() { input.value = ''; resetPage(); input.focus(); }
   clear.addEventListener('click', clearQuery);
   reset.addEventListener('click', function () { active = ''; clearQuery(); });
   buttons.forEach(function (button) {
-    button.addEventListener('click', function () { active = button.dataset.termFilter; draw(); });
+    button.addEventListener('click', function () { active = button.dataset.termFilter; resetPage(); });
   });
+  function turnPage(delta) {
+    page += delta;
+    draw();
+    heading.focus({preventScroll: true});
+    heading.scrollIntoView({block: 'start', behavior: 'instant'});
+  }
+  previous.addEventListener('click', function () { turnPage(-1); });
+  next.addEventListener('click', function () { turnPage(1); });
   draw();
   tools.hidden = false;
 })();
