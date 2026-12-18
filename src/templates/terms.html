@@ -1,4 +1,4 @@
-<div class="glossary" data-glossary data-initial-page="{{page}}" data-page-size="{{page_size}}">
+<div class="glossary" data-glossary data-initial-page="{{page}}" data-page-size="{{page_size}}" data-index="{{search_index}}">
   <header class="glossary-head">
     <div class="wrap glossary-head-in">
       <div>
@@ -32,7 +32,13 @@
         <p data-glossary-status role="status" aria-atomic="true">{{range_label}} 个词</p>
       </div>
       <div data-glossary-browse>{{groups}}</div>
-      <template data-glossary-catalog>{{catalog}}</template>
+      <template data-glossary-row>{{row_template}}</template>
+      <template data-glossary-family>{{family_template}}</template>
+      <div class="glossary-empty" data-glossary-error hidden>
+        <strong>搜索索引暂时无法加载</strong>
+        <p>仍可用下方的静态分页浏览词条。</p>
+        <button type="button" data-glossary-retry>重试加载</button>
+      </div>
       <div class="term-list glossary-matches" data-glossary-matches hidden></div>
       <div class="glossary-empty" data-glossary-empty hidden>
         <strong>没找到匹配的词</strong>

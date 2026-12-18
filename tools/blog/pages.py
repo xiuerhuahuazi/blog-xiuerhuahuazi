@@ -8,6 +8,8 @@ dist/readers/ → 写 15 个页面（含 sitemap.xml 与 robots.txt）。
 """
 import argparse
 import base64
+import hashlib
+import json
 import re
 import shutil
 import sys
@@ -19,7 +21,7 @@ from . import readers_render
 from .content import load_posts
 from .links import domain, load_links
 from .markdown import convert
-from .reader_notes import load_notes, render as render_note
+from .reader_notes import load_notes
 from .template import Templates
 from .utils import abs_url, depth_of, esc, human_date, nav_html, rel, txt
 
@@ -43,7 +45,6 @@ def _set_reader_state(catalog):
     NOTES = load_notes(set(READER_BY_SLUG))
     NOTE_SLUGS = set(NOTES)
 NOTE_CHIP = '<span class="chip chip-note">读后笔记</span>'
-NOTE_CSS = (TEMPLATES / "readers-shell" / "note.css").read_text(encoding="utf-8")
 TODAY = date.today().isoformat()
 
 T = Templates(TEMPLATES)
@@ -88,31 +89,6 @@ def write(path, content):
     full.parent.mkdir(parents=True, exist_ok=True)
     full.write_text(content, encoding="utf-8")
     return len(content)
-
-
-# ---------------------------------------------------------------- 读后笔记
-
-def inject_reader_notes():
-    """在复制完精读成品后，把笔记与 note.css 注入 dist 里的精读页。
-
-    读后笔记是 build 时的二次注入，不改 src/readers/，所以改笔记不必重跑导入。
-    """
-    for slug, note in NOTES.items():
-        page_path = DIST / "readers" / slug / "index.html"
-        if not page_path.is_file():
-            raise SystemExit(f"读后笔记：找不到 {page_path.relative_to(ROOT)}（成品与笔记不一致）")
-
-        page = page_path.read_text(encoding="utf-8")
-        main_hits = page.count("</main>")
-        if main_hits != 1:
-            raise SystemExit(f"读后笔记：{slug} 的 </main> 应恰好 1 个，实际 {main_hits} 个")
-        if page.count("</head>") != 1:
-            raise SystemExit(f"读后笔记：{slug} 的 </head> 不唯一，无法注入 note.css")
-
-        page = page.replace("</main>", render_note(slug, note) + "\n</main>", 1)
-        if 'id="site-note-style"' not in page:
-            page = page.replace("</head>", NOTE_CSS + "\n</head>", 1)
-        page_path.write_text(page, encoding="utf-8")
 
 
 # ---------------------------------------------------------------- 组件
@@ -256,15 +232,30 @@ def build_notes_index(posts):
 
 
 TERMS_PAGE_SIZE = 8
+TERMS_SEARCH_PATH = "assets/glossary-index.json"
+
+
+def build_terms_search_index(families, terms):
+    """One compact, portable payload; do not repeat the whole catalogue in the HTML."""
+    return json.dumps({
+        "version": 1,
+        "families": [{
+            "id": family["id"], "name": family["name"], "blurb": family["blurb"],
+            "terms": [{key: term[key] for key in ("slug", "term", "zh", "one_line")}
+                      for term in terms if term["family"] == family["id"]],
+        } for family in families],
+    }, ensure_ascii=False, separators=(",", ":"))
 
 
 def terms_index_path(page):
     return "terms/index.html" if page == 1 else f"terms/page/{page}/index.html"
 
 
-def build_terms_index(families, terms, page=1):
+def build_terms_index(families, terms, page=1, *, search_revision=None):
     path = terms_index_path(page)
     prefix = rel(depth_of(path))
+    if search_revision is None:
+        search_revision = hashlib.sha256(build_terms_search_index(families, terms).encode()).hexdigest()[:12]
     pages = max(1, (len(terms) + TERMS_PAGE_SIZE - 1) // TERMS_PAGE_SIZE)
     ordered = [t for f in families for t in terms if t["family"] == f["id"]]
     start = (page - 1) * TERMS_PAGE_SIZE
@@ -303,7 +294,11 @@ def build_terms_index(families, terms, page=1):
 
     body = T.render("terms.html", {
         "root": prefix, "filter_buttons": "".join(filter_buttons), "filter_options": "".join(filter_options),
-        "groups": groups_for(visible), "catalog": groups_for(ordered),
+        "groups": groups_for(visible),
+        "search_index": esc(f"{prefix}{TERMS_SEARCH_PATH}?v={search_revision}"),
+        "row_template": term_row(dict.fromkeys(("term", "zh", "one_line"), ""), "", ""),
+        "family_template": PARTIALS.render("term-family.html",
+                                          dict.fromkeys(("family", "name", "count", "blurb", "rows"), "")),
         "term_count": len(terms), "family_count": len(families),
         "page": page, "page_size": TERMS_PAGE_SIZE, "page_total": pages,
         "range_label": f"{start + 1}–{start + len(visible)} / {len(terms)}" if pages > 1 else str(len(terms)),
@@ -315,7 +310,7 @@ def build_terms_index(families, terms, page=1):
     return render_page(path, title, "支持中英搜索与主题筛选的技术词表。", body, active="terms/",
                        extra=(f'<link rel="stylesheet" href="{prefix}assets/glossary-compact.css">'
                               f'<link rel="stylesheet" href="{prefix}assets/term-practice.css">'
-                              f'<script src="{prefix}assets/glossary.js?v=compact-1" defer></script>'))
+                              f'<script src="{prefix}assets/glossary.js?v=async-1" defer></script>'))
 
 
 def term_neighbours(t, terms, limit=6):
@@ -684,7 +679,6 @@ def main():
         DIST.mkdir()
         shutil.copytree(STATIC, DIST, dirs_exist_ok=True)
         _set_reader_state(readers_render.render_to(DIST))
-        inject_reader_notes()
         if NOTES:
             print(f"注入读后笔记 {len(NOTES)} 篇")
 
@@ -695,8 +689,10 @@ def main():
     pages.append(("index.html", build_home(posts)))
     pages.append(("readers/index.html", build_readers_index()))
     pages.append(("notes/index.html", build_notes_index(posts)))
+    search_index = build_terms_search_index(FAMILIES, TERMS)
+    search_revision = hashlib.sha256(search_index.encode()).hexdigest()[:12]
     for page in range(1, max(1, (len(TERMS) + TERMS_PAGE_SIZE - 1) // TERMS_PAGE_SIZE) + 1):
-        pages.append((terms_index_path(page), build_terms_index(FAMILIES, TERMS, page)))
+        pages.append((terms_index_path(page), build_terms_index(FAMILIES, TERMS, page, search_revision=search_revision)))
     for path, template, title, desc in [
         ("terms/tasks/index.html", "terms-tasks.html", "按任务找词", "从手头的任务出发，找到说法和验收示例。"),
         ("terms/cases/dashboard/index.html", "terms-case-dashboard.html", "同一个经营看板，怎么讲清楚",
@@ -728,6 +724,8 @@ def main():
 
     for path, content in pages:
         write(path, content)
+
+    write(TERMS_SEARCH_PATH, search_index)
 
     print("生成", len(pages), "个页面")
     total = sum(len(c) for _, c in pages)

@@ -43,13 +43,13 @@ python3 -m http.server -d dist 8000
 ## 内容工作流
 
 - 新手记：`tools/new_post.py` 写 `src/content/posts/<slug>.json`，自动 build + check。
-- 新精读：先在 `bilingual-readers` 生成数据 + cloud（旧流程），再 `tools/sync_readers.py` 把 `data/` 与 `cloud/media/` 同步进 `src/content/readers/<slug>/`；分类/导读/`featured` 改 `src/content/readers_curated.json`；meta description 改 `src/content/reader_descriptions.json`；然后 build（自动渲染全部精读）。
+- 新精读：先在 `bilingual-readers` 生成数据 + cloud（旧流程），再 `tools/sync_readers.py` 把 `data/` 与 `cloud/media/` 同步进 `src/content/readers/<slug>/`；分类/导读/`featured` 改 `src/content/readers_curated.json`；meta description 改 `src/content/reader_descriptions.json`；独立对照原文更新 `reader_chapters.json`，运行 `python3 tools/check_reader_content.py` 后再 build。
 - 老文章：`tools/oneoff/import_legacy.py` 只对 Butterfly 时期的原始页面有效，正常内容维护不要跑。
 
 ## 验收
 
 - 任何模板/生成逻辑改动：`build.py` + `check.py` + 单测必须过；页面结构应与此前产物对比（无意改版时应逐字节一致）。
-- 精读数据改动：`tools/sync_readers.py --check` 应为 0 差异；build 后 46 篇正文与改前对拍（`<main>` 文本不变才成立）。
+- 精读数据改动：先核对原文、跑内容门禁，`tools/sync_readers.py --check` 应为 0 差异；只改渲染时应比较改前改后的产物。
 - 版式改动：在真实浏览器里看首页、书架、一篇精读、一篇手记、404；390px 宽无横向溢出。
 - 部署后：首页 / 书架 / 一篇精读 / 一篇手记 / 资源 / 未知路径 404 各验一次。
 
@@ -68,7 +68,7 @@ python3 -m http.server -d dist 8000
 - 子路径部署：正文资源写 `{{ROOT}}img/...`（构建时按页面层级替换）或相对路径，**不要写 `/img/...`**。
 - `404.html` 生成后会把相对 `href/src` 绝对化，因为 404 可能从任意深度被请求。
 - `sitemap.xml` 的 `lastmod` 用构建当天，逐字节对比要同一天跑。
-- `readers_render.externalize_shell()` 会在 `inject()` 后把 mast/nav/a11y/events 的内联块换成 `dist/assets/reader/*` 外链（这份共享资产由 `write_shared_assets()` 写入）。改 `readers-shell/*` 后重跑 build 即可，不用再刷新 46 篇。
+- 站点外壳与读后笔记经 `schema: 1` 插槽传给 Node，共享资源由 `write_shared_assets()` 生成。改 `readers-shell/*` 后重跑 build 即可，不用再刷新 46 篇。
 - 图片/目录含中文或括号时，canonical 与 sitemap 必须百分号编码（`abs_url` 已处理）。
 - 本机 `github.com` 直连基本会超时，push 要过本地代理。端口不固定：先试 `HTTPS_PROXY=http://127.0.0.1:7890`，不通就换 `7897`（2026-11-20 实测可用）；都失败时用 `scutil --proxy` 看当前 `HTTPPort`，别把端口写死。
 
@@ -85,7 +85,7 @@ python3 -m http.server -d dist 8000
 
 ## 发布
 
-推 `main` 触发 `.github/workflows/pages.yml`，构建 `dist/` 并通过 GitHub Pages 部署。Pages 发布源必须是 **GitHub Actions**。`dist/` 不入库，不要为发布再提交一份产物。
+PR 和 main 都跑内容结构检查与构建验证，仅 main 构建成功才通过 GitHub Pages 部署。Pages 发布源必须是 **GitHub Actions**。`dist/` 不入库，不要为发布再提交一份产物。
 
 ## PR 审查（仅审查，不改代码）
 

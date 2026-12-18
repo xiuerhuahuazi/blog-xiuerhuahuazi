@@ -5,6 +5,7 @@
   src/content/readers/<slug>/data/*.json   ← bilingual-readers/<slug>/data/
   src/content/readers/<slug>/media/*       ← bilingual-readers/<slug>/cloud/media/
 渲染在 build 时由 tools/reader-build（共享的 Node 构建器）完成。
+只镜像源目录里提供的 reader slug；未提供的整篇不纳入差异，也不会被删除。
 
 用法（仓库根）：
   python3 tools/sync_readers.py --src ~/Documents/project/bilingual-readers
@@ -56,14 +57,11 @@ def plan(src: Path):
         slug = proj.name
         check_meta(slug, meta_path)
         pairs = []
-        for f in sorted((proj / "data").iterdir()):
-            if f.is_file():
-                pairs.append((f, DEST / slug / "data" / f.name))
-        media = proj / "cloud" / "media"
-        if media.is_dir():
-            for f in sorted(media.iterdir()):
-                if f.is_file():
-                    pairs.append((f, DEST / slug / "media" / f.name))
+        for sub, folder in (("data", proj / "data"), ("media", proj / "cloud" / "media")):
+            if folder.is_dir():
+                for f in sorted(folder.rglob("*")):
+                    if f.is_file():
+                        pairs.append((f, DEST / slug / sub / f.relative_to(folder)))
         items.append((slug, pairs))
     return items
 
@@ -89,35 +87,42 @@ def main():
     if extra_curated:
         print("警告：curated 里有但源里没有：", extra_curated)
 
-    changed = []; new = []; same = 0
+    changed, new, stale = [], [], []
+    same = 0
+    stale_in_scope = []
     for slug, pairs in items:
-        for f, dest in pairs:
-            if not dest.exists():
-                new.append((slug, f.name)); continue
-            if f.stat().st_size != dest.stat().st_size or digest(f) != digest(dest):
-                changed.append((slug, f.name))
+        kept = {dest for _, dest in pairs}
+        for source, dest in pairs:
+            label = (slug, dest.relative_to(DEST / slug).as_posix())
+            if not dest.is_file():
+                new.append(label)
+            elif source.stat().st_size != dest.stat().st_size or digest(source) != digest(dest):
+                changed.append(label)
             else:
                 same += 1
-    print(f"源 {len(items)} 篇 · 文件 {sum(len(p) for _, p in items)} · 一致 {same} · 新 {len(new)} · 变化 {len(changed)}")
+        for sub in ("data", "media"):
+            folder = DEST / slug / sub
+            if folder.is_dir():
+                stale_in_scope.extend(f for f in sorted(folder.rglob("*"))
+                                      if f.is_file() and f not in kept)
+    stale.extend((f.relative_to(DEST).parts[0], "/".join(f.relative_to(DEST).parts[1:]))
+                 for f in stale_in_scope)
+    print(f"源 {len(items)} 篇 · 文件 {sum(len(p) for _, p in items)} · 一致 {same} · 新 {len(new)} · 变化 {len(changed)} · 目标残留文件 {len(stale)}")
     if args.check:
-        for s, f in (new + changed)[:40]:
-            print("  drift", s, f)
-        return 1 if (new or changed) else 0
+        for kind, paths in (("new", new), ("changed", changed), ("stale", stale)):
+            for slug, path in paths:
+                print(f"  {kind}: {slug}/{path}")
+        return 1 if (new or changed or stale) else 0
 
     for slug, pairs in items:
         (DEST / slug / "data").mkdir(parents=True, exist_ok=True)
         for f, dest in pairs:
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(f, dest)
-        # 清理该篇里源已不存在的旧 data/media 文件（保持镜像）
-        kept = {str(d.relative_to(DEST / slug)) for _, d in pairs}
-        for sub in ("data", "media"):
-            d = DEST / slug / sub
-            if d.is_dir():
-                for f in d.iterdir():
-                    rel = str(f.relative_to(DEST / slug))
-                    if f.is_file() and rel not in kept:
-                        f.unlink(); print("  移除", slug, rel)
+    # 只清理本次源里仍存在的 reader；不会自动删除整篇。
+    for f in stale_in_scope:
+        print("  移除", f.relative_to(DEST))
+        f.unlink()
     print(f"同步完成：{DEST.relative_to(ROOT)}（{len(items)} 篇）")
     return 0
 

@@ -1,4 +1,4 @@
-name: Deploy site
+name: Validate and deploy site
 
 env:
   # sitemap 的 lastmod 用构建日；固定站点时区，避免 Actions 的 UTC 比本地早一天
@@ -7,15 +7,15 @@ env:
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -29,14 +29,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - run: python3 tools/check_reader_content.py
       - run: python3 tools/build.py
       - run: python3 tools/check.py
       - run: python3 -m unittest discover -s tests -v
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: dist
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
+    permissions:
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages

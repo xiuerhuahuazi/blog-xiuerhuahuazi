@@ -15,6 +15,19 @@ const D = (p) => path.join(ROOT, p);
 const read = (p) => fs.readFileSync(D(p), "utf8");
 const readJSON = (p) => JSON.parse(read(p));
 
+// Blog integration: one versioned JSON request over stdin, one result over stdout.
+const SITE_SLOT_NAMES = ["head", "bodyStart", "topbarStart", "bodyEnd", "description", "note"];
+const BUILD_PROTOCOL = 1;
+const siteMode = process.env.READER_MODE === "site";
+const site = siteMode
+  ? JSON.parse(fs.readFileSync(0, "utf8"))
+  : null;
+if (siteMode && (site?.schema !== BUILD_PROTOCOL ||
+  SITE_SLOT_NAMES.some((key) => typeof site.slots?.[key] !== "string"))) {
+  throw new Error("Unsupported reader website build request or missing slot");
+}
+const enLang = site ? ' lang="en"' : "";
+
 const meta = readJSON("data/meta.json");
 const links = readJSON("data/links.json");
 const glossary = readJSON("data/glossary.json");
@@ -102,7 +115,7 @@ parts.forEach((sec) =>
       i--;
     }
   }
-  console.log("[terms] 已标注:", Object.keys(TERM_PATTERNS).length - remaining.length, "未匹配:", remaining);
+  (site ? console.error : console.log)("[terms] 已标注:", Object.keys(TERM_PATTERNS).length - remaining.length, "未匹配:", remaining);
 }
 
 /* ---------------- 资源 ---------------- */
@@ -147,7 +160,7 @@ function renderBlock(b, secId, bi) {
   if (b.t === "p") {
     return (
       '<div class="row" data-rid="' + rid + '">' +
-      '<div class="cell en"><p class="para">' + sentences(b.s.map((x) => x[0]), rid, false) + "</p></div>" +
+      '<div class="cell en"' + enLang + '><p class="para">' + sentences(b.s.map((x) => x[0]), rid, false) + "</p></div>" +
       '<div class="cell zh"><p class="para">' + sentences(b.s.map((x) => x[1]), rid, true) + "</p></div>" +
       "</div>"
     );
@@ -168,7 +181,7 @@ function renderBlock(b, secId, bi) {
     const cls = b.depth === 1 ? "row nested" : "row";
     return (
       '<div class="' + cls + '" data-rid="' + rid + '">' +
-      '<div class="cell en">' + mk(0) + "</div>" +
+      '<div class="cell en"' + enLang + '>' + mk(0) + "</div>" +
       '<div class="cell zh">' + mk(1) + "</div>" +
       "</div>"
     );
@@ -190,7 +203,7 @@ function renderBlock(b, secId, bi) {
       '<div class="row wide principle" data-rid="' + rid + '"><div class="principle-box">' +
       '<span class="lab lab-zh">' + esc(labZh) + '</span><span class="lab lab-en">' + esc(labEn) + "</span>" +
       '<div class="principle-grid">' +
-      '<div class="cell en">' + pen + "</div>" +
+      '<div class="cell en"' + enLang + '>' + pen + "</div>" +
       '<div class="cell zh">' + pzh + "</div>" +
       "</div></div></div>"
     );
@@ -201,7 +214,7 @@ function renderBlock(b, secId, bi) {
     return (
       '<div class="row wide foot" data-rid="' + rid + '"><div class="foot-in">' +
       '<span class="foot-n">脚注 ' + (b.n || "") + ' · Footnote ' + (b.n || "") + "</span>" +
-      '<div class="foot-grid"><div class="cell en">' + fen + "</div>" +
+      '<div class="foot-grid"><div class="cell en"' + enLang + '>' + fen + "</div>" +
       '<div class="cell zh">' + fzh + "</div></div></div></div>"
     );
   }
@@ -209,7 +222,7 @@ function renderBlock(b, secId, bi) {
     return (
       '<div class="row wide"><div class="lede">' +
       '<div class="lede-grid">' +
-      '<div class="cell en"><p class="para">' + sentences(b.s.map((x) => x[0]), rid, false) + "</p></div>" +
+      '<div class="cell en"' + enLang + '><p class="para">' + sentences(b.s.map((x) => x[0]), rid, false) + "</p></div>" +
       '<div class="cell zh"><p class="para">' + sentences(b.s.map((x) => x[1]), rid, true) + "</p></div>" +
       "</div></div></div>"
     );
@@ -386,15 +399,20 @@ const enWords =
   allPairs.reduce((n, p) => n + countText(p[0]).split(/\s+/).filter(Boolean).length, 0) +
   extraPairs.reduce((n, p) => n + countText(p[0]).split(/\s+/).filter(Boolean).length, 0) +
   codeWords;
+const stats = {
+  words: Math.round(enWords / 10) * 10,
+  chars: Math.round(zhChars / 100) * 100,
+  pairs: allPairs.length,
+};
 const hero =
   '<section class="hero">' +
   '<p class="kicker">' + esc(meta.org_en) + " · " + esc(meta.published) + "</p>" +
-  '<h1 class="h1-wrap"><span class="h1-en">' + esc(meta.title_en) + "</span>" +
+  '<h1 class="h1-wrap"><span class="h1-en"' + enLang + '>' + esc(meta.title_en) + "</span>" +
   '<span class="h1-zh">' + esc(meta.title_zh) + "</span></h1>" +
   '<div class="hero-meta">' +
-  "<span>原文 " + Math.round(enWords / 10) * 10 + " 词</span>" +
-  "<span>中文 " + Math.round(zhChars / 100) * 100 + " 字</span>" +
-  "<span>逐句对照 <i>" + allPairs.length + "</i> 句</span>" +
+  "<span>原文 " + stats.words + " 词</span>" +
+  "<span>中文 " + stats.chars + " 字</span>" +
+  "<span>逐句对照 <i>" + stats.pairs + "</i> 句</span>" +
   "<span>预计 " + esc(meta.read_min) + " 分钟</span>" +
   '<span><a href="' + esc(meta.source_url) + '" target="_blank" rel="noopener" class="lnk">原文地址</a></span>' +
   "</div>" +
@@ -534,19 +552,35 @@ const CARDS = {
 
 /* ---------------- 组装 ---------------- */
 const DESC = meta.title_zh + "｜" + meta.title_en + "：英文原文 + 中文逐句对照，附术语卡、图片解读" + (linkList.length ? "与延伸阅读地图。" : "与译者注。");
-const rep = (str, token, value) => str.split(token).join(value);
-let html = readT("template.html");
-html = rep(html, "{{TITLE}}", esc(meta.title_zh + "｜" + meta.title_en));
-html = rep(html, "{{DESC}}", esc(DESC));
-html = rep(html, "{{CSSTAG}}", process.env.READER_ASSET_BASE ? '<link rel="stylesheet" href="' + process.env.READER_ASSET_BASE + 'reader.css">' : "<style>" + readT("style.css") + "</style>");
-html = rep(html, "{{TOC}}", tocHTML);
-html = rep(html, "{{MAIN}}", MAIN);
-html = rep(html, "{{CARDS}}", JSON.stringify(CARDS));
-html = rep(html, "{{JSTAG}}", process.env.READER_ASSET_BASE ? '<script src="' + process.env.READER_ASSET_BASE + 'reader.js"></script>' : "<script>" + readT("app.js") + "</script>");
+const templateSlots = {
+  TITLE: esc(meta.title_zh + "｜" + meta.title_en),
+  DESC: site?.slots.description ?? esc(DESC),
+  CSSTAG: process.env.READER_ASSET_BASE ? '<link rel="stylesheet" href="' + process.env.READER_ASSET_BASE + 'reader.css">' : "<style>" + readT("style.css") + "</style>",
+  TOC: tocHTML,
+  MAIN,
+  CARDS: JSON.stringify(CARDS),
+  JSTAG: process.env.READER_ASSET_BASE ? '<script src="' + process.env.READER_ASSET_BASE + 'reader.js"></script>' : "<script>" + readT("app.js") + "</script>",
+  SITE_HEAD: site?.slots.head ?? "",
+  SITE_BODY_START: site?.slots.bodyStart ?? "",
+  SITE_TOPBAR_START: site?.slots.topbarStart ?? "",
+  SITE_BODY_END: site?.slots.bodyEnd ?? "",
+  SITE_NOTE: site?.slots.note ?? "",
+};
+const seen = new Set();
+const html = readT("template.html").replace(/{{([A-Z_]+)}}/g, (_, slot) => {
+  if (!Object.hasOwn(templateSlots, slot) || seen.has(slot)) throw new Error("Invalid reader template slot: " + slot);
+  seen.add(slot);
+  return templateSlots[slot];
+});
+if (seen.size !== Object.keys(templateSlots).length) throw new Error("Reader template is missing a required slot");
 
 const OUT_PATH = path.isAbsolute(OUT_FILE) ? OUT_FILE : D(OUT_FILE);
 fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
 fs.writeFileSync(OUT_PATH, html, "utf8");
-console.log("[build] " + OUT_FILE, (Buffer.byteLength(html) / 1024 / 1024).toFixed(2), "MB");
-console.log("[build] 段落块:", parts.reduce((n, s) => n + s.blocks.length, 0), "句对:", allPairs.length);
-console.log("[build] 链接:", (links.links || []).length, "术语:", (glossary.terms || []).length, "图:", (figures.figures || []).length);
+if (site) {
+  console.log(JSON.stringify({ schema: BUILD_PROTOCOL, stats }));
+} else {
+  console.log("[build] " + OUT_FILE, (Buffer.byteLength(html) / 1024 / 1024).toFixed(2), "MB");
+  console.log("[build] 段落块:", parts.reduce((n, s) => n + s.blocks.length, 0), "句对:", allPairs.length);
+  console.log("[build] 链接:", (links.links || []).length, "术语:", (glossary.terms || []).length, "图:", (figures.figures || []).length);
+}

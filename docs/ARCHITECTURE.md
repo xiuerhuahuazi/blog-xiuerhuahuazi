@@ -19,6 +19,7 @@ src/
     posts/*.json            技术手记正文（唯一数据源）
     readers/<slug>/data/    精读数据（由 sync_readers 从 bilingual-readers 同步）
     readers/<slug>/media/   精读媒体（cloud 外置文件）
+    reader_chapters.json     独立发布基线：各篇预期章节顺序、ID、英文标题
     readers_curated.json    精读策展：分类、一句话导读、featured
     reader_descriptions.json 精读 meta description（46 条）
     reader_notes.json       读后笔记（build 时注入精读页）
@@ -39,7 +40,8 @@ tools/
   build.py                  薄入口：清空 dist 后全量生成
   check.py                  薄入口：调用 blog.sitecheck
   new_post.py               Markdown → 手记，再跑 build + check
-  sync_readers.py           从 bilingual-readers 同步 data + media（--check 只报告差异）
+  sync_readers.py           从 bilingual-readers 同步 data + media（--check 双向检查、不写文件）
+  check_reader_content.py   发布前校验章节清单、双语结构、引用与媒体
   reader-build/             vendor 自 skill 2.3.3 的共享精读渲染器（只用 Node 内置模块）
     build.mjs               data/*.json → 精读 HTML（READER_ROOT / READER_OUT / READER_ASSET_BASE）
     src/{template.html,style.css,app.js}
@@ -52,8 +54,8 @@ tools/
     content.py              读取手记
     markdown.py             Markdown → HTML 纯函数
     pages.py                页面构建与 dist 输出
-    readers_render.py       精读渲染：查 data → Node builder → 注入外壳 → 共享资产 → catalog
-    reader_shell.py         外壳资源与 inject / hero_numbers
+    readers_render.py       精读渲染：构造站点插槽 → Node builder → 结构化统计 → catalog
+    reader_shell.py         外壳资源与 site_slots
     reader_notes.py         读后笔记校验与渲染
     sitecheck.py            dist 自检
 tests/
@@ -66,9 +68,13 @@ docs/
 ## 数据流
 
 1. `src/content` 是内容唯一来源：手记、`readers/<slug>/{data,media}` 精读数据、策展、`reader_notes.json`、`terms.json`、`links.json`。**没有 `src/readers` 成品，也没有 `readers.json`**；catalog 在 build 时算出。
-2. `tools/build.py` 清空 `dist/` → 复制 `src/static/` → `readers_render.render_to(DIST)` 对 46 篇各跑一次 `node tools/reader-build/build.mjs`（`READER_ROOT=src/content/readers/<slug>`、`READER_OUT=dist/readers/<slug>/index.html`、`READER_ASSET_BASE=../../assets/reader/`、`IMAGE_MODE=external`、`VIDEO_MODE=external`、`MEDIA_BASE=media/`），再 `reader_shell.inject()` 接外壳、写 description、`externalize_shell()` 把 mast/nav/a11y/events 换成共享外链，复制 `media/`。
-3. 渲染完从页面 `hero_numbers()` 得到 pairs/words/chars，拼出按 published 倒序的 readers catalog；再 `inject_reader_notes()` 按 `reader_notes.json` 注入到 `dist`（不碰 `src`）。
-4. `tools/check.py` 检查 `dist/` 的链接、资源、锚点与 canonical。CI 跑 build + check + 单元测试，把 `dist/` 作为 Pages 产物上传。
+2. `tools/build.py` 清空 `dist/`、复制静态资源。Python 以 `READER_MODE=site` 调用共享 Node 渲染器；stdin JSON（`schema: 1`）传入外壳、SEO 与可选读后笔记插槽。Node 输出静态 HTML，Python 复制媒体与共享 CSS/JS。
+3. Node 在 stdout 返回 `{schema: 1, stats: {pairs, words, chars}}`，Python 校验后生成书架和首页统计；页面文案不再参与数据计算。未启用站点模式时，渲染器仍可独立生成精读。
+4. 词表每个静态页面只渲染当页 8 条及导航；全量搜索与主题筛选首次使用时才请求同源 `assets/glossary-index.json`（带内容版本）。请求失败可重试，静态浏览不受影响。
+
+## 内容校验的边界
+
+`reader_chapters.json` 初始基线来自发布快照 `c7fef37`，其中首篇《Rethinking Claude Code best practices》的 11 个正文二级标题已与官方页面核对。其他篇目的清单是保留已发布结构的回归基线，不是逐句对原文或译文的验收。新增或改章时应基于原始章节与编辑决策单独更新清单；同步工具不修改它。结构检查也不代表每段原文完整。
 
 ## 模块职责
 
@@ -77,8 +83,8 @@ docs/
 - `blog/pages.py`：页面级逻辑；HTML 应放在 `src/templates/`，这里只拼数据、条件与循环。
 - `blog/sitecheck.py`：离线检查；`resolve()` 负责把相对/绝对/站外引用解析到 `dist/`。
 - `blog/markdown.py`：只做手记需要的 Markdown 子集，不追求 CommonMark。
-- `blog/readers_render.py`：精读渲染编排。`render_one()` 跑共享 builder + inject + description + 外壳外链；`write_shared_assets()` 写 `dist/assets/reader/`；`build_catalog()` 返回 readers 列表（排序、pairs/words/chars/terms/figures/cover/featured）。
-- `blog/reader_shell.py`：读 `readers-shell/` 资源，`inject()` 注入站点外壳（build 时用），`hero_numbers()` 从页面抽计数。
+- `blog/readers_render.py`：渲染编排、共享资产、协议校验与书架目录。
+- `blog/reader_shell.py`：为正文模板组装站点插槽，不再重写生成后的 HTML。
 
 ## 视觉系统（夜读手账 / Moonlit Journal，2026-12-15 起）
 
@@ -88,13 +94,14 @@ docs/
 - **颜色纪律**：月黄只作底色/点亮（`--accent` + `--accent-ink` 压字）；昼主题的强调文字用 `--hand` / `--accent-text` 深墨黄 `#5f5306`。`src/static/assets/site.css` 是站内唯一 CSS；精读页样式在 `src/templates/readers-shell/mast.css`，同名令牌值与站内对齐（`--card`、`--accent-soft`、`--ease` 等）。
 - **句对联动**：`[data-pair]` 容器内两侧 `[data-side="en"|"zh"]`；CSS `:has(:hover, :focus-visible)` 是主路径，`site.js` 给触摸/键盘加 `.is-peer` 后备。首页样张来自 `src/site.json` 的 `home_specimen`（真实句对）。
 - **动效**：首屏纯 CSS 入场（`hero-line-in` / `mark-sweep` / `moonwin-in` / `moon-breath`）与内页页头入场；滚动渐入由 head 内联 boot 加 `html.js-motion`（仅非 `prefers-reduced-motion` 且支持 IntersectionObserver；3 秒 `motionReady` 兜底），`site.js` 给 `[data-reveal]` 加 `.is-in`（`--i` 由父级 nth-child 设 0..5，`reveal-in .42s`）；无 JS / reduce 时无隐藏。跨页 View Transition 淡入淡出 + 主题圆形揭示；`pagereveal` 给首屏 `[data-reveal]` 补 `is-in` + `vt-snap`，快照不会空白。长正文段落不逐段 reveal。
-- **精读页**：`src/content/readers/<slug>/{data,media}` 是唯一源（从 bilingual-readers 同步），`tools/reader-build/` 是 46 篇共用的一份渲染器（模板 / style / app）；输出 `dist/readers/<slug>/index.html` + `media/`。共享 CSS/JS 在 `dist/assets/reader/`（reader.css、reader.js、site-mast.css/js、site-nav.css、site-a11y.js），各页用 `../../assets/reader/…` 引用——不再是 46 份内联拷贝。`reader_shell.inject()` 注入顶栏 / canonical / og / lang / a11y / analytics；`externalize_shell()` 把外壳的 style/script 块换成外链。改 `readers-shell/*` 或 `reader-build/src/*` 后只需重跑 build（无需“刷新 46 篇”）。`reader_descriptions.json` 存 46 条 meta description；`reader_notes.json` 在 build 时注入。
+- **精读页**：`src/content/readers/<slug>/{data,media}` 是唯一源（从 bilingual-readers 同步），`tools/reader-build/` 是 46 篇共用的一份渲染器（模板 / style / app）；输出 `dist/readers/<slug>/index.html` + `media/`。共享 CSS/JS 在 `dist/assets/reader/`（reader.css、reader.js、site-mast.css/js、site-nav.css、site-a11y.js），各页用 `../../assets/reader/…` 引用——不再是 46 份内联拷贝。`reader_shell.site_slots()` 提供顶栏、canonical、OG、a11y 与 analytics，构建器直接生成已带外链的站点 HTML。改 `readers-shell/*` 或 `reader-build/src/*` 后只需重跑 build（无需“刷新 46 篇”）。`reader_descriptions.json` 存 46 条 meta description；`reader_notes.json` 走可选模板插槽。
 - **旧文归档**：`src/content/posts/*.json` 可写 `"archived": true`。归档页仍按原 URL 生成，但带「早期存档」说明条 + `noindex, follow`，不出现相关推荐/上下篇，不进 notes 索引、首页、sitemap，也不计入首页 `{{notes}}`。
 - **404**：`build_404()` 把 CSS / JS / favicon 内联，页面任意深度可自包含打开；其余资源仍走正常引用。
 
 ## 命令
 
 ```bash
+python3 tools/check_reader_content.py # 对照独立章节清单及检查双语结构
 python3 tools/build.py          # 清空 dist 后全量生成
 python3 tools/build.py --check  # 只打印页面字符数，不写文件
 python3 tools/check.py          # 检查 dist/，失败 exit 1
@@ -138,7 +145,7 @@ python3 -m http.server -d dist 8000
 
 - 新手记：`tools/new_post.py` 写 `src/content/posts/<slug>.json`，自动 build + check。正文图片用 `{{ROOT}}img/...`，构建时按页面层级替换；不要写 `/img/...`。
 - 手记页两个可选块：`related`（相关文章 slug 列表，始终补足 3 篇：显式优先 → 标签重合度 → 日期；桌面渲染在左栏目录下的星座小球，≤1024px 移到文末）与 `files`（`{href,name,desc}`，文件放 `src/static/files/`，构建时算体积；正文以弹框预览纯文本、可复制，行内另有「下载」链接）。
-- 新精读：在 `bilingual-readers` 写数据 → `python3 tools/sync_readers.py --src ...`（复制 data + cloud/media 到 `src/content/readers/<slug>/`）→ 补 `readers_curated.json`（新 slug 的 category/blurb）与 `reader_descriptions.json`（meta description）→ `python3 tools/build.py`。**不再需要 import_readers / patch_reader_meta / patch_finding_unknowns / readers.json**；`sync_readers --check` 验差异为 0。
+- 新精读：先按原文核对章节，维护 `reader_chapters.json` 的有序预期章节；同步数据和媒体后，补 `readers_curated.json`、`reader_descriptions.json`，再跑内容校验、构建与链接检查。不要用本次同步结果反生成预期清单，否则不能发现同步时漏掉的章节。
 - 读后笔记：改 `src/content/reader_notes.json` → build；build 时把笔记注入 `dist/readers/<slug>/index.html`，**不需要重新导入精读**。四个列表（`understood` / `dig` / `apply` / `open`）可缺省或为空，但整条至少一项非空；slug 必须在 `readers_curated.json` 里，`updated` 为 `YYYY-MM-DD`。文件不存在时按「没有笔记」处理，不让 build 失败。
 - 词表：改 `src/content/terms.json`；`readers` 字段只填真在该精读里出现过的 slug（构建时 `load_terms()` 校验，不在 `src/content/readers/` 里就报错并指出两边的 slug），详情页据此渲染「在读过的文章里」。索引页的族筛选是 JS 渐进增强：无 JS 时筛选条隐藏、各族照常全部显示。
 - 外链：改 `src/content/links.json` → build。每条需 `slug` / `title` / `url` / `why`，`url` 为 http(s) 绝对地址，slug 唯一；`tags` 与 `added` 可选（`added` 为 `YYYY-MM-DD`），按 `added` 倒序、同日期保持文件顺序。文件缺失直接失败——外链是主内容，不是可选项。
@@ -146,7 +153,7 @@ python3 -m http.server -d dist 8000
   - 「本期」指**这一轮更新**，不是自然月或自然周：站点不定刊，新一轮精读进来就应重新点名，不按日期自动轮换。
   - 判据四条，按顺序看：①读完能改变做法——读者会回去重估手里的活，而非只多知道一件事；②咬住站点主线——优先补书架空位、能把既有篇目串起来的那类；③无前置知识也能读进去（长文自带入口，如具体故事或场景）；④时机——话题还新，且与站内既有篇目不重复。
   - 不按「最新」自动选，也不按阅读量（站点无统计、零外部请求）：自动排序会把编辑判断退化成时间排序，卡片随之失去信息量。
-- 同步预检：`sync_readers.py` 校验每篇 `data/meta.json` 必填字段与 `part-*.json` 存在；mirror 删除源里已没有的 data/media 文件。`readers_render.build_catalog()` 对 `readers_curated.json` 的 slug 顺序渲染（未在 curated 的源会 warning）。
+- 同步预检：只对传入源目录实际包含的 slug 做文件镜像，`--check` 报告新增、内容改变及目标独有文件且不修改；正式同步会清理这些 slug 内的目标独有文件，不会删除未传入的整篇。
 - 老文章：`tools/oneoff/import_legacy.py` 只对 Butterfly 时期原始页面有效，正常维护不要跑。
 - 旧文处理：不想要的手记不要删 JSON（会断 URL）——给它加 `"archived": true`，它就从主列表/首页/sitemap/相关推荐里消失，原 URL 仍可访问并显示「早期存档」说明。
 
@@ -162,7 +169,7 @@ python3 -m unittest discover -s tests -v
 
 ## 部署
 
-推 `main` 触发 `.github/workflows/pages.yml`：build → check → 单测 → 上传 `dist/` → 部署 Pages。Pages 发布源必须是 **GitHub Actions**；`dist/` 不入库。
+PR 和 main 都做内容校验、构建、链接检查与单测，只有 main 可以上传产物和部署 GitHub Pages。若要求在合并前强制通过，在仓库保护规则中把构建检查设为必需。
 
 ## 项目级信息的归属
 

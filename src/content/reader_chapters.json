@@ -1,0 +1,436 @@
+{
+  "version": 1,
+  "basis": "Reviewed published snapshot c7fef37765a593841017498ddca58bf84e211ee7. The 11 level-2 headings of rethinking-claude-code-best-practices were checked against the official article; other entries are snapshot coverage, not independent source or translation verification.",
+  "readers": {
+    "advanced-tool-use": [
+      ["part-0.json", "intro", 0, ""],
+      ["part-1.json", "tool-search", 2, "Tool Search Tool"],
+      ["part-2.json", "programmatic", 2, "Programmatic Tool Calling"],
+      ["part-3.json", "tool-use-examples", 2, "Tool Use Examples"],
+      ["part-4.json", "best-practices", 2, "Best practices"],
+      ["part-5.json", "getting-started", 2, "Getting started"]
+    ],
+    "agent-manager": [
+      ["part-01.json", "intro", 0, ""],
+      ["part-02.json", "check", 2, "Give it a way to check its work"],
+      ["part-03.json", "context", 2, "Set clear context"],
+      ["part-04.json", "compound", 2, "Make every correction compound"],
+      ["part-05.json", "enforce", 2, "Let it decide, and enforce only what can't bend"],
+      ["part-06.json", "plan", 2, "Plan before it builds"],
+      ["part-07.json", "steer", 2, "Steer early, reset fast"],
+      ["part-08.json", "judgment", 2, "Delegate the task, never the judgment"],
+      ["part-09.json", "design", 2, "Design the run that doesn't need you"],
+      ["part-10.json", "scale", 2, "Scale verification, not attention"],
+      ["part-11.json", "notbuild", 2, "Decide what not to build"],
+      ["part-12.json", "breaks", 2, "Where the analogy breaks"],
+      ["part-13.json", "title", 2, "You don't need the title"]
+    ],
+    "agent-memory": [
+      ["part-00.json", "intro", 0, ""],
+      ["part-01.json", "memory-notes", 2, "Memory notes"],
+      ["part-02.json", "prediction", 2, "Memory can be a prediction about what the future will need"],
+      ["part-03.json", "salience", 2, "Claude has learned to judge salience"],
+      ["part-04.json", "steering", 2, "Steering Claude to write memory"],
+      ["part-05.json", "correct", 2, "Dreaming can correct memory"],
+      ["part-06.json", "representations", 2, "Dreaming can build new memory representations"],
+      ["part-07.json", "promote", 2, "Dreaming can promote notes up the memory hierarchy"],
+      ["part-08.json", "focus", 2, "Dreaming can focus memory on a specific goal"],
+      ["part-09.json", "gaps", 2, "Dreaming can fill in gaps a session leaves behind"],
+      ["part-10.json", "outlook", 2, "Thinking backward, looking forward"]
+    ],
+    "always-on-agents": [
+      ["part-0.json", "intro", 0, ""],
+      ["part-1.json", "the-cycle-behind-the-always-on-agent", 2, "The cycle behind the always-on agent"],
+      ["part-2.json", "the-core-primitives", 2, "The core primitives"],
+      ["part-3.json", "how-everything-fits-together", 2, "How everything fits together"],
+      ["part-4.json", "acknowledgements", 2, "Acknowledgements"]
+    ],
+    "ambition-agent-bottleneck": [
+      ["part-01.json", "intro", 0, ""],
+      ["part-02.json", "engine", 2, "The engine and the motor"],
+      ["part-03.json", "limit", 2, "You're usually the limiting factor"],
+      ["part-04.json", "slop", 2, "Slop also scales"],
+      ["part-05.json", "ladder", 2, "The ladder: 2x, 5x, 10x, 100x"],
+      ["part-06.json", "why", 2, "Why not tomorrow?"],
+      ["part-07.json", "backlog", 2, "Product ambition 1: Clear out your agreed-upon backlog"],
+      ["part-08.json", "experiment", 2, "Product ambition 2: Experiment 20 times, don't argue once"],
+      ["part-09.json", "unknown", 2, "Product ambition 3: Build what you don't know"],
+      ["part-10.json", "next", 2, "Product ambition 4: The next product, the next business"],
+      ["part-11.json", "stops", 2, "What actually stops you at 10x and 100x"],
+      ["part-12.json", "earning", 2, "Earning each zero"],
+      ["part-13.json", "impossible", 2, "Keep an impossible list"],
+      ["part-14.json", "move", 2, "Move the machines"]
+    ],
+    "anthropic-safety-evals": [
+      ["part-1.json", "intro", 0, ""],
+      ["part-2.json", "safety-first", 2, "Safety first"],
+      ["part-3.json", "design", 2, "Design"],
+      ["part-4.json", "run", 2, "Run"],
+      ["part-5.json", "report", 2, "Report"],
+      ["part-6.json", "where-to-start", 2, "Where to start"]
+    ],
+    "anthropic-scm": [
+      ["part-1.json", "intro", 0, ""],
+      ["part-2.json", "monorepo", 2, "Growing our monorepo"],
+      ["part-3.json", "principles", 2, "Principles for agent-scale source control"],
+      ["part-4.json", "how", 2, "How Scion works"],
+      ["part-5.json", "lessons", 2, "What we learned building Scion"],
+      ["part-6.json", "ecosystem", 2, "Contributing to the wider ecosystem"]
+    ],
+    "building-c-compiler": [
+      ["part-1.json", "intro", 0, ""],
+      ["part-2.json", "enabling-long-running-claudes", 2, "Enabling long-running Claudes"],
+      ["part-3.json", "running-claude-in-parallel", 2, "Running Claude in parallel"],
+      ["part-4.json", "lessons-from-programming-with-claude-agent-teams", 2, "Lessons from programming with Claude agent teams"],
+      ["part-5.json", "stress-testing-the-limits-of-agent-teams", 2, "Stress testing the limits of agent teams"],
+      ["part-6.json", "looking-forward", 2, "Looking forward"],
+      ["part-7.json", "acknowledgments", 2, "Acknowledgments"]
+    ],
+    "building-effective-agents": [
+      ["part-0.json", "intro", 0, ""],
+      ["part-1.json", "what-are-agents", 2, "What are agents?"],
+      ["part-2.json", "when-to-use-agents", 2, "When (and when not) to use agents"],
+      ["part-3.json", "frameworks", 2, "When and how to use frameworks"],
+      ["part-4.json", "building-blocks", 2, "Building blocks, workflows, and agents"],
+      ["part-5.json", "combining", 2, "Combining and customizing these patterns"],
+      ["part-6.json", "summary", 2, "Summary"],
+      ["part-7.json", "appendix-1", 2, "Appendix 1: Agents in practice"],
+      ["part-8.json", "appendix-2", 2, "Appendix 2: Prompt engineering your tools"]
+    ],
+    "chaos-loop-docs": [
+      ["part-0.json", "intro", 0, ""],
+      ["part-1.json", "loop", 2, "The chaos loop"],
+      ["part-2.json", "legible", 2, "Making the service legible to Claude"],
+      ["part-3.json", "launch", 2, "Launch week"],
+      ["part-4.json", "why", 2, "Why this works now"],
+      ["part-5.json", "cost", 2, "What it cost"],
+      ["part-6.json", "try", 2, "Trying this out"]
+    ],
+    "claude-code-auto-mode": [
+      ["part-01.json", "intro", 0, ""],
+      ["part-02.json", "how", 2, "How it works"],
+      ["part-03.json", "threat", 2, "Threat model"],
+      ["part-04.json", "permission", 2, "How permission decisions work"],
+      ["part-05.json", "criteria", 2, "The classifier decision criteria"],
+      ["part-06.json", "results", 2, "Results"],
+      ["part-07.json", "design", 2, "Design decisions"],
+      ["part-08.json", "next", 2, "What's next"]
+    ],
+    "claude-code-review": [
+      ["part-01.json", "intro", 0, ""],
+      ["part-02.json", "rethink", 2, "Rethinking the goal of code review"],
+      ["part-03.json", "time", 2, "Human time and attention"],
+      ["part-04.json", "journey", 2, "What's the journey of a change?"],
+      ["part-05.json", "layers2", 0, ""],
+      ["part-06.json", "layers3", 0, ""],
+      ["part-07.json", "reviewer", 2, "How we make the reviewer better"],
+      ["part-08.json", "humans", 2, "Humans in the loop"],
+      ["part-09.json", "context", 2, "Team context"],
+      ["part-10.json", "own", 2, "\"You land it, you own it\""],
+      ["part-11.json", "course", 2, "Changing course"],
+      ["part-12.json", "implement", 2, "How to implement"],
+      ["part-13.json", "implement2", 0, ""],
+      ["part-14.json", "headed", 2, "Where this is headed"]
+    ],
+    "claude-code-sandboxing": [
+      ["part-1.json", "intro", 0, "Introduction"],
+      ["part-2.json", "permission", 2, "Keeping users secure on Claude Code"],
+      ["part-3.json", "sandboxing", 2, "Sandboxing: a safer and more autonomous approach"],
+      ["part-4.json", "getting-started", 2, "Getting started"]
+    ],
+    "claude-sdlc-sec": [
+      ["part-1.json", "intro", 0, ""],
+      ["part-2.json", "evolving", 2, "The evolving software development lifecycle"],
+      ["part-3.json", "plan", 2, "Plan"],
+      ["part-4.json", "code", 2, "Code"],
+      ["part-5.json", "test", 2, "Test (CI)"],
+      ["part-6.json", "deploy", 2, "Deploy (CD)"],
+      ["part-7.json", "monitor", 2, "Monitor"],
+      ["part-8.json", "governance", 2, "Governance"],
+      ["part-9.json", "outlook", 2, "Keeping an AI SDLC secure as models evolve"]
+    ],
+    "claude-subagent-loop": [
+      ["part-1.json", "intro", 0, ""],
+      ["part-2.json", "failures", 2, "Agent building failure modes for large organizations"],
+      ["part-3.json", "progressive", 2, "Using an agent loop with progressive disclosure"],
+      ["part-4.json", "fold", 2, "How to fold subagents into the main agent loop"],
+      ["part-5.json", "teams", 2, "How several teams can contribute to a single agent"],
+      ["part-6.json", "tools", 2, "Tools to accelerate this work"]
+    ],
+    "claude-verification": [
+      ["part-0.json", "intro", 0, ""],
+      ["part-1.json", "tests", 2, "Not all tests are created equal: 3 tests worth investing in"],
+      ["part-2.json", "team", 2, "How the Claude Code team thinks about verification"],
+      ["part-3.json", "outcome", 2, "Good tests, good results"]
+    ],
+    "code-execution-with-mcp": [
+      ["part-1.json", "intro", 0, "Introduction"],
+      ["part-2.json", "token-cost", 2, "Excessive token consumption from tools makes agents less efficient"],
+      ["part-3.json", "code-execution", 2, "Code execution with MCP improves context efficiency"],
+      ["part-4.json", "benefits", 2, "Benefits of code execution with MCP"],
+      ["part-5.json", "summary", 2, "Summary"]
+    ],
+    "confidential-inference-trusted-vms": [
+      ["part-00.json", "intro", 0, ""],
+      ["part-01.json", "inference-service", 2, "Inference service"],
+      ["part-02.json", "trusted-environment", 2, "Trusted environment"],
+      ["part-03.json", "future-directions", 2, "Future directions"],
+      ["part-04.json", "conclusions", 2, "Conclusions"]
+    ],
+    "contextual-retrieval": [
+      ["part-01.json", "intro", 0, ""],
+      ["part-02.json", "primer", 2, "A primer on RAG: scaling to larger knowledge bases"],
+      ["part-03.json", "contextual", 2, "Introducing Contextual Retrieval"],
+      ["part-04.json", "reranking", 2, "Further boosting performance with Reranking"],
+      ["part-05.json", "conclusion", 2, "Conclusion"],
+      ["part-06.json", "appendix", 2, "Appendix I"]
+    ],
+    "demystifying-evals-for-ai-agents": [
+      ["part-1.json", "intro", 2, "Introduction"],
+      ["part-2.json", "structure", 2, "The structure of an evaluation"],
+      ["part-3.json", "why", 2, "Why build evaluations?"],
+      ["part-4.json", "evaluate", 2, "How to evaluate AI agents"],
+      ["part-5.json", "roadmap", 2, "Going from zero to one: a roadmap to great evals for agents"],
+      ["part-6.json", "holistic", 2, "How evals fit with other methods for a holistic understanding of agents"],
+      ["part-7.json", "conclusion", 2, "Conclusion"],
+      ["part-8.json", "appendix", 2, "Appendix: Eval frameworks"]
+    ],
+    "dynamic-workflows": [
+      ["part-0.json", "intro", 0, ""],
+      ["part-1.json", "prompts", 2, "Example prompts"],
+      ["part-2.json", "how", 2, "How dynamic workflows work"],
+      ["part-3.json", "why", 2, "Why dynamic workflows"],
+      ["part-4.json", "static", 2, "Dynamic vs static workflows"],
+      ["part-5.json", "patterns", 2, "Helpful patterns when using dynamic workflows"],
+      ["part-6.json", "cases", 2, "Use cases"],
+      ["part-7.json", "limit", 2, "When not to use dynamic workflows"],
+      ["part-8.json", "tips", 2, "Tips for building dynamic workflows"],
+      ["part-9.json", "discovery", 2, "A new starting point for discovery"]
+    ],
+    "effective-context-engineering-for-ai-agents": [
+      ["part-00.json", "intro", 0, ""],
+      ["part-01.json", "context-engineering-vs-prompt-engineering", 2, "Context engineering vs. prompt engineering"],
+      ["part-02.json", "why-context-engineering-matters", 2, "Why context engineering is important to building capable agents"],
+      ["part-03.json", "anatomy", 2, "The anatomy of effective context"],
+      ["part-04.json", "retrieval", 2, "Context retrieval and agentic search"],
+      ["part-05.json", "conclusion", 2, "Conclusion"]
+    ],
+    "effective-harnesses-for-long-running-agents": [
+      ["part-00.json", "intro", 0, ""],
+      ["part-01.json", "problem", 2, "The long-running agent problem"],
+      ["part-02.json", "environment", 2, "Environment management"],
+      ["part-03.json", "speed", 2, "Getting up to speed"],
+      ["part-04.json", "future", 2, "Future work"],
+      ["part-05.json", "acknowledgments", 2, "Acknowledgments"]
+    ],
+    "equipping-agents-for-the-real-world-with-agent-skills": [
+      ["part-0.json", "intro", 0, ""],
+      ["part-1.json", "anatomy", 2, "The anatomy of a skill"],
+      ["part-2.json", "developing", 2, "Developing and evaluating skills"],
+      ["part-3.json", "future", 2, "The future of Skills"]
+    ],
+    "fable-multi-agent": [
+      ["part-01.json", "intro", 0, ""],
+      ["part-02.json", "problem", 2, "Problem"],
+      ["part-03.json", "harness", 2, "Harness"],
+      ["part-04.json", "safety", 2, "Safety"],
+      ["part-05.json", "results", 2, "Results"],
+      ["part-06.json", "conclusions", 2, "Conclusions"]
+    ],
+    "finding-unknowns": [
+      ["part-01.json", "intro", 0, ""],
+      ["part-02.json", "unknowns", 2, "Knowing your unknowns"],
+      ["part-03.json", "balance", 2, "Help Claude help you"],
+      ["part-04.json", "pre", 2, "Pre-implementation"],
+      ["part-05.json", "during", 2, "During implementation"],
+      ["part-06.json", "post", 2, "Post implementation"]
+    ],
+    "good-writing-agent": [
+      ["part-0.json", "intro", 0, ""],
+      ["part-1.json", "useful", 2, "Useful"],
+      ["part-2.json", "clear", 2, "Clear"],
+      ["part-3.json", "yours", 2, "Yours"],
+      ["part-4.json", "making-it", 2, "Making it"],
+      ["part-5.json", "getting-it-on-the-page", 2, "Getting it on the page"]
+    ],
+    "grok-bot-automation": [
+      ["part-01.json", "intro", 0, ""],
+      ["part-02.json", "thinking", 2, "A way of thinking"],
+      ["part-03.json", "everyone", 2, "Grok Bot is automation for everyone"],
+      ["part-04.json", "goal", 2, "Start with the goal"],
+      ["part-05.json", "process", 2, "The process"],
+      ["part-06.json", "teach", 2, "Teach your bot how you think"],
+      ["part-07.json", "improve", 2, "Let your bots improve themselves"],
+      ["part-08.json", "auto", 2, "Making bots do work automatically"],
+      ["part-09.json", "eggbot", 2, "Install Dr Eggbot"]
+    ],
+    "harness-reader": [
+      ["part-0.json", "intro", 0, ""],
+      ["part-1.json", "naive", 2, "Why naive implementations fall short"],
+      ["part-2.json", "frontend", 2, "Frontend design: making subjective quality gradable"],
+      ["part-3.json", "scaling", 2, "Scaling to full-stack coding"],
+      ["part-4.json", "scaling-b", 0, ""],
+      ["part-5.json", "next", 2, "What comes next"],
+      ["part-6.json", "appendix", 2, "Appendix"]
+    ],
+    "how-we-contain-claude": [
+      ["part-1.json", "intro", 0, ""],
+      ["part-2.json", "risks", 2, "Three types of risk, three components of defense"],
+      ["part-3.json", "patterns", 2, "Patterns for containing agents"],
+      ["part-4.json", "trust", 2, "Trusting what the agent reads"],
+      ["part-5.json", "ahead", 2, "Looking ahead"],
+      ["part-6.json", "summary", 2, "Summary"]
+    ],
+    "infrastructure-noise": [
+      ["part-0.json", "intro", 0, ""],
+      ["part-1.json", "how-we-got-here", 2, "How we got here"],
+      ["part-2.json", "how-this-affects-measurement", 2, "How this affects measurement"],
+      ["part-3.json", "other-sources-of-variance", 2, "Other sources of variance"],
+      ["part-4.json", "what-we-recommend", 2, "What we recommend"],
+      ["part-5.json", "why-we-care", 2, "Why we care"]
+    ],
+    "introducing-claude-ship": [
+      ["part-01.json", "intro", 0, ""],
+      ["part-02.json", "how-it-works", 2, "How Claude Ship works: review, fix, and approve"],
+      ["part-03.json", "two-ways", 2, "Two ways to get started"],
+      ["part-04.json", "team", 2, "How the Claude Code team ships"],
+      ["part-05.json", "customers", 2, "What customers are saying"],
+      ["part-06.json", "availability", 2, "Availability"],
+      ["part-07.json", "get-started", 2, "Get started"]
+    ],
+    "loop-engineering": [
+      ["part-0.json", "intro", 0, ""],
+      ["part-1.json", "loop-1-the-agent", 2, "Loop 1: The Agent"],
+      ["part-2.json", "level-2-verification-loo", 2, "Level 2: Verification loop"],
+      ["part-3.json", "level-3-event-driven-loo", 2, "Level 3: Event driven loop"],
+      ["part-4.json", "level-4-hill-climbing-lo", 2, "Level 4: Hill climbing loop"],
+      ["part-5.json", "human-oversight-and-expe", 2, "Human oversight and expertise"],
+      ["part-6.json", "putting-it-all-together", 2, "Putting it all together"],
+      ["part-7.json", "acknowledgements", 2, "Acknowledgements"],
+      ["part-8.json", "reference", 2, "Reference"]
+    ],
+    "loops-graphs": [
+      ["part-0.json", "intro", 0, ""],
+      ["part-1.json", "a-loop-is-a-check-that-can-fail", 2, "A loop is a check that can fail"],
+      ["part-2.json", "the-ceiling-nobody-warns-you-about", 2, "The ceiling nobody warns you about"],
+      ["part-3.json", "the-graph-is-the-layer-above", 2, "The graph is the layer above"],
+      ["part-4.json", "four-kinds-of-node-and-one-of-them-is-no", 2, "Four kinds of node, and one of them is not a model"],
+      ["part-5.json", "where-the-loop-actually-lives", 2, "Where the loop actually lives"],
+      ["part-6.json", "the-two-return-paths-and-the-one-everyon", 2, "The two return paths, and the one everyone skips"],
+      ["part-7.json", "return-the-unit-not-the-batch", 2, "Return the unit, not the batch"],
+      ["part-8.json", "open-the-gate-on-blast-radius-not-on-con", 2, "Open the gate on blast radius, not on confidence"],
+      ["part-9.json", "where-to-start-on-your-own-work", 2, "Where to start on your own work"]
+    ],
+    "managed-agents": [
+      ["part-1.json", "intro", 0, ""],
+      ["part-2.json", "don-t-adopt-a-pet", 2, "Don’t adopt a pet"],
+      ["part-3.json", "decouple-the-brain-from-the-hands", 2, "Decouple the brain from the hands"],
+      ["part-4.json", "the-session-is-not-claude-s-context-window", 2, "The session is not Claude’s context window"],
+      ["part-5.json", "many-brains-many-hands", 2, "Many brains, many hands"],
+      ["part-6.json", "conclusion", 2, "Conclusion"]
+    ],
+    "migrating-api-to-rust": [
+      ["part-0.json", "intro", 0, ""],
+      ["part-1.json", "why-migrate", 2, "Why migrate?"],
+      ["part-2.json", "how-we-verified", 2, "How we verified the migration"],
+      ["part-3.json", "verification-loops", 2, "Verification loops"],
+      ["part-4.json", "looking-ahead", 2, "Looking ahead"]
+    ],
+    "multi-agent-research-system": [
+      ["part-00.json", "intro", 0, ""],
+      ["part-01.json", "benefits", 2, "Benefits of a multi-agent system"],
+      ["part-02.json", "architecture", 2, "Architecture overview for Research"],
+      ["part-03.json", "prompt-engineering", 2, "Prompt engineering and evaluations for research agents"],
+      ["part-04.json", "evaluation", 2, "Effective evaluation of agents"],
+      ["part-05.json", "reliability", 2, "Production reliability and engineering challenges"],
+      ["part-06.json", "conclusion", 2, "Conclusion"],
+      ["part-07.json", "appendix", 2, "Appendix"]
+    ],
+    "prompt-caching": [
+      ["part-0.json", "intro", 0, ""],
+      ["part-1.json", "layout", 2, "Lay out your prompt for caching"],
+      ["part-2.json", "messages", 2, "Use messages for updates"],
+      ["part-3.json", "models", 2, "Don't change models mid-session"],
+      ["part-4.json", "tools", 2, "Never add or remove tools mid-session"],
+      ["part-5.json", "compact", 2, "Compacting without breaking the cache"],
+      ["part-6.json", "lessons", 2, "Lessons learned"]
+    ],
+    "rethinking-claude-code-best-practices": [
+      ["part-00.json", "intro", 0, ""],
+      ["part-01.json", "steer", 2, "REMOVE UNNECESSARY INSTRUCTIONS"],
+      ["part-02.json", "approve", 2, "LET AUTO MODE APPROVE COMMANDS"],
+      ["part-03.json", "deny", 2, "SET DENY RULES FOR WHAT YOU CAN'T UNDO"],
+      ["part-04.json", "sandbox", 2, "RUN COMMANDS IN A SANDBOX"],
+      ["part-05.json", "cloud", 2, "RUN LONG SESSIONS IN THE CLOUD"],
+      ["part-06.json", "check", 2, "ADD CHECKS CLAUDE HAS TO PASS"],
+      ["part-07.json", "hook", 2, "RUN YOUR CHECKS IN A HOOK"],
+      ["part-08.json", "ci", 2, "RUN THE SAME CI ON EVERY PR"],
+      ["part-09.json", "review", 2, "LET CLAUDE REVIEW EVERY PR FIRST"],
+      ["part-10.json", "orchestrate", 2, "LET ONE SESSION START THE OTHERS"],
+      ["part-11.json", "bigger-task", 2, "GIVE CLAUDE A BIGGER TASK"]
+    ],
+    "robotics-engineer-6mo": [
+      ["part-01.json", "intro", 0, ""],
+      ["part-02.json", "why", 2, "Why robotics and not AI engineering"],
+      ["part-03.json", "role", 2, "What a robotics engineer actually does"],
+      ["part-04.json", "m1", 2, "Month 1: Electronics, the bench, and the tools you build everything with"],
+      ["part-05.json", "m2", 2, "Month 2: Microcontrollers, motors and sensors, and your first moving robot"],
+      ["part-06.json", "m3", 2, "Month 3: Mechanical design, CAD and manufacturing your own parts"],
+      ["part-07.json", "m4", 2, "Month 4: ROS 2, simulation, and building robots the way companies do"],
+      ["part-08.json", "m5", 2, "Month 5: The maths that makes robots actually work"],
+      ["part-09.json", "m6", 2, "Month 6: Robot learning, specialisation, and becoming hireable"],
+      ["part-10.json", "end", 2, "CONCLUSION"]
+    ],
+    "seeing-like-an-agent": [
+      ["part-0.json", "intro", 0, ""],
+      ["part-1.json", "elicit", 2, "Improving elicitation with the AskUserQuestion tool"],
+      ["part-2.json", "search", 2, "Designing a search interface"],
+      ["part-3.json", "guide", 2, "Progressive disclosure: the Claude Code Guide agent"]
+    ],
+    "shipping-with-claude-code": [
+      ["part-01.json", "intro", 0, ""],
+      ["part-02.json", "ship", 2, "THE POST-PR PROCESS"],
+      ["part-03.json", "ownprs", 2, "ON YOUR OWN PRS"],
+      ["part-04.json", "repo", 2, "IN YOUR REPO"],
+      ["part-05.json", "team", 2, "ACROSS YOUR TEAM'S PRS"],
+      ["part-06.json", "week", 2, "THINGS TO TRY THIS WEEK"]
+    ],
+    "skills-over-mcp": [
+      ["part-0.json", "intro", 0, ""],
+      ["part-1.json", "skills", 2, "Ship expertise alongside tools with Skills over MCP"],
+      ["part-2.json", "tasks", 2, "MCP servers can now take on long-running, interactive work with Claude"],
+      ["part-3.json", "support", 2, "Add support to your plugins today"],
+      ["part-4.json", "foundations", 2, "Built on stronger foundations for connecting agents in production"],
+      ["part-5.json", "thanks", 2, "Thank you to the MCP community"]
+    ],
+    "super-agent-design": [
+      ["part-0.json", "preface", 0, ""],
+      ["part-1.json", "super-agent", 2, "1. Super-agent"],
+      ["part-2.json", "layers", 2, "2. Two-Level Architecture"],
+      ["part-3.json", "triggers", 2, "3. Event-Driven Triggers"],
+      ["part-4.json", "duplex", 2, "4. Full-Duplex Multi-Channel Interaction"],
+      ["part-5.json", "separation", 2, "5. Separating Compute, State and Environments"],
+      ["part-6.json", "watchdog", 2, "6. Watchdog"],
+      ["part-7.json", "experiments", 2, "7. Preliminary Experiments"],
+      ["part-8.json", "open", 2, "8. Open Problems"],
+      ["part-9.json", "conclusion", 2, "9. Conclusion"]
+    ],
+    "wiki-layer": [
+      ["part-01.json", "intro", 0, ""],
+      ["part-02.json", "structure", 2, "The Structure of the Wiki Layer"],
+      ["part-03.json", "steps", 2, "Step-by-Step Guide to Building a Wiki Layer"],
+      ["part-04.json", "why", 2, "Why a Wiki Layer Is Better Than the Traditional Approach"],
+      ["part-05.json", "when", 2, "When You Should Start Using a Wiki Layer"],
+      ["part-06.json", "adapt", 2, "Adapting the System to Your Own Needs"],
+      ["part-07.json", "final", 2, "Final Thoughts"]
+    ],
+    "writing-tools-for-agents": [
+      ["part-1.json", "intro", 0, ""],
+      ["part-2.json", "what-is-a-tool", 2, "What is a tool?"],
+      ["part-3.json", "how-to-write-tools", 2, "How to write tools"],
+      ["part-4.json", "principles", 2, "Principles for writing effective tools"],
+      ["part-5.json", "looking-ahead", 2, "Looking ahead"],
+      ["part-6.json", "acknowledgments", 2, "Acknowledgments"]
+    ]
+  }
+}
