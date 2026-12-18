@@ -1032,6 +1032,7 @@ a.lnk::after{opacity:.72}
 
   function placeCard(el) {
     card.classList.add("show");
+    card.setAttribute("aria-hidden", "false");
     var r = el.getBoundingClientRect();
     var cw = card.offsetWidth, ch = card.offsetHeight;
     var sx = window.pageXOffset || 0, sy = window.pageYOffset || 0;
@@ -1049,6 +1050,7 @@ a.lnk::after{opacity:.72}
     clearTimeout(cardTimer);
     if (!card) return;
     if (card.classList.contains("show")) card.classList.remove("show");
+    card.setAttribute("aria-hidden", "true");
   }
   function showCard(el) {
     clearTimeout(cardTimer);
@@ -1091,11 +1093,13 @@ a.lnk::after{opacity:.72}
     }
     var media = $(".fig-media", fig);
     if (media) {
+      var zoom = $('[data-act="zoom"]', media);
       media.addEventListener("click", function (ev) {
-        if (ev.target.closest("a,button")) return;
+        if (ev.target.closest("a,button") && !ev.target.closest('[data-act="zoom"]')) return;
         var img = $("img:not([hidden])", media);
         if (!img) return;
         openLB(img.getAttribute("src"), cap);
+        if (zoom) $("#lbClose").focus();
       });
     }
   });
