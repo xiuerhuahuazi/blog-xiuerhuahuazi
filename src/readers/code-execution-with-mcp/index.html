@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>用代码调用 MCP：别让大批工具结果挤满上下文｜Code execution with MCP: Building more efficient agents</title>
-<meta name="description" content="用代码调用 MCP：别让大批工具结果挤满上下文｜Code execution with MCP: Building more efficient agents：英文短引 + 中文导读，附术语卡、图片解读与延伸阅读地图。">
+<meta name="description" content="用代码调用 MCP：别让大批工具结果挤满上下文｜Code execution with MCP: Building more efficient agents：英文短引 + 中文导读，附术语卡、原创图解与延伸阅读地图。">
 <style>/* ============================================================
    双语对照阅读器 · 样式
    设计原则：正文永远是主角；所有"补充层"只在需要时出现
@@ -520,6 +520,22 @@ fig.has-video .fig-bar{opacity:1;top:auto;bottom:10px}
 .cap-video a{color:var(--accent);text-decoration:none;border-bottom:1px dotted #eccdb8}
 .cap-video a:hover{border-bottom-color:var(--accent)}
 
+
+/* Original, clearly separated reading notes. */
+.reader-practice {margin:16px 0 28px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.reader-practice p {margin:0;background:var(--paper-2);border:1px solid var(--rule);padding:14px 16px;border-radius:10px;color:var(--ink-2);font-size:14px;line-height:1.85}
+.reader-practice b {display:block;font-size:12px;color:var(--accent);margin-bottom:4px}
+.source-section {grid-column:1/-1;justify-self:start;color:var(--accent);font-size:13px;padding:4px 2px;text-underline-offset:3px}
+@media(max-width:700px){.reader-practice{grid-template-columns:1fr}}
+body[data-mode="en"] .reader-practice p {display:none}
+
+.section-alias{display:block;height:0;scroll-margin-top:92px}
+body[data-mode="en"] .h-zh,body[data-mode="en"] .h1-zh,body[data-mode="en"] .gist,
+body[data-mode="en"] .cap-zh,body[data-mode="en"] .overview,
+body[data-mode="en"] .appendix,body[data-mode="en"] .howto,body[data-mode="en"] .reader-practice p{display:block}
+.quote-label{display:block;color:var(--accent);font:650 11px/1.3 var(--sans);margin:0 0 .4em}
+.case-steps{margin:.45em 0;padding-inline-start:1.5em}
+.case-steps li{margin:.4em 0}
 </style>
 <script id="site-theme-boot">(function(){var d='dark';try{if(localStorage.getItem('site-theme')==='light'){d='light'}}catch(e){}var h=document.documentElement;h.setAttribute('data-theme',d);try{var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.setAttribute('name','theme-color');document.head.appendChild(m)}m.setAttribute('content',d==='light'?'#eef0f4':'#20222e')}catch(e){}})();</script>
 <style id="site-mast-style">
@@ -845,11 +861,11 @@ a.lnk::after{opacity:.72}
 <header class="topbar">
   <div class="topbar-in">
     <!-- site-nav --><a class="brand blogback" href="../" title="返回双语书架" aria-label="返回双语书架"><span aria-hidden="true">←</span><span class="bb-full">双语书架</span><span class="bb-short">书架</span></a>
-    <a class="brand" href="#top">EN <b>/</b> 中 · 双语短引精读</a>
+    <a class="brand" href="#top">EN <b>/</b> 中 · 逐节导读</a>
     <div class="ctrls">
-      <div class="seg" id="modeSeg" role="group" aria-label="显示模式">
+      <div class="seg" id="modeSeg" role="group" aria-label="短引显示模式">
         <button data-mode="both" class="on">双语</button>
-        <button data-mode="en">EN</button>
+        <button data-mode="en" aria-label="仅切换引文为英文">EN</button>
         <button data-mode="zh">中</button>
       </div>
       <div class="seg" id="fontSeg" role="group" aria-label="字号">
@@ -862,28 +878,35 @@ a.lnk::after{opacity:.72}
 </header>
 
 <main id="top">
-<section class="hero"><p class="kicker">Adam Jones、Conor Kelly · Anthropic · 2025-11-04</p><h1 class="h1-wrap"><span class="h1-en" lang="en">Code execution with MCP: Building more efficient agents</span><span class="h1-zh">用代码调用 MCP：别让大批工具结果挤满上下文</span></h1><div class="hero-meta"><span>英文短引 14 词</span><span>双语短引 <i>3</i> 处</span><span>预计 4 分钟</span><span><a href="https://www.anthropic.com/research/code-execution-with-mcp" target="_blank" rel="noopener" class="lnk">原文地址</a></span></div></section><section class="overview" id="overview"><h2>一分钟导读</h2><p class="ov-sub">译者所加，不是原文的一部分 —— 读完这 3 条，再看原文会快很多。</p><ul class="ov-list"><li><b>阅读说明：</b> 这是短引英中对照与独立导读，不是全文翻译。</li><li>工具多不一定慢，关键在于是否让每个工具的定义和每一步中间结果都进上下文。</li><li>把循环、筛选和汇总放进受限执行环境，同时保留必要的核对证据。</li></ul><div class="compare"><div class="cmp"><h3>读之前先问</h3><ol><li>定义按需读</li></ol></div><div class="cmp win"><h3>读完试着做</h3><ol><li>算成本，也算运行边界</li></ol></div></div><p class="ov-foot">先读核心区别，再挑一个能自己验的例子。需要完整上下文时，请读官方原文。</p></section><div class="colheads"><span>English excerpt</span><span>短引译文</span></div>
+<section class="hero"><p class="kicker">Adam Jones、Conor Kelly · Anthropic · 2025-11-04</p><h1 class="h1-wrap"><span class="h1-en" lang="en">Code execution with MCP: Building more efficient agents</span><span class="h1-zh">用代码调用 MCP：别让大批工具结果挤满上下文</span></h1><div class="hero-meta"><span>英文短引 2 词</span><span>双语短引 <i>1</i> 处</span><span>预计 7 分钟</span><span><a href="https://www.anthropic.com/research/code-execution-with-mcp" target="_blank" rel="noopener" class="lnk">原文地址</a></span></div></section><section class="overview" id="overview"><h2>先看阅读地图，再回原文</h2><p class="ov-sub">译者所加，不是原文的一部分 —— 读完这 3 条，再看原文会快很多。</p><ul class="ov-list"><li><b>阅读说明：</b> 按原文章节顺序组织的深度导读，仅展示少量英中短引，不是全文译本。</li><li>工具多不一定慢，关键在于是否让每个工具的定义和每一步中间结果都进上下文。</li><li>把循环、筛选和汇总放进受限执行环境，同时保留必要的核对证据。</li></ul><div class="compare"><div class="cmp"><h3>读前的问题</h3><ol><li>上下文有两笔账：目录和返回</li></ol></div><div class="cmp win"><h3>读后要能判断</h3><ol><li>是否引入执行层，要看净收益</li></ol></div></div><p class="ov-foot">原文要点、本站例子与验收建议各自标明；要核对作者原话或完整素材，跟随本节末尾的原文入口。</p></section>
 <div id="reader">
-<section class="sec" id="s-chapter-1">
-<div class="sec-head"><span class="sec-num">01</span><h2><span class="h-en">Discover tools on demand</span><span class="h-zh">定义按需读</span></h2></div><div class="gist"><span class="gist-label">本节要点</span><p>作者用可探索的接口目录演示按需读取工具定义，而不是把整个工具清单预先塞给模型。</p></div>
+<section class="sec" id="s-excessive-token-consumption-from-tools-makes-agents-less-efficient">
+<span class="section-alias" id="s-chapter-1"></span><div class="sec-head"><span class="sec-num">01</span><h2><span class="h-en">Separate startup cost from result cost</span><span class="h-zh">上下文有两笔账：目录和返回</span></h2></div><div class="gist"><span class="gist-label">原文关键点</span><p>第一笔是工具定义，第二笔是被传回模型的中间产物；只减其中一项，另一项仍能拖慢任务。</p></div>
 <div class="reader-body">
-<div class="row" data-rid="chapter-1-b0"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="chapter-1-b0-0">Tool definitions overload the <span class='term' data-term='context-window'>context window</span></span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="chapter-1-b0-0">工具定义会使<span class='term' data-term='context-window'>上下文窗口</span>负荷过重<sup class='tn' data-note='N1'>1</sup></span></p></div></div>
-</div>
+
+</div><div class="reader-practice"><p><b>怎么用（本站示例）</b><span>假设助手每天只看三类发货报表，却挂着 60 个工具。小批次表很短时，主要浪费在入口；实际要汇总 200 张表时，表格明细才是主要负担。两个问题不能都靠「少挂一个连接器」解决。</span></p><p><b>怎么验（本站建议）</b><span>在相同请求上记下开始前的输入，以及每一轮新增的结果量；分别看首轮负担和长流程膨胀，而不要只看总 token。</span></p><a class="source-section" href="https://www.anthropic.com/research/code-execution-with-mcp#excessive-token-consumption-from-tools-makes-agents-less-efficient" target="_blank" rel="noopener">读原文章节 ↗</a></div>
 </section>
-<section class="sec" id="s-chapter-2">
-<div class="sec-head"><span class="sec-num">02</span><h2><span class="h-en">Keep bulk processing off the prompt</span><span class="h-zh">先处理数据，再回传结果</span></h2></div><div class="gist"><span class="gist-label">本节要点</span><p>作者让代码处理大量表格行，只把筛选结果或摘要反馈给模型；工具仍照常执行，改变的是经过模型的内容。</p></div>
+<section class="sec" id="s-code-execution-with-mcp-improves-context-efficiency">
+<span class="section-alias" id="s-chapter-2"></span><div class="sec-head"><span class="sec-num">02</span><h2><span class="h-en">Let code carry the bulk data</span><span class="h-zh">按需导入能力，程序自己传递中间数据</span></h2></div><div class="gist"><span class="gist-label">原文关键点</span><p>原文跨应用传递会议文本的例子报告约 150,000 到 2,000 token；它说明数据路径变化，不是通用节省比。</p></div>
 <div class="reader-body">
-<div class="row" data-rid="chapter-2-b0"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="chapter-2-b0-0">Context efficient tool results</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="chapter-2-b0-0">更节省上下文的工具结果<sup class='tn' data-note='N2'>2</sup></span></p></div></div>
-</div>
+
+</div><div class="reader-practice"><p><b>怎么用（本站示例）</b><span>将质检记录从只读存档取出，计算批次合格率。代码读取必需接口、计算结果，模型写汇报。交给模型的表至少带批次、统计窗口、纳入数量、总计与失败批次，不需要复述每一条原始材料。</span></p><p><b>怎么验（本站建议）</b><span>固定同一份快照，直接调用和代码路线的合格数、分母、漏读批次都相同，随后再比较 token。若数字一致但代码路线藏起了失败记录，不算等价。</span></p><a class="source-section" href="https://www.anthropic.com/research/code-execution-with-mcp#code-execution-with-mcp-improves-context-efficiency" target="_blank" rel="noopener">读原文章节 ↗</a></div>
 </section>
-<section class="sec" id="s-chapter-3">
-<div class="sec-head"><span class="sec-num">03</span><h2><span class="h-en">Weigh the execution overhead</span><span class="h-zh">算成本，也算运行边界</span></h2></div><div class="gist"><span class="gist-label">本节要点</span><p>运行生成的代码会新增沙箱、资源控制与监控的维护成本。文章里的 15 万到 2000 token 是特定演示，不应当写进其他流程的收益承诺。</p></div>
+<section class="sec" id="s-benefits-of-code-execution-with-mcp">
+<span class="section-alias" id="s-chapter-3"></span><div class="sec-head"><span class="sec-num">03</span><h2><span class="h-en">Make benefits and trust boundaries explicit</span><span class="h-zh">收益包括更短返回，也包括控制流与状态；代价是权限和运维</span></h2></div><div class="gist"><span class="gist-label">原文关键点</span><p>按需发现、运行层聚合、状态持久化和隐私处理各有作用；生成代码仍需要隔离、资源上限和监测。</p></div>
 <div class="reader-body">
-<div class="row" data-rid="chapter-3-b0"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="chapter-3-b0-0">resource limits, and monitoring</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="chapter-3-b0-0">资源限制与监控<sup class='tn' data-note='N3'>3</sup></span></p></div></div>
-</div>
+<div class="row" data-rid="benefits-of-code-execution-with-mcp-b0"><div class="cell en" lang="en"><small class="quote-label">英文短引</small><p class="para"><span class="s" data-k="benefits-of-code-execution-with-mcp-b0-0"><span class='term' data-term='progressive-disclosure'>Progressive disclosure</span></span></p></div><div class="cell zh"><small class="quote-label">短引译文</small><p class="para"><span class="s" data-k="benefits-of-code-execution-with-mcp-b0-0"><span class='term' data-term='progressive-disclosure'>渐进式披露</span></span></p></div></div>
+<figure class="row wide fig" id="original-figure" data-cap="上下文只接收决策所需证据"><div class="fig-media"><img class="still" src="media/original-reading-diagram.svg" loading="lazy" decoding="async" alt="接口定义按需获取，受限执行，核算后提交摘要"><div class="fig-bar"><button data-act="zoom">放大</button></div></div><figcaption><p class="cap-zh"><b>上下文只接收决策所需证据</b>　本站原创图解，不是原文截图。</p><p class="cap-en">接口定义按需获取，受限执行，核算后提交摘要</p><p><a class="source-section" href="https://www.anthropic.com/research/code-execution-with-mcp#benefits-of-code-execution-with-mcp" target="_blank" rel="noopener">对照对应原文 ↗</a></p><details class="howto" open><summary>这张图怎么看（4 条）</summary><ol><li>发现：仅取需要的接口定义</li><li>执行：受限运行空间读和查</li><li>核算：汇总、去重并标出未读范围</li><li>交付：模型只看到摘要和可追溯证据</li></ol><p class="takeaway">一句话：压缩数据之前先定义哪些证据不能丢。</p></details></figcaption></figure>
+</div><div class="reader-practice"><p><b>怎么用（本站示例）</b><span>模型只需先看到目录，再选细节。解析与聚合放在受限运行层，中间结果不进模型并不等于系统没处理它；日志、缓存、导出都可能保留原始字段。确实需要跨轮继续时，只持久化最小检查点并记版本，在调试副本验证；存下可运行脚本后，还要做复用前的检查。</span></p><p><b>怎么验（本站建议）</b><span>做四个反例：任务仅需汇总时日志不得包含明细；隔离空间没有被授权的连接目标时不得移交数据；没跑完要报告未覆盖页；恢复检查点后不得重复统计。同一流程同时记录超时和资源限制。</span></p><a class="source-section" href="https://www.anthropic.com/research/code-execution-with-mcp#benefits-of-code-execution-with-mcp" target="_blank" rel="noopener">读原文章节 ↗</a></div>
+</section>
+<section class="sec" id="s-summary">
+<div class="sec-head"><span class="sec-num">04</span><h2><span class="h-en">Choose complexity only when it earns its keep</span><span class="h-zh">是否引入执行层，要看净收益</span></h2></div><div class="gist"><span class="gist-label">原文关键点</span><p>MCP 仍负责连接，代码负责搬运和处理；新增运行环境、测试和监控成本也要一并核算。</p></div>
+<div class="reader-body">
+
+</div><div class="reader-practice"><p><b>怎么用（本站示例）</b><span>若用固定函数就能查一个包裹状态，直接调用更省心。如果任务需要合并许多批次、分阶段处理并生成可审计汇总，运行层的优势才可能盖过复杂度。也能先写一支固定聚合函数，不必上来就让模型生成代码。</span></p><p><b>怎么验（本站建议）</b><span>三条路径在同数据下对照：简单直接调用、固定聚合函数、模型生成的受限程序。比较依据完整性、总体延迟、费用和维护成本，再按任务类型选方案。</span></p><a class="source-section" href="https://www.anthropic.com/research/code-execution-with-mcp#summary" target="_blank" rel="noopener">读原文章节 ↗</a></div>
 </section>
 </div>
-<section class="appendix" id="appendix"><div class="app-head"><h2>补充材料</h2></div><p class="app-sub">下面几块都是译者所加，用来补上原文没展开的部分。正文里的虚线链接、虚线术语、上标数字，都能悬停看卡片；这里给出完整的清单，方便你事后再回头查。</p><div class="app-sect" id="links"><h3>延伸阅读地图</h3><p class="desc">本站从原文选出 3 处章节与演示。按「不读会不会误解本文」分成三档：必读 / 背景 / 可选，建议顺序即卡片上标注的数字。每条都写了「不点开也能拿到的重点」，需要深入时，可直接回到对应章节。</p><div class="lnk-grid"><div class="lnk-card" id="link-L1"><div class="lnk-top"><span class="lnk-id">L1</span><span class="chip bg">背景</span><span class="chip">建议第 1 个读</span></div><h4>定义按需读：回到原文对应段落</h4><p class="lnk-site">Anthropic · Code execution with MCP: Building more efficient agents</p><p><b>这是什么：</b>跳到官方原文的对应小节。</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>作者用可探索的接口目录演示按需读取工具定义，而不是把整个工具清单预先塞给模型。</p></details><a class="lnk-open" href="https://www.anthropic.com/research/code-execution-with-mcp#1-tool-definitions-overload-the-context-window" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L2"><div class="lnk-top"><span class="lnk-id">L2</span><span class="chip bg">背景</span><span class="chip">建议第 2 个读</span></div><h4>先处理数据，再回传结果：回到原文对应段落</h4><p class="lnk-site">Anthropic · Code execution with MCP: Building more efficient agents</p><p><b>这是什么：</b>跳到官方原文的对应小节。</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>作者让代码处理大量表格行，只把筛选结果或摘要反馈给模型；工具仍照常执行，改变的是经过模型的内容。</p></details><a class="lnk-open" href="https://www.anthropic.com/research/code-execution-with-mcp#context-efficient-tool-results" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L3"><div class="lnk-top"><span class="lnk-id">L3</span><span class="chip bg">背景</span><span class="chip">建议第 3 个读</span></div><h4>算成本，也算运行边界：回到原文对应段落</h4><p class="lnk-site">Anthropic · Code execution with MCP: Building more efficient agents</p><p><b>这是什么：</b>跳到官方原文的对应小节。</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>运行生成的代码会新增沙箱、资源控制与监控的维护成本。文章里的 15 万到 2000 token 是特定演示，不应当写进其他流程的收益承诺。</p></details><a class="lnk-open" href="https://www.anthropic.com/research/code-execution-with-mcp#state-persistence-and-skills" target="_blank" rel="noopener">打开原文 ↗</a></div></div></div><div class="app-sect" id="glossary"><h3>术语表</h3><p class="desc">正文里带虚线底线的词，悬停即出解释；这里是完整 1 条，可当速查用。</p><div class="gloss"><div class="gl-item"><div class="gl-head"><span class="gl-en">context window</span><span class="gl-zh">上下文窗口</span></div><p class="gl-def">一次模型处理所见的输入及生成空间。工具说明和原始返回占用它，留给任务证据的空间就会变少。</p></div></div></div><div class="app-sect" id="notes"><h3>译者注</h3><p class="desc">正文中上标数字对应这里，解释的是「直译会看不懂」或「原文本身含糊」的地方。</p><div class="note-item"><div class="note-n">01</div><div><h4>实践提示：定义按需读</h4><p>做个小实验：同一个工单汇总任务，比较预载全套工具与按需加载，确认所选接口和最终统计都一样。</p></div></div><div class="note-item"><div class="note-n">02</div><div><h4>实践提示：先处理数据，再回传结果</h4><p>不要只回一句「处理成功」。回传输入行数、匹配行数和失败行数，并用小样本逐条校对。</p></div></div><div class="note-item"><div class="note-n">03</div><div><h4>实践提示：算成本，也算运行边界</h4><p>如果只查一次、结果很短，先用直接调用作基线；数据量真的上来，再比较端到端耗时与正确率。</p></div></div></div></section><footer><p>来源：Adam Jones、Conor Kelly · Anthropic，2025-11-04。本页仅摘录少量英文短引；章节要点、实践提示均为本站整理。</p><p>原文：<a href="https://www.anthropic.com/research/code-execution-with-mcp" target="_blank" rel="noopener">Code execution with MCP: Building more efficient agents</a>　·　本文为短引和独立阅读笔记，不是原文的完整译本。</p></footer>
+<section class="overview" id="worked-example"><h2>跨三仓核对延迟发货，不把原始记录搬来搬去</h2><p class="ov-sub">本站原创例子，不是作者原文或生产测试记录。</p><ul class="ov-list"><li><b>情景：</b>合成快照有 60 条：甲、乙两仓各 20 条且完整，丙仓 20 条里一页超时未读。只有完整仓的阈值判断可发布。</li><li><b>判断：</b>代码按仓汇总，总结前必须区分已观察与未知；丙仓显示「未完成核对」而非 0 单。摘要带数据版本、分页状态和少量匿名证据 ID。</li><li><b>怎么验：</b>用人工核算做基准，同时比较上下文、延迟和失败状态；分别注入超时和重复页，绝不能出现把未知当 0 或重复累计。</li></ul></section><section class="appendix" id="appendix"><div class="app-head"><h2>补充材料</h2></div><p class="app-sub">下面几块都是译者所加，用来补上原文没展开的部分。正文里的虚线链接、虚线术语、上标数字，都能悬停看卡片；这里给出完整的清单，方便你事后再回头查。</p><div class="app-sect" id="links"><h3>延伸阅读地图</h3><p class="desc">本站整理了 6 条原文回查与相关精读入口。按「不读会不会误解本文」分成三档：必读 / 背景 / 可选，建议顺序即卡片上标注的数字。每条都写了「不点开也能拿到的重点」，需要深入时，可直接回到对应章节。</p><div class="lnk-grid"><div class="lnk-card" id="link-L1"><div class="lnk-top"><span class="lnk-id">L1</span><span class="chip bg">背景</span><span class="chip">建议第 1 个读</span></div><h4>上下文有两笔账：目录和返回</h4><p class="lnk-site">www.anthropic.com · Separate startup cost from result cost</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>第一笔是工具定义，第二笔是被传回模型的中间产物；只减其中一项，另一项仍能拖慢任务。</p></details><a class="lnk-open" href="https://www.anthropic.com/research/code-execution-with-mcp#excessive-token-consumption-from-tools-makes-agents-less-efficient" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L2"><div class="lnk-top"><span class="lnk-id">L2</span><span class="chip bg">背景</span><span class="chip">建议第 2 个读</span></div><h4>按需导入能力，程序自己传递中间数据</h4><p class="lnk-site">www.anthropic.com · Let code carry the bulk data</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>原文跨应用传递会议文本的例子报告约 150,000 到 2,000 token；它说明数据路径变化，不是通用节省比。</p></details><a class="lnk-open" href="https://www.anthropic.com/research/code-execution-with-mcp#code-execution-with-mcp-improves-context-efficiency" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L3"><div class="lnk-top"><span class="lnk-id">L3</span><span class="chip bg">背景</span><span class="chip">建议第 3 个读</span></div><h4>收益包括更短返回，也包括控制流与状态；代价是权限和运维</h4><p class="lnk-site">www.anthropic.com · Make benefits and trust boundaries explicit</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>按需发现、运行层聚合、状态持久化和隐私处理各有作用；生成代码仍需要隔离、资源上限和监测。</p></details><a class="lnk-open" href="https://www.anthropic.com/research/code-execution-with-mcp#benefits-of-code-execution-with-mcp" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L4"><div class="lnk-top"><span class="lnk-id">L4</span><span class="chip bg">背景</span><span class="chip">建议第 4 个读</span></div><h4>是否引入执行层，要看净收益</h4><p class="lnk-site">www.anthropic.com · Choose complexity only when it earns its keep</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>MCP 仍负责连接，代码负责搬运和处理；新增运行环境、测试和监控成本也要一并核算。</p></details><a class="lnk-open" href="https://www.anthropic.com/research/code-execution-with-mcp#summary" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L5"><div class="lnk-top"><span class="lnk-id">L5</span><span class="chip">可选</span><span class="chip">建议第 5 个读</span></div><h4>高级工具调用：何时发现、何时交给代码</h4><p class="lnk-site">本站精读 · </p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>区分动态发现工具和用代码收集或筛选调用结果。</p></details><a class="lnk-open" href="https://xiuerhuahuazi.github.io/blog-xiuerhuahuazi/readers/advanced-tool-use/" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L6"><div class="lnk-top"><span class="lnk-id">L6</span><span class="chip">可选</span><span class="chip">建议第 6 个读</span></div><h4>少弹确认框，不少设权限：Claude Code 的沙箱设计</h4><p class="lnk-site">本站精读 · </p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>补读执行层自身的文件和网络边界。</p></details><a class="lnk-open" href="https://xiuerhuahuazi.github.io/blog-xiuerhuahuazi/readers/claude-code-sandboxing/" target="_blank" rel="noopener">打开原文 ↗</a></div></div></div><div class="app-sect" id="glossary"><h3>术语表</h3><p class="desc">短引中带虚线底线的词可以悬停；更多术语及定义在这里，共 4 条，可当速查用。</p><div class="gloss"><div class="gl-item"><div class="gl-head"><span class="gl-en">Model Context Protocol</span><span class="gl-zh">模型上下文协议</span></div><p class="gl-def">客户端与工具或资源服务交换能力、调用和结果的一套协议；不替代业务授权。</p></div><div class="gl-item"><div class="gl-head"><span class="gl-en">Context window</span><span class="gl-zh">上下文窗口</span></div><p class="gl-def">模型在一次运行中可处理的 token 范围，工具描述和结果都可能挤占它。</p></div><div class="gl-item"><div class="gl-head"><span class="gl-en">Progressive disclosure</span><span class="gl-zh">渐进式披露</span></div><p class="gl-def">先呈现可发现的简要目录，再按任务索取完整定义或数据。</p></div><div class="gl-item"><div class="gl-head"><span class="gl-en">Checkpoint</span><span class="gl-zh">检查点</span></div><p class="gl-def">可恢复的最小状态，需带进度、版本和范围，以免重复处理。</p></div></div></div><div class="app-sect" id="notes"><h3>译者注</h3><p class="desc">正文中上标数字对应这里，解释的是「直译会看不懂」或「原文本身含糊」的地方。</p></div></section><footer><p>原文：Adam Jones、Conor Kelly · Anthropic，2025-11-04。本文的工程示例、图解和读后笔记为独立解读；原文图片、视频及长段内容不转载。</p><p>原文：<a href="https://www.anthropic.com/research/code-execution-with-mcp" target="_blank" rel="noopener">Code execution with MCP: Building more efficient agents</a>　·　本文为短引和独立阅读笔记，不是原文的完整译本。</p></footer>
 </main>
 
 <div id="card" class="card" role="tooltip" aria-hidden="true"></div>
@@ -895,10 +918,10 @@ a.lnk::after{opacity:.72}
 
 <div id="toc" class="toc" aria-hidden="true">
   <div class="toc-bg" data-close></div>
-  <nav class="toc-panel"><h3>目录</h3><a class="l2" href="#s-chapter-1"><span class="dot">●</span>定义按需读</a><a class="l2" href="#s-chapter-2"><span class="dot">●</span>先处理数据，再回传结果</a><a class="l2" href="#s-chapter-3"><span class="dot">●</span>算成本，也算运行边界</a></nav>
+  <nav class="toc-panel"><h3>目录</h3><a class="l2" href="#s-excessive-token-consumption-from-tools-makes-agents-less-efficient"><span class="dot">●</span>上下文有两笔账：目录和返回</a><a class="l2" href="#s-code-execution-with-mcp-improves-context-efficiency"><span class="dot">●</span>按需导入能力，程序自己传递中间数据</a><a class="l2" href="#s-benefits-of-code-execution-with-mcp"><span class="dot">●</span>收益包括更短返回，也包括控制流与状态；代价是权限和运维</a><a class="l2" href="#s-summary"><span class="dot">●</span>是否引入执行层，要看净收益</a></nav>
 </div>
 
-<script>window.CARDS={"links":{"L1":{"title_zh":"定义按需读：回到原文对应段落","title_en":"Code execution with MCP: Building more efficient agents","site":"Anthropic","what_zh":"跳到官方原文的对应小节。","tier":"背景","order":1,"url":"https://www.anthropic.com/research/code-execution-with-mcp#1-tool-definitions-overload-the-context-window"},"L2":{"title_zh":"先处理数据，再回传结果：回到原文对应段落","title_en":"Code execution with MCP: Building more efficient agents","site":"Anthropic","what_zh":"跳到官方原文的对应小节。","tier":"背景","order":2,"url":"https://www.anthropic.com/research/code-execution-with-mcp#context-efficient-tool-results"},"L3":{"title_zh":"算成本，也算运行边界：回到原文对应段落","title_en":"Code execution with MCP: Building more efficient agents","site":"Anthropic","what_zh":"跳到官方原文的对应小节。","tier":"背景","order":3,"url":"https://www.anthropic.com/research/code-execution-with-mcp#state-persistence-and-skills"}},"terms":{"context-window":{"en":"context window","zh":"上下文窗口","def_zh":"一次模型处理所见的输入及生成空间。工具说明和原始返回占用它，留给任务证据的空间就会变少。"}},"notes":{"N1":{"title_zh":"实践提示：定义按需读","body_zh":"做个小实验：同一个工单汇总任务，比较预载全套工具与按需加载，确认所选接口和最终统计都一样。"},"N2":{"title_zh":"实践提示：先处理数据，再回传结果","body_zh":"不要只回一句「处理成功」。回传输入行数、匹配行数和失败行数，并用小样本逐条校对。"},"N3":{"title_zh":"实践提示：算成本，也算运行边界","body_zh":"如果只查一次、结果很短，先用直接调用作基线；数据量真的上来，再比较端到端耗时与正确率。"}},"typos":[]};</script>
+<script>window.CARDS={"links":{"L1":{"title_zh":"上下文有两笔账：目录和返回","title_en":"Separate startup cost from result cost","site":"www.anthropic.com","tier":"背景","order":1,"url":"https://www.anthropic.com/research/code-execution-with-mcp#excessive-token-consumption-from-tools-makes-agents-less-efficient"},"L2":{"title_zh":"按需导入能力，程序自己传递中间数据","title_en":"Let code carry the bulk data","site":"www.anthropic.com","tier":"背景","order":2,"url":"https://www.anthropic.com/research/code-execution-with-mcp#code-execution-with-mcp-improves-context-efficiency"},"L3":{"title_zh":"收益包括更短返回，也包括控制流与状态；代价是权限和运维","title_en":"Make benefits and trust boundaries explicit","site":"www.anthropic.com","tier":"背景","order":3,"url":"https://www.anthropic.com/research/code-execution-with-mcp#benefits-of-code-execution-with-mcp"},"L4":{"title_zh":"是否引入执行层，要看净收益","title_en":"Choose complexity only when it earns its keep","site":"www.anthropic.com","tier":"背景","order":4,"url":"https://www.anthropic.com/research/code-execution-with-mcp#summary"},"L5":{"title_zh":"高级工具调用：何时发现、何时交给代码","title_en":"","site":"本站精读","tier":"可选","order":5,"url":"https://xiuerhuahuazi.github.io/blog-xiuerhuahuazi/readers/advanced-tool-use/"},"L6":{"title_zh":"少弹确认框，不少设权限：Claude Code 的沙箱设计","title_en":"","site":"本站精读","tier":"可选","order":6,"url":"https://xiuerhuahuazi.github.io/blog-xiuerhuahuazi/readers/claude-code-sandboxing/"}},"terms":{"mcp":{"en":"Model Context Protocol","zh":"模型上下文协议","def_zh":"客户端与工具或资源服务交换能力、调用和结果的一套协议；不替代业务授权。"},"context-window":{"en":"Context window","zh":"上下文窗口","def_zh":"模型在一次运行中可处理的 token 范围，工具描述和结果都可能挤占它。"},"progressive-disclosure":{"en":"Progressive disclosure","zh":"渐进式披露","def_zh":"先呈现可发现的简要目录，再按任务索取完整定义或数据。"},"checkpoint":{"en":"Checkpoint","zh":"检查点","def_zh":"可恢复的最小状态，需带进度、版本和范围，以免重复处理。"}},"notes":{},"typos":[]};</script>
 <script>/* ============================================================
    交互层：句级联动 / 悬停卡片 / 图切换与放大 / 模式与字号
    ============================================================ */
@@ -1025,6 +1048,7 @@ a.lnk::after{opacity:.72}
 
   function placeCard(el) {
     card.classList.add("show");
+    card.setAttribute("aria-hidden", "false");
     var r = el.getBoundingClientRect();
     var cw = card.offsetWidth, ch = card.offsetHeight;
     var sx = window.pageXOffset || 0, sy = window.pageYOffset || 0;
@@ -1042,6 +1066,7 @@ a.lnk::after{opacity:.72}
     clearTimeout(cardTimer);
     if (!card) return;
     if (card.classList.contains("show")) card.classList.remove("show");
+    card.setAttribute("aria-hidden", "true");
   }
   function showCard(el) {
     clearTimeout(cardTimer);
@@ -1084,11 +1109,13 @@ a.lnk::after{opacity:.72}
     }
     var media = $(".fig-media", fig);
     if (media) {
+      var zoom = $('[data-act="zoom"]', media);
       media.addEventListener("click", function (ev) {
-        if (ev.target.closest("a,button")) return;
+        if (ev.target.closest("a,button") && !ev.target.closest('[data-act="zoom"]')) return;
         var img = $("img:not([hidden])", media);
         if (!img) return;
         openLB(img.getAttribute("src"), cap);
+        if (zoom) $("#lbClose").focus();
       });
     }
   });

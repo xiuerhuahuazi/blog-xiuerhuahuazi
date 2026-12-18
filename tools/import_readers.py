@@ -125,7 +125,7 @@ def main():
             "figures": figs,
             "cover": f"media/{cover}" if cover else "",
             "featured": slug == featured,
-            **({"format": "excerpt"} if curation.get("format") == "excerpt" else {}),
+            **({"format": curation["format"]} if curation.get("format") in {"excerpt", "deep-guide"} else {}),
         })
         print(f"导入 {slug}: {nums['pairs']} 句对, {terms} 术语, {figs} 图")
 

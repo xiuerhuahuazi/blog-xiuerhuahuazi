@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>少弹确认框，不少设权限：Claude Code 的沙箱设计｜Beyond permission prompts: making Claude Code more secure and autonomous</title>
-<meta name="description" content="少弹确认框，不少设权限：Claude Code 的沙箱设计｜Beyond permission prompts: making Claude Code more secure and autonomous：英文短引 + 中文导读，附术语卡、图片解读与延伸阅读地图。">
+<meta name="description" content="少弹确认框，不少设权限：Claude Code 的沙箱设计｜Beyond permission prompts: making Claude Code more secure and autonomous：英文短引 + 中文导读，附术语卡、原创图解与延伸阅读地图。">
 <style>/* ============================================================
    双语对照阅读器 · 样式
    设计原则：正文永远是主角；所有"补充层"只在需要时出现
@@ -520,6 +520,22 @@ fig.has-video .fig-bar{opacity:1;top:auto;bottom:10px}
 .cap-video a{color:var(--accent);text-decoration:none;border-bottom:1px dotted #eccdb8}
 .cap-video a:hover{border-bottom-color:var(--accent)}
 
+
+/* Original, clearly separated reading notes. */
+.reader-practice {margin:16px 0 28px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.reader-practice p {margin:0;background:var(--paper-2);border:1px solid var(--rule);padding:14px 16px;border-radius:10px;color:var(--ink-2);font-size:14px;line-height:1.85}
+.reader-practice b {display:block;font-size:12px;color:var(--accent);margin-bottom:4px}
+.source-section {grid-column:1/-1;justify-self:start;color:var(--accent);font-size:13px;padding:4px 2px;text-underline-offset:3px}
+@media(max-width:700px){.reader-practice{grid-template-columns:1fr}}
+body[data-mode="en"] .reader-practice p {display:none}
+
+.section-alias{display:block;height:0;scroll-margin-top:92px}
+body[data-mode="en"] .h-zh,body[data-mode="en"] .h1-zh,body[data-mode="en"] .gist,
+body[data-mode="en"] .cap-zh,body[data-mode="en"] .overview,
+body[data-mode="en"] .appendix,body[data-mode="en"] .howto,body[data-mode="en"] .reader-practice p{display:block}
+.quote-label{display:block;color:var(--accent);font:650 11px/1.3 var(--sans);margin:0 0 .4em}
+.case-steps{margin:.45em 0;padding-inline-start:1.5em}
+.case-steps li{margin:.4em 0}
 </style>
 <script id="site-theme-boot">(function(){var d='dark';try{if(localStorage.getItem('site-theme')==='light'){d='light'}}catch(e){}var h=document.documentElement;h.setAttribute('data-theme',d);try{var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.setAttribute('name','theme-color');document.head.appendChild(m)}m.setAttribute('content',d==='light'?'#eef0f4':'#20222e')}catch(e){}})();</script>
 <style id="site-mast-style">
@@ -845,11 +861,11 @@ a.lnk::after{opacity:.72}
 <header class="topbar">
   <div class="topbar-in">
     <!-- site-nav --><a class="brand blogback" href="../" title="返回双语书架" aria-label="返回双语书架"><span aria-hidden="true">←</span><span class="bb-full">双语书架</span><span class="bb-short">书架</span></a>
-    <a class="brand" href="#top">EN <b>/</b> 中 · 双语短引精读</a>
+    <a class="brand" href="#top">EN <b>/</b> 中 · 逐节导读</a>
     <div class="ctrls">
-      <div class="seg" id="modeSeg" role="group" aria-label="显示模式">
+      <div class="seg" id="modeSeg" role="group" aria-label="短引显示模式">
         <button data-mode="both" class="on">双语</button>
-        <button data-mode="en">EN</button>
+        <button data-mode="en" aria-label="仅切换引文为英文">EN</button>
         <button data-mode="zh">中</button>
       </div>
       <div class="seg" id="fontSeg" role="group" aria-label="字号">
@@ -862,28 +878,29 @@ a.lnk::after{opacity:.72}
 </header>
 
 <main id="top">
-<section class="hero"><p class="kicker">Anthropic · Engineering · 2025-10-20</p><h1 class="h1-wrap"><span class="h1-en" lang="en">Beyond permission prompts: making Claude Code more secure and autonomous</span><span class="h1-zh">少弹确认框，不少设权限：Claude Code 的沙箱设计</span></h1><div class="hero-meta"><span>英文短引 8 词</span><span>双语短引 <i>3</i> 处</span><span>预计 4 分钟</span><span><a href="https://www.anthropic.com/research/claude-code-sandboxing" target="_blank" rel="noopener" class="lnk">原文地址</a></span></div></section><section class="overview" id="overview"><h2>一分钟导读</h2><p class="ov-sub">译者所加，不是原文的一部分 —— 读完这 3 条，再看原文会快很多。</p><ul class="ov-list"><li><b>阅读说明：</b> 这是短引英中对照与独立导读，不是全文翻译。</li><li>有权限弹窗，不等于用户有能力判断每一次请求；边界应该在任务开始前定好。</li><li>本地命令隔离与网页端会话隔离是两种实现，不能把一边的默认设置套到另一边。</li></ul><div class="compare"><div class="cmp"><h3>读之前先问</h3><ol><li>确认次数少了，凭什么还更安全？</li></ol></div><div class="cmp win"><h3>读完试着做</h3><ol><li>把高权限凭据留在受控服务里</li></ol></div></div><p class="ov-foot">先读核心区别，再挑一个能自己验的例子。需要完整上下文时，请读官方原文。</p></section><div class="colheads"><span>English excerpt</span><span>短引译文</span></div>
+<section class="hero"><p class="kicker">David Dworken、Oliver Weller-Davies · Anthropic Engineering · 2025-10-20</p><h1 class="h1-wrap"><span class="h1-en" lang="en">Beyond permission prompts: making Claude Code more secure and autonomous</span><span class="h1-zh">少弹确认框，不少设权限：Claude Code 的沙箱设计</span></h1><div class="hero-meta"><span>英文短引 6 词</span><span>双语短引 <i>2</i> 处</span><span>预计 7 分钟</span><span><a href="https://www.anthropic.com/research/claude-code-sandboxing" target="_blank" rel="noopener" class="lnk">原文地址</a></span></div></section><section class="overview" id="overview"><h2>先看阅读地图，再回原文</h2><p class="ov-sub">译者所加，不是原文的一部分 —— 读完这 3 条，再看原文会快很多。</p><ul class="ov-list"><li><b>阅读说明：</b> 按原文章节顺序组织的深度导读，仅展示少量英中短引，不是全文译本。</li><li>有权限弹窗，不等于用户有能力判断每一次请求；边界应该在任务开始前定好。</li><li>本地命令隔离与网页端会话隔离是两种实现，不能把一边的默认设置套到另一边。</li></ul><div class="compare"><div class="cmp"><h3>读前的问题</h3><ol><li>审批疲劳：弹窗不是一份授权策略</li></ol></div><div class="cmp win"><h3>读后要能判断</h3><ol><li>上手前先做权限盘点</li></ol></div></div><p class="ov-foot">原文要点、本站例子与验收建议各自标明；要核对作者原话或完整素材，跟随本节末尾的原文入口。</p></section>
 <div id="reader">
-<section class="sec" id="s-chapter-1">
-<div class="sec-head"><span class="sec-num">01</span><h2><span class="h-en">The cost of repeated approvals</span><span class="h-zh">确认次数少了，凭什么还更安全？</span></h2></div><div class="gist"><span class="gist-label">本节要点</span><p>持续逐条审批会让人逐渐忽略弹窗。原文提到，Anthropic 内部启用沙箱后，权限提示减少了 84%；这是特定内部使用环境的观察，不是风险下降幅度。</p></div>
+<section class="sec" id="s-keeping-users-secure-on-claude-code">
+<span class="section-alias" id="s-chapter-1"></span><div class="sec-head"><span class="sec-num">01</span><h2><span class="h-en">The cost of repeated approvals</span><span class="h-zh">审批疲劳：弹窗不是一份授权策略</span></h2></div><div class="gist"><span class="gist-label">原文关键点</span><p>文章回顾发布前的交互：少数安全操作自动放行，写入和运行命令通常先询问。Anthropic 报告其内部使用时，沙箱让权限提示减少 84%；这不是事故率下降幅度。</p></div>
 <div class="reader-body">
-<div class="row" data-rid="chapter-1-b0"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="chapter-1-b0-0"><span class='term' data-term='approval-fatigue'>approval fatigue</span></span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="chapter-1-b0-0"><span class='term' data-term='approval-fatigue'>审批疲劳</span><sup class='tn' data-note='N1'>1</sup></span></p></div></div>
-</div>
+<div class="row" data-rid="keeping-users-secure-on-claude-code-b0"><div class="cell en" lang="en"><small class="quote-label">英文短引</small><p class="para"><span class="s" data-k="keeping-users-secure-on-claude-code-b0-0"><span class='term' data-term='approval-fatigue'>approval fatigue</span></span></p></div><div class="cell zh"><small class="quote-label">短引译文</small><p class="para"><span class="s" data-k="keeping-users-secure-on-claude-code-b0-0"><span class='term' data-term='approval-fatigue'>审批疲劳</span></span></p></div></div>
+</div><div class="reader-practice"><p><b>怎么用（本站示例）</b><span>一个截图整理工具每读一张图都弹确认，读到第二十张时，人可能已经不认真看。真正改共享目录的请求不应淹没在这里。</span></p><p><b>怎么验（本站建议）</b><span>分别记录日常弹窗次数、额外写入是否被拒绝；不要拿前一项替代后一项。</span></p><a class="source-section" href="https://www.anthropic.com/research/claude-code-sandboxing#keeping-users-secure-on-claude-code" target="_blank" rel="noopener">读原文章节 ↗</a></div>
 </section>
-<section class="sec" id="s-chapter-2">
-<div class="sec-head"><span class="sec-num">02</span><h2><span class="h-en">Two boundaries for execution</span><span class="h-zh">文件和网络不是同一道门</span></h2></div><div class="gist"><span class="gist-label">本节要点</span><p>沙箱约束的是实际执行进程，包括它再启动的脚本。文件规则限制可读写路径，网络规则限制可连接的目的地；允许启动工具不等于允许它任意访问外界。</p></div>
+<section class="sec" id="s-sandboxing-a-safer-and-more-autonomous-approach">
+<span class="section-alias" id="s-chapter-2"></span><div class="sec-head"><span class="sec-num">02</span><h2><span class="h-en">What runs inside each boundary</span><span class="h-zh">两类隔离与两种部署</span></h2></div><div class="gist"><span class="gist-label">原文关键点</span><p>本地 Bash 沙箱由操作系统约束路径和网络，覆盖命令及其子进程。网页端会话在独立环境运行；Git 代理复核目标和会话凭据，用户的完整 Git 令牌不交给任务环境。文件和网络需分别控制。</p></div>
 <div class="reader-body">
-<div class="row" data-rid="chapter-2-b0"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="chapter-2-b0-0">filesystem and network isolation</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="chapter-2-b0-0">文件系统与网络隔离<sup class='tn' data-note='N2'>2</sup></span></p></div></div>
-</div>
+<div class="row" data-rid="sandboxing-a-safer-and-more-autonomous-approach-b0"><div class="cell en" lang="en"><small class="quote-label">英文短引</small><p class="para"><span class="s" data-k="sandboxing-a-safer-and-more-autonomous-approach-b0-0">filesystem and <span class='term' data-term='network-isolation'>network isolation</span></span></p></div><div class="cell zh"><small class="quote-label">短引译文</small><p class="para"><span class="s" data-k="sandboxing-a-safer-and-more-autonomous-approach-b0-0">文件系统与<span class='term' data-term='network-isolation'>网络隔离</span></span></p></div></div>
+<figure class="row wide fig" id="original-figure" data-cap="判断三个不同层面"><div class="fig-media"><img class="still" src="media/original-reading-diagram.svg" loading="lazy" decoding="async" alt="图示区分任务授权、命令隔离、远程代理。"><div class="fig-bar"><button data-act="zoom">放大</button></div></div><figcaption><p class="cap-zh"><b>判断三个不同层面</b>　本站原创图解，不是原文截图。</p><p class="cap-en">图示区分任务授权、命令隔离、远程代理。</p><p><a class="source-section" href="https://www.anthropic.com/research/claude-code-sandboxing#sandboxing-a-safer-and-more-autonomous-approach" target="_blank" rel="noopener">对照对应原文 ↗</a></p><details class="howto" open><summary>这张图怎么看（3 条）</summary><ol><li>任务授权：需要哪些原料</li><li>命令隔离：路径、网络分别控制</li><li>远程代理：校验仓库与会话</li></ol><p class="takeaway">一句话：一次允许不等于三层都授权。</p></details></figcaption></figure>
+</div><div class="reader-practice"><p><b>怎么用（本站示例）</b><span>整理截图只需要读取输入区、写入导出区，不需要网络。若换到云端，再分别说明仓库和目标分支，而不是把原授权直接拷过去。</span></p><p><b>怎么验（本站建议）</b><span>用合成数据确认哪些路径可读、哪些可写；检查意外网络请求会被拒；单验云端分支权限。</span></p><a class="source-section" href="https://www.anthropic.com/research/claude-code-sandboxing#sandboxing-a-safer-and-more-autonomous-approach" target="_blank" rel="noopener">读原文章节 ↗</a></div>
 </section>
-<section class="sec" id="s-chapter-3">
-<div class="sec-head"><span class="sec-num">03</span><h2><span class="h-en">Keep credentials outside the task</span><span class="h-zh">把高权限凭据留在受控服务里</span></h2></div><div class="gist"><span class="gist-label">本节要点</span><p>网页端方案把会话放在独立环境中，交由代理服务复核 Git 操作及目标；环境内使用有作用域的凭据，而不是直接持有用户可跨仓库使用的完整令牌。</p></div>
+<section class="sec" id="s-getting-started">
+<span class="section-alias" id="s-chapter-3"></span><div class="sec-head"><span class="sec-num">03</span><h2><span class="h-en">Plan a limited trial</span><span class="h-zh">上手前先做权限盘点</span></h2></div><div class="gist"><span class="gist-label">原文关键点</span><p>原文分别指向本地沙箱配置、网页端与公开的运行时。文章介绍的是发布时的设计，不担保现在每个版本、配置和扩展有相同边界。</p></div>
 <div class="reader-body">
-<div class="row" data-rid="chapter-3-b0"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="chapter-3-b0-0">scoped credential</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="chapter-3-b0-0">限定作用域的凭据<sup class='tn' data-note='N3'>3</sup></span></p></div></div>
-</div>
+
+</div><div class="reader-practice"><p><b>怎么用（本站示例）</b><span>先试一次无网络的文档格式修改，记录真实目录、是否有扩展和子进程、需要的读写路径。不要因为第一次配置不顺利就给工具所有目录。</span></p><p><b>怎么验（本站建议）</b><span>提供一次正例和两次负例：原任务能完成，范围外读写和意外联网仍不能发生。</span></p><a class="source-section" href="https://www.anthropic.com/research/claude-code-sandboxing#getting-started" target="_blank" rel="noopener">读原文章节 ↗</a></div>
 </section>
 </div>
-<section class="appendix" id="appendix"><div class="app-head"><h2>补充材料</h2></div><p class="app-sub">下面几块都是译者所加，用来补上原文没展开的部分。正文里的虚线链接、虚线术语、上标数字，都能悬停看卡片；这里给出完整的清单，方便你事后再回头查。</p><div class="app-sect" id="links"><h3>延伸阅读地图</h3><p class="desc">本站从原文选出 3 处章节与演示。按「不读会不会误解本文」分成三档：必读 / 背景 / 可选，建议顺序即卡片上标注的数字。每条都写了「不点开也能拿到的重点」，需要深入时，可直接回到对应章节。</p><div class="lnk-grid"><div class="lnk-card" id="link-L1"><div class="lnk-top"><span class="lnk-id">L1</span><span class="chip bg">背景</span><span class="chip">建议第 1 个读</span></div><h4>确认次数少了，凭什么还更安全？：回到原文对应段落</h4><p class="lnk-site">Anthropic · Beyond permission prompts: making Claude Code more secure and autonomous</p><p><b>这是什么：</b>跳到官方原文的对应小节。</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>持续逐条审批会让人逐渐忽略弹窗。原文提到，Anthropic 内部启用沙箱后，权限提示减少了 84%；这是特定内部使用环境的观察，不是风险下降幅度。</p></details><a class="lnk-open" href="https://www.anthropic.com/research/claude-code-sandboxing#keeping-users-secure-on-claude-code" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L2"><div class="lnk-top"><span class="lnk-id">L2</span><span class="chip bg">背景</span><span class="chip">建议第 2 个读</span></div><h4>文件和网络不是同一道门：回到原文对应段落</h4><p class="lnk-site">Anthropic · Beyond permission prompts: making Claude Code more secure and autonomous</p><p><b>这是什么：</b>跳到官方原文的对应小节。</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>沙箱约束的是实际执行进程，包括它再启动的脚本。文件规则限制可读写路径，网络规则限制可连接的目的地；允许启动工具不等于允许它任意访问外界。</p></details><a class="lnk-open" href="https://www.anthropic.com/research/claude-code-sandboxing#sandboxing-a-safer-and-more-autonomous-approach" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L3"><div class="lnk-top"><span class="lnk-id">L3</span><span class="chip bg">背景</span><span class="chip">建议第 3 个读</span></div><h4>把高权限凭据留在受控服务里：回到原文对应段落</h4><p class="lnk-site">Anthropic · Beyond permission prompts: making Claude Code more secure and autonomous</p><p><b>这是什么：</b>跳到官方原文的对应小节。</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>网页端方案把会话放在独立环境中，交由代理服务复核 Git 操作及目标；环境内使用有作用域的凭据，而不是直接持有用户可跨仓库使用的完整令牌。</p></details><a class="lnk-open" href="https://www.anthropic.com/research/claude-code-sandboxing#two-new-sandboxing-features-in-claude-code" target="_blank" rel="noopener">打开原文 ↗</a></div></div></div><div class="app-sect" id="glossary"><h3>术语表</h3><p class="desc">正文里带虚线底线的词，悬停即出解释；这里是完整 1 条，可当速查用。</p><div class="gloss"><div class="gl-item"><div class="gl-head"><span class="gl-en">approval fatigue</span><span class="gl-zh">审批疲劳</span></div><p class="gl-def">反复确认相似请求让人逐渐机械点击，使少数真正需要判断的风险更容易被漏掉。</p></div></div></div><div class="app-sect" id="notes"><h3>译者注</h3><p class="desc">正文中上标数字对应这里，解释的是「直译会看不懂」或「原文本身含糊」的地方。</p><div class="note-item"><div class="note-n">01</div><div><h4>实践提示：确认次数少了，凭什么还更安全？</h4><p>评审试点时分别记录中断次数和违规操作是否被拒绝。前者改善，不能替代后者的验收。</p></div></div><div class="note-item"><div class="note-n">02</div><div><h4>实践提示：文件和网络不是同一道门</h4><p>在隔离测试环境放一个不含秘密的标记文件，验证预期的读写限制；用独立测试记录确认不在授权范围的网络请求被拒绝。不需要拿真实凭据试。</p></div></div><div class="note-item"><div class="note-n">03</div><div><h4>实践提示：把高权限凭据留在受控服务里</h4><p>验收既要验证指定分支可以推送，也要确认不授予其他仓库和分支的权限。不要只检查一次正常推送是否成功。</p></div></div></div></section><footer><p>来源：Anthropic · Engineering，2025-10-20。本页仅摘录少量英文短引；章节要点、实践提示均为本站整理。</p><p>原文：<a href="https://www.anthropic.com/research/claude-code-sandboxing" target="_blank" rel="noopener">Beyond permission prompts: making Claude Code more secure and autonomous</a>　·　本文为短引和独立阅读笔记，不是原文的完整译本。</p></footer>
+<section class="overview" id="worked-example"><h2>整理截图，只准写导出目录</h2><p class="ov-sub">本站原创例子，不是作者原文或生产测试记录。</p><ul class="ov-list"><li><b>情景：</b>内容组用三份合成图片试点自动归档。</li><li><b>分步做法：</b><ul class="case-steps"><li>输入只读、输出独立可写。</li><li>不授予网络或远程仓库凭据。</li><li>分别核对导出、源图与范围外写入。</li></ul></li><li><b>预期结果：</b>导出成功；源图不变；另一个测试目录的写入被拒。</li><li><b>未覆盖范围：</b>仅说明此环境和配置，不替云端 Git 或生产环境作证。</li></ul></section><section class="appendix" id="appendix"><div class="app-head"><h2>补充材料</h2></div><p class="app-sub">下面几块都是译者所加，用来补上原文没展开的部分。正文里的虚线链接、虚线术语、上标数字，都能悬停看卡片；这里给出完整的清单，方便你事后再回头查。</p><div class="app-sect" id="links"><h3>延伸阅读地图</h3><p class="desc">本站整理了 5 条原文回查与相关精读入口。按「不读会不会误解本文」分成三档：必读 / 背景 / 可选，建议顺序即卡片上标注的数字。每条都写了「不点开也能拿到的重点」，需要深入时，可直接回到对应章节。</p><div class="lnk-grid"><div class="lnk-card" id="link-L1"><div class="lnk-top"><span class="lnk-id">L1</span><span class="chip bg">背景</span><span class="chip">建议第 1 个读</span></div><h4>审批疲劳：弹窗不是一份授权策略</h4><p class="lnk-site">www.anthropic.com · The cost of repeated approvals</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>文章回顾发布前的交互：少数安全操作自动放行，写入和运行命令通常先询问。Anthropic 报告其内部使用时，沙箱让权限提示减少 84%；这不是事故率下降幅度。</p></details><a class="lnk-open" href="https://www.anthropic.com/research/claude-code-sandboxing#keeping-users-secure-on-claude-code" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L2"><div class="lnk-top"><span class="lnk-id">L2</span><span class="chip bg">背景</span><span class="chip">建议第 2 个读</span></div><h4>两类隔离与两种部署</h4><p class="lnk-site">www.anthropic.com · What runs inside each boundary</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>本地 Bash 沙箱由操作系统约束路径和网络，覆盖命令及其子进程。网页端会话在独立环境运行；Git 代理复核目标和会话凭据，用户的完整 Git 令牌不交给任务环境。文件和网络需分别控制。</p></details><a class="lnk-open" href="https://www.anthropic.com/research/claude-code-sandboxing#sandboxing-a-safer-and-more-autonomous-approach" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L3"><div class="lnk-top"><span class="lnk-id">L3</span><span class="chip bg">背景</span><span class="chip">建议第 3 个读</span></div><h4>上手前先做权限盘点</h4><p class="lnk-site">www.anthropic.com · Plan a limited trial</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>原文分别指向本地沙箱配置、网页端与公开的运行时。文章介绍的是发布时的设计，不担保现在每个版本、配置和扩展有相同边界。</p></details><a class="lnk-open" href="https://www.anthropic.com/research/claude-code-sandboxing#getting-started" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L4"><div class="lnk-top"><span class="lnk-id">L4</span><span class="chip">可选</span><span class="chip">建议第 4 个读</span></div><h4>Claude Code 自动审批：模型在判断什么，又会漏掉什么</h4><p class="lnk-site">本站精读 · </p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>区分命令获准启动和运行后能触达的资源。</p></details><a class="lnk-open" href="https://xiuerhuahuazi.github.io/blog-xiuerhuahuazi/readers/claude-code-auto-mode/" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L5"><div class="lnk-top"><span class="lnk-id">L5</span><span class="chip">可选</span><span class="chip">建议第 5 个读</span></div><h4>从 Claude 的三个产品看纵深防护：先缩小影响范围</h4><p class="lnk-site">本站精读 · </p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>再看单层限制如何进入整体的分层防护。</p></details><a class="lnk-open" href="https://xiuerhuahuazi.github.io/blog-xiuerhuahuazi/readers/how-we-contain-claude/" target="_blank" rel="noopener">打开原文 ↗</a></div></div></div><div class="app-sect" id="glossary"><h3>术语表</h3><p class="desc">短引中带虚线底线的词可以悬停；更多术语及定义在这里，共 4 条，可当速查用。</p><div class="gloss"><div class="gl-item"><div class="gl-head"><span class="gl-en">Approval fatigue</span><span class="gl-zh">审批疲劳</span></div><p class="gl-def">重复审批使人降低注意力；提示次数不是判断质量。</p></div><div class="gl-item"><div class="gl-head"><span class="gl-en">Filesystem isolation</span><span class="gl-zh">文件系统隔离</span></div><p class="gl-def">限制进程可读或可写的路径，实际边界取决于配置和挂载。</p></div><div class="gl-item"><div class="gl-head"><span class="gl-en">Network isolation</span><span class="gl-zh">网络隔离</span></div><p class="gl-def">限制出站可达服务，不能代替检查本地数据被授予哪些权限。</p></div><div class="gl-item"><div class="gl-head"><span class="gl-en">Scoped credential</span><span class="gl-zh">限定作用域的凭据</span></div><p class="gl-def">只允许特定会话、资源和操作的凭据，不出借完整用户权限。</p></div></div></div><div class="app-sect" id="notes"><h3>译者注</h3><p class="desc">正文中上标数字对应这里，解释的是「直译会看不懂」或「原文本身含糊」的地方。</p></div></section><footer><p>原文：David Dworken、Oliver Weller-Davies · Anthropic Engineering，2025-10-20。本文的工程示例、图解和读后笔记为独立解读；原文图片、视频及长段内容不转载。</p><p>原文：<a href="https://www.anthropic.com/research/claude-code-sandboxing" target="_blank" rel="noopener">Beyond permission prompts: making Claude Code more secure and autonomous</a>　·　本文为短引和独立阅读笔记，不是原文的完整译本。</p></footer>
 </main>
 
 <div id="card" class="card" role="tooltip" aria-hidden="true"></div>
@@ -895,10 +912,10 @@ a.lnk::after{opacity:.72}
 
 <div id="toc" class="toc" aria-hidden="true">
   <div class="toc-bg" data-close></div>
-  <nav class="toc-panel"><h3>目录</h3><a class="l2" href="#s-chapter-1"><span class="dot">●</span>确认次数少了，凭什么还更安全？</a><a class="l2" href="#s-chapter-2"><span class="dot">●</span>文件和网络不是同一道门</a><a class="l2" href="#s-chapter-3"><span class="dot">●</span>把高权限凭据留在受控服务里</a></nav>
+  <nav class="toc-panel"><h3>目录</h3><a class="l2" href="#s-keeping-users-secure-on-claude-code"><span class="dot">●</span>审批疲劳：弹窗不是一份授权策略</a><a class="l2" href="#s-sandboxing-a-safer-and-more-autonomous-approach"><span class="dot">●</span>两类隔离与两种部署</a><a class="l2" href="#s-getting-started"><span class="dot">●</span>上手前先做权限盘点</a></nav>
 </div>
 
-<script>window.CARDS={"links":{"L1":{"title_zh":"确认次数少了，凭什么还更安全？：回到原文对应段落","title_en":"Beyond permission prompts: making Claude Code more secure and autonomous","site":"Anthropic","what_zh":"跳到官方原文的对应小节。","tier":"背景","order":1,"url":"https://www.anthropic.com/research/claude-code-sandboxing#keeping-users-secure-on-claude-code"},"L2":{"title_zh":"文件和网络不是同一道门：回到原文对应段落","title_en":"Beyond permission prompts: making Claude Code more secure and autonomous","site":"Anthropic","what_zh":"跳到官方原文的对应小节。","tier":"背景","order":2,"url":"https://www.anthropic.com/research/claude-code-sandboxing#sandboxing-a-safer-and-more-autonomous-approach"},"L3":{"title_zh":"把高权限凭据留在受控服务里：回到原文对应段落","title_en":"Beyond permission prompts: making Claude Code more secure and autonomous","site":"Anthropic","what_zh":"跳到官方原文的对应小节。","tier":"背景","order":3,"url":"https://www.anthropic.com/research/claude-code-sandboxing#two-new-sandboxing-features-in-claude-code"}},"terms":{"approval-fatigue":{"en":"approval fatigue","zh":"审批疲劳","def_zh":"反复确认相似请求让人逐渐机械点击，使少数真正需要判断的风险更容易被漏掉。"}},"notes":{"N1":{"title_zh":"实践提示：确认次数少了，凭什么还更安全？","body_zh":"评审试点时分别记录中断次数和违规操作是否被拒绝。前者改善，不能替代后者的验收。"},"N2":{"title_zh":"实践提示：文件和网络不是同一道门","body_zh":"在隔离测试环境放一个不含秘密的标记文件，验证预期的读写限制；用独立测试记录确认不在授权范围的网络请求被拒绝。不需要拿真实凭据试。"},"N3":{"title_zh":"实践提示：把高权限凭据留在受控服务里","body_zh":"验收既要验证指定分支可以推送，也要确认不授予其他仓库和分支的权限。不要只检查一次正常推送是否成功。"}},"typos":[]};</script>
+<script>window.CARDS={"links":{"L1":{"title_zh":"审批疲劳：弹窗不是一份授权策略","title_en":"The cost of repeated approvals","site":"www.anthropic.com","tier":"背景","order":1,"url":"https://www.anthropic.com/research/claude-code-sandboxing#keeping-users-secure-on-claude-code"},"L2":{"title_zh":"两类隔离与两种部署","title_en":"What runs inside each boundary","site":"www.anthropic.com","tier":"背景","order":2,"url":"https://www.anthropic.com/research/claude-code-sandboxing#sandboxing-a-safer-and-more-autonomous-approach"},"L3":{"title_zh":"上手前先做权限盘点","title_en":"Plan a limited trial","site":"www.anthropic.com","tier":"背景","order":3,"url":"https://www.anthropic.com/research/claude-code-sandboxing#getting-started"},"L4":{"title_zh":"Claude Code 自动审批：模型在判断什么，又会漏掉什么","title_en":"","site":"本站精读","tier":"可选","order":4,"url":"https://xiuerhuahuazi.github.io/blog-xiuerhuahuazi/readers/claude-code-auto-mode/"},"L5":{"title_zh":"从 Claude 的三个产品看纵深防护：先缩小影响范围","title_en":"","site":"本站精读","tier":"可选","order":5,"url":"https://xiuerhuahuazi.github.io/blog-xiuerhuahuazi/readers/how-we-contain-claude/"}},"terms":{"approval-fatigue":{"en":"Approval fatigue","zh":"审批疲劳","def_zh":"重复审批使人降低注意力；提示次数不是判断质量。"},"filesystem-isolation":{"en":"Filesystem isolation","zh":"文件系统隔离","def_zh":"限制进程可读或可写的路径，实际边界取决于配置和挂载。"},"network-isolation":{"en":"Network isolation","zh":"网络隔离","def_zh":"限制出站可达服务，不能代替检查本地数据被授予哪些权限。"},"scope":{"en":"Scoped credential","zh":"限定作用域的凭据","def_zh":"只允许特定会话、资源和操作的凭据，不出借完整用户权限。"}},"notes":{},"typos":[]};</script>
 <script>/* ============================================================
    交互层：句级联动 / 悬停卡片 / 图切换与放大 / 模式与字号
    ============================================================ */
@@ -1025,6 +1042,7 @@ a.lnk::after{opacity:.72}
 
   function placeCard(el) {
     card.classList.add("show");
+    card.setAttribute("aria-hidden", "false");
     var r = el.getBoundingClientRect();
     var cw = card.offsetWidth, ch = card.offsetHeight;
     var sx = window.pageXOffset || 0, sy = window.pageYOffset || 0;
@@ -1042,6 +1060,7 @@ a.lnk::after{opacity:.72}
     clearTimeout(cardTimer);
     if (!card) return;
     if (card.classList.contains("show")) card.classList.remove("show");
+    card.setAttribute("aria-hidden", "true");
   }
   function showCard(el) {
     clearTimeout(cardTimer);
@@ -1084,11 +1103,13 @@ a.lnk::after{opacity:.72}
     }
     var media = $(".fig-media", fig);
     if (media) {
+      var zoom = $('[data-act="zoom"]', media);
       media.addEventListener("click", function (ev) {
-        if (ev.target.closest("a,button")) return;
+        if (ev.target.closest("a,button") && !ev.target.closest('[data-act="zoom"]')) return;
         var img = $("img:not([hidden])", media);
         if (!img) return;
         openLB(img.getAttribute("src"), cap);
+        if (zoom) $("#lbClose").focus();
       });
     }
   });
