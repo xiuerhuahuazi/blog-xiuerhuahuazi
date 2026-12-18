@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>让一队 Claude 并行写 C 编译器：先把失败拆开｜Building a C compiler with a team of parallel Claudes</title>
-<meta name="description" content="让一队 Claude 并行写 C 编译器：先把失败拆开｜Building a C compiler with a team of parallel Claudes：英文短引 + 中文导读，附术语卡、图片解读与延伸阅读地图。">
+<meta name="description" content="让一队 Claude 并行写 C 编译器：先把失败拆开｜Building a C compiler with a team of parallel Claudes：英文短引 + 中文导读，附术语卡、原创图解与延伸阅读地图。">
 <style>/* ============================================================
    双语对照阅读器 · 样式
    设计原则：正文永远是主角；所有"补充层"只在需要时出现
@@ -520,6 +520,22 @@ fig.has-video .fig-bar{opacity:1;top:auto;bottom:10px}
 .cap-video a{color:var(--accent);text-decoration:none;border-bottom:1px dotted #eccdb8}
 .cap-video a:hover{border-bottom-color:var(--accent)}
 
+
+/* Original, clearly separated reading notes. */
+.reader-practice {margin:16px 0 28px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.reader-practice p {margin:0;background:var(--paper-2);border:1px solid var(--rule);padding:14px 16px;border-radius:10px;color:var(--ink-2);font-size:14px;line-height:1.85}
+.reader-practice b {display:block;font-size:12px;color:var(--accent);margin-bottom:4px}
+.source-section {grid-column:1/-1;justify-self:start;color:var(--accent);font-size:13px;padding:4px 2px;text-underline-offset:3px}
+@media(max-width:700px){.reader-practice{grid-template-columns:1fr}}
+body[data-mode="en"] .reader-practice p {display:none}
+
+.section-alias{display:block;height:0;scroll-margin-top:92px}
+body[data-mode="en"] .h-zh,body[data-mode="en"] .h1-zh,body[data-mode="en"] .gist,
+body[data-mode="en"] .cap-zh,body[data-mode="en"] .overview,
+body[data-mode="en"] .appendix,body[data-mode="en"] .howto,body[data-mode="en"] .reader-practice p{display:block}
+.quote-label{display:block;color:var(--accent);font:650 11px/1.3 var(--sans);margin:0 0 .4em}
+.case-steps{margin:.45em 0;padding-inline-start:1.5em}
+.case-steps li{margin:.4em 0}
 </style>
 <script id="site-theme-boot">(function(){var d='dark';try{if(localStorage.getItem('site-theme')==='light'){d='light'}}catch(e){}var h=document.documentElement;h.setAttribute('data-theme',d);try{var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.setAttribute('name','theme-color');document.head.appendChild(m)}m.setAttribute('content',d==='light'?'#eef0f4':'#20222e')}catch(e){}})();</script>
 <style id="site-mast-style">
@@ -845,11 +861,11 @@ a.lnk::after{opacity:.72}
 <header class="topbar">
   <div class="topbar-in">
     <!-- site-nav --><a class="brand blogback" href="../" title="返回双语书架" aria-label="返回双语书架"><span aria-hidden="true">←</span><span class="bb-full">双语书架</span><span class="bb-short">书架</span></a>
-    <a class="brand" href="#top">EN <b>/</b> 中 · 双语短引精读</a>
+    <a class="brand" href="#top">EN <b>/</b> 中 · 逐节导读</a>
     <div class="ctrls">
-      <div class="seg" id="modeSeg" role="group" aria-label="显示模式">
+      <div class="seg" id="modeSeg" role="group" aria-label="短引显示模式">
         <button data-mode="both" class="on">双语</button>
-        <button data-mode="en">EN</button>
+        <button data-mode="en" aria-label="仅切换引文为英文">EN</button>
         <button data-mode="zh">中</button>
       </div>
       <div class="seg" id="fontSeg" role="group" aria-label="字号">
@@ -862,28 +878,41 @@ a.lnk::after{opacity:.72}
 </header>
 
 <main id="top">
-<section class="hero"><p class="kicker">Nicholas Carlini · Anthropic · 2026-02-05</p><h1 class="h1-wrap"><span class="h1-en" lang="en">Building a C compiler with a team of parallel Claudes</span><span class="h1-zh">让一队 Claude 并行写 C 编译器：先把失败拆开</span></h1><div class="hero-meta"><span>英文短引 8 词</span><span>双语短引 <i>3</i> 处</span><span>预计 4 分钟</span><span><a href="https://www.anthropic.com/research/building-c-compiler" target="_blank" rel="noopener" class="lnk">原文地址</a></span></div></section><section class="overview" id="overview"><h2>一分钟导读</h2><p class="ov-sub">译者所加，不是原文的一部分 —— 读完这 3 条，再看原文会快很多。</p><ul class="ov-list"><li><b>阅读说明：</b> 这是短引英中对照与独立导读，不是全文翻译。</li><li><b>规模试验，不是交付模板。</b> 作者报告：约两周、近 2,000 次会话、约 2 万美元 API 成本；产物能构建可启动的 Linux 6.9，但并不是可直接替换 GCC 的编译器。</li><li><b>并行由验证方式决定。</b> 若所有人只能看到同一个失败，就先改测试，让不同负责人能独立证明各自修了什么。</li></ul><div class="compare"><div class="cmp"><h3>读之前先问</h3><ol><li>任务可认领，才不会集体修同一个问题</li></ol></div><div class="cmp win"><h3>读完试着做</h3><ol><li>演示跑通，离可替换还有哪些缺口？</li></ol></div></div><p class="ov-foot">先读核心区别，再挑一个能自己验的例子。需要完整上下文时，请读官方原文。</p></section><div class="colheads"><span>English excerpt</span><span>短引译文</span></div>
+<section class="hero"><p class="kicker">Nicholas Carlini · Anthropic · 2026-02-05</p><h1 class="h1-wrap"><span class="h1-en" lang="en">Building a C compiler with a team of parallel Claudes</span><span class="h1-zh">让一队 Claude 并行写 C 编译器：先把失败拆开</span></h1><div class="hero-meta"><span>英文短引 3 词</span><span>双语短引 <i>1</i> 处</span><span>预计 7 分钟</span><span><a href="https://www.anthropic.com/research/building-c-compiler" target="_blank" rel="noopener" class="lnk">原文地址</a></span></div></section><section class="overview" id="overview"><h2>先看阅读地图，再回原文</h2><p class="ov-sub">译者所加，不是原文的一部分 —— 读完这 3 条，再看原文会快很多。</p><ul class="ov-list"><li><b>阅读说明：</b> 按原文章节顺序组织的深度导读，仅展示少量英中短引，不是全文译本。</li><li><b>规模试验，不是交付模板。</b> 作者报告：约两周、近 2,000 次会话、约 2 万美元 API 成本；产物能构建可启动的 Linux 6.9，但并不是可直接替换 GCC 的编译器。</li><li><b>并行由验证方式决定。</b> 若所有人只能看到同一个失败，就先改测试，让不同负责人能独立证明各自修了什么。</li></ul><div class="compare"><div class="cmp"><h3>读前的问题</h3><ol><li>一轮结束后，谁负责接着做？</li></ol></div><div class="cmp win"><h3>读后要能判断</h3><ol><li>没人工逐步看，不代表不用人工确认</li></ol></div></div><p class="ov-foot">原文要点、本站例子与验收建议各自标明；要核对作者原话或完整素材，跟随本节末尾的原文入口。</p></section>
 <div id="reader">
-<section class="sec" id="s-chapter-1">
-<div class="sec-head"><span class="sec-num">01</span><h2><span class="h-en">Separate work ownership</span><span class="h-zh">任务可认领，才不会集体修同一个问题</span></h2></div><div class="gist"><span class="gist-label">本节要点</span><p>各会话有独立的工作副本，通过共享仓库的认领记录避免重复领同一项工作。这是早期原型，并没有一个总调度智能体。</p></div>
+<section class="sec" id="s-enabling-long-running-claudes">
+<span class="section-alias" id="s-chapter-1"></span><div class="sec-head"><span class="sec-num">01</span><h2><span class="h-en">Keeping the work moving</span><span class="h-zh">一轮结束后，谁负责接着做？</span></h2></div><div class="gist"><span class="gist-label">原文关键点</span><p>作者用外部循环启动下一次会话，跨会话进度不能只存在对话里。循环能让任务继续，却不会自动证明下一步合理。</p></div>
 <div class="reader-body">
-<div class="row" data-rid="chapter-1-b0"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="chapter-1-b0-0">Running Claude in parallel</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="chapter-1-b0-0">让 Claude 并行运行<sup class='tn' data-note='N1'>1</sup></span></p></div></div>
-</div>
+
+</div><div class="reader-practice"><p><b>怎么用（本站示例）</b><span>分三轮整理一批设计素材。每轮结束只把尚未处理的素材、规则版本、失败项和已验收成果留给接手者，不要求接手者重读整个聊天记录。</span></p><p><b>怎么验（本站建议）</b><span>关掉上一轮，换一个干净会话。给它相同仓库，观察是否从首个未完成事项继续，且不重复提交已通过的素材。</span></p><a class="source-section" href="https://www.anthropic.com/research/building-c-compiler#enabling-long-running-claudes" target="_blank" rel="noopener">读原文章节 ↗</a></div>
 </section>
-<section class="sec" id="s-chapter-2">
-<div class="sec-head"><span class="sec-num">02</span><h2><span class="h-en">Make failures separable</span><span class="h-zh">把「整个系统失败」变成可单独验证的小故障</span></h2></div><div class="gist"><span class="gist-label">本节要点</span><p>内核构建把所有会话堵在同一个故障上。作者用 GCC 编译大部分文件，只把选中的文件交给新编译器，借此定位多个可并行处理的差异。单文件通过后，仍需查只在组合下出现的失败。</p></div>
+<section class="sec" id="s-running-claude-in-parallel">
+<div class="sec-head"><span class="sec-num">02</span><h2><span class="h-en">Task ownership and integration</span><span class="h-zh">分工靠认领记录，不靠互相猜</span></h2></div><div class="gist"><span class="gist-label">原文关键点</span><p>会话各用独立工作副本，通过共享 Git 仓库登记对任务的认领；这是没有总协调智能体的早期原型。任务认领和代码整合是两道不同检查。</p></div>
 <div class="reader-body">
-<div class="row" data-rid="chapter-2-b0"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="chapter-2-b0-0">Make parallelism easy</span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="chapter-2-b0-0">让并行变得容易<sup class='tn' data-note='N2'>2</sup></span></p></div></div>
-</div>
+
+</div><div class="reader-practice"><p><b>怎么用（本站示例）</b><span>两个会话分别修改词条导入和搜索呈现。若都需要改数据格式，就把格式变更单列为先行任务，而不是让两边各定一种结构。</span></p><p><b>怎么验（本站建议）</b><span>让两个会话尝试认领同一任务，只允许一个成为负责人；再用干净克隆构建最终合并版本，确认双方功能同时可用。</span></p><a class="source-section" href="https://www.anthropic.com/research/building-c-compiler#running-claude-in-parallel" target="_blank" rel="noopener">读原文章节 ↗</a></div>
 </section>
-<section class="sec" id="s-chapter-3">
-<div class="sec-head"><span class="sec-num">03</span><h2><span class="h-en">Draw the delivery boundary</span><span class="h-zh">演示跑通，离可替换还有哪些缺口？</span></h2></div><div class="gist"><span class="gist-label">本节要点</span><p>作者列出几个重要限制：x86 启动的 16 位阶段借助 GCC，演示使用了 GCC 工具链的汇编器和链接器，生成代码效率也落后。能启动内核与独立、性能达标、可替换是不同结论。</p></div>
+<section class="sec" id="s-lessons-from-programming-with-claude-agent-teams">
+<span class="section-alias" id="s-chapter-2"></span><span class="section-alias" id="s-chapter-3"></span><div class="sec-head"><span class="sec-num">03</span><h2><span class="h-en">Make failures separable</span><span class="h-zh">把一个大失败拆成可复验的小失败</span></h2></div><div class="gist"><span class="gist-label">原文关键点</span><p>作者用 GCC 处理大部分内核文件，只让新编译器处理选中的部分，以便分开定位故障。文章还区分了回归测试、可读的简短反馈以及文档、性能等专门角色。</p></div>
 <div class="reader-body">
-<div class="row" data-rid="chapter-3-b0"><div class="cell en" lang="en"><p class="para"><span class="s" data-k="chapter-3-b0-0"><span class='term' data-term='evaluation'>Evaluation</span></span></p></div><div class="cell zh"><p class="para"><span class="s" data-k="chapter-3-b0-0"><span class='term' data-term='evaluation'>评测</span><sup class='tn' data-note='N3'>3</sup></span></p></div></div>
-</div>
+<div class="row" data-rid="lessons-from-programming-with-claude-agent-teams-b0"><div class="cell en" lang="en"><small class="quote-label">英文短引</small><p class="para"><span class="s" data-k="lessons-from-programming-with-claude-agent-teams-b0-0">Make parallelism easy</span></p></div><div class="cell zh"><small class="quote-label">短引译文</small><p class="para"><span class="s" data-k="lessons-from-programming-with-claude-agent-teams-b0-0">让并行变得容易</span></p></div></div>
+<figure class="row wide fig" id="original-figure" data-cap="从共同堵点到可分工的试验"><div class="fig-media"><img class="still" src="media/original-reading-diagram.svg" loading="lazy" decoding="async" alt="三阶段：固定旧版参照、只替换少量部分、合并后复验整个系统。"><div class="fig-bar"><button data-act="zoom">放大</button></div></div><figcaption><p class="cap-zh"><b>从共同堵点到可分工的试验</b>　本站原创图解，不是原文截图。</p><p class="cap-en">三阶段：固定旧版参照、只替换少量部分、合并后复验整个系统。</p><p><a class="source-section" href="https://www.anthropic.com/research/building-c-compiler#lessons-from-programming-with-claude-agent-teams" target="_blank" rel="noopener">对照对应原文 ↗</a></p><details class="howto" open><summary>这张图怎么看（3 条）</summary><ol><li>固定参照：用旧版保持大部分链路不变</li><li>替换局部：每一组只改变一段并留下复验证据</li><li>组合复验：在同一候选版本测试交互和全流程</li></ol><p class="takeaway">一句话：并行的单位是能独立判定的故障，不是多开一个窗口。</p></details></figcaption></figure>
+</div><div class="reader-practice"><p><b>怎么用（本站示例）</b><span>迁移报表导出器时，先只替换行排序，余下步骤用旧实现。另一个会话只处理日期格式。最后用相同输入把新版全路径连起来。</span></p><p><b>怎么验（本站建议）</b><span>记录每个局部试验的固定输入、被替换的阶段和旧版结果。增加一条组合案例，确认「排序与日期合在一起」不会让记录错位。</span></p><a class="source-section" href="https://www.anthropic.com/research/building-c-compiler#lessons-from-programming-with-claude-agent-teams" target="_blank" rel="noopener">读原文章节 ↗</a></div>
+</section>
+<section class="sec" id="s-stress-testing-the-limits-of-agent-teams">
+<div class="sec-head"><span class="sec-num">04</span><h2><span class="h-en">Capability and dependency limits</span><span class="h-zh">能启动内核，不等于能替换工具链</span></h2></div><div class="gist"><span class="gist-label">原文关键点</span><p>作者报告近 2,000 次 Claude Code 会话、约两周、近 2 万美元 API 成本，产物能构建可启动的 Linux 6.9；x86 16 位启动阶段仍借助 GCC，演示也用了 GCC 的汇编器和链接器。</p></div>
+<div class="reader-body">
+
+</div><div class="reader-practice"><p><b>怎么用（本站示例）</b><span>给一个替代工具做验收阶梯：能跑样例、能处理目标工作负载、可不依赖旧部件、满足性能线。不要把第一项成功写成第四项完成。</span></p><p><b>怎么验（本站建议）</b><span>从可复现构建记录中列出旧工具依赖，再在约定的测试环境对比正确性和运行耗时。缺哪项证据就停在哪一级。</span></p><a class="source-section" href="https://www.anthropic.com/research/building-c-compiler#stress-testing-the-limits-of-agent-teams" target="_blank" rel="noopener">读原文章节 ↗</a></div>
+</section>
+<section class="sec" id="s-looking-forward">
+<div class="sec-head"><span class="sec-num">05</span><h2><span class="h-en">Evidence before adoption</span><span class="h-zh">没人工逐步看，不代表不用人工确认</span></h2></div><div class="gist"><span class="gist-label">原文关键点</span><p>作者把实验看作能力边界测试，同时提醒自动化开发中通过测试不意味着工作已经可以交付。单个研究案例不能给出其他项目的成本回报。</p></div>
+<div class="reader-body">
+
+</div><div class="reader-practice"><p><b>怎么用（本站示例）</b><span>如果要试多会话，用同一类小需求对比一人一会话与双会话；记录完成时间，也记人工处理冲突、补验和返工的时间。</span></p><p><b>怎么验（本站建议）</b><span>两组都从可比基线出发，用同一验收流程。若双会话只写得更快却多花同等复核时间，不据此扩大并行。</span></p><a class="source-section" href="https://www.anthropic.com/research/building-c-compiler#looking-forward" target="_blank" rel="noopener">读原文章节 ↗</a></div>
 </section>
 </div>
-<section class="appendix" id="appendix"><div class="app-head"><h2>补充材料</h2></div><p class="app-sub">下面几块都是译者所加，用来补上原文没展开的部分。正文里的虚线链接、虚线术语、上标数字，都能悬停看卡片；这里给出完整的清单，方便你事后再回头查。</p><div class="app-sect" id="links"><h3>延伸阅读地图</h3><p class="desc">本站从原文选出 3 处章节与演示。按「不读会不会误解本文」分成三档：必读 / 背景 / 可选，建议顺序即卡片上标注的数字。每条都写了「不点开也能拿到的重点」，需要深入时，可直接回到对应章节。</p><div class="lnk-grid"><div class="lnk-card" id="link-L1"><div class="lnk-top"><span class="lnk-id">L1</span><span class="chip bg">背景</span><span class="chip">建议第 1 个读</span></div><h4>任务可认领，才不会集体修同一个问题：回到原文对应段落</h4><p class="lnk-site">Anthropic · Building a C compiler with a team of parallel Claudes</p><p><b>这是什么：</b>跳到官方原文的对应小节。</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>各会话有独立的工作副本，通过共享仓库的认领记录避免重复领同一项工作。这是早期原型，并没有一个总调度智能体。</p></details><a class="lnk-open" href="https://www.anthropic.com/research/building-c-compiler#running-claude-in-parallel" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L2"><div class="lnk-top"><span class="lnk-id">L2</span><span class="chip bg">背景</span><span class="chip">建议第 2 个读</span></div><h4>把「整个系统失败」变成可单独验证的小故障：回到原文对应段落</h4><p class="lnk-site">Anthropic · Building a C compiler with a team of parallel Claudes</p><p><b>这是什么：</b>跳到官方原文的对应小节。</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>内核构建把所有会话堵在同一个故障上。作者用 GCC 编译大部分文件，只把选中的文件交给新编译器，借此定位多个可并行处理的差异。单文件通过后，仍需查只在组合下出现的失败。</p></details><a class="lnk-open" href="https://www.anthropic.com/research/building-c-compiler#make-parallelism-easy" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L3"><div class="lnk-top"><span class="lnk-id">L3</span><span class="chip bg">背景</span><span class="chip">建议第 3 个读</span></div><h4>演示跑通，离可替换还有哪些缺口？：回到原文对应段落</h4><p class="lnk-site">Anthropic · Building a C compiler with a team of parallel Claudes</p><p><b>这是什么：</b>跳到官方原文的对应小节。</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>作者列出几个重要限制：x86 启动的 16 位阶段借助 GCC，演示使用了 GCC 工具链的汇编器和链接器，生成代码效率也落后。能启动内核与独立、性能达标、可替换是不同结论。</p></details><a class="lnk-open" href="https://www.anthropic.com/research/building-c-compiler#evaluation" target="_blank" rel="noopener">打开原文 ↗</a></div></div></div><div class="app-sect" id="glossary"><h3>术语表</h3><p class="desc">正文里带虚线底线的词，悬停即出解释；这里是完整 1 条，可当速查用。</p><div class="gloss"><div class="gl-item"><div class="gl-head"><span class="gl-en">Evaluation</span><span class="gl-zh">评测</span></div><p class="gl-def">用明确的输入、预期和覆盖范围比较结果。能完成一个演示不等于实现了所有行为。</p></div></div></div><div class="app-sect" id="notes"><h3>译者注</h3><p class="desc">正文中上标数字对应这里，解释的是「直译会看不懂」或「原文本身含糊」的地方。</p><div class="note-item"><div class="note-n">01</div><div><h4>实践提示：任务可认领，才不会集体修同一个问题</h4><p>小团队可以先用一张认领表，一条记录写清负责人、可改范围、交接证据。锁住的是任务归属，不保证碰不到同一文件；合并后仍要整体验收。</p></div></div><div class="note-item"><div class="note-n">02</div><div><h4>实践提示：把「整个系统失败」变成可单独验证的小故障</h4><p>例如替换一套 CSV 汇总流程，先只替换字段校验或聚合中的一段，并把其他步骤固定为旧版；最后再用同一批输入跑完整的新链路。</p></div></div><div class="note-item"><div class="note-n">03</div><div><h4>实践提示：演示跑通，离可替换还有哪些缺口？</h4><p>在复刻式项目的验收表里分开写「跑通的场景」「借用的旧部件」「未达标的性能」；不要让其中一项的绿灯替另外两项背书。</p></div></div></div></section><footer><p>来源：Nicholas Carlini · Anthropic，2026-02-05。本页仅摘录少量英文短引；章节要点、实践提示均为本站整理。</p><p>原文：<a href="https://www.anthropic.com/research/building-c-compiler" target="_blank" rel="noopener">Building a C compiler with a team of parallel Claudes</a>　·　本文为短引和独立阅读笔记，不是原文的完整译本。</p></footer>
+<section class="overview" id="worked-example"><h2>把引擎升级后的批处理故障拆开</h2><p class="ov-sub">本站原创例子，不是作者原文或生产测试记录。</p><ul class="ov-list"><li><b>情景：</b>有 30 个场景在同一个导出任务里失败，整个任务只报告失败。先固定旧版导出器，仅将可独立比较的场景分配给两位执行者，再组合改动验证跨场景资源。</li><li><b>验收证据：</b>同组素材逐个可导出、最终合并提交中整批导出可重复、无重复认领；若逐个通过但整批失败，保留组合失败证据，不宣布迁移成功。</li></ul></section><section class="appendix" id="appendix"><div class="app-head"><h2>补充材料</h2></div><p class="app-sub">下面几块都是译者所加，用来补上原文没展开的部分。正文里的虚线链接、虚线术语、上标数字，都能悬停看卡片；这里给出完整的清单，方便你事后再回头查。</p><div class="app-sect" id="links"><h3>延伸阅读地图</h3><p class="desc">本站整理了 7 条原文回查与相关精读入口。按「不读会不会误解本文」分成三档：必读 / 背景 / 可选，建议顺序即卡片上标注的数字。每条都写了「不点开也能拿到的重点」，需要深入时，可直接回到对应章节。</p><div class="lnk-grid"><div class="lnk-card" id="link-L1"><div class="lnk-top"><span class="lnk-id">L1</span><span class="chip bg">背景</span><span class="chip">建议第 1 个读</span></div><h4>一轮结束后，谁负责接着做？</h4><p class="lnk-site">www.anthropic.com · Keeping the work moving</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>作者用外部循环启动下一次会话，跨会话进度不能只存在对话里。循环能让任务继续，却不会自动证明下一步合理。</p></details><a class="lnk-open" href="https://www.anthropic.com/research/building-c-compiler#enabling-long-running-claudes" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L2"><div class="lnk-top"><span class="lnk-id">L2</span><span class="chip bg">背景</span><span class="chip">建议第 2 个读</span></div><h4>分工靠认领记录，不靠互相猜</h4><p class="lnk-site">www.anthropic.com · Task ownership and integration</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>会话各用独立工作副本，通过共享 Git 仓库登记对任务的认领；这是没有总协调智能体的早期原型。任务认领和代码整合是两道不同检查。</p></details><a class="lnk-open" href="https://www.anthropic.com/research/building-c-compiler#running-claude-in-parallel" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L3"><div class="lnk-top"><span class="lnk-id">L3</span><span class="chip bg">背景</span><span class="chip">建议第 3 个读</span></div><h4>把一个大失败拆成可复验的小失败</h4><p class="lnk-site">www.anthropic.com · Make failures separable</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>作者用 GCC 处理大部分内核文件，只让新编译器处理选中的部分，以便分开定位故障。文章还区分了回归测试、可读的简短反馈以及文档、性能等专门角色。</p></details><a class="lnk-open" href="https://www.anthropic.com/research/building-c-compiler#lessons-from-programming-with-claude-agent-teams" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L4"><div class="lnk-top"><span class="lnk-id">L4</span><span class="chip bg">背景</span><span class="chip">建议第 4 个读</span></div><h4>能启动内核，不等于能替换工具链</h4><p class="lnk-site">www.anthropic.com · Capability and dependency limits</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>作者报告近 2,000 次 Claude Code 会话、约两周、近 2 万美元 API 成本，产物能构建可启动的 Linux 6.9；x86 16 位启动阶段仍借助 GCC，演示也用了 GCC 的汇编器和链接器。</p></details><a class="lnk-open" href="https://www.anthropic.com/research/building-c-compiler#stress-testing-the-limits-of-agent-teams" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L5"><div class="lnk-top"><span class="lnk-id">L5</span><span class="chip bg">背景</span><span class="chip">建议第 5 个读</span></div><h4>没人工逐步看，不代表不用人工确认</h4><p class="lnk-site">www.anthropic.com · Evidence before adoption</p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>作者把实验看作能力边界测试，同时提醒自动化开发中通过测试不意味着工作已经可以交付。单个研究案例不能给出其他项目的成本回报。</p></details><a class="lnk-open" href="https://www.anthropic.com/research/building-c-compiler#looking-forward" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L6"><div class="lnk-top"><span class="lnk-id">L6</span><span class="chip">可选</span><span class="chip">建议第 6 个读</span></div><h4>构建有效的智能体：先选简单的做法</h4><p class="lnk-site">本站精读 · </p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>判断任务什么时候能拆成彼此独立的工作单元。</p></details><a class="lnk-open" href="https://xiuerhuahuazi.github.io/blog-xiuerhuahuazi/readers/building-effective-agents/" target="_blank" rel="noopener">打开原文 ↗</a></div><div class="lnk-card" id="link-L7"><div class="lnk-top"><span class="lnk-id">L7</span><span class="chip">可选</span><span class="chip">建议第 7 个读</span></div><h4>Messages API 迁到 Rust：如何证明新旧行为一致</h4><p class="lnk-site">本站精读 · </p><details><summary>不点开也能拿到的重点</summary><p style='margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--ink-2)'>区别从头探索与拿已有系统当对照的工程迁移。</p></details><a class="lnk-open" href="https://xiuerhuahuazi.github.io/blog-xiuerhuahuazi/readers/migrating-api-to-rust/" target="_blank" rel="noopener">打开原文 ↗</a></div></div></div><div class="app-sect" id="glossary"><h3>术语表</h3><p class="desc">短引中带虚线底线的词可以悬停；更多术语及定义在这里，共 4 条，可当速查用。</p><div class="gloss"><div class="gl-item"><div class="gl-head"><span class="gl-en">Working copy</span><span class="gl-zh">工作副本</span></div><p class="gl-def">每位执行者使用的独立代码目录。能减少互相覆盖，但最终仍需把变更整合验证。</p></div><div class="gl-item"><div class="gl-head"><span class="gl-en">Reference oracle</span><span class="gl-zh">参考判定器</span></div><p class="gl-def">用已知行为的实现给新实现提供对照结果；它的适用范围要显式说明。</p></div><div class="gl-item"><div class="gl-head"><span class="gl-en">Regression</span><span class="gl-zh">回归</span></div><p class="gl-def">原本正常的行为在变更后失效；修复当前故障时也要观察旧场景。</p></div><div class="gl-item"><div class="gl-head"><span class="gl-en">Task claim</span><span class="gl-zh">任务认领</span></div><p class="gl-def">明确哪一位执行者有权处理某个工作项，避免不同会话重复修同一问题。</p></div></div></div><div class="app-sect" id="notes"><h3>译者注</h3><p class="desc">正文中上标数字对应这里，解释的是「直译会看不懂」或「原文本身含糊」的地方。</p></div></section><footer><p>原文：Nicholas Carlini · Anthropic，2026-02-05。本文的工程示例、图解和读后笔记为独立解读；原文图片、视频及长段内容不转载。</p><p>原文：<a href="https://www.anthropic.com/research/building-c-compiler" target="_blank" rel="noopener">Building a C compiler with a team of parallel Claudes</a>　·　本文为短引和独立阅读笔记，不是原文的完整译本。</p></footer>
 </main>
 
 <div id="card" class="card" role="tooltip" aria-hidden="true"></div>
@@ -895,10 +924,10 @@ a.lnk::after{opacity:.72}
 
 <div id="toc" class="toc" aria-hidden="true">
   <div class="toc-bg" data-close></div>
-  <nav class="toc-panel"><h3>目录</h3><a class="l2" href="#s-chapter-1"><span class="dot">●</span>任务可认领，才不会集体修同一个问题</a><a class="l2" href="#s-chapter-2"><span class="dot">●</span>把「整个系统失败」变成可单独验证的小故障</a><a class="l2" href="#s-chapter-3"><span class="dot">●</span>演示跑通，离可替换还有哪些缺口？</a></nav>
+  <nav class="toc-panel"><h3>目录</h3><a class="l2" href="#s-enabling-long-running-claudes"><span class="dot">●</span>一轮结束后，谁负责接着做？</a><a class="l2" href="#s-running-claude-in-parallel"><span class="dot">●</span>分工靠认领记录，不靠互相猜</a><a class="l2" href="#s-lessons-from-programming-with-claude-agent-teams"><span class="dot">●</span>把一个大失败拆成可复验的小失败</a><a class="l2" href="#s-stress-testing-the-limits-of-agent-teams"><span class="dot">●</span>能启动内核，不等于能替换工具链</a><a class="l2" href="#s-looking-forward"><span class="dot">●</span>没人工逐步看，不代表不用人工确认</a></nav>
 </div>
 
-<script>window.CARDS={"links":{"L1":{"title_zh":"任务可认领，才不会集体修同一个问题：回到原文对应段落","title_en":"Building a C compiler with a team of parallel Claudes","site":"Anthropic","what_zh":"跳到官方原文的对应小节。","tier":"背景","order":1,"url":"https://www.anthropic.com/research/building-c-compiler#running-claude-in-parallel"},"L2":{"title_zh":"把「整个系统失败」变成可单独验证的小故障：回到原文对应段落","title_en":"Building a C compiler with a team of parallel Claudes","site":"Anthropic","what_zh":"跳到官方原文的对应小节。","tier":"背景","order":2,"url":"https://www.anthropic.com/research/building-c-compiler#make-parallelism-easy"},"L3":{"title_zh":"演示跑通，离可替换还有哪些缺口？：回到原文对应段落","title_en":"Building a C compiler with a team of parallel Claudes","site":"Anthropic","what_zh":"跳到官方原文的对应小节。","tier":"背景","order":3,"url":"https://www.anthropic.com/research/building-c-compiler#evaluation"}},"terms":{"evaluation":{"en":"Evaluation","zh":"评测","def_zh":"用明确的输入、预期和覆盖范围比较结果。能完成一个演示不等于实现了所有行为。"}},"notes":{"N1":{"title_zh":"实践提示：任务可认领，才不会集体修同一个问题","body_zh":"小团队可以先用一张认领表，一条记录写清负责人、可改范围、交接证据。锁住的是任务归属，不保证碰不到同一文件；合并后仍要整体验收。"},"N2":{"title_zh":"实践提示：把「整个系统失败」变成可单独验证的小故障","body_zh":"例如替换一套 CSV 汇总流程，先只替换字段校验或聚合中的一段，并把其他步骤固定为旧版；最后再用同一批输入跑完整的新链路。"},"N3":{"title_zh":"实践提示：演示跑通，离可替换还有哪些缺口？","body_zh":"在复刻式项目的验收表里分开写「跑通的场景」「借用的旧部件」「未达标的性能」；不要让其中一项的绿灯替另外两项背书。"}},"typos":[]};</script>
+<script>window.CARDS={"links":{"L1":{"title_zh":"一轮结束后，谁负责接着做？","title_en":"Keeping the work moving","site":"www.anthropic.com","tier":"背景","order":1,"url":"https://www.anthropic.com/research/building-c-compiler#enabling-long-running-claudes"},"L2":{"title_zh":"分工靠认领记录，不靠互相猜","title_en":"Task ownership and integration","site":"www.anthropic.com","tier":"背景","order":2,"url":"https://www.anthropic.com/research/building-c-compiler#running-claude-in-parallel"},"L3":{"title_zh":"把一个大失败拆成可复验的小失败","title_en":"Make failures separable","site":"www.anthropic.com","tier":"背景","order":3,"url":"https://www.anthropic.com/research/building-c-compiler#lessons-from-programming-with-claude-agent-teams"},"L4":{"title_zh":"能启动内核，不等于能替换工具链","title_en":"Capability and dependency limits","site":"www.anthropic.com","tier":"背景","order":4,"url":"https://www.anthropic.com/research/building-c-compiler#stress-testing-the-limits-of-agent-teams"},"L5":{"title_zh":"没人工逐步看，不代表不用人工确认","title_en":"Evidence before adoption","site":"www.anthropic.com","tier":"背景","order":5,"url":"https://www.anthropic.com/research/building-c-compiler#looking-forward"},"L6":{"title_zh":"构建有效的智能体：先选简单的做法","title_en":"","site":"本站精读","tier":"可选","order":6,"url":"https://xiuerhuahuazi.github.io/blog-xiuerhuahuazi/readers/building-effective-agents/"},"L7":{"title_zh":"Messages API 迁到 Rust：如何证明新旧行为一致","title_en":"","site":"本站精读","tier":"可选","order":7,"url":"https://xiuerhuahuazi.github.io/blog-xiuerhuahuazi/readers/migrating-api-to-rust/"}},"terms":{"work-copy":{"en":"Working copy","zh":"工作副本","def_zh":"每位执行者使用的独立代码目录。能减少互相覆盖，但最终仍需把变更整合验证。"},"oracle":{"en":"Reference oracle","zh":"参考判定器","def_zh":"用已知行为的实现给新实现提供对照结果；它的适用范围要显式说明。"},"regression":{"en":"Regression","zh":"回归","def_zh":"原本正常的行为在变更后失效；修复当前故障时也要观察旧场景。"},"task-claim":{"en":"Task claim","zh":"任务认领","def_zh":"明确哪一位执行者有权处理某个工作项，避免不同会话重复修同一问题。"}},"notes":{},"typos":[]};</script>
 <script>/* ============================================================
    交互层：句级联动 / 悬停卡片 / 图切换与放大 / 模式与字号
    ============================================================ */
@@ -1025,6 +1054,7 @@ a.lnk::after{opacity:.72}
 
   function placeCard(el) {
     card.classList.add("show");
+    card.setAttribute("aria-hidden", "false");
     var r = el.getBoundingClientRect();
     var cw = card.offsetWidth, ch = card.offsetHeight;
     var sx = window.pageXOffset || 0, sy = window.pageYOffset || 0;
@@ -1042,6 +1072,7 @@ a.lnk::after{opacity:.72}
     clearTimeout(cardTimer);
     if (!card) return;
     if (card.classList.contains("show")) card.classList.remove("show");
+    card.setAttribute("aria-hidden", "true");
   }
   function showCard(el) {
     clearTimeout(cardTimer);
@@ -1084,11 +1115,13 @@ a.lnk::after{opacity:.72}
     }
     var media = $(".fig-media", fig);
     if (media) {
+      var zoom = $('[data-act="zoom"]', media);
       media.addEventListener("click", function (ev) {
-        if (ev.target.closest("a,button")) return;
+        if (ev.target.closest("a,button") && !ev.target.closest('[data-act="zoom"]')) return;
         var img = $("img:not([hidden])", media);
         if (!img) return;
         openLB(img.getAttribute("src"), cap);
+        if (zoom) $("#lbClose").focus();
       });
     }
   });

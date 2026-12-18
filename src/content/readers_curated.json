@@ -115,93 +115,93 @@
     },
     "rethinking-claude-code-best-practices": {
       "category": "工程实践",
-      "blurb": "从提示词转向工程门禁：读懂审批、隔离、验收和会话编排如何分工。双语短引与原创解读，不是全文翻译。",
-      "format": "excerpt"
+      "blurb": "从提示词转向工程门禁：按原文 11 节拆开审批、隔离、验收与会话编排，再用博客分页问题复验这套方法。",
+      "format": "deep-guide"
     },
     "code-execution-with-mcp": {
       "category": "工具与技能",
       "blurb": "MCP 负责连接系统，代码运行层负责搬运和筛选数据；模型只读决策所需的接口和结果。原文的大幅节省来自一个示例，不是通用承诺。",
-      "format": "excerpt"
+      "format": "deep-guide"
     },
     "equipping-agents-for-the-real-world-with-agent-skills": {
       "category": "工具与技能",
       "blurb": "技能不是把更多内容塞进系统提示，而是把指令、参考和脚本按层存放，需要时再读。",
-      "format": "excerpt"
+      "format": "deep-guide"
     },
     "effective-harnesses-for-long-running-agents": {
       "category": "智能体架构",
       "blurb": "跨窗口工作不是把聊天记得更久，而是留下启动方式、未完成清单、提交和能复跑的验证。",
-      "format": "excerpt"
+      "format": "deep-guide"
     },
     "demystifying-evals-for-ai-agents": {
       "category": "工程实践",
       "blurb": "从真实故障写第一条测试，用环境状态判定结果；多次独立运行，再判断是模型问题、评分问题还是环境问题。",
-      "format": "excerpt"
+      "format": "deep-guide"
     },
     "infrastructure-noise": {
       "category": "工程实践",
       "blurb": "模型不换，只改可用资源也可能改变跑分。先确认比较的是模型能力，还是整套工具链在特定资源下的表现。",
-      "format": "excerpt"
+      "format": "deep-guide"
     },
     "building-effective-agents": {
       "category": "智能体架构",
       "blurb": "先确定谁控制执行路径，再决定要不要上自主智能体。",
-      "format": "excerpt"
+      "format": "deep-guide"
     },
     "multi-agent-research-system": {
       "category": "智能体协作",
       "blurb": "把查证任务分给互不重复的调查者，再把证据收回同一处。",
-      "format": "excerpt"
+      "format": "deep-guide"
     },
     "effective-context-engineering-for-ai-agents": {
       "category": "智能体架构",
       "blurb": "不只优化提示词，还要管理工具、历史、外部资料和工作状态何时进入上下文。",
-      "format": "excerpt"
+      "format": "deep-guide"
     },
     "contextual-retrieval": {
       "category": "智能体架构",
       "blurb": "一个切片脱离原文后还讲得清对象和版本吗？这关系到它能不能被搜到。",
-      "format": "excerpt"
+      "format": "deep-guide"
     },
     "writing-tools-for-agents": {
       "category": "工程实践",
       "blurb": "工具不等于把 API 原样开放；它需要让模型选对、用对，还能从返回结果决定下一步。",
-      "format": "excerpt"
+      "format": "deep-guide"
     },
     "advanced-tool-use": {
       "category": "工程实践",
       "blurb": "三种机制各管一类问题：找工具、串多步调用、说明正确参数用法。",
-      "format": "excerpt"
+      "format": "deep-guide"
     },
     "claude-code-sandboxing": {
       "category": "安全",
       "blurb": "当智能体开始执行命令，与其频繁问「允不允许这一步」，不如先约束它和子进程能接触哪些文件、访问哪些服务。",
-      "format": "excerpt"
+      "format": "deep-guide"
     },
     "claude-code-auto-mode": {
       "category": "安全",
       "blurb": "两道判断分工：识别流入上下文的可疑内容、在工具执行前对照用户授权。它能减少打扰，却无法代替高影响操作的确定性约束。",
-      "format": "excerpt"
+      "format": "deep-guide"
     },
     "how-we-contain-claude": {
       "category": "安全",
       "blurb": "不同产品的隔离层不必相同。共通的思路是约束模型、运行环境和外部输入，并把最大可触达范围当成一个需要验收的设计结果。",
-      "format": "excerpt"
+      "format": "deep-guide"
     },
     "confidential-inference-trusted-vms": {
       "category": "安全",
       "blurb": "把保护从「传输中加密」延伸到「谁可以解密并处理」。本文介绍验证运行环境与按证明发放密钥的研究设计，不等于所有 API 已经具备这种保障。",
-      "format": "excerpt"
+      "format": "deep-guide"
     },
     "building-c-compiler": {
       "category": "工程实践",
       "blurb": "16 个智能体曾卡在同一个 Linux 构建故障。真正恢复并行的不是加会话，而是借 GCC 把一个大失败切成能各自验证的小问题。",
-      "format": "excerpt"
+      "format": "deep-guide"
     },
     "migrating-api-to-rust": {
       "category": "工程实践",
       "blurb": "测试通过约 98%，初期真实流量里却只有约四分之一的输入匹配。Anthropic 如何以现有服务为参照，用分段比较和三层验证处理这场迁移。",
-      "format": "excerpt"
+      "format": "deep-guide"
     }
   }
 }
