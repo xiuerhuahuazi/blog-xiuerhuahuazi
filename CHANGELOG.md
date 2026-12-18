@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- **18 篇 Anthropic 精读补全文（2026-12-18）**：把 12-18 先加入的 18 篇 `deep-guide` 短读（主文章《Rethinking Claude Code best practices》+ X 推文列的 20 篇 Anthropic 文章里缺的 17 篇）换成含完整原文的逐句双语精读：2,830 句对、56,720 英文词、341 术语、85 图。逐篇在 `bilingual-readers/<slug>/` 用 `bilingual-annotated-reader` v2.3.3 重建（按原始 HTML 对账，补回 defuddle 吞的表/标题/视频等），`cloud/` 经 `import_readers.py --force` 导入；`readers_curated.json` 删 18 个 `format: deep-guide`。18 篇全部 `gate --shots` 自动验证通过、独立审校「严重」0、人工确认 ✅。书架 46 篇 / 7,699 句对 / 858 术语 / 232 图。`tools/oneoff/patch_reader_meta.py` 的 DESCRIPTIONS 扩到 46 条（18 条新 description）并已 `--apply`；`patch_finding_unknowns_alt.py --apply` 一并重跑。
+- **精读 skill 2.3.3 的 3 个修复（2026-12-18 回灌）**：`shots.mjs` 探针补 `--window-size=${W},${H}`（原先 800 量偏移、1500 截图，长文分区截图错位）；`smoke.mjs` 的「无模板残留」先 clone `main` 并移除 `pre,code` 再查 `{{`（原文代码里的 `{{WHOLE_DOCUMENT}}` 不再误报）；`templates/style.css` 单语模式补 `.h3-zh` / `.h3-en` 的隐藏（18 篇 `src/style.css` 同步补两行并重建）。
+
 ### Added
 
 - 新增内容板块「外链」：`src/content/links.json`（首条 `poteto-fyi`）驱动 `/links/`，整张卡外链新窗口打开，显示标题、域名、一句推荐与标签，无 JS 可读；`tools/blog/links.py` 校验必填字段、http(s) 绝对地址、slug 唯一、tags 与 added 格式，文件缺失即失败，按 added 倒序。导航在「词表」后加「外链」，sitemap 加 `links/`；词表页脚补一句整理版在 poteto.fyi；新增 `tests/test_links.py`（6 条）。

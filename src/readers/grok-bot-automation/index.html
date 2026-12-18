@@ -793,8 +793,11 @@ a.lnk::after{opacity:.72}
   .card{box-shadow:none!important}
   .fig-bar,.lb,.toc,.topbar,.site-mast{display:none!important}
 }
-</style>
 
+/* ---------- 9. 长词 / 长 URL 可断行（390px 不横向溢出） ---------- */
+.lnk-card,.lnk-card p,.lnk-card h4,.lnk-card li,.lnk-card summary{overflow-wrap:anywhere}
+.cell .s{overflow-wrap:anywhere}
+</style>
 <style id="site-nav-style">
 /* 返回书架：与站内顶栏同一套语言 */
 .topbar-in{justify-content:flex-start!important}

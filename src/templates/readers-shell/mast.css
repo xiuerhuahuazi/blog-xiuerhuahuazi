@@ -266,4 +266,8 @@ a.lnk::after{opacity:.72}
   .card{box-shadow:none!important}
   .fig-bar,.lb,.toc,.topbar,.site-mast{display:none!important}
 }
+
+/* ---------- 9. 长词 / 长 URL 可断行（390px 不横向溢出） ---------- */
+.lnk-card,.lnk-card p,.lnk-card h4,.lnk-card li,.lnk-card summary{overflow-wrap:anywhere}
+.cell .s{overflow-wrap:anywhere}
 </style>
