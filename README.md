@@ -1,6 +1,6 @@
 # blog-xiuerhuahuazi
 
-个人站点：**双语精读** + **技术手记**。纯静态页面：主体 Python 生成，46 篇精读由共享的 Node 构建器 `tools/reader-build/`（只用内置模块）在 build 时用同一套模板 / CSS / JS 渲染。没有 CDN、没有第三方库；统计默认关闭（`src/site.json` 的 `analytics.code`），开启后只加载一份 GoatCounter 脚本。直接托管在 GitHub Pages。
+个人站点：**双语精读** + **技术手记**。纯静态页面：主体 Python 生成，46 篇精读由共享的 Node 构建器 `tools/reader-build/`（只用内置模块）在 build 时用同一套模板 / CSS / JS 渲染。没有 CDN、没有第三方库；统计由 `src/site.json` 的 `analytics.code` 控制，设为空即关闭；开启时只加载一份 GoatCounter 脚本。直接托管在 GitHub Pages。
 
 线上地址：<https://xiuerhuahuazi.github.io/blog-xiuerhuahuazi/>
 
@@ -106,15 +106,16 @@ slug: ssh-docker-alias
 
 ```bash
 python3 tools/sync_readers.py --src ~/Documents/project/bilingual-readers   # 只同步 data + cloud/media；--check 可看差异
-# 新篇还要补 src/content/readers_curated.json 与 src/content/reader_descriptions.json
+# 新篇补策展与描述，并按原文维护 src/content/reader_chapters.json
+python3 tools/check_reader_content.py
 python3 tools/build.py
 ```
 
 `build.py` 做的事：
 
 1. 用 `tools/reader-build/build.mjs` 对 46 篇数据各渲染一次（模板 / style / app 一份，`dist/assets/reader/` 共享 CSS/JS 外链，不再逐页内联）；
-2. 接站点外壳（顶栏 / 导航 / canonical / og / a11y / analytics / 读后笔记）并写回 `dist`——不改 `src/content`；
-3. 从渲染后的页面算 pairs/words/chars 与书架 catalog（按 published 倒序）。
+2. 通过显式模板插槽生成外壳、SEO 与可选读后笔记，直接写到 `dist`；
+3. 使用 Node 返回的结构化统计生成书架，不解析页面文案。
 
 分类、一句话导读与「本期精读」在 `src/content/readers_curated.json`（`featured` 指定首页大图卡）。`src/templates/readers-shell/` 是外壳的 CSS/JS/HTML（build 时注入；`reader-build/src/` 是精读正文的共享模板）。
 
@@ -128,7 +129,7 @@ python3 tools/build.py
 
 ## 部署
 
-推 `main` 即发布：`.github/workflows/pages.yml` 会跑 build → check → 单测，把 `dist/` 作为 Pages 产物上传并部署。
+PR 与 main 都跑章节内容检查、构建、链接检查和单测；只在 main 上传 `dist/` 并部署 Pages。
 
 仓库的 Pages 发布源需要是 **GitHub Actions**（Settings → Pages → Build and deployment → Source）。`dist/` 不入库。
 

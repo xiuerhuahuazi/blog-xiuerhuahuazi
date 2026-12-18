@@ -1,17 +1,31 @@
-"""Reader card counters use truthful labels for complete and excerpt formats."""
+"""Blog shell fragments are rendered into explicit website-only slots."""
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from blog.reader_shell import hero_numbers
+from blog.reader_shell import site_slots
 
 
-class ReaderShellStatsTest(unittest.TestCase):
-    def test_full_reader_stats(self):
-        page = "<span>原文 1,200 词</span><span>中文 3,451 字</span><span>逐句对照 <i>42</i> 句</span>"
-        self.assertEqual(hero_numbers(page), {"words": 1200, "chars": 3451, "pairs": 42})
+class ReaderShellSlotsTest(unittest.TestCase):
+    def test_site_shell_asset_and_seo_slots(self):
+        with patch("blog.reader_shell.analytics_head", return_value=""):
+            slots = site_slots("fixture", "One & Two", "Blurb", "cover.jpg",
+                               'Description "&"', "../../assets/reader/")
+        self.assertEqual(slots["description"], "Description &quot;&amp;&quot;")
+        self.assertIn('rel="canonical"', slots["head"])
+        self.assertIn('content="One &amp; Two"', slots["head"])
+        self.assertIn("/readers/fixture/media/cover.jpg", slots["head"])
+        self.assertIn("site-mast.css", slots["head"])
+        self.assertIn("site-mast.js", slots["bodyEnd"])
+        self.assertIn("site-nav", slots["topbarStart"])
+        self.assertNotIn("track.js", slots["bodyEnd"])
+        self.assertNotIn("site-note-style", slots["head"])
+        self.assertEqual(slots["note"], "")
 
-    def test_excerpt_stats_without_full_article_counts(self):
-        page = "<span>英文短引 18 词</span><span>双语短引 <i>4</i> 处</span>"
-        self.assertEqual(hero_numbers(page), {"words": 18, "chars": 0, "pairs": 4})
+    def test_site_shell_includes_shared_events_only_when_enabled(self):
+        with patch("blog.reader_shell.analytics_head", return_value="<script>fixture</script>"):
+            slots = site_slots("fixture", "Title", "Blurb", "", "Desc", "../../assets/reader/")
+        self.assertIn("<script>fixture</script>", slots["bodyEnd"])
+        self.assertIn('../../assets/track.js', slots["bodyEnd"])

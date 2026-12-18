@@ -1,5 +1,8 @@
 """Shared reader rendering helpers + reader data integrity."""
 import json
+import shutil
+import tempfile
+from unittest.mock import patch
 import sys
 import unittest
 from pathlib import Path
@@ -10,27 +13,43 @@ from blog import readers_render  # noqa: E402
 
 
 class ReaderRenderHelpersTest(unittest.TestCase):
-    def test_set_meta_description_replaces_exactly_one_line(self):
-        page = '<head>\n<meta name="description" content="old">\n</head>'
-        out = readers_render.set_meta_description(page, 'new & "x"')
-        self.assertIn('content="new &amp; &quot;x&quot;"', out)
-        self.assertEqual(out.count('meta name="description"'), 1)
-        self.assertNotIn('content="old"', out)
+    def test_wording_change_does_not_change_catalog_stats(self):
+        slug = "rethinking-claude-code-best-practices"
+        meta = json.loads((readers_render.READER_CONTENT / slug / "data/meta.json")
+                          .read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as work:
+            tmp = Path(work)
+            build_dir = tmp / "builder"
+            shutil.copytree(readers_render.BUILD_MJS.parent, build_dir)
+            builder = build_dir / "build.mjs"
+            source = builder.read_text(encoding="utf-8")
+            base = readers_render.render_one(slug, meta, "", "", tmp / "baseline.html")
+            self.assertGreater(base["pairs"], 0)
+            builder.write_text(source.replace("逐句对照 <i>", "句对 <i>"), encoding="utf-8")
+            page = tmp / "index.html"
+            with patch.object(readers_render, "BUILD_MJS", builder):
+                stats = readers_render.render_one(slug, meta, "", '新 & "description"', page,
+                                                  '<section id="fixture-note"></section>')
 
-    def test_externalize_shell_turns_styles_and_scripts_into_shared_assets(self):
-        page = ('<style id="site-mast-style">a{}</style>'
-                '<style id="site-nav-style">b{}</style>'
-                '<script id="site-mast-script">x</script>'
-                '<script id="site-a11y">y</script>'
-                '<script id="site-analytics-events">z</script>')
-        out = readers_render.externalize_shell(page)
-        self.assertIn('href="../../assets/reader/site-mast.css"', out)
-        self.assertIn('href="../../assets/reader/site-nav.css"', out)
-        self.assertIn('src="../../assets/reader/site-mast.js"', out)
-        self.assertIn('src="../../assets/reader/site-a11y.js"', out)
-        self.assertIn('src="../../assets/track.js"', out)
-        self.assertNotIn('a{}', out)
-        self.assertNotIn('>x</script>', out)
+            rendered = page.read_text(encoding="utf-8")
+            self.assertIn(f"句对 <i>{base['pairs']}</i>", rendered)
+            self.assertIn('content="新 &amp; &quot;description&quot;"', rendered)
+            self.assertIn('class="cell en" lang="en"', rendered)
+            self.assertIn('<section id="fixture-note"></section>\n</main>', rendered)
+            self.assertIn('<style id="site-note-style">', rendered)
+            self.assertEqual(stats, base)
+
+    def test_parse_stats_rejects_render_output_or_bad_payload(self):
+        for output in (
+            '<span>逐句对照 <i>8</i> 句</span>',
+            '{"schema":2,"stats":{"words":10,"chars":10,"pairs":2}}',
+            '{"schema":true,"stats":{"words":10,"chars":10,"pairs":2}}',
+            '{"schema":1,"stats":{"words":10,"chars":10}}',
+            '{"schema":1,"stats":{"words":10,"chars":10,"pairs":true}}',
+            '{"schema":1,"stats":{"words":-1,"chars":10,"pairs":2}}',
+        ):
+            with self.subTest(output=output), self.assertRaisesRegex(SystemExit, "bad-reader:"):
+                readers_render.parse_stats(output, "bad-reader")
 
     def test_no_legacy_readers_snapshot_and_no_readers_index_json(self):
         self.assertFalse((ROOT / "src" / "readers").exists(),

@@ -9,18 +9,18 @@ dist/assets/reader/，各页用 ../../assets/reader/… 引用，不再逐页内
 """
 from __future__ import annotations
 
-import html
+import os
 import json
 import re
 import shutil
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 
-from .config import CONTENT, DIST, ROOT, SITE, STATIC, TEMPLATES
+from .config import CONTENT, ROOT
+from .reader_notes import load_notes, render as render_note
 from .reader_shell import (A11Y_SCRIPT, MAST_SCRIPT, MAST_STYLE, NAV_STYLE, TRACK_JS,
-                           hero_numbers, inject)
+                           site_slots)
 
 READER_CONTENT = CONTENT / "readers"
 CURATED = CONTENT / "readers_curated.json"
@@ -54,27 +54,23 @@ def write_shared_assets(dist: Path) -> None:
         (dist / "assets" / "track.js").write_text(TRACK_JS, encoding="utf-8")
 
 
-def externalize_shell(page: str) -> str:
-    """把站点外壳的内联 style/script 换成共享外链（第一屏主题 boot 仍内联）。"""
-    page = re.sub(r"<style id=\"site-mast-style\">.*?</style>",
-                  f'<link rel="stylesheet" id="site-mast-style" href="{ASSET_BASE}site-mast.css">', page, count=1, flags=re.S)
-    page = re.sub(r"<style id=\"site-nav-style\">.*?</style>",
-                  f'<link rel="stylesheet" id="site-nav-style" href="{ASSET_BASE}site-nav.css">', page, count=1, flags=re.S)
-    page = re.sub(r"<script id=\"site-mast-script\">.*?</script>",
-                  f'<script id="site-mast-script" src="{ASSET_BASE}site-mast.js"></script>', page, count=1, flags=re.S)
-    page = re.sub(r"<script id=\"site-a11y\">.*?</script>",
-                  f'<script id="site-a11y" src="{ASSET_BASE}site-a11y.js"></script>', page, count=1, flags=re.S)
-    page = re.sub(r"<script id=\"site-analytics-events\">.*?</script>",
-                  f'<script id="site-analytics-events" src="../../assets/track.js"></script>', page, count=1, flags=re.S)
-    return page
+BUILD_PROTOCOL = 1
 
 
-def set_meta_description(page: str, desc: str) -> str:
-    line = '<meta name="description" content="' + html.escape(desc, quote=True) + '">'
-    page, n = re.subn(r'(?m)^<meta name="description" content="[^"]*">$', lambda _m: line, page, count=1)
-    if n != 1:
-        raise SystemExit("精读页没有找到 <meta name=\"description\"> 行，无法写入 description")
-    return page
+def parse_stats(stdout: str, slug: str) -> dict[str, int]:
+    """Validate the machine-readable Node response instead of inspecting page copy."""
+    try:
+        payload = json.loads(stdout)
+    except ValueError as exc:
+        raise SystemExit(f"{slug}: 精读构建器未返回有效 JSON 统计") from exc
+    if (not isinstance(payload, dict) or type(payload.get("schema")) is not int
+            or payload["schema"] != BUILD_PROTOCOL):
+        raise SystemExit(f"{slug}: 精读构建器返回不支持的协议版本")
+    stats = payload.get("stats")
+    keys = ("words", "chars", "pairs")
+    if not isinstance(stats, dict) or any(type(stats.get(key)) is not int or stats[key] < 0 for key in keys):
+        raise SystemExit(f"{slug}: 精读构建器统计字段缺失或无效")
+    return {key: stats[key] for key in keys}
 
 
 def _read_curated():
@@ -82,36 +78,37 @@ def _read_curated():
     return data.get("featured"), data["readers"]
 
 
-def render_one(slug: str, meta: dict, blurb: str, description: str, out_file: Path) -> str:
-    """用共享 builder 渲染一篇，接站点外壳，返回最终 HTML（也写 out_file）。"""
+def render_one(slug: str, meta: dict, blurb: str, description: str,
+               out_file: Path, note: str = "") -> dict[str, int]:
+    """将站点插槽交给共享构建器；返回版本化响应中的统计。"""
     out_file.parent.mkdir(parents=True, exist_ok=True)
-    env = dict(**__import__("os").environ,
+    env = dict(os.environ, READER_MODE="site",
                READER_ROOT=str((READER_CONTENT / slug).resolve()),
-               READER_OUT=str(out_file),
-               READER_ASSET_BASE=ASSET_BASE,
+               READER_OUT=str(out_file.resolve()), READER_ASSET_BASE=ASSET_BASE,
                IMAGE_MODE="external", VIDEO_MODE="external", MEDIA_BASE="media/")
-    cp = subprocess.run(["node", str(BUILD_MJS)], env=env, capture_output=True, text=True)
+    request = {
+        "schema": BUILD_PROTOCOL,
+        "slots": site_slots(slug, meta["title_zh"], meta.get("subtitle_zh") or blurb,
+                            (meta.get("cover") or {}).get("asset") or "", description, ASSET_BASE, note),
+    }
+    cp = subprocess.run(["node", str(BUILD_MJS)], env=env, input=json.dumps(request),
+                        capture_output=True, text=True, encoding="utf-8")
     if cp.returncode != 0:
         raise SystemExit(f"{slug}: 共享 reader builder 失败（exit {cp.returncode}）：\n{cp.stderr[-2000:]}")
-    page = out_file.read_text(encoding="utf-8")
-    page = inject(page, slug, meta["title_zh"], meta.get("subtitle_zh") or blurb,
-                  (meta.get("cover") or {}).get("asset") or "")
-    page = set_meta_description(page, description)
-    page = externalize_shell(page)
-    out_file.write_text(page, encoding="utf-8")
-    return page
+    return parse_stats(cp.stdout, slug)
 
 
 def build_catalog(out_root: Path):
     """渲染 46 篇到 out_root/readers/，返回按发布时间倒序的 readers 列表。"""
     featured, curated = _read_curated()
     descriptions = json.loads(DESCRIPTIONS.read_text(encoding="utf-8"))
+    notes = load_notes(set(curated))
     readers = []
     for slug, cur in curated.items():
         meta = json.loads((READER_CONTENT / slug / "data" / "meta.json").read_text(encoding="utf-8"))
         out_file = out_root / "readers" / slug / "index.html"
-        page = render_one(slug, meta, cur.get("blurb", ""), descriptions[slug], out_file)
-        nums = hero_numbers(page)
+        note = render_note(slug, notes[slug]) if slug in notes else ""
+        nums = render_one(slug, meta, cur.get("blurb", ""), descriptions[slug], out_file, note)
         media_src = READER_CONTENT / slug / "media"
         if media_src.is_dir():
             shutil.copytree(media_src, out_root / "readers" / slug / "media", dirs_exist_ok=True)

@@ -6,14 +6,14 @@
 <title>{{TITLE}}</title>
 <meta name="description" content="{{DESC}}">
 {{CSSTAG}}
-</head>
+{{SITE_HEAD}}</head>
 <body data-mode="both">
 
-<div id="progress"></div>
+{{SITE_BODY_START}}<div id="progress"></div>
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="#top">EN <b>/</b> 中 · 逐句对照阅读</a>
+    {{SITE_TOPBAR_START}}<a class="brand" href="#top">EN <b>/</b> 中 · 逐句对照阅读</a>
     <div class="ctrls">
       <div class="seg" id="modeSeg" role="group" aria-label="显示模式">
         <button data-mode="both" class="on">双语</button>
@@ -31,7 +31,7 @@
 
 <main id="top">
 {{MAIN}}
-</main>
+{{SITE_NOTE}}</main>
 
 <div id="card" class="card" role="tooltip" aria-hidden="true"></div>
 
@@ -47,5 +47,5 @@
 
 <script>window.CARDS={{CARDS}};</script>
 {{JSTAG}}
-</body>
+{{SITE_BODY_END}}</body>
 </html>
