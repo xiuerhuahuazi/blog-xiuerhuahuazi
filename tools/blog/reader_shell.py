@@ -39,9 +39,9 @@ def hero_numbers(page: str):
         m = re.search(pattern, page, re.S)
         return int(m.group(1).replace(",", "")) if m else 0
     return {
-        "words": num(r"原文 ([\d,]+) 词"),
+        "words": num(r"(?:原文|英文短引) ([\d,]+) 词"),
         "chars": num(r"中文 ([\d,]+) 字"),
-        "pairs": num(r"逐句对照 <i>(\d+)</i> 句"),
+        "pairs": num(r"(?:逐句对照|双语短引) <i>(\d+)</i> (?:句|处)"),
     }
 
 

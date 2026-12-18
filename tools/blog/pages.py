@@ -106,7 +106,8 @@ def inject_reader_notes():
 
 def meta_stats(r):
     """条目右上的体量数据：用独立的 span 呈现，不再串成一串中点。"""
-    stats = [f'<span>{r["pairs"]} 句对</span>']
+    label = "短引" if r.get("format") == "excerpt" else "句对"
+    stats = [f'<span>{r["pairs"]} {label}</span>']
     if r["terms"]:
         stats.append(f'<span>{r["terms"]} 术语</span>')
     stats.append(f'<span>{r["read_min"]} 分钟</span>')
@@ -226,7 +227,7 @@ def build_readers_index():
     cover = (FEATURED or {}).get("cover") or ""
     og = f"readers/{FEATURED['slug']}/{cover}" if FEATURED and cover else None
     return render_page("readers/index.html", "双语书架",
-                       "英文原文与中文译文逐句对照的精读页合集。", body,
+                       "双语长文对照与双语短引导读合集。", body,
                        active="readers/", image=og)
 
 
