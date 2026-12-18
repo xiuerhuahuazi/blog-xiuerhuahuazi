@@ -1,0 +1,99 @@
+{
+  "links": [
+    {
+      "id": "L1",
+      "anchor_en": "your coding agents need a manager",
+      "anchors_zh": [
+        "你的编码智能体需要一个经理"
+      ],
+      "url": "https://addyosmani.com/blog/coding-agents-manager/",
+      "site": "addyosmani.com",
+      "title_en": "Your AI coding agents need a manager",
+      "title_zh": "你的 AI 编程智能体需要一个管理者",
+      "what_zh": "作者 1 月的前作：并行跑多个编程智能体之后，工作重心从写代码变成管理——写清任务、划边界、做验证、异步跟进。",
+      "why_zh": "补足正文第 3 段的「your coding agents need a manager」：本文的管理框架、本地与云端双模式、worktree 边界、WIP 上限，前作都有完整版与作者自述配置。",
+      "tier": "背景",
+      "order": 1,
+      "access": "ok",
+      "access_note_zh": "直连 200，无需登录；页脚有作者 O'Reilly 书推广，不影响正文。",
+      "digest_zh": "核心论点是瓶颈已经从「智能体会不会写代码」变成「能不能同时管好多个」。作者把工作拆成两种模式：本地高介入用于架构、重构与含糊需求；云端异步用于迁移、测试、文档、依赖升级这类边界清晰的任务。约束靠工具落实——git worktree 隔离、一个智能体一个 PR、共享接口先由人做第一个 PR、WIP 上限与 kill criteria 限制并行规模。他说自己稳定跑四五个后台智能体加三五个本地会话，别把 Boris Cherny 的十个会话当入门标准；文末还给了一个循环：计划、派活、异步巡检、验证、有序合并、复盘更新 AGENTS.md。",
+      "key_points_zh": [
+        "瓶颈从生成代码转向评审与「该不该做」，产出变便宜之后判断力更值钱。",
+        "两种模式并跑：本地高介入用于架构与口味，云端异步用于清晰可验证的任务。",
+        "边界用工具落地：worktree 隔离、一个智能体一个 PR、共享接口先做人写的第一个 PR。",
+        "防过载：WIP 上限加 kill criteria，别照抄十个会话的极端配置。"
+      ]
+    },
+    {
+      "id": "L2",
+      "anchor_en": "cognitive surrender",
+      "anchors_zh": [
+        "认知投降"
+      ],
+      "url": "https://addyosmani.com/blog/cognitive-surrender/",
+      "site": "addyosmani.com",
+      "title_en": "Cognitive Surrender",
+      "title_zh": "认知投降",
+      "what_zh": "作者 5 月的前作：借 Wharton 论文区分认知卸载与认知投降——前者交出「怎么做」、留下判断，后者连答案都不再自己构造。",
+      "why_zh": "补足正文第 3 段的「cognitive surrender」。本文第 07 节「委托任务而不委托判断」与第 11 节「类比失效之处」，讲的就是这篇里的校准问题与那组实验数据。",
+      "tier": "背景",
+      "order": 2,
+      "access": "ok",
+      "access_note_zh": "直连 200，无需登录；正文较长，小标题按「投降出现在哪、理解债、工程师为何更易中招、校准、结构性抵抗」推进。",
+      "digest_zh": "引用 Shaw 与 Nave 的论文：三个实验、1372 人，只要 AI 可用，73% 的错误答案被直接接受，而且自信反而上升——借来的是模型的高自信。作者认为这正是「理解债」的累积机制，并指出工程师格外脆弱：生成的代码天然能编译、能过 lint、风格像对的，而吞吐量指标分不出「我理解了」和「我批准了」。对抗办法不是不用工具，而是保持校准：先写自己的预期再看输出、像读下属 PR 那样读 diff、让模型反驳自己、疲劳时停手、每周留一点不带 AI 的写码时间。",
+      "key_points_zh": [
+        "认知卸载交出「怎么做」并保留判断；认知投降连答案都不自己构造，73% 的错误答案被接受、自信还更高。",
+        "理解债是账单：每次投降一笔小额借款，利息在半年后一次故障里付。",
+        "工程师更易中招：代码表面就能「看起来对」，且吞吐量指标区分不出理解与批准。",
+        "解法是校准加结构：先写预期再看输出、小 PR、验证作为硬性退出条件、学习时先问概念再要代码。"
+      ]
+    },
+    {
+      "id": "L3",
+      "anchor_en": "Claude Code best-practices guide",
+      "anchors_zh": [
+        "Claude Code 最佳实践指南"
+      ],
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "site": "code.claude.com",
+      "title_en": "Best practices for Claude Code",
+      "title_zh": "Claude Code 最佳实践",
+      "what_zh": "Anthropic 官方文档：把一次会话不顺归成四类原因——缺上下文、没检查、规则靠不住、成本失控，逐条给配置写法。",
+      "why_zh": "补足正文「looks done」这句：文中四档验证（提示、/goal、Stop hook、子智能体审 diff）与 CLAUDE.md 只留验证命令，原文配置都在这一页。",
+      "tier": "必读",
+      "order": 3,
+      "access": "ok",
+      "access_note_zh": "直连 200，无需登录；2026-11-09 更新，正文为英文，含可直接抄的 settings.json / SKILL.md 片段。",
+      "digest_zh": "文档的判断和本文一致：智能体在「看起来做完了」时停下，所以没东西可跑时，你就是它的测试套件。验证强度分四档——写进提示、设成 /goal（每回合由另一个模型判定）、配成 Stop hook（脚本退出码 2 就不许结束这回合）、交给没见过你对话的新子智能体做 /code-review。另一条主线是「确定性 vs 非确定性」：偏好留在 CLAUDE.md 让模型判断，零例外的规则交给 hook、deny 规则与沙箱；CLAUDE.md 宜短，验证命令是它最有价值的一行。",
+      "key_points_zh": [
+        "四档严格度：提示里写、/goal、Stop hook、新鲜子智能体审 diff，越往后越不依赖模型记性。",
+        "CLAUDE.md 只放仓库里查不到的：验证命令、易误读的旧模式、不在代码里的决策；建议控制在 200 行内，其余交给 .claude/rules/ 与 skills。",
+        "Stop hook 示例是 pnpm tsc --noEmit 1>&2 || exit 2；连续八次拦截后 Claude Code 会放行，上限可用 CLAUDE_CODE_STOP_HOOK_BLOCK_CAP 调。",
+        "评审必须限定范围：被要求找问题就一定会找到，所以要求只看正确性、跳过风格，避免为不可能的场景加抽象和测试。"
+      ]
+    },
+    {
+      "id": "L4",
+      "anchor_en": "CLAUDE.md",
+      "anchors_zh": [
+        "CLAUDE.md"
+      ],
+      "url": "http://claude.md/",
+      "site": "claude.md",
+      "title_en": "Overview - Claude Code Docs",
+      "title_zh": "Claude Code 文档 · 概览",
+      "what_zh": "CLAUDE.md 被注册成域名：实测四跳重定向后落到 Claude Code 文档首页，而不是 CLAUDE.md 的说明页。",
+      "why_zh": "补足正文第 44 行「document it in the team's CLAUDE.md」。真要查这文件怎么写，得去 /docs/en/memory；这个短链只配当文档总入口。",
+      "tier": "可选",
+      "order": 4,
+      "access": "redirect",
+      "access_note_zh": "实测四跳：claude.md → docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview → platform.claude.com 同路径 → code.claude.com/docs → /docs/en/overview。落点是文档首页，不是 CLAUDE.md 说明页；正确去处是 https://code.claude.com/docs/en/memory 。",
+      "digest_zh": "落点页只讲 Claude Code 是什么、怎么在终端 / IDE / 桌面端 / 浏览器装起来，以及它能做哪些事，只把 CLAUDE.md 当作可自定义项之一提了一句，正文并不在这里。真正的说明页是 /docs/en/memory（How Claude remembers your project）：CLAUDE.md 每个会话都会加载，建议单个文件 200 行以内，可用 /init 生成初稿、用 /doctor prompt-audit 清理过期指令，路径相关规则放 .claude/rules/，个人偏好放 CLAUDE.local.md，另有 auto memory 与 AGENTS.md 的取舍。",
+      "key_points_zh": [
+        "原链接是重定向短链，四跳终点 code.claude.com/docs/en/overview，即文档首页。",
+        "CLAUDE.md 的正确说明页是 code.claude.com/docs/en/memory，标题为 How Claude remembers your project。",
+        "该页要点：每会话加载、建议 200 行内、/init 生成初稿、.claude/rules/ 按路径生效、auto memory 自动记事。"
+      ]
+    }
+  ]
+}

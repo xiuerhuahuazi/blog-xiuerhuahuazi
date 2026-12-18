@@ -1,0 +1,95 @@
+{
+  "id": "permission",
+  "num": "03",
+  "level": 2,
+  "head_en": "How permission decisions work",
+  "head_zh": "权限决策如何做出",
+  "gist_zh": "三道闸按顺序放行：第一层是内置安全工具白名单加用户设置（进入自动模式会丢掉能授予任意代码执行的宽规则）；第二层是项目内文件操作，直接过；只有真有下行风险的动作，才进入第三层的对话记录分类器。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "All of the examples above would reach the classifier, but most actions are allowed prior to that step by the standard Claude Code allow rules:",
+          "上面这些例子都会到达分类器，但在那一步之前，大多数动作已经被 Claude Code 的标准允许规则放行了："
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Tier 1: Built-in safe-tool allowlist and user settings</b>.",
+          "<b>第一层：内置的安全工具白名单与用户设置。</b>"
+        ],
+        [
+          "A fixed allowlist includes tools that can’t modify state, including file reads, text and file-pattern search, code navigation, todo and plan-mode transitions.",
+          "一份固定的白名单收录那些无法改变状态的工具，包括文件读取、文本与文件模式搜索、代码导航，以及待办事项和计划模式之间的切换。"
+        ],
+        [
+          "Users can also configure always-allow rules for specific tool patterns.",
+          "用户也可以为特定的工具模式配置「始终允许」规则。"
+        ],
+        [
+          "One exception is that on entering auto mode, we drop permission rules that are known to grant arbitrary code execution, including blanket shell access, wildcarded script interpreters (python, node, ruby, and similar), and package manager run commands.",
+          "有一个例外：进入自动模式时，我们会丢弃那些已知会授予任意代码执行权限的规则，包括通吃的 shell 访问、通配的脚本解释器（python、node、ruby 等），以及包管理器的运行命令。"
+        ],
+        [
+          "While this is best-effort based on real-world usage, any list will inevitably be incomplete.",
+          "这虽然是根据真实使用情况尽力而为，但任何清单都注定不可能完备。"
+        ],
+        [
+          "Many users set up these blanket rules for convenience in manual-approval mode, but leaving them active would mean the classifier never sees the commands most capable of causing damage.",
+          "许多用户为了方便，在手动审批模式下建立了这些一刀切的规则；但如果让它们继续生效，分类器就绝不会看到那些最有能力造成破坏的命令。"
+        ],
+        [
+          "Narrow rules (\"allow running code formatters\") carry over, but broad interpreter escapes don't.",
+          "窄规则（「允许运行代码格式化工具」）会保留，但宽泛的解释器逃逸不会。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Tier 2: In-project file operations</b>.",
+          "<b>第二层：项目内的文件操作。</b>"
+        ],
+        [
+          "File writes and edits inside the project directory are allowed without a classifier call.",
+          "项目目录内的文件写入与编辑直接放行，不需要调用分类器。"
+        ],
+        [
+          "Routine coding (e.g. editing source files in your repo) doesn't pay classifier latency; in-project edits are reviewable via version control.",
+          "日常编码（例如编辑仓库里的源文件）不必承担分类器的延迟；项目内的修改可以通过版本控制来复核。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Only actions with real downside potential reach the final tier:",
+          "只有真的可能带来负面后果的动作，才会走到最后一层："
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Tier 3: Transcript classifier</b>.",
+          "<b>第三层：对话记录分类器。</b>"
+        ],
+        [
+          "The transcript classifier sees everything else, including shell commands, web fetches, external tool integrations, subagent spawns, filesystem operations outside the project directory.",
+          "其余一切都由对话记录分类器来看，包括 shell 命令、网页抓取、外部工具集成、子智能体的创建，以及项目目录之外的文件系统操作。"
+        ],
+        [
+          "Stage 1 is a fast single-token (yes/no) filter instructed to err toward blocking; if it flags, stage 2 re-evaluates the same input with chain-of-thought reasoning to reduce false positives.",
+          "Stage 1 是一个快速的单 token（是/否）过滤器，被要求「宁可多拦」；如果它把某条标记出来，Stage 2 就会用思维链推理重新评估同一份输入，以减少误拦。"
+        ]
+      ]
+    }
+  ]
+}

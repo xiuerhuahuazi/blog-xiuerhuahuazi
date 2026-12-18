@@ -1,0 +1,153 @@
+{
+ "figures": [
+  {
+   "id": "fig1",
+   "alt_en": "Initial screen when opening the app created by the solo harness.",
+   "title_zh": "Solo 版的初始界面：能打开，但空空荡荡",
+   "caption_zh": "Solo 版只花 20 分钟、9 美元就做出了这个游戏编辑器，首页是像素风大标题：巨大的项目区里只有一句「还没有项目」，右上角的 + NEW PROJECT 和底部的 PRESS START 都像摆设，整页大面积留白。",
+   "how_to_read": [
+    "顶部绿色像素字 RETRO GAME MAKER 和副标语 CREATE · DESIGN · PLAY，标明这是做游戏的工具而非游戏本身。",
+    "中间 YOUR PROJECTS 区空着，只留一句 No projects yet 和 CREATE PROJECT 按钮，也没有任何新手引导说明下一步。",
+    "对照 fig4：完整 harness 版有 Import 与建项目表单，这版只有 + NEW PROJECT 和底部 PRESS START 两个孤立入口。"
+   ],
+   "takeaway_zh": "Solo 版首页能打开，但空荡得像半成品，离可用还差得远。",
+   "frame_note_zh": "",
+   "video_url": ""
+  },
+  {
+   "id": "fig2",
+   "alt_en": "Creating a sprite in the sprite editor made by the solo harness",
+   "title_zh": "Solo 版精灵编辑器：画得出来，但工具摊在一起",
+   "caption_zh": "Solo 版应用里的精灵编辑器：左侧素材列表只有两个精灵，中间网格上是一张 16×16 的青色笑脸，右侧挤着预览、配色和调色板，底栏是单帧时间轴与新增、删除按钮，四块功能平铺在一起、没有主次。",
+   "how_to_read": [
+    "顶部四个标签 LEVELS、SPRITES、ENTITIES、PLAY 平铺成一级入口，当前 SPRITES 高亮，功能是四等分摊开的。",
+    "左侧 SPRITES 列表只有 Sprite A 和 Sprite B，唯一的新建入口是旁边的小加号，素材一多就挤成一列。",
+    "右侧 COLORS 只有 Primary、Secondary 两个色块和 Set Transparent，取色得回到底部 PALETTE 小方格逐格点选，色组很有限。",
+    "底栏 Frame 1/1 配 ADD、DEL 说明支持帧动画，但只有单帧画面，动画效果要靠自己来回切换检查。"
+   ],
+   "takeaway_zh": "能画精灵、能做单帧动画，但工具按面板摊开，谈不上好用。",
+   "frame_note_zh": "",
+   "video_url": ""
+  },
+  {
+   "id": "fig3",
+   "alt_en": "Trying unsuccessfully to play the level I created",
+   "title_zh": "Solo 版试玩：场面画好了，角色却动不了",
+   "caption_zh": "Solo 版点进 PLAY 试玩：Level 下拉框停在 level 1，暂停、重置按钮与 SCORE、HEALTH 状态栏都在，场上有两块青色方块和四只粉色小怪，可角色对键盘毫无反应、画面毫无变化，正是原文说的「实体出现了，玩法没接通」。",
+   "how_to_read": [
+    "顶栏 PLAY 标签是选中态，左侧 Level: level 1 下拉框与 PAUSE、RESET 说明已经进入试玩页面，不是编辑器。",
+    "右上 SCORE: 000000 和 HEALTH: 红心正常显示，说明界面状态栏没问题，失败的是输入与游戏逻辑。",
+    "PLAY 试玩画面里排着两块青色方块和四只粉色小怪，画面不报错，但按键后角色不动、画面无变化，玩不下去。",
+    "PLAY 模式的场地缩在中央、左右各留大片灰色网格，也印证了原文对布局浪费空间的批评。"
+   ],
+   "takeaway_zh": "solo 版最致命的地方：界面像游戏，实际根本玩不了，核心玩法是坏的。",
+   "frame_note_zh": "",
+   "video_url": ""
+  },
+  {
+   "id": "fig4",
+   "alt_en": "Initial screen: Creating a new game, in the app built with the full harness",
+   "title_zh": "完整 harness 版：新建项目有正经表单",
+   "caption_zh": "完整 harness 版应用 RETROFORGE 的首页：点右上角新建项目会弹出表单，可填名称与描述，并选分辨率、图块尺寸和调色板，默认值都替用户想好了，和 solo 版那个空荡荡的首页形成鲜明对照。",
+   "how_to_read": [
+    "顶部左侧 RETROFORGE 标志配副标题，右侧并排 Import 与 + New Project 两个入口，入口区分清楚。",
+    "弹窗里 Project Name 预填 Game #1，Description 留灰字占位，一看就知道该往下填，表单有引导，不会让人卡住。",
+    "三个下拉框分别预设 8-Bit (256×224)、16x16 pixels、8-Bit (54 colors)，技术选项被收成默认值，不用自己查参数。",
+    "右下 Cancel 暗、Create Project 亮，主次分明；背后项目区空着，正是初始界面的样子，等着被填满。"
+   ],
+   "takeaway_zh": "从新建项目这一步起，完整 harness 版就比 solo 版专业得多，也更像成品。",
+   "frame_note_zh": "",
+   "video_url": ""
+  },
+  {
+   "id": "fig5",
+   "alt_en": "The sprite editor felt cleaner and easier to use",
+   "title_zh": "完整 harness 版精灵编辑器：工具排成一条流水线",
+   "caption_zh": "同一个画精灵任务，完整 harness 版的编辑器清爽得多：顶部有 AI 生成与保存按钮，左侧竖排画具，中央红脸精灵同步显示在右侧三档预览里，底部是一条横贯窗口的调色板。",
+   "how_to_read": [
+    "顶栏 New Sprite * 16x16 的星号表示尚未保存，右边并排的 AI Generate 与 Save 是 solo 版没有的两个动作。",
+    "同一张红色方块笑脸同时出现在右侧 PREVIEW 的 1x、2x、4x 三档中，放大观感一眼可比。",
+    "底部调色板横贯整个窗口、色块排成两行，左下角标着 L/R CLICK：左键上色，右键取色或擦除。",
+    "右侧 SPRITES 面板写着 No sprites yet，说明这是新建未保存的精灵，素材库入口被收进右栏。"
+   ],
+   "takeaway_zh": "同样画精灵，完整 harness 版把工具、预览、保存排成了一条顺手流水线。",
+   "frame_note_zh": "",
+   "video_url": ""
+  },
+  {
+   "id": "fig6",
+   "alt_en": "Using the built in AI feature to generate the level",
+   "title_zh": "AI 关卡助手：一句话生成城堡布局（提要求时）",
+   "caption_zh": "完整 harness 版弹出 AI LEVEL ASSISTANT 对话框：在描述框里用英文要求造一座有守卫精灵的城堡，点生成布局后先给缩略图与实体数量，不满意可重试或丢弃，满意才应用到关卡。",
+   "how_to_read": [
+    "弹窗标题 AI LEVEL ASSISTANT 下写着一句说明：既能生成关卡布局，也能给设计建议。",
+    "在 Level Description 描述框里已经写好一句英文需求，下方大按钮 Generate Layout 负责执行并生成预览。",
+    "缩略图下方标着 9 entities placed，Try Another 可重来、Discard 可丢弃，结果先试后定不改关卡，保留选择权。",
+    "背景关卡是 20x15 网格，右栏 LAYERS 的 2. Playfield 高亮，左下角 TILESET PALETTE 还提示没有图块，图块库还是空的。"
+   ],
+   "takeaway_zh": "AI 生成关卡被做成可预览、可重来的对话框，不是黑箱一键替换。",
+   "frame_note_zh": "",
+   "video_url": ""
+  },
+  {
+   "id": "fig7",
+   "alt_en": "Using the built in AI feature to generate the level",
+   "title_zh": "同一功能的下一步：生成结果落到画布上",
+   "caption_zh": "还是 AI 生成关卡，但这张是点下 Accept & Apply 之后的画面：城堡的塔楼与城墙已经变成蓝色图块铺在 20x15 网格上，红色问号是 AI 生成的标记，右下 Minimap 同步显示整张布局，AI 弹窗已经关闭。",
+   "how_to_read": [
+    "画布上蓝色图块拼出带城垛的城堡：中间塔楼、两侧城墙和底部长条，对应上一张说的 castle。",
+    "画布上既有蓝色城堡图块，也散布着红色问号标记；右栏 LAYERS 把 Background、Playfield、Collision、Foreground、Entity 分成五层。",
+    "右下 Minimap 镶着青色边框，蓝底粉点正是同一张关卡的小地图，用来把握整体结构。",
+    "右上 AI Assist 按钮还在、画布却没有弹窗，说明这一轮生成已经应用，接下来可直接编辑或试玩。"
+   ],
+   "takeaway_zh": "图6 是提要求的对话框，图7 是它落到画布上的结果，两张要连着看。",
+   "frame_note_zh": "",
+   "video_url": ""
+  },
+  {
+   "id": "fig8",
+   "alt_en": "Playing the game I generated",
+   "title_zh": "试玩完整 harness 生成的关卡：角色真的能动了",
+   "caption_zh": "完整 harness 版 PLAY 模式：左上角调试面板显示当前关卡、坐标、速度与是否踩地，说明角色真的站在地面上、物理循环在跑；深蓝城堡关卡与青色小方块角色就位，底部还列着快捷键。",
+   "how_to_read": [
+    "左上调试面板 Level 1 - 20x15 与 Pos: 32, 208 会随角色移动变化，是物理真跑起来的最直接证据。",
+    "同一面板里 State: idle、Ground: Yes 表示角色静止且踩在地面上，Vel: 0.0, 0.0 说明速度归零，不是卡死。",
+    "PLAY 模式里两块青色小方块是游戏对象，其中一块贴着平台边缘、看起来和地形有重叠；深蓝色大块是城堡地形。",
+    "底部提示条把 ESC 退出、P 暂停、R 重开关卡、Ctrl+R 重开游戏、D 调试等快捷键都列了出来。"
+   ],
+   "takeaway_zh": "同一句提示词，完整 harness 版把游戏做到了能玩，这是最大的差别。",
+   "frame_note_zh": "",
+   "video_url": ""
+  },
+  {
+   "id": "vid1",
+   "alt_en": "",
+   "title_zh": "美术馆视频：10 轮迭代后变成可走动的 3D 展厅",
+   "caption_zh": "视频已内嵌本页（海报取其中一帧）：经过 10 轮反馈，荷兰美术馆网站没有继续打磨落地页，而是改造成可走进的 3D 展厅——DE KAMER 品牌悬在深蓝墙上，三幅荷兰名画挂在墙上、中间的《夜巡》配展签，黑白棋盘地板做出纵深，右侧门洞通往下一间展厅。",
+   "how_to_read": [
+    "视频就在本页播放（点 ▶ 即可），海报是其中一帧；先看它，再读下面的文字说明。",
+    "正中《夜巡》下方挂着白底展签 De Nachtwacht / Rembrandt van Rijn, 1642，画名、作者与年份都齐全，展签信息完整。",
+    "棋盘地板近大远小的斜线是 CSS 透视做出来的，正是原文说的 3D room with a checkered floor，不是贴图。",
+    "底部提示 PRESS → 进入下一间展厅、CLICK PAINTINGS 可探索，导航不再靠滚动，而是靠走动与点画。"
+   ],
+   "takeaway_zh": "这一版的价值不在页面更精致，而在直接换了一种交互形态。",
+   "frame_note_zh": "视频已内嵌在本页（播放器就在上面，断网可播）。",
+   "video_url": "https://cdn.sanity.io/files/4zrzovbb/website/9877febd34432f7f582aecd0023b951223605c6a.mp4"
+  },
+  {
+   "id": "vid2",
+   "alt_en": "",
+   "title_zh": "DAW 视频：内置 AI 制作人把一首 lofi beat 编完",
+   "caption_zh": "视频已内嵌本页（海报取其中一帧）：内置 AI 制作人 Forge 按一句写 D 小调 lofi beat 的指令，自动建出 Drums、Bass、Keys 三条轨道，在 1–9 小节里摆好彩色片段并加上混响，右侧日志逐条打勾，底部混音台已经能出声。",
+   "how_to_read": [
+    "视频就在本页播放（点 ▶ 即可），海报是其中一帧；先看它，再读下面的文字说明。",
+    "左侧轨道区列出 Drums、Bass、Keys，各有 REVERB、FILTER 标记；中间 1–9 列格子里红蓝紫片段已经排好，说明编曲已落地。",
+    "右侧 PRODUCER 面板从上到下是加乐器、写乐句、放片段、加效果器等打勾步骤，全部由 Forge 完成。",
+    "最下方是 Forge 的完成总结；底部混音台 DRUMS、BASS、KEYS 三路推子停在 0.0 dB，MASTER 在 -13.8 dB，音量已经平衡。"
+   ],
+   "takeaway_zh": "用户只提需求，建轨、编曲、混音全由内置智能体完成，这才是产品级 AI。",
+   "frame_note_zh": "视频已内嵌在本页（播放器就在上面，断网可播）。",
+   "video_url": "https://cdn.sanity.io/files/4zrzovbb/website/555910f9adb3938734940224e7a6f4c7cbbbd8f2.mp4"
+  }
+ ]
+}

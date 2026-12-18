@@ -1,0 +1,92 @@
+{
+ "links": [
+  {
+   "id": "L1",
+   "anchor_en": "",
+   "anchors_zh": [],
+   "url": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f",
+   "site": "gist.github.com",
+   "title_en": "LLM Wiki",
+   "title_zh": "LLM Wiki：让大模型维护个人知识库的模式",
+   "what_zh": "Karpathy 2026 年 4 月的「想法文件」：让 LLM 把 raw/ 原始资料编译成持续维护的 Markdown 维基。",
+   "why_zh": "补足本文开头「Karpathy’s solution is the Wiki Layer (LLM Wiki)」的出处：三层结构、raw/ 不可变、LLM 全权维护都来自这里。",
+   "tier": "必读",
+   "order": 1,
+   "access": "ok",
+   "digest_zh": "它把系统拆成三层：raw/ 只读原始资料、wiki/ 由模型生成的 Markdown 页面、以及规定工作规则的「规则文件」（schema，比如 CLAUDE.md）；日常只做三件事——ingest 摄入新资料、query 提问（好答案回填 wiki）、lint 定期体检矛盾、孤页和缺链。作者强调这是一份给 agent 抄的「想法文件」，不是现成软件，并用 index.md 做目录、log.md 记时间线；全文没有「省 90% token」这类的数字。",
+   "key_points_zh": [
+    "三层：raw/（不可变原始资料）→ wiki/（LLM 维护的 Markdown）→ schema（规则文档）",
+    "三种操作：ingest 摄入、query 提问、lint 体检；好答案回填 wiki，让探索也复利",
+    "index.md + log.md 支撑中等规模（约百份资料）的检索，不必再搭向量检索（把文字转成数字再搜索的系统）",
+    "定位是「idea file」，要复制给你的 agent，由它按你的领域落地"
+   ],
+   "access_note_zh": "译者补充：正文未直接引用"
+  },
+  {
+   "id": "L2",
+   "anchor_en": "",
+   "anchors_zh": [],
+   "url": "https://obsidian.md/",
+   "site": "obsidian.md",
+   "title_en": "Obsidian - Sharpen your thinking",
+   "title_zh": "Obsidian：把本地 Markdown 文件夹变成知识库的笔记软件",
+   "what_zh": "一款免费的本地笔记软件：直接打开一个装满 .md 文件的文件夹，就能用双链、关系图谱和全文搜索浏览。",
+   "why_zh": "对应本文 Step 3：说明为什么不用导入数据库——模型写好的 Markdown 文件夹，用它打开就是可视化知识库。",
+   "tier": "背景",
+   "order": 2,
+   "access": "ok",
+   "digest_zh": "官网的卖点是「免费、灵活、私密」：笔记以纯文本存在你自己的设备上，不锁进某家云服务；打开文件夹即可用 [[双链]]、图谱视图和搜索在页面间跳转。本文说「用 Obsidian 打开 wiki/ 就有知识图谱」，靠的就是这些内置功能，不需要额外插件。",
+   "key_points_zh": [
+    "本地 Markdown 文件，数据留在自己电脑上",
+    "双链、图谱视图、全文搜索都是内置功能",
+    "软件免费；Sync 同步和 Publish 发布是另购服务",
+    "官网提供 Windows / macOS / Linux 与移动端下载"
+   ],
+   "access_note_zh": "译者补充：正文未直接引用"
+  },
+  {
+   "id": "L3",
+   "anchor_en": "",
+   "anchors_zh": [],
+   "url": "https://claude.com/product/claude-code",
+   "site": "claude.com",
+   "title_en": "Claude Code by Anthropic | AI coding agent and assistant",
+   "title_zh": "Claude Code：能读写文件、运行命令的 AI 编程智能体",
+   "what_zh": "Anthropic 的编程智能体：在你的终端或 IDE 里读代码库、改文件、运行命令，权限由你设定。",
+   "why_zh": "解释 Step 2 为什么强调「any powerful LLM with file and code support」：编译 wiki 要批量读写 Markdown、跑脚本，聊天框做不到。",
+   "tier": "背景",
+   "order": 3,
+   "access": "ok",
+   "digest_zh": "官方页面把它定位成能接手修 bug、写测试、多日迁移的 agent：它理解代码库、编辑文件、执行命令，你设定权限并在桌面、终端、IDE 或 Slack 里复核。本文让它干的正是这类活——批量读 raw/、生成 wiki/ 页面、维护链接和索引；没有文件读写与命令执行能力的聊天窗口，无法自动做完这些步骤。",
+   "key_points_zh": [
+    "能读代码库、编辑文件、执行命令",
+    "权限由用户设定，改动可逐步审阅",
+    "终端、IDE、桌面、Slack 多入口",
+    "页面提供 macOS / Linux / Windows 下载入口"
+   ],
+   "access_note_zh": "译者补充：正文未直接引用"
+  },
+  {
+   "id": "L4",
+   "anchor_en": "",
+   "anchors_zh": [],
+   "url": "https://www.rdworldonline.com/is-karpathys-viral-llm-wiki-helpful-mostly-yes-one-month-in/",
+   "site": "rdworldonline.com",
+   "title_en": "Is Karpathy’s viral LLM wiki helpful? My opinion after one month of experimenting with one.",
+   "title_zh": "Karpathy 的 LLM wiki 真有用吗？用了一个月后的实测评价",
+   "what_zh": "R&D World 2026 年 6 月的实测：作者用编码 agent 搭了约 760 页的 LLM wiki，复盘一个月体验。",
+   "why_zh": "给外行补「RAG vs 编译成 wiki」的对照：RAG 每次提问都去原始文档捞片段，wiki 则先把知识编译成互链页面；还说了这套做法何时划算、何时不值得。",
+   "tier": "可选",
+   "order": 4,
+   "access": "ok",
+   "digest_zh": "文章一句话讲清区别：RAG 是每次提问都从原始文档里检索片段、现场拼接；LLM wiki 是让模型维护一套持久的 Markdown 页面，新资料进来就更新相关页面、标出与旧说法矛盾之处。作者实测一个月后的结论很克制——维护花的时间和省下的时间大致打平，只在「某个主题已经挖得很深」时才划算，而且 wiki 不会自动更新，也免不了人工核查。",
+   "key_points_zh": [
+    "RAG：查询时检索原始片段；LLM wiki：摄入时先编译、查询时直接复用",
+    "作者搭了约 760 页，其中约 430 页达到可公开质量",
+    "一个月实测：投入与节省大致打平，窄而深的主题才划算",
+    "不会自动更新，仍需人工核查，别把它当省事神器"
+   ],
+   "access_note_zh": "译者补充：正文未直接引用"
+  }
+ ]
+}

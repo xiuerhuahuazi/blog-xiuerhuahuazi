@@ -1,0 +1,57 @@
+{
+  "title_en": "A harness for every task: dynamic workflows in Claude Code",
+  "title_zh": "为每个任务现搭一套运行框架：Claude Code 的动态工作流",
+  "subtitle_zh": "Anthropic 团队讲清新功能：让 Claude 针对眼前这一个任务，现场写一段 JavaScript 去调度一群子智能体——六种可组合的模式、十类真实场景、四条搭建建议，以及什么时候根本不该用。",
+  "source_url": "https://claude.dev/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code/",
+  "published": "2026-06-02",
+  "org_en": "claude.dev · Agents（作者 Thariq Shihipar、Sid Bidasaria）",
+  "read_min": 11,
+  "overview_title_zh": "60 秒速览：这篇文章在说什么",
+  "overview_zh": [
+    "**一句话结论**：与其让 Claude 在同一个上下文窗口里既计划又执行，不如让它写一段脚本，把活分给一群上下文独立、目标聚焦的子智能体。这段脚本就是「动态工作流」。",
+    "**它解决什么**：长任务会露出三种失败模式——智能体性怠工（50 项只做 35 项就宣布完成）、自我偏好偏差（偏爱自己的结论）、目标漂移（多轮后忘了初衷，压缩之后尤甚）。工作流从结构上避开它们。",
+    "**怎么用**：直接让 Claude 建一个工作流，或在提示词里加触发词 `ultracode`。脚本里只有三块积木：`agent()` 派一个子智能体，`parallel()` 并行，`pipeline()` 串流；Claude 还会替每个智能体挑模型、决定是否隔离到独立 worktree。",
+    "**代价**：更费 token，而且不是每个任务都需要。作者的判断标准很朴素——「这个常规编码任务，真的需要更多算力吗？」"
+  ],
+  "overview_foot_zh": "读法建议：想马上用，读第一节的八条示例提示词加第五节六种模式；想知道原理，读第二、三节；想抄工程细节，直接跳到第八节的四条建议。",
+  "compare_zh": {
+    "left_title": "静态工作流（Agent SDK / claude -p）",
+    "left_items": [
+      "先写好流程，再让 Claude 走",
+      "要覆盖所有边界情况，所以必须通用",
+      "同一个问题，产出一份通用研究报告",
+      "并行度、模型、隔离方式都写死在流程里"
+    ],
+    "right_title": "动态工作流（本文）",
+    "right_items": [
+      "Claude 按眼前任务现场写流程",
+      "只为这一个任务服务，可以很专用",
+      "同一个问题，产出一份具体建议",
+      "每个子智能体的模型与 worktree 隔离由 Claude 决定"
+    ],
+    "foot_zh": "对照表是译者按原文（尤其第四节与 FIG B）整理，不是原文自带的表格。"
+  },
+  "notes": [
+    {
+      "id": "N1",
+      "title_zh": "worktree 是什么，为什么值得隔离",
+      "body_zh": "worktree 是 Git 的一项能力：同一个仓库可以同时挂在多个工作目录上，各有独立的分支与未提交改动。文章让每个修 bug 的子智能体各占一个 worktree，好处是它们互不覆盖对方的文件；最后由一个智能体审查再合并。代价是磁盘与合并冲突要自己管。"
+    },
+    {
+      "id": "N2",
+      "title_zh": "「扇出」与「屏障」",
+      "body_zh": "fan-out（扇出）指一次派出很多并行子智能体；synthesize（汇总）那一步叫屏障（barrier），因为它必须等所有扇出的智能体都结束才能合并。这也是并行工作流最容易误用的地方：屏障前的步骤越多，等待越久。"
+    },
+    {
+      "id": "N3",
+      "title_zh": "为什么锦标赛比打分可靠",
+      "body_zh": "文章说 comparative judgment（两两比较）比 absolute scoring（绝对打分）可靠：模型很难稳定地给「7 分还是 8 分」，但判断「A 和 B 哪个更好」要稳得多。代价是比较次数是 O(n log n) 级别，所以每次比较都用全新智能体、上下文里只留当前这一对。"
+    }
+  ],
+  "typos": [],
+  "foot_zh": "原文 © Anthropic / claude.dev，作者 Thariq Shihipar 与 Sid Bidasaria，2026-06-02。本页为英中逐句对照的学习用译本；速览、对照表、要点与译注为译者所加，原文没有。",
+  "link_stats": {
+    "refs": 17,
+    "images": 9
+  }
+}

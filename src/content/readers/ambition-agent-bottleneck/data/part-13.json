@@ -1,0 +1,61 @@
+{
+  "id": "impossible",
+  "num": "12",
+  "level": 2,
+  "head_en": "Keep an impossible list",
+  "head_zh": "留一份不可能清单",
+  "gist_zh": "把智能体试过并失败的活记成 IMPOSSIBLE.md。它就是你对「AI 到底行不行」最硬的证据，也是几个月后最容易被推翻的那份记录——所以定期重跑，用结果抬自己的野心。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Keep an IMPOSSIBLE.md in your repo: what your agent tried and failed at, with the task, the prompt, the context and the check that failed.",
+          "在仓库里留一份 IMPOSSIBLE.md：记下智能体试过并且失败的事——任务、提示词、上下文，以及是哪个检查没过。"
+        ],
+        [
+          "When someone asks you, \"but can the AI really make the leap?\", the best thing you can say is your impossible list and how your list has evolved.",
+          "当有人问「AI 真能跨过这一步吗」，你能给出的最好回答，就是你的不可能清单，以及这份清单是怎么演化的。"
+        ],
+        [
+          "Models are changing every few months.",
+          "模型每隔几个月就在变。"
+        ],
+        [
+          "If someone says confidently \"this agent can't do X\" it's likely that in three months they will be wrong.",
+          "如果有人很笃定地说「这个智能体做不了 X」，三个月后他很可能就错了。"
+        ],
+        [
+          "The next time you re-run your impossible list, try a better input and a better check, because many things that are impossible are simply underspecified.",
+          "下次重跑不可能清单时，换更好的输入和更好的检查——因为很多「不可能」，只是没把话说清。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Your impossible list tests both estimates, yours and the model's, against what actually happened.",
+          "你的不可能清单，用实际发生的事来检验两道估算：你的，和模型的。"
+        ],
+        [
+          "As models and your checks improve, rerun it and let your ambition rise with the results.",
+          "随着模型和你的检查变好，重跑它，让你的野心跟着结果一起上涨。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Some prompts I'd use to push a plan:",
+          "我会用这几句提示词去推一个计划："
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig17"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+ "id": "deploy",
+ "num": "05",
+ "level": 2,
+ "head_en": "Deploy (CD)",
+ "head_zh": "部署与持续交付（Deploy / CD）",
+ "gist_zh": "到了部署这一环，AI 的双刃性最明显：一方面能活到这里的漏洞变少了，另一方面活下来的都是最刁钻的；再加上代码量和发布频率同时上涨，按季度跑的动态测试其实已经不「动态」了。解法是把动态测试变成持续跑。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Anthropic maintains a robust staging environment where we execute common security best practices such as external pentesting for major launches and periodic DAST scans to catch logic bugs that static scans have missed or can't see.",
+     "Anthropic 维护着一套健壮的预发布环境（staging），在那里执行常见的安全最佳实践：重大发布前做外部渗透测试，以及定期跑 DAST 扫描，去抓那些静态扫描漏掉、或者根本看不见的逻辑 bug。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Like the other SDLC stages, AI presents both new challenges and solutions for security teams.",
+     "和其他 SDLC 阶段一样，AI 对安全团队既是新挑战，也是新解法。"
+    ],
+    [
+     "On one hand, fewer vulnerabilities reach this stage.",
+     "一方面，能活到这个阶段的漏洞变少了。"
+    ],
+    [
+     "On the other, the vulnerabilities that do survive are among the most subtle and difficult to catch.",
+     "另一方面，活下来的漏洞，恰恰是最隐蔽、最难抓的那一批。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Combine that with larger volumes of code being shipped more frequently, and periodic dynamic testing doesn't seem so dynamic anymore.",
+     "再叠加「更多代码、更频繁发布」，定期的动态测试就显得没那么动态了。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The good news is that AI models are better on the multi-step, cross-component reasoning that can catch a greater percentage of these complex vulnerabilities.",
+     "好消息是：AI 模型更擅长多步骤、跨组件的推理，能把这些复杂漏洞抓出更大比例。"
+    ],
+    [
+     "For example, in February, we disclosed that Claude discovered and helped to fix more than <a data-link='L13'>500 high-severity OSS vulnerabilities</a>.",
+     "比如今年 2 月我们披露过：Claude 发现并协助修复了 500 多个<a data-link='L13'>高危开源软件漏洞</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "At Anthropic, we are implementing continuous AI-powered DAST scans in our staging environment.",
+     "在 Anthropic，我们正在预发布环境里落地持续的、由 AI 驱动的 DAST 扫描。"
+    ],
+    [
+     "These look for vulnerabilities at the system level where the assumptions between two or more services are incorrect.",
+     "它们找的是系统层面的漏洞——两个或多个服务之间的假设对不上的地方。"
+    ],
+    [
+     "There are a number of vendors that offer these capabilities today.",
+     "目前已经有不少厂商提供这类能力。"
+    ]
+   ]
+  },
+  {
+   "t": "principle",
+   "s": [
+    [
+     "<b>Enduring Principle</b>: Dynamic testing should match deployment cadence.",
+     "<b>耐久原则</b>：动态测试的节奏，应当与部署的节奏匹配。"
+    ]
+   ]
+  }
+ ]
+}

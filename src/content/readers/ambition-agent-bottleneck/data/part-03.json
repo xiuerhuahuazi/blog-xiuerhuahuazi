@@ -1,0 +1,114 @@
+{
+  "id": "limit",
+  "num": "02",
+  "level": 2,
+  "head_en": "You're usually the limiting factor",
+  "head_zh": "你通常才是那个限制因素",
+  "gist_zh": "你交给智能体的任务有多大，就是你能测到它能力的天花板；而模型对“这活要多久”的估计，只是它从人类文本里继承来的谨慎反射。两道估算，都得由你亲手往下压。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "There's a pattern I've seen dozens of times.",
+          "有个模式我见过几十次。"
+        ],
+        [
+          "Someone asks an agent to do something small, benign and bounded.",
+          "有人让智能体做一件小事：小、无害、边界清晰。"
+        ],
+        [
+          "The agent does well, so they feel good and ask it to do another small, benign task.",
+          "智能体干得不错，于是他们感觉良好，又让它做另一件同样小而无害的事。"
+        ],
+        [
+          "Six months later, they describe the agent as \"good for small stuff.\" Your agent is only 'good for small stuff' because that's all you've asked it to do.",
+          "六个月后，他们对智能体的评价是“做小事还行”。而它之所以只“擅长小事”，是因为你只让它做过小事。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We tend to hobble our agents by being under ambitious with the tasks we give them.",
+          "我们往往因为交给它的任务野心太小，而把自己的智能体绑成了瘸子。"
+        ],
+        [
+          "The job we give an agent is the ceiling for what we can discover about its ability.",
+          "我们交给智能体的那个任务，就是我们能发现它能力的天花板。"
+        ],
+        [
+          "If we only ever ask for something small, we won't discover the ability to build the more ambitious features or products.",
+          "如果我们永远只要小东西，就永远发现不了它做出更有野心的功能或产品的能力。"
+        ],
+        [
+          "If we don't try to discover that ability, it looks like it doesn't exist.",
+          "不去试着发现，那项能力看起来就像不存在。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig2"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Pretend your agent is a superintelligence.",
+          "假装你的智能体是一个超级智能。"
+        ],
+        [
+          "It doesn't matter if you believe it's true, just run that superintelligent version of the task.",
+          "你真信不信不重要，只要按那个超级智能的版本来布置任务。"
+        ],
+        [
+          "If you assume they have super intelligence (whether you believe that or not), more often than not they can surprise you at what they can complete.",
+          "如果你假设它具备超级智能（信不信都无所谓），那么在它能完成什么这件事上，它往往能给你惊喜。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The model's own estimates are another thing to watch out for.",
+          "模型自己的估算，是另一个要当心的地方。"
+        ],
+        [
+          "Models learned what work is from humans, so at times they just recite our memory of how long things take.",
+          "模型是从人类文本里学会“干活是怎么回事”的，所以它有时只是在复述我们对“这活要多久”的记忆。"
+        ],
+        [
+          "The same inheritance makes models modest about scope.",
+          "同一份继承也让模型在任务范围上偏保守。"
+        ],
+        [
+          "Sometimes it's an intelligent thing to do, but often it's just the reflex of cautious humans who wrote the texts they learned from.",
+          "有时这是明智的，但往往只是那些写下训练文本的谨慎人类留下的反射。"
+        ],
+        [
+          "You should push models further than even they might suggest they can go.",
+          "你应该把模型推得比它自己建议的终点更远。"
+        ],
+        [
+          "So there are two estimates to get past both yours and the model's.",
+          "所以要越过两道估算：你的，和模型的。"
+        ],
+        [
+          "Give the agent the bigger goal, guardrails, and a clear definition of done.",
+          "给智能体更大的目标、护栏，以及一份清晰的完成定义。"
+        ],
+        [
+          "Don't script the steps.",
+          "不要写死步骤。"
+        ],
+        [
+          "<span class='typo' data-typo='1'>Let a real thought out check help decide.</span>",
+          "让一次真正过脑的检查来帮你定。"
+        ]
+      ]
+    }
+  ]
+}

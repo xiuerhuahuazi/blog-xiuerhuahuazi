@@ -1,0 +1,62 @@
+{
+  "id": "time",
+  "num": "02",
+  "level": 2,
+  "head_en": "Human time and attention",
+  "head_zh": "人的时间与注意力",
+  "gist_zh": "这一节给出全文的度量骨架：人的时间是双向成本（审查的时间 + 修 bug 的时间），所以指标要看人工批准数和等人时长，护栏是撤销率与事故率。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "We want to reserve human time and attention for things only humans can handle, while making sure we have enough automation to cover the rest.",
+          "我们想把人的时间和注意力留给只有人能处理的事，同时确保其余部分有足够的自动化覆盖。"
+        ],
+        [
+          "Even at our current pace, there is still an incredible amount of work for humans to do, and our team is encountering new and novel challenges almost every day.",
+          "即便按现在的节奏，人要做的事仍然多得惊人，我们团队几乎每天都会碰到新的、没见过的问题。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "For this reason, human time is a dual-sided cost.",
+          "正因如此，人的时间是一笔双向成本。"
+        ],
+        [
+          "Not only do we count the time people spend doing code review, but also the time that they spend fixing bugs that are introduced by bad code.",
+          "我们要算的不只是人花在代码审查上的时间，还有人花在修复坏代码引入的 bug 上的时间。"
+        ],
+        [
+          "If we reduce the first without reducing the second, we're not really saving human time.",
+          "如果只压低了前者、没压住后者，我们其实并没有节省人的时间。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "So, our goal is that the majority of pull requests in our Claude Code repos (the CLI, the desktop and web apps, and the mobile apps) should merge with a maximum of one person in the loop (who could be the author) without an increase in reverts or incidents.",
+          "所以我们的目标是：Claude Code 各仓库（CLI、桌面端与 Web 应用、移动端应用）里的大多数拉取请求，在最多一个人（可以是作者本人）经手的情况下就能合并，同时撤销率和事故率不上升。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We track our human time in terms of median human approvals per PR (along with the 95th percentile), the number of human comments, and how long a PR waits on a person.",
+          "我们这样衡量人的时间：每个 PR 的人工批准数中位数（以及第 95 百分位）、人工评论数，以及一个 PR 要等人等多久。"
+        ],
+        [
+          "We use the revert and incident rates as a guardrail: if these metrics increase, we haven't reduced human time, just relocated it.",
+          "我们把撤销率和事故率当作护栏（guardrail）：这两项一旦上升，就说明我们并没有减少人的时间，只是把它挪了个地方。"
+        ]
+      ]
+    }
+  ]
+}

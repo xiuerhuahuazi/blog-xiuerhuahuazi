@@ -1,0 +1,44 @@
+{
+  "id": "intro",
+  "num": "",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "",
+  "blocks": [
+    {
+      "t": "callout",
+      "s": [
+        [
+          "Best practices for optimizing prompt caching in Claude Code, including how to most effectively structure your prompt, use tools, and layer on compaction.",
+          "在 Claude Code 里优化提示缓存（prompt caching）的实践要点：怎么排布提示词最有效、怎么用工具、怎么在压缩（compaction）上叠加处理。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "It is often said in engineering that “cache rules everything around me”, and the same rule holds for agents.",
+          "工程界常说「cache rules everything around me」（缓存统治我周遭的一切），这条规律对智能体同样成立。"
+        ],
+        [
+          "Long running agentic products like Claude Code are made feasible by <a data-link='L1'><b>prompt caching</b></a> which allows us to reuse computation from previous roundtrips and significantly decrease latency and cost.",
+          "像 Claude Code 这种长时间运行的智能体产品之所以可行，靠的是<a data-link='L1'><b>提示缓存</b></a>：它让我们复用前几轮往返的计算，大幅降低延迟与成本。"
+        ],
+        [
+          "At Claude Code, we build our entire harness around prompt caching.",
+          "在 Claude Code 里，我们整套运行框架都是围绕提示缓存搭起来的。"
+        ],
+        [
+          "A high prompt cache hit rate decreases costs and helps us create more generous rate limits for our subscription plans, so we run alerts on our prompt cache hit rate and declare SEVs if they're too low.",
+          "缓存命中率高，成本就低，我们也能给订阅套餐设更宽松的速率上限；所以我们给缓存命中率配了告警，命中率过低就按 SEV（严重事故）处理。"
+        ],
+        [
+          "These are the (often unintuitive) lessons we've learned from optimizing prompt caching at scale.",
+          "下面这些是我们在规模化优化提示缓存时学到的教训（往往反直觉）。"
+        ]
+      ]
+    }
+  ]
+}

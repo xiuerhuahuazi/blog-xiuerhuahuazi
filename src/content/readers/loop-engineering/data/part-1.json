@@ -1,0 +1,53 @@
+{
+ "id": "loop-1-the-agent",
+ "num": "01",
+ "level": 2,
+ "head_en": "Loop 1: The Agent",
+ "head_zh": "第一层：智能体循环",
+ "gist_zh": "本层只回答「能不能做」：模型在循环里反复调工具直到完成。LangChain 的 create_agent 就是这一层；后文的文档智能体是贯穿全文的例子。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "At its core, an agent is just a model calling tools in a loop until a task is complete.",
+     "从本质上说，智能体只是一个模型在循环里调用工具，直到任务完成。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig1"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This is what LangChain’s <a data-link='L2'><code>create_agent</code></a> gives you.",
+     "这正是 LangChain 的 <a data-link='L2'>create_agent</a> 提供的东西。"
+    ],
+    [
+     "Pick any model, plug in tools, and you have a working agent loop. <a data-link='L3'>Tools</a> are what give the agent the power to take action in the real world.",
+     "随便挑一个模型、接上一组工具，你就得到了一个能跑的智能体循环。<a data-link='L3'>工具</a> 让智能体有能力在真实世界里采取行动。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Take our internal docs agent as an example (which we’ll use as a motivating example for the rest of this blog).",
+     "拿我们内部的文档智能体举例（后面的内容都会以它为例子）。"
+    ],
+    [
+     "At the first loop level, it receives a request for a documentation improvement, the model <span class='typo' data-typo='0'>plans and draft changes</span>, and it uses tools to clone repos, read files, write docs, open a pull request, etc.",
+     "在第一层循环里，它收到一个改进文档的请求，模型规划并起草改动，然后调用工具去克隆仓库、读文件、写文档、开 Pull Request，等等。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig2"
+  }
+ ]
+}

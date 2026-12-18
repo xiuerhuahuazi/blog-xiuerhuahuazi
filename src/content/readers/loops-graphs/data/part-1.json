@@ -1,0 +1,111 @@
+{
+ "id": "a-loop-is-a-check-that-can-fail",
+ "num": "01",
+ "level": 2,
+ "head_en": "A loop is a check that can fail",
+ "head_zh": "循环的核心，是能判定工作不合格的检查",
+ "gist_zh": "循环的四件套：产出、检查、修正、重复到绿；检查必须是程序能判定的，而不是另一个模型说「看起来不错」。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Strip everything else away and a loop is four parts: produce, check, correct, repeat until green.",
+     "抛开其他一切，循环只有四个部分：产出、检查、纠正，重复直到检查通过。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The check is the whole thing.",
+     "检查就是整个循环的关键。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Without something that can fail the work while you are out of the room, you do not have a loop.",
+     "如果没有一种机制能在你不在场时判定工作不合格，那你就没有循环。"
+    ],
+    [
+     "You have a scheduler.",
+     "你有的只是一个调度器。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This sounds obvious and almost nobody writes the check first.",
+     "这听起来显而易见，但几乎没有人会先写检查。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "They build the work, then bolt a review onto the end, and the review is another model asked to look at the output.",
+     "他们先构建工作流程，再在末尾加上审查，而所谓审查，就是让另一个模型看一眼输出。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Two optimists agreeing.",
+     "两个乐观主义者达成了一致。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Write the condition first, and write it so a program could evaluate it:",
+     "先写出判定条件，而且要写成程序能够判断的形式："
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "text": "GREEN    the test suite exits 0\nGREEN    every claim carries a source line\nGREEN    the diff touches only files listed in the plan",
+   "label_zh": "",
+   "note_zh": ""
+  },
+  {
+   "t": "code",
+   "text": "NOT A CHECK   the output looks good\nNOT A CHECK   the model says it is confident\nNOT A CHECK   no errors were raised",
+   "label_zh": "",
+   "note_zh": ""
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "That last one catches careful people.",
+     "最后那一条，连谨慎的人也会中招。"
+    ],
+    [
+     "Absence of an error is not evidence of correctness.",
+     "没有报错，并不代表结果正确。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Build a loop on it and you get a system that confidently repeats a mistake until the budget runs out, with a clean log the whole way.",
+     "以此为基础构建循环，你得到的系统就会自信地重复同一个错误，直到预算耗尽，而日志从头到尾都没有报错。"
+    ]
+   ]
+  }
+ ]
+}

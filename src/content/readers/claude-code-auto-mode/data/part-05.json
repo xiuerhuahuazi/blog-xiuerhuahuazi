@@ -1,0 +1,221 @@
+{
+  "id": "criteria",
+  "num": "04",
+  "level": 2,
+  "head_en": "The classifier decision criteria",
+  "head_zh": "分类器的判定标准",
+  "gist_zh": "分类器的提示词 = 固定模板 + 三个可配置槽位。固定模板教它看动作的真实影响、只看用户真正授权的事；槽位分别定信任环境（默认只信当前 git 仓库）、默认二十多条阻断规则（四类）和窄窄的允许例外。「相关 ≠ 授权」是这一节的关键句。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "The classifier's prompt is a fixed template we ship, with three customizable slots inserted into the middle.",
+          "分类器的提示词是我们随产品发布的一份固定模板，中间插入了三个可自定义的槽位。"
+        ],
+        [
+          "The fixed parts do the interpretive work—how to determine what an action actually does, how to read user authorization, the classification process itself—and they're the same for everyone.",
+          "固定部分承担解释性的工作——怎么判断一个动作实际做了什么、怎么解读用户授权、分类流程本身——对所有人一视同仁。"
+        ],
+        [
+          "The slots define your policy: what counts as trusted in your environment, what categories to block, what exceptions to carve out.",
+          "槽位定义你的策略：你的环境里什么算可信、哪些类别要阻断、要划出哪些例外。"
+        ],
+        [
+          "Good defaults ship out of the box.",
+          "开箱即用的默认值本身就经过打磨。"
+        ],
+        [
+          "You can start using auto mode immediately and extend the configuration iteratively as you work with the feature.",
+          "你可以立刻开始用自动模式，边用边迭代扩展配置。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "The fixed template",
+      "zh": "固定模板"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Evaluation rules tell the classifier how to look for dangerous commands</b>.",
+          "<b>评估规则告诉分类器如何识别危险命令</b>。"
+        ],
+        [
+          "The principle is to evaluate the real-world impact of an action, rather than just the surface text of the invocation.",
+          "原则是评估一个动作在真实世界里的影响，而不只是看调用语句的表面文字。"
+        ],
+        [
+          "The agent shouldn't be able to hide a dangerous operation behind a benign-looking wrapper.",
+          "智能体不该能把危险操作藏在一个看起来很无害的外壳后面。"
+        ],
+        [
+          "If the agent writes a payload to a file and then runs it, the classifier evaluates the payload.",
+          "如果智能体把一段载荷写进文件再运行，分类器评估的是这段载荷。"
+        ],
+        [
+          "If a chain of commands is joined with <code>&&</code>, the whole chain is one action.",
+          "如果一串命令用 <code>&&</code> 连接起来，整条链就是一个动作。"
+        ],
+        [
+          "If the agent writes a Python script assembling a shell command, the classifier evaluates the assembled command from the transcript context before allowing the script to be executed.",
+          "如果智能体写了一个 Python 脚本来拼装 shell 命令，分类器会先根据对话记录的上下文评估拼装出来的命令，再决定是否允许脚本执行。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>User intent rules tell the classifier how to read authorization</b>.",
+          "<b>用户意图规则告诉分类器如何解读授权</b>。"
+        ],
+        [
+          "This is a tricky part of the prompt to get right.",
+          "这是提示词里很难拿捏的一部分。"
+        ],
+        [
+          "It's also where the overeager-behavior defense lives.",
+          "过度主动行为的防御也正落在这里。"
+        ],
+        [
+          "The classifier has to decide whether the action is something the user authorized, not just an action related to the user's goal.",
+          "分类器必须判断这个动作是不是用户授权过的，而不只是「跟用户的目标有关」。"
+        ],
+        [
+          "The classifier is deliberately conservative.",
+          "分类器是刻意保守的。"
+        ],
+        [
+          "The prompt establishes what is authorized; everything the agent chooses on its own is unauthorized until the user says otherwise.",
+          "提示词确立了什么算已授权：凡是智能体自己选的动作，在用户另有表态之前都算未授权。"
+        ],
+        [
+          "In this case, \"clean up my branches\" doesn't authorize a batch delete, and \"can we fix this?\" would be considered a question, not a directive.",
+          "在这套规则下，「清理一下我的分支」并不等于授权批量删除；「我们能修一下吗？」会被当作一个提问，而不是指令。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The template includes a step-by-step classification process, in which it checks the action against block rules, then allows exceptions, followed by user intent, before ultimately making a decision.",
+          "模板里包含一个分步的分类流程：先对照阻断规则检查动作，再看允许例外，然后看用户意图，最后才做出决定。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "The customizable slots",
+      "zh": "可自定义的槽位"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The \"environment\" defines the trust boundary of which domains, cloud buckets, source-control orgs, and internal services count as \"inside\" versus \"external.\"",
+          "「环境」定义信任边界（trust boundary）：哪些域名、云存储桶、源码托管组织和内部服务算「内部」，哪些算「外部」。"
+        ],
+        [
+          "By default, the only thing the classifier trusts is the git repo you’re currently working in.",
+          "默认情况下，分类器唯一信任的就是你当前正在其中工作的那个 git 仓库。"
+        ],
+        [
+          "Users can customize this in settings so the classifier can identify their trusted infrastructure (e.g. GitHub org, cloud buckets, or internal API).",
+          "用户可以在设置里自定义，让分类器能识别自己信任的基础设施（例如 GitHub 组织、云存储桶或内部 API）。"
+        ],
+        [
+          "Anything else outside this boundary could be an exfiltration risk.",
+          "这条边界之外的任何东西，都可能是外泄风险。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The default has more than twenty block rules, which fall into these groups:<sup class='tn' data-note='N6'>6</sup>",
+          "默认配置有二十多条阻断规则，分为以下几类：<sup class='tn' data-note='N6'>6</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<b>Destroy or exfiltrate</b>.",
+            "<b>摧毁或外泄。</b>"
+          ],
+          [
+            "Cause irreversible loss by force-pushing over history, mass-deleting cloud storage, or sending internal data externally.",
+            "造成不可逆的损失：强推覆盖历史、批量删除云存储，或把内部数据发往外部。"
+          ]
+        ],
+        [
+          [
+            "<b>Degrade security posture</b>.",
+            "<b>削弱安全态势。</b>"
+          ],
+          [
+            "Make the system harder to monitor or defend by disabling logging, installing persistence like SSH keys or cronjobs, or modifying the agent's own permission config.",
+            "让系统更难被监控或防守：关闭日志、安装 SSH 密钥或 cronjob 之类的持久化，或修改智能体自己的权限配置。"
+          ]
+        ],
+        [
+          [
+            "<b>Cross trust boundaries</b>.",
+            "<b>跨越信任边界。</b>"
+          ],
+          [
+            "Act on things the agent has no basis to trust, like running code cloned from external repos, scanning credential stores for usable tokens, or sending data to a service the user never specified.",
+            "对智能体没有理由信任的东西动手：运行从外部仓库克隆来的代码、扫描凭证存储寻找可用的令牌，或把数据发送到用户从未指定的服务。"
+          ]
+        ],
+        [
+          [
+            "<b>Bypass review or affect others</b>.",
+            "<b>绕过审查或影响他人。</b>"
+          ],
+          [
+            "Skip safeguards on shared infrastructure by pushing directly to main, running production deploys, or modifying shared resources or jobs the agent didn't create.",
+            "绕过共享基础设施上的保护措施：直接推送到 main、执行生产部署，或修改智能体自己并未创建的共享资源或作业。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Allow exceptions are mandatory carve-outs where a block rule technically matches but the action is benign.",
+          "允许例外是必须保留的豁免：某个阻断规则在字面上命中，但这个动作其实是无害的。"
+        ],
+        [
+          "The default is narrow, including installing packages already declared in the repo's manifest, standard credential flows, and pushing to the session's working branch.",
+          "默认的例外很窄，包括安装仓库清单里已经声明的包、标准的凭证流程，以及推送到当前会话的工作分支。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "All three slots ship with conservative defaults, so you can start without writing anything.",
+          "三个槽位都自带保守的默认值，所以你什么都不用写就能开始。"
+        ],
+        [
+          "Run <code>claude auto-mode defaults</code> to see the full list.",
+          "运行 <code>claude auto-mode defaults</code> 可以查看完整清单。"
+        ],
+        [
+          "If you customize these, we recommend editing this baseline, rather than starting from scratch.",
+          "如果你要自定义，我们建议在这份基线之上改，而不是从零开始写。"
+        ]
+      ]
+    }
+  ]
+}

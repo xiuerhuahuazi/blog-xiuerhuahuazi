@@ -1,0 +1,61 @@
+{
+  "id": "how",
+  "num": "01",
+  "level": 2,
+  "head_en": "How it works",
+  "head_zh": "工作原理",
+  "gist_zh": "两道防线：输入侧的服务器端提示注入探测负责看 Claude 读进来什么，可疑就加警告；输出侧的对话记录分类器（Sonnet 4.6）负责看 Claude 要做什么，在每个动作执行前按标准判断。分类器故意只读用户消息和工具调用，看不到 Claude 自己的话和工具输出。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Auto mode uses two layers of defense: one for what Claude reads, one for what Claude does.",
+          "自动模式使用两层防御：一层针对 Claude 读进来的东西，一层针对 Claude 要做的动作。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "At the input layer, a server-side prompt-injection probe scans tool outputs (file reads, web fetches, shell output, external tool responses) before they enter the agent's context.",
+          "在输入层，一个服务器端的提示注入探测（prompt-injection probe）会在工具输出（文件读取、网页抓取、shell 输出、外部工具响应）进入智能体上下文之前先扫描它们。"
+        ],
+        [
+          "When content looks like an attempt to hijack behavior, the probe adds a warning to the agent's context before the result is passed along—telling the agent to treat this content as suspect and anchor on what the user actually asked for.",
+          "当某段内容看起来像在尝试劫持行为时，探测会在结果被传递之前往智能体上下文里加一条警告——告诉智能体把这段内容当作可疑内容，并锚定回用户真正要求的事情。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "At the output layer, the transcript classifier (running on Sonnet 4.6) evaluates each action against a set of decision criteria before it executes, acting as a substitute for a human approver.<sup class='tn' data-note='N3'>3</sup>",
+          "在输出层，对话记录分类器（transcript classifier，运行在 Sonnet 4.6 上）会在每个动作执行前，对照一组判定标准来评估它，充当人类审批者的替身。<sup class='tn' data-note='N3'>3</sup>"
+        ],
+        [
+          "The classifier runs in two stages: a fast single-token filter (deciding ‘yes’ to block or ‘no’ to allow), followed by chain-of-thought reasoning only if the first filter flags the transcript.<sup class='tn' data-note='N4'>4</sup>",
+          "分类器分两段运行：先是一个快速的单 token 过滤器（回答‘是’就拦截、回答‘否’就放行），只有当第一道过滤器把这段对话记录标记出来时，才接着做思维链（chain-of-thought）推理。<sup class='tn' data-note='N4'>4</sup>"
+        ],
+        [
+          "Because most actions clear the first stage, reasoning tokens are spent only where needed.",
+          "因为大多数动作都能通过第一阶段，推理 token 只会在真正需要的地方花掉。"
+        ],
+        [
+          "The classifier sees only user messages and the agent's tool calls; we strip out Claude's own messages and tool outputs, making it reasoning-blind by design.<sup class='tn' data-note='N5'>5</sup>",
+          "分类器只看得到用户消息和智能体的工具调用；我们剥掉了 Claude 自己的消息和工具输出，使它按设计对推理过程「失明」。<sup class='tn' data-note='N5'>5</sup>"
+        ],
+        [
+          "We walk through each of these choices, including what they buy us and what they cost, in the Design decisions section below.",
+          "我们会在下文「Design decisions」（设计取舍）一节里逐条走过这些选择：它们换来了什么，又付出了什么。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig2"
+    }
+  ]
+}

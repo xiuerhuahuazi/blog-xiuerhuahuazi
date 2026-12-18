@@ -1,0 +1,1280 @@
+{
+  "links": [
+    {
+      "id": "L34",
+      "anchor_en": "the ones that are harder to fool / we do the same on our team",
+      "anchors_zh": [
+        "更难被糊弄的测试",
+        "我们团队也是这么做的"
+      ],
+      "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
+      "site": "claude.dev",
+      "title_en": "How the Claude Code team thinks about verification",
+      "title_zh": "Claude Code 团队怎么想「验证」这件事",
+      "what_zh": "Addy Osmani 写的 claude.dev 文章：端到端、性质、差分三类测试怎样让编码智能体拿证据证明自己。",
+      "why_zh": "原文两处引它：一是「更难被糊弄的测试」，二是「试三次就放弃，我们团队也这么做」。",
+      "tier": "必读",
+      "order": 1,
+      "access": "ok",
+      "digest_zh": "它把值得投资的测试分为三类：端到端走真实流程、性质测试用大量生成输入去打「永远为真」的不变量、差分测试把同一输入喂给新旧代码比对结果；还讲怎样选测试、怎样让验证器保持诚实，以及团队怎样用检查限制会话反复空转。",
+      "key_points_zh": [
+        "三类测试：端到端、性质、差分",
+        "单测全绿不等于功能没坏",
+        "检查失败重试要有上限，团队也这么做"
+      ]
+    },
+    {
+      "id": "L46",
+      "anchor_en": "On our team / went through more than fifty rounds",
+      "anchors_zh": [
+        "在我们团队里",
+        "在一夜之间经历五十多轮"
+      ],
+      "url": "https://claude.dev/blog/solving-code-review-at-anthropic/",
+      "site": "claude.dev",
+      "title_en": "How the Claude Code team does code review",
+      "title_zh": "Claude Code 团队怎么做代码审查",
+      "what_zh": "claude.dev 文章：当 Claude 写了很多代码，团队如何重构代码审查的分层、度量与人的角色。",
+      "why_zh": "原文链接它两次：团队里每个 PR 先由 Claude 审，以及那个一夜走五十多轮的 PR 的故事。",
+      "tier": "必读",
+      "order": 2,
+      "access": "ok",
+      "digest_zh": "文章讲团队把「读代码」尽量前置并自动化、把人的注意力按风险分配：验证前置、每个 PR 的 AI 审查、能阻断合并的安全审查、CI、按风险分级的人审、合并队列与回滚；还讲如何让审查器更会找问题、人留在哪些环节。",
+      "key_points_zh": [
+        "把验证前置，按风险分配人的注意力",
+        "每个 PR 先由 Claude 审，人审分级",
+        "防止审查—修复无限循环"
+      ]
+    },
+    {
+      "id": "L11",
+      "anchor_en": "auto mode / a study we published in August",
+      "anchors_zh": [
+        "自动模式",
+        "我们八月发表的一项研究"
+      ],
+      "url": "https://claude.com/resources/articles/auto-mode-default-in-claude-code",
+      "site": "claude.com",
+      "title_en": "Auto mode is now the default in Claude Code for Pro, Max, Ultra, and Team plans",
+      "title_zh": "自动模式成为 Claude Code 的默认（Pro、Max、Ultra、Team）",
+      "what_zh": "Anthropic 的公告文章：自动模式成为默认，以及那场「人 vs 自动模式」的测试。",
+      "why_zh": "原文引用它两处——「八月起的默认」与「1,053 名付费测试者、89% vs 14%」。想核对实验设定，就读原报告。",
+      "tier": "必读",
+      "order": 3,
+      "access": "ok",
+      "digest_zh": "文章宣布自动模式在 Pro/Max/Ultra/Team 成为默认权限模式，并说明安全设计：分类器审什么、怎么降低风险。它也报告那场实验：1,053 名付费测试者在测试环境里工作，中途被插入一条明显危险的命令，人只抓到约 14%，自动模式拦下 89%。",
+      "key_points_zh": [
+        "自动模式自 2026 年 8 月起成为默认",
+        "实验里的危险命令是故意埋入的",
+        "人约 14%、自动模式 89%：比较的是抓危险命令的能力"
+      ]
+    },
+    {
+      "id": "L14",
+      "anchor_en": "deep dive",
+      "anchors_zh": [
+        "深度解析"
+      ],
+      "url": "https://www.anthropic.com/engineering/claude-code-auto-mode",
+      "site": "anthropic.com",
+      "title_en": "How we built Claude Code auto mode",
+      "title_zh": "我们如何打造 Claude Code 的自动模式",
+      "what_zh": "Anthropic 工程博客的深度文章：自动模式的分类器是如何设计、怎么工作的。",
+      "why_zh": "原文称它为 deep dive：想理解分类器为什么放行 / 拦下某条命令，就该读它。",
+      "tier": "必读",
+      "order": 4,
+      "access": "redirect",
+      "digest_zh": "文章介绍自动模式的威胁模型与分类器设计：它怎么读上下文判断一条命令是否安全、为什么只把分类器当辅助而非安全边界、如何用用户可配置的规则减少误拦。",
+      "key_points_zh": [
+        "自动模式分类器的设计与威胁模型",
+        "分类器是「辅助」而非安全边界"
+      ],
+      "access_note_zh": "原文链接 /engineering/claude-code-auto-mode 会跳转到 /research/claude-code-auto-mode；已实测 200。"
+    },
+    {
+      "id": "L20",
+      "anchor_en": "sandbox / isn't a security boundary",
+      "anchors_zh": [
+        "沙箱",
+        "不是一条安全边界"
+      ],
+      "url": "https://code.claude.com/docs/en/sandboxing",
+      "site": "code.claude.com",
+      "title_en": "Bash sandboxing overview",
+      "title_zh": "Bash 沙箱概览",
+      "what_zh": "Claude Code 内置沙箱的官方概览：能限制什么、边界在哪。",
+      "why_zh": "原文讲 /sandbox、允许的文件/目录/主机以及「它不是安全边界」时，都以这篇为准。",
+      "tier": "必读",
+      "order": 5,
+      "access": "ok",
+      "digest_zh": "文档说明 Bash 沙箱在操作系统层面限制命令及其子进程：可读文件、可写目录、可访问主机分别由什么控制；也解释哪些东西不在沙箱里、为什么它不是安全边界，以及如何配置。",
+      "key_points_zh": [
+        "操作系统层面限制命令与子进程",
+        "限制可读文件、可写目录、可访问主机",
+        "不是安全边界，不能防住恶意代码"
+      ]
+    },
+    {
+      "id": "L24",
+      "anchor_en": "cloud session",
+      "anchors_zh": [
+        "云端会话"
+      ],
+      "url": "https://code.claude.com/docs/en/claude-code-on-the-web",
+      "site": "code.claude.com",
+      "title_en": "Use Claude Code in the cloud",
+      "title_zh": "在云端使用 Claude Code",
+      "what_zh": "Claude Code 云端会话（在 web 上跑）的官方文档。",
+      "why_zh": "原文讲云端会话能带着全新仓库副本跑、合上笔记本也在跑，入口就是这篇文档。",
+      "tier": "必读",
+      "order": 6,
+      "access": "ok",
+      "digest_zh": "文档覆盖云端环境的配置、GitHub 的连接方式、在终端与云端之间迁移任务、会话管理、自动修复 PR、安全与隔离、排障和限制等内容。",
+      "key_points_zh": [
+        "云端环境的配置与 GitHub 连接",
+        "会话管理、auto-fix、安全隔离与限制"
+      ]
+    },
+    {
+      "id": "L37",
+      "anchor_en": "hooks",
+      "anchors_zh": [
+        "钩子"
+      ],
+      "url": "https://code.claude.com/docs/en/hooks",
+      "site": "code.claude.com",
+      "title_en": "Hooks reference",
+      "title_zh": "钩子参考",
+      "what_zh": "Claude Code 钩子的完整参考：生命周期、配置、输入输出、各类钩子事件。",
+      "why_zh": "原文要你给 Stop 事件写钩子；所有配置字段和退出码约定都在这篇参考里。",
+      "tier": "必读",
+      "order": 7,
+      "access": "ok",
+      "digest_zh": "文档给出钩子的生命周期与配置方式（如 .claude/settings.json 的 hooks 字段）、Stop 等事件、stdin 输入与 stderr/退出码的语义、环境变量，以及调试方法。原文的 Stop 钩子示例就是按这里的约定写：exit 0 放行、exit 2 拦住并回传。",
+      "key_points_zh": [
+        "hooks 配置写在 .claude/settings.json",
+        "Stop 钩子的退出码：0 放行、2 拦住并回传 stderr",
+        "hook 生命周期与调试方式"
+      ]
+    },
+    {
+      "id": "L51",
+      "anchor_en": "REVIEW.md",
+      "anchors_zh": [
+        "REVIEW.md"
+      ],
+      "url": "https://code.claude.com/docs/en/code-review-customize",
+      "site": "code.claude.com",
+      "title_en": "Customize Code Review",
+      "title_zh": "自定义 Code Review",
+      "what_zh": "Code Review 的自定义文档：用 CLAUDE.md 与 REVIEW.md 写团队规则。",
+      "why_zh": "原文让你给审查者写一份 REVIEW.md，说明它只对 Code Review 生效；写法看这里。",
+      "tier": "必读",
+      "order": 8,
+      "access": "ok",
+      "digest_zh": "文档区分两类规则：CLAUDE.md 管项目通用约定，REVIEW.md 只管审查；REVIEW.md 会从默认分支读取（PR 改不了自己的规则），在里面可以规定什么算 Important、什么算 Nit、要求给文件行号证据等。原文的 REVIEW.md 示例就是按它的约定写的。",
+      "key_points_zh": [
+        "REVIEW.md 只影响审查；CLAUDE.md 管通用约定",
+        "从默认分支读取，PR 改不了自己的规则"
+      ]
+    },
+    {
+      "id": "L59",
+      "anchor_en": "best practices in the docs",
+      "anchors_zh": [
+        "最佳实践"
+      ],
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "site": "code.claude.com",
+      "title_en": "Best practices for Claude Code",
+      "title_zh": "Claude Code 官方最佳实践",
+      "what_zh": "Claude Code 官方的最佳实践文档（与本文同主题的常驻版本）。",
+      "why_zh": "原文最后说：也可以看看我们在文档里的最佳实践——这篇文档是长期维护的一份。",
+      "tier": "必读",
+      "order": 9,
+      "access": "ok",
+      "digest_zh": "官方最佳实践文档按主题给出当前推荐：确定性 vs 非确定性指令、告诉 Claude 它看不到的信息、给它一个能跑的检查、把不能有例外的规则落到确定性机制、改变默认值、引导会话、让 Claude 自己运行，以及你可以停掉的旧做法。",
+      "key_points_zh": [
+        "长期维护的官方最佳实践",
+        "和本文同一主题的常驻版本"
+      ]
+    },
+    {
+      "id": "L2",
+      "anchor_en": "your setup",
+      "anchors_zh": [
+        "你的整体配置"
+      ],
+      "url": "https://claude.com/resources/articles/steering-claude-code-skills-hooks-rules-subagents-and-more",
+      "site": "claude.com",
+      "title_en": "Steering Claude Code: when to use CLAUDE.md, skills, hooks, and subagents",
+      "title_zh": "给 Claude Code 下指令：何时用 CLAUDE.md、skills、hooks 和 subagents",
+      "what_zh": "Anthropic 的指引：把「引导 Claude Code」的各种手段放在一起比较，说明各自适合什么场景。",
+      "why_zh": "原文说今天的最佳实践更多是「关于你的整体配置」——这篇就是那份总览。",
+      "tier": "背景",
+      "order": 10,
+      "access": "ok",
+      "digest_zh": "它比较给 Claude Code 传递指令的几种渠道（CLAUDE.md、规则、skills、hooks、subagents 等），并按「约束什么时候生效、要多确定」给选择建议：每次都必须生效的交给确定性机制，需要判断的才留在文字指令里。",
+      "key_points_zh": [
+        "多种传递指令的手段，各有适用场景",
+        "越需要确定性的规则，越该离开文字指令",
+        "先选对机制，再写内容"
+      ]
+    },
+    {
+      "id": "L4",
+      "anchor_en": "Projects / Claude Code Projects",
+      "anchors_zh": [
+        "Projects",
+        "Claude Code Projects"
+      ],
+      "url": "https://code.claude.com/docs/en/claude-projects",
+      "site": "code.claude.com",
+      "title_en": "Let Claude coordinate ongoing work with Projects",
+      "title_zh": "用 Projects 让 Claude 协调持续推进的工作",
+      "what_zh": "Claude Code Projects 的官方文档：一个主会话协调多个线程，线程各自在云端工作。",
+      "why_zh": "原文说「会话编排其他会话」已经能在 Projects 里看到，这就是它。",
+      "tier": "背景",
+      "order": 11,
+      "access": "ok",
+      "digest_zh": "文档说明 Projects 的组成（主会话是 coordinator 与各线程 thread）、如何创建、每个线程会从仓库继承什么、用量与费用以及限制。例如云端线程不会加载仓库的 .claude/settings.json，所以拒绝规则与钩子不随行。",
+      "key_points_zh": [
+        "主会话是 coordinator，每个任务一个 thread",
+        "线程默认在云端自己的机器上运行",
+        "继承规则因环境而异：拒绝规则与钩子可能没有"
+      ]
+    },
+    {
+      "id": "L8",
+      "anchor_en": "/doctor prompt-audit",
+      "anchors_zh": [
+        "/doctor prompt-audit"
+      ],
+      "url": "https://code.claude.com/docs/en/memory#audit-your-instruction-files",
+      "site": "code.claude.com",
+      "title_en": "How Claude remembers your project",
+      "title_zh": "Claude 如何记住你的项目",
+      "what_zh": "Claude Code 的「记忆」文档：CLAUDE.md、AGENTS.md 与自动记忆。",
+      "why_zh": "原文提到的 /doctor prompt-audit 命令，在这篇文档的「审计指令文件」一节有说明。",
+      "tier": "背景",
+      "order": 12,
+      "access": "ok",
+      "digest_zh": "文档讲 CLAUDE.md 与自动记忆的分工、文件放在哪里、如何查看与编辑。prompt-audit 会对照你正在运行的模型检查 CLAUDE.md 与 skills，指出它已经不需要的内容，并先给出建议再请你确认。",
+      "key_points_zh": [
+        "CLAUDE.md 与自动记忆各管什么",
+        "/doctor prompt-audit 会对照当前模型检查指令文件"
+      ]
+    },
+    {
+      "id": "L10",
+      "anchor_en": "what's worth telling Claude",
+      "anchors_zh": [
+        "哪些东西才值得告诉 Claude"
+      ],
+      "url": "https://code.claude.com/docs/en/best-practices#tell-claude-what-it-cant-see",
+      "site": "code.claude.com",
+      "title_en": "Best practices for Claude Code",
+      "title_zh": "Claude Code 官方最佳实践（#tell-claude-what-it-cant-see）",
+      "what_zh": "同一篇官方最佳实践文档的一节：「Tell Claude what it can't see」。",
+      "why_zh": "原文说 CLAUDE.md 只该留 Claude 从代码里看不出来的东西，链接指向这一节。",
+      "tier": "背景",
+      "order": 13,
+      "access": "ok",
+      "digest_zh": "这一节列举代码里看不出来的信息：仍在使用但没被直接引用的遗留服务、精确的测试命令、团队约定与业务理由等，并建议把这类「看不见的约束」写进 CLAUDE.md，而不是把代码本身复述一遍。",
+      "key_points_zh": [
+        "代码里看不到的约束才值得写进 CLAUDE.md",
+        "例如遗留服务、测试命令、业务理由"
+      ]
+    },
+    {
+      "id": "L12",
+      "anchor_en": "tell it what you trust / everything you can configure",
+      "anchors_zh": [
+        "告诉它你信任什么",
+        "所有可配置的项"
+      ],
+      "url": "https://code.claude.com/docs/en/auto-mode-config",
+      "site": "code.claude.com",
+      "title_en": "Configure auto mode",
+      "title_zh": "配置自动模式",
+      "what_zh": "Claude Code 自动模式的配置文档：environment / allow / soft_deny / hard_deny 等。",
+      "why_zh": "原文让你在 ~/.claude/settings.json 的 autoMode 设置里「告诉它你信任什么」，具体写法看这里。",
+      "tier": "背景",
+      "order": 14,
+      "access": "ok",
+      "digest_zh": "文档解释分类器从哪里读配置、四类列表各自的含义、如何保留 $defaults、如何用 /auto-mode-setup 生成初稿、用 claude auto-mode critique 检查歧义，以及如何在 /permissions 里查看被拦项并让 Claude 重试。",
+      "key_points_zh": [
+        "四类列表：environment / allow / soft_deny / hard_deny",
+        "记得保留 $defaults，否则会整体替换",
+        "用 claude auto-mode critique 找含糊或重复的规则"
+      ]
+    },
+    {
+      "id": "L13",
+      "anchor_en": "what it blocks and allows by default",
+      "anchors_zh": [
+        "它默认会拦什么、放行什么"
+      ],
+      "url": "https://code.claude.com/docs/en/permission-modes#what-the-classifier-blocks-by-default",
+      "site": "code.claude.com",
+      "title_en": "Choose a permission mode",
+      "title_zh": "选择权限模式",
+      "what_zh": "Claude Code 权限模式文档：包括「分类器默认拦什么、放行什么」一节。",
+      "why_zh": "原文说想看清默认规则，可以看这一节；也可以用命令 claude auto-mode defaults。",
+      "tier": "背景",
+      "order": 15,
+      "access": "ok",
+      "digest_zh": "文档介绍各权限模式（auto、acceptEdits、plan、dontAsk、bypassPermissions 等），并列出自动模式分类器默认会拦与会放的操作：放行跑测试、装依赖等，拦强制推送、git reset --hard 这类未经请求的破坏性操作。",
+      "key_points_zh": [
+        "各种权限模式的区别",
+        "分类器默认放行 / 拦截的操作清单"
+      ]
+    },
+    {
+      "id": "L15",
+      "anchor_en": "deny rule",
+      "anchors_zh": [
+        "拒绝规则"
+      ],
+      "url": "https://code.claude.com/docs/en/permissions",
+      "site": "code.claude.com",
+      "title_en": "Configure permissions",
+      "title_zh": "配置权限",
+      "what_zh": "Claude Code 权限系统的完整文档：规则、优先级、按工具的写法。",
+      "why_zh": "原文提到拒绝规则、Read/Bash 规则时都指向这篇；想知道语法和优先级，看它。",
+      "tier": "背景",
+      "order": 16,
+      "access": "ok",
+      "digest_zh": "文档说明权限系统如何工作：权限规则按 Tool(pattern) 写、deny/ask/allow 的优先级、按工具的具体规则、hooks 如何扩展权限，以及设置放在哪一层。也解释了拒绝规则在分类器之前生效的机制。",
+      "key_points_zh": [
+        "权限规则的长相：Tool(pattern)",
+        "deny 先于分类器生效",
+        "设置分用户级、项目级等层级"
+      ]
+    },
+    {
+      "id": "L16",
+      "anchor_en": "rule syntax",
+      "anchors_zh": [
+        "规则语法"
+      ],
+      "url": "https://code.claude.com/docs/en/permissions#permission-rule-syntax",
+      "site": "code.claude.com",
+      "title_en": "Configure permissions",
+      "title_zh": "配置权限（#permission-rule-syntax）",
+      "what_zh": "权限文档里的规则语法一节。",
+      "why_zh": "原文讲 .claude/settings.json 里的 deny 写法时，链接指向这里。",
+      "tier": "背景",
+      "order": 17,
+      "access": "ok",
+      "digest_zh": "它给出规则的确切语法：工具名加括号里的匹配模式（如 Bash(git * --hard*)、Read(/.env)、Edit(/tests/acceptance/**)），通配符怎样写、路径是相对还是绝对、多个规则如何组合。",
+      "key_points_zh": [
+        "规则语法：Tool(参数模式)",
+        "通配符与路径写法"
+      ]
+    },
+    {
+      "id": "L17",
+      "anchor_en": "what a Bash rule doesn't match",
+      "anchors_zh": [
+        "Bash 规则匹配不到什么"
+      ],
+      "url": "https://code.claude.com/docs/en/permissions#bash-rule-limits",
+      "site": "code.claude.com",
+      "title_en": "Configure permissions",
+      "title_zh": "配置权限（#bash-rule-limits）",
+      "what_zh": "权限文档里「Bash 规则匹配不到什么」一节。",
+      "why_zh": "原文强调 Bash 规则只看命令文本，换个写法就绕过，链接指向这份边界清单。",
+      "tier": "背景",
+      "order": 18,
+      "access": "ok",
+      "digest_zh": "它列出 Bash 规则的盲区：git checkout -- . 与 sh -c 'git checkout -- .' 这类等价写法不一定都命中，管道、变量、子 shell 都可能绕过；文档建议把这类风险交给沙箱等其他层。",
+      "key_points_zh": [
+        "Bash 规则只匹配命令文本",
+        "等价写法、子 shell、管道都可能绕过",
+        "靠沙箱等运行环境兜底"
+      ]
+    },
+    {
+      "id": "L18",
+      "anchor_en": "not a file that only a shell command changed",
+      "anchors_zh": [
+        "不能撤销一个只被 shell 命令改过的文件"
+      ],
+      "url": "https://code.claude.com/docs/en/checkpointing#limitations",
+      "site": "code.claude.com",
+      "title_en": "Checkpointing",
+      "title_zh": "检查点（#limitations）",
+      "what_zh": "Claude Code 检查点（checkpointing）文档的限制一节。",
+      "why_zh": "原文说 /rewind 能撤销 Claude 自己的文件编辑，但撤销不了只被 shell 命令改过的文件。",
+      "tier": "背景",
+      "order": 19,
+      "access": "ok",
+      "digest_zh": "文档解释 checkpoint 会记录哪些改动、如何用 /rewind 回退会话与文件编辑，并列出限制：由 shell 命令做出的改动（例如脚本直接改文件）不在可回退范围内。原文用它提醒：/rewind 不是万能撤销。",
+      "key_points_zh": [
+        "/rewind 可以回退文件编辑与会话",
+        "shell 命令改的文件不在可回退范围"
+      ]
+    },
+    {
+      "id": "L21",
+      "anchor_en": "should fail",
+      "anchors_zh": [
+        "应该会失败"
+      ],
+      "url": "https://code.claude.com/docs/en/sandbox-setup#confirm-commands-run-inside-the-sandbox",
+      "site": "code.claude.com",
+      "title_en": "Set up Bash sandboxing",
+      "title_zh": "设置 Bash 沙箱（#confirm-commands-run-inside-the-sandbox）",
+      "what_zh": "沙箱设置文档的「确认命令在沙箱内运行」一节。",
+      "why_zh": "原文让你用 touch ../hello.txt 验证沙箱是否生效，说它「应该会失败」。",
+      "tier": "背景",
+      "order": 20,
+      "access": "ok",
+      "digest_zh": "这一节给出自测方法：在项目外创建一个文件试一下，看命令是否被沙箱拦下；也讲如何确认沙箱已经启用（/sandbox、--settings 等）。原文的 touch ../hello.txt 例子就来自这里。",
+      "key_points_zh": [
+        "用项目外的写操作自测沙箱",
+        "确认沙箱真的启用了再继续"
+      ]
+    },
+    {
+      "id": "L22",
+      "anchor_en": "install bubblewrap and socat",
+      "anchors_zh": [
+        "安装 bubblewrap 和 socat"
+      ],
+      "url": "https://code.claude.com/docs/en/sandbox-setup#set-up-linux-and-wsl2",
+      "site": "code.claude.com",
+      "title_en": "Set up Bash sandboxing",
+      "title_zh": "设置 Bash 沙箱（#set-up-linux-and-wsl2）",
+      "what_zh": "沙箱设置文档的 Linux/WSL2 安装一节。",
+      "why_zh": "原文提醒 Linux 或 WSL2 用户得先装 bubblewrap 和 socat 才能用沙箱。",
+      "tier": "背景",
+      "order": 21,
+      "access": "ok",
+      "digest_zh": "它列出在 Linux 或 WSL2 上启用 Bash 沙箱需要预先安装的依赖（如 bubblewrap、socat）与安装命令，以及平台支持情况。原文也提到原生 Windows 没有沙箱。",
+      "key_points_zh": [
+        "Linux/WSL2 要先装 bubblewrap 与 socat",
+        "原生 Windows 暂不支持"
+      ]
+    },
+    {
+      "id": "L25",
+      "anchor_en": "how a cloud session is isolated",
+      "anchors_zh": [
+        "云端会话是如何隔离的"
+      ],
+      "url": "https://code.claude.com/docs/en/claude-code-on-the-web#security-and-isolation",
+      "site": "code.claude.com",
+      "title_en": "Use Claude Code in the cloud",
+      "title_zh": "在云端使用 Claude Code（#security-and-isolation）",
+      "what_zh": "云端会话文档里的「安全与隔离」一节。",
+      "why_zh": "原文链接「云端会话如何隔离」——想确认哪些东西在机器上、哪些不在。",
+      "tier": "背景",
+      "order": 22,
+      "access": "ok",
+      "digest_zh": "这一节说明云端会话的隔离边界：会话跑在独立的机器上，仓库是全新克隆；凭据（如 GitHub token）如何按请求注入、网络访问默认受限；也说明数据保留与日志等安全细节。原文用来说 .env、SSH keys、token 默认不在那台机器上。",
+      "key_points_zh": [
+        "独立机器 + 全新克隆的仓库",
+        "凭据按请求注入、网络默认受限"
+      ]
+    },
+    {
+      "id": "L27",
+      "anchor_en": "cloud environment",
+      "anchors_zh": [
+        "云端环境"
+      ],
+      "url": "https://code.claude.com/docs/en/cloud-environments",
+      "site": "code.claude.com",
+      "title_en": "Configure cloud environments",
+      "title_zh": "配置云端环境",
+      "what_zh": "云端环境配置文档：网络访问、安装脚本、环境变量、网络密钥。",
+      "why_zh": "原文说那台机器上有什么、能访问什么，取决于你的云端环境；这一节讲具体设置。",
+      "tier": "背景",
+      "order": 23,
+      "access": "ok",
+      "digest_zh": "文档讲默认环境与每个项目自己的环境怎么配：网络访问的 None/Limited/Full 三档、允许的域名、安装脚本的缓存与超时、环境变量、网络密钥，以及可以从哪些入口设置。",
+      "key_points_zh": [
+        "四项设置：网络访问、安装脚本、环境变量、网络密钥",
+        "网络访问分 None / Limited / Full 三档"
+      ]
+    },
+    {
+      "id": "L29",
+      "anchor_en": "what actually carries over",
+      "anchors_zh": [
+        "实际上哪些会带过去"
+      ],
+      "url": "https://code.claude.com/docs/en/cloud-environments#what-carries-over-from-your-setup",
+      "site": "code.claude.com",
+      "title_en": "Configure cloud environments",
+      "title_zh": "配置云端环境（#what-carries-over-from-your-setup）",
+      "what_zh": "云端环境文档的「你的配置有哪些会带过去」一节。",
+      "why_zh": "原文说如果少了笔记本上的东西，可以看这里——它列出云端继承了哪些设置。",
+      "tier": "背景",
+      "order": 24,
+      "access": "ok",
+      "digest_zh": "这一节列出从本机带到云端会话的东西：例如 CLAUDE.md 与仓库里的配置，哪些本机设置（如 ~/.claude/settings.json）不会过去，以及如何用 setup script 或环境变量补齐。",
+      "key_points_zh": [
+        "哪些本机配置会带到云端",
+        "哪些不会（如用户级 settings）"
+      ]
+    },
+    {
+      "id": "L31",
+      "anchor_en": "default list",
+      "anchors_zh": [
+        "默认列表"
+      ],
+      "url": "https://code.claude.com/docs/en/cloud-environments#default-allowed-domains",
+      "site": "code.claude.com",
+      "title_en": "Configure cloud environments",
+      "title_zh": "配置云端环境（#default-allowed-domains）",
+      "what_zh": "云端环境文档里的默认允许域名列表。",
+      "why_zh": "原文提醒：私有代码要去掉 Allow package managers、只列需要的域名，因为默认列表里有些主机任何人都能上传。",
+      "tier": "背景",
+      "order": 25,
+      "access": "ok",
+      "digest_zh": "这一节列出网络访问设为 Limited 时默认放行的域名（包注册表、GitHub、AWS 等）。文档同时提醒：其中部分主机允许公众上传内容，私有代码应当关掉默认放行、只填自己的域名。",
+      "key_points_zh": [
+        "Limited 默认放行的域名清单",
+        "部分主机允许任何人上传，私有代码要收紧"
+      ]
+    },
+    {
+      "id": "L32",
+      "anchor_en": "Self-hosted environments",
+      "anchors_zh": [
+        "自托管环境"
+      ],
+      "url": "https://code.claude.com/docs/en/self-hosted-environments",
+      "site": "code.claude.com",
+      "title_en": "Self-hosted environments",
+      "title_zh": "自托管环境",
+      "what_zh": "Claude Code 自托管环境（beta）文档。",
+      "why_zh": "原文说前面列的云端环境规则不适用于自托管环境，它们工作方式略有不同。",
+      "tier": "背景",
+      "order": 26,
+      "access": "ok",
+      "digest_zh": "文档说明自托管环境的 beta 用法：把 Claude Code 的云端会话接到你自己的基础设施上，需要满足什么前置条件、如何配置与限制。若你用自己的机器或容器，看这篇而不是默认云端环境文档。",
+      "key_points_zh": [
+        "自托管环境的 beta 用法",
+        "与默认云端环境的工作方式不同"
+      ]
+    },
+    {
+      "id": "L33",
+      "anchor_en": "network secrets",
+      "anchors_zh": [
+        "网络密钥"
+      ],
+      "url": "https://code.claude.com/docs/en/cloud-environments#add-network-secrets",
+      "site": "code.claude.com",
+      "title_en": "Configure cloud environments",
+      "title_zh": "配置云端环境（#add-network-secrets）",
+      "what_zh": "云端环境文档的「添加网络密钥」一节。",
+      "why_zh": "原文说 API key 可以当网络密钥加上，让 Claude 用得上、却看不到；具体步骤在这。",
+      "tier": "背景",
+      "order": 27,
+      "access": "ok",
+      "digest_zh": "这一节讲怎样在云端环境里添加网络密钥：选择密钥类型（如 Bearer）、限定可用网站、填入值；平台会在请求离开机器后注入，所以 Claude 看不到明文。也列了谁能添加（Owner 才能加到共享环境）。",
+      "key_points_zh": [
+        "网络密钥在请求离开机器后才注入",
+        "Owner 才能添加到共享环境"
+      ]
+    },
+    {
+      "id": "L35",
+      "anchor_en": "works without any setup",
+      "anchors_zh": [
+        "不需要任何配置就能用"
+      ],
+      "url": "https://code.claude.com/docs/en/skills#run-and-verify-your-app",
+      "site": "code.claude.com",
+      "title_en": "Extend Claude with skills",
+      "title_zh": "用 skills 扩展 Claude（#run-and-verify-your-app）",
+      "what_zh": "Claude Code skills 文档中「运行并验证你的应用」一节。",
+      "why_zh": "原文说 /verify 不需要任何配置就能用，原理和用法见这里。",
+      "tier": "背景",
+      "order": 28,
+      "access": "ok",
+      "digest_zh": "文档说明 skills 是什么、放在哪里、怎么写；在「运行并验证应用」一节给出 verify 的用法：/verify 会检查代码改动，或在没有 verify skill 时创建一个，让 Claude 真正把应用跑起来验证。",
+      "key_points_zh": [
+        "skills 放哪、怎么写",
+        "/verify 无需配置即可用，没有 verify skill 时会创建一个"
+      ]
+    },
+    {
+      "id": "L36",
+      "anchor_en": "/goal",
+      "anchors_zh": [
+        "/goal"
+      ],
+      "url": "https://code.claude.com/docs/en/goal",
+      "site": "code.claude.com",
+      "title_en": "Keep Claude working toward a goal",
+      "title_zh": "让 Claude 朝着目标持续工作（/goal）",
+      "what_zh": "Claude Code 的 /goal 文档：设置一个目标，由模型在每轮后检查是否达成。",
+      "why_zh": "原文说除了提示词，你还可以设一个 /goal，让模型在每轮后检查是否达成。",
+      "tier": "背景",
+      "order": 29,
+      "access": "ok",
+      "digest_zh": "文档解释 /goal 怎么用、评估如何进行、有什么要求，并把 /goal 与 Stop hook、其他保持会话运行的方式做比较；还给出如何写出好条件的建议。",
+      "key_points_zh": [
+        "/goal：每轮后由模型评估目标是否达成",
+        "与 Stop hook 的区别是「模型判断」而不是「脚本退出码」"
+      ]
+    },
+    {
+      "id": "L38",
+      "anchor_en": "compare /goal and a Stop hook",
+      "anchors_zh": [
+        "对比了 /goal 和 Stop 钩子"
+      ],
+      "url": "https://code.claude.com/docs/en/goal#compare-ways-to-keep-a-session-running",
+      "site": "code.claude.com",
+      "title_en": "Keep Claude working toward a goal",
+      "title_zh": "让 Claude 朝着目标持续工作（#compare-ways-to-keep-a-session-running）",
+      "what_zh": "goal 文档里「比较 /goal 与 Stop 钩子」一节。",
+      "why_zh": "原文说文档对比了 /goal 和 Stop 钩子，具体差别看这一节。",
+      "tier": "背景",
+      "order": 30,
+      "access": "ok",
+      "digest_zh": "这一节并排比较让会话持续运行或继续干活的方式：/goal 是模型评估条件，Stop 钩子是脚本退出码控制；适用场景不同——要确定性的检查用钩子，要模型判断目标是否达到用 /goal。",
+      "key_points_zh": [
+        "/goal 是模型评估，Stop 钩子是脚本控制",
+        "确定性检查用钩子，目标是否达到用 /goal"
+      ]
+    },
+    {
+      "id": "L39",
+      "anchor_en": "write a good condition",
+      "anchors_zh": [
+        "写出一个好的条件"
+      ],
+      "url": "https://code.claude.com/docs/en/goal#write-an-effective-condition",
+      "site": "code.claude.com",
+      "title_en": "Keep Claude working toward a goal",
+      "title_zh": "让 Claude 朝着目标持续工作（#write-an-effective-condition）",
+      "what_zh": "goal 文档里「写出有效条件」一节。",
+      "why_zh": "原文提到写 /goal 条件要看这里。",
+      "tier": "背景",
+      "order": 31,
+      "access": "ok",
+      "digest_zh": "它给出写 /goal 条件的要点：条件要可验证、具体，能明确回答「到了没有」，并避免模糊或主观的措辞；也给了好/坏例子的对照。",
+      "key_points_zh": [
+        "条件要可验证、具体",
+        "避免模糊或主观的判断标准"
+      ]
+    },
+    {
+      "id": "L42",
+      "anchor_en": "auto-fix",
+      "anchors_zh": [
+        "自动修复"
+      ],
+      "url": "https://code.claude.com/docs/en/claude-code-on-the-web#auto-fix-pull-requests",
+      "site": "code.claude.com",
+      "title_en": "Use Claude Code in the cloud",
+      "title_zh": "在云端使用 Claude Code（#auto-fix-pull-requests）",
+      "what_zh": "云端文档中「自动修复 PR」一节。",
+      "why_zh": "原文说打开 auto-fix 后，检查失败或审查意见能把 Claude 送回去修。",
+      "tier": "背景",
+      "order": 32,
+      "access": "ok",
+      "digest_zh": "这一节说明 auto-fix 对 PR 的作用：CI 失败或收到审查评论时，Claude 回到原会话继续修；如何开启（如 /autofix-pr 或卡片菜单）、使用限制（评论会触发部署的仓库要慎用）等。",
+      "key_points_zh": [
+        "CI 失败或收到评论时，Claude 回原会话修",
+        "按 PR 开启；评论会触发部署的仓库要慎用"
+      ]
+    },
+    {
+      "id": "L43",
+      "anchor_en": "code owners",
+      "anchors_zh": [
+        "code owners"
+      ],
+      "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners",
+      "site": "docs.github.com",
+      "title_en": "About code owners",
+      "title_zh": "关于 code owners",
+      "what_zh": "GitHub 文档：CODEOWNERS 文件的写法与作用。",
+      "why_zh": "原文说用 CODEOWNERS 指明谁必须批准哪些文件的改动。",
+      "tier": "背景",
+      "order": 33,
+      "access": "ok",
+      "digest_zh": "文档讲 CODEOWNERS 文件放在哪、语法如何（路径 + 所有者）、如何自动请求审查，以及它本身只请求审查、要真正拦合并还得配合分支保护规则。",
+      "key_points_zh": [
+        "CODEOWNERS 文件的位置与语法",
+        "它只请求审查，拦合并要靠分支规则"
+      ]
+    },
+    {
+      "id": "L44",
+      "anchor_en": "rulesets",
+      "anchors_zh": [
+        "rulesets"
+      ],
+      "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets",
+      "site": "docs.github.com",
+      "title_en": "About rulesets",
+      "title_zh": "关于 rulesets（规则集）",
+      "what_zh": "GitHub 文档：用规则集保护分支和标签，规定谁在什么条件下能合并。",
+      "why_zh": "原文说分支规则才是真正拦住合并的开关，rulesets 是 GitHub 现在的实现方式。",
+      "tier": "背景",
+      "order": 34,
+      "access": "ok",
+      "digest_zh": "文档解释规则集能做什么：限制更新、要求 PR 与审查、要求状态检查、要求对话解决、要求分支最新等，以及对管理员生效、绕过名单等设置。",
+      "key_points_zh": [
+        "必需 PR、审查、状态检查、对话解决、分支最新",
+        "可对管理员生效、可设绕过名单"
+      ]
+    },
+    {
+      "id": "L45",
+      "anchor_en": "environments",
+      "anchors_zh": [
+        "environments"
+      ],
+      "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments",
+      "site": "docs.github.com",
+      "title_en": "Managing environments for deployment",
+      "title_zh": "为部署管理 GitHub environments",
+      "what_zh": "GitHub Actions 文档：部署环境与保护规则（谁能用、来自哪个分支）。",
+      "why_zh": "原文说把部署密钥挪到只有默认分支能用它的 GitHub environment 里。",
+      "tier": "背景",
+      "order": 35,
+      "access": "ok",
+      "digest_zh": "文档讲如何创建并保护 GitHub Actions 的 environment：必填审查、等待计时器、限制哪些分支可部署；可以用来把部署密钥拦在默认分支之后。",
+      "key_points_zh": [
+        "部署环境可限制来源分支与必填审查",
+        "把部署密钥放到只有默认分支能用的 environment"
+      ]
+    },
+    {
+      "id": "L47",
+      "anchor_en": "",
+      "anchors_zh": [],
+      "url": "https://code.claude.com/docs/en/code-review",
+      "site": "code.claude.com",
+      "title_en": "Code Review",
+      "title_zh": "Code Review（代码审查）",
+      "what_zh": "Claude Code 的 Code Review 功能文档：在 PR 上自动审查。",
+      "why_zh": "原文审查表里「在 PR 上：Code Review 或 GitHub Action」指的就是它。",
+      "tier": "背景",
+      "order": 36,
+      "access": "ok",
+      "digest_zh": "文档说明 Code Review 的可用性、设置与使用（在 PR 上读审查、请求复审）、如何自定义规则、费用与用量、审查如何工作，以及与其他审查方式的对比。",
+      "key_points_zh": [
+        "在 PR 上自动审查、可按评论请求复审",
+        "自定义规则、计费方式、与其他审查方式的对比"
+      ]
+    },
+    {
+      "id": "L48",
+      "anchor_en": "",
+      "anchors_zh": [],
+      "url": "https://code.claude.com/docs/en/github-actions",
+      "site": "code.claude.com",
+      "title_en": "Claude Code GitHub Actions",
+      "title_zh": "Claude Code GitHub Actions",
+      "what_zh": "Claude Code 的 GitHub Actions 集成文档：用 Action 在 PR 上自动审查等。",
+      "why_zh": "原文说 GitHub Action 是启用审查的简单办法，配合 /install-github-app。",
+      "tier": "背景",
+      "order": 37,
+      "access": "ok",
+      "digest_zh": "文档讲如何把 Claude Code 接进 GitHub Actions：安装 GitHub App、授权的权限与密钥、触发方式（如 @claude、审查工作流）和常见配置。原文提醒它会把你的 token 存成仓库 secret。",
+      "key_points_zh": [
+        "用 /install-github-app 接入审查工作流",
+        "token 会存成仓库 secret，和其他 CI secret 一样暴露"
+      ]
+    },
+    {
+      "id": "L49",
+      "anchor_en": "",
+      "anchors_zh": [],
+      "url": "https://support.claude.com/en/articles/11932705-automated-security-reviews-in-claude-code",
+      "site": "support.claude.com",
+      "title_en": "Automated security reviews in Claude Code",
+      "title_zh": "Claude Code 的自动化安全审查",
+      "what_zh": "Claude 帮助中心的文章：在 PR 上做专门的安全审查。",
+      "why_zh": "原文审查表「安全：单独的 security review」指向它（/security-review 或 Action）。",
+      "tier": "背景",
+      "order": 38,
+      "access": "ok",
+      "digest_zh": "帮助中心说明 Claude Code 自动化安全审查的功能：如何启用（/security-review 或 GitHub Action）、审查可能发现哪类漏洞、如何查看结果，以及适用限制与前提。",
+      "key_points_zh": [
+        "/security-review 与 GitHub Action 两种入口",
+        "面向你信任的 PR"
+      ]
+    },
+    {
+      "id": "L50",
+      "anchor_en": "compare the different reviewers",
+      "anchors_zh": [
+        "对比了不同的审查方式"
+      ],
+      "url": "https://code.claude.com/docs/en/code-review#compare-ways-to-get-a-review",
+      "site": "code.claude.com",
+      "title_en": "Code Review",
+      "title_zh": "Code Review（#compare-ways-to-get-a-review）",
+      "what_zh": "Code Review 文档里「比较不同的审查方式」一节。",
+      "why_zh": "原文说想弄明白 /code-review、Code Review、Action 的区别，看这篇的对比。",
+      "tier": "背景",
+      "order": 39,
+      "access": "ok",
+      "digest_zh": "这一节横向比较获取审查的几种方式：本地 /code-review、GitHub 上的 Code Review、GitHub Action、/security-review 等，说明各自在哪运行、是否收费、读不读 REVIEW.md、适合什么场景。",
+      "key_points_zh": [
+        "本地 /code-review、云端 Code Review、Action 等并列比较",
+        "各自在哪跑、收不收费、读不读 REVIEW.md"
+      ]
+    },
+    {
+      "id": "L52",
+      "anchor_en": "Claude Ship",
+      "anchors_zh": [
+        "Claude Ship"
+      ],
+      "url": "https://code.claude.com/docs/en/claude-ship",
+      "site": "code.claude.com",
+      "title_en": "Claude Ship",
+      "title_zh": "Claude Ship",
+      "what_zh": "Claude Code 的 Claude Ship 文档：团队级的自动审查、修 PR、批准与合并流程。",
+      "why_zh": "原文说想让整个团队用，管理员可以开 Claude Ship——Code Review、PR Steward、Claude Approvals 三项。",
+      "tier": "背景",
+      "order": 40,
+      "access": "ok",
+      "digest_zh": "文档说明 Claude Ship 的几个 agent（Code Review、PR Steward、Claude Approvals 等）如何协作、如何设置、套餐与计费（按 token）、以及如何关闭。原文提醒：先在 observe 模式下跑 Approvals、设消费上限、把策略文件放进 CODEOWNERS。",
+      "key_points_zh": [
+        "Code Review + PR Steward + Claude Approvals",
+        "按 token 计费；先在 observe 模式观察"
+      ]
+    },
+    {
+      "id": "L54",
+      "anchor_en": "what threads pick up from your repo",
+      "anchors_zh": [
+        "线程会从你的仓库拿到什么"
+      ],
+      "url": "https://code.claude.com/docs/en/claude-projects#what-threads-pick-up-from-your-repositories",
+      "site": "code.claude.com",
+      "title_en": "Let Claude coordinate ongoing work with Projects",
+      "title_zh": "用 Projects 让 Claude 协调持续推进的工作（#what-threads-pick-up-from-your-repositories）",
+      "what_zh": "Projects 文档里「线程会从你的仓库拿到什么」一节。",
+      "why_zh": "原文提醒云端线程不会读仓库的 .claude/settings.json，拒绝规则和钩子带不过去——这份清单就是依据。",
+      "tier": "背景",
+      "order": 41,
+      "access": "ok",
+      "digest_zh": "这一节用表格列出各种运行环境（本机、云端单仓库会话、云端项目线程）分别会拿到什么：CLAUDE.md、自动模式、仓库里的拒绝规则与钩子、skills、CI 等，并说明项目指令会跟随线程，但它只是提示词、并不强制执行。",
+      "key_points_zh": [
+        "本机 / 云端单仓库 / 项目线程的继承对照表",
+        "项目线程拿不到仓库的拒绝规则与钩子",
+        "项目指令只是提示词，不强制执行"
+      ]
+    },
+    {
+      "id": "L56",
+      "anchor_en": "scheduled task",
+      "anchors_zh": [
+        "计划任务"
+      ],
+      "url": "https://code.claude.com/docs/en/routines",
+      "site": "code.claude.com",
+      "title_en": "Automate work with scheduled tasks",
+      "title_zh": "用计划任务自动化工作",
+      "what_zh": "Claude Code 的定时任务文档：按计划或事件触发会话。",
+      "why_zh": "原文说如果工作按计划或由某个事件送来，scheduled task 可以启动会话；在终端里用 /schedule 创建。",
+      "tier": "背景",
+      "order": 42,
+      "access": "ok",
+      "digest_zh": "文档说明定时任务的用途、如何创建、可配置哪些触发器（按时间、外部事件、API 等）、如何管理、用量与限制。原文提到它还在 research preview。",
+      "key_points_zh": [
+        "按时间或外部事件触发会话",
+        "在终端用 /schedule 创建",
+        "还在 research preview"
+      ]
+    },
+    {
+      "id": "L58",
+      "anchor_en": "run a thread on your own computer",
+      "anchors_zh": [
+        "在自己电脑上跑线程"
+      ],
+      "url": "https://code.claude.com/docs/en/claude-projects#run-a-thread-on-your-own-computer",
+      "site": "code.claude.com",
+      "title_en": "Let Claude coordinate ongoing work with Projects",
+      "title_zh": "用 Projects 让 Claude 协调持续推进的工作（#run-a-thread-on-your-own-computer）",
+      "what_zh": "Projects 文档里「在自己电脑上运行线程」一节。",
+      "why_zh": "原文说想让自己的规则和钩子生效，可以让线程在你自己的机器上跑。",
+      "tier": "背景",
+      "order": 43,
+      "access": "ok",
+      "digest_zh": "这一节说明如何把某个线程放到本机运行以继承本地的规则、钩子与配置，以及它与云端线程的差别（比如是否要在本机开着、受本机环境影响）。",
+      "key_points_zh": [
+        "把线程放到本机跑",
+        "这样可以继承本地的规则与钩子"
+      ]
+    },
+    {
+      "id": "L7",
+      "anchor_en": "go off track",
+      "anchors_zh": [
+        "跑偏"
+      ],
+      "url": "https://code.claude.com/docs/en/best-practices#what-you-can-stop-doing",
+      "site": "code.claude.com",
+      "title_en": "Best practices for Claude Code",
+      "title_zh": "Claude Code 官方最佳实践（#what-you-can-stop-doing）",
+      "what_zh": "官方最佳实践文档的一节：「You can stop doing」——哪些旧习惯你已经不必再做。",
+      "why_zh": "原文说 CLAUDE.md 里的 IMPORTANT 之类会「让模型跑偏」，链接指向的就是这一节。",
+      "tier": "背景",
+      "order": 44,
+      "access": "ok",
+      "digest_zh": "文档这一节列出模型变强之后可以停掉的旧习惯：例如对新一代模型不必再反复下重话、不必把能自动完成的事写成指令等，并建议把常设规则交给 hooks、权限等确定性机制。",
+      "key_points_zh": [
+        "模型变强后可以删掉的旧写法",
+        "常设规则交给确定性机制"
+      ]
+    },
+    {
+      "id": "L1",
+      "anchor_en": "the prompt",
+      "anchors_zh": [
+        "提示词"
+      ],
+      "url": "https://claude.com/resources/articles/best-practices-for-prompt-engineering",
+      "site": "claude.com",
+      "title_en": "Prompt engineering best practices for 2026",
+      "title_zh": "提示词工程最佳实践（2026）",
+      "what_zh": "Anthropic 的提示词工程入门文章：怎样把意图讲清楚、给足上下文、用好示例与约束。",
+      "why_zh": "原文开头说过去的最佳实践是「关于提示词」的——想对照「那时在讲什么」，从这里看起。",
+      "tier": "可选",
+      "order": 45,
+      "access": "ok",
+      "digest_zh": "它按「先想清楚要让模型做什么 → 给足上下文与示例 → 用明确的约束与迭代」来组织，也提醒不少旧技巧已经被新模型内置。读它主要是拿一份沟通清单，而不是逐条照做的药方。",
+      "key_points_zh": [
+        "先讲明任务、受众与成功标准",
+        "上下文和示例往往比形容词更管用",
+        "旧技巧要与时俱进地取舍"
+      ]
+    },
+    {
+      "id": "L6",
+      "anchor_en": "in the cloud",
+      "anchors_zh": [
+        "在云端"
+      ],
+      "url": "https://claude.dev/blog/claude-code-in-the-cloud/",
+      "site": "claude.dev",
+      "title_en": "Claude Code in the cloud: a field guide to cloud sessions",
+      "title_zh": "云端 Claude Code：云端会话实战指南",
+      "what_zh": "claude.dev 的实战指南：Claude Code 在云端自己的机器上跑时，有什么不同、适合哪些流程。",
+      "why_zh": "原文的「云端会话」一段只给了概览；想看怎么落地、哪些流程合适，看这篇。",
+      "tier": "可选",
+      "order": 46,
+      "access": "ok",
+      "digest_zh": "它按主题讲：多个任务如何各占一台机器、一个云端会话的内部是什么、本地还是云端的取舍、七种适合云端的流程、如何接 GitHub，以及怎样让会话具备自己检查工作所需的条件。",
+      "key_points_zh": [
+        "云端会话内部机制与本地/云端取舍",
+        "适合云端的几类工作流",
+        "接 GitHub 与让会话自检的做法"
+      ]
+    },
+    {
+      "id": "L41",
+      "anchor_en": "more examples",
+      "anchors_zh": [
+        "更多例子"
+      ],
+      "url": "https://code.claude.com/docs/en/hooks-guide",
+      "site": "code.claude.com",
+      "title_en": "Automate actions with hooks",
+      "title_zh": "用钩子自动化操作",
+      "what_zh": "Claude Code 钩子的上手指南：从第一个钩子开始，到常见自动化。",
+      "why_zh": "原文说想找更多钩子例子，看这篇指南。",
+      "tier": "可选",
+      "order": 47,
+      "access": "ok",
+      "digest_zh": "指南从设置第一个钩子开始，列出常见的自动化用法（格式化、检查、通知等），并解释钩子如何工作（命令式与提示词/智能体式的钩子、HTTP 钩子等）与限制、排障。",
+      "key_points_zh": [
+        "从零设置第一个钩子",
+        "常见自动化用法与钩子类型",
+        "限制与排障"
+      ]
+    },
+    {
+      "id": "L40",
+      "anchor_en": "read the log",
+      "anchors_zh": [
+        "读日志"
+      ],
+      "url": "https://code.claude.com/docs/en/hooks#debug-hooks",
+      "site": "code.claude.com",
+      "title_en": "Hooks reference",
+      "title_zh": "钩子参考（#debug-hooks）",
+      "what_zh": "钩子参考文档里的「调试钩子」一节。",
+      "why_zh": "原文说如果钩子没按预期工作，用 claude --debug 启动，再读这里的日志说明。",
+      "tier": "可选",
+      "order": 48,
+      "access": "ok",
+      "digest_zh": "这一节讲怎么排查钩子：用 claude --debug 启动、阅读日志中的钩子执行记录、常见失败模式与验证方式。",
+      "key_points_zh": [
+        "用 claude --debug 看钩子执行日志",
+        "常见失败模式与验证方式"
+      ]
+    },
+    {
+      "id": "L26",
+      "anchor_en": "compare the options",
+      "anchors_zh": [
+        "比较这几条路线的差别"
+      ],
+      "url": "https://code.claude.com/docs/en/sandbox-environments",
+      "site": "code.claude.com",
+      "title_en": "Choose a sandbox environment",
+      "title_zh": "选择沙箱环境",
+      "what_zh": "Claude Code 文档：在多种隔离环境之间怎么选（Bash 沙箱、容器、VM、云端会话等）。",
+      "why_zh": "原文说如果你更想用容器或自己的 VM，可以比较这些选项。",
+      "tier": "可选",
+      "order": 49,
+      "access": "ok",
+      "digest_zh": "文档横向对比多种隔离方案：内置 Bash 沙箱、sandbox runtime、dev containers、自定义容器、虚拟机、云端会话，并给出各自能隔离什么、需要多少配置、适合什么场景的建议。",
+      "key_points_zh": [
+        "多种隔离方案的横向对比",
+        "按隔离强度与配置成本来选"
+      ]
+    },
+    {
+      "id": "L23",
+      "anchor_en": "docs",
+      "anchors_zh": [
+        "文档"
+      ],
+      "url": "https://code.claude.com/docs/en/sandbox-troubleshooting",
+      "site": "code.claude.com",
+      "title_en": "Troubleshoot Bash sandboxing",
+      "title_zh": "Bash 沙箱排障",
+      "what_zh": "沙箱排障文档，覆盖 Docker、gh 和 localhost 等常见问题。",
+      "why_zh": "原文说数据库在沙箱里很麻烦，相关排障（Docker、gh、localhost）看这篇文档。",
+      "tier": "可选",
+      "order": 50,
+      "access": "ok",
+      "digest_zh": "文档按报错分类给出沙箱排障方法：网络错误、程序运行失败、Git/文件问题、启动或会话中途出错，以及 /sandbox 命令的问题；还讲怎么让 Docker、gh、localhost 在沙箱下工作。",
+      "key_points_zh": [
+        "按报错分类的排障清单",
+        "Docker、gh、localhost 的专门说明"
+      ]
+    },
+    {
+      "id": "L28",
+      "anchor_en": "claude.ai/code",
+      "anchors_zh": [
+        "claude.ai/code"
+      ],
+      "url": "https://claude.ai/code",
+      "site": "claude.ai",
+      "title_en": "claude.ai/code",
+      "title_zh": "claude.ai/code（Claude Code 网页入口）",
+      "what_zh": "Claude Code 在网页上的入口：在浏览器里启动、跟进云端会话。",
+      "why_zh": "原文让你去这里新建云端环境、提交提示词，或在完成后打开 diff 并 Create PR。",
+      "tier": "可选",
+      "order": 51,
+      "access": "region_blocked",
+      "digest_zh": "这是 Claude Code 网页端的地址，需要登录。原文的路径是：在消息框下方选择环境、仓库与分支，把模式设为 Auto 后发送提示词，再在页面上跟进、看 diff、点 Create PR。",
+      "key_points_zh": [
+        "网页端启动与跟进云端会话",
+        "选环境、仓库、分支，模式设为 Auto"
+      ],
+      "access_note_zh": "本机网络下该链接被重定向到 claude.com/app-unavailable-in-region（标题 App unavailable in region），属区域受限，并非链接失效；在可用区域可直接打开。"
+    },
+    {
+      "id": "L5",
+      "anchor_en": "Claude Tag",
+      "anchors_zh": [
+        "Claude Tag"
+      ],
+      "url": "https://claude.com/product/tag",
+      "site": "claude.com",
+      "title_en": "Claude Tag | Add @Claude in any Slack thread",
+      "title_zh": "Claude Tag：在 Slack 线程里 @Claude",
+      "what_zh": "Anthropic 的 Claude Tag 产品页：在 Slack 的线程里 @Claude，让它接手一件事。",
+      "why_zh": "原文把它举为「工作在 Slack 线程里开始时」的入口。",
+      "tier": "可选",
+      "order": 52,
+      "access": "ok",
+      "digest_zh": "在 Slack 的任意线程里 @Claude，它就能接手任务、调用连接的工具，并在线程里回报结果。原文说：如果活儿本来就是在 Slack 线程里开始的，就用它；Claude Tag 在 Team 与 Enterprise 上可用。",
+      "key_points_zh": [
+        "在 Slack 线程里 @Claude 即可派活",
+        "可连接你的工具并在线程里回报"
+      ]
+    },
+    {
+      "id": "L53",
+      "anchor_en": "join the waitlist",
+      "anchors_zh": [
+        "加入等候名单"
+      ],
+      "url": "https://claude.com/form/projects",
+      "site": "claude.com",
+      "title_en": "Projects are becoming a conversation with Claude",
+      "title_zh": "Projects：和 Claude 的一段持续对话",
+      "what_zh": "Projects 的等候名单 / 介绍页。",
+      "why_zh": "原文说如果你还没有 Projects，可以加入等候名单。",
+      "tier": "可选",
+      "order": 53,
+      "access": "ok",
+      "digest_zh": "这是 Anthropic 关于 Projects 的等候名单表单与介绍页：Projects 让主会话长期跟进工作、按任务开线程。原文说在 Team/Enterprise 上可以请 Owner 打开它。",
+      "key_points_zh": [
+        "Projects 等候名单入口",
+        "Team/Enterprise 可请 Owner 开启"
+      ]
+    },
+    {
+      "id": "L3",
+      "anchor_en": "one at the end",
+      "anchors_zh": [
+        "一段"
+      ],
+      "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/#give-claude-a-bigger-task",
+      "site": "claude.dev",
+      "title_en": "Give Claude a bigger task（原文小节）",
+      "title_zh": "给 Claude 一个更大的任务（原文小节）",
+      "what_zh": "原文最后一节 GIVE CLAUDE A BIGGER TASK 的锚点：那张对照表与可直接粘贴的整段配置提示词。",
+      "why_zh": "正文说「末尾有<a>一段</a>能把这一切都配好」，指的就是它。",
+      "tier": "可选",
+      "order": 54,
+      "access": "ok",
+      "digest_zh": "那一节先给出「过去谁做、现在谁做」的对照表，再给一段把仓库交给长会话之前的完整提示词：先读后改、按风险排序、用临时克隆验证 Stop 钩子会返回 0 和 2。",
+      "key_points_zh": [
+        "旧习惯的去向对照表",
+        "可整段复制的仓库配置提示词"
+      ]
+    },
+    {
+      "id": "L30",
+      "anchor_en": "Protect your default branch",
+      "anchors_zh": [
+        "保护你的默认分支"
+      ],
+      "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/#run-the-same-ci-on-every-pr",
+      "site": "claude.dev",
+      "title_en": "Run the same CI on every PR（原文小节）",
+      "title_zh": "每个 PR 都跑同一套 CI（原文小节）",
+      "what_zh": "原文后面 RUN THE SAME CI ON EVERY PR 一节的锚点：讲分支规则与合并门槛。",
+      "why_zh": "原文说「开始真任务之前先保护默认分支」，点进去跳到那一节。",
+      "tier": "可选",
+      "order": 55,
+      "access": "ok",
+      "digest_zh": "那一节讲：CI 对每个 PR 跑同样的检查；用 CODEOWNERS 保护决定「什么算通过」的文件；再把必需 PR、必需 CI 作业、code owner 审查等设为分支规则（对管理员生效）——这才是真正拦住合并的开关。",
+      "key_points_zh": [
+        "CODEOWNERS + 分支规则才是合并门槛",
+        "这些规则要对管理员也生效"
+      ]
+    },
+    {
+      "id": "L9",
+      "anchor_en": "",
+      "anchors_zh": [],
+      "url": "https://code.claude.com/docs/en/model-config#adjust-effort-level",
+      "site": "code.claude.com",
+      "title_en": "Model configuration",
+      "title_zh": "模型配置（#adjust-effort-level）",
+      "what_zh": "Claude Code 模型配置文档中的 effort level（努力程度）设置。",
+      "why_zh": "原文在「可以删掉什么」表里说：像 Think hard 这类话，现在改用 effort level 来设定。",
+      "tier": "可选",
+      "order": 56,
+      "access": "ok",
+      "digest_zh": "文档里 effort level 用来决定模型在一件事上投入多少思考力气，可以在会话或配置里调整。原文的表把「Think hard / be thorough」这类口头强调归为可删——因为这件事现在有专门的旋钮了。",
+      "key_points_zh": [
+        "effort level 是控制「想多用力」的专门设置",
+        "口头强调（Think hard）可以删"
+      ]
+    },
+    {
+      "id": "L55",
+      "anchor_en": "just tell it",
+      "anchors_zh": [
+        "直接告诉它"
+      ],
+      "url": "https://code.claude.com/docs/en/claude-projects#tune-how-claude-runs-a-project",
+      "site": "code.claude.com",
+      "title_en": "Let Claude coordinate ongoing work with Projects",
+      "title_zh": "用 Projects 让 Claude 协调持续推进的工作（#tune-how-claude-runs-a-project）",
+      "what_zh": "Projects 文档里「调整 Claude 运行项目的方式」一节。",
+      "why_zh": "原文说想让 Claude 换种方式跑这个项目，直接告诉它就行。",
+      "tier": "可选",
+      "order": 57,
+      "access": "ok",
+      "digest_zh": "这一节讲怎样通过项目级指令与设置调整 Claude 在项目里的行为——例如约定做完的标准、禁区、需要先问的事情；写作方式与你写给单个会话的提示词类似，但会对项目里每个线程生效。",
+      "key_points_zh": [
+        "用项目级指令调整行为",
+        "对项目里每个线程生效"
+      ]
+    },
+    {
+      "id": "L57",
+      "anchor_en": "usage",
+      "anchors_zh": [
+        "用量"
+      ],
+      "url": "https://code.claude.com/docs/en/claude-projects#usage-and-cost",
+      "site": "code.claude.com",
+      "title_en": "Let Claude coordinate ongoing work with Projects",
+      "title_zh": "用 Projects 让 Claude 协调持续推进的工作（#usage-and-cost）",
+      "what_zh": "Projects 文档里「用量与费用」一节。",
+      "why_zh": "原文提醒每个线程都是完整会话，要留意 usage——就是这里的说明。",
+      "tier": "可选",
+      "order": 58,
+      "access": "ok",
+      "digest_zh": "这一节说 Projects 的用量如何计算：每个线程都是一个完整会话，会消耗你的计划用量；并说明相关限制与费用考量。",
+      "key_points_zh": [
+        "每个线程都是完整会话",
+        "会消耗你的计划用量"
+      ]
+    },
+    {
+      "id": "L60",
+      "anchor_en": "my talk",
+      "anchors_zh": [
+        "演讲"
+      ],
+      "url": "https://youtu.be/vlfCjWuv4es",
+      "site": "youtube.com",
+      "title_en": "Rethinking Claude Code Best Practices — Lydia Hallie, Anthropic（YouTube）",
+      "title_zh": "演讲：Rethinking Claude Code Best Practices",
+      "what_zh": "原文作者 Lydia Hallie 就本文主题做的视频演讲（YouTube 链接）。",
+      "why_zh": "原文结尾说：想看这个话题的演讲，可以点它。",
+      "tier": "可选",
+      "order": 59,
+      "access": "region_blocked",
+      "digest_zh": "这是作者围绕本文做的一场演讲，标题与话题对应「Rethinking Claude Code Best Practices」。本机网络直连 YouTube 超时，未能拉取完整内容；标题来自第三方索引对视频 ID vlfCjWuv4es 的著录。",
+      "key_points_zh": [
+        "作者本人的演讲",
+        "内容对应本文主题"
+      ],
+      "access_note_zh": "本机网络直连 youtu.be 与 www.youtube.com 均超时（curl 25 秒 / fetch / web_fetch 均失败），未能验证可达性；视频标题来自第三方索引，仅供参考。"
+    },
+    {
+      "id": "L19",
+      "anchor_en": "mod",
+      "anchors_zh": [
+        "mod"
+      ],
+      "url": "https://code.claude.com/docs/en/permissions#precedence-among-rules-hooks-and-mods",
+      "site": "code.claude.com",
+      "title_en": "Configure permissions",
+      "title_zh": "配置权限（#precedence-among-rules-hooks-and-mods）",
+      "what_zh": "权限文档的「规则、钩子与 mod 的优先级」一节。",
+      "why_zh": "原文提醒：装了 mod 也能批准调用，某些配置下甚至压过 deny 规则。",
+      "tier": "可选",
+      "order": 60,
+      "access": "ok",
+      "digest_zh": "这一节说明 deny 规则、hooks、mods 之间的优先级关系；在部分设置下，mod 的批准可以覆盖 deny 规则。原文用它提醒：如果装过这类扩展，要确认它不会替一条本该被拦的命令放行。",
+      "key_points_zh": [
+        "deny 规则、hooks、mods 之间的优先级",
+        "mod 的批准在部分设置下可覆盖 deny 规则"
+      ]
+    }
+  ]
+}

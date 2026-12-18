@@ -1,0 +1,94 @@
+{
+  "figures": [
+    {
+      "id": "fig1",
+      "src": "assets/fig1.png",
+      "title_zh": "三段流水线：审 → 修 → 批",
+      "caption_zh": "三行分别对应三个 agent：Review（Code Review）、Fix（PR Steward BETA）、Approve（Claude Approvals BETA）。中间三条竖线是同一段时间轴：2 findings → 修 → 1 finding → 修 → no issues → 按团队策略批准 → Ready to merge。",
+      "how_to_read": [
+        "从左到右读三列：Review → Fix → Approve，每一列是一个 agent 的职责范围。",
+        "列标题下的两条线是分支条件：2 findings、1 finding 往回修，no issues 直接往下走。",
+        "横着的虚线写着 fixes pushed、fix pushed——修完就重新推，回头再审。",
+        "右边 Approve 一列里，approved under team policy 用虚线框住：批不批由策略文件说了算。",
+        "Reached「Ready to merge」在最右侧，且 Fix、Approve 两个标签都带着 BETA。"
+      ],
+      "takeaway_zh": "审与修会来回几轮，但「能不能合」只在最后一步、由策略判定。",
+      "alt_en": "Claude Ship helps teams review PRs, fix them, and decides what’s ready to merge. Claude Ship uses AI and may miss bugs, security vulnerabilities, or other issues."
+    },
+    {
+      "id": "fig2",
+      "src": "assets/fig2.png",
+      "title_zh": "一条问题单：问题、原因、验证",
+      "caption_zh": "GitHub PR 的 diff 下方，Claude 用一条评论把问题说全：红点标严重度，正文给 Fix，展开后是 Why this was flagged 与 Verification，末尾有 Finding ID。",
+      "how_to_read": [
+        "先看 diff 右侧 46–47 行新增的代码：wait 取自 Retry-After 响应头。",
+        "评论第一行的结论：这个头可能是 HTTP 日期，也可能不存在，两种情况都会让后面的等待失效。",
+        "Why this was flagged 给了两个证据：日期字符串转数字得到 NaN，null 转数字得到 0。",
+        "Verification 指向 src/api/sleep.ts:3：那里没有守卫——「验证过」指的是这一行。",
+        "末尾 Finding ID 是 f-3c91a7e2，引用同一条问题靠它。"
+      ],
+      "takeaway_zh": "问题单不是「这里可能有问题」，而是「什么条件下会坏、在哪一行验证过」。",
+      "alt_en": "Example of Code Review posting findings on a pull request."
+    },
+    {
+      "id": "fig3",
+      "src": "assets/fig3.png",
+      "title_zh": "Steward 的两条评论，和一句怎么撤回",
+      "caption_zh": "同一个 PR 页面上：claude 先打上 claude-pr-steward-watching 标签，再发评论说它在修 Code Review 提的那条 finding；推送后再评论一次，写明提交号与撤回方式；底部检查全绿。",
+      "how_to_read": [
+        "顶部标签 claude-pr-steward-watching 是「它在盯这个 PR」的开关，标签删掉就停。",
+        "第一条评论的正文引用了 Code Review 的 finding，说明改动落在哪里、性质是什么。",
+        "提交标题 Parse both forms of Retry-After and fall back to backoff 旁的短哈希 3f9c2ab，就是它推的提交。",
+        "第二条评论给出两种撤回办法：revert 这个提交，或删掉标签。",
+        "All checks have passed 下面「1 neutral, 3 successful checks」：Code Review、ci/build、ci/lint、ci/test。"
+      ],
+      "takeaway_zh": "它每推一次都留下「改了什么、怎么退」，这正是它不被允许批准的原因。",
+      "alt_en": "Example of PR Steward working on fixes on a pull request."
+    },
+    {
+      "id": "fig4",
+      "src": "assets/fig4.png",
+      "title_zh": "approvals.yml：三段规则，三种松紧",
+      "caption_zh": "仓库里的 .claude/approvals.yml：普通代码要两人批准；docs 在 Claude 审查通过后零人；billing 要两人且其中之一必须来自 payments；nested: inherit 让规则带进子目录。",
+      "how_to_read": [
+        "第一条规则用 paths 排除 docs：覆盖其余一切，seats: 2 表示要两位非作者的人，override 在审查通过时降到 1。",
+        "第二条规则高亮成黄色：docs/** 在审查通过时 seats: 0，等于 Claude 自己就能批。",
+        "第三条规则里：from 限定成 acme/payments 的人，感叹号前缀表示排除（!pr/authors 即「不是作者」）。",
+        "nested: inherit 让子目录在没有自己的规则时继承这一条。",
+        "purpose 是给人看的说明，下面每一段都写了「为什么这条存在」。"
+      ],
+      "takeaway_zh": "同一个文件里可以同时有「零人」「一人」「两人且指定来源」，松紧按路径分。",
+      "alt_en": "Example of a Claude Approvals policy file."
+    },
+    {
+      "id": "fig5",
+      "src": "assets/fig5.png",
+      "title_zh": "通过时，PR 页面上多出什么",
+      "caption_zh": "Claude Approvals • Passing 的评论说明它做了什么；下方 Changes approved 显示有一条有写权限者的批准；检查列表里 Claude Approvals 标着 Required。",
+      "how_to_read": [
+        "评论标题 Claude Approvals • Passing 与右侧的绿勾：这次判定是「批准」。",
+        "正文两条是它的动作：check 通过、在 PR 上发一条 approving review。",
+        "How the rules led to this verdict 可以展开，能追到 Decision record。",
+        "Changes approved 里写「1 approving review by reviewers with write access」：它被当作有写权限的评审者。",
+        "检查列表里 Claude Approvals 后面跟 Required——只有设成必需检查，它才真的挡合并。"
+      ],
+      "takeaway_zh": "「Claude 批了」在 GitHub 上就是一次真批准；挡不挡合并，看有没有设成 Required。",
+      "alt_en": "Example of a pull request that met its approval policy."
+    },
+    {
+      "id": "fig6",
+      "src": "assets/fig6.png",
+      "title_zh": "终端里敲 /ship 之后",
+      "caption_zh": "Claude Code 会话里运行 /ship：它说明自己在为哪个仓库、哪个 PR 启动，会审这次改动，并在当前会话里盯这个 PR 最多 7 天，用你的用量计费。",
+      "how_to_read": [
+        "第一行 /ship started for acme/web-app#483：仓库名加 PR 号，说明它已经把 PR 立起来了。",
+        "watches the pull request for up to 7 days：上限七天，不是无限值守。",
+        "in this session, on your usage：跑在你这台机器的这个会话里，算你的用量。",
+        "Keep this session open / this computer awake / this branch checked out：三条约束，断一条就守不住。",
+        "最后一行 /ship stop ends the watch：想提前收工，用这条命令。"
+      ],
+      "takeaway_zh": "本地 /ship 是「你的会话替你守夜」，机器睡了它就守不住。",
+      "alt_en": "Example of running /ship in Claude Code."
+    }
+  ]
+}

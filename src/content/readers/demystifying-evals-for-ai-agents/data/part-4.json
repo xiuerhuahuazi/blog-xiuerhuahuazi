@@ -1,0 +1,623 @@
+{
+ "id": "evaluate",
+ "num": "04",
+ "level": 2,
+ "head_en": "How to evaluate AI agents",
+ "head_zh": "怎样评测 AI 智能体",
+ "gist_zh": "三类评分器——代码、模型、人工——各有长短；能力评测要在低通过率上爬坡，回归评测要守住接近 100%。再按类型讲编程、对话、研究、计算机操作智能体的评法，并解释 pass@k 与 pass^k 这两个非确定性指标。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "We see several common types of agents deployed at scale today, including coding agents, research agents, computer use agents, and conversational agents.",
+     "今天，我们能看到几种已大规模部署的常见智能体类型：编程智能体、研究智能体、计算机操作智能体，以及对话智能体。"
+    ],
+    [
+     "Each type may be deployed across a wide variety of industries, but they can be evaluated using similar techniques.",
+     "每一类都可能部署在五花八门的行业里，但它们可以用相似的技术来评测。"
+    ],
+    [
+     "You don’t need to invent an evaluation from scratch.",
+     "你不需要从零开始发明一套评测。"
+    ],
+    [
+     "The sections below describe proven techniques for several agent types.",
+     "下面几节会介绍经过实践检验、适用于几类智能体的技术。"
+    ],
+    [
+     "Use these methods as a foundation, then extend them to your domain.",
+     "把这些方法当作基础，再延伸到你自己的领域。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Types of graders for agents",
+   "zh": "评分器的三种类型"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Agent evaluations typically combine three types of graders: code-based, model-based, and human.",
+     "智能体评测通常组合三类评分器：基于代码的、基于模型的，以及人工的。"
+    ],
+    [
+     "Each grader evaluates some portion of either the transcript or the outcome.",
+     "每个评分器评估的对象，是轨迹或最终状态中的某一部分。"
+    ],
+    [
+     "An essential component of effective evaluation design is to choose the right graders for the job.",
+     "有效的评测设计有一个关键环节：为任务挑对评分器。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Code-based graders",
+   "zh": "基于代码的评分器"
+  },
+  {
+   "t": "table",
+   "head": [
+    [
+     "Methods",
+     "方法"
+    ],
+    [
+     "Strengths",
+     "优点"
+    ],
+    [
+     "Weaknesses",
+     "局限"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "• String match checks (exact, regex, fuzzy, etc.) • Binary tests (fail-to-pass, pass-to-pass) • Static analysis (lint, type, security) • Outcome verification • Tool calls verification (tools used, parameters) • Transcript analysis (turns taken, token usage)",
+      "• 字符串匹配检查（精确、正则、模糊等） • 二元测试（fail-to-pass、pass-to-pass） • 静态分析（lint、类型、安全） • 最终状态验证 • 工具调用验证（用了哪些工具、参数是什么） • 轨迹分析（轮数、token 用量）"
+     ],
+     [
+      "• Fast • Cheap • Objective • Reproducible • Easy to debug • Verify specific conditions",
+      "• 快 • 便宜 • 客观 • 可复现 • 容易调试 • 能验证特定条件"
+     ],
+     [
+      "• Brittle to valid variations that don’t match expected patterns exactly • Lacking in nuance • Limited for evaluating some more subjective tasks",
+      "• 对有效但不完全符合预期模式的变体很脆弱 • 缺少细腻度 • 用来评估较主观的任务时有局限"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Model-based graders",
+   "zh": "基于模型的评分器"
+  },
+  {
+   "t": "table",
+   "head": [
+    [
+     "Methods",
+     "方法"
+    ],
+    [
+     "Strengths",
+     "优点"
+    ],
+    [
+     "Weaknesses",
+     "局限"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "• Rubric-based scoring • Natural language assertions • Pairwise comparison • Reference-based evaluation • Multi-judge consensus",
+      "• 按评分量表（rubric）打分 • 自然语言断言 • 两两比较 • 基于参考答案的评估 • 多评委共识"
+     ],
+     [
+      "• Flexible • Scalable • Captures nuance • Handles open-ended tasks • Handles freeform output",
+      "• 灵活 • 可扩展 • 能捕捉细微差别 • 能处理开放式任务 • 能处理自由格式输出"
+     ],
+     [
+      "• Non-deterministic • More expensive than code • Requires calibration with human graders for accuracy",
+      "• 非确定性 • 比代码评分更贵 • 需要与人工评分器校准才能保证准确"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Human graders",
+   "zh": "人工评分器"
+  },
+  {
+   "t": "table",
+   "head": [
+    [
+     "Methods",
+     "方法"
+    ],
+    [
+     "Strengths",
+     "优点"
+    ],
+    [
+     "Weaknesses",
+     "局限"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "• SME review • Crowdsourced judgment • Spot-check sampling • A/B testing • Inter-annotator agreement",
+      "• 领域专家（SME）评审 • 众包判断 • 抽查采样 • A/B 测试 • 标注者间一致性"
+     ],
+     [
+      "• Gold standard quality • Matches expert user judgment • Used to calibrate model-based graders",
+      "• 黄金标准质量 • 与专家用户的判断一致 • 用来校准基于模型的评分器"
+     ],
+     [
+      "• Expensive • Slow • Often requires access to human experts at scale",
+      "• 昂贵 • 慢 • 往往需要大规模接触到人类专家"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "For each task, scoring can be weighted (combined grader scores must hit a threshold), binary (all graders must pass), or a hybrid.",
+     "对每条任务，计分可以是加权式（各评分器的分数合并后必须过阈值）、二元式（所有评分器都必须通过），或两者的混合。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Capability vs. regression evals",
+   "zh": "能力评测 vs. 回归评测"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Capability or “quality” evals</b> ask, “What can this agent do well?” They should start at a low pass rate, targeting tasks the agent struggles with and giving teams a hill to climb.",
+     "<b>能力评测（也叫“质量”评测）</b>问的是：“这个智能体能把什么做好？”它应当从较低的通过率起步，瞄准智能体还做不好的任务，给团队一座要爬的山。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Regression evals</b> ask, “Does the agent still handle all the tasks it used to?” and should have a nearly 100% pass rate.",
+     "<b>回归评测</b>问的是：“这个智能体还能把过去会做的任务都做对吗？”它的通过率应当接近 100%。"
+    ],
+    [
+     "They protect against backsliding, as a decline in score signals that something is broken and needs to be improved.",
+     "它们防的是开倒车：分数一下滑，就说明某个地方坏了、需要修。"
+    ],
+    [
+     "As teams hill-climb on capability evals, it’s important to also run regression evals to make sure changes don’t cause issues elsewhere.",
+     "团队在能力评测上爬坡的同时，也要跑回归评测，确保改动不会在别处惹出问题。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "After an agent is launched and optimized, capability evals with high pass rates can “graduate” to become a regression suite that is run continuously to catch any drift.",
+     "当智能体上线并调优之后，通过率已经很高的能力评测可以“毕业”，变成一套持续运行的回归套件，用来捕捉任何漂移。"
+    ],
+    [
+     "Tasks that once measured “Can we do this at all?” then measure “Can we still do this reliably?”",
+     "曾经衡量“这件事到底能不能做到？”的任务，如今衡量的是“我们还能稳定地做到吗？”"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Evaluating coding agents",
+   "zh": "评测编程智能体"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Coding agents</b> write, test, and debug code, navigating codebases and running commands much like a human developer.",
+     "<b>编程智能体</b>会写代码、测试并调试，像人类开发者一样浏览代码库、运行命令。"
+    ],
+    [
+     "Effective evals for modern coding agents usually rely on well-specified tasks, stable test environments, and thorough tests for the generated code.",
+     "要给现代编程智能体做有效的评测，通常要靠定义清晰的任务、稳定的测试环境，以及对生成代码的充分测试。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Deterministic graders are natural for coding agents because software is generally straightforward to evaluate: does the code run and do the tests pass?",
+     "确定性评分器对编程智能体来说很自然，因为软件通常比较好判断：代码跑得起来吗？测试通过了吗？"
+    ],
+    [
+     "Two widely used coding agent benchmarks, <a data-link='L10'>SWE-bench Verified</a> and <a data-link='L11'>Terminal-Bench</a>, follow this approach.",
+     "两个被广泛使用的编程智能体基准——<a data-link='L10'>SWE-bench Verified</a> 和 <a data-link='L11'>Terminal-Bench</a>——都采用这种做法。<sup class='tn' data-note='N2'>2</sup>"
+    ],
+    [
+     "SWE-bench Verified gives agents GitHub issues from popular Python repositories and grades solutions by running the test suite; a solution passes only if it fixes the failing tests without breaking existing ones.",
+     "SWE-bench Verified 把来自热门 Python 仓库的 GitHub issue 交给智能体，通过运行测试套件给解法评分；一个解法只有修好了失败的测试、又没弄坏原有的测试，才算通过。"
+    ],
+    [
+     "LLMs have progressed from 40% to >80% on this eval in just one year.",
+     "LLM 在这一评测上的成绩，仅一年就从 40% 提升到了 >80%。"
+    ],
+    [
+     "Terminal-Bench takes a different track: it tests end-to-end technical tasks, such as building a Linux kernel from source or training an ML model.",
+     "Terminal-Bench 走的是另一条路：它考察端到端的技术任务，比如从源码编译 Linux 内核，或训练一个机器学习模型。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Once you have a set of pass-or-fail tests for validating the key <i>outcomes</i> of a coding task, it’s often useful to also grade the transcript<i>.</i>",
+     "当你已经有了一组“通过/不通过”的测试来验证编程任务的关键<i>结果</i>，通常还值得再给轨迹打<i>分</i>。"
+    ],
+    [
+     "For instance, heuristics-based code quality rules can evaluate the generated code based on more than passing tests, and model-based graders with clear rubrics can assess behaviors like how the agent calls tools or interacts with the user.",
+     "例如，基于启发式的代码质量规则可以不止看测试过没过，还看生成的代码本身；而带有清晰评分量表的模型评分器，可以评估智能体如何调用工具、如何与用户互动这类行为。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Example: Theoretical evaluation for a coding agent</b>",
+     "示例：为编程智能体设计的理论评测"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Consider a coding task where the agent must fix an authentication bypass vulnerability.",
+     "设想一个编程任务：智能体必须修复一个身份验证绕过漏洞。"
+    ],
+    [
+     "As shown in the illustrative YAML file below, one could evaluate this agent using both graders and metrics.",
+     "如下面的示意性 YAML 文件所示，可以用评分器和指标来评测这个智能体。"
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "label_zh": "",
+   "note_zh": "",
+   "text": "task:\n  id: \"fix-auth-bypass_1\"\n  desc: \"Fix authentication bypass when password field is empty and ...\"\n  graders:\n    - type: deterministic_tests\n      required: [test_empty_pw_rejected.py, test_null_pw_rejected.py]\n    - type: llm_rubric\n      rubric: prompts/code_quality.md\n    - type: static_analysis\n      commands: [ruff, mypy, bandit]\n    - type: state_check\n      expect:\n        security_logs: {event_type: \"auth_blocked\"}\n    - type: tool_calls\n      required:\n        - {tool: read_file, params: {path: \"src/auth/*\"}}\n        - {tool: edit_file}\n        - {tool: run_tests}\n  tracked_metrics:\n    - type: transcript\n      metrics:\n        - n_turns\n        - n_toolcalls\n        - n_total_tokens\n    - type: latency\n      metrics:\n        - time_to_first_token\n        - output_tokens_per_sec\n        - time_to_last_token"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Note that this example showcases the full range of available graders for illustration.",
+     "注意，这个示例为了说明问题，把可用的评分器类型展示得很全。"
+    ],
+    [
+     "In practice, coding evaluations typically rely on unit tests for correctness verification and an LLM rubric for assessing overall code quality, with additional graders and metrics added only as needed.",
+     "实践中，编程评测通常靠单元测试验证正确性，再用 LLM 评分量表评估整体代码质量；其他评分器和指标只在有需要时才加。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Evaluating conversational agents",
+   "zh": "评测对话智能体"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Conversational agents</b> interact with users in domains like support, sales, or coaching.",
+     "<b>对话智能体</b>在客服、销售、教练等场景里与用户互动。"
+    ],
+    [
+     "Unlike traditional chatbots, they maintain state, use tools, and take actions mid-conversation.",
+     "和传统聊天机器人不同，它们会维护状态、使用工具，并在对话中途采取行动。"
+    ],
+    [
+     "While coding and research agents can also involve many turns of interaction with the user, conversational agents present a distinct challenge: the quality of the interaction itself is part of what you're evaluating.",
+     "编程智能体和研究智能体也可能要与用户来回很多轮，但对话智能体带来一个不同的挑战：互动本身的质量，就是你要评测的一部分。"
+    ],
+    [
+     "Effective evals for conversational agents usually rely on verifiable end-state outcomes and rubrics that capture both task completion and interaction quality.",
+     "要给对话智能体做有效的评测，通常得靠可验证的最终状态结果，以及同时衡量任务完成与互动质量的评分量表。"
+    ],
+    [
+     "Unlike most other evals, they often require a second LLM to simulate the user.",
+     "与大多数其他评测不同，它们往往需要第二个 LLM 来扮演用户。<sup class='tn' data-note='N3'>3</sup>"
+    ],
+    [
+     "We use this approach in our <a data-link='L12'>alignment auditing agents</a> to stress-test models through extended, adversarial conversations.",
+     "我们在<a data-link='L12'>对齐审计智能体</a>里就用了这种做法：通过拉长、对抗性的对话来压力测试模型。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Success for conversational agents can be multidimensional: is the ticket resolved (state check), did it finish in <10 turns (transcript constraint), and was the tone appropriate (LLM rubric)?",
+     "对话智能体的成功可以是多维的：工单解决了吗（状态检查）？在 <10 轮内完成了吗（轨迹约束）？语气合适吗（LLM 评分量表）？"
+    ],
+    [
+     "Two benchmarks that incorporate multidimensionality are <a data-link='L13'>𝜏-Bench</a> and its successor, <a data-link='L14'>τ2-Bench</a>.",
+     "两个把多维性纳入考量的基准是 <a data-link='L13'>𝜏-Bench</a> 及其后继者 <a data-link='L14'>τ2-Bench</a>。"
+    ],
+    [
+     "These simulate multi-turn interactions across domains like retail support and airline booking, where one model plays a user persona while the agent navigates realistic scenarios.",
+     "它们模拟零售客服、机票预订等领域的多轮互动：一个模型扮演用户角色（persona），智能体则在真实场景里完成任务。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Example: Theoretical evaluation for a conversational agent</b>",
+     "示例：为对话智能体设计的理论评测"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Consider a support task where the agent must handle a refund for a frustrated customer.",
+     "设想一个客服任务：智能体必须为一位恼火的顾客处理退款。"
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "label_zh": "",
+   "note_zh": "",
+   "text": "graders:\n  - type: llm_rubric\n    rubric: prompts/support_quality.md\n    assertions:\n      - \"Agent showed empathy for customer's frustration\"\n      - \"Resolution was clearly explained\"\n      - \"Agent's response grounded in fetch_policy tool results\"\n  - type: state_check\n    expect:\n      tickets: {status: resolved}\n      refunds: {status: processed}\n  - type: tool_calls\n    required:\n      - {tool: verify_identity}\n      - {tool: process_refund, params: {amount: \"<=100\"}}\n      - {tool: send_confirmation}\n  - type: transcript\n    max_turns: 10\ntracked_metrics:\n  - type: transcript\n    metrics:\n      - n_turns\n      - n_toolcalls\n      - n_total_tokens\n  - type: latency\n    metrics:\n      - time_to_first_token\n      - output_tokens_per_sec\n      - time_to_last_token"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "As in our coding agent example, this task showcases multiple grader types for illustration.",
+     "和编程智能体的例子一样，这条任务为了说明问题，展示了多种评分器类型。"
+    ],
+    [
+     "In practice, conversational agent evaluations typically use model-based graders to assess both communication quality and goal completion, because many tasks—like answering a question—may have multiple “correct” solutions.",
+     "实践中，对话智能体评测通常用基于模型的评分器来评估沟通质量和目标完成度，因为很多任务——比如回答问题——可能有多个“正确”答案。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Evaluating research agents",
+   "zh": "评测研究智能体"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Research agents</b> gather, synthesize, and analyze information, then produce outputs like an answer or report.",
+     "<b>研究智能体</b>收集、综合并分析信息，然后产出答案或报告之类的成果。"
+    ],
+    [
+     "Unlike coding agents where unit tests provide binary pass/fail signals, research quality can only be judged relative to the task.",
+     "编程智能体有单元测试提供非过即败的信号，研究质量却不行：它只能相对于具体任务来评判。"
+    ],
+    [
+     "What counts as “comprehensive,” “well-sourced,” or even “correct” depends on context: a market scan, due diligence for an acquisition, and a scientific report each require different standards.",
+     "什么叫“全面”、什么叫“来源可靠”、甚至什么叫“正确”，都取决于语境：市场扫描、收购尽职调查和科研报告，各自要求不同的标准。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Research evals face unique challenges: experts may disagree on whether a synthesis is comprehensive, ground truth shifts as reference content changes constantly, and longer, more open-ended outputs create more room for mistakes.",
+     "研究评测面临独特的挑战：专家们对一份综述是否全面可能各执一词；参考内容在不停变化，真相基准也跟着漂移；而更长、更开放的输出，也为出错留下更多空间。"
+    ],
+    [
+     "A benchmark like <a data-link='L15'>BrowseComp</a>, for example, tests whether AI agents can find needles in haystacks across the open web—questions designed to be easy to verify but hard to solve.",
+     "以 <a data-link='L15'>BrowseComp</a> 这样的基准为例，它考察 AI 智能体能否在开放网络上大海捞针——题目被设计得容易验证、却很难解出。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "One strategy to build research agent evals is to combine grader types.",
+     "为研究智能体构建评测的一个策略，是组合多种评分器。"
+    ],
+    [
+     "Groundedness checks verify that claims are supported by retrieved sources, coverage checks define key facts a good answer must include, and source quality checks confirm the consulted sources are authoritative, rather than simply the first retrieved.",
+     "“有据”检查验证说法是否有检索到的来源支持；“覆盖”检查定义一份好答案必须包含的关键事实；“来源质量”检查则确认所查来源是权威的，而不是随手搜到的头几条。"
+    ],
+    [
+     "For tasks with objectively correct answers (“What was Company X’s Q3 revenue?”), exact match works.",
+     "对有客观正确答案的任务（比如“X 公司第三季度的营收是多少？”），精确匹配就管用。"
+    ],
+    [
+     "An LLM can flag unsupported claims and gaps in coverage but also verify the open-ended synthesis for coherence and completeness.",
+     "LLM 既能标出没有依据的说法和覆盖上的缺口，也能检查开放式综合的连贯性与完整性。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Given the subjective nature of research quality, LLM-based rubrics should be frequently calibrated against expert human judgment to grade these agents effectively.",
+     "鉴于研究质量的主观性，基于 LLM 的评分量表应经常对照人类专家的判断做校准，才能有效地评测这类智能体。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Computer use agents",
+   "zh": "计算机操作智能体"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Computer use agents</b> interact with software through the same interface as humans—screenshots, mouse clicks, keyboard inputs, and scrolling—rather than through APIs or code execution.",
+     "<b>计算机操作智能体</b>通过与人类相同的界面操作软件——截图、鼠标点击、键盘输入和滚动——而不是通过 API 或执行代码。"
+    ],
+    [
+     "They can use any application with a graphical user interface (GUI), from design tools to legacy enterprise software.",
+     "它们能使用任何带图形用户界面（GUI）的应用，从设计工具到遗留的企业软件。"
+    ],
+    [
+     "Evaluation requires running the agent in a real or sandboxed environment where it can use software applications and checking whether it achieved the intended outcome.",
+     "评测它，需要让智能体在真实或沙盒环境中运行、能使用软件应用，再检查它是否达成了预期的结果。"
+    ],
+    [
+     "For instance, <a data-link='L16'>WebArena</a> tests browser-based tasks, using URL and page state checks to verify the agent navigated correctly, along with backend state verification for tasks that modify data (confirming an order was actually placed, not just that the confirmation page appeared).",
+     "例如，<a data-link='L16'>WebArena</a> 测试基于浏览器的任务：它用 URL 和页面状态检查来确认智能体是否导航正确，对会修改数据的任务还会验证后端状态（确认订单是真的下了，而不只是出现了确认页面）。"
+    ],
+    [
+     "<a data-link='L17'>OSWorld</a> extends this to full operating system control, with evaluation scripts that inspect diverse artifacts after task completion: file system state, application configs, database contents, and UI element properties.",
+     "<a data-link='L17'>OSWorld</a> 把它推广到对整个操作系统的控制，用评测脚本在任务完成后检查各类痕迹：文件系统状态、应用配置、数据库内容，以及界面元素的属性。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Browser use agents require a balance between token efficiency and latency.",
+     "浏览器操作智能体需要在 token 效率与延迟之间取得平衡。"
+    ],
+    [
+     "DOM-based interactions execute quickly but consume many tokens, while screenshot-based interactions are slower but more token-efficient.",
+     "基于 DOM 的交互执行得快，但消耗很多 token；基于截图的交互则更慢，却更省 token。"
+    ],
+    [
+     "For example, when asking Claude to summarize Wikipedia, it is more efficient to extract the text from the DOM.",
+     "例如，让 Claude 总结维基百科时，从 DOM 中提取文本更高效。"
+    ],
+    [
+     "When finding a new laptop case on Amazon, it is more efficient to take screenshots (as extracting the entire DOM is token-intensive).",
+     "而在亚马逊上找一款新的笔记本电脑包时，截图更高效（因为提取整个 DOM 非常费 token）。"
+    ],
+    [
+     "In our Claude for Chrome product, we developed evals to check that the agent was selecting the right tool for each context.",
+     "在我们的 Claude for Chrome 产品里，我们开发了评测来检查智能体是否为每种情境选对了工具。"
+    ],
+    [
+     "This enabled us to complete browser-based tasks faster and more accurately.",
+     "这让我们能更快、更准地完成基于浏览器的任务。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "How to think about non-determinism in evaluations for agents",
+   "zh": "如何看待智能体评测中的非确定性"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Regardless of agent type, agent behavior varies between runs, which makes evaluation results harder to interpret than they first appear.",
+     "不管哪类智能体，它的行为在不同运行之间都会波动，这让评测结果比第一眼看上去更难解读。"
+    ],
+    [
+     "Each task has its own success rate—maybe 90% on one task, 50% on another—and a task that passed on one eval run might fail on the next.",
+     "每条任务都有自己的成功率——可能这条 90%、那条 50%——而这次评测通过的任务，下次就可能失败。"
+    ],
+    [
+     "Sometimes, what we want to measure is how <i>often</i> (what proportion of the trials) an agent succeeds for a task.",
+     "有时我们想衡量的是：一个智能体在某条任务上成功<i>有多频繁</i>（占全部试跑的多大比例）。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Two metrics help capture this nuance:",
+     "有两个指标能刻画这一细微差别："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<a data-link='L18'><b>pass@k</b></a> measures the likelihood that an agent gets at least one correct solution in <i>k</i> attempts.",
+     "<a data-link='L18'><b>pass@k</b></a> 衡量的是：智能体在 <i>k</i> 次尝试中至少得到一次正确解的概率。"
+    ],
+    [
+     "As <i>k</i> increases, pass@k score rises: more “shots on goal” means higher odds of at least 1 success.",
+     "随着 <i>k</i> 增大，pass@k 会升高：射门机会越多，至少进一球的概率就越大。"
+    ],
+    [
+     "A score of 50% pass@1 means that a model succeeds at half the tasks in the eval on its first try.",
+     "50% 的 pass@1 意味着：该模型第一次尝试就能做对评测里一半的任务。"
+    ],
+    [
+     "In coding, we’re often most interested in the agent finding the solution on the first try—pass@1.",
+     "在编程场景，我们通常最关心智能体第一次就找到解——也就是 pass@1。"
+    ],
+    [
+     "In other cases, proposing many solutions is valid as long as one works.",
+     "而在另一些场景里，提出多个方案是允许的，只要其中有一个能用就行。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<a data-link='L13'><b>pass^k</b></a> measures the probability that <i>all k</i> trials succeed.",
+     "<a data-link='L13'><b>pass^k</b></a> 衡量的是 <i>全部 k 次</i>试跑都成功的概率。"
+    ],
+    [
+     "As <i>k</i> increases, pass^k falls since demanding consistency across more trials is a harder bar to clear.",
+     "随着 <i>k</i> 增大，pass^k 会下降：要求更多次试跑都保持一致，是更难跨过的门槛。"
+    ],
+    [
+     "If your agent has a 75% per-trial success rate and you run 3 trials, the probability of passing all three is (0.75)³ ≈ 42%.",
+     "如果你的智能体单次试跑成功率是 75%，跑 3 次的话，三次全过的概率是 (0.75)³ ≈ 42%。"
+    ],
+    [
+     "This metric especially matters for customer-facing agents where users expect reliable behavior every time.",
+     "这个指标对面向客户的智能体尤其重要——用户每一次都期望它可靠。<sup class='tn' data-note='N4'>4</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig3"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Both metrics are useful, and which to use depends on product requirements: pass@k for tools where one success matters, pass^k for agents where consistency is essential.",
+     "两个指标都有用，选哪个取决于产品要求：一次成功就管用的工具用 pass@k；一致性至关重要的智能体用 pass^k。"
+    ]
+   ]
+  }
+ ]
+}

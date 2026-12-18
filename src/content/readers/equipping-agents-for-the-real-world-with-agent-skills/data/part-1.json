@@ -1,0 +1,274 @@
+{
+  "id": "anatomy",
+  "num": "01",
+  "level": 2,
+  "head_en": "The anatomy of a skill",
+  "head_zh": "技能的解剖结构",
+  "gist_zh": "以驱动 Claude 文档编辑能力的 PDF 技能为例：技能目录的核心是带 YAML frontmatter（name 与 description）的 SKILL.md。渐进式披露分三层：第 1 层元数据启动时预加载进系统提示；第 2 层 SKILL.md 正文在任务匹配时读入；第 3 层及以后是配套文件（reference.md、forms.md），Claude 按需读取。技能还可以带预写脚本（如 PDF 的 Python 脚本），交给确定性代码执行而不必进上下文。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "To see Skills in action, let’s walk through a real example: one of the skills that powers <a data-link='L4'>Claude’s recently launched document editing abilities</a>.",
+          "为了看看技能的实际效果，我们来看一个真实的例子：驱动 <a data-link='L4'>Claude 最近推出的文档编辑能力</a> 的技能之一。"
+        ],
+        [
+          "Claude already knows a lot about understanding PDFs, but is limited in its ability to manipulate them directly (e.g. to fill out a form).",
+          "Claude 已经非常擅长理解 PDF，但直接操作它们的能力仍然有限（例如填写一份表单）。"
+        ],
+        [
+          "This <a data-link='L5'>PDF skill</a> lets us give Claude these new abilities.",
+          "而这个 <a data-link='L5'>PDF 技能</a>，让我们可以把这些新能力交给 Claude。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "At its simplest, a skill is a directory that contains a <code>SKILL.md file</code>.",
+          "最简单来说，一项技能就是一个目录，里面包含一个 <code>SKILL.md file</code>（SKILL.md 文件）。"
+        ],
+        [
+          "This file must start with YAML frontmatter that contains some required metadata: <code>name</code> and <code>description</code>.<sup class='tn' data-note='N3'>3</sup>",
+          "这个文件必须以 YAML frontmatter 开头，其中包含一些必需的元数据：<code>name</code> 和 <code>description</code>。<sup class='tn' data-note='N3'>3</sup>"
+        ],
+        [
+          "At startup, the agent pre-loads the <code>name</code> and <code>description</code> of every installed skill into its system prompt.",
+          "启动时，智能体会把每个已安装技能的 <code>name</code> 和 <code>description</code> 预加载进自己的系统提示词。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "This metadata is the <b>first level</b> of <i>progressive disclosure</i>: it provides just enough information for Claude to know when each skill should be used without loading all of it into context.",
+          "这些元数据是渐进式披露的<b>第一层</b>：它只提供刚好足够的信息，让 Claude 知道每项技能该在什么时候使用，而不必把整个技能都加载进上下文。"
+        ],
+        [
+          "The actual body of this file is the <b>second level</b> of detail.",
+          "这个文件的实际正文，是细节的<b>第二层</b>。"
+        ],
+        [
+          "If Claude thinks the skill is relevant to the current task, it will load the skill by reading its full <code>SKILL.md</code> into context.",
+          "如果 Claude 认为这项技能与当前任务相关，它就会读取完整的 <code>SKILL.md</code> 并载入上下文，从而加载这项技能。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig2"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "A SKILL.md file must begin with YAML Frontmatter that contains a file name and description, which is loaded into its system prompt at startup.",
+          "SKILL.md 文件必须以 YAML Frontmatter 开头，其中包含 name 与 description 两个字段；它们会在启动时被载入系统提示词。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "As skills grow in complexity, they may contain too much context to fit into a single <code>SKILL.md</code>, or context that’s relevant only in specific scenarios.",
+          "随着技能变得越来越复杂，它们可能包含太多上下文，无法塞进单个 <code>SKILL.md</code>；或者包含只在特定场景下才相关的上下文。"
+        ],
+        [
+          "In these cases, skills can bundle additional files within the skill directory and reference them by name from <code>SKILL.md</code>.",
+          "在这些情况下，技能可以在技能目录里附带额外的文件，并在 <code>SKILL.md</code> 中按文件名引用它们。"
+        ],
+        [
+          "These additional linked files are the <b>third level</b> (and beyond) of detail, which Claude can choose to navigate and discover only as needed.",
+          "这些额外链接的文件是细节的<b>第三层</b>（乃至更多层），Claude 可以自行决定只在需要时才去浏览和发现。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In the PDF skill shown below, the <code>SKILL.md</code> refers to two additional files (<code>reference.md</code> and <code>forms.md</code>) that the skill author chooses to bundle alongside the core <code>SKILL.md</code>.",
+          "在下面展示的 PDF 技能里，<code>SKILL.md</code> 提到了两个额外文件（<code>reference.md</code> 和 <code>forms.md</code>），它们是技能作者选择与核心 <code>SKILL.md</code> 一起打包的。"
+        ],
+        [
+          "By moving the form-filling instructions to a separate file (<code>forms.md</code>), the skill author is able to keep the core of the skill lean, trusting that Claude will read <code>forms.md</code> only when filling out a form.",
+          "把填表指令移到单独的文件（<code>forms.md</code>）之后，技能作者就能让技能的核心保持精简，并相信 Claude 只会在填表时读取 <code>forms.md</code>。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig3"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "You can incorporate more context (via additional files) into your skill that can then be triggered by Claude based on the system prompt.",
+          "你还可以把更多上下文（通过额外文件）纳入技能，之后可由 Claude 依据系统提示词触发它们。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Progressive disclosure is the core design principle that makes Agent Skills flexible and scalable.",
+          "渐进式披露是让 Agent Skills 灵活且可扩展的核心设计原则。"
+        ],
+        [
+          "Like a well-organized manual that starts with a table of contents, then specific chapters, and finally a detailed appendix, skills let Claude load information only as needed:",
+          "就像一本编排得当的手册先给目录、再分章节、最后才是详细的附录一样，技能让 Claude 只在需要时加载信息："
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig4"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Agents with a filesystem and code execution tools don’t need to read the entirety of a skill into their context window when working on a particular task.<sup class='tn' data-note='N4'>4</sup>",
+          "拥有文件系统和代码执行工具的智能体，在处理某个具体任务时，并不需要把整项技能都读进上下文窗口。<sup class='tn' data-note='N4'>4</sup>"
+        ],
+        [
+          "This means that the amount of context that can be bundled into a skill is effectively unbounded.",
+          "这意味着，一项技能可以打包的上下文数量实际上没有上限。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Skills and the context window",
+      "zh": "技能与上下文窗口"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The following diagram shows how the context window changes when a skill is triggered by a user’s message.",
+          "下面这张图展示了当一项技能被用户的消息触发时，上下文窗口会如何变化。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig5"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Skills are triggered in the context window via your system prompt.<sup class='tn' data-note='N5'>5</sup>",
+          "技能是通过你的系统提示词在上下文窗口中被触发的。<sup class='tn' data-note='N5'>5</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The sequence of operations shown:",
+          "图中展示的操作顺序如下："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "To start, the context window has the core system prompt and the metadata for each of the installed skills, along with the user’s initial message;",
+            "开始时，上下文窗口里有核心系统提示词、每个已安装技能的元数据，以及用户的初始消息；"
+          ]
+        ],
+        [
+          [
+            "Claude triggers the PDF skill by invoking a Bash tool to read the contents of <code>pdf/SKILL.md</code>;",
+            "Claude 通过调用 Bash 工具读取 <code>pdf/SKILL.md</code> 的内容，从而触发 PDF 技能；"
+          ]
+        ],
+        [
+          [
+            "Claude chooses to read the <code>forms.md</code> file bundled with the skill;",
+            "Claude 选择读取技能附带的 <code>forms.md</code> 文件；"
+          ]
+        ],
+        [
+          [
+            "Finally, Claude proceeds with the user’s task now that it has loaded relevant instructions from the PDF skill.",
+            "最后，既然已经从 PDF 技能中加载了相关指令，Claude 就继续完成用户的任务。"
+          ]
+        ]
+      ],
+      "ol": true
+    },
+    {
+      "t": "h3",
+      "en": "Skills and code execution",
+      "zh": "技能与代码执行"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Skills can also include code for Claude to execute as tools at its discretion.",
+          "技能还可以包含代码，让 Claude 自行决定将其作为工具来执行。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Large language models excel at many tasks, but certain operations are better suited for traditional code execution.",
+          "大语言模型擅长很多任务，但某些操作更适合交给传统的代码执行。"
+        ],
+        [
+          "For example, sorting a list via token generation is far more expensive than simply running a sorting algorithm.",
+          "例如，靠逐 token 生成来排序一个列表，要比单纯运行一个排序算法昂贵得多。"
+        ],
+        [
+          "Beyond efficiency concerns, many applications require the deterministic reliability that only code can provide.<sup class='tn' data-note='N6'>6</sup>",
+          "除了效率考虑之外，许多应用还需要只有代码才能提供的那种确定性可靠性。<sup class='tn' data-note='N6'>6</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In our example, the PDF skill includes a pre-written Python script that reads a PDF and extracts all form fields.",
+          "在我们的例子里，PDF 技能包含一个预先写好的 Python 脚本，用来读取 PDF 并提取所有表单字段。"
+        ],
+        [
+          "Claude can run this script without loading either the script or the PDF into context.",
+          "Claude 可以运行这个脚本，而无需把脚本或 PDF 加载进上下文。"
+        ],
+        [
+          "And because code is deterministic, this workflow is consistent and repeatable.",
+          "而且因为代码是确定性的，这个工作流一致且可重复。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig6"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Skills can also include code for Claude to execute as tools at its discretion based on the nature of the task.",
+          "技能还可以包含代码，让 Claude 根据任务的性质，自行决定将其作为工具来执行。"
+        ]
+      ]
+    }
+  ]
+}

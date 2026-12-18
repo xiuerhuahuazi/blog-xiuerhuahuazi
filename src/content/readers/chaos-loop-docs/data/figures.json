@@ -1,0 +1,44 @@
+{
+  "figures": [
+    {
+      "id": "fig1",
+      "alt_en": "FIG 1 One iteration of the loop, with two decisions made by a person",
+      "title_zh": "循环的一轮：两个决定由人来做",
+      "caption_zh": "一个八步的环，左上角的图例区分「Claude 做的」与「你做的」。上半圈向右：测试载体加负载 → Claude 读遥测 → Claude 给出选项 → 你挑一个；下半圈向左：Claude 写改动 → 另开一个会话审查 → 你批准 → Claude 部署到预发，再回到测试载体。环中央写着两条不变量：打开要快、确认过的编辑不能丢。",
+      "how_to_read": [
+        "先看图例：蓝点是 Claude，橙点是你。整圈里只有两个橙点——「You pick one」和「You approve」，其余都是 Claude 在做。",
+        "再看环中央那两行小字：「Opens instantly」和「Check that no confirmed edit was lost」，这是全程必须成立的两条不变量，不是某一轮的检查项。",
+        "注意「Reviews it / in a separate session」：审查发生在另一个会话里，写代码的会话不能自己给自己打分。",
+        "最后看「Deploys to staging」回到「Harness adds load」的那条箭头：一轮结束就是下一轮的输入。"
+      ],
+      "takeaway_zh": "一圈里人只出现两次：挑方案、批方案。其余是机器在跑，而这两次恰好都在难撤销的岔口上。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig2",
+      "alt_en": "FIG 2 The diagnostic loop",
+      "title_zh": "诊断循环：缺什么遥测就补什么",
+      "caption_zh": "六步的环：测试载体给服务施压 → 服务上报遥测 → Claude 读遥测并把它追到一个原因 → Claude 补上缺的东西（这一步被高亮）→ Claude 修掉它，或者把错误的猜测丢掉 → Claude 部署并重跑；难以撤销的改动先交给你。",
+      "how_to_read": [
+        "高亮的那一格「Claude adds what’s missing」是这轮的重点：遥测不是一开始就齐的，是 Claude 边跑边补出来的。",
+        "紧接着的「Claude fixes it / or drops a wrong guess」说明允许猜错——猜错就撤，不必硬圆。",
+        "最下面「hard-to-undo changes go to you first」与图 1 的「You approve」是同一道闸门，在这里被压成一行小字。"
+      ],
+      "takeaway_zh": "越是量不准的地方，越要先补观测能力，再谈优化。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig3",
+      "alt_en": "FIG 3 Legible technology choices: memory our code can explain, and memory it can't",
+      "title_zh": "技术选型：能解释的内存，与解释不了的内存",
+      "caption_zh": "上下两条平行车道。上面「What we chose」：Rust、极少依赖 → 内存都在我们自己的结构里 → Claude 找到原因 → 修复容易验证（打勾）。下面「What we avoided」并注明「a bet, not a test」（是押注，不是测试）：垃圾回收 + 别人写的库 → 我们解释不了的内存 → 信号更吵、更难追回自己的代码（打叉）。",
+      "how_to_read": [
+        "先读下面那条车道的副标题「a bet, not a test」：作者并不声称 GC 一定更差，只是没把它当已验证的结论。",
+        "再看两列车道的箭头是对应的：上一行的「memory sits in our own structures」正对着下一行的「Memory we can’t account for」。",
+        "最后一格是判据：上一行「Fixes are easy to check」打勾，下一行「A noisier signal / harder to trace to our code」打叉。"
+      ],
+      "takeaway_zh": "选栈的标准不是「哪个更强」，而是「哪个能让模型把每个数字追回某段代码」。",
+      "frame_note_zh": ""
+    }
+  ]
+}

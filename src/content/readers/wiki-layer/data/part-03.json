@@ -1,0 +1,176 @@
+{
+ "id": "steps",
+ "num": "02",
+ "level": 2,
+ "head_en": "Step-by-Step Guide to Building a Wiki Layer",
+ "head_zh": "搭一个 Wiki 层的四步",
+ "gist_zh": "四步：建项目 → 在 Claude 里跑一个「结构化智能体」把 raw/ 编译成 wiki/ → 用 Obsidian 打开看知识图谱 → 以后直接说「用 wiki/ 里的库」。原文没有给提示词全文，只给了它该做什么。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "1. Set Up the Project",
+     "1. 建好项目"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Create a root project folder and place all your existing materials inside a raw/ subfolder",
+     "建一个项目根文件夹，把你现有的材料全部放进里面的 raw/ 子文件夹。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "2. Launch the Structuring Agent",
+     "2. 启动「结构化智能体」"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In Claude (or any powerful LLM with file and code support), provide a dedicated system prompt",
+     "在 Claude（或任何支持文件与代码的强模型）里，给它一段专用的系统提示词。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The agent will automatically:",
+     "这个智能体会自动："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "clean files from technical junk, ads, and unnecessary formatting",
+      "清掉文件里的技术性杂物（残留代码、乱码等）、广告和多余的格式"
+     ]
+    ],
+    [
+     [
+      "convert everything into clean, readable Markdown",
+      "把所有东西转成干净、可读的 Markdown"
+     ]
+    ],
+    [
+     [
+      "apply predefined templates",
+      "套用预先定好的模板"
+     ]
+    ],
+    [
+     [
+      "create internal wiki links ([[Page_Name]])",
+      "建立内部的 Wiki 链接（[[Page_Name]]）"
+     ]
+    ],
+    [
+     [
+      "add metadata and establish relationships between documents",
+      "补上元数据，并在文档之间建立关联"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "3. Open the Knowledge Base in Obsidian",
+     "3. 用 Obsidian 打开知识库"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Simply open the project folder in Obsidian",
+     "在 Obsidian 里直接打开项目文件夹就行。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "You’ll instantly get:",
+     "你会立刻得到："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "a visual knowledge graph with automatic links",
+      "一张带自动链接的可视化知识图谱"
+     ]
+    ],
+    [
+     [
+      "powerful full-text search",
+      "强大的全文搜索"
+     ]
+    ],
+    [
+     [
+      "the ability to jump between connected notes in seconds",
+      "可以几秒钟就在互相关联的笔记之间跳来跳去"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "4. Work With the Finished Knowledge Base",
+     "4. 用这套搭好的知识库干活"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Now, instead of uploading dozens of files every time, you simply tell the model:",
+     "现在，你不用每次上传几十个文件了，只要跟模型说："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "“Work with my Wiki database inside the wiki/ folder”",
+     "「用我 wiki/ 文件夹里的知识库来干活」"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The LLM can then instantly retrieve information from a clean, structured, and interconnected knowledge system",
+     "LLM 就能立刻从一个干净、有结构、互相连通的知识系统里取信息。"
+    ]
+   ]
+  }
+ ]
+}

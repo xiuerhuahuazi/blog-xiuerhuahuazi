@@ -1,0 +1,545 @@
+{
+ "id": "review",
+ "num": "09",
+ "level": 2,
+ "head_en": "LET CLAUDE REVIEW EVERY PR FIRST",
+ "head_zh": "让 Claude 先审每一个 PR",
+ "gist_zh": "CI 只能抓到写了检查的东西，剩下的交给一个全新上下文的 Claude 审查者：它和写代码的会话不同，再由另一组智能体复核它找到的 bug。用一份简短的 REVIEW.md 告诉它什么才重要，并限制 nit 的数量。人审多少按风险分级；写代码、找问题、决定能否合并这三件事要拆开。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "But CI only catches what you wrote a check for.",
+     "但 CI 只能抓到你写了检查的东西。"
+    ],
+    [
+     "We used to review the rest ourselves, but nobody can read every line that comes out of dozens of sessions.",
+     "剩下的我们过去自己审，但几十个会话产出的每一行代码，没人读得过来。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<a data-link='L46'>On our team</a>, every PR gets reviewed by Claude first.",
+     "<a data-link='L46'>在我们团队里</a>，每个 PR 都先由 Claude 审一遍。"
+    ],
+    [
+     "It's a different session than the one that wrote the code, so it comes in with fresh context, and a separate group of agents double-checks every bug it finds.",
+     "它是一个不同于写代码那个会话的另一个会话，所以带着全新的上下文进来；另有一组独立的智能体会对它找到的每一个 bug 做双重检查。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig11"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "So for your own repo, that could look like this for trusted authors:",
+     "所以对你自己的仓库，对于可信的作者，可以是这样："
+    ]
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    [
+     "When",
+     "时机"
+    ],
+    [
+     "What happens",
+     "会发生什么"
+    ],
+    [
+     "How to set it up",
+     "怎么设置"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "Before the PR",
+      "开 PR 之前"
+     ],
+     [
+      "Claude runs the checks and the app, and the diff gets a fresh review",
+      "Claude 跑检查和应用，并让 diff 接受一轮来自全新上下文的审查"
+     ],
+     [
+      "`scripts/check.sh`, `verify` and `/code-review`",
+      "`scripts/check.sh`、`verify` 和 `/code-review`"
+     ]
+    ],
+    [
+     [
+      "On the PR",
+      "在 PR 上"
+     ],
+     [
+      "Claude looks for bugs and comments on the lines",
+      "Claude 找 bug 并在对应代码行上评论"
+     ],
+     [
+      "Code Review or the GitHub Action",
+      "Code Review 或 GitHub Action"
+     ]
+    ],
+    [
+     [
+      "Security",
+      "安全"
+     ],
+     [
+      "A separate review just for security",
+      "单独做一轮只针对安全的审查"
+     ],
+     [
+      "`/security-review` or the Action, for PRs you trust",
+      "`/security-review` 或 Action（用于你信任的 PR）"
+     ]
+    ],
+    [
+     [
+      "Findings",
+      "发现的问题"
+     ],
+     [
+      "Fixed, or closed with a reason",
+      "修掉，或者写明理由后关掉"
+     ],
+     [
+      "Auto-fix or `/ship`, and a branch rule",
+      "Auto-fix 或 `/ship`，再加一条分支规则"
+     ]
+    ],
+    [
+     [
+      "Approval",
+      "批准"
+     ],
+     [
+      "No one, one person or two",
+      "零人、一人或两人"
+     ],
+     [
+      "Branch rules and code owners",
+      "分支规则和 code owners"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Try it:</b> You can run <code>/code-review</code> on the branch you're working on right now, on any plan.",
+     "<b>试试看：</b>你现在就可以在当前工作的分支上运行 <code>/code-review</code>，任何套餐都行。"
+    ],
+    [
+     "The docs also <a data-link='L50'>compare the different reviewers</a>.",
+     "文档里也<a data-link='L50'>对比了不同的审查方式</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Tell the reviewer what matters",
+   "zh": "告诉审查者什么才重要"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "That reviewer doesn't know yet what matters in your code, so you can tell it in a <a data-link='L51'><code>REVIEW.md</code></a>.",
+     "那个审查者还不知道你的代码里什么才重要，所以你可以在一份 <a data-link='L51'><code>REVIEW.md</code></a> 里告诉它。"
+    ],
+    [
+     "Whoever owns the code should write it, and it really doesn't have to be long:",
+     "这份文件应该由对代码负责的人来写，而且真的不必长："
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "label_zh": "示例：REVIEW.md 审查说明",
+   "note_zh": "说清「失败」意味着什么，并给 nit 设上限",
+   "text": "# Review instructions\n\nFailure in this repo means [the worst thing a bug can cause here,\nlike \"someone sees another user's data\"]. That's always Important.\n\n- A claim about behavior needs a file and a line as evidence.\n- If a bug is part of a pattern, say so, so every case gets fixed.\n- When [this part] changes, check [what broke there last time].\n- Skip lockfiles, generated code, and anything CI already checks.\n- Style and naming are a Nit. Report five of those at most."
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Make sure you keep that last line.",
+     "最后一行务必留着。"
+    ],
+    [
+     "You can just ignore a nit, but Claude will go and fix it, so then there's another commit, and another review, and so on.<sup class='tn' data-note='N12'>12</sup>",
+     "你可以直接无视一个 nit，但 Claude 会跑去修它，于是又多一个 commit、又多一轮审查，如此循环。<sup class='tn' data-note='N12'>12</sup>"
+    ],
+    [
+     "One of our PRs <a data-link='L46'>went through more than fifty rounds</a> of review and fixes overnight.",
+     "我们的一个 PR 就曾<a data-link='L46'>在一夜之间经历五十多轮</a>审查和修复。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Keep in mind:</b> Code Review now focuses on what changed when it reviews a PR again.",
+     "<b>请记住：</b>Code Review 现在再审一个 PR 时，只关注改了什么。"
+    ],
+    [
+     "If you set up your own reviewer, you want it to do the same and limit the number of rounds.",
+     "如果你自己搭了审查器，也希望它这么做，并限制审查轮数。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Decide what you review",
+   "zh": "决定哪些由人来审"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "How much we still review ourselves depends on the risk.",
+     "我们自己还要审多少，取决于风险。"
+    ],
+    [
+     "On our team it looks like this for trusted authors:",
+     "在我们团队里，对可信的作者是这样："
+    ]
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    [
+     "Change",
+     "改动"
+    ],
+    [
+     "People who review it",
+     "谁来审"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "Smaller changes, like docs or copy",
+      "较小的改动，比如文档或文案"
+     ],
+     [
+      "None, once the automated review and security checks are green",
+      "零人——只要自动审查和安全检查都绿了"
+     ]
+    ],
+    [
+     [
+      "Ordinary product changes",
+      "普通的产品改动"
+     ],
+     [
+      "One, and that can be whoever prompted it",
+      "一人，可以是发起这次改动的人"
+     ]
+    ],
+    [
+     [
+      "The riskiest ones",
+      "风险最高的改动"
+     ],
+     [
+      "Two",
+      "两人"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "You don't want the author to pick which one it is, because then a risky change could skip that review.",
+     "你不希望由作者自己来决定算哪一档，因为那样一个有风险的改动就可能跳过审查。"
+    ],
+    [
+     "So list your risky paths in CODEOWNERS as well.",
+     "所以把你认为有风险的路径也写进 CODEOWNERS。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Try it:</b> You can go through your last ten merged PRs and see which of these three they'd be.",
+     "<b>试试看：</b>你可以翻一下最近合并的十个 PR，看看它们分别会落在哪一档。"
+    ],
+    [
+     "The files in the riskiest ones are a good start for that list.",
+     "其中最危险的那些 PR 里出现的文件，就是这份列表的一个好起点。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "It helps to think of a PR as three separate jobs.",
+     "把 PR 想成三件独立的工作，会很有帮助。"
+    ],
+    [
+     "Claude can help you with all three, but ideally you don't want the agent that wrote the code to review or approve its own work.<sup class='tn' data-note='N13'>13</sup>",
+     "三件事 Claude 都能帮上忙，但理想情况下，你不希望写代码的那个智能体去审查或批准自己的工作。<sup class='tn' data-note='N13'>13</sup>"
+    ],
+    [
+     "So you want to split it up like this:",
+     "所以要这样拆开："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "<b>A fresh agent finds the problems</b>, since it didn't write the code.",
+      "<b>一个全新的智能体来发现问题</b>，因为代码不是它写的。"
+     ]
+    ],
+    [
+     [
+      "<b>The agent working on the PR fixes them</b>, since it has the context.",
+      "<b>正在处理这个 PR 的智能体来修</b>，因为它有上下文。"
+     ]
+    ],
+    [
+     [
+      "<b>Your rules decide if the PR can merge</b>, since you wrote those before that PR existed.",
+      "<b>你的规则来决定这个 PR 能不能合并</b>，因为那些规则是在这个 PR 存在之前就写好的。"
+     ]
+    ]
+   ],
+   "ol": true
+  },
+  {
+   "t": "h3",
+   "en": "Handle what comes back after the PR opens",
+   "zh": "处理 PR 开出来之后回来的事"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Even with all of this set up, there's still that part after the PR opens.",
+     "即便这些全都配好了，PR 开出来之后仍然有那一段。"
+    ],
+    [
+     "A check fails or a review comes in, and someone has to go back to it.",
+     "一个检查失败了，或者来了一条审查意见，总得有人回去处理。"
+    ],
+    [
+     "So if you're working on your own machine, you can just run <code>/ship</code> when you're done with a change.",
+     "所以如果你是在自己的机器上干活，改完一个变更后直接跑 <code>/ship</code> 就行。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Claude then opens the PR, reviews it with <code>/code-review</code>, and works on whatever comes back, like a failing check, a merge conflict or a comment from your team.",
+     "然后 Claude 会开 PR，用 <code>/code-review</code> 审它，并处理回来的任何东西：失败的检查、合并冲突，或你团队的评论。"
+    ],
+    [
+     "It does that in your own session though, so your laptop has to stay awake and you have to stay on that branch.",
+     "不过它是在你自己的会话里做的，所以你的笔记本得一直醒着，你也得待在那个分支上。"
+    ],
+    [
+     "And what can actually merge is still up to your branch rules, so that part doesn't change.",
+     "而真正能合并什么仍然由你的分支规则决定，所以这部分没有变。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "If you want this for your whole team, an admin can also turn it on for a GitHub repo with <a data-link='L52'>Claude Ship</a>, which covers those same three jobs.",
+     "如果你想为整个团队用上这套，管理员也可以用 <a data-link='L52'>Claude Ship</a> 在一个 GitHub 仓库上打开它，它同样覆盖那三件工作。"
+    ],
+    [
+     "Code Review finds the problems, PR Steward (beta) works on them (it's designed not to approve or merge), and Claude Approvals (beta) can approve based on a policy file in your repo.",
+     "Code Review 负责发现问题，PR Steward（beta）负责处理它们（它被设计成不批准也不合并），而 Claude Approvals（beta）可以根据你仓库里的一份策略文件来批准。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Keep in mind:</b> This is for Team and Enterprise, and PR Steward and Approvals are in beta.",
+     "<b>请记住：</b>这是给 Team 和 Enterprise 的，PR Steward 和 Approvals 还在 beta。"
+    ],
+    [
+     "Ship is billed on tokens, so set a spend limit first.",
+     "Ship 按 token 计费，所以先设一个消费上限。"
+    ],
+    [
+     "Start Approvals in observe mode, so you can see what it would do before you let it approve anything, and put that policy file in CODEOWNERS too.",
+     "把 Approvals 先开在观察模式（observe mode），这样在让它批准任何东西之前，你能看到它会怎么做；同时把那份策略文件也放进 CODEOWNERS。"
+    ],
+    [
+     "Make sure a rule in that policy names Code Review, because otherwise your automatic reviews stop.",
+     "务必让策略里有一条规则点名 Code Review，否则你的自动审查会停掉。"
+    ],
+    [
+     "If your policy uses Claude's review, that review still gets billed in observe mode.",
+     "如果你的策略用的是 Claude 的审查，那么在观察模式下这份审查仍然会计费。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>What to change</b>",
+     "<b>要改什么</b>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "You can start with a reviewer on just one repo.",
+      "你可以先只在一个仓库上启用审查。"
+     ],
+     [
+      "The GitHub Action is an easy way to do that, so run <code>/install-github-app</code> and pick the review workflow.",
+      "GitHub Action 是个简单的做法：运行 <code>/install-github-app</code>，选审查工作流。"
+     ],
+     [
+      "This saves your token as a repository secret, so it's as exposed as your other CI secrets.",
+      "它会把你的 token 存成仓库 secret，所以它的暴露程度和你其他 CI secret 一样。"
+     ],
+     [
+      "If you're on Team or Enterprise, an Owner can turn on Code Review instead, which bills to usage credits, so you want to set a spend limit.",
+      "如果你在 Team 或 Enterprise 上，Owner 可以改开 Code Review，它按用量额度计费，所以你要设一个消费上限。"
+     ]
+    ],
+    [
+     [
+      "Then merge your <code>REVIEW.md</code> and add it to CODEOWNERS.",
+      "然后合并你的 <code>REVIEW.md</code>，并把它加进 CODEOWNERS。"
+     ],
+     [
+      "A review from Claude doesn't block a merge by itself, so you also want to require that every conversation is resolved.",
+      "Claude 的审查本身并不能拦住合并，所以你还应该要求所有对话都已解决。"
+     ]
+    ],
+    [
+     [
+      "For a bigger change, you can also get a review before the PR even opens.",
+      "对于大一点的改动，你还可以在 PR 开出来之前就先拿到一轮审查。"
+     ],
+     [
+      "This does use more of your plan, so it's not really worth it for small ones.",
+      "这确实会多消耗你的套餐额度，所以对很小的改动不太值。"
+     ],
+     [
+      "You can add this to your <code>prompt.txt</code>:",
+      "你可以把这段加进你的 <code>prompt.txt</code>："
+     ]
+    ]
+   ],
+   "ol": true
+  },
+  {
+   "t": "code",
+   "label_zh": "提示词：开 PR 之前先让一个子智能体审一遍",
+   "note_zh": "一轮就够",
+   "text": "Before you open the PR, give one subagent the task and the diff, and have it report everything it finds using the REVIEW.md on our default branch. Then have one more check those findings against the code.\nFix the ones that hold up, and list the rest in the PR with the reason. One round is enough."
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Some bugs will still get through, so every few weeks you can have Claude turn those into rules.",
+      "总还是会漏掉一些 bug，所以每隔几周，你可以让 Claude 把它们变成规则。"
+     ],
+     [
+      "You do have to run this one on your own machine, because <code>gh pr</code> doesn't work in the cloud:",
+      "这一条确实得在你自己的机器上跑，因为 <code>gh pr</code> 在云端用不了："
+     ]
+    ]
+   ],
+   "ol": true
+  },
+  {
+   "t": "code",
+   "label_zh": "提示词：把重复出现的 bug 变成规则",
+   "note_zh": "翻最近 50 个已合并的 PR",
+   "text": "I want to stop the same bugs from getting through twice. Use gh to go through the review comments and reverts on our last 50 merged PRs, and find the problems that came up in at least two of them.\nFor each one that CI or REVIEW.md doesn't cover yet, propose a test or a lint rule, or one line for REVIEW.md if those can't catch it. Link the PRs, and just give me the list for now."
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Good to know</b>",
+     "<b>顺带一提</b>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Of these reviewers, Code Review and <code>/code-review</code> read <code>REVIEW.md</code> by themselves (the merged version, so a PR can't change its own rules).",
+      "这些审查器里，Code Review 和 <code>/code-review</code> 会自己去读 <code>REVIEW.md</code>（读的是已合并的版本，所以一个 PR 改不了自己的规则）。"
+     ],
+     [
+      "The Action doesn't.",
+      "GitHub Action 不会读。"
+     ],
+     [
+      "In Code Review, lines that make it less strict, like capping nits, only count when your default branch is protected (a ruleset only counts if it restricts updates, or requires an approval that new commits dismiss or that comes after the last push).",
+      "在 Code Review 里，能让它放宽要求的句子（比如给 nit 设上限）只有在默认分支受保护时才生效。ruleset 要限制更新，或者要求一种会被新提交作废、或在最后一次推送之后才给出的批准，才算数。"
+     ]
+    ],
+    [
+     [
+      "Claude can also resolve conversations as you, so it's worth reading the ones that got closed without a fix.",
+      "Claude 还能以你的身份把对话标为已解决，所以那些没有修就被关掉的对话，值得你读一读。"
+     ]
+    ],
+    [
+     [
+      "If you don't see <code>/ship</code>, update Claude Code first.",
+      "如果你看不到 <code>/ship</code>，先更新 Claude Code。"
+     ],
+     [
+      "It counts as regular Claude Code usage, and it doesn't include Approvals.",
+      "它算作普通的 Claude Code 用量，而且不包含 Approvals。"
+     ],
+     [
+      "If the PR is already open, <code>/steward</code> does just the watching part. <code>/ship</code> also commits your pending changes (not in a public repo) and runs your tests as you, so check <code>git status</code> first and only use it where you trust everyone who can merge.",
+      "如果 PR 已经开着了，<code>/steward</code> 只做盯 PR 的那部分。<code>/ship</code> 还会提交你未提交的改动（公开仓库里不会），并以你的身份跑测试，所以先看 <code>git status</code>，并且只在你信任所有能够合并的人的地方用它。"
+     ]
+    ]
+   ]
+  }
+ ]
+}

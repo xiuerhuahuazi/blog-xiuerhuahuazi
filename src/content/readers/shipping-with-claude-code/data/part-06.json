@@ -1,0 +1,72 @@
+{
+  "id": "week",
+  "num": "05",
+  "level": 2,
+  "head_en": "THINGS TO TRY THIS WEEK",
+  "head_zh": "这一周可以试的三件事",
+  "gist_zh": "收尾给的是三条能在一周内做完的动作：今天跑一次 /code-review；下一个 PR 用 /ship 并在旁边守着；本周五之前把最常重复的那条规则写成文件。作者最后留了个问题：哪条规则最有用，哪些活你选择继续自己做。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "I'd like to make it clear that for the Claude Code team, the person who called the agent is responsible for a change.",
+          "我想把话说清楚：在 Claude Code 团队，叫了 智能体 的那个人，要为这次改动负责。"
+        ],
+        [
+          "It's as if they typed it themselves.",
+          "就像这段代码是他自己敲的一样。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Your team should still be responsible for the PR scope, design, evidence, and rules for when it can merge.",
+          "团队仍然要为 PR 的范围、设计、证据，以及「什么时候能合」的规则负责。"
+        ],
+        [
+          "With these principles in mind, here is where you can get started:",
+          "把这些原则放在心里，可以从这几件事开始："
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "1. <b>Today:</b> Run <code>/code-review</code> on your current branch. Make a note of what it got wrong and what it missed.",
+          "1. <b>今天：</b> 在当前分支上跑一遍 <code>/code-review</code>。记下它判错了什么、又漏了什么。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "2. <b>Next PR:</b> In a repository where you trust everyone who can merge, try <code>/ship</code>, and stick around. Try <code>/steward</code> on an existing PR, in a different terminal and git checkout.",
+          "2. <b>下一个 PR：</b> 在一个你信任所有能合并的人的仓库里，试试 <code>/ship</code>，并且人就在旁边守着。再找一个已有的 PR，在另一个终端、另一份检出里试 <code>/steward</code>。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "3. <b>By Friday:</b> Create a small PR with the rule you repeated most, in your <code>CLAUDE.md</code>, <code>REVIEW.md</code>, or a skill. Do the commit yourself, since <code>/ship</code> will not commit rule files. Share the PR and the example observe-mode policy with your team.",
+          "3. <b>本周五之前：</b> 把重复得最多的那条规则，做成一个小 PR，写进 <code>CLAUDE.md</code>、<code>REVIEW.md</code> 或某个 skill。提交要你自己做，因为 <code>/ship</code> 不会提交规则文件。把这个 PR 和那份观察模式的示例策略分享给团队。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "If you do so, I would love to know which rule file was most impactful, and which tasks you chose to keep doing yourself.",
+          "如果你真这么做了，我很想知道：哪个规则文件最有用，哪些事你选择继续自己做。"
+        ]
+      ]
+    }
+  ]
+}

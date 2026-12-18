@@ -1,0 +1,77 @@
+{
+ "id": "prediction",
+ "num": "02",
+ "level": 2,
+ "head_en": "Memory can be a prediction about what the future will need",
+ "head_zh": "记忆可以是对未来需求的预测",
+ "gist_zh": "写下一个规则，就是在赌「这个模式还会再出现」。CL-Bench 的数据库题把这件事变成可测的：只有记忆目录能跨会话带走信息，模型得自己把「答错了什么、为什么错」沉淀成规则。老模型只走到一半，Opus 5 才把闭环走通。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    ["Memory is, occasionally, a prediction.", "记忆偶尔是一种预测。"],
+    ["By writing down a rule, an agent predicts that the pattern it’s describing will be relevant again.", "写下一个规则，就等于预测：它描述的这个模式还会再次派上用场。"],
+    ["For instance, writing down a verified fact is a prediction that an agent in a future session will want to rely on that fact without double-checking it.", "例如写下一条核实过的事实，就是在预测：未来某次会话里的智能体会想直接依赖这条事实，而不再复核一遍。"],
+    ["Over time, Claude has become much better at making these kinds of predictions.", "随着时间推移，Claude 在这类预测上已经明显变强。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["Consider a task from <a data-link='L12'>Continual Learning Bench (CL-Bench) 1.0</a>, a benchmark that measures an agent’s ability to use memory in order to tackle long-horizon tasks.", "看<a data-link='L12'>持续学习基准（CL-Bench）1.0</a>里的一道题。这个基准衡量智能体利用记忆去处理长时程任务的能力。"],
+    ["One particular task asks Claude to answer a series of questions by looking up information in a database.", "其中一道题要求 Claude 通过查数据库来回答一连串问题。"],
+    ["After Claude gives an answer, it’s told the correct solution and can write a memory to help answer future questions.", "Claude 给出答案后，会被告知正确答案，并且可以写一条记忆，帮自己回答后面的问题。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["Memory can support a learning loop here.", "记忆在这里能撑起一个学习闭环。"],
+    ["If Claude gets a question wrong, it can record the failure, come up with theories about what went wrong, test those theories, and turn what it finds into a rule about how to answer in the future.", "如果答错了，它可以记下这次失败，提出关于「哪里出了问题」的假说，验证这些假说，再把结论变成一条「以后该怎么答」的规则。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["We ran the CL-Bench 1.0 task using <a data-link='L13'>Claude Managed Agents</a>.<sup class='tn' data-note='N4'>4</sup>", "我们借助 <a data-link='L13'>Claude 托管智能体</a>跑了这道 CL-Bench 1.0 题。<sup class='tn' data-note='N4'>4</sup>"],
+    ["Claude started each question in a fresh session, with one exception: it could retrieve files from a <a data-link='L14'>memory directory</a> that persisted from one session to the next.", "Claude 每道题都从一个全新的会话开始，只有一个例外：它可以从<a data-link='L14'>记忆目录</a>里读文件——这个目录会跨会话保留下来。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["Different models achieved different levels of success at creating their own learning loops.", "不同模型在「建立自己的学习闭环」上走到了不同的程度。"],
+    ["Claude Sonnet 4.6 got as far as generating theories about why an answer was wrong.", "Claude Sonnet 4.6 只走到「提出关于答案为何错误的假说」这一步。"],
+    ["Its memory directory contained a scattering of files, each listing several untested guesses.", "它的记忆目录里散着若干文件，每个文件列着几条没被验证过的猜测。"]
+   ]
+  },
+  { "t": "fig", "fig": "fig3" },
+  {
+   "t": "p",
+   "s": [
+    ["CL-Bench database task, comparing memory with a stateless baseline across models.", "CL-Bench 数据库题：各模型在有记忆与无状态基线下的对比。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["Claude Opus 4.7 consolidated its notes into a single reference document and began marking which facts it had checked and which were still unconfirmed.", "Claude Opus 4.7 把笔记汇总成一份参考文档，并开始标注哪些事实它核查过、哪些还没确认。"],
+    ["Claude Sonnet 5 marked each answer as confirmed after the grader had checked it, and wrote a correction when it had answered wrong.", "Claude Sonnet 5 会在评分器核对之后把每个答案标为已确认；答错时，就写一条更正。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["Claude Opus 5 was the first of these models to close the loop.", "Claude Opus 5 是这批模型里第一个把闭环走通的。"],
+    ["Most of its entries included a rule (and also how it knew the rule was true), answers to earlier questions, and clear warnings about traps it had discovered along the way (Figure 3).", "它的多数条目都包含一条规则（以及它凭什么知道这条规则成立）、此前问题的答案，还有对途中发现的陷阱的明确警告（图 3）。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["Like Opus 5, Claude Opus 5.5 and Claude Sonnet 5.5 both closed the loop, using memory to capture validated rules about how to best answer future questions.", "和 Opus 5 一样，Claude Opus 5.5 与 Claude Sonnet 5.5 也都走通了闭环，用记忆沉淀出「以后怎样答最好」这类经过验证的规则。"],
+    ["With memory, both scored about the same as Opus 5, though their baseline performance without memory was slightly higher.", "有记忆时，两者的得分与 Opus 5 大致持平；不过它们在没有记忆时的基线成绩略高一些。"]
+   ]
+  }
+ ]
+}

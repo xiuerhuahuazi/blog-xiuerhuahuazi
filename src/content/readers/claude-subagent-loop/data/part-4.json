@@ -1,0 +1,335 @@
+{
+ "id": "fold",
+ "num": "03",
+ "level": 2,
+ "head_en": "How to fold subagents into the main agent loop",
+ "head_zh": "怎样把子智能体折叠进主循环",
+ "gist_zh": "说明：原文交替使用 main agent loop 与 single agent loop，指的都是同一个东西，中文统一叫「主循环」或「单循环」，别当成两种架构。单循环长这样：一个模型、一个上下文窗口、一个开放式的工具循环（步骤不写死）；预算和审批闸门设在 harness 里，计划由模型自己写、自己改。落地路径是三步——先建评测，再合并同类，再逐个折叠，每次只动一处，用评测看哪个任务翻转了。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Many teams already have an orchestrator and a set of specialist agents in production. The following is the single loop design we'd suggest working toward:",
+     "很多团队的生产环境里已经有了一套编排器加一组专家智能体。下面是建议你逐步靠拢的单循环设计："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "One model and one context window running an open-ended tool loop, with limits (turn and cost budgets, write gates) set in the harness.",
+      "一个模型、一个上下文窗口，跑一个开放式的工具循环（步骤不写死，跑几步由模型自己决定）；轮次预算、成本预算、写入闸门这些限制，都设在 harness 里。"
+     ]
+    ],
+    [
+     [
+      "Each turn, the model emits a batch of tool calls. The harness runs them in parallel and returns raw results to the same model, which decides the next step: another batch, a question to the user, or an answer.",
+      "每一轮，模型发出一批工具调用。harness 并行执行它们，把原始结果交回给<b>同一个</b>模型，由它决定下一步：再来一批调用、向用户提问，还是给出答案。"
+     ]
+    ],
+    [
+     [
+      "The loop stops when the model answers or hits a <a data-link='L8'>budget</a>. A goal or verifier check can optionally run after the answer.",
+      "模型给出答案、或者用尽<a data-link='L8'>预算</a>时，循环就停。答案之后还可以（可选地）再跑一次目标检查或验证器检查。"
+     ]
+    ],
+    [
+     [
+      "The model writes its plan in context on the first turn and revises it as results arrive. This is the main change from the orchestrator and specialist agents setup: the model that writes the plan is also the one carrying it out, so it can change the plan mid-turn.",
+      "模型在第一轮就把计划写在上下文里，之后随着结果返回不断修订。这是相对「编排器 + 专家智能体」结构最主要的变化：写计划的模型就是执行计划的模型，所以它能在执行途中改计划。"
+     ]
+    ],
+    [
+     [
+      "Context still gets loaded, and is managed by the agent itself:",
+      "上下文仍然要加载，只是改由智能体自己来管："
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "depth": 1,
+   "items": [
+    [
+     [
+      "A code step that rewrites the plan from a catalog of rules is no longer needed, since the model decides each step.",
+      "不再需要「用代码照一张规则目录重写计划」这一步，因为每一步都由模型自己决定。"
+     ]
+    ],
+    [
+     [
+      "Ordering and domain procedure move into <b>skills.</b>",
+      "顺序和领域流程搬进<b>技能（skills）</b>。"
+     ]
+    ],
+    [
+     [
+      "Hard limits (validation, approval gates) and anything else that comes up mid-conversation (e.g. memory lookup) move into the <b>tools.</b>",
+      "硬性约束（校验、审批闸门），以及对话中途中冒出来的其他需求（比如查记忆），搬进<b>工具</b>。"
+     ]
+    ],
+    [
+     [
+      "Code can still be used to load anything cheap and almost always relevant (e.g. an entity resolution step), and to handle any mechanical parts (payload construction, stream parsing, resuming a clarification) inside tools the loop calls.",
+      "代码仍然有用：凡是「加载成本很低、而且几乎总是相关」的东西（比如「实体消歧」这一步：把「张三」「张先生」「老张」认成同一个人），可以用代码加载；循环所调用的工具内部，那些机械性的活儿（拼装请求体、解析流、恢复一次澄清对话）也可以交给代码。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This single loop design also helps with the end state many teams are working toward (an agent that understands a user's high-level goals and acts on their behalf), since it keeps everything the agent has learned in one context.",
+     "这个单循环设计也有助于抵达很多团队正在追求的终局——一个能理解用户高层目标、并代表用户行动的智能体——因为它把智能体学到的一切都留在了同一个上下文里。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The suggestions below are how a team could get from a multi-agent system to a single agent loop in stages, and how several teams can keep contributing to that agent along the way.",
+     "下面的建议讲的是：一个团队怎样分阶段从多智能体系统走到单循环，以及在这个过程中，多个团队怎么继续给同一个智能体做贡献。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Task-completion evals",
+   "zh": "任务完成度评测"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The first step is to create an eval set that can help you determine whether you should fold a subagent into the main agent loop.",
+     "第一步是建一套评测集，用来判断某个子智能体到底该不该折叠进主循环。"
+    ],
+    [
+     "The eval structure we've seen work is one shared end-to-end set owned by a central team with smaller eval sets shipped with each skill by the team that owns it.",
+     "我们见过行之有效的评测结构是：一套由中央团队负责的共享端到端评测集，加上每个技能各自附带的小评测集——由拥有该技能的团队交付。"
+    ],
+    [
+     "Even a set of 10 golden examples is enough to start.",
+     "哪怕只有 10 条黄金样例（golden examples），也足够起步。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Grading the agent's final message against a rubric is a good starting point for tracking answer quality.",
+     "用一个评分量表（rubric）给智能体最后的回复打分，是跟踪答案质量的好起点。"
+    ],
+    [
+     "While you still have an orchestrator, you should also track routing accuracy (did it pick the right subagent?).",
+     "只要你还留着编排器，就该同时跟踪路由准确率——它有没有挑对子智能体？"
+    ],
+    [
+     "Once a subagent is folded in, check instead whether the agent loaded the right skill or called the right tool.",
+     "某个子智能体折叠进来之后，就改为检查：智能体有没有加载正确的技能、或者调用正确的工具。"
+    ],
+    [
+     "Working toward task-completion evals over time is helpful as this matters most when comparing architectures.",
+     "逐步转向「任务完成度」评测是有价值的，因为在比较不同架构时，这个指标最要紧。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This can be complex in environments where internal systems are difficult to replay and user engagement is difficult to simulate.",
+     "在内部系统难以重放、用户互动难以模拟的环境里，这件事会很复杂。"
+    ],
+    [
+     "One approach that has worked for us internally is to record timestamps on important events, so they can be replayed later to run as targeted evals.",
+     "我们内部有效的一个做法是：给重要事件记上时间戳，之后就能按这些时间点重放，当作有针对性的评测来跑。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Reducing subagents over time",
+   "zh": "逐步减少子智能体"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Evolving toward a single agent loop involves folding the subagents into tools and skills.",
+     "向单循环演进，就是把子智能体折叠成工具和技能。"
+    ],
+    [
+     "This can be done by merging domain subagents, calling them as tools, or replacing them with skills and tools.",
+     "具体有三条路：合并领域子智能体、把它们当工具来调用、或者用技能和工具把它们替掉。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig3"
+  },
+  {
+   "t": "h3",
+   "en": "Combining domain agents",
+   "zh": "合并领域智能体"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Build a small end-to-end eval before the first merge.",
+     "第一次合并之前，先建一套小的端到端评测。"
+    ],
+    [
+     "Then <b>fold in by shared context starting with subagents that have the most use.</b>",
+     "然后<b>按共享上下文来折叠，从使用量最大的子智能体开始。</b>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<a data-link='L9'>Merge specialists</a> that chain on each other's output, touch the same data, or are often called together.",
+     "<a data-link='L9'>把这样的专家子智能体合并起来</a>：它们一个接一个地串着用对方的输出、读写同一批数据，或者经常被一起调用。"
+    ],
+    [
+     "For example, if a significant share of production traffic is one specialist followed by a second, that is a tightly coupled pair, which makes it a candidate to merge into one domain agent.",
+     "比如，如果生产流量里有相当一部分是「先一个专家、紧接着另一个专家」，那这就是一对紧耦合的组合，适合合并成一个领域智能体。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Subagents called as tools",
+   "zh": "把子智能体当工具调用"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "When one of the three conditions above applies and you keep a subagent, it can be effective to have the main agent call subagents as tools so it can continue holding the conversation with the user.",
+     "如果上面那三个条件之一成立、你决定保留某个子智能体，那么让主智能体把子智能体当工具来调用会很有效——这样主智能体可以继续握着和用户的对话。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "We'd only recommend a full handoff, where the subagent takes over the conversation, when it needs to talk to the user directly.",
+     "我们只建议在子智能体需要直接和用户对话时，才做完全交接——由子智能体接管对话。"
+    ],
+    [
+     "Everything else can be a skill plus tools in the main loop.",
+     "其余所有情况，都可以是主循环里的「一个技能 + 几个工具」。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This will allow you to define a shared response schema for subagents, verify the conclusion against real data with the main agent, and trim the input to any final synthesis step.",
+     "这样做让你可以：为子智能体定义统一的返回结构；由主智能体拿真实数据去核对结论；并收窄送进最后综合步骤的输入。"
+    ],
+    [
+     "This is a good first step, as you don't need to <b>rewrite</b> the subagents.",
+     "这是个不错的起步动作，因为你不需要<b>重写</b>子智能体。"
+    ],
+    [
+     "It also gives you a <b>baseline</b> on the task-completion eval before deciding to fold any subagents into the main agent.",
+     "它还会给你一个任务完成度评测上的<b>基线</b>，供你之后决定要不要把子智能体折叠进主智能体。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "However, some failure modes will remain:",
+     "不过，有些失败模式仍然会存在："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Each specialist has its own prompt, context, owner team, and evals",
+      "每个专家仍然有自己的提示词、上下文、归属团队和评测；"
+     ]
+    ],
+    [
+     [
+      "Each call still hands back a lossy summary",
+      "每次调用仍然只递回一份有损的摘要；"
+     ]
+    ],
+    [
+     [
+      "Every call is a nested model loop that adds latency",
+      "每次调用都是一个嵌套的模型循环，都会增加延迟。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Folding subagents into the main agent via skills and tools",
+   "zh": "用技能与工具把子智能体折叠进主智能体"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Fold subagents into the main agent one at a time by turning each one's prompts into skills and API calls into MCP tools.",
+     "一次只折叠一个子智能体：把它的提示词变成技能，把它的 API 调用变成 MCP 工具。"
+    ],
+    [
+     "Compare eval performance with and without the subagent.",
+     "然后比较「有它」和「没它」两种情况下的评测表现。"
+    ],
+    [
+     "Then decide which to keep.",
+     "再决定留哪个。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "When you compare, don't just examine the final score, take a look at which tasks flipped.",
+     "对比的时候别只看总分，要看有哪些任务的通过状态翻转了。"
+    ],
+    [
+     "When we tested this on a sample support agent, folding one subagent into another lowered latency, but also broke a process that had been passing.",
+     "我们在一个示例客服智能体上测这个时，把一个子智能体折叠进另一个，延迟确实降了，但也弄坏了一条原本能通过的流程。"
+    ],
+    [
+     "The main agent was holding the order lookup tool and answering on its own, without asking the shipping specialist for the delivery date.",
+     "原因是：主智能体自己手里就有订单查询工具，于是直接给了答案，没去问物流专家要送达日期。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Before each change, make sure your eval has a task for every chain of agents that runs together in production and for every rule the agent must not break, and run each task more than once, since a break like this one only showed up in one run out of two.",
+     "每次改动之前，要确认你的评测里：生产环境中会串起来跑的每一条智能体链路都有对应任务，每一条「绝对不能破」的规则也都有对应任务；而且每个任务都要跑不止一次——像上面那种崩法，两次里只出现了一次。"
+    ]
+   ]
+  }
+ ]
+}

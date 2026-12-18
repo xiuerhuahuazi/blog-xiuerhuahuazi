@@ -1,0 +1,61 @@
+{
+ "id": "context-engineering-vs-prompt-engineering",
+ "num": "01",
+ "level": 2,
+ "head_en": "Context engineering vs. prompt engineering",
+ "head_zh": "上下文工程 vs. 提示工程",
+ "gist_zh": "提示词是上下文的一部分。上下文工程管的是一轮推理时进入模型的全部 token：系统指令、工具、MCP、外部数据、消息历史都在内。随着智能体在循环里运行，信息量不断增加，所以需要每一轮都重新挑选、维护。它既是「艺术」也是「科学」——原文链接到 Karpathy 的定义。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "At Anthropic, we view context engineering as the natural progression of prompt engineering.",
+     "在 Anthropic，我们把上下文工程看作提示工程的自然演进。"
+    ],
+    [
+     "Prompt engineering refers to methods for writing and organizing LLM instructions for optimal outcomes (see <a data-link='L1'>our docs</a> for an overview and useful prompt engineering strategies).",
+     "提示工程指的是编写、组织给 LLM 的指令以获得最佳结果的方法（概览和实用的提示工程策略见<a data-link='L1'>我们的文档</a>）。"
+    ],
+    [
+     "<b>Context engineering</b> refers to the set of strategies for curating and maintaining the optimal set of tokens (information) during LLM inference, including all the other information that may land there outside of the prompts.",
+     "<b>上下文工程</b>指的是一套在 LLM 推理期间策展并维护最优 token（信息）集合的策略，其中也包括提示词之外可能进入上下文的其余所有信息。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In the early days of engineering with LLMs, prompting was the biggest component of AI engineering work, as the majority of use cases outside of everyday chat interactions required prompts optimized for one-shot classification or text generation tasks.",
+     "在用 LLM 做工程的早期，写提示词是 AI 工程工作中最大的一块，因为日常聊天交互之外的大多数用例，都需要针对一次性分类或文本生成任务优化的提示词。"
+    ],
+    [
+     "As the term implies, the primary focus of prompt engineering is how to write effective prompts, particularly system prompts.",
+     "顾名思义，提示工程的主要关注点是怎么写出有效的提示词，尤其是系统提示词。"
+    ],
+    [
+     "However, as we move towards engineering more capable agents that operate over multiple turns of inference and longer time horizons, we need strategies for managing the entire context state (system instructions, tools, <a data-link='L2'>Model Context Protocol</a> (MCP), external data, message history, etc).",
+     "然而，当我们开始构建能力更强、能在多轮推理和更长时间跨度上运行的智能体时，就需要一套管理整个上下文状态的策略（系统指令、工具、<a data-link='L2'>模型上下文协议</a>（MCP）、外部数据、消息历史等）。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "An agent running in a loop generates more and more data that <i>could</i> be relevant for the next turn of inference, and this information must be cyclically refined.",
+     "一个在循环里运行的智能体会产生越来越多的数据，其中一些<i>可能</i>与下一轮推理相关——这些信息必须循环往复地提炼。"
+    ],
+    [
+     "Context engineering is the <a data-link='L3'>art and science</a> of curating what will go into the limited context window from that constantly evolving universe of possible information.",
+     "上下文工程就是从那个不断演化的信息宇宙里，策展哪些内容进入有限的上下文窗口的<a data-link='L3'>艺术与科学</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig1"
+  }
+ ]
+}

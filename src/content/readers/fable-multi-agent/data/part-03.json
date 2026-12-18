@@ -1,0 +1,170 @@
+{
+ "id": "harness",
+ "num": "02",
+ "level": 2,
+ "head_en": "Harness",
+ "head_zh": "运行框架",
+ "gist_zh": "这一节讲「给了什么」：60 条命题、四个通用工具（shell 与编辑器、Lean、Git、Postgres）、一个主控加 999 个助手的层级，以及 19 次剩余时间提醒。除此之外，关于怎么组织，一个字都没给。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "We wanted to see whether a team of agents running on models like Fable 5.2 could produce this result without Prove2Me or a researcher directing the work, using a harness built from general-purpose tools.",
+     "我们想看看：一支跑着 Fable 5.2 这类模型的智能体团队，在不借助 Prove2Me、也没有研究员指挥的情况下，只用一套由通用工具搭起来的运行框架，能不能做出同样的结果。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Tools",
+   "zh": "工具"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "For this task, we gave the team of 1,000 agents 60 statements to prove, including the final theorem and 59 intermediate milestones.",
+     "这次任务里，我们给这支 1,000 个智能体的团队 60 条待证命题，其中包括最终定理和 59 个中间节点。"
+    ],
+    [
+     "For each statement, the agents had to write a proof in Lean, build and check it with Lean’s tools, and submit it to the shared main branch on Git, where a grader checked it.",
+     "对每条命题，智能体都要用 Lean 写出证明，用 Lean 的工具构建并检查，然后提交到 Git 上共用的主分支，由一道评分程序在那里检查。"
+    ],
+    [
+     "We gave each agent the following tools:",
+     "我们给每个智能体的工具如下："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "A shell and a file editor, in its own sandbox with no network access.",
+      "一个 shell 和一个文件编辑器，都在它自己的、无法上网的沙箱里。"
+     ]
+    ],
+    [
+     [
+      "Lean’s toolchain and <a data-link='L3'>Mathlib</a>, built into the sandbox image.",
+      "Lean 的工具链和 <a data-link='L3'>Mathlib</a>，已构建进沙箱镜像。"
+     ]
+    ],
+    [
+     [
+      "Its own Git branch, plus the ability to open merge requests into main.",
+      "它自己的 Git 分支，以及向主分支提交合并请求的能力。"
+     ]
+    ],
+    [
+     [
+      "A shared Postgres database, reached from the shell.",
+      "一个共享的 Postgres 数据库，从 shell 里访问。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Collaboration",
+   "zh": "协作"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Work on the proof can be split up, making it a good task for a multi-agent team.",
+     "这个证明的工作可以拆开，很适合交给多智能体团队。"
+    ],
+    [
+     "But agents also need to coordinate, both to build on one another’s work and to avoid duplicating it.",
+     "但智能体之间还得协调：既要能在彼此的工作上继续往前走，又要避免重复劳动。"
+    ],
+    [
+     "In our <a data-link='L1'>original formalization</a>, Claude’s early attempts failed because agents lost track of the project’s state and stopped collaborating effectively.",
+     "在我们<a data-link='L1'>最初那次形式化</a>里，Claude 早期的尝试就失败了，原因是智能体跟丢了项目的状态，协作也随之失效。"
+    ],
+    [
+     "Moving to the Prove2Me platform solved this problem.",
+     "换到 Prove2Me 平台上之后，这个问题解决了。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "For this run, each agent had a sandbox on its own lightweight virtual machine.",
+     "这次运行，每个智能体的沙箱都放在各自独立的轻量级虚拟机上。"
+    ],
+    [
+     "A single shared machine hit its limits at about 100 agents: more than half of our 100-agent runs had to be stopped or restarted because memory, disk, or CPU ran out.",
+     "如果只共用一台机器，大约到 100 个智能体就到极限了：我们那些 100 智能体的运行里，一多半都因为内存、磁盘或 CPU 耗尽而被迫停止或重启。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "With 1,000 separate sandboxes, the agents needed a way to share their work, so we gave them a SQL database (Figure 1).",
+     "有了 1,000 个彼此独立的沙箱，智能体需要一个共享工作成果的办法，于是我们给了它们一个 SQL 数据库（图 1）。"
+    ],
+    [
+     "We chose SQL because it offers general primitives for organizing information, its transactions handle concurrent writes from 1,000 agents, and Claude is already familiar with it.",
+     "选 SQL 的理由：它提供了一套组织信息的通用基本件（表、查询、事务这类）；它的事务机制能应付 1,000 个智能体的并发写入；而且 Claude 本来就熟悉 SQL。"
+    ],
+    [
+     "The agents used the database to claim tasks, share notes, and log finished work.",
+     "智能体用这个数据库认领任务、共享笔记、记录已完成的工作。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig1"
+  },
+  {
+   "t": "h3",
+   "en": "Prompting",
+   "zh": "提示词"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Our prompt gave Claude a list of 60 statements to prove, each with a one-line informal description, and described the available tools (listed above).",
+     "我们的提示词给 Claude 一份 60 条待证命题的清单，每条配一句非正式的描述，并说明了可用的工具（就是上面列的那些）。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The only structure we gave the team was a hierarchy, consisting of one lead and 999 helpers.",
+     "我们给这个团队的唯一结构，是一个层级：一个主控（lead）加 999 个助手（helper）。"
+    ],
+    [
+     "We told the lead to split the problem into parts and assign them to the helpers.",
+     "我们告诉主控：把问题拆成几部分，分派给助手。"
+    ],
+    [
+     "We told the helpers to expect work from the lead and to check with the lead if a task was unclear.",
+     "我们告诉助手：工作会从主控那里来；任务不清楚就去找主控确认。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "During the run, the harness sent the lead 19 automatic reminders of how much time remained, each encouraging the lead to keep going.",
+     "运行期间，运行框架给主控自动发了 19 次剩余时间提醒，每次都鼓励它继续推进。"
+    ]
+   ]
+  }
+ ]
+}

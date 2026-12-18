@@ -1,0 +1,68 @@
+{
+  "figures": [
+    {
+      "id": "fig1",
+      "alt_en": "The map vs. the territory",
+      "title_zh": "地图 vs 实地（题眼图）",
+      "caption_zh": "左格是一张干净的方格地图：一条虚线从起点直达终点，中间标着一枚三角形。右格是同一段路在真实地形里的样子——路是弯的，有山丘、有雾、有问号，三角形被推着绕行。两张图中间那条橙色虚线，就是作者说的 unknowns。",
+      "how_to_read": [
+        "先看左图的虚线：它是一条「从起点到终点的直线」，代表你写在提示词里的计划——干净、可达、没有意外。",
+        "再看右图的实线：起点和终点一模一样，但路线被地形逼着拐了三次，还绕过了那个三角形。图上的问号（?）和雾团，就是你到实地才会发现的约束。",
+        "中间标着 your unknowns 的双向箭头，说明差距不是单向的：地图没画实地，实地也不完全服从地图。"
+      ],
+      "takeaway_zh": "计划是一份表征，不是现场；差距本身就是你要主动去找的东西。"
+    },
+    {
+      "id": "fig2",
+      "alt_en": "Four quadrants of unknowns",
+      "title_zh": "未知的四格：你在哪一格卡住",
+      "caption_zh": "四张卡片对应正文的四类未知。左上「Known knowns」画着一张写满字的纸，右边写着 what you tell the agent you want；右上「Known unknowns」是一个虚线方框里的问号，代表你知道该问但还没答案；左下「Unknown knowns」是一只眼睛，副标题 I'll know it when I see it；右下「Unknown unknowns」整格是黑的，只有几道雾线和「The pothole you didn't know the road could have」。",
+      "how_to_read": [
+        "第一格看那叠纸：它对应「写在提示词里的东西」，也就是你把地图交给 Claude 的那部分。",
+        "第二格看虚线框：框是空的、问号在里面——你知道自己不知道，所以还问得出来。",
+        "第三格看那只眼睛和副标题 I'll know it when I see it：这类标准无法提前写清，只能靠原型让你「看到」。",
+        "第四格是唯一一格格子全黑的：黑底代表你连问题都提不出来，配文里的 pothole 是「你根本不知道路上可能有坑」。"
+      ],
+      "takeaway_zh": "越往右下，越贵；越早知道自己在哪一格，越省事。"
+    },
+    {
+      "id": "fig3",
+      "alt_en": "Before and after finding your unknowns",
+      "title_zh": "找未知：水面上长出来的那一截",
+      "caption_zh": "两个形状相同的六边形，像一座浮在水上的岛。虚线是水面，水面以下是米色实心、点缀着问号——那部分代表你尚未察觉的未知。左边标 before：水面之上几乎是平的。右边标 after：同样大小的岛，水面之上长出了山峰，橙色箭头写着 finding your unknowns。",
+      "how_to_read": [
+        "先看那条横贯全图的灰色虚线：它是「你当前意识到的边界」，线下是你还没想明白的部分。",
+        "左下 before 的岛顶几乎贴着虚线：说明你意识到的东西很少，绝大部分沉在水下，四枚问号都在水面以下。",
+        "右下 after 的岛顶高出虚线一大截，水面之上还画了几条横线，像被梳理过的层级；水面以下的问号只剩一枚。",
+        "中间的橙色箭头 finding your unknowns 指出方向：不是把岛变大，而是把水下的东西捞到水面上。"
+      ],
+      "takeaway_zh": "找未知不是增加知识量，而是把「不知道自己不知道」搬到「知道自己不知道」。"
+    },
+    {
+      "id": "fig4",
+      "alt_en": "Timeline of the three phases",
+      "title_zh": "三个阶段，八个动作（全文路线图）",
+      "caption_zh": "一根竖线串起三个阶段：Before implementation 下列 blind spot pass、brainstorms & prototypes、interviews、references、implementation plan 五项；During implementation 只列 implementation notes，并注明 log deviations, keep going；After implementation 列 pitches & explainers、quizzes，注明 merge only when you pass。右侧一条橙色虚线从最后一段绕回最上面，底部写着 what you learn becomes the map for next time。",
+      "how_to_read": [
+        "按竖线上的三个圆点从上往下读：Before / During / After，这就是全文的三段结构。",
+        "第一阶段塞了五项，是最厚的一段——因为那时改起来最便宜；注意它最后一项是 implementation plan，也就是「开工前的最后一道闸」。",
+        "第二阶段的卡片只有一项，副标题 log deviations, keep going：撞到边界情况就选保守做法、记一笔、继续。",
+        "右侧那条从下往上绕回开头的橙色虚线，对应底部那句 what you learn becomes the map for next time：这一轮学到的东西，就是下一轮的地图。"
+      ],
+      "takeaway_zh": "这套方法不是一次性流程，而是一个闭环：学到的会变成下一轮的地图。"
+    },
+    {
+      "id": "fig5",
+      "alt_en": "Pitches and explainers: three inputs, one doc",
+      "title_zh": "提案：三份材料压成一份文档",
+      "caption_zh": "图上方标着 PITCHES & EXPLAINERS。左侧三个方框分别是 prototype、spec、notes，三条橙色弧线汇入中间那个标着 one doc 的方框；方框里有一个播放按钮和 lead with the demo 一行字，下面两条灰线代表正文。右边一个箭头指向两个人形，各打一个绿色对勾，下面写 buy-in。底部一行小字：reviewers start with the same unknowns you did — answer them up front。",
+      "how_to_read": [
+        "左侧三格是原材料：prototype（你做的样子货）、spec（规格）、notes（实施笔记，也就是 Deviation 记录）。",
+        "中间那格的关键不是「一份文档」，而是框里那行 lead with the demo：演示放最前，文字在后（两条灰线）。",
+        "右侧两个人形加绿勾就是 buy-in：评审者先看懂，才可能点头；箭头只有一根，说明顺序不能反。",
+        "最底下那行小字是这张图的论点：评审者带着和你当初一样的未知进来，所以你要在开头就把这些未知答掉。"
+      ],
+      "takeaway_zh": "把三份材料压成一份、以演示开场，评审者的未知就被你提前答完了。"
+    }
+  ]
+}

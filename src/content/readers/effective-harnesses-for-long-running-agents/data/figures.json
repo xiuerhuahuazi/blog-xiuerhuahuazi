@@ -1,0 +1,18 @@
+{
+  "figures": [
+    {
+      "id": "fig1",
+      "alt_en": "Screenshots taken by Claude through the Puppeteer MCP server as it tested the claude.ai clone.",
+      "title_zh": "Claude 用 Puppeteer MCP 自测 claude.ai 克隆的截图",
+      "caption_zh": "Claude 通过 Puppeteer MCP 服务器测试 claude.ai 克隆时截下的画面：从欢迎页、新建对话、输入提示词，到看到 Fibonacci 代码的回复。原图是 5 帧、每帧 3 秒的循环 GIF。",
+      "how_to_read": [
+        "第 1 帧是欢迎页：左侧是 New Chat 与 Search conversations 的会话列表，右侧大标题 Welcome to Claude，下面是 Write Code、Create Content、Get Ideas、Analyze & Plan 四个示例卡片。",
+        "第 2–3 帧切到一个新对话：右上角模型下拉框写着 Claude 3.5 Sonnet；底部输入框里输入了「Write a simple Python function to calculate fibonacci numbers」。",
+        "第 4 帧出现回复：多个 PYTHON 代码块，能看到 fibonacci_recursive、fibonacci_iterative 等函数名；第 5 帧继续到 Notes 与带输入校验的版本，侧边栏的会话标题也变成 Fibonacci Number Calculation...",
+        "这 5 帧连起来就是一次「像用户一样点一遍」的端到端自测：不只读代码，而是真的打开页面、发消息、等回复。"
+      ],
+      "takeaway_zh": "端到端测试要像真实用户那样操作页面；把浏览器自动化工具交给 Claude，它就能自己发现并修复单看代码看不出来的 bug。",
+      "frame_note_zh": "原图为 5 帧、每帧 3 秒、共 15 秒的循环 GIF；本页默认显示第 1 帧静帧，点「动图」可播完整 GIF。"
+    }
+  ]
+}

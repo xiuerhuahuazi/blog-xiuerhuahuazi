@@ -1,0 +1,57 @@
+{
+  "id": "monorepo",
+  "num": "01",
+  "level": 2,
+  "head_en": "Growing our monorepo",
+  "head_zh": "让单体仓库长大",
+  "gist_zh": "本节要点（译者所加）：git 的假设是「每个人都有完整仓库、可以离线工作」，但 Anthropic 的仓库已经大到「拿一份完整副本」本身就不现实。他们用过所有现成的办法，只买到了时间。",
+  "blocks": [
+    { "t": "p", "s": [
+      ["Before we explore what we built, we should acknowledge how unusual our workload is.",
+       "在讲我们造了什么之前，得先承认：我们的工作负载很不寻常。"],
+      ["Unsurprisingly, Anthropic uses Claude to write software far more than almost any other company, so we’re often the first to see where tools built for human scale start to strain.",
+       "不出意外，Anthropic 用 Claude 写软件的程度远超几乎所有其他公司，所以「为人类规模设计的工具从哪里开始吃不消」，我们往往是最早撞上的那批人。"],
+      ["Source control is just one example of this.",
+       "版本控制只是其中一例。"],
+      ["While we don’t expect many organizations to have these problems in the very near term, we suspect it won’t be too long before others who use AI coding tools experience these same pressure points, which is why we wanted to share what we built and what we learned.",
+       "我们并不认为很多组织在短期内就会遇到这些问题，但我们猜，用不了多久，其他使用 AI 编程工具的团队也会经历同样的压力点——这正是我们想公开自己造了什么、学到了什么的原因。"]
+    ]},
+    { "t": "p", "s": [
+      ["Git is a decentralized system: every clone is a complete, self-contained repository that can compute diffs, read history and blame, and check out any revision while fully offline.",
+       "git 是去中心化系统：每个克隆都是一个完整、自包含的仓库，可以完全离线地计算差异、读取历史与 blame（逐行追溯），并检出任意版本。"],
+      ["For the vast majority of repositories, this is the right design, and it’s a large part of why git became the standard.",
+       "对绝大多数仓库来说，这是正确的设计，也是 git 成为标准的重要原因之一。"]
+    ]},
+    { "t": "p", "s": [
+      ["As our monorepo grows, it increasingly doesn’t fit that design space.",
+       "随着我们的单体仓库变大，它越来越落在 git 那套设计能覆盖的范围之外。"],
+      ["The history of our main branch alone is almost 100 GB, and a <i>compressed</i> working copy is over 25 GB.",
+       "光主分支的历史就接近 100 GB，而一个压缩过的工作副本也超过 25 GB。"],
+      ["We perform on the order of 25 million code checkouts per day for CI, before counting developer environments, agent sandboxes, and research jobs.",
+       "为了持续集成（CI），我们每天要执行约 2,500 万次代码检出，这还没算开发环境、智能体沙箱和研究任务。"],
+      ["Fetched naively, that would be over 600 PB of git traffic per day.",
+       "如果每次都按最朴素的方式拉取，每天会产生超过 600 PB 的 git 流量。"]
+    ]},
+    { "t": "p", "s": [
+      ["Git offers tools for working with a slice of a repository, such as shallow clones, sparse checkouts, and promisor remotes.",
+       "git 提供了一些只处理仓库一部分的工具，例如浅克隆（shallow clone）、稀疏检出（sparse checkout）和承诺式远程（promisor remote）。"],
+      ["Beyond these, there are standard workarounds for large monorepos, like internal git mirrors and repository snapshots (seeds) kept in blob storage.",
+       "除此之外，大仓库还有一些标准绕行方案：内部 git 镜像，以及存放在数据块（blob）存储里的仓库快照（seeds）。"],
+      ["We’ve used all of them—at our peak, we operated several hundred internal git mirrors to deal with the load.",
+       "这些我们全用过——高峰期我们运维着几百个内部 git 镜像来扛住负载。"],
+      ["This bought us time, but they became harder to operate as our merge rate increased.",
+       "这确实给我们争取了时间，但随着合并率上升，它们的运维越来越难。"],
+      ["Seeds fell further from the tip of main between refreshes, and it took more and more care to keep operations that depend on history, like diff and blame, working on partial clones.",
+       "两次刷新之间，seeds 离主干末端越来越远；要让依赖历史的操作（比如 diff 与 blame）在不完整克隆上继续工作，需要的照顾越来越多。"]
+    ]},
+    { "t": "fig", "fig": "fig2" },
+    { "t": "p", "s": [
+      ["Taking a step back, we noticed that, like most companies, we were using git as a centralized system with one authoritative copy<sup class='tn' data-note='N2'>2</sup>, but nearly all of our clients were agents and jobs that are online by definition.",
+       "退一步看，我们注意到：和大多数公司一样，我们把 git 当成中心化系统在用，只维护一份权威副本<sup class='tn' data-note='N2'>2</sup>；但我们的客户端几乎全是智能体和作业，而它们按定义就是永远在线的。"],
+      ["The properties that make git excellent for distributed, offline work were actively undermining our ability to scale as the repo grew.",
+       "那些让 git 极其擅长分布式、离线工作的特性，恰恰在仓库变大时侵蚀我们的扩展能力。"],
+      ["So we asked ourselves: if we designed source control with the fact that agents are always online in mind from the start, what would it look like?",
+       "于是我们问自己：如果从一开始就以「智能体永远在线」为前提来设计版本控制，它会是什么样子？"]
+    ]}
+  ]
+}

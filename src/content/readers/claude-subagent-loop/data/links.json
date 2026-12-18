@@ -1,0 +1,297 @@
+{
+ "links": [
+  {
+   "id": "L1",
+   "anchor_en": "migration kit",
+   "anchors_zh": [
+    "迁移工具包（开头提示框处）",
+    "迁移工具包（「加速这件事的工具」一节）"
+   ],
+   "url": "https://github.com/anthropics/single-agent-loop-kit",
+   "site": "github.com",
+   "title_en": "anthropics/single-agent-loop-kit",
+   "title_zh": "单智能体循环迁移工具包（官方仓库）",
+   "what_zh": "GitHub 上的官方起步仓库：把「路由或调度器加一群专家子智能体」的系统，改成一个循环、按需加载 skill 和工具的智能体。",
+   "why_zh": "本文开头提示框和文末「加速这件事的工具」两处都指向它。它把「怎么迁移」落成可执行步骤：先量化现状，再合并总是一起跑的 subagent，最后逐个折进主循环并用同一套 eval 比较前后。",
+   "tier": "必读",
+   "order": 6,
+   "access": "ok",
+   "access_note_zh": "可直接打开。README 注明这是参考实现，不维护、不接受贡献。",
+   "digest_zh": "仓库自带一个能跑的小例子：客服台，一个路由加六个 subagent。跟着 RUNBOOK 走，能在十分钟内看它审计这套系统、折进一个 subagent、打印改动前后的数字。它不预设单循环一定更好，每次改动都用同一套 eval 打分，只有数字证明替代方案不差，才删掉 subagent。基本流程三步：Measure（找到并补齐 eval，给现状打分）、Combine（合并总是一起跑的 subagent）、Fold（逐个把 subagent 拆成 skill 和工具，再比较）。落地用法是把仓库里的 skill 拷进自己仓库的 .claude/skills/，在 Claude Code 里说「Run the single-agent-loop skill」。",
+   "key_points_zh": [
+    "三步法：Measure（量化现状）→ Combine（合并常同跑的 subagent）→ Fold（逐个折成 skill 加工具并比较）",
+    "固定停下的节点：审计后、付费运行前、基线后、每次改动后；付费前会给 token 估算",
+    "没有 eval 也能开始：它陪你起草约十个任务，并让你确认每个任务「做对了」指什么",
+    "复用 Claude Code 命令：/claude-api 的 build-eval、hillclimb、prompt-audit、cost-optimize，以及 /skill-creator、/skill-doctor",
+    "README 说明：两份真实运行记录都只是一个人在一个模型上跑的；merge 与 upkeep 两步还没在真实模型上跑过"
+   ]
+  },
+  {
+   "id": "L2",
+   "anchor_en": "orchestrated by a coordinator",
+   "anchors_zh": [
+    "由一名协调者（coordinator）统一编排"
+   ],
+   "url": "https://claude.com/resources/articles/multi-agent-coordination-patterns",
+   "site": "claude.com",
+   "title_en": "Multi-agent coordination patterns: Five approaches and when to use them",
+   "title_zh": "多智能体协调模式：五种做法与适用场景",
+   "what_zh": "Anthropic 的方法文章，讲多智能体系统里五种协调模式各自怎么运转、适合什么任务、容易卡在哪里。",
+   "why_zh": "本文用「由协调者编排」一句定义 subagent。这篇把该定义的来龙去脉讲全：五种模式的名字和分工，也点出 orchestrator 会成为信息瓶颈——这正是本文主张合并的伏笔。",
+   "tier": "必读",
+   "order": 1,
+   "access": "ok",
+   "access_note_zh": "可直接打开。",
+   "digest_zh": "文章把多智能体协调分成五种模式。Generator-verifier 是生成者出稿、验证者按标准检查，不通过就打回重写。Orchestrator-subagent 是一个主智能体规划、分派、汇总，Claude Code 本身就用它。Agent teams 是协调者拉起多个长期存活的工人，各自从共享队列领任务，重复利用积累下来的上下文。Message bus 是智能体通过发布和订阅事件通信，由路由器分发。Shared state 是没有中心协调者，所有智能体直接读写同一个共享存储。作者建议从能用的最简单模式起步，看它卡在哪再换。每种模式都写了失败方式：验证标准不清会变成橡皮图章，编排者会成为信息瓶颈，agent teams 要求子任务真正独立，消息总线难追踪，共享状态容易出现重复劳动和相互触发的死循环。",
+   "key_points_zh": [
+    "五种模式：Generator-verifier、Orchestrator-subagent、Agent teams、Message bus、Shared state",
+    "选型看三个问题：子任务是否需要长期保留上下文、流程是否可预先写出、智能体是否需要看到彼此的发现",
+    "推荐起点是 orchestrator-subagent，它覆盖的问题最广、协调开销最低",
+    "拆分原则是「按上下文」而不是「按工作类型」；手递手越多，细节丢得越多",
+    "生产系统常混用模式，例如整体用 orchestrator-subagent、某个协作密集的子任务用 shared state"
+   ]
+  },
+  {
+   "id": "L3",
+   "anchor_en": "multi-agent research system",
+   "anchors_zh": [
+    "我们的多智能体研究系统"
+   ],
+   "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+   "site": "anthropic.com",
+   "title_en": "How we built our multi-agent research system",
+   "title_zh": "我们如何搭出多智能体研究系统",
+   "what_zh": "Anthropic 工程博客，复盘 Claude 的 Research 功能：一个主研究员带多个并行子智能体检索，最后交给引用智能体标注来源。",
+   "why_zh": "本文把它当作「subagent 仍有价值」的例子。读它能看到多智能体真正擅长的是开放式、可并行的检索任务，也能看到代价：token 消耗和协调复杂度。",
+   "tier": "必读",
+   "order": 5,
+   "access": "redirect",
+   "access_note_zh": "链接有效：原来的 /engineering/ 地址 302 到 anthropic.com/research/multi-agent-research-system，内容可正常打开。",
+   "digest_zh": "系统的骨架是 orchestrator-worker：主研究员先想策略，把计划写进 Memory 以防上下文被截断，再派多个子智能体并行搜索不同侧面。子智能体各自检索、边查边评估结果，然后把结论交回主研究员，由它决定是否继续派工。检索结束后 CitationAgent 负责定位引用位置。文章给出的关键数字：以 Opus 4 为主、Sonnet 4 为子的多智能体系统，在内部研究评测上比单智能体 Opus 4 高 90.2%；多智能体系统约用聊天 15 倍的 token。作者也强调这类架构适合重并行、信息量超过单个上下文窗口、要接很多复杂工具的任务，不适合所有智能体都得共享同一份上下文的领域。",
+   "key_points_zh": [
+    "orchestrator-worker：主研究员做计划、派子智能体并行搜索、再汇总",
+    "内部评测：多智能体（Opus 4 主加 Sonnet 4 子）比单智能体 Opus 4 高 90.2%",
+    "token 账：智能体约为聊天的 4 倍，多智能体约为聊天的 15 倍",
+    "提示词经验：把子任务描述清楚、按查询复杂度分配投入、先宽后窄、工具调用并行化",
+    "评测建议：先拿约 20 条小样本跑、用 LLM 当裁判按 rubric 打分、保留人工测试补盲区"
+   ]
+  },
+  {
+   "id": "L4",
+   "anchor_en": "our comparisons across several enterprise deployments",
+   "anchors_zh": [
+    "我们对多个企业部署所做的对比"
+   ],
+   "url": "https://claude.com/resources/articles/the-anatomy-of-effective-commerce-agents",
+   "site": "claude.com",
+   "title_en": "A guide to the anatomy of effective commerce agents",
+   "title_zh": "有效电商智能体的结构指南",
+   "what_zh": "Anthropic 给电商类智能体写的工程指南，分三部分：架构、延迟与成本、生产运行。架构部分的结论是一个主循环加 skills 加工具。",
+   "why_zh": "本文「带 skills 的单智能体常常胜过多智能体」这个判断的出处就在这篇。它给了对比结论，也解释了原因：电商对话前后高度耦合，子智能体交接会丢状态、加延迟。",
+   "tier": "必读",
+   "order": 4,
+   "access": "ok",
+   "access_note_zh": "可直接打开。原链接带 #:~:text= 片段参数，用于跳到「In our comparisons across several enterprise deployments…」那一句，正文内容不受影响。",
+   "digest_zh": "指南的主张很直接：一个模型跑在标准智能体循环里，用 skills 装长尾流程、用工具调你已有的系统；前面不要意图路由器，后面不要一堆领域子智能体。理由写在「Skills, not subagents」一节：电商对话是一个跨意图、跨轮次紧耦合的会话，需要大量共享上下文，而每次交接给子智能体都是一次有损的状态转移，还会多花数倍 token、多几秒延迟。作者说，在他们跨多个企业部署的对比里，带 skills 的单智能体在质量上稳定胜过「一个大提示词打天下」和「子智能体」两种设计，而且常常每次任务的成本和延迟更低。子智能体仍有位置：任务窄、自成一体时把它当工具调用（例如深度研究），或某个领域已有独立智能体需要直接面对用户时才做完整交接。",
+   "key_points_zh": [
+    "推荐架构：一个模型加一个标准智能体循环，skills 装长尾，工具调已有系统，无意图路由、无领域子智能体",
+    "对比结论：带 skills 的单智能体在质量上稳定胜出，且常常成本与延迟更低",
+    "子智能体的两个合理场景：被当作工具调用；领域已有独立智能体并需要直接面对用户",
+    "system prompt 还是 skill：按出现频率决定，约占三成以上流量的内容放进 system prompt，其余进 skills",
+    "生产部分覆盖记忆、把安全限制放进 harness、以及如何给非确定性系统做 eval"
+   ]
+  },
+  {
+   "id": "L5",
+   "anchor_en": "a single agent with skills",
+   "anchors_zh": [
+    "一个带技能（skills）的单智能体"
+   ],
+   "url": "https://claude.com/resources/articles/building-agents-with-skills-equipping-agents-for-specialized-work",
+   "site": "claude.com",
+   "title_en": "Building agents with Skills: Equipping agents for specialized work",
+   "title_zh": "用 Skills 构建智能体：为专门工作配备能力",
+   "what_zh": "Anthropic 解释 Agent Skills 的文章：skills 是什么、怎么用渐进披露省上下文，以及他们为什么从「造专门智能体」转向「给通用智能体配 skills」。",
+   "why_zh": "本文的核心替代方案「一个智能体加 skills」就出自这条线。读它能看清分工：skills 装一个团队做事的步骤、规则和判断，subagent 装独立上下文与并行。",
+   "tier": "必读",
+   "order": 3,
+   "access": "ok",
+   "access_note_zh": "可直接打开。",
+   "digest_zh": "文章先说结论上的转向：过去以为不同领域要各自造智能体，现在更倾向一个通用智能体（像 Claude Code 那样通过代码做事）加一套 skills。skills 是组织好的文件集合，里面有 SKILL.md、说明文档、脚本，把领域流程、最佳实践和判断标准打包给智能体。关键机制是渐进披露：平时只把 name 和 description 这类元数据给模型，约 50 token；需要时才读完整 SKILL.md，约 500 token；再需要才读 references 里的文件，2000 token 以上。因此一个智能体可以挂几百个 skills 而不撑爆上下文。文章给出四层结构：agent loop 负责推理，runtime 负责执行，MCP servers 负责连接外部，skills library 负责指导。",
+   "key_points_zh": [
+    "为什么转向 skills：通用能力不等于专门经验，skills 把团队的做法、规则、脚本打包给智能体",
+    "渐进披露三层：元数据约 50 token，完整 SKILL.md 约 500 token，参考文件 2000 token 以上",
+    "skills 可以把脚本当工具用：代码不必常驻上下文，还能被模型修改和扩展",
+    "四层架构：agent loop（推理）、runtime（执行）、MCP servers（连接）、skills library（指导）",
+    "生态有三类 skills：foundational、partner、enterprise；Agent Skills 已作为开放标准发布"
+   ]
+  },
+  {
+   "id": "L6",
+   "anchor_en": "fewer context windows and fewer lossy handoffs",
+   "anchors_zh": [
+    "更少的上下文窗口、更少的有损交接"
+   ],
+   "url": "https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them",
+   "site": "claude.com",
+   "title_en": "When to use multi-agent systems (and when not to)",
+   "title_zh": "什么时候该用多智能体系统（以及什么时候不该）",
+   "what_zh": "Anthropic 讲多智能体取舍的文章：列出多智能体真正划算的三种情况，以及按「上下文」而不是「工作类型」拆分的原则。",
+   "why_zh": "本文第 2 条理由——共享上下文产生更好答案、更少交接损失——直接引自这篇。它也给了反例：按角色拆分的智能体把 token 花在协调上，比干活还多。",
+   "tier": "必读",
+   "order": 2,
+   "access": "ok",
+   "access_note_zh": "可直接打开。L9 与本条指向同一页面，读的是不同段落。",
+   "digest_zh": "文章先给了三种多智能体真正胜过单智能体的情况：上下文被污染导致质量下降、任务可以并行、专门化能改善工具选择或专注度。除此之外，协调成本通常超过收益。代价是实打实的：多智能体实现通常比单智能体多用 3 到 10 倍 token，因为要复制上下文、来回协调、为交接做摘要。更重要的设计原则是按上下文拆分而不是按问题类型拆分。按工作类型拆（一个写功能、一个写测试、一个评审）会让每次交接都丢上下文，像玩传话游戏；合适的边界是独立的研究路径、接口清晰的独立组件、黑盒验证。",
+   "key_points_zh": [
+    "三种适用情况：上下文污染、可并行、需要专门化",
+    "代价：多智能体通常比单智能体多用 3 到 10 倍 token；并行换来的是覆盖度，不一定是更快",
+    "按上下文拆分，不要按工作类型拆分；按角色拆分常出现 token 花在协调上",
+    "验证型子智能体是少数稳定有效的模式，但要防止它「提前宣布成功」",
+    "工具过多（常 20 个以上）时，先考虑 tool search，而不是拆成多智能体"
+   ]
+  },
+  {
+   "id": "L7",
+   "anchor_en": "reduced Claude Code's system prompt for more advanced models by over 80%",
+   "anchors_zh": [
+    "针对更强的模型把 Claude Code 的系统提示词减掉了 80% 以上"
+   ],
+   "url": "https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/",
+   "site": "claude.dev",
+   "title_en": "The new rules of context engineering for Claude 5 generation models",
+   "title_zh": "面向 Claude 5 代模型的上下文工程新规则",
+   "what_zh": "Anthropic 工程博客，讲他们如何把 Claude Code 的系统提示词删掉 80% 以上、编码评测却没有可测损失，并列出六组「旧规则到新规则」。",
+   "why_zh": "本文用它证明渐进披露有效：提示词能大幅削减，部分原因就是把 skills 和工具改成按需加载。读它能理解「给判断、别给死规则」的思路。",
+   "tier": "背景",
+   "order": 7,
+   "access": "ok",
+   "access_note_zh": "可直接打开。",
+   "digest_zh": "文章的核心事实：他们为 Opus 5、Fable 5 这类新模型删掉了 Claude Code 系统提示词的 80% 以上，编码评测没有可测的损失。原因是模型判断力变强，很多过去为防最坏情况写下的硬规则反而互相冲突，例如系统提示说「适当保留注释」、某个 skill 说「不要加注释」、用户说「照旧的来」。文章列了六条被推翻的旧规则：给规则改为给判断；给例子改为设计接口；一次全塞进去改为渐进披露；重复强调改为简洁的工具描述；把记忆写进 CLAUDE.md 改为自动记忆；简单规格改为更丰富的参考，例如 HTML 产物、测试套件、代码、rubric。",
+   "key_points_zh": [
+    "删掉 Claude Code 系统提示词 80% 以上，编码评测没有可测损失",
+    "六组旧到新：规则到判断、例子到接口设计、全量前置到渐进披露、重复到简洁工具描述、CLAUDE.md 记忆到自动记忆、简单规格到丰富参考",
+    "工具描述可以极简：用参数类型和枚举表达用法，例如 Todo 工具只留三个状态",
+    "验证与代码评审被移进按需调用的 skills；部分工具改为延迟加载，用 ToolSearch 现查现用",
+    "建议用 /doctor 检查 skills 与 CLAUDE.md 是否过度约束"
+   ]
+  },
+  {
+   "id": "L8",
+   "anchor_en": "budget",
+   "anchors_zh": [
+    "预算"
+   ],
+   "url": "https://platform.claude.com/docs/en/build-with-claude/task-budgets",
+   "site": "platform.claude.com",
+   "title_en": "Task budgets (beta)",
+   "title_zh": "任务预算（beta）",
+   "what_zh": "Claude 平台文档的一页，讲如何给一次任务设置预算（beta 功能）。本区域打不开，未能读取正文。",
+   "why_zh": "本文说循环在模型给出答案或「撞到预算」时停止。这页就是那个停止条件的官方说明；它也解释了为什么要把上限放进 harness，而不是写进提示词。",
+   "tier": "可选",
+   "order": 11,
+   "access": "region_blocked",
+   "access_note_zh": "链接有效，本区域打不开：302 到 claude.com/app-unavailable-in-region。标题取自官方文档索引 platform.claude.com/llms.txt。请在有权限的网络里看。",
+   "digest_zh": "原页在本区域无法读取，未转述正文细节。从本文的用法看，它对应循环的停止条件之一：除了模型给出答案，达到预算也会停。",
+   "key_points_zh": []
+  },
+  {
+   "id": "L9",
+   "anchor_en": "Merge specialists",
+   "anchors_zh": [
+    "把这样的专家子智能体合并起来"
+   ],
+   "url": "https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them",
+   "site": "claude.com",
+   "title_en": "When to use multi-agent systems (and when not to)",
+   "title_zh": "什么时候该用多智能体系统（以及什么时候不该）",
+   "what_zh": "与 L6 同一页的 Anthropic 文章：讲多智能体的适用条件与代价，以及按上下文拆分工作的原则。",
+   "why_zh": "这里引它是为了「合并」这一步：把互相串联、共用数据、经常一起被调用的专家子智能体合成一个领域智能体。读的时候重点看「按上下文拆分」那一节。",
+   "tier": "背景",
+   "order": 8,
+   "access": "ok",
+   "access_note_zh": "可直接打开；与 L6 同址，锚文本不同、在文中的用途也不同。",
+   "digest_zh": "同一个链接，读的时候只需看与「合并」相关的部分。文章主张按上下文边界而不是工作类型拆分：互相前后串联、读同一份数据、经常一起出现的子智能体，实际上是紧耦合，应该合进同一个智能体。它还给了反例：在一次按软件开发角色（规划、实现、测试、评审）拆分的实验里，子智能体花在协调上的 token 比花在实际工作上还多。",
+   "key_points_zh": [
+    "互相串联、共用数据、经常一起被调用的子智能体，应该合并成一个领域智能体",
+    "好的拆分边界：独立研究路径、接口干净的独立组件、黑盒验证",
+    "差的拆分边界：同一件事的先后阶段（规划到实现到测试）、紧耦合组件、需要共享状态的工作"
+   ]
+  },
+  {
+   "id": "L10",
+   "anchor_en": "tool search",
+   "anchors_zh": [
+    "工具检索"
+   ],
+   "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+   "site": "platform.claude.com",
+   "title_en": "Tool search tool",
+   "title_zh": "工具检索（Tool search）文档",
+   "what_zh": "Claude 平台关于 tool search 的文档：工具定义不一次性放进上下文，而是让模型按需搜索，只加载用得上的几个。本区域打不开。",
+   "why_zh": "本文把「用 tool search 做工具的渐进披露」列为单智能体能处理大量任务的第二个理由。想知道工具很多时怎么不撑爆上下文，看这页。",
+   "tier": "背景",
+   "order": 9,
+   "access": "region_blocked",
+   "access_note_zh": "链接有效，本区域打不开：302 到 claude.com/app-unavailable-in-region。标题取自官方文档索引 platform.claude.com/llms.txt。",
+   "digest_zh": "原页在本区域打不开，未读到正文。以下要点来自同一功能可访问的官方文档（code.claude.com/docs/en/agent-sdk/tool-search）：工具定义默认不进上下文，模型先拿到一份工具清单摘要，需要时再搜索，默认加载最相关的 5 个工具，之后一直可用，直到上下文压缩。工具越多个数越伤选择准确率：加载 30 到 50 个以上时开始下降，50 个工具定义可能占 10 到 20K token。工具少于约 10 个时，全部预先加载通常更快。代价是每次搜索多一个来回。",
+   "key_points_zh": [
+    "工具定义不预先塞进上下文，模型先看清单摘要，需要时再搜索加载",
+    "默认加载最相关的 5 个工具，上下文压缩后需要重新搜索",
+    "工具超过 30 到 50 个时选择准确率下降；50 个工具定义可占 10 到 20K token",
+    "少于约 10 个工具时，全部预先加载通常更快",
+    "每次搜索多一个来回；Agent SDK 默认开启，可按配置关闭"
+   ]
+  },
+  {
+   "id": "L11",
+   "anchor_en": "code retrieve and paste this context into prompts",
+   "anchors_zh": [
+    "代码把这类上下文捞出来、再贴进提示词里"
+   ],
+   "url": "https://claude.com/resources/articles/seeing-like-an-agent",
+   "site": "claude.com",
+   "title_en": "Seeing like an agent: how we design tools in Claude Code",
+   "title_zh": "像智能体一样看：我们如何在 Claude Code 里设计工具",
+   "what_zh": "Claude Code 团队讲工具设计的文章：工具该多还是该少、什么时候该删，以及「让模型自己找上下文」为什么比把上下文塞给它更好。",
+   "why_zh": "本文在「知识库」一节引它作反例：不要用代码检索再粘进提示词。读它能看到更根本的理由——上下文该由模型自己搜索、逐层发现。",
+   "tier": "背景",
+   "order": 10,
+   "access": "redirect",
+   "access_note_zh": "链接有效：原 claude.com 地址跳转到 claude.dev/blog/seeing-like-an-agent/，内容可正常打开。",
+   "digest_zh": "文章讲 Claude Code 怎么从「把上下文递给模型」转向「让模型自己找上下文」。早期他们用 RAG：向量库预先索引代码，harness 在每次回答前把相关片段塞给 Claude。这种做法要维护索引、跨环境容易坏，而且上下文是被给的，不是模型自己找的。后来给 Claude 一个 Grep 工具，让它自己搜；再后来 Agent Skills 把渐进披露形式化：模型读一个 skill 文件，文件再指向别的文件，逐层读到需要的为止。文章还给了两个工具演进例子：先做 TodoWrite 并定时提醒，后来换成 Task 工具，因为任务要能在子智能体之间共享；为了让 Claude 能回答关于 Claude Code 自己的问题，他们做了一个文档检索子智能体，搜索在子智能体自己的上下文里完成，只把答案交回来。",
+   "key_points_zh": [
+    "早期用 RAG 预先索引再塞片段；后来改成给 Grep，让模型自己搜索、自己搭上下文",
+    "渐进披露被 skills 形式化：文件引用文件，模型逐层读到需要的为止",
+    "TodoWrite 换成 Task：模型变强后待办清单反而限制它，任务工具支持依赖和子智能体共享",
+    "文档检索做成了子智能体，只回传答案，主上下文保持干净",
+    "Claude Code 目前约 20 个工具；加新工具的门槛很高，删工具同样重要"
+   ]
+  },
+  {
+   "id": "L12",
+   "anchor_en": "released",
+   "anchors_zh": [
+    "发布"
+   ],
+   "url": "https://code.claude.com/docs/en/commands",
+   "site": "code.claude.com",
+   "title_en": "Commands - Claude Code Docs",
+   "title_zh": "Claude Code 命令文档",
+   "what_zh": "Claude Code 的斜杠命令参考页：列出所有命令和用途，并标明哪些条目其实是一个内置 skill。",
+   "why_zh": "本文说「最近发布了一组 Claude API skills」，链接到这里。看了才明白：这些 /claude-api 技能在 Claude Code 里就是斜杠命令，可以在会话里直接调用。",
+   "tier": "可选",
+   "order": 12,
+   "access": "ok",
+   "access_note_zh": "可直接打开。",
+   "digest_zh": "这页是 Claude Code 的命令清单。开头就说明命令用来在会话里控制 Claude Code：切换模型、管权限、清上下文、跑工作流。命令只在消息开头被识别，后面的文字作为参数；一条消息里最多可以串联 6 个 skills。本文提到的 /claude-api 在这里被标为内置 Skill，子命令包括 migrate、upgrade、prompt-audit、cost-optimize、build-eval、hillclimb 等，和文中用法对得上。/skill-doctor 也在表里，用来查看每个 skill 占多少上下文、多久被用一次。",
+   "key_points_zh": [
+    "命令只在消息开头识别，后面的文字作为参数；一条消息最多串 6 个 skills",
+    "/claude-api 是内置 Skill，子命令含 build-eval、prompt-audit、hillclimb、cost-optimize",
+    "/skill-doctor 显示每个 skill 的上下文成本与使用频率，需要 v2.1.252 或更新版本",
+    "文档区分两类条目：内置 Skill 与内置 Workflow，例如 /deep-research",
+    "命令是否出现取决于平台、套餐和环境"
+   ]
+  }
+ ]
+}

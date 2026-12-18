@@ -1,0 +1,97 @@
+{
+  "id": "lessons",
+  "num": "06",
+  "level": 2,
+  "head_en": "Lessons learned",
+  "head_zh": "五条经验",
+  "gist_zh": "前缀匹配、用消息而非改系统提示词、中途不换工具与模型、把缓存命中率当可用性监控、分叉操作必须共享父级前缀。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Here are a few patterns we’ve found useful for optimizing prompt caching when building an agent:",
+          "以下是我们在造智能体时，优化提示缓存觉得有用的一些模式："
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "1. <b>Prompt caching is a prefix match.</b> Any change anywhere in the prefix invalidates everything after it.",
+          "1. <b>提示缓存是前缀匹配。</b>前缀里任何位置一改，它后面全部失效。"
+        ],
+        [
+          "Design your entire system around this constraint.",
+          "把整个系统围绕这条约束来设计。"
+        ],
+        [
+          "Get the ordering right and most of the caching works for free.",
+          "顺序排对了，绝大部分缓存就是免费的。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "2. <b>Use messages instead of system prompt changes</b>.",
+          "2. <b>用消息，而不是改系统提示词。</b>"
+        ],
+        [
+          "You may be tempted to edit the system prompt to do things like entering plan mode, changing the date, etc. but it would actually be better to insert these into messages during the conversation.",
+          "你可能会想去改系统提示词来做这些事，比如进入计划模式、改日期等等，但其实更好的做法是在对话过程中把它们插进消息里。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "3. <b>Don't change tools or models mid-conversation.</b> Use tools to model state transitions (like plan mode) rather than changing the tool set.",
+          "3. <b>不要在对话中途更换工具或模型。</b>用具（tool）来表达状态转换（比如计划模式），而不是换工具集。"
+        ],
+        [
+          "Defer tool loading instead of removing tools.",
+          "延迟加载工具，而不是删掉工具。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "4. <b>Monitor your cache hit rate like you monitor uptime.</b> We alert on cache breaks and treat them as incidents. <a data-link='L8'>A few percentage points of cache miss rate</a> can dramatically affect cost and latency.",
+          "4. <b>像监控可用性那样监控你的缓存命中率。</b>我们给缓存失效配告警，把它当事故处理。<a data-link='L8'>几个百分点的缓存未命中率</a>就能显著影响成本与延迟。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "5. <b>Fork operations need to share the parent's prefix.</b> If you need to run a side computation (compaction, summarization, skill execution), use identical cache-safe parameters so you get cache hits on the parent's prefix.",
+          "5. <b>分叉出来的操作必须共享父级前缀。</b>如果你要跑一段旁路计算（压缩、摘要、执行技能），就用完全一致、对缓存安全的参数，这样才能命中父级前缀。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Claude Code is built around prompt caching from day one; for the best results when building an agent, we suggest you do, too.",
+          "Claude Code 从第一天起就是围绕提示缓存建的；想造出最好的智能体，我们建议你也这么做。"
+        ],
+        [
+          "<a data-link='L9'><i>Get started</i></a> <i>with Claude Code today.</i>",
+          "今天就来<a data-link='L9'>上手</a> Claude Code。"
+        ],
+        [
+          "<i>This article was written by Thariq Shihipar, a member of technical staff on the Claude Code team.</i>",
+          "本文由 Claude Code 团队技术成员 Thariq Shihipar 撰写。"
+        ]
+      ]
+    }
+  ]
+}

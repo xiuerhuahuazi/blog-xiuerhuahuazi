@@ -1,0 +1,126 @@
+{
+ "id": "return-the-unit-not-the-batch",
+ "num": "07",
+ "level": 2,
+ "head_en": "Return the unit, not the batch",
+ "head_zh": "回传单元，不要回传整批",
+ "gist_zh": "整批打回会重写三个本来正确的单元，让它们也面临失败风险；回传要带 unit / verdict / reason / evidence / scope 五件套，并限制尝试次数。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "This is the most expensive mistake on the return path, and it is worth stating plainly.",
+     "这是回传路径上代价最高的错误，值得直白地说清楚。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Four slices were ported.",
+     "四个切片完成了移植。"
+    ],
+    [
+     "One fails its tests.",
+     "其中一个未通过测试。"
+    ],
+    [
+     "If the whole batch goes back, three correct slices get rewritten.",
+     "如果把整批都退回，三个正确的切片也会被重写。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Their next version is different, not better, because nothing was wrong with them.",
+     "它们的下一个版本会有所不同，却不会更好，因为它们本来就没有问题。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Now you re-verify all four, and any of the three may fail this time for unrelated reasons.",
+     "现在你得重新验证全部四个切片，而那三个切片中的任何一个，这次都可能因为无关的原因而失败。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "You converted one failure into four uncertain outcomes and paid for the privilege.",
+     "你把一次失败变成了四个不确定的结果，还为此付出了代价。"
+    ],
+    [
+     "Do it twice in a run and it never converges.",
+     "在一次运行中这样做两次，它就永远无法收敛。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "From the outside this looks like the model failing repeatedly.",
+     "从外部看，这像是模型一再失败。"
+    ],
+    [
+     "It is a return path destroying correct work.",
+     "实际上，是回传路径在破坏正确的工作成果。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Four things travel with a return, and each is doing a job:",
+     "每次回传都附带四项内容，每一项都有各自的作用："
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "text": "UNIT      handlers slice\nVERDICT   red\nREASON    test_auth_redirect failed\nEVIDENCE  expected 302, got 200, handlers/auth.py:88\nSCOPE     fix this file only, do not touch other slices",
+   "label_zh": "",
+   "note_zh": ""
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The scope line matters more than it looks.",
+     "那一行范围说明，比看上去更重要。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Without it a returned unit grows: the agent opens the file, notices two adjacent issues, fixes those too, and your one-slice correction becomes a four-file diff nobody reviewed.",
+     "没有它，被退回的工作单元就会膨胀：智能体打开文件，发现两个相邻的问题，也顺手修复了，于是原本只涉及一个切片的纠正，变成了一份涉及四个文件、无人审查的 diff。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Cap it at three attempts.",
+     "最多尝试三次。"
+    ],
+    [
+     "If a unit fails three corrections the problem is in the plan that produced it, and the loop cannot see the plan.",
+     "如果一个工作单元经过三次纠正仍然失败，问题就出在生成它的计划上，而循环看不到这个计划。"
+    ]
+   ]
+  }
+ ]
+}

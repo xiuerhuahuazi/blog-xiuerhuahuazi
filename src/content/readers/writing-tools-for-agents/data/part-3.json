@@ -1,0 +1,472 @@
+{
+  "id": "how-to-write-tools",
+  "num": "02",
+  "level": 2,
+  "head_en": "How to write tools",
+  "head_zh": "怎样给智能体写工具",
+  "gist_zh": "三层递进：先搭原型、亲手试；再生成真实评测并跑起来，盯准确率之外的时长、调用次数、token 与错误；最后把对话记录交给 Claude Code，让它读记录、改工具，再用留出测试集验效果。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "In this section, we describe how you can collaborate with agents both to write and to improve the tools you give them.",
+          "本节介绍怎样与智能体协作：既一起写出工具，也一起改进你交给它们的工具。"
+        ],
+        [
+          "Start by standing up a quick prototype of your tools and testing them locally.",
+          "先从给你的工具搭一个快速原型、在本地测试开始。"
+        ],
+        [
+          "Next, run a comprehensive evaluation to measure subsequent changes.",
+          "接着，跑一套全面的评测，用来衡量之后的每一处改动。"
+        ],
+        [
+          "Working alongside agents, you can repeat the process of evaluating and improving your tools until your agents achieve strong performance on real-world tasks.",
+          "与智能体并肩工作，反复执行「评测—改进」的流程，直到你的智能体在真实任务上表现出色。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Building a prototype",
+      "zh": "先做一个原型"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "It can be difficult to anticipate which tools agents will find ergonomic and which tools they won’t without getting hands-on yourself.",
+          "如果不亲自动手试一试，很难预料哪些工具会让智能体觉得顺手、哪些不会。"
+        ],
+        [
+          "Start by standing up a quick prototype of your tools.",
+          "先为你的工具搭一个快速原型。"
+        ],
+        [
+          "If you’re using <a data-link='L3'>Claude Code</a> to write your tools (potentially in one-shot), it helps to give Claude documentation for any software libraries, APIs, or SDKs (including potentially the <a data-link='L4'>MCP SDK</a>) your tools will rely on.",
+          "如果你在用 <a data-link='L3'>Claude Code</a> 写工具（甚至可能一次成型），最好把工具所依赖的软件库、API 或 SDK（其中可能包括 <a data-link='L4'>MCP SDK</a>）的文档交给 Claude。"
+        ],
+        [
+          "LLM-friendly documentation can commonly be found in flat llms.txt files on official documentation sites (here’s our <a data-link='L5'>API’s</a>).",
+          "在官方文档站点上，往往能找到对 LLM 友好的扁平 llms.txt 文件（这里是我们的 <a data-link='L5'>API 的</a> llms.txt）。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Wrapping your tools in a <a data-link='L6'>local MCP server</a> or <a data-link='L7'>Desktop extension</a> (DXT) will allow you to connect and test your tools in Claude Code or the Claude Desktop app.<sup class='tn' data-note='N1'>1</sup>",
+          "把工具包进一个<a data-link='L6'>本地 MCP 服务器</a>，或者打成一个<a data-link='L7'>桌面扩展</a>（Desktop extension，DXT），就能在 Claude Code 或 Claude Desktop 应用里连接并测试你的工具。<sup class='tn' data-note='N1'>1</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "To connect your local MCP server to Claude Code, run claude mcp add &lt;name&gt; &lt;command&gt; [args...].",
+          "要把本地 MCP 服务器连接到 Claude Code，请运行 claude mcp add &lt;name&gt; &lt;command&gt; [args...]。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "To connect your local MCP server or DXT to the Claude Desktop app, navigate to Settings > Developer or Settings > Extensions, respectively.",
+          "要把本地 MCP 服务器或 DXT 连接到 Claude Desktop 应用，请分别前往 Settings > Developer 或 Settings > Extensions。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Tools can also be passed directly into <a data-link='L8'>Anthropic API</a> calls for programmatic testing.",
+          "工具也可以直接传给 <a data-link='L8'>Anthropic API</a> 的调用，用程序来做测试。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Test the tools yourself to identify any rough edges.",
+          "亲自试用这些工具，找出不够顺手的地方。"
+        ],
+        [
+          "Collect feedback from your users to build an intuition around the use-cases and prompts you expect your tools to enable.",
+          "收集你的用户的反馈，慢慢形成直觉：你希望这些工具支撑哪些使用场景和提示词。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Running an evaluation",
+      "zh": "运行评测"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Next, you need to measure how well Claude uses your tools by running an evaluation.",
+          "接下来，你需要跑一次评测，衡量 Claude 把这些工具用得有多好。"
+        ],
+        [
+          "Start by generating lots of evaluation tasks, grounded in real world uses.",
+          "先从生成大量评测任务开始，任务要扎根于真实世界的使用。"
+        ],
+        [
+          "We recommend collaborating with an agent to help analyze your results and determine how to improve your tools.",
+          "我们建议与智能体协作，让它帮你分析结果、判断该怎样改进你的工具。"
+        ],
+        [
+          "See this process end-to-end in our <a data-link='L9'>tool evaluation cookbook</a>.",
+          "完整流程可以看我们的 <a data-link='L9'>工具评测 cookbook</a>。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig2"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Held-out test set performance of our internal Slack tools",
+          "我们内部 Slack 工具的留出测试集表现"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Generating evaluation tasks",
+      "zh": "生成评测任务"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "With your early prototype, Claude Code can quickly explore your tools and create dozens of prompt and response pairs.",
+          "有了早期原型，Claude Code 就能快速探索你的工具，造出几十组提示词与回复的配对。"
+        ],
+        [
+          "Prompts should be inspired by real-world uses and be based on realistic data sources and services (for example, internal knowledge bases and microservices).",
+          "这些提示词应当来自真实世界的用法，并基于贴近现实的数据源和服务（例如内部知识库和微服务）。"
+        ],
+        [
+          "We recommend you avoid overly simplistic or superficial “sandbox” environments that don’t stress-test your tools with sufficient complexity.",
+          "我们建议避开那种过于简单、停留在表面的“沙盒”环境——它们没有用足够的复杂度来压力测试你的工具。"
+        ],
+        [
+          "Strong evaluation tasks might require multiple tool calls—potentially dozens.",
+          "好的评测任务可能需要多次工具调用——甚至多达几十次。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Here are some examples of strong tasks:",
+          "下面是一些强任务的例子："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Schedule a meeting with Jane next week to discuss our latest Acme Corp project.",
+            "约 Jane 下周开个会，讨论我们最新的 Acme Corp 项目。"
+          ],
+          [
+            "Attach the notes from our last project planning meeting and reserve a conference room.",
+            "附上上次项目规划会议的记录，并预订一间会议室。"
+          ]
+        ],
+        [
+          [
+            "Customer ID 9182 reported that they were charged three times for a single purchase attempt.",
+            "客户 ID 9182 反馈说，一次购买尝试被扣了三次款。"
+          ],
+          [
+            "Find all relevant log entries and determine if any other customers were affected by the same issue.",
+            "找出所有相关日志条目，并判断是否还有其他客户也受了同样问题的影响。"
+          ]
+        ],
+        [
+          [
+            "Customer Sarah Chen just submitted a cancellation request.",
+            "客户 Sarah Chen 刚刚提交了取消请求。"
+          ],
+          [
+            "Prepare a retention offer.",
+            "准备一份挽留方案。"
+          ],
+          [
+            "Determine: (1) why they're leaving, (2) what retention offer would be most compelling, and (3) any risk factors we should be aware of before making an offer.",
+            "判断：(1) 他们为什么离开；(2) 什么样的挽留方案最有吸引力；(3) 在给出方案之前，我们应该知道哪些风险因素。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "And here are some weaker tasks:",
+          "再来看几个较弱的任务："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Schedule a meeting with jane@acme.corp next week.",
+            "约 jane@acme.corp 下周开个会。"
+          ]
+        ],
+        [
+          [
+            "Search the payment logs for purchase_complete and customer_id=9182.",
+            "在支付日志里搜索 purchase_complete 和 customer_id=9182。"
+          ]
+        ],
+        [
+          [
+            "Find the cancellation request by Customer ID 45892.",
+            "找出客户 ID 45892 的取消请求。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Each evaluation prompt should be paired with a verifiable response or outcome.",
+          "每条评测提示词都应配上一个可验证的回答或结果。"
+        ],
+        [
+          "Your verifier can be as simple as an exact string comparison between ground truth and sampled responses, or as advanced as enlisting Claude to judge the response.",
+          "你的验证器可以简单到把标准答案与采样回答做精确字符串比较，也可以复杂到请 Claude 来评判回答。"
+        ],
+        [
+          "Avoid overly strict verifiers that reject correct responses due to spurious differences like formatting, punctuation, or valid alternative phrasings.",
+          "要避免过于严格的验证器：它们会因为格式、标点或同样正确的不同措辞这类无关紧要的差异，把正确的回答判为不合格。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "For each prompt-response pair, you can optionally also specify the tools you expect an agent to call in solving the task, to measure whether or not agents are successful in grasping each tool’s purpose during evaluation.",
+          "对每一组提示词—回答，你还可以选择性地指定「期望智能体在解决任务时调用哪些工具」，用来衡量评测期间智能体是否成功领会了每个工具的用途。"
+        ],
+        [
+          "However, because there might be multiple valid paths to solving tasks correctly, try to avoid overspecifying or overfitting to strategies.",
+          "不过，正确解题的路径可能不止一条，所以要尽量避免把期望策略规定得过细，或是对某种策略过拟合。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Running the evaluation",
+      "zh": "运行评测"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We recommend running your evaluation programmatically with direct LLM API calls.",
+          "我们建议用直接的 LLM API 调用来跑评测，让评测程序化。"
+        ],
+        [
+          "Use simple agentic loops (while-loops wrapping alternating LLM API and tool calls): one loop for each evaluation task.",
+          "用简单的智能体循环（用 while 循环包住交替进行的 LLM API 调用和工具调用）：每个评测任务跑一个循环。"
+        ],
+        [
+          "Each evaluation agent should be given a single task prompt and your tools.",
+          "每个评测智能体只应拿到一条任务提示词，以及你的工具。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In your evaluation agents’ system prompts, we recommend instructing agents to output not just structured response blocks (for verification), but also reasoning and feedback blocks.",
+          "在评测智能体的系统提示词里，我们建议要求它不只输出结构化的回复块（供验证用），还要输出推理块和反馈块。"
+        ],
+        [
+          "Instructing agents to output these <em>before</em> tool call and response blocks may increase LLMs’ effective intelligence by triggering chain-of-thought (CoT) behaviors.",
+          "要求智能体把这些内容放在工具调用与工具返回块<em>之前</em>输出，可能会触发思维链（chain-of-thought，CoT）行为，从而提升 LLM 的有效智力。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "If you’re running your evaluation with Claude, you can turn on <a data-link='L10'>interleaved thinking</a> for similar functionality “off-the-shelf”.<sup class='tn' data-note='N2'>2</sup>",
+          "如果你是用 Claude 来跑评测，可以打开<a data-link='L10'>交错思考</a>（interleaved thinking），直接获得类似的功能，不用自己搭。<sup class='tn' data-note='N2'>2</sup>"
+        ],
+        [
+          "This will help you probe why agents do or don’t call certain tools and highlight specific areas of improvement in tool descriptions and specs.",
+          "这能帮你探查智能体为什么调用或不调用某些工具，并点明工具描述与规范里具体该改进的地方。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "As well as top-level accuracy, we recommend collecting other metrics like the total runtime of individual tool calls and tasks, the total number of tool calls, the total token consumption, and tool errors.",
+          "除了顶层的准确率，我们还建议收集其他指标：单个工具调用与整个任务的运行时长、工具调用总次数、token 总消耗量，以及工具错误。"
+        ],
+        [
+          "Tracking tool calls can help reveal common workflows that agents pursue and offer some opportunities for tools to consolidate.",
+          "追踪工具调用有助于揭示智能体常走的工作流，也能为工具的合并整合提供一些机会。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig3"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Held-out test set performance of our internal Asana tools",
+          "我们内部 Asana 工具的留出测试集表现"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Analyzing results",
+      "zh": "分析结果"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Agents are your helpful partners in spotting issues and providing feedback on everything from contradictory tool descriptions to inefficient tool implementations and confusing tool schemas.",
+          "智能体是有用的伙伴：从自相矛盾的工具描述，到低效的工具实现，再到令人困惑的工具 schema，它们都能帮你发现问题、给出反馈。"
+        ],
+        [
+          "However, keep in mind that what agents omit in their feedback and responses can often be more important than what they include.",
+          "不过要记住，智能体在反馈和回复里漏掉什么，往往比它们写了什么更重要。"
+        ],
+        [
+          "LLMs don’t always <a data-link='L11'>say what they mean</a>.",
+          "LLM 并不总是<a data-link='L11'>说出自己的真实意思</a>。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Observe where your agents get stumped or confused.",
+          "观察你的智能体在哪里被问住、在哪里犯糊涂。"
+        ],
+        [
+          "Read through your evaluation agents’ reasoning and feedback (or CoT) to identify rough edges.",
+          "通读评测智能体的推理和反馈（也就是 CoT），找出毛糙的地方。"
+        ],
+        [
+          "Review the raw transcripts (including tool calls and tool responses) to catch any behavior not explicitly described in the agent’s CoT.",
+          "检查原始对话记录（包括工具调用和工具返回），捕捉智能体的 CoT 里没有明说的任何行为。"
+        ],
+        [
+          "Read between the lines; remember that your evaluation agents don’t necessarily know the correct answers and strategies.",
+          "要读出言外之意；记住，你的评测智能体未必知道正确答案和正确策略。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Analyze your tool calling metrics.",
+          "分析你的工具调用指标。"
+        ],
+        [
+          "Lots of redundant tool calls might suggest some rightsizing of pagination or token limit parameters is warranted; lots of tool errors for invalid parameters might suggest tools could use clearer descriptions or better examples.",
+          "大量重复的工具调用，可能说明分页或 token 上限这类参数需要做一些重新调校；大量因参数无效导致的工具错误，则可能说明工具需要更清晰的描述或更好的示例。"
+        ],
+        [
+          "When we launched Claude’s <a data-link='L12'>web search tool</a>, we identified that Claude was needlessly appending 2025 to the tool’s query parameter, biasing search results and degrading performance (we steered Claude in the right direction by improving the tool description).",
+          "当年我们发布 Claude 的<a data-link='L12'>网页搜索工具</a>时，发现 Claude 会毫无必要地在工具的 query 参数后面附上 2025，让搜索结果带上偏差、拉低表现（后来我们改进了工具描述，把 Claude 引回了正确的方向）。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Collaborating with agents",
+      "zh": "与智能体协作"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "You can even let agents analyze your results and improve your tools for you.",
+          "你甚至可以让智能体替你分析结果、改进工具。"
+        ],
+        [
+          "Simply concatenate the transcripts from your evaluation agents and paste them into Claude Code.",
+          "只要把评测智能体的对话记录拼接起来，粘贴进 Claude Code 就行。"
+        ],
+        [
+          "Claude is an expert at analyzing transcripts and refactoring lots of tools all at once—for example, to ensure tool implementations and descriptions remain self-consistent when new changes are made.",
+          "Claude 很擅长分析对话记录，也能一口气重构大量工具——比如，确保做出新改动时，工具的实现和描述依然前后一致。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In fact, most of the advice in this post came from repeatedly optimizing our internal tool implementations with Claude Code.",
+          "事实上，本文里的大多数建议，都来自我们用 Claude Code 反复优化内部工具实现的过程。"
+        ],
+        [
+          "Our evaluations were created on top of our internal workspace, mirroring the complexity of our internal workflows, including real projects, documents, and messages.",
+          "我们的评测就建在内部工作区之上，刻意复刻了内部工作流的复杂度，里面包含真实项目、文档和消息。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We relied on held-out test sets to ensure we did not overfit to our “training” evaluations.<sup class='tn' data-note='N3'>3</sup>",
+          "我们依靠留出测试集，确保自己没有对“训练”用的评测过拟合。<sup class='tn' data-note='N3'>3</sup>"
+        ],
+        [
+          "These test sets revealed that we could extract additional performance improvements even beyond what we achieved with \"expert\" tool implementations—whether those tools were manually written by our researchers or generated by Claude itself.",
+          "这些测试集显示，即使已经拿到了“专家级”的工具实现——不管这些工具是研究人员手写的，还是 Claude 自己生成的——我们仍然能进一步榨出性能提升。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In the next section, we’ll share some of what we learned from this process.",
+          "下一节，我们会分享从这一过程中学到的一些东西。"
+        ]
+      ]
+    }
+  ]
+}

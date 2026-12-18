@@ -1,0 +1,400 @@
+{
+  "id": "tool-search",
+  "num": "01",
+  "level": 2,
+  "head_en": "Tool Search Tool",
+  "head_zh": "工具搜索工具",
+  "gist_zh": "工具定义本身就很占上下文：五台 MCP 服务器、58 个工具就要约 55K token。Tool Search Tool 把绝大多数工具标成 defer_loading，只在需要时搜索并展开定义；原文示例把上下文占用从约 77K 降到约 8.7K token，并报告 MCP 评测准确率提升（Opus 4：49%→74%；Opus 4.5：79.5%→88.1%）。",
+  "blocks": [
+    {
+      "t": "h3",
+      "en": "The challenge",
+      "zh": "挑战"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "MCP tool definitions provide important context, but as more servers connect, those tokens can add up.",
+          "MCP 工具定义提供了重要的上下文，但随着接入的服务器越来越多，这些 token 会积少成多。"
+        ],
+        [
+          "Consider a five-server setup:",
+          "设想这样一个五台服务器的配置："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "GitHub: 35 tools (~26K tokens)",
+            "GitHub：35 个工具（约 26K token）"
+          ]
+        ],
+        [
+          [
+            "Slack: 11 tools (~21K tokens)",
+            "Slack：11 个工具（约 21K token）"
+          ]
+        ],
+        [
+          [
+            "Sentry: 5 tools (~3K tokens)",
+            "Sentry：5 个工具（约 3K token）"
+          ]
+        ],
+        [
+          [
+            "Grafana: 5 tools (~3K tokens)",
+            "Grafana：5 个工具（约 3K token）"
+          ]
+        ],
+        [
+          [
+            "Splunk: 2 tools (~2K tokens)",
+            "Splunk：2 个工具（约 2K token）"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "That's 58 tools consuming approximately 55K tokens before the conversation even starts.",
+          "这就是 58 个工具，在对话还没开始前就吞掉了大约 55K token。"
+        ],
+        [
+          "Add more servers like Jira (which alone uses ~17K tokens) and you're quickly approaching 100K+ token overhead.",
+          "再接入像 Jira 这样的服务器（它一家就要约 17K token），你很快就会逼近 100K+ token 的额外开销。"
+        ],
+        [
+          "At Anthropic, we've seen tool definitions consume 134K tokens before optimization.",
+          "在 Anthropic，我们见过工具定义在优化之前就占掉 134K token 的情况。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "But token cost isn't the only issue.",
+          "但 token 成本并不是唯一的问题。"
+        ],
+        [
+          "The most common failures are wrong tool selection and incorrect parameters, especially when tools have similar names like <code>notification-send-user</code> vs. <code>notification-send-channel</code>.<sup class='tn' data-note='N3'>3</sup>",
+          "最常见的失败是选错工具、参数填错，尤其是当工具名字相近时，比如 <code>notification-send-user</code> 和 <code>notification-send-channel</code>。<sup class='tn' data-note='N3'>3</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Our solution",
+      "zh": "我们的方案"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Instead of loading all tool definitions upfront, the Tool Search Tool discovers tools on-demand.",
+          "工具搜索工具不再预先加载全部工具定义，而是按需发现工具。"
+        ],
+        [
+          "Claude only sees the tools it actually needs for the current task.",
+          "Claude 只看到当前任务实际需要的工具。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig1"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Tool Search Tool preserves 191,300 tokens of context compared to 122,800 with Claude’s traditional approach.",
+          "与 Claude 传统做法下的 122,800 相比，工具搜索工具保留了 191,300 个 token 的上下文空间。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Traditional approach:",
+          "传统做法："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "All tool definitions loaded upfront (~72K tokens for 50+ MCP tools)",
+            "所有工具定义预先加载（50+ 个 MCP 工具，约 72K token）"
+          ]
+        ],
+        [
+          [
+            "Conversation history and system prompt compete for remaining space",
+            "对话历史与系统提示争抢剩下的空间"
+          ]
+        ],
+        [
+          [
+            "Total context consumption: ~77K tokens before any work begins",
+            "上下文总消耗：还没开始干活就已用掉约 77K token"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "With the Tool Search Tool:",
+          "使用工具搜索工具时："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Only the Tool Search Tool loaded upfront (~500 tokens)",
+            "只预先加载工具搜索工具本身（约 500 token）"
+          ]
+        ],
+        [
+          [
+            "Tools discovered on-demand as needed (3-5 relevant tools, ~3K tokens)",
+            "工具按需发现（3-5 个相关工具，约 3K token）"
+          ]
+        ],
+        [
+          [
+            "Total context consumption: ~8.7K tokens, preserving 95% of context window",
+            "上下文总消耗约 8.7K token，保留了 95% 的上下文窗口"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "This represents an 85% reduction in token usage while maintaining access to your full tool library.",
+          "这相当于 token 用量减少了 85%，同时仍能访问你的完整工具库。"
+        ],
+        [
+          "Internal testing showed significant accuracy improvements on MCP evaluations when working with large tool libraries.",
+          "内部测试显示，在工具库很大时，MCP 评测的准确率有显著提升。"
+        ],
+        [
+          "Opus 4 improved from 49% to 74%, and Opus 4.5 improved from 79.5% to 88.1% with Tool Search Tool enabled.",
+          "启用工具搜索工具后，Opus 4 从 49% 提升到 74%，Opus 4.5 从 79.5% 提升到 88.1%。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "How the Tool Search Tool works",
+      "zh": "工具搜索工具是怎么工作的"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The Tool Search Tool lets Claude dynamically discover tools instead of loading all definitions upfront.",
+          "工具搜索工具让 Claude 动态地发现工具，而不是预先加载所有定义。"
+        ],
+        [
+          "You provide all your tool definitions to the API, but mark tools with <code>defer_loading: true</code> to make them discoverable on-demand.",
+          "你把全部工具定义都交给 API，但给希望按需发现的工具标上 <code>defer_loading: true</code>。"
+        ],
+        [
+          "Deferred tools aren't loaded into Claude's context initially.",
+          "被延迟加载的工具一开始不会进入 Claude 的上下文。"
+        ],
+        [
+          "Claude only sees the Tool Search Tool itself plus any tools with <code>defer_loading: false</code> (your most critical, frequently-used tools).",
+          "Claude 一开始只看到工具搜索工具本身，以及 <code>defer_loading: false</code> 的那些工具（也就是你最常用、最关键的工具）。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When Claude needs specific capabilities, it searches for relevant tools.",
+          "当 Claude 需要某项具体能力时，它会去搜索相关工具。"
+        ],
+        [
+          "The Tool Search Tool returns references to matching tools, which get expanded into full definitions in Claude's context.",
+          "工具搜索工具会返回匹配工具的引用，这些引用随后在 Claude 的上下文中展开为完整定义。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "For example, if Claude needs to interact with GitHub, it searches for \"github,\" and only <code>github.createPullRequest</code> and <code>github.listIssues</code> get loaded—not your other 50+ tools from Slack, Jira, and Google Drive.",
+          "例如，Claude 需要操作 GitHub 时，它会搜索「github」，只有 <code>github.createPullRequest</code> 和 <code>github.listIssues</code> 被加载——而不是你来自 Slack、Jira 和 Google Drive 的另外 50+ 个工具。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "This way, Claude has access to your full tool library while only paying the token cost for tools it actually needs.",
+          "这样一来，Claude 既能访问你的完整工具库，又只为它真正需要的工具付出 token 成本。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Prompt caching note:</b> Tool Search Tool doesn't break prompt caching because deferred tools are excluded from the initial prompt entirely.<sup class='tn' data-note='N4'>4</sup>",
+          "<b>关于提示缓存：</b>工具搜索工具不会破坏提示缓存，因为被延迟加载的工具完全不在初始提示里。<sup class='tn' data-note='N4'>4</sup>"
+        ],
+        [
+          "They're only added to context after Claude searches for them, so your system prompt and core tool definitions remain cacheable.",
+          "它们只有在 Claude 搜索之后才会被加入上下文，所以你的系统提示词和核心工具定义仍然可以缓存。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Implementation:</b>",
+          "<b>实现方式：</b>"
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "实现：声明正则搜索工具，并给工具加 defer_loading",
+      "text": "{\n  \"tools\": [\n    // Include a tool search tool (regex, BM25, or custom)\n    {\"type\": \"tool_search_tool_regex_20251119\", \"name\": \"tool_search_tool_regex\"},\n\n    // Mark tools for on-demand discovery\n    {\n      \"name\": \"github.createPullRequest\",\n      \"description\": \"Create a pull request\",\n      \"input_schema\": {...},\n      \"defer_loading\": true\n    }\n    // ... hundreds more deferred tools with defer_loading: true\n  ]\n}"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "For MCP servers, you can defer loading entire servers while keeping specific high-use tools loaded:",
+          "对于 MCP 服务器，你可以延迟加载整个服务器，同时让某些高频使用的工具保持加载："
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "实现：整个 MCP 服务器延迟加载，只让常用工具常驻",
+      "text": "{\n  \"type\": \"mcp_toolset\",\n  \"mcp_server_name\": \"google-drive\",\n  \"default_config\": {\"defer_loading\": true}, # defer loading the entire server\n  \"configs\": {\n    \"search_files\": {\n\"defer_loading\": false\n    }  // Keep most used tool loaded\n  }\n}"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The Claude Developer Platform provides regex-based and BM25-based search tools out of the box, but you can also implement custom search tools using embeddings or other strategies.<sup class='tn' data-note='N5'>5</sup>",
+          "Claude 开发者平台开箱即用地提供基于正则和基于 BM25 的搜索工具，但你也可以借助嵌入（embeddings）或其他策略实现自定义的搜索工具。<sup class='tn' data-note='N5'>5</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "When to use the Tool Search Tool",
+      "zh": "什么时候该用工具搜索工具"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Like any architectural decision, enabling the Tool Search Tool involves trade-offs.",
+          "和任何架构决策一样，启用工具搜索工具也有取舍。"
+        ],
+        [
+          "The feature adds a search step before tool invocation, so it delivers the best ROI when the context savings and accuracy improvements outweigh additional latency.<sup class='tn' data-note='N6'>6</sup>",
+          "这项功能在调用工具前多加了一步搜索，所以只有当省下的上下文与提升的准确率抵得上多出来的延迟时，它的投资回报率才最高。<sup class='tn' data-note='N6'>6</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Use it when:</b>",
+          "<b>适合使用的情况：</b>"
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Tool definitions consuming >10K tokens",
+            "工具定义占用 >10K token"
+          ]
+        ],
+        [
+          [
+            "Experiencing tool selection accuracy issues",
+            "正遇到工具选择准确率问题"
+          ]
+        ],
+        [
+          [
+            "Building MCP-powered systems with multiple servers",
+            "构建接入多台服务器的 MCP 系统"
+          ]
+        ],
+        [
+          [
+            "10+ tools available",
+            "可用工具达到 10+ 个"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Less beneficial when:</b>",
+          "<b>收益较小的情况：</b>"
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Small tool library (<10 tools)",
+            "工具库较小（<10 个工具）"
+          ]
+        ],
+        [
+          [
+            "All tools used frequently in every session",
+            "所有工具在每次会话里都频繁使用"
+          ]
+        ],
+        [
+          [
+            "Tool definitions are compact",
+            "工具定义本身就很简短"
+          ]
+        ]
+      ]
+    }
+  ]
+}

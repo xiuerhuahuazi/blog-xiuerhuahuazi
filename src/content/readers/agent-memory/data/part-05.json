@@ -1,0 +1,85 @@
+{
+ "id": "correct",
+ "num": "05",
+ "level": 2,
+ "head_en": "Dreaming can correct memory",
+ "head_zh": "「做梦」可以修正记忆",
+ "gist_zh": "笔记写错了，后来的会话会照样信它。月见山那段单向崖边把这件事演了一遍：Claude 记错了宝可梦中心在哪一侧，掉回原路还以为自己走过头了。拿会话记录对质、改掉那条笔记，它才走回洞里、走到华蓝市。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    ["Since Claude writes to memory based on what it judges to be salient in-session, a note that’s wrong from the start or that drifts as the environment changes can be read, and trusted, by Claude in a later session.", "由于 Claude 是按自己在会话里判断的显著性来写记忆，一条开局就错、或随环境变化而漂移的笔记，可能在后来的会话里被 Claude 读到、并信以为真。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["Dreaming gives Claude a way to test its notes against the original transcripts (Figure 6).", "「做梦」给了 Claude 一个办法：拿笔记去和原始会话记录对质（图 6）。"],
+    ["We saw a positive example of this when Claude played Pokémon using Managed Agents with a mounted directory for its memories.", "我们看到过一个正面例子：Claude 用托管智能体玩宝可梦，并挂载了一个目录来存记忆。"]
+   ]
+  },
+  { "t": "fig", "fig": "fig6" },
+  {
+   "t": "p",
+   "s": [
+    ["Dreaming can correct mistakes in memory.", "「做梦」可以修正记忆里的错误。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["In one part of the game, the player has to get through Mt. Moon, a cave system with its entrance on the west side of the map and its exit on the east.<sup class='tn' data-note='N7'>7</sup>", "游戏里有一段，玩家必须穿过月见山（Mt. Moon）——一个入口在地图西侧、出口在东侧的洞穴系统。<sup class='tn' data-note='N7'>7</sup>"],
+    ["Near the entrance is a trap: a one-way ledge that drops the player onto the route they came from, with no clear way to climb back up.", "入口附近有个陷阱：一段单向的崖边，一旦掉下去就会落回你来时的那条路，而且没有明显能爬回去的路。"],
+    ["Claude was using the PokéCenter, a building at the mountain’s entrance, as a landmark, so whether it walked off the ledge depended on which side of the mountain it thought the PokéCenter was on.", "Claude 把宝可梦中心（PokéCenter，山入口处的一栋建筑）当地标，所以它会不会从崖边掉下去，取决于它以为宝可梦中心在山哪一侧。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["At one point, Claude wrote down (incorrectly) that the PokéCenter was on the east side.", "有一次，Claude（错误地）记下宝可梦中心在东侧。"],
+    ["When it walked out of the PokéCenter, it announced, “Mt Moon is behind me,” and updated its notes: “Mt Moon DONE.”", "它走出宝可梦中心时宣称“月见山在我身后”，并更新笔记：“月见山 完成。”"],
+    ["But Mt. Moon was not behind it.", "但月见山并不在它身后。"],
+    ["A few actions later, Claude went over the ledge and landed back on the route it had come from (Figure 7).", "几步操作之后，Claude 从崖边掉了下去，落回了它来时的那条路（图 7）。"],
+    ["Its navigation tool didn’t show the drop, so Claude concluded, “I overshot far west,” and that it had been on the correct side all along.", "它的导航工具没有显示这次坠落，于是 Claude 断定“我往西走过头了”，并认为自己一直都在正确的那一侧。"],
+    ["It hadn’t.", "它并没有。"]
+   ]
+  },
+  { "t": "fig", "fig": "fig7" },
+  {
+   "t": "p",
+   "s": [
+    ["A corrected memory note changed the outcome in Pokémon.", "一条被修正的记忆笔记，改变了宝可梦里的结局。"],
+    ["With the uncorrected note, Claude says, “Mt Moon is behind me,” heads for the next city, and ends up back on the route it came from.", "笔记没修正时，Claude 说“月见山在我身后”，朝下一座城市走，结果又回到了来时的路上。"],
+    ["With the note corrected by dreaming, it says, “Now I need to find the Mt Moon cave entrance to re-enter,” and goes back into the cave.", "笔记被「做梦」修正后，它说“现在我得找到月见山洞口重新进去”，然后回头进了洞。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["We then tested whether dreaming could help Claude avoid this trap.", "接着我们测试了「做梦」能否帮 Claude 避开这个陷阱。"],
+    ["We ran dreaming on the memory folder that contained the wrong location for the PokéCenter: Claude checked the note against the session transcript, caught its error, and rewrote it.", "我们在那个记着错误宝可梦中心位置的记忆文件夹上跑了一次「做梦」：Claude 拿笔记和会话记录核对，发现了自己的错误，并改写过来。"],
+    ["The transcript gave Claude a ground truth to validate its memory against.", "会话记录给了 Claude 一个可以用来校验记忆的基准事实。"],
+    ["With the corrected memory note, Claude went straight back into Mt. Moon and eventually reached Cerulean City.", "带着修正后的记忆笔记，Claude 径直回到月见山，最终到达了华蓝市（Cerulean City）。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["In the run with the uncorrected note, Claude dropped back onto that earlier route three times.", "在笔记未修正的那次运行里，Claude 三次掉回之前那条路。"],
+    ["After the third failure, Claude seemed to give up, writing, “I’m going to stop rather than keep looping.”", "第三次失败后，Claude 似乎放弃了，写道：“我打算停下来，而不是继续绕圈。”"],
+    ["Our setup’s automatic reply instructed it to continue.", "我们这套设置的自动回复指示它继续。"],
+    ["So it did, all the way back to Pewter City, the town before the mountain, where it hoped to heal and restock.", "它照做了，一路走回山前的小镇深灰市（Pewter City），希望在那里治疗和补给。"],
+    ["The run ended without Claude ever reaching Cerulean City.", "那次运行结束时，Claude 始终没能到达华蓝市。"]
+   ]
+  },
+  { "t": "fig", "fig": "fig8" },
+  {
+   "t": "p",
+   "s": [
+    ["Dreaming corrects the memory, and Claude goes back into the cave and reaches the next city.", "「做梦」修正了记忆，Claude 回到洞里，到达了下一座城市。"],
+    ["The run with the uncorrected note (“Raw memory”) never gets past the mountain, and neither does the run with no memory.", "笔记未修正的那次运行（“原始记忆”）从未翻过这座山，无记忆的那次也没有。"]
+   ]
+  }
+ ]
+}

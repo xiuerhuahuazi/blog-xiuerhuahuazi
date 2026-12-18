@@ -1,0 +1,299 @@
+{
+  "id": "cases",
+  "num": "06",
+  "level": 2,
+  "head_en": "Use cases",
+  "head_zh": "能用在什么地方",
+  "gist_zh": "作者给了十类场景：大规模迁移、深度研究、深度验证、排序、规则遵循、根因排查、大规模分诊、探索与品味、评测、模型路由。每一类都写清了「拆成什么单位、派多少智能体、怎么合并」。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Think creatively of when and how to ask Claude Code to make dynamic workflows.",
+          "想清楚何时、以及怎样让 Claude Code 去搭动态工作流，这需要一点想象力。"
+        ],
+        [
+          "I’ve found that workflows are sometimes even more useful for non-technical work.",
+          "我发现工作流有时对非技术工作更有用。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Migrations and refactors",
+      "zh": "迁移与重构"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<a data-link='L10'>Bun</a> was rewritten from Zig to Rust using workflows.",
+          "<a data-link='L10'>Bun</a> 就是从 Zig 迁到 Rust 时用工作流完成的。"
+        ],
+        [
+          "You can read more about how that was done in <a data-link='L11'>Jarred’s thread</a> or see how we run <a data-link='L12'>AI code migrations</a> across million-line codebases.",
+          "具体怎么做的，可以看 <a data-link='L11'>Jarred 的帖子</a>，或看我们怎么在百万行级代码库上做 <a data-link='L12'>AI 代码迁移</a>。"
+        ],
+        [
+          "The key is to break down the task into a series of steps that need to be operated on for example callsites, failing tests, modules, etc.",
+          "关键在于把任务拆成一串要处理的单位，比如调用点、失败的测试、模块等等。"
+        ],
+        [
+          "Spin off a subagent for every fix in a worktree to make the fix, then have another agent adversarially review, and merge them.",
+          "为每一处修复派生一个子智能体，在各自的 worktree 里改完，再由另一个智能体对抗性审查，最后合并。"
+        ],
+        [
+          "Consider telling the agent not to use resource intensive commands so that you can maximally parallelize without running out of resources on your machine.",
+          "可以考虑告诉智能体别用吃资源的命令，这样你就能最大限度并行，而不会把本机资源用光。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Deep research",
+      "zh": "深度研究"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We published a deep research skill (`/deep-research`) inside Claude Code that uses dynamic workflows.",
+          "我们在 Claude Code 里发布了一个深度研究技能（`/deep-research`），用的就是动态工作流。"
+        ],
+        [
+          "Specifically, it fans-out web searches, fetches sources, adversarially verifies their claims, and synthesizes a cited report.",
+          "具体说，它扇出网络搜索、抓取来源、对每一条论断做对抗性验证，最后汇总成一份带引用的报告。"
+        ],
+        [
+          "But you may do this sort of research for more than just web searches.",
+          "但这种研究不只是网络搜索。"
+        ],
+        [
+          "For example, asking Claude to compile a status report from context in Slack or to research how a feature works by exploring a codebase in-depth.",
+          "比如让 Claude 从 Slack 里的上下文汇编一份状态报告，或深入探索代码库，弄清某个功能是怎么实现的。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Deep verification",
+      "zh": "深度验证"
+    },
+    {
+      "t": "fig",
+      "fig": "fig4"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "On the other hand, if you have a report where you want to check and source every factual claim that it references you may want to generate a workflow which has one agent identify all of the factual claims and then spin off a subagent to check each one in-detail.",
+          "反过来，如果你有一份报告，想逐条核对并标注它引用的每一个事实论断，你可能会想要一个工作流：让一个智能体找出所有事实论断，再为每一条派生一个子智能体去做细致核查。"
+        ],
+        [
+          "You could also have a verification agent check the source subagent to make sure its source is high quality.",
+          "你还可以再配一个核查智能体去检查负责找来源的子智能体，确认它的来源质量足够高。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Sorting",
+      "zh": "排序"
+    },
+    {
+      "t": "fig",
+      "fig": "fig5"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "You may have a list of items that you want to sort by some qualitative measurement that you believe that Claude Code is good at evaluating, for example: support tickets sorted by severity of the bug.",
+          "你可能有一堆条目，想按某些你认为 Claude Code 擅长评估的定性指标排序，比如：按 bug 的严重程度给支持工单排序。"
+        ],
+        [
+          "But if you try to sort 1000+ rows in one prompt, quality degrades and it won't fit in context.",
+          "但如果你试图在一次提示里排 1000 行以上，质量会下降，而且根本放不进上下文。"
+        ],
+        [
+          "Instead run a tournament, a pipeline of pairwise-comparison agents (comparative judgment is more reliable than absolute scoring), or bucket-rank in parallel then merge.",
+          "更好的做法是跑一场锦标赛——一串两两比较的智能体（比较判断比绝对打分更可靠）；或者并行做分桶排序，再合并。"
+        ],
+        [
+          "Each comparison is its own agent, so the deterministic loop holds the bracket and only the running order stays in context.",
+          "每次比较都是它自己的智能体，确定性的循环只负责维护对阵表，上下文里只留当前的对局。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Memory and rule adherence",
+      "zh": "记忆与规则遵循"
+    },
+    {
+      "t": "fig",
+      "fig": "fig6"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "If you have a particular set of rules that you find Claude misses or struggles with, even when put into the `CLAUDE.mds`, create a workflow with a list of rules that must be checked by verifier agents—one verifier per rule.",
+          "如果你有一组特定规则，发现 Claude 老是漏、或者即便写进 `CLAUDE.md` 也做不好，那就建一个工作流，把规则列成清单，让验证智能体逐条检查——一条规则一个验证者。"
+        ],
+        [
+          "Creating a skeptic persona subagent to review the rules to make sure they are in line will help avoid too many false positives.",
+          "再建一个「怀疑者」人格的子智能体去复核这些规则是否站得住，能帮你避免太多误报。"
+        ],
+        [
+          "The reverse direction works too: mine your recent sessions and code review comments for corrections you keep making, cluster them with parallel agents, adversarially verify each candidate (would this rule have prevented a real mistake?), and then distill the survivors back into a `CLAUDE.md`.",
+          "反方向也成立：翻你最近的会话和代码审查意见，挖出你反复在纠正的点，用并行智能体聚类，再对每个候选规则做对抗性验证（这条规则真能挡住一次真实的错误吗？），最后把活下来的写回 `CLAUDE.md`。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Root-cause investigation",
+      "zh": "根因排查"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Debugging works best when you come up with several independent hypotheses and test them, but if you’re only using one context window, Claude can run into self-preferential bias.",
+          "调试最有效的做法，是想出几个互相独立的假设再分别验证；但如果你只有一个上下文窗口，Claude 容易陷进自我偏好偏差。"
+        ],
+        [
+          "A workflow can structurally prevent this by spinning up agents to generate hypotheses from disjoint evidence.",
+          "工作流可以从结构上防止这一点：派生智能体，让它们从彼此不重叠的证据里各自提出假设。"
+        ],
+        [
+          "For example, separate agents for logs, files, and data.",
+          "比如日志、文件、数据各派一个智能体。"
+        ],
+        [
+          "Each hypothesis can then face a panel of verifiers and refuters.",
+          "然后每个假设都要面对一组验证者和反驳者。"
+        ],
+        [
+          "This isn't just for code.",
+          "这并不只适用于代码。"
+        ],
+        [
+          "Workflows can be used for sales (why did sales drop in March?), data engineering (why did this pipeline fail?), or any post-mortem exercise.",
+          "工作流可以用在销售（三月销量为什么掉了？）、数据工程（这条管道为什么失败？），或任何复盘场合。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Triaging at scale",
+      "zh": "大规模分诊"
+    },
+    {
+      "t": "fig",
+      "fig": "fig7"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Every team has a support queue, bug reports, or some other backlog that cannot be fully processed by humans.",
+          "每个团队都有支持队列、bug 报告，或某些其他人力处理不完的积压。"
+        ],
+        [
+          "A triage workflow classifies each item, dedupes against what's already tracked, and takes action.",
+          "一个分诊工作流会给每个条目分类、跟已有记录去重，然后采取动作。"
+        ],
+        [
+          "This could mean attempting the fix or escalating to a human user.",
+          "这个动作可能是尝试修复，也可能是升级给人。"
+        ],
+        [
+          "A useful pattern for triage workflows is quarantine.",
+          "分诊工作流有个好用的模式叫隔离（quarantine）。"
+        ],
+        [
+          "This involves barring the agents that read untrusted public content from taking high-privilege actions, which are instead done by the agents in charge of acting on the information.",
+          "具体做法是不让读取不可信公开内容的智能体拥有高权限操作，那些操作交给专门负责依据信息行动的智能体去做。"
+        ],
+        [
+          "Pair triage workflows with /loop to have Claude do this continuously.",
+          "把分诊工作流和 /loop 搭配，就能让 Claude 持续做这件事。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Exploration and taste",
+      "zh": "探索与品味"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Workflows can be useful when exploring different approaches to a solution, especially when it is taste based, like design or naming, and would benefit from a rubric.",
+          "探索同一个问题的不同解法时，工作流也有用，尤其当解法是品味问题（比如设计、命名），并且能受益于一套评分标准。"
+        ],
+        [
+          "Try asking Claude to explore a bunch of solutions, and give a review agent a rubric for what a good solution looks like.",
+          "可以试着让 Claude 探索一批解法，再给一个评审智能体一套「好解法长什么样」的评分标准。"
+        ],
+        [
+          "The task is complete when the review agent feels like it has met the criteria.",
+          "当评审智能体觉得满足了判据，任务就算完成。"
+        ],
+        [
+          "Solutions can also be ordered or selected via a tournament based on the rubric.",
+          "也可以按评分标准，通过锦标赛来排序或挑选解法。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Evals",
+      "zh": "评测"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "You can run lightweight evals for particular tasks by spinning off separate agents in a worktree and then spinning off comparison agents to compare and grade the specific outputs against a rubric.",
+          "你可以为特定任务跑轻量评测：在 worktree 里派生若干独立智能体，再派生比较智能体，按评分标准对比并给具体输出打分。"
+        ],
+        [
+          "For example, <a data-link='L13'>evaluating and then refining a skill</a> you’ve created against a particular criteria.",
+          "比如，按某个特定判据<a data-link='L13'>评测并打磨你写的一个技能</a>。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Model and intelligence routing",
+      "zh": "模型与智能路由"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Create a classifier agent tuned to your tasks that decides which model to use.",
+          "建一个针对你任务调好的分类器智能体，由它决定用哪个模型。"
+        ],
+        [
+          "This can be helpful when your task will involve many tool calls and conducting research prior to execution can identify the best model for the job.",
+          "当你的任务包含大量工具调用时，这个很有用：执行前先做一轮研究，能找出最合适的模型。"
+        ],
+        [
+          "For example, the best model for the task “explain how the auth module works” depends on how many files in the auth module there are and the shape of the codebase.",
+          "比如「讲讲 auth 模块怎么工作」这个任务，最佳模型取决于 auth 模块里有多少文件、代码库长什么形状。"
+        ],
+        [
+          "A classifier agent can do this research and then <a data-link='L14'>route to Sonnet or Opus</a> based on the expected complexity of the task.",
+          "分类器智能体可以先做这轮研究，再按任务预期的复杂度<a data-link='L14'>路由到 Sonnet 或 Opus</a>。"
+        ]
+      ]
+    }
+  ]
+}

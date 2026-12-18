@@ -1,0 +1,85 @@
+{
+  "title_en": "Building a C compiler with a team of parallel Claudes",
+  "title_zh": "让一队 Claude 并行写 C 编译器：先把失败拆开",
+  "subtitle_zh": "16 个 Claude 智能体、近 2,000 次会话、两周、约 2 万美元——造出一台能构建 Linux 6.9 的 Rust 版 C 编译器。关键不是多开几个窗口，而是测试、锁、GCC 参照，以及一整套为 Claude 设计的环境。",
+  "source_url": "https://www.anthropic.com/research/building-c-compiler",
+  "published": "2026-02-05",
+  "org_en": "Nicholas Carlini · Anthropic",
+  "read_min": 10,
+  "overview_title_zh": "60 秒速览：这篇文章在说什么",
+  "overview_zh": [
+    "**一句话结论**：让一队 Claude 自主干长活的关键不是多开会话，而是环境设计——把工作拆成可独立验证的小块，用近乎完美的测试与参照告诉每个智能体「做对了没有」。",
+    "**骨架**：外面一个 while 循环让 Claude 做完一个任务立刻接下一个；16 个实例各有 Docker 容器与 /workspace 工作副本，共用裸 Git 上游，用 current_tasks/ 的锁文件认领任务——没有总调度，也没有管理高层目标的流程。",
+    "**关键教训**：测试要近乎完美；按 Claude 的处境设计环境（README / 进度文件、短而有用的日志、--fast 抽样）；Linux 内核卡住所有人时，用 GCC 当参考判定器把大失败拆成按文件并行的小故障，再加 delta debugging 找组合故障；还可以让专门角色分别管文档、性能、生成代码与代码质量。",
+    "**结果与边界**：两周近 2,000 次会话、20 亿输入 token / 1.4 亿输出 token、略低于 2 万美元，换来一个 100,000 行的编译器——能构建可启动的 Linux 6.9（x86 / ARM / RISC-V），也能编译 QEMU、FFmpeg 等，并在多数测试套件（包括 GCC torture tests）上达到 99% 通过率。但 16 位 x86 启动阶段仍调用 GCC；没有自己的汇编器/链接器；生成代码不如关闭全部优化的 GCC；Rust 代码质量也只是尚可。",
+    "**作者的态度**：这是测能力上限的基准测试，不是能直接用的工具；测试通过不等于工作完成，完全自主的开发有真实风险——他既兴奋，又感到不安。"
+  ],
+  "overview_foot_zh": "读法建议：先读「Enabling long-running Claudes」和「Running Claude in parallel」看骨架，再读「Lessons」四节看方法；「Evaluation」那一节的数字与限制，是作者特意标出来的边界。",
+  "compare_zh": {
+    "left_title": "单个 Claude Code 会话：面对一个长任务",
+    "left_items": [
+      "需要有人在线上陪着，不断给下一步输入",
+      "一次只能做一件事；要并行调试多个问题就得排队",
+      "一个上下文里什么都干，难以专门化",
+      "做到一半也会停下来等你继续输入（问题、进度更新或澄清请求）",
+      "面对 Linux 内核这种巨型任务时，多开几个会话也只能撞上同一个 bug"
+    ],
+    "right_title": "本文的智能体团队：循环 + 并行 + 可验证环境",
+    "right_items": [
+      "外面套 while 循环：做完一个立刻接下一个（放在容器里跑）",
+      "16 个实例各有 Docker 容器与 /workspace 工作副本，经共享 Git 上游合并",
+      "current_tasks/ 里的锁文件 + Git 同步，替它们避免重复认领同一任务",
+      "GCC 当参考判定器，把内核这个大失败拆成按文件的小故障；再设专门角色",
+      "把精力花在测试与反馈：近乎完美的验证器、可 grep 的日志、--fast 抽样"
+    ],
+    "foot_zh": "对照表由译者按原文整理，不是原文自带的表格；左栏概括单会话的局限，右栏是原文给出的做法。"
+  },
+  "notes": [
+    {
+      "id": "N1",
+      "title_zh": "Ralph-loop 与 --dangerously-skip-permissions",
+      "body_zh": "Ralph-loop 是社区里的一种做法：用一个 while 循环反复把同一段提示词交给 Claude Code，让它在多轮里持续迭代（原文说「见过的话应该很眼熟」）。脚本里的 --dangerously-skip-permissions 会让 Claude Code 跳过逐条的权限确认，所以作者紧接着提醒：把这段循环放到容器里跑，别放在自己的真机上。"
+    },
+    {
+      "id": "N2",
+      "title_zh": "什么是 bare git repo（裸仓库）",
+      "body_zh": "裸仓库（bare repository）是不带工作区的 Git 仓库，只保存版本历史与引用，通常用来当共享上游。每个智能体在 Docker 容器里把裸仓库克隆到自己的工作区 /workspace，完成后把提交推回 /upstream。"
+    },
+    {
+      "id": "N3",
+      "title_zh": "GCC 这个「参考判定器」怎样定位故障",
+      "body_zh": "做法是：随机选内核里的大部分文件用 GCC 编译，只有剩下的文件用 Claude 的编译器；如果整个内核能正常工作，说明问题不在 Claude 负责的那部分文件。如果坏了，就把其中一部分改回 GCC 再试，逐步缩小范围。作者接着说，之后还要用 delta debugging 找「合在一起才失败、单独跑都正常」的文件对。"
+    },
+    {
+      "id": "N4",
+      "title_zh": "delta debugging（增量调试）",
+      "body_zh": "一种自动缩小故障范围的调试技术：面对一个会失败的输入或改动集合，不断尝试删减/二分，最终找到一个尽量小的、仍能让问题复现的组合。原文用它来找「两个文件单独编译都正常、合在一起才失败」这样的文件对。"
+    },
+    {
+      "id": "N5",
+      "title_zh": "SSA IR 是什么",
+      "body_zh": "SSA（Static Single Assignment，静态单赋值）是一种中间表示（IR）：要求每个变量只被赋值一次，通过 φ 函数处理分支汇合。它让编译器更容易分析数据流，是很多优化 pass 的常见基础；原文里作者只说要求有 SSA IR，没规定具体实现。"
+    },
+    {
+      "id": "N6",
+      "title_zh": "clean-room（净室实现）",
+      "body_zh": "净室实现指在没有参考别人的实现、也没有联网获取代码的条件下独立写出实现。原文强调 Claude 开发期间从未联网，且只依赖 Rust 标准库。"
+    },
+    {
+      "id": "N7",
+      "title_zh": "GCC torture test suite（酷刑测试套件）",
+      "body_zh": "GCC 测试套件里的一类测试：同一批测试程序会用许多不同的编译选项重复运行（torture options），用来压编译器的边界情况。原文说这份编译器在包括它在内的大多数测试套件上通过率达到 99%。"
+    },
+    {
+      "id": "N8",
+      "title_zh": "16 位实模式、66/67 前缀与 32K 限制",
+      "body_zh": "x86 启动早期要跑在 16 位实模式；Linux 内核启动代码有约 32K 的生成代码上限。66/67 是 x86 的指令前缀，可在 16 位代码里使用 32 位操作数与地址。作者说 Claude 的编译器能生成正确的 16 位代码，但产物超过 60KB，远超 Linux 的 32K 限制，于是这一阶段改用 GCC；ARM 与 RISC-V 无需这一步。"
+    }
+  ],
+  "typos": [],
+  "foot_zh": "原文 © Nicholas Carlini / Anthropic，2026-02-05 发表于 Anthropic Research。本页为英中逐句对照的学习用译本；速览、对照表、本节要点与译注为译者所加，原文没有。",
+  "link_stats": {
+    "refs": 5,
+    "images": 1
+  }
+}

@@ -1,0 +1,95 @@
+{
+ "figures": [
+  {
+   "id": "fig1",
+   "alt_en": "To activate skills, all you need to do is write a SKILL.md file with custom guidance for your agent.",
+   "title_zh": "Agent + Skills + 虚拟机：技能目录住在文件系统里",
+   "caption_zh": "原文第一张总览图：左边的 Agent configuration 列出 Core system prompt、Equipped Skills（bigquery、docx、nda-review、pdf、pptx … xlsx）和 Equipped MCP servers；右边 Agent virtual machine 提供 Bash / Python / Nodejs 与 File system，技能目录（如 skills/pdf/ 下的 SKILL.md、forms.md、reference.md、extract_fields.py）就存在文件系统里。",
+   "how_to_read": [
+    "从左栏 Agent configuration 看起：最上面是 Core system prompt，下面是 Equipped Skills 一排技能名（bigquery、docx、nda-review、pdf、pptx、…、xlsx）。",
+    "左下 Equipped MCP servers 有三个 MCP server 框，通过下方连线指向 Remote MCP servers (elsewhere on the internet)——服务器在别处，技能目录则在本地。",
+    "中间绿框 Contents of Skill directories live in the agent computer’s file system 指向右侧 Agent virtual machine 的 File system；右边列了 skills/bigquery/、skills/docx/、skills/nda-review/、skills/pdf/ 等文件夹。",
+    "看 skills/pdf/ 里的文件：SKILL.md、forms.md、reference.md、extract_fields.py——正好对应后文 PDF 技能的层级与脚本；虚拟机里还备着 Bash、Python、Nodejs 三个执行环境。"
+   ],
+   "takeaway_zh": "技能是放在 agent 文件系统里的目录，MCP 服务器则在远程；宿主用 Bash/Python 等工具按需读取与执行。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig2",
+   "alt_en": "Anatomy of a SKILL.md file including the relevant metadata: name, description, and context related to the specific actions the skill should take.",
+   "title_zh": "一个简单的 SKILL.md：上半是 YAML Frontmatter，下半是 Markdown 正文",
+   "caption_zh": "原文拆解 pdf/SKILL.md 的两段：蓝色 YAML Frontmatter 里有 name: pdf 与 description（说明这份 PDF 工具包能提取文本与表格、合并/拆分文档、填写表单）；浅色 Markdown 部分从 ## Overview 与 ## Quick Start 开始，并让读者去看 ./reference.md 与 ./forms.md。",
+   "how_to_read": [
+    "先看蓝色框 YAML Frontmatter：name: pdf 与 description: Comprehensive PDF toolkit for extracting text and tables, merging/splitting documents, and filling-out forms.——这两项是启动时进入系统提示的内容。",
+    "再看下半 Markdown 的标题：## Overview 与 ## Quick Start；开头就说进阶内容见 ./reference.md，要填 PDF 表单就读 ./forms.md。",
+    "Quick Start 的代码示例用 from pypdf import PdfReader, PdfWriter 读取 document.pdf 并打印页数——正文直接给了可用的起点。",
+    "注意上下两段的边界：frontmatter 用 --- 包起来，结束后才是 Markdown 正文——这就是第 1 层与第 2 层在同一个文件里的分界。"
+   ],
+   "takeaway_zh": "同一个 SKILL.md 里，YAML 头部负责「何时用」，Markdown 正文负责「怎么做」；更深的内容指向 ./reference.md 与 ./forms.md。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig3",
+   "alt_en": "How to bundle additional content into a SKILL.md file.",
+   "title_zh": "Bundling additional content：SKILL.md 用链接把细节拆到 reference.md 与 forms.md",
+   "caption_zh": "原文把 PDF 技能拆成三份：左边 pdf/SKILL.md，右上 pdf/reference.md（PDF Processing Advanced Reference：pypdfium2 等进阶内容），右下 pdf/forms.md（先判断 PDF 是否有可填表单字段，再走 Fillable fields 或 Non-fillable fields）。SKILL.md 里的 ./reference.md 与 ./forms.md 分别用箭头指向对应文件。",
+   "how_to_read": [
+    "先看左边 pdf/SKILL.md 的 Overview：它写着 advanced features… see ./reference.md，以及 If you need to fill out a PDF form, read ./forms.md——两个 ./ 链接分别指向右边两份文件。",
+    "右上 pdf/reference.md 的标题是 PDF Processing Advanced Reference，里面提到 pypdfium2 Library (Apache/BSD License) 等进阶库——只在需要时才读。",
+    "右下 pdf/forms.md 开头就让你运行脚本判断 PDF 有没有可填的 form fields，再按结果去看 Fillable fields 或 Non-fillable fields。",
+    "两条橙黄箭头和文件名标签是原文的标注：核心 SKILL.md 保持精简，具体分支交给第三层文件。"
+   ],
+   "takeaway_zh": "SKILL.md 保持精简；细分场景写进 reference.md / forms.md，用 ./ 相对引用让 Claude 按需打开。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig4",
+   "alt_en": "This image depicts how progressive disclosure of context in Skills.",
+   "title_zh": "渐进式披露三层表：每层放什么、何时载入、约多少 token",
+   "caption_zh": "原文的渐进式披露表格（表头 Level / File / Context Window / # Tokens）：Level 1 是 SKILL.md Metadata (YAML)，Always loaded，约 100 token；Level 2 是 SKILL.md Body (Markdown)，Loaded when Skill triggers，<5k token；Level 3+ 是 Bundled files (text files, scripts, data)，Loaded as-needed by Claude，unlimited*。",
+   "how_to_read": [
+    "先读表头四列：Level、File、Context Window、# Tokens——它把「放什么、何时载入、多少 token」对在一起。",
+    "第 1 行：SKILL.md Metadata (YAML) 是 Always loaded，~100 token；这就是每装一个技能只预付的那一点点成本。",
+    "第 2 行：SKILL.md Body (Markdown) 只在 Loaded when Skill triggers 时读入，<5k token；第 3+ 行由 Claude Loaded as-needed，标成 unlimited*（带星号，原文没有附注）。",
+    "从 1 到 3+ 的三行，就是正文说的 first / second / third level of detail。"
+   ],
+   "takeaway_zh": "按需加载：第 1 层约 100 token 常驻，第 2 层等触发才读，第 3+ 层才按需打开，所以可打包的内容没有实际上限。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig5",
+   "alt_en": "This image depicts how skills are triggered in your context window.",
+   "title_zh": "触发与加载：一个 PDF 请求怎样把 SKILL.md 与 forms.md 依次读进上下文窗口",
+   "caption_zh": "原文的上下文窗口示意：顶部 Agent’s System Prompt 后跟着 bigquery、docx、nda-review、pdf、pptx、…、xlsx 的短片段；用户消息是 Fill out this PDF…（附带 /mnt/uploads/order_form.pdf）后，Claude 说要用 PDF Skill，并用 Bash 读 /mnt/skills/pdf/SKILL.md，再读 /mnt/skills/pdf/forms.md。",
+   "how_to_read": [
+    "从最上方的 Context Window 看起：Agent’s System Prompt 下面一排 bigquery、docx、nda-review、pdf、pptx、…、xlsx；左侧绿框 Short snippets from each Skill appended to the system prompt 说明这里只有短片段。",
+    "再看用户消息：User: Fill out this PDF based on what you know about me，下面 Attached: /mnt/uploads/order_form.pdf（左侧标注 Initial message from user）。",
+    "Claude 的回复是 Certainly! I’ll use the PDF Skill to help：右侧绿框写着 Claude decides to “trigger” the PDF Skill by reading it，对应 Tool use: Bash(“cat /mnt/skills/pdf/SKILL.md”) 和它的 Tool result。",
+    "往下又出现 Tool use: Bash(“cat /mnt/skills/pdf/forms.md”)，右侧绿框说 Claude decides to follow the reference from the SKILL.md to the forms.md file，最后是 forms.md 的 Tool result。",
+    "两条绿框注释把动作对应到「触发技能」与「顺着引用读下一层文件」——上下文窗口里因此只多了这两个文件。"
+   ],
+   "takeaway_zh": "技能靠系统提示里的短片段被发现；命中后 Claude 才用 Bash 依次读取 SKILL.md 和它引用的 forms.md。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig6",
+   "alt_en": "This image depicts how code is executed via Skills.",
+   "title_zh": "Bundling executable scripts：forms.md 把 ./extract_fields.py 交给 Claude 运行",
+   "caption_zh": "原文把可执行脚本也当作技能打包内容：左边 pdf/forms.md 的指令里写着运行 python ./extract_fields.py <input.pdf> <fields.json>，这条 ./extract_fields.py 被高亮并用箭头连到右边的 pdf/extract_fields.py；右边是 from pypdf import PdfReader 的 Python 实现，含 write_field_info 与 __main__ 参数检查。",
+   "how_to_read": [
+    "左边是 pdf/forms.md，右边是 pdf/extract_fields.py：箭头从 forms.md 里高亮的 ./extract_fields.py 指向右侧脚本，说明指令通过相对路径调用它。",
+    "左边还写着 python scripts/check_fillable_fields <file.pdf>：先检查 PDF 有没有可填字段，再按结果去 Fillable fields 或 Non-fillable fields。",
+    "右边脚本从 from pypdf import PdfReader 开始，定义 def write_field_info(pdf_path, output_path)，并在 if __name__ == “__main__”: 里检查 len(sys.argv) != 3 后打印用法。",
+    "左下那段指令还给出 python ./extract_fields.py <input.pdf> <fields.json>：传入 PDF 与输出 JSON 的路径；这就是 Claude 可以运行、却不必读进上下文的工具。"
+   ],
+   "takeaway_zh": "技能不只教步骤，还能带可执行脚本：在 forms.md 里指向 ./extract_fields.py，让 Claude 按需运行得到确定的结果。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  }
+ ]
+}

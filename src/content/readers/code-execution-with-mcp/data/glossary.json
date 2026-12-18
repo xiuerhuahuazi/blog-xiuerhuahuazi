@@ -1,0 +1,123 @@
+{
+ "terms": [
+  {
+   "key": "mcp",
+   "en": "MCP",
+   "zh": "模型上下文协议",
+   "def_zh": "Model Context Protocol：一套开放标准，让 AI 应用与外部数据源、工具和工作流传入传出，不用为每一对连接写定制集成。",
+   "analogy_zh": "AI 应用的 USB-C 口：一次接入，到处连接。"
+  },
+  {
+   "key": "mcp_server",
+   "en": "MCP server",
+   "zh": "MCP 服务器",
+   "def_zh": "通过 MCP 对外提供工具、资源或提示词的服务端程序；本文里它就是各种工具（Google Drive、Salesforce 等）的提供方。",
+   "analogy_zh": "像接线板上的一个插口：背后连着一类工具。"
+  },
+  {
+   "key": "mcp_client",
+   "en": "MCP client",
+   "zh": "MCP 客户端",
+   "def_zh": "宿主应用里负责与 MCP 服务器通信、把工具定义交给模型并调度调用循环的那一层；中间结果也要经它往返。",
+   "analogy_zh": "像管家：替模型去取工具说明、收结果、再送回去。"
+  },
+  {
+   "key": "context_window",
+   "en": "context window",
+   "zh": "上下文窗口",
+   "def_zh": "模型一次运行里能读取的 token 总量；系统提示、工具定义、用户消息、调用结果都挤在这里。",
+   "analogy_zh": "像一张摊开的桌面：放太多东西就没地方干活了。"
+  },
+  {
+   "key": "tool_definitions",
+   "en": "tool definitions",
+   "zh": "工具定义",
+   "def_zh": "每个工具的名字、描述、参数和返回说明；客户端通常把它们预先全部塞进上下文，供模型直接调用。",
+   "analogy_zh": "像一整柜的说明书，模型还没干活就得先全读一遍。"
+  },
+  {
+   "key": "tool_results",
+   "en": "tool results",
+   "zh": "工具结果",
+   "def_zh": "工具调用返回的内容，比如文档全文、表格的行；直接调用模式下，它们要经过模型才能传给下一个工具。",
+   "analogy_zh": "像快递包裹：直接调用是一条条搬过前台。"
+  },
+  {
+   "key": "tool_calls",
+   "en": "tool calls",
+   "zh": "工具调用",
+   "def_zh": "模型请求某个工具执行动作并传入参数；直接调用模式下，每次调用与结果都要穿过模型。",
+   "analogy_zh": "像让模型写一张张「请办这件事」的便条。"
+  },
+  {
+   "key": "code_execution",
+   "en": "code execution",
+   "zh": "代码执行",
+   "def_zh": "让智能体写代码、并在执行环境里运行；本文用它把 MCP 服务器当作代码 API 来调用，而不是直接调工具。",
+   "analogy_zh": "与其让模型一件件跑腿，不如让它写个脚本把活一起干完。"
+  },
+  {
+   "key": "agent_harness",
+   "en": "agent harness",
+   "zh": "智能体运行框架",
+   "def_zh": "让模型能像智能体一样行动的整个系统：处理输入、编排工具调用、管理上下文与权限。",
+   "analogy_zh": "像让演员上场的舞台和场务：灯光、道具、提词器都归它。"
+  },
+  {
+   "key": "progressive_disclosure",
+   "en": "progressive disclosure",
+   "zh": "渐进式披露",
+   "def_zh": "先给出可发现的简要目录，让智能体按需索取完整定义或数据；把工具文件摆在文件系统里、按需读，就是其中一种。",
+   "analogy_zh": "先看菜单，再点想吃的菜，不必把整本菜谱背下来。"
+  },
+  {
+   "key": "pii",
+   "en": "PII",
+   "zh": "个人身份信息（PII）",
+   "def_zh": "Personally Identifiable Information：比如姓名、邮箱、电话；本文明说 MCP 客户端可以自动把它们令牌化再交给模型。",
+   "analogy_zh": "需要过手、但不必让模型看见真名的敏感字段。"
+  },
+  {
+   "key": "tokenize",
+   "en": "tokenize",
+   "zh": "令牌化",
+   "def_zh": "用占位符（如 [EMAIL_1]）替换敏感数据，让模型只看到令牌；真正要用时再由客户端查表还原。",
+   "analogy_zh": "像把真名换成编号：模型只认编号，台账在客户端手里。"
+  },
+  {
+   "key": "sandboxing",
+   "en": "sandboxing",
+   "zh": "沙箱",
+   "def_zh": "把运行中的代码圈在受限环境里：限制能读写的文件、能访问的网络和可用资源，降低生成代码带来的风险。",
+   "analogy_zh": "像给实验员一间防护到位的实验室，而不是整栋大楼。"
+  },
+  {
+   "key": "skills",
+   "en": "Skills",
+   "zh": "技能（Skills）",
+   "def_zh": "装着可复用指令、脚本和资源的文件夹，模型可引用、可按需加载；给保存的函数加一个 SKILL.md，就成了结构化技能。",
+   "analogy_zh": "把做熟的套路打包成菜谱，下次直接照着做。"
+  },
+  {
+   "key": "tool_composition",
+   "en": "tool composition",
+   "zh": "工具组合",
+   "def_zh": "把多种工具/能力灵活串起来完成一个任务；原文把「更好的工具组合」列为代码执行带来的好处之一。",
+   "analogy_zh": "像把几张单功能积木拼成一台能干活的机器。"
+  },
+  {
+   "key": "state_persistence",
+   "en": "state persistence",
+   "zh": "状态持久化",
+   "def_zh": "把中间结果写进文件，让智能体可以跨多次操作继续工作、跟踪进度，并把可用的代码留作以后复用。",
+   "analogy_zh": "像把草稿存档：下次开门接着做，不用重新来。"
+  },
+  {
+   "key": "token",
+   "en": "token",
+   "zh": "token",
+   "def_zh": "大模型读写文本的计量单位，可以是一个词，也可以是词的一部分；上下文窗口的长度与调用成本都按它来算。",
+   "analogy_zh": "像按字计费的稿纸格子：写多少字、读多少字，都占格子也花钱。"
+  }
+ ]
+}

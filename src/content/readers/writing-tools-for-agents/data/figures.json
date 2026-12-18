@@ -1,0 +1,117 @@
+{
+  "figures": [
+    {
+      "id": "fig1",
+      "alt_en": "This is an image depicting how an engineer might use Claude Code to evaluate the efficacy of agentic tools.",
+      "title_zh": "Claude Code 的闭环：写 Gmail MCP 服务器 → 跑评测 → 修 bug",
+      "caption_zh": "正文说可以用 Claude Code 边写工具边优化。左边是 Claude Code 终端：一句提示，它写出 gmail_mcp.py、运行评测，发现 send_email 的 bug 又回去修；右边四个方框是四个评测任务。",
+      "how_to_read": [
+        "先看顶部标题 Collaborating with Claude Code，再看最上方的输入：Write me a Gmail MCP Server then run the Gmail evaluation.",
+        "终端中段 Write(file_path: gmail_mcp.py) 的回显是 Wrote 1,219 lines to gmail_mcp.py；接着 Bash(python evaluate_mcp.py) 打出 Evaluation Report。",
+        "报告里 Accuracy 是 17/20 (85.0%)、Average Task Duration 是 15.77s；下方还有 ... +291 lines (ctrl+r to expand)。",
+        "再往下是 There's a bug in the send_email tool. Let me fix it.，紧接着又 Write(file_path: gmail_mcp.py) 改了 23 行：发现问题→动手修。",
+        "右边四框从上到下：Agent 1 Sending an email、Agent 2 Searching for a report、Agent 3 Summarizing a thread、Agent 4 Deleting a spam email——被评测的四个场景。"
+      ],
+      "takeaway_zh": "写工具、跑评测、修 bug，闭环发生在同一个 Claude Code 会话里。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig2",
+      "alt_en": "This graph measures the test set accuracy of human-written vs. Claude-optimized Slack MCP servers.",
+      "title_zh": "Slack tools：67.4% → 80.1%",
+      "caption_zh": "原文图注：我们内部 Slack 工具的留出测试集表现。纵轴是 Test-Set Accuracy (%)，左柱 Human-written MCP server 为 67.4%，右柱 Claude-optimized MCP server 为 80.1%。",
+      "how_to_read": [
+        "先看顶部标题 Slack tools 和纵轴 Test-Set Accuracy (%)：量的是留出测试集上的准确率，不是开发集。",
+        "左柱 Human-written MCP server 标 67.4%：这是人工写的 Slack 工具基线。",
+        "右柱 Claude-optimized MCP server 标 80.1%：用 Claude 优化后的版本，高出 12.7 个百分点。",
+        "两柱共用同一条 0–100 的纵轴；图上没有误差棒，不能据此谈统计显著性。"
+      ],
+      "takeaway_zh": "同一套 Slack 工具经 Claude 优化，留出集准确率从 67.4% 升到 80.1%。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig3",
+      "alt_en": "This graph measures the test set accuracy of human-written vs. Claude-optimized Asana MCP servers.",
+      "title_zh": "Asana tools：79.6% → 85.7%",
+      "caption_zh": "原文图注：我们内部 Asana 工具的留出测试集表现。纵轴同样是 Test-Set Accuracy (%)：Human-written MCP server 79.6%，Claude-optimized MCP server 85.7%。",
+      "how_to_read": [
+        "标题是 Asana tools，纵轴仍是 Test-Set Accuracy (%)；结构与上一张 Slack 图一样。",
+        "左柱 Human-written MCP server 标 79.6%，是人工写的 Asana 工具基线。",
+        "右柱 Claude-optimized MCP server 标 85.7%，比人工版高 6.1 个百分点。",
+        "和 Slack 图并排看：Claude 优化在两组内部工具上都带来提升，但幅度不同。"
+      ],
+      "takeaway_zh": "Asana 工具经 Claude 优化，留出集准确率从 79.6% 升到 85.7%。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig4",
+      "alt_en": "This code snippet depicts an example of a detailed tool response.",
+      "title_zh": "detailed 格式：每条结果都带 Channel、From、TS 等 ID",
+      "caption_zh": "正文说可以暴露一个 response_format 枚举，让调用方在 detailed 与 concise 之间选。这张图是 detailed 的返回（正文说约 206 tokens）：两条 Slack 搜索结果，Channel、From、Time、TS、Text 都有；第二条还带 Files: bug-report-123.pdf。",
+      "how_to_read": [
+        "先看调用：slack - search (MCP) 传了 query: 「bug」、sort: 「timestamp」、limit: 100，以及 responseFormat: 「detailed」。",
+        "每条结果以 === Result 1 of 89 === 与 Result 2 of 89 === 开头：89 条结果里这里展开了前两条。",
+        "detailed 多出的字段是 Channel（含 C1234567890 这类 ID）、From（含 @jane.doe 及 U 开头 ID）、Time 和 TS: 1705316445.123456。",
+        "还有 Text 与 Files: bug-report-123.pdf——后续调用需要的 ID 与附件线索都在这里。"
+      ],
+      "takeaway_zh": "detailed 用更多 token 换回 Channel、From、TS 等 ID 与文件信息，够发起后续调用。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig5",
+      "alt_en": "This code snippet depicts a concise tool response.",
+      "title_zh": "concise 格式：只留帖子内容与日期，不附 ID",
+      "caption_zh": "同样的 Slack 搜索换成 responseFormat: 「concise」。正文说它只占约三分之一的 token（72 vs. 206）：每行只剩编号、频道、发言人、正文与方括号里的日期，不再有 Channel ID、From ID、TS、Files。",
+      "how_to_read": [
+        "对比上一张：调用仍是 slack - search (MCP)、query: 「bug」、limit: 100，只把 responseFormat 改成「concise」。",
+        "返回是一行一条的列表：1. #dev - @jane.doe: Found a critical bug in the login flow. [Jan 15]。",
+        "第二条是 2. DM - @john.smith: The bug report for issue #123 is ready for review [Jan 14]；省略号表示还没列完。",
+        "注意少了什么：没有 Channel ID、From ID、TS 和 Files；要 thread_ts 得回头取 detailed 的返回。"
+      ],
+      "takeaway_zh": "concise 砍掉 ID、只留内容，换来约三分之一的 token 用量。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig6",
+      "alt_en": "This image depicts an example of a truncated tool response.",
+      "title_zh": "截断的返回：2,847 条只展示前 3 条，但给出摘要与下一步",
+      "caption_zh": "正文说返回太长时可以截断，但要给出有用的引导。这张 Stripe 工具图是范例：2,847 条结果只展示前 3 条，下方给出全部结果的摘要、日期范围，以及三条可以直接照做的查询建议。",
+      "how_to_read": [
+        "先看调用：stripe - transactions_search (MCP) 用了 limit: 5000、responseFormat: 「concise」。",
+        "Found 2,847 transactions matching your query. 与 The results are truncated. Showing first 3 results: 两句：总量 2,847，只列了 3 条。",
+        "表格四列 Date、Description、Amount、Category；三行是 2024-01-15 Acme Corp +$5,200.00、2024-01-14 TechStart +$3,100.00、2024-01-13 Cloud Co. +$3,100.00。",
+        "底部 Summary of all 2,847 results:（Total Revenue: $458,291.00、Date Range: Jan 1 – Jan 15, 2024）之后，To refine these results, you can: 给了三条：查具体商户、按金额区间过滤、翻到 page: 2。"
+      ],
+      "takeaway_zh": "截断不可怕：把总量、摘要与下一步能用的参数写进返回，模型才知道怎么继续查。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig7",
+      "alt_en": "This image depicts an example of an unhelpful tool response.",
+      "title_zh": "反例：只抛 RESOURCE_NOT_FOUND / Invalid value 的错误返回",
+      "caption_zh": "正文说不要给晦涩错误码和堆栈。这张图是反例：asana - user_info 传了 userId: 「john.doe@acme.corp」，返回一段嵌套 JSON，只有 error.code、status、message 和 details，没有说该换成什么。",
+      "how_to_read": [
+        "先看调用：asana - user_info (MCP) 把「john.doe@acme.corp」当成了 userId 传进去。",
+        "返回的 error 对象里，code 是 RESOURCE_NOT_FOUND、status 是 422、message 只写了 Invalid value。",
+        "details 里指明 field 是 userId、value 是 john.doe@acme.corp、type 是 invalid_value；信息到此为止。",
+        "对照下一张 helpful 的错误：同样的错误，那个版本会给出合法 ID 示例并指向 user_search()。"
+      ],
+      "takeaway_zh": "这个错误只说你传的值无效，却没说 userId 该长什么样，模型只能自己猜。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig8",
+      "alt_en": "This image depicts an example of a helpful error response.",
+      "title_zh": "正例：说清原因、给出合法 ID 示例、指向 user_search()",
+      "caption_zh": "正文说错误返回也可以用提示工程来写：要具体、可操作。这张图是正例：同样调用 asana - user_info、同样传了邮箱当 userId，却明确说明失败原因，给出合法 ID 示例，并告诉模型下一步可以调用 user_search()。",
+      "how_to_read": [
+        "先看调用：asana - user_info (MCP) 传的 userId 仍是「john.doe@acme.corp」，与上一张的出错条件相同。",
+        "开头 # Resource Not Found: Invalid userId 点题；## Error Summary 说请求 /api/user/info 失败，因为该 userId 不存在或格式不对。",
+        "## Valid User IDs 列出 Examples: 1928298149291729 与 9381719375914731，把合法值直接摆出来。",
+        "最后 ## Resolving a User ID 给出下一步：Call user_search()——不是让模型猜，而是告诉它可以调哪个工具来解析 ID。"
+      ],
+      "takeaway_zh": "有用的错误 = 错在哪 + 合法值示例 + 下一步动作，是直接能照着改的反馈。",
+      "frame_note_zh": ""
+    }
+  ]
+}

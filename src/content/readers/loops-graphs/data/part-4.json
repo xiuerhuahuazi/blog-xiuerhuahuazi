@@ -1,0 +1,138 @@
+{
+ "id": "four-kinds-of-node-and-one-of-them-is-no",
+ "num": "04",
+ "level": 2,
+ "head_en": "Four kinds of node, and one of them is not a model",
+ "head_zh": "四种节点，其中一种不是模型",
+ "gist_zh": "拆分器、工作者、代码节点、闸门；把能写成确定性代码的步骤交给模型，是在给布线付租金。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Splitter, worker, code node, gate.",
+     "拆分器、工作者、代码节点、闸门。"
+    ],
+    [
+     "That is the whole vocabulary.",
+     "全部术语就这些。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The splitter cuts the work into units and sits at the front.",
+     "拆分器位于最前端，把工作切分成工作单元。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "It decides more than any other node, because splitting by the wrong dimension wastes everything downstream.",
+     "它比其他任何节点都更能决定结果，因为按错误的维度拆分，会让下游的一切都白费。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Cut a repository by folder and four workers audit the same three files.",
+     "按文件夹拆分代码仓库，四个工作者就会审查同样的三个文件。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Cut by blast radius and each one sees something the others cannot.",
+     "按影响半径拆分，每个工作者就都能看到其他工作者看不到的东西。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Workers do one unit each, with one lens, in their own context.",
+     "每个工作者在各自的上下文中，从一个视角处理一个工作单元。"
+    ],
+    [
+     "That last part gets skipped constantly.",
+     "最后这一点总是被忽略。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Give four auditors a shared window and they converge: the first writes a finding, the rest read it, and all four reports centre on the same thing.",
+     "让四个审查者共用一个上下文窗口，它们的判断就会趋同：第一个写下一项发现，其余的读到它，最后四份报告都围绕同一件事展开。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "You paid four times for one opinion with three echoes.",
+     "你花了四倍的钱，买到一个观点和三声回响。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The code node is the one people forget exists.",
+     "代码节点是人们常常忘记其存在的节点。"
+    ],
+    [
+     "Merging, ranking, deduplicating, comparing every export before and after.",
+     "合并、排序、去重、逐一比较每个导出项在变更前后的差异。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "None of that is reasoning.",
+     "这些都不是推理。"
+    ],
+    [
+     "Each has exactly one correct answer, each is a few lines of code, and running it through a model adds cost, latency and variance to a step that had none.",
+     "每一项都只有一个正确答案，用几行代码就能完成，而交给模型处理，却给原本没有这些问题的步骤增加了成本、延迟和结果波动。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "If you can describe the transformation without using the words judge, decide, assess or summarize, it is code.",
+     "如果你不用“判断”“决定”“评估”或“总结”这些词，就能描述清楚某种转换，那它就该用代码完成。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "A graph where every edge is an agent pays rent on its own wiring.",
+     "如果图中的每条边都是智能体，就得为它自身的连线付费。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig2"
+  }
+ ]
+}

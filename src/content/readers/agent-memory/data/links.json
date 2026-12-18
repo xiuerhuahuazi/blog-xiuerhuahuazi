@@ -1,0 +1,509 @@
+{
+ "links": [
+  {
+   "id": "L14",
+   "anchor_en": "memory directory",
+   "anchors_zh": [
+    "记忆目录"
+   ],
+   "url": "https://platform.claude.com/docs/en/managed-agents/memory",
+   "site": "platform.claude.com",
+   "title_en": "Using agent memory",
+   "title_zh": "智能体记忆库（memory stores）",
+   "what_zh": "Managed Agents 记忆库文档：记忆挂进会话沙箱当目录，agent 用普通文件工具读写，改动留不可变版本。",
+   "why_zh": "正文说每个会话都是新的、只靠记忆目录延续，这套机制全在这篇：单条 100 kB、单库一万条、每会话最多 8 个，决定了记忆必须写成很多小文件。",
+   "tier": "必读",
+   "order": 1,
+   "access": "ok",
+   "access_note_zh": "直连可达（本机需代理，否则 platform.claude.com 会 307 跳到 www.anthropic.com）；无需登录，Beta 头为 agent-memory-2026-07-22。",
+   "digest_zh": "挂载后记忆库作为目录出现在沙箱里，系统提示会自动加一条说明告知位置；自托管沙箱则是先下载到本地再同步。绑定可设只读或读写，文档建议对不可信输入用只读——否则一次注入成功，写进去的内容会被后续会话当可信记忆读。另有不可变版本便于审计与回滚。",
+   "key_points_zh": [
+    "「记忆库是工作区级文本集合，挂载后就是普通目录。」",
+    "「单条上限 100 kB、单库一万条，所以要写小文件。」",
+    "「每会话最多挂 8 个库，默认读写、也可设只读。」",
+    "「不可信输入应挂只读，防注入内容变成可信记忆。」"
+   ]
+  },
+  {
+   "id": "L6",
+   "anchor_en": "called",
+   "anchors_zh": [
+    "被称为"
+   ],
+   "url": "https://platform.claude.com/docs/en/managed-agents/dreams",
+   "site": "platform.claude.com",
+   "title_en": "Dreams",
+   "title_zh": "做梦（Dreams）",
+   "what_zh": "Dreams 文档：一次 dream 读一个已有记忆库加 1 到 100 个会话，产出另一个重组后的记忆库。",
+   "why_zh": "正文那句称为「做梦」就指这里，文档写清了产品形状——异步作业、输入库不改写、输出是新库，所以可以审阅后再采纳。",
+   "tier": "必读",
+   "order": 2,
+   "access": "ok",
+   "access_note_zh": "直连可达（本机需代理，否则被 307 驳回）；研究预览需申请权限，但文档本身无需登录。",
+   "digest_zh": "Dream 读入已有记忆库与 1 到 100 个会话，合并重复项、用最新值换掉过时或矛盾条目、把新洞见浮出来，写进全新的输出库，输入库永不被修改。instructions 只做高层引导，它是综合改写而非逐句编辑器，指定改某一句通常无效。",
+   "key_points_zh": [
+    "「输入是旧库加 1 到 100 个会话，输出是另一个新库。」",
+    "「默认动作：并重复、换过时值、浮出新洞见。」",
+    "「instructions 只做高层综合引导，不能逐句编辑。」",
+    "「研究预览，仅指定模型，ZDR 与 HIPAA 不适用。」"
+   ]
+  },
+  {
+   "id": "L20",
+   "anchor_en": "getting started with dreaming",
+   "anchors_zh": [
+    "做梦入门"
+   ],
+   "url": "https://platform.claude.com/cookbook/managed-agents-cma-dreaming-with-a-dynamic-workflow",
+   "site": "platform.claude.com",
+   "title_en": "Dreaming with a dynamic workflow",
+   "title_zh": "用动态工作流做一场梦",
+   "what_zh": "Cookbook 教程：用一条动态工作流搭最小可用的 dream，把会话逐份蒸馏成带索引的维基。",
+   "why_zh": "正文结尾的做梦入门链接就是它；文章讲的 dreaming 各部件在这里都有对应代码与提示词，还给了真实价目，能把类比落成可跑的东西。",
+   "tier": "必读",
+   "order": 3,
+   "access": "ok",
+   "access_note_zh": "直连 200，无需登录；页面附 GitHub 版 notebook 可下载。",
+   "digest_zh": "导出会话成纯文本，在一个会话里描述任务，lead agent 写出工作流并启动；每份转录交给 analyzer 蒸馏成小文件、只增补不覆盖，organizer 收尾，最后只读挂载。示例设三道坎：事实过期、细节埋在工具输出、主题重叠。11 份示例约 0.36 美元、两分半钟。",
+   "key_points_zh": [
+    "「导出会话、逐份蒸馏、organizer 收尾、只读挂载。」",
+    "「analyzer 只增补不覆盖，重叠主题靠追加与链接合并。」",
+    "「示例三道坎：事实过期、细节埋在输出、主题重叠。」",
+    "「可挂 cron 每晚跑，只处理上次之后的会话。」"
+   ]
+  },
+  {
+   "id": "L16",
+   "anchor_en": "wiki",
+   "anchors_zh": [
+    "维基"
+   ],
+   "url": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f",
+   "site": "gist.github.com",
+   "title_en": "llm-wiki · GitHub",
+   "title_zh": "LLM 维基：让模型替你维护知识库",
+   "what_zh": "Karpathy 提案：不用 RAG 每次重查原文，让 LLM 增量维护一座持久维基。",
+   "why_zh": "正文把 wiki 定义为 Claude 自己写和维护的页面集合，出处就是它；三层结构与收录、提问、体检三种操作，正是文章多会话建维基那套流程的原型。",
+   "tier": "必读",
+   "order": 4,
+   "access": "ok",
+   "access_note_zh": "直连可达（本机需代理）；gist 公开，无需登录，文件名 llm-wiki.md。",
+   "digest_zh": "区别在于知识编译一次并保持最新，而非每次查询重新推导：新资料进来就更新实体页与主题摘要、标出新旧矛盾，回答过的分析也回填成新页。三层是原始资料不可变、维基由 LLM 独占写、schema 定义约定。靠索引当目录、日志当时间线，上百份资料不必上向量库。",
+   "key_points_zh": [
+    "「知识编译一次并保持最新，这是相对 RAG 的差异。」",
+    "「三层：原始资料、LLM 独占的维基、schema 约定。」",
+    "「索引当目录，日志用统一前缀即可 grep。」",
+    "「定期体检：查矛盾、过时断言、孤儿页与缺交叉引用。」"
+   ]
+  },
+  {
+   "id": "L21",
+   "anchor_en": "knowledge wikis",
+   "anchors_zh": [
+    "知识维基"
+   ],
+   "url": "https://github.com/anthropics/claude-quickstarts/tree/main/managed-agents/knowledge-wiki",
+   "site": "github.com",
+   "title_en": "claude-quickstarts/managed-agents/knowledge-wiki at main · anthropics/claude-quickstarts",
+   "title_zh": "知识维基快速上手",
+   "what_zh": "Anthropic 快速上手：把语料一次读成记忆库里的 markdown 维基，之后只从维基作答。",
+   "why_zh": "正文结尾另一条链接，也是文章那套多会话建维基最完整的公开实现；README 给了成本与收益——建成约 19 美元、约 240 个问题回本。",
+   "tier": "必读",
+   "order": 5,
+   "access": "ok",
+   "access_note_zh": "直连可达（本机需代理）；仓库公开，README、prompts 与 utilities.py 都能直接读。",
+   "digest_zh": "卖点是保留来源与冲突：每条事实带出处，矛盾保持矛盾、被取代的数字保持被取代。小模型带维基作答与直接检索原文的大模型差距在 1 个百分点内，价格约十五分之一。工作流分四段：抽取、补缺口、逐条核对、收尾整理。",
+   "key_points_zh": [
+    "「每条事实带出处，冲突与被取代的数字都保留。」",
+    "「小模型加维基对打大模型检索：差 1 个百分点、价约 1/15。」",
+    "「建成一次约 19 美元，约 240 个问题回本。」",
+    "「四段工作流：抽取、补缺口、核对、整理。」"
+   ]
+  },
+  {
+   "id": "L18",
+   "anchor_en": "Claude Code",
+   "anchors_zh": [
+    "Claude Code",
+    "Claude Code 的自动记忆"
+   ],
+   "url": "https://code.claude.com/docs/en/memory",
+   "site": "code.claude.com",
+   "title_en": "How Claude remembers your project",
+   "title_zh": "Claude Code 如何记住你的项目",
+   "what_zh": "CLAUDE.md 与自动记忆并存，后者每次会话只加载 MEMORY.md 前 200 行或 25KB。",
+   "why_zh": "正文用它论证注入层必须小；文档把阈值与后果写死——超限的写入仍成功，但超出部分下次加载被丢弃，并回错误要求重写索引。",
+   "tier": "必读",
+   "order": 6,
+   "access": "ok",
+   "access_note_zh": "直连可达（本机需代理）；正文较长，自动记忆一节在页面前三分之一。",
+   "digest_zh": "两套系统都在会话开始加载，且只当上下文、不是强制配置。自动记忆把笔记按 type 分四类：user 角色偏好、feedback 纠正与确认过的做法、project 代码看不出的决定、reference 外部信息在哪，并跳过能由代码推导的东西。存在本机项目目录，同仓库所有 worktree 共享。",
+   "key_points_zh": [
+    "「人写 CLAUDE.md、Claude 自写自动记忆，都每次加载。」",
+    "「只加载 MEMORY.md 前 200 行或 25KB，超出即丢弃。」",
+    "「笔记四类：user、feedback、project、reference。」",
+    "「同仓库的 worktree 共享一份，但不跨机器同步。」"
+   ]
+  },
+  {
+   "id": "L5",
+   "anchor_en": "sleep-time compute",
+   "anchors_zh": [
+    "睡眠时计算"
+   ],
+   "url": "https://arxiv.org/abs/2504.13171",
+   "site": "arxiv.org",
+   "title_en": "Sleep-time Compute: Beyond Inference Scaling at Test-time",
+   "title_zh": "睡眠时计算：不止在测试时扩算力",
+   "what_zh": "2025 年 Letta 与伯克利的论文：提问前先离线想，预判会问什么、预计算可复用的量，压低测试时算力。",
+   "why_zh": "正文点名的睡眠时计算就是它，也是全文类比的技术源头；读完能明白离线整理记忆为何可能省算力，而不只是多花一份钱。",
+   "tier": "必读",
+   "order": 7,
+   "access": "ok",
+   "access_note_zh": "arXiv 摘要页直连 200，无需登录；PDF 与代码在 github.com/letta-ai/sleep-time-compute。",
+   "digest_zh": "查询到达前，模型先对同一份上下文跑一轮睡眠时计算：猜用户会问什么，把中间结论算好。同准确率下测试时算力约降 5 倍；加大睡眠时算力，两个推理任务还能各涨 13% 与 18%。多查询版本摊薄成本，平均每题降 2.5 倍。",
+   "key_points_zh": [
+    "「离线预判并预计算，同准确率约省 5 倍测试时算力。」",
+    "「加大睡眠时算力可再涨 13% 与 18% 准确率。」",
+    "「同类问题摊薄，平均每题成本降 2.5 倍。」",
+    "「收益与提问可预测性相关，越可预测越划算。」"
+   ]
+  },
+  {
+   "id": "L9",
+   "anchor_en": "compaction",
+   "anchors_zh": [
+    "压缩"
+   ],
+   "url": "https://platform.claude.com/docs/en/build-with-claude/compaction",
+   "site": "platform.claude.com",
+   "title_en": "Compaction overview",
+   "title_zh": "压缩（compaction）总览",
+   "what_zh": "压缩文档：用服务端摘要替换较早轮次把长任务压回上下文窗口，分按需与按阈值两条路线。",
+   "why_zh": "正文把它列为不算 agent memory 的三种机制之一，只给了一个括号定义；读完才知它和做梦的分工——一个丢旧轮次，一个沉淀跨会话知识。",
+   "tier": "背景",
+   "order": 8,
+   "access": "ok",
+   "access_note_zh": "直连可达（本机需代理，否则 307 到 www.anthropic.com）；Beta 头 compact-2026-09-04，无需登录。",
+   "digest_zh": "按需压缩由你请求摘要，把摘要块放在消息首位替换被总结的轮次，可逐字保留最近几轮、可后台跑、可保留思考块；按阈值压缩设触发点，由接口在普通请求里自动丢弃此前轮次。另一条路是自己写摘要器。",
+   "key_points_zh": [
+    "「用服务端摘要替换旧轮次，换取更长工作窗口。」",
+    "「按需压缩：摘要块放首位，最近几轮可逐字保留。」",
+    "「按阈值压缩：到点自动丢弃前文，不改代码。」",
+    "「按规则清旧工具结果的属于上下文编辑，不做总结。」"
+   ]
+  },
+  {
+   "id": "L13",
+   "anchor_en": "Claude Managed Agents",
+   "anchors_zh": [
+    "Claude 托管智能体"
+   ],
+   "url": "https://platform.claude.com/docs/en/managed-agents/overview",
+   "site": "platform.claude.com",
+   "title_en": "Claude Managed Agents overview",
+   "title_zh": "Claude 托管智能体总览",
+   "what_zh": "托管智能体总览：Anthropic 托管的 agent harness，围绕智能体、环境、会话、事件四个概念。",
+   "why_zh": "正文实验就跑在它上面——每题开新会话、只有记忆目录延续；读总览才看清会话是新的、记忆是挂载的这个组合怎么成立。",
+   "tier": "背景",
+   "order": 9,
+   "access": "ok",
+   "access_note_zh": "直连可达（本机需代理）；Beta 头 managed-agents-2026-04-01，无需登录。",
+   "digest_zh": "与消息接口并列：后者把模型调用给你、循环自己写；前者托管 harness、沙箱、工具执行与事件历史，适合几分钟到几小时的异步长任务。顺序是先建智能体（模型、提示、工具、MCP、技能），再建环境（云端或自托管沙箱），再开会话发事件、用流式接口收结果。",
+   "key_points_zh": [
+    "「四概念：智能体、环境、会话、事件。」",
+    "「托管循环、沙箱、工具执行，适合长跑异步任务。」",
+    "「内置 bash、文件读写、glob、grep，自带缓存与压缩。」",
+    "「环境可选云端沙箱或自托管沙箱，满足合规要求。」"
+   ]
+  },
+  {
+   "id": "L11",
+   "anchor_en": "write",
+   "anchors_zh": [
+    "写"
+   ],
+   "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+   "site": "platform.claude.com",
+   "title_en": "Memory tool",
+   "title_zh": "记忆工具（memory tool）",
+   "what_zh": "记忆工具文档：客户端工具，Claude 用查看、创建等命令操作 /memories 下的文件，跨会话留存。",
+   "why_zh": "正文说 Claude 可以把要点写进记忆库这一处指向它；它给出最朴素形态——文件就在你的存储里，那个路径只是被映射出去的前缀。",
+   "tier": "背景",
+   "order": 10,
+   "access": "ok",
+   "access_note_zh": "直连可达（本机需代理）；无需登录，文档含完整的调用与结果示例。",
+   "digest_zh": "关键在客户端执行：Claude 只发文件操作请求，你的应用在自有存储上执行并回填结果，数据与位置都由你定。开启后会先查看记忆目录再动手，边做边写。安全要求是所有操作限制在该目录内，防止路径穿越。",
+   "key_points_zh": [
+    "「模型只发命令，真正执行在你的应用里。」",
+    "「/memories 只是前缀，映射到真实存储由你决定。」",
+    "「Claude 先查记忆目录再动手，边做边写。」",
+    "「操作必须限制在记忆目录内，防路径穿越。」"
+   ]
+  },
+  {
+   "id": "L12",
+   "anchor_en": "Continual Learning Bench (CL-Bench) 1.0",
+   "anchors_zh": [
+    "持续学习基准（CL-Bench）1.0"
+   ],
+   "url": "https://continual-learning-bench.com/news/cl-bench-1-0/",
+   "site": "continual-learning-bench.com",
+   "title_en": "Continual Learning Bench 1.0",
+   "title_zh": "持续学习基准 1.0 发布",
+   "what_zh": "2026 年 5 月发布的持续学习基准：任务序列彼此不独立，允许被测系统在评测中改变自己。",
+   "why_zh": "正文那段数据库任务与六个模型的分数差都源自这里；读它才知道分数怎么算——用增益把本来就强和真学到的分开，这正是那张图的读法。",
+   "tier": "背景",
+   "order": 11,
+   "access": "ok",
+   "access_note_zh": "页面靠脚本从 /news/content/cl-bench-1-0.md 加载正文，直接抓页面只有标题；改抓该 markdown 才读到全文。",
+   "digest_zh": "主流基准默认模型无状态，做完一题当没发生。它要求任务有潜在结构、有可学习机制、初始留余量，并禁止拿现有基准串起来充数。除累计奖励与成本外另设增益：拿同一系统的无状态版本作对照，量出多少提升真来自先前经验。示例按交互次数计效率，答错满额罚。",
+   "key_points_zh": [
+    "「任务不独立，允许系统在评测中改变自己。」",
+    "「增益用无状态版本作对照，剥离原始能力只留学习。」",
+    "「四准则：留余量、有机制、有结构、人能越做越好。」",
+    "「示例按与环境的交互次数算效率，答错满额罚。」"
+   ]
+  },
+  {
+   "id": "L17",
+   "anchor_en": "Harvey LAB",
+   "anchors_zh": [
+    "Harvey LAB"
+   ],
+   "url": "https://github.com/harveyai/harvey-labs",
+   "site": "github.com",
+   "title_en": "GitHub - harveyai/harvey-labs: A benchmark built to evaluate and improve agent capabilities for supporting legal work.",
+   "title_zh": "Harvey 法律智能体基准",
+   "what_zh": "Harvey 开源的法律智能体基准：任务集（指令、文档、评分细则）加执行骨架与打分器，用真实法律工作考 agent。",
+   "why_zh": "正文用它做第二组评估，得出跨多文档的维基更有用；读仓库才知道分数是全通过才记 1.0，这解释了文章为何盯着漏掉的事实数。",
+   "tier": "背景",
+   "order": 12,
+   "access": "ok",
+   "access_note_zh": "直连可达（本机需代理）；README 与评测方法文档可读，仓库公开、MIT 许可。",
+   "digest_zh": "每个任务在 task.json 里内联等权、通过与不通过的评分细则，没有标准答案文件，每条细则说明评委该看什么。两个大模型评委独立语义打分，不做关键词匹配。全通过制：所有条目都过才记 1.0，漏一条即 0.0。",
+   "key_points_zh": [
+    "「评分细则内联在任务文件里，没有标准答案文件。」",
+    "「两个大模型评委独立语义打分，不用关键词或正则。」",
+    "「全通过制：过一条与否直接决定 1.0 或 0.0。」",
+    "「2010 个任务、24 个以上法律领域，附执行骨架。」"
+   ]
+  },
+  {
+   "id": "L7",
+   "anchor_en": "dreaming",
+   "anchors_zh": [
+    "做梦"
+   ],
+   "url": "https://research.google/blog/the-sleep-framework-a-new-way-for-llms-to-retain-knowledge-in-continual-learning/",
+   "site": "research.google",
+   "title_en": "The sleep framework: A new way for LLMs to retain knowledge in continual learning",
+   "title_zh": "睡眠框架：让模型在持续学习中不遗忘",
+   "what_zh": "Google Research 2026 年 10 月的博客：给模型加睡眠期，离线扩容专家、把短期记忆蒸馏进长期参数。",
+   "why_zh": "正文把做梦的命名也挂在这篇上，但它改的是权重而非上下文；读它能划清文章开头那句记忆不含权重变化的界线。",
+   "tier": "背景",
+   "order": 13,
+   "access": "ok",
+   "access_note_zh": "本机直连超时，走本地代理 200；无需登录。",
+   "digest_zh": "清醒期把信息临时存进高频记忆，睡眠期停止接收输入，打开预分配的专家记忆块，用自生成练习题更新权重。巩固两步：参数扩容把新的低秩专家并入稳定块；知识播种用蒸馏加强化模仿，按语义相似度与编辑距离给奖励；最后突触修剪重置临时参数。",
+   "key_points_zh": [
+    "「睡眠期用自生成练习题离线微调，把上下文写进权重。」",
+    "「两步：参数扩容、知识播种；最后突触修剪重置。」",
+    "「宣称可保住长上下文知识到 1000 万 token。」",
+    "「作者明说只是借神经科学术语，机制不涉生物过程。」"
+   ]
+  },
+  {
+   "id": "L8",
+   "anchor_en": "in-context learning",
+   "anchors_zh": [
+    "上下文学习"
+   ],
+   "url": "https://www.anthropic.com/research/in-context-learning-and-induction-heads",
+   "site": "anthropic.com",
+   "title_en": "In-context learning and induction heads",
+   "title_zh": "上下文学习与归纳头",
+   "what_zh": "Anthropic 2022 年的机制可解释性研究：定位归纳头这个两级注意力电路，并用它解释上下文学习。",
+   "why_zh": "正文用它界定上下文学习等于单次对话内获得的知识，属被排除的三种机制之一；想知道它在电路层面长什么样，这篇最直接。",
+   "tier": "背景",
+   "order": 14,
+   "access": "ok",
+   "access_note_zh": "链接指向的 anthropic.com 落地页正文只有一句「读论文」（抓下来约 248 字符），实质内容在 transformer-circuits.pub 的同名长文。",
+   "digest_zh": "前词头把上一个词的信息搬到当前位置，第二个注意力头再用它去找上次这个词之后跟了什么，从而补全重复过的序列。归纳头在两层及以上模型里普遍出现，其形成与训练早期相变重合，也正是上下文学习能力跃升之时。",
+   "key_points_zh": [
+    "「归纳头由前词头与归纳头两级注意力组合，做补全。」",
+    "「只在两层及以上模型出现，单层没有这种组合。」",
+    "「形成与训练早期相变重合，同期上下文学习跃升。」",
+    "「原文链接的落地页几乎是空的，正文在论文站。」"
+   ]
+  },
+  {
+   "id": "L4",
+   "anchor_en": "those experiences and integrate them",
+   "anchors_zh": [
+    "这些经历"
+   ],
+   "url": "https://www.nature.com/articles/s41593-019-0467-3",
+   "site": "nature.com",
+   "title_en": "Mechanisms of systems memory consolidation during sleep",
+   "title_zh": "睡眠中系统记忆巩固的机制",
+   "what_zh": "2019 年《自然神经科学》综述：把睡眠巩固拆成海马重放、慢波与纺锤波调控、记忆被抽象三层机制。",
+   "why_zh": "正文说经历被逐渐蒸馏并整合进新皮层，这半句全靠它撑；它讲清重放如何被慢波与纺锤波耦合放大、记忆又怎样从情节变成要点。",
+   "tier": "背景",
+   "order": 15,
+   "access": "ok",
+   "access_note_zh": "摘要与图表清单可读，全文需订阅；本地抓取未被拦截，正文为付费墙预览。",
+   "digest_zh": "巩固是嵌在全局突触下调里的主动过程：慢波睡眠中海马表征反复重放，既推动依赖海马的记忆也推动不依赖它的记忆；慢振荡、纺锤波与涟漪的相位耦合既调节远隔脑区间信息流，也在皮层造出可塑性窗口；结果是记忆质变成要点式表征。",
+   "key_points_zh": [
+    "「巩固是嵌在突触下调中的主动过程，不是被动沉淀。」",
+    "「慢振荡、纺锤波与涟漪相位耦合，构成传递窗口。」",
+    "「记忆被质变成抽象要点，而非逐字保存。」",
+    "「海马重放同时推动依赖与不依赖海马的两类记忆。」"
+   ]
+  },
+  {
+   "id": "L1",
+   "anchor_en": "The hippocampus",
+   "anchors_zh": [
+    "海马体"
+   ],
+   "url": "https://stanford.edu/~jlmcc/papers/McCMcNaughtonOReilly95.pdf",
+   "site": "stanford.edu",
+   "title_en": "Why There Are Complementary Learning Systems in the Hippocampus and Neocortex",
+   "title_zh": "海马体与新皮层为何是互补学习系统",
+   "what_zh": "1995 年《心理学评论》的奠基论文：海马快速存单次经历，新皮层慢速学习并靠重放编织结构。",
+   "why_zh": "正文第一句说海马在其中扮演核心角色，引的就是它；这篇论证了为什么必须两套系统、为什么重放要交错，读完才明白文章为何拆成捕获与巩固两层。",
+   "tier": "背景",
+   "order": 16,
+   "access": "ok",
+   "access_note_zh": "PDF 直连可下（约 5 MB、39 页），无需登录；读摘要与首节即可抓住论证骨架。",
+   "digest_zh": "双侧海马损伤造成顺行性遗忘而远期记忆保留，作者用连接主义模型解释：海马用稀疏、模式分离的表征一次学会新事，新皮层靠缓慢交错的权重更新提取统计结构；每次重放把新旧记忆交错送回皮层，皮层只改一点点，于是既吸收新知又不覆盖旧结构。",
+   "key_points_zh": [
+    "「海马单次快速编码，新皮层慢速统计学习。」",
+    "「重放把新记忆交错插入旧记忆，避免灾难性遗忘。」",
+    "「远期记忆是皮层权重累积，近期依赖海马重演。」",
+    "「双侧海马损伤后顺行性遗忘而远端记忆保留。」"
+   ]
+  },
+  {
+   "id": "L3",
+   "anchor_en": "rest",
+   "anchors_zh": [
+    "休息"
+   ],
+   "url": "https://www.nature.com/articles/s41467-018-06213-1",
+   "site": "nature.com",
+   "title_en": "Human hippocampal replay during rest prioritizes weakly learned information and predicts memory performance",
+   "title_zh": "人类休息时的海马重放优先处理学得弱的信息",
+   "what_zh": "2018 年《自然通讯》研究：用功能磁共振解码人类休息时的海马重放，学得越弱的项目重放越多。",
+   "why_zh": "正文说安静休息时海马重放近期经历，这篇是罕有的人类证据，还回答重放不匀、优先补最脆弱记忆，正好支持文章挑值得记的取舍。",
+   "tier": "背景",
+   "order": 17,
+   "access": "ok",
+   "access_note_zh": "开放获取，摘要与正文均可读；本机直连遇 cookie 跳转，跟随后 200。",
+   "digest_zh": "被试学 15 个物体后做记忆测验，再在清醒休息期用磁共振模式分析逐物体追踪海马重放：记得差的物体被重放更多。12 小时后重测，重放越多的物体记得越好，而这种跨会话提升只出现在期间睡过觉的被试身上。",
+   "key_points_zh": [
+    "「休息期海马重放可用磁共振逐物体解码。」",
+    "「学得弱的项目重放更多，重放像补短板而非复习。」",
+    "「重放量能预测后续记忆表现。」",
+    "「跨会话记忆提升只在期间睡过觉的人身上出现。」"
+   ]
+  },
+  {
+   "id": "L2",
+   "anchor_en": "some experiences",
+   "anchors_zh": [
+    "部分经历"
+   ],
+   "url": "https://www.science.org/doi/10.1126/science.adk8261",
+   "site": "science.org",
+   "title_en": "Selection of experience for memory by hippocampal sharp wave ripples",
+   "title_zh": "海马尖波涟漪如何挑选要被记住的经历",
+   "what_zh": "2024 年《科学》论文：小鼠清醒期海马尖波涟漪挑出部分试次，睡眠期只重放被挑中的片段。",
+   "why_zh": "补足正文只有部分经历被巩固这半句：文章说海马抓经历、只有部分留下，这篇给出怎么挑的机制，即清醒涟漪的内容决定睡眠重放什么。",
+   "tier": "可选",
+   "order": 18,
+   "access": "region_blocked",
+   "access_note_zh": "science.org 有 Cloudflare 挑战，直连与代理均 403（只回 Just a moment），全文读不到；本条 digest 依据出版社登记的官方摘要。",
+   "digest_zh": "记录小鼠海马大量神经元并降维后发现，连续穿行时群体持续漂移，同时编码地点与事件。在喝到奖励、脑状态切换时出现尖波涟漪，某些试次才有，涟漪里的放电内容可解码出它周围的试次块；睡眠期涟漪继续重放那些清醒时被反复激活的段落。",
+   "key_points_zh": [
+    "「清醒涟漪挑出部分试次，睡眠期只重放被挑中的。」",
+    "「神经元群体连续漂移，同时编码地点与事件。」",
+    "「涟漪放电内容可解码出它前后的试次块。」",
+    "「清醒涟漪的重放内容就是打标签的机制。」"
+   ]
+  },
+  {
+   "id": "L10",
+   "anchor_en": "mark a memory",
+   "anchors_zh": [
+    "一段记忆"
+   ],
+   "url": "https://www.nature.com/articles/385533a0",
+   "site": "nature.com",
+   "title_en": "Synaptic tagging and long-term potentiation",
+   "title_zh": "突触标签与长时程增强",
+   "what_zh": "1997 年《自然》短篇通讯：强刺激在突触上留下只存续数小时的标签，把新合成的蛋白就地捕获。",
+   "why_zh": "正文说化学信号可以在经历前后标记一段记忆，标记二字就来自这类工作；它也回答了为什么被标记的记忆在离线期重放得更多。",
+   "tier": "可选",
+   "order": 19,
+   "access": "ok",
+   "access_note_zh": "摘要可读，全文需订阅；本机直连遇 cookie 跳转，跟随后 200。",
+   "digest_zh": "晚期长时程增强需要新蛋白，而合成在胞体、效应却是输入特异的，于是设想被强化的突触上生成短命标签就地捕获蛋白。实验支持：弱刺激平常只产生早期增强，但若同一群神经元的另一条输入先前被强刺激，弱刺激也能诱发依赖蛋白合成的晚期增强；标签约三小时衰减。",
+   "key_points_zh": [
+    "「晚期增强需要新蛋白，但蛋白在胞体合成。」",
+    "「假说：突触上生成短命标签，就地捕获蛋白。」",
+    "「另一输入先被强刺激，弱刺激也能诱发晚期增强。」",
+    "「标签约三小时衰减，持久性看神经元此前活动。」"
+   ]
+  },
+  {
+   "id": "L15",
+   "anchor_en": "challenges Claude to navigate",
+   "anchors_zh": [
+    "要求 Claude 在复杂的长时程任务里做导航"
+   ],
+   "url": "https://www.youtube.com/watch?v=CXhYDOvgpuU",
+   "site": "youtube.com",
+   "title_en": "Lessons on AI agents from Claude Plays Pokemon",
+   "title_zh": "Claude 打宝可梦教给我们的 agent 课",
+   "what_zh": "官方 45 分钟对谈：两位研究员复盘 Claude 玩宝可梦，含记忆系统与长期存储一节。",
+   "why_zh": "正文拿它证明宝可梦是长程导航的好测试场；10 分 20 秒起正好讲记忆系统与长期存储，正是文章用全局文件当仪表盘那类做法的背景。",
+   "tier": "可选",
+   "order": 20,
+   "access": "ok",
+   "access_note_zh": "页面与元数据可读；字幕下载被限流（429），未取得逐句转录，digest 依据官方标题、简介与章节表。",
+   "digest_zh": "对谈按章节推进：为什么选宝可梦——回合制、状态可见、目标可验证；4 分 30 秒讲技术上怎么让它玩；10 分 20 秒专讲记忆与长期存储；之后对比各模型版本表现、讨论如何迁移到真实任务，最后是失败集锦与做 agent 的建议。",
+   "key_points_zh": [
+    "「选宝可梦的理由：回合制、状态可见、目标可验证。」",
+    "「10 分 20 秒一节专讲记忆系统与长期存储。」",
+    "「按模型版本对比表现，并讨论向真实任务迁移。」",
+    "「属工程复盘，无基准数字，可作文章案例背景。」"
+   ]
+  },
+  {
+   "id": "L19",
+   "anchor_en": "Claude Duet",
+   "anchors_zh": [
+    "Claude Duet"
+   ],
+   "url": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
+   "site": "support.claude.com",
+   "title_en": "Get started with Claude Duet",
+   "title_zh": "Claude Duet 入门",
+   "what_zh": "Claude Duet 入门页：研究预览里像给人发消息一样用的助手，能操作已连接的应用，在云端干活。",
+   "why_zh": "正文说 Duet 这类助手受益于围绕人组织记忆，并以此说明做梦可按目标调；读这篇能看到接入条件与美国限定，以及记忆怎么继承。",
+   "tier": "可选",
+   "order": 21,
+   "access": "ok",
+   "access_note_zh": "直连 200，无需登录；页面标注本周更新，内容会随预览变化。",
+   "digest_zh": "它跑在你的账号上，已有记忆、技能、连接器从第一条消息起就在；主线程一路到底，可分频道但共享同一份记忆，关掉应用也在云端继续。每天早晨给一份简报，白天推进度；较大的活交成文件，成品出现在成品页；发消息、付款、签文件、删除前会先问。",
+   "key_points_zh": [
+    "「跑在你的账号上，记忆、技能、连接器直接继承。」",
+    "「仅美国 Pro、Max、Ultra，走候补名单，团队版未开。」",
+    "「早晨给简报，白天更进度，大活交付为文件。」",
+    "「发送消息、付款、签文件、删除前会先征得同意。」"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+  "terms": [
+    {
+      "key": "tool-search-tool",
+      "en": "Tool Search Tool",
+      "zh": "工具搜索工具",
+      "def_zh": "Anthropic 的工具搜索机制：工具定义仍随请求提供，但标了 defer_loading 的工具起初不进上下文；Claude 需要时先搜索，再把命中的工具定义展开。",
+      "analogy_zh": "像闭架借书：先查目录，只取要用的那几本。"
+    },
+    {
+      "key": "programmatic-tool-calling",
+      "en": "Programmatic Tool Calling",
+      "zh": "程序化工具调用",
+      "def_zh": "让 Claude 写 Python 代码在代码执行环境里编排多次工具调用；中间结果由脚本处理，只有最终输出进入模型上下文。",
+      "analogy_zh": "像让会计写脚本对账，不必每查一行都回头问。"
+    },
+    {
+      "key": "tool-use-examples",
+      "en": "Tool Use Examples",
+      "zh": "工具使用示例",
+      "def_zh": "在工具定义里加 input_examples：几个真实调用样例，示范格式约定、嵌套结构和可选参数的搭配。",
+      "analogy_zh": "像填表时旁边附两三张填好的样表。"
+    },
+    {
+      "key": "mcp",
+      "en": "MCP",
+      "zh": "MCP",
+      "def_zh": "Model Context Protocol，Anthropic 提出的开放协议，用来把外部工具与数据源接入 AI 应用；一台服务器可暴露多个工具。",
+      "analogy_zh": "AI 应用与外部工具之间的通用插座。"
+    },
+    {
+      "key": "context-window",
+      "en": "context window",
+      "zh": "上下文窗口",
+      "def_zh": "模型一次请求里能读到的全部内容（系统提示、工具定义、对话、工具结果等）的上限；本文示例按 200k token 计。",
+      "analogy_zh": "一张固定大小的书桌，放多了就得挪走。"
+    },
+    {
+      "key": "token",
+      "en": "token",
+      "zh": "token",
+      "def_zh": "模型处理文本的计量单位：一个 token 约等于几个字符或一个短词；上下文长度与计费都按 token 算。",
+      "analogy_zh": "像按格子计费的稿纸。"
+    },
+    {
+      "key": "tool-definitions",
+      "en": "tool definitions",
+      "zh": "工具定义",
+      "def_zh": "向模型描述一个工具的名称、说明和输入 schema 的那段文字；它本身也占上下文的 token。",
+      "analogy_zh": "给新员工的岗位说明书，一页也占地方。"
+    },
+    {
+      "key": "orchestration",
+      "en": "orchestration",
+      "zh": "编排",
+      "def_zh": "按一定控制流把多次工具调用组织起来的逻辑，例如循环、条件分支、并行与汇总。",
+      "analogy_zh": "乐谱：决定每个乐器何时进、何时停。"
+    },
+    {
+      "key": "code-execution",
+      "en": "code execution",
+      "zh": "代码执行",
+      "def_zh": "在沙箱里运行 Claude 写出的代码；本文里它既可以直接执行代码，也负责运行程序化工具调用的编排脚本。",
+      "analogy_zh": "给 Claude 一间带工具的实验室。"
+    },
+    {
+      "key": "json-schema",
+      "en": "JSON Schema",
+      "zh": "JSON Schema",
+      "def_zh": "描述 JSON 数据结构的标准：能规定字段类型、必填项、枚举值等「结构合法」的约束，但表达不了使用惯例。",
+      "analogy_zh": "只规定每格填什么类型，不教你怎么填。"
+    },
+    {
+      "key": "deferred-loading",
+      "en": "deferred loading",
+      "zh": "延迟加载",
+      "def_zh": "工具定义先不全部进入模型的上下文，等被搜索或需要时再加载；本文用 defer_loading 标记。",
+      "analogy_zh": "用到再取，不用就留在仓库。"
+    },
+    {
+      "key": "prompt-caching",
+      "en": "prompt caching",
+      "zh": "提示缓存",
+      "def_zh": "API 复用相同请求前缀的计算结果，以降低延迟和成本；前缀一变就要重算，所以初始提示应尽量稳定。",
+      "analogy_zh": "重复的开头不用每次都重新理解。"
+    },
+    {
+      "key": "api-round-trip",
+      "en": "API round-trip",
+      "zh": "API 往返",
+      "def_zh": "一次请求—响应的来回；在自然语言工具调用里，每一次往返都包含一整轮模型推理。",
+      "analogy_zh": "每问一句就排一次队。"
+    },
+    {
+      "key": "sandbox",
+      "en": "sandbox",
+      "zh": "沙箱",
+      "def_zh": "隔离的受控运行环境，让 Claude 写出的代码可以安全运行，而不随意碰到外面的系统。",
+      "analogy_zh": "给代码划一块可以放心玩耍的围栏。"
+    },
+    {
+      "key": "bm25",
+      "en": "BM25",
+      "zh": "BM25",
+      "def_zh": "一种经典的关键词检索算法，按查询词与文档文本的匹配程度打分；平台用它对自然语言查询做工具搜索。",
+      "analogy_zh": "搜索引擎里按词相关度排序的老手。"
+    }
+  ]
+}

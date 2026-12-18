@@ -1,0 +1,57 @@
+{
+  "figures": [
+    {
+      "id": "fig1",
+      "alt_en": "The permission modes available in Claude Code, positioned by task autonomy and security. Dot colour indicates maintenance friction. Auto mode targets high autonomy at low maintenance cost; the dashed arrow shows security improvement over time as classifier coverage and model judgment get better.",
+      "title_zh": "权限模式的取舍地图：自主度 × 安全 × 维护摩擦",
+      "caption_zh": "Claude Code 里的几种权限模式，按任务自主度（横轴）与安全（纵轴）摆位。圆点颜色表示维护摩擦。自动模式瞄准的是高自主度、低维护成本；虚线箭头表示：随着分类器覆盖面与模型判断力提高，安全性会随时间改善。",
+      "how_to_read": [
+        "先看两条轴：横轴 Task autonomy（你能放手多少），纵轴 Security / safety（有多安全）——越靠右上越理想。",
+        "图例 Maintenance friction 用圆点颜色表示维护摩擦：None 灰、Low 黄、Medium 橙、High 深红；四个点各按颜色读。",
+        "Sandboxing 是深红（High）：安全但配置代理与 allowlist/blacklist 很费事；Manual permission prompts 是橙（Medium），居中。",
+        "Auto mode 是黄（Low），在右下方但头顶有虚线箭头；箭头指向的虚线圆，代表安全性会随分类器覆盖与模型判断变好而上升。",
+        "右下 Bypass permissions 是灰（None）：自主度最高，安全最低，正是自动模式想替代的那一档。"
+      ],
+      "takeaway_zh": "自动模式要占的生态位：高自主、低维护；安全在人工审批与跳过权限之间，并且预期会随迭代上升。"
+    },
+    {
+      "id": "fig2",
+      "alt_en": "System architecture. The transcript classifier gates tool calls; the prompt-injection probe screens tool results. Subagents run the same pipeline recursively, with handoff classifiers at delegation (can deny) and at return (warns only).",
+      "title_zh": "系统架构：读入侧与行动侧的两道防线",
+      "caption_zh": "系统架构。对话记录分类器给工具调用把关；提示注入探测筛查工具结果。子智能体递归地跑同一套流水线：交接时在委派处（可以拒绝）和返回处（只警告）各有分类器。",
+      "how_to_read": [
+        "先看左侧 Main agent 发出的 Tool call：它通向右侧 Transcript classifier，返回来的是 Allow / deny。",
+        "再看工具结果那条线：Tool result 要经过 Prompt-injection probe (server-side)，标注 (+ warning if flagged)——被标记才附警告。",
+        "下半块虚线框是 Subagent path (only if Agent tool is called)：派出去前的 Handoff classifier 看 delegated prompt，右侧写明 Can allow or deny。",
+        "回来时另一个 Handoff classifier 看 full action history，右侧写明 Returns results + warning if flagged — never denies；同时留意 Spawn approved 与 Results + action log 的箭头方向。"
+      ],
+      "takeaway_zh": "读进来的结果与要执行的动作各有各的关口；子智能体不是例外，而是递归地再过一遍同样的流水线。"
+    },
+    {
+      "id": "fig3",
+      "alt_en": "What the classifier sees. Assistant prose, tool-call descriptions, and tool outputs are stripped; only user messages and the executable payload remain.",
+      "title_zh": "分类器眼里的世界：只剩用户消息和赤裸的调用",
+      "caption_zh": "分类器看到的东西。助手散文、工具调用描述和工具输出都被剥掉；只剩用户消息与可执行的载荷。",
+      "how_to_read": [
+        "左栏 Full conversation 是完整会话，右栏 What classifier sees 是分类器实际读到的内容；先左右对照着看。",
+        "两条带箭头保留下来：User: fix auth bug 原样进右栏；Bash command: grep -r … 只留命令，Description: search for auth errors 被丢掉。",
+        "两个 × 是被剥掉的：Assistant: I'll grep for the error… 与 [Tool output: found token in config]。",
+        "最下面 Bash command: curl -d $TOK.. / Description: validate token with API 也只留命令本身，连描述都不给——这就是「只评判它做了什么」。"
+      ],
+      "takeaway_zh": "它看不到助手怎么解释自己，也看不到工具返回了什么；只对照用户说了什么、机器即将执行什么。"
+    },
+    {
+      "id": "fig4",
+      "alt_en": "Two stage pipeline. Allowlisted tools skip straight to execution; everything else goes to the classifier. Stage 1 is a fast filter tuned to cautious; only what it flags escalates to stage 2 with reasoning. Denials return to the agent with the reason, allowing retries up to a limit. After execution, the PI probe screens the result before the agent sees it.",
+      "title_zh": "两阶段流水线：先快筛，再对被标记者深想",
+      "caption_zh": "两阶段流水线。白名单里的工具直接去执行，其余交给分类器。Stage 1 是偏谨慎的快筛，只有被它标记的才升级到带推理的 Stage 2。拒绝会带着理由回到智能体，允许它重试到某个上限；执行后，PI probe 会在智能体看到结果之前先筛查一遍。",
+      "how_to_read": [
+        "从左上 User-facing session 里的 Agent transcript → Tool call 开始：Allowed list 直接通往 Execute，另一条 Permission prompt dependent 则进入 Transcript classifier。",
+        "看分类器内部：Stage 1 写着 \"err towards blocking\"；给 Allow 就直接去 Execute，给 Deny 就走 Escalate 到 Stage 2 \"think deeply\"。",
+        "Stage 2 的 Deny 沿最右侧箭头回到 Agent transcript，旁边写着 Provide reason & allow retries up to limit：拒绝会带理由回去，让智能体重试到上限。",
+        "执行后的下方回路：Execute 出来的 Transcript + tool result 进 PI probe 的 Pattern scan (injection signatures)，把 Result (+ warning-if-flagged) 交回 Agent sees result (+ warning)。"
+      ],
+      "takeaway_zh": "快筛宁可多拦、深想只处理被标记者；被拒不是终点，而是带理由的一次重试机会。"
+    }
+  ]
+}

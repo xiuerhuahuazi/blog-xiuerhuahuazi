@@ -1,0 +1,74 @@
+{
+ "id": "level-3-event-driven-loo",
+ "num": "03",
+ "level": 2,
+ "head_en": "Level 3: Event driven loop",
+ "head_zh": "第三层：事件驱动循环",
+ "gist_zh": "本层回答「什么时候跑」：cron、webhook、消息事件触发，智能体变成系统里常驻的组件，而不是被人手动调用。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "One of the most important parts of agent development is the integrations layer: connecting your agent to your ecosystem so that it can run in the background.",
+     "智能体开发中最重要的部分之一是集成层：把智能体接进你的生态，让它能在后台跑起来。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The event-driven loop connects your agent to your ecosystem.",
+     "事件驱动循环负责把智能体接入你的生态。"
+    ],
+    [
+     "An event fires — a new document lands, a schedule triggers, a webhook arrives — and the agent runs.",
+     "事件发生了——新文档落地、定时任务触发、webhook 到达<sup class='tn' data-note='N4'>4</sup>——智能体就运行一次。"
+    ],
+    [
+     "The agent isn't something you invoke manually; it's a component running continuously inside a larger system.",
+     "它不再是你手动调用的东西，而是长期跑在一个更大系统里的组件。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig5"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<a href='https://info.langchain.com/agent-development-platform?utm_campaign=evergreen_agent_development_platform_cv&amp;utm_campaign_id=23761370321&amp;utm_ad_group_id=195261126163&amp;utm_ad_id=805594028616&amp;utm_network=g&amp;utm_term=ai%20agent%20development%20platform&amp;utm_campaign=evergreen_agents_cv&amp;utm_source=google&amp;utm_medium=cpc&amp;hsa_acc=7906965105&amp;hsa_cam=23761370321&amp;hsa_grp=195261126163&amp;hsa_ad=805594028616&amp;hsa_src=g&amp;hsa_tgt=kwd-2392721013549&amp;hsa_kw=ai%20agent%20development%20platform&amp;hsa_mt=p&amp;hsa_net=adwords&amp;hsa_ver=3&amp;gad_source=1&amp;gad_campaignid=23761370321&amp;gbraid=0AAAAA-PkievTcIb-6awevyQxCB-9n-H6Z&amp;gclid=CjwKCAjwxb7RBhA5EiwAQ-AAdF5XHKtTYLgQVrVYstdxYjTd0hcrCuqxvuACiKzOOdxcJdTza8HkwxoCDiQQAvD_BwE' target='_blank' rel='noopener'>LangSmith Deployment</a> supports the trigger infrastructure, including support for <a data-link='L6'>cron schedules</a> and <a data-link='L7'>webhooks</a>.",
+     "<a href='https://info.langchain.com/agent-development-platform?utm_campaign=evergreen_agent_development_platform_cv&amp;utm_campaign_id=23761370321&amp;utm_ad_group_id=195261126163&amp;utm_ad_id=805594028616&amp;utm_network=g&amp;utm_term=ai%20agent%20development%20platform&amp;utm_campaign=evergreen_agents_cv&amp;utm_source=google&amp;utm_medium=cpc&amp;hsa_acc=7906965105&amp;hsa_cam=23761370321&amp;hsa_grp=195261126163&amp;hsa_ad=805594028616&amp;hsa_src=g&amp;hsa_tgt=kwd-2392721013549&amp;hsa_kw=ai%20agent%20development%20platform&amp;hsa_mt=p&amp;hsa_net=adwords&amp;hsa_ver=3&amp;gad_source=1&amp;gad_campaignid=23761370321&amp;gbraid=0AAAAA-PkievTcIb-6awevyQxCB-9n-H6Z&amp;gclid=CjwKCAjwxb7RBhA5EiwAQ-AAdF5XHKtTYLgQVrVYstdxYjTd0hcrCuqxvuACiKzOOdxcJdTza8HkwxoCDiQQAvD_BwE' target='_blank' rel='noopener'>LangSmith Deployment</a> 支撑触发器基础设施，包括 <a data-link='L6'>cron 定时任务</a> 与 <a data-link='L7'>webhook</a>。"
+    ],
+    [
+     "One popular example of crons in action is “heartbeats” in <a data-link='L8'>openclaw</a>, which turn your agent into an always-on, proactive assistant.",
+     "定时任务在实践中一个流行的例子，是 <a data-link='L8'>openclaw</a> 里的「心跳」（heartbeat）<sup class='tn' data-note='N5'>5</sup>：它把智能体变成一个始终在线、主动干活的助手。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Our docs agent is powered by <a data-link='L9'>Fleet</a>, our no-code agent builder.",
+     "我们的文档智能体由 <a data-link='L9'>Fleet</a> 驱动，这是我们的无代码智能体搭建器。"
+    ],
+    [
+     "Fleet's <a href='https://docs.langchain.com/langsmith/fleet/channels' target='_blank' rel='noopener'>channels</a> and <a href='https://docs.langchain.com/langsmith/fleet/schedules' target='_blank' rel='noopener'>schedules</a> handle event-driven and cron-style triggers.",
+     "Fleet 的 <a href='https://docs.langchain.com/langsmith/fleet/channels' target='_blank' rel='noopener'>channel</a> 负责接消息并触发任务，<a href='https://docs.langchain.com/langsmith/fleet/schedules' target='_blank' rel='noopener'>schedule</a> 负责按时间表触发。"
+    ],
+    [
+     "We use a channel to fire off the docs agent whenever a message is sent in our <code>#docs-plz</code> Slack channel.",
+     "我们用了一个 channel：只要 <code>#docs-plz</code> 这个 Slack 频道里有消息，就触发文档智能体。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig6"
+  }
+ ]
+}

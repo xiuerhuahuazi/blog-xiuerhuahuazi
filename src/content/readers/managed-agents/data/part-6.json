@@ -1,0 +1,69 @@
+{
+  "id": "conclusion",
+  "num": "05",
+  "level": 2,
+  "head_en": "Conclusion",
+  "head_zh": "结语",
+  "gist_zh": "托管智能体是同一精神下的元框架：对 Claude 周围的接口有主张（它需要操作会话、在沙箱里计算，也需要扩展到多个大脑和多只手），但对具体跑哪一种运行框架、需要多少、放在哪里不做假设。这样它才能容纳未来的运行框架与沙箱，跟上 Claude 的智能演进。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "The challenge we faced is an old one: how to design a system for “programs as yet unthought of.” Operating systems have lasted decades by virtualizing the hardware into abstractions general enough for programs that didn't exist yet.",
+          "我们面临的挑战是个老问题：如何为「尚未被想到的程序」设计系统。操作系统之所以能活过几十年，是因为把硬件虚拟化成足够通用的抽象，能容纳当时还不存在的程序。"
+        ],
+        [
+          "With Managed Agents, we aimed to design a system that accommodates future harnesses, sandboxes, or other components around Claude.",
+          "做托管智能体，我们想设计的正是这样一个系统：能容纳未来围绕 Claude 的运行框架、沙箱或其它组件。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Managed Agents is a meta-harness in the same spirit, unopinionated about the <i>specific</i> harness that Claude will need in the future.",
+          "托管智能体是同一精神下的元框架，对 Claude 未来会需要哪一种<i>具体</i>的运行框架不持立场。"
+        ],
+        [
+          "Rather, it is a system with general interfaces that allow many different harnesses.",
+          "确切地说，它是一个拥有通用接口、能容纳许多不同运行框架的系统。"
+        ],
+        [
+          "For example, Claude Code is an excellent harness that we use widely across tasks.",
+          "例如，Claude Code 就是一个出色的运行框架，我们在各种任务里广泛使用它。"
+        ],
+        [
+          "We’ve also shown that task-specific agent harnesses excel in narrow domains.",
+          "我们也已经证明，针对具体任务的智能体运行框架在狭窄领域里表现优异。"
+        ],
+        [
+          "Managed Agents can accommodate any of these, matching Claude’s intelligence over time.",
+          "托管智能体能容纳其中任何一种，并随时间跟上 Claude 的智能水平。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Meta-harness design means being opinionated about the interfaces around Claude: we expect that Claude will need the ability to manipulate state (the session) and perform computation (the sandbox).",
+          "元框架的设计，意味着要对 Claude 周围的接口有明确主张：我们预期 Claude 会需要操作状态（会话）和执行计算（沙箱）的能力。"
+        ],
+        [
+          "We also expect that Claude will require the ability to scale to many brains and many hands.",
+          "我们也预期 Claude 会需要扩展到多个大脑、多只手的能力。"
+        ],
+        [
+          "We designed the interfaces so that these can be run reliably and securely over long time horizons.",
+          "我们这样设计接口，是为了让这些东西能在长周期里可靠、安全地运行。"
+        ],
+        [
+          "But we make no assumptions about the number or location of brains or hands that Claude will need.",
+          "但对于 Claude 会需要多少个大脑、多少只手，以及它们位于哪里，我们不做任何假设。"
+        ]
+      ]
+    }
+  ]
+}

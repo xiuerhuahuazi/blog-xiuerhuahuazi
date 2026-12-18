@@ -1,0 +1,61 @@
+{
+  "id": "intro",
+  "num": "",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "这篇要回答的问题很具体：当 Claude 写了 90% 的代码，代码审查还剩下什么、该由谁做。作者给的不是口号，而是他们团队实际在跑的流程和一组前后对比数字。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "We previously mentioned that Claude writes about 90 percent of the code for Claude Code.",
+          "我们此前提到过，Claude Code 的代码里约有 90% 是 Claude 自己写的。"
+        ],
+        [
+          "So how do we do code review at this scale?",
+          "那么在这个体量上，我们怎么做代码审查？"
+        ],
+        [
+          "Who reads code anyway?",
+          "再说，究竟是谁在读代码？"
+        ],
+        [
+          "What happens if code goes wrong?",
+          "代码出了问题又会怎样？"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "This post describes our team's code review process at Claude Code and how we have improved it.",
+          "本文讲的是我们团队在 Claude Code 上的代码审查流程，以及我们是怎么改进它的。"
+        ],
+        [
+          "Between June and September, we saw more than double the number of pull requests that were merged to the codebase for Claude Code, while the share of pull requests that had to be reverted fell by more than 40 percent.",
+          "从 6 月到 9 月，合并进 Claude Code 代码库的拉取请求数量翻了一倍多，而不得不撤销的拉取请求占比下降了 40% 以上。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We didn't stop doing code review.",
+          "我们并没有放弃代码审查。"
+        ],
+        [
+          "Instead, we've automated the majority of reading and tuned it to optimize for human time and effort.",
+          "我们做的是把大部分「阅读」工作自动化，并围绕人的时间和精力去调优。"
+        ],
+        [
+          "We've also made significant investments into improving the speed and ease of reverting mistakes.",
+          "我们还投入了大量精力，让撤销错误变得更快、更容易。"
+        ]
+      ]
+    }
+  ]
+}

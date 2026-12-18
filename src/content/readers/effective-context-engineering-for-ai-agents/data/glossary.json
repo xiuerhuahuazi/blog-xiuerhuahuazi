@@ -1,0 +1,151 @@
+{
+ "terms": [
+  {
+   "key": "context-engineering",
+   "en": "context engineering",
+   "zh": "上下文工程",
+   "def_zh": "在 LLM 推理的每一步，策展并维护最合适的那组 token 的工程实践。原文把它视作提示工程的演进。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "prompt-engineering",
+   "en": "prompt engineering",
+   "zh": "提示工程",
+   "def_zh": "编写和组织给 LLM 的指令以求最佳结果的方法；重点通常落在提示词（尤其系统提示词）怎么写。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "context-window",
+   "en": "context window",
+   "zh": "上下文窗口",
+   "def_zh": "模型在一次推理中能读到的 token 总量。原文说上下文越长，准确回忆其中信息的能力往往越差。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "context-rot",
+   "en": "context rot",
+   "zh": "上下文衰减",
+   "def_zh": "Chroma 报告里的说法：上下文窗口里 token 越多，模型准确回忆或运用其中信息的能力就越差。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "attention-budget",
+   "en": "attention budget",
+   "zh": "注意力预算",
+   "def_zh": "原文的比喻：LLM 解析上下文时能花的注意力总量有限，每新增一个 token 都会消耗其中一部分。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "working-memory",
+   "en": "working memory",
+   "zh": "工作记忆",
+   "def_zh": "人脑中临时保持并操作信息的有限容量。原文用它类比 LLM 的「注意力预算」。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "transformer-architecture",
+   "en": "transformer architecture",
+   "zh": "Transformer 架构",
+   "def_zh": "「Attention Is All You Need」提出的架构：仅用注意力机制，让每个 token 与上下文里其他 token 互相计算关系。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "position-encoding-interpolation",
+   "en": "position encoding interpolation",
+   "zh": "位置编码插值",
+   "def_zh": "把超过原训练长度的位置索引线性缩回原窗口的技术，可用少量微调扩窗，代价是位置理解略降。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "system-prompt",
+   "en": "system prompt",
+   "zh": "系统提示词",
+   "def_zh": "写在对话最前面的指令，用来设定模型或智能体的角色与行为。原文说它应清晰，且处在「恰当高度」。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "few-shot-prompting",
+   "en": "few-shot prompting",
+   "zh": "少样本提示",
+   "def_zh": "在提示词里给模型看几个示例，让它照样子作答。原文主张给多样、典型的示例，而不是堆边缘情况。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "context-pollution",
+   "en": "context pollution",
+   "zh": "上下文污染",
+   "def_zh": "无关或过时的信息混进上下文、稀释模型注意力的现象。原文说任何尺寸的窗口都要面对它。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "compaction",
+   "en": "compaction",
+   "zh": "上下文压缩",
+   "def_zh": "把接近窗口上限的对话总结成摘要，再用摘要开启新窗口的做法。原文说它是提升长期连贯性的第一个杠杆。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "structured-note-taking",
+   "en": "structured note-taking",
+   "zh": "结构化笔记",
+   "def_zh": "让智能体定期写笔记、存到上下文窗口之外，之后再取回的持久记忆做法；也叫 agentic memory。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "agentic-memory",
+   "en": "agentic memory",
+   "zh": "智能体记忆",
+   "def_zh": "原文对「结构化笔记」的另一种叫法：把关键信息写进上下文之外的文件或记忆，供之后按需取回。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "subagent",
+   "en": "sub-agent",
+   "zh": "子智能体",
+   "def_zh": "由主智能体分派任务的专门智能体。它带着干净的上下文窗口深挖一个子问题，只把精炼摘要交回主智能体。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "just-in-time-context",
+   "en": "just in time context",
+   "zh": "按需上下文",
+   "def_zh": "不预先载入所有资料，而是保留文件路径、查询、链接等轻量标识，等用到时再通过工具取回上下文的策略。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "progressive-disclosure",
+   "en": "progressive disclosure",
+   "zh": "渐进式披露",
+   "def_zh": "让智能体通过探索逐步发现相关上下文：每次交互得到一点线索（文件大小、命名、时间戳），再决定下一步。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "claude-code",
+   "en": "Claude Code",
+   "zh": "Claude Code",
+   "def_zh": "Anthropic 的编程智能体。原文用它举例：用 CLAUDE.md 先载入固定信息，再用 glob/grep 按需取文件。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "heuristic",
+   "en": "heuristic",
+   "zh": "启发式",
+   "def_zh": "凭经验总结出的判断规则，不是写死的条文。原文希望提示词给出好的启发式，让智能体能在信息环境里辨路。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "token",
+   "en": "token",
+   "zh": "token",
+   "def_zh": "模型处理文本的基本单位，也是上下文窗口与用量的计量单位。原文说要找「最小的高信号 token 集合」。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "multi-agent-architecture",
+   "en": "multi-agent architecture",
+   "zh": "多智能体架构",
+   "def_zh": "把工作分给多个各自有上下文窗口的智能体的一种架构；原文说它适合需要并行探索的复杂研究与分析。",
+   "analogy_zh": ""
+  }
+ ]
+}

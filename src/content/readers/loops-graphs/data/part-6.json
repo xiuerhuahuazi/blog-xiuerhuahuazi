@@ -1,0 +1,121 @@
+{
+ "id": "the-two-return-paths-and-the-one-everyon",
+ "num": "06",
+ "level": 2,
+ "head_en": "The two return paths, and the one everyone skips",
+ "head_zh": "两条回传路径，和最常被跳过的那条",
+ "gist_zh": "纠正边短、修当前运行；学习边长、修之后每一次运行；只建前者，系统会快，但不会变聪明。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "A graph without a way back is a pipeline.",
+     "没有回传路径的图，就是一条流水线。"
+    ],
+    [
+     "It produces output and forgets.",
+     "它产出结果，然后就忘了。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Next week it starts from the same place with the same blind spots.",
+     "下周，它又会带着同样的盲点，从同样的起点开始。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Working graphs have two return paths, doing different jobs.",
+     "有效运转的图有两条回传路径，各自承担不同的任务。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The correction edge is short.",
+     "纠正边很短。"
+    ],
+    [
+     "A gate rejects one unit back to the step that produced it, and it fixes the run you are in.",
+     "闸门将一个未通过的工作单元退回生成它的步骤，从而修正当前这次运行。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The learning edge is long.",
+     "学习边很长。"
+    ],
+    [
+     "An accepted result goes back to the splitter as a constraint, and it fixes every run after.",
+     "一个被接受的结果会作为约束回传给拆分器，从而修正此后的每一次运行。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Almost everyone builds the first and skips the second.",
+     "几乎所有人都构建了第一条，却跳过了第二条。"
+    ],
+    [
+     "The tell is a system that is fast and never gets smarter.",
+     "一个系统运行很快，却始终没有变聪明，就是这种情况的迹象。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The learning edge does not carry the output, it carries a constraint derived from it:",
+     "学习边传递的不是输出，而是从输出中提炼出的约束："
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "text": "ACCEPTED   utils slice ported, green on first pass\nDERIVED    adapters preserve keyword args exactly\nLANDS IN   the splitter's brief for every later slice",
+   "label_zh": "",
+   "note_zh": ""
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Notice where it lands.",
+     "注意它落在哪里。"
+    ],
+    [
+     "Not in the worker's instructions, in the brief that shapes how the work gets cut.",
+     "不是工作者的指令里，而是决定如何拆分工作的任务简报里。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "A confirmed cause becomes a rule, so the next break starts where this one ended.",
+     "经确认的原因会成为规则，让下一次拆分从这次结束的地方开始。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig3"
+  }
+ ]
+}

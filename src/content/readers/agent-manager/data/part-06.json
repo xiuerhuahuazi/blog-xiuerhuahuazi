@@ -1,0 +1,74 @@
+{
+  "id": "plan",
+  "num": "05",
+  "level": 2,
+  "head_en": "Plan before it builds",
+  "head_zh": "先定计划，再让它动手",
+  "gist_zh": "计划模式 + 一次「像资深工程师那样读计划」的设计评审，是发现方向跑偏最便宜的地方。任务拆分可以交给 /batch，但你仍要检查切出来的块有没有重叠。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Best practice:</b> Set an agreed-upon plan before the agent starts coding, read for underlying assumptions, and partition tasks into non-overlapping parallel work.",
+          "<b>最佳实践：</b>在智能体动手写代码之前，先把计划谈定；读的时候留意底层的假设；再把任务切成互不重叠、可以并行的几块。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Anti-pattern:</b> Allowing multiple agents to tackle overlapping tasks simultaneously, then spending the afternoon resolving merge conflicts and duplicated decisions.",
+          "<b>反模式：</b>放几个智能体同时啃有重叠的任务，结果一下午都在解合并冲突、收拾重复做的决定。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "A good workflow here is to first enter plan mode and iterate on your plan until you have the right one, then delegate the coding.",
+          "这里的好流程是：先进入计划模式，把计划反复改到对为止，然后再把写代码派出去。"
+        ],
+        [
+          "With a good plan, the model can often build it all in a single pass.",
+          "计划足够好，模型常常一遍就能写完。"
+        ],
+        [
+          "For larger tasks, use a second session to look through the plan as a staff engineer would; it's a design review, which is the cheapest place to catch a wrong turn.",
+          "任务大一点，就再开一个会话，让它像资深工程师那样把计划过一遍——这是一次设计评审，也是发现方向跑偏最便宜的地方。"
+        ],
+        [
+          "When reviewing the plan, look for underlying assumptions (in a 1:1 this would be asking, \"What are you unsure about?\").",
+          "看计划的时候重点找底层假设（如果是一对一沟通，这等于问一句：「你哪里不确定？」）。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Decomposition is increasingly being delegated to agents.",
+          "任务拆分也越来越多地交给智能体。"
+        ],
+        [
+          "/batch in Claude Code takes a big mechanical change and creates 5 to 30 tasks, displays the plan, executes them in separate worktrees (separate checkouts of the repo), and creates a PR for each one.",
+          "/batch 会拿一个大而机械的改动，切出 5 到 30 个任务，先把计划显示出来，然后在各自的工作树（同一仓库的独立检出）里执行，每个任务开一个 PR。"
+        ],
+        [
+          "You no longer need to divide up the work, just check the slices for overlap and make sure shared interfaces land first.",
+          "你不用再自己切活了，只需要检查切出来的块有没有重叠，并确保共享接口先落地。"
+        ],
+        [
+          "Without this, you might get a false level of parallelism.",
+          "不这么做，你得到的可能是一种假的并行。"
+        ],
+        [
+          "Five agents taking on overlapping tasks won't lead to five times the output, it leads to one merge conflict with five authors.",
+          "五个智能体啃一堆有重叠的任务，不会带来五倍产出，只会带来一个「有五个作者」的合并冲突。"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "terms": [
+    {
+      "key": "monorepo",
+      "en": "monorepo",
+      "zh": "单体仓库（monorepo）",
+      "def_zh": "把公司几乎所有代码放进同一个大仓库统一管理。Anthropic 的仓库光主干历史就有约 100 GB，正是它把 git 逼到了极限。",
+      "analogy_zh": "全公司共用一个大文件柜，而不是每人一个抽屉。"
+    },
+    {
+      "key": "version-control",
+      "en": "version control",
+      "zh": "版本控制系统",
+      "def_zh": "记录代码每次改动、保存历史版本、支持多人协作和回滚的软件系统。Git 是最常见的一种，Scion 是 Anthropic 自研的替代品。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "git",
+      "en": "Git",
+      "zh": "Git",
+      "def_zh": "目前最主流的版本控制系统，每个克隆都自带完整仓库，可离线算出差异、查看历史。本文里它是被 Scion 取代的旧方案，也是设计的参照。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "commit",
+      "en": "commit",
+      "zh": "提交（commit）",
+      "def_zh": "把一次改动连同作者、说明和父版本一起记入历史的基本记录。git 的提交在本地生成再推送，Scion 的提交改由服务器生成。",
+      "analogy_zh": "像给项目拍一张带说明的快照。"
+    },
+    {
+      "key": "changeset",
+      "en": "changeset",
+      "zh": "变更集（changeset）",
+      "def_zh": "Scion 的工作单元，是预写日志里的一条记录：只列出相对第一个父提交改了哪些文件，再用内容寻址指针指向压缩后的文件内容。",
+      "analogy_zh": "像只记这一版改了什么，而不是整柜照片。"
+    },
+    {
+      "key": "write-ahead-log",
+      "en": "write-ahead log",
+      "zh": "预写日志（write-ahead log）",
+      "def_zh": "一种先追加记录、再按记录执行的日志机制。Scion 把变更集写成这种日志，追加即可、不用加锁，所以能承受很高的写入速度。",
+      "analogy_zh": "像先记账再动手，照着账本执行。"
+    },
+    {
+      "key": "tree",
+      "en": "tree",
+      "zh": "目录树（tree）",
+      "def_zh": "git 里表示一层目录结构、指向其下文件和子目录的对象。Scion 的客户端取数据时也从根目录树出发，逐层只请求缺失的部分。",
+      "analogy_zh": "像目录骨架，只记名字和层级，不装内容。"
+    },
+    {
+      "key": "blob",
+      "en": "blob",
+      "zh": "数据块（blob）",
+      "def_zh": "存放单个文件原始内容的二进制对象，一旦存入就不再改变。Scion 把压缩后的文件内容放在云存储里，用指针引用这些块。",
+      "analogy_zh": "像按内容指纹归档的物件，指纹不变内容就不变。"
+    },
+    {
+      "key": "ref",
+      "en": "ref",
+      "zh": "引用（ref）",
+      "def_zh": "指向某个提交的可变指针，分支名和标签都是引用。本文中 Scion 有意弱化它，只主分支和发布分支保留，因为全局状态难扩展。",
+      "analogy_zh": "像贴在书页上的便利贴，随时能撕下换位置。"
+    },
+    {
+      "key": "packfile",
+      "en": "packfile",
+      "zh": "打包文件（packfile）",
+      "def_zh": "git 把一批压缩对象合并成的大文件，用来减少传输和存储开销。Scion 没有对应物，因此也不必做这类仓库维护。",
+      "analogy_zh": "把一堆小文件打成一个压缩包，省传输。"
+    },
+    {
+      "key": "content-addressed",
+      "en": "content-addressed",
+      "zh": "内容寻址",
+      "def_zh": "用内容算出的哈希值来命名和查找数据。内容一变名字就变，所以存下的数据永不改变，任何缓存都能直接信任它。",
+      "analogy_zh": "像用内容指纹当文件名，内容一改名字也改。"
+    },
+    {
+      "key": "compare-and-swap",
+      "en": "compare-and-swap",
+      "zh": "比较并交换（CAS）",
+      "def_zh": "一种并发更新方式：确认当前值仍等于预期的旧值时才写入新值。Scion 移动引用，就是在 Spanner 的一行数据上做这个原子操作。",
+      "analogy_zh": "像只有票面没被换过才允许改签。"
+    },
+    {
+      "key": "spanner",
+      "en": "Spanner",
+      "zh": "Spanner",
+      "def_zh": "Google 的分布式数据库。Scion 用它保存变更集和派生数据，让服务器之间几乎不用互相协调，从而能横向扩展。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "derived-data",
+      "en": "derived data",
+      "zh": "派生数据",
+      "def_zh": "不属于变更集本身、而是从变更集递归算出的附加结构，如 blame、路径历史和提交图跳表，用来快速回答历史类问题。",
+      "analogy_zh": "像照原始账本另算出的报表，随时能重算。"
+    },
+    {
+      "key": "skip-list",
+      "en": "skip list",
+      "zh": "跳表",
+      "def_zh": "一种带多层索引、能快速跳着查找的数据结构。Scion 用它给提交图建索引，查祖先关系时不必一个提交一个提交地走。",
+      "analogy_zh": "像高速路隔几公里一个出口，能整段跳过。"
+    },
+    {
+      "key": "blame",
+      "en": "blame",
+      "zh": "blame（逐行追溯）",
+      "def_zh": "逐行查出某行代码最后是谁改的、在哪次改动里改的。它依赖完整历史，所以旧的部分克隆方案也很难让它正常工作。",
+      "analogy_zh": "像查每句话是谁写的、哪一稿改的。"
+    },
+    {
+      "key": "shallow-clone",
+      "en": "shallow clone",
+      "zh": "浅克隆（shallow clone）",
+      "def_zh": "只取最近一段历史、不带全量历史的克隆方式，目的是少传数据。本文说这类 git 手段只买到时间，运维会越来越难。",
+      "analogy_zh": "像只买最近几章的书，而不是整套。"
+    },
+    {
+      "key": "sparse-checkout",
+      "en": "sparse checkout",
+      "zh": "稀疏检出（sparse checkout）",
+      "def_zh": "只把仓库里部分目录的文件取到本地，其余不下载。Scion 把它当成常规做法，客户端只为自己真正读到的文件付代价。",
+      "analogy_zh": "像只把要用的几层抽屉搬回家。"
+    },
+    {
+      "key": "promisor-remote",
+      "en": "promisor remote",
+      "zh": "承诺式远程（promisor remote）",
+      "def_zh": "git 的一种按需取数机制：本地缺对象时，再向被指定为承诺方的远程仓库索取。它是 git 应付大仓库的三种手段之一。",
+      "analogy_zh": "像先赊账，缺什么再向总店要。"
+    },
+    {
+      "key": "working-copy",
+      "en": "working copy",
+      "zh": "工作副本",
+      "def_zh": "磁盘上那份可以直接编辑的仓库文件副本。Anthropic 压缩后的工作副本仍超过 25 GB，所以 Scion 把它做成可选的。",
+      "analogy_zh": "像你桌上那份可以随手涂改的稿子。"
+    },
+    {
+      "key": "virtualized-checkout",
+      "en": "virtualized checkout",
+      "zh": "虚拟化检出（virtualized checkout）",
+      "def_zh": "一种按需取文件的检出方式：只有真正被读取的文件才从服务器取下来，CI 任务因此只为自己读过的内容花代价。",
+      "analogy_zh": "像按需调阅的图书馆，翻到哪页才取哪页。"
+    },
+    {
+      "key": "checkout",
+      "en": "checkout",
+      "zh": "检出（checkout）",
+      "def_zh": "把某个版本的代码取到磁盘、变成可读写文件的操作。Anthropic 每天约两千五百万次检出，是压垮旧架构的主要负载。",
+      "analogy_zh": "像按指定版本把代码复印到本地。"
+    },
+    {
+      "key": "merge-base",
+      "en": "merge base",
+      "zh": "合并基线（merge base）",
+      "def_zh": "两条分支的历史分叉之前、最后一个共同的提交，也就是分叉点。要算某次改动到底改了什么，往往得先找到它。",
+      "analogy_zh": "像两条岔路的最后一个共同路口。"
+    },
+    {
+      "key": "merge-queue",
+      "en": "merge queue",
+      "zh": "合并队列",
+      "def_zh": "让待合并的改动排队、逐个验证通过后再合入的机制，用来避免互相干扰。本文认为它按人类规模设计，智能体规模下并不合适。",
+      "analogy_zh": "像登机前的排队安检，一个一个过。"
+    },
+    {
+      "key": "rebase",
+      "en": "rebase",
+      "zh": "变基（rebase）",
+      "def_zh": "把一串提交挪到新的起点上重新施加，让历史看起来像顺序叠加。Scion 的变基也在服务器上完成，没有本地提交要推送。",
+      "analogy_zh": "像把一串积木整体挪到新底座上。"
+    },
+    {
+      "key": "ci",
+      "en": "CI",
+      "zh": "持续集成（CI）",
+      "def_zh": "代码一改就自动构建并跑测试的流程。Anthropic 的 CI 每天要检出代码约两千五百万次，旧的 git 架构撑不住这个量。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "code-review",
+      "en": "code review",
+      "zh": "代码评审",
+      "def_zh": "改动合入之前先由人或工具审查的环节。Anthropic 为此自建了 Antique，并能让评审表达更细的审批条件。",
+      "analogy_zh": "像发表前先过一遍编辑审稿。"
+    },
+    {
+      "key": "iam",
+      "en": "IAM",
+      "zh": "身份与访问管理（IAM）",
+      "def_zh": "管理谁可以对哪些资源做什么的系统。Scion 支持仓库级和目录级权限，好在超大单体仓库里只保护最敏感的那部分代码。",
+      "analogy_zh": "像大楼门禁，按人按房间发钥匙。"
+    },
+    {
+      "key": "bisect",
+      "en": "bisect",
+      "zh": "bisect（二分定位）",
+      "def_zh": "用二分法在历史里找出是哪一次改动引入了问题。Scion 把源码查询都变成 API，自动化二分才可能大规模运行。",
+      "analogy_zh": "像对半砍着找出坏掉的那一批。"
+    },
+    {
+      "key": "hermetic-simulation",
+      "en": "hermetic simulation",
+      "zh": "封闭式仿真（hermetic simulation）",
+      "def_zh": "把外部依赖彻底隔离、每次运行条件都一致的测试环境。Scion 为各种基础设施和源码交互都建了这种仿真。",
+      "analogy_zh": "像隔离在封闭实验室里反复重演。"
+    },
+    {
+      "key": "fuzzing",
+      "en": "fuzzing",
+      "zh": "模糊测试",
+      "def_zh": "向程序灌入大量随机或异常输入，以撞出崩溃和漏洞的测试方法。文章把它列为 Scion 的防护手段之一。",
+      "analogy_zh": "像不断扔奇怪输入，看它哪下会崩。"
+    },
+    {
+      "key": "daemon",
+      "en": "daemon",
+      "zh": "守护进程（daemon）",
+      "def_zh": "长期在后台运行、替同一台机器上其他程序服务的进程。Scion 的 scion-daemon 缓存整个节点的对象，供各任务复用。",
+      "analogy_zh": "像楼里的常驻管家，随时替各家跑腿。"
+    },
+    {
+      "key": "rpc",
+      "en": "RPC",
+      "zh": "远程过程调用（RPC）",
+      "def_zh": "让程序像调用本地函数那样调用另一台机器上的功能。Scion 各层响应同一套 RPC，客户端因此不必关心缓存的分层结构。",
+      "analogy_zh": "像打内线电话，本地按键让隔壁干活。"
+    },
+    {
+      "key": "trunk-based-development",
+      "en": "trunk-based development",
+      "zh": "主干开发",
+      "def_zh": "大家都向同一条主干分支频繁提交、少开长期分支的做法。文章借此解释为什么人们只关心主干上的历史与 blame。",
+      "analogy_zh": "像所有人往同一条大传送带上放零件。"
+    },
+    {
+      "key": "rate-limiting",
+      "en": "rate limiting",
+      "zh": "限流",
+      "def_zh": "限制单位时间内的请求量，防止系统被压垮或滥用。文章把精细的限流列为 Scion 的防护措施之一。",
+      "analogy_zh": "像高峰期限流的地铁闸机。"
+    },
+    {
+      "key": "mirror",
+      "en": "git mirror",
+      "zh": "镜像（mirror）",
+      "def_zh": "仓库的一份完整复制，用来分担读流量。Anthropic 峰值时运行几百个内部 git 镜像，规模一大就难以为继。",
+      "analogy_zh": "像同一本书多印几本分担借阅人流。"
+    },
+    {
+      "key": "ingestion-pipeline",
+      "en": "ingestion pipeline",
+      "zh": "摄入流水线",
+      "def_zh": "把数据成批从旧系统转换、搬进新系统的流程。Anthropic 用一条从 git 到 Scion 的摄入流水线完成迁移。",
+      "analogy_zh": "像搬家时把旧家具逐件清点搬进新屋。"
+    },
+    {
+      "key": "agent",
+      "en": "agent",
+      "zh": "智能体",
+      "def_zh": "能自己规划步骤、调用工具、连续执行任务的 AI 程序。Anthropic 绝大多数客户端是智能体，这正是 Scion 的设计前提。",
+      "analogy_zh": "像能自己找活干的实习生，而不是等指令的工具。"
+    }
+  ]
+}

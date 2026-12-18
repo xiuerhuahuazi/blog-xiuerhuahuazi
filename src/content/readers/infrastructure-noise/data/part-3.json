@@ -1,0 +1,65 @@
+{
+  "id": "other-sources-of-variance",
+  "num": "03",
+  "level": 2,
+  "head_en": "Other sources of variance",
+  "head_zh": "其他变异来源",
+  "gist_zh": "资源配置之外，时间限制、集群健康、硬件、并发、出网带宽等也可能成为混杂因素。作者提到通过率随一天中时段波动，只是凭经验观察、并未正式量化；对要公开分享的编程评测，建议在多个时段、多天重复运行。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Resource allocation isn't the only hidden variable.",
+          "资源配置并不是唯一的隐藏变量。"
+        ],
+        [
+          "In certain configurations, time limits too start playing a role.",
+          "在某些配置下，时间限制也会开始起作用。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In principle, every element of the evaluation setup can influence the final score, from the cluster health to the hardware specs, from the concurrency level to even egress bandwidth.",
+          "原则上，评测设置的每一个要素都可能影响最终分数：从集群健康状况到硬件规格，从并发水平到出站带宽，无一例外。"
+        ],
+        [
+          "Agentic evals are end-to-end system tests by construction, and any component of that system can act as a confounder.",
+          "智能体评测在构造上就是端到端的系统测试，而系统中的任何组件都可能充当混杂因素。"
+        ],
+        [
+          "We have observed anecdotally, for instance, that pass rates fluctuate with time of day, likely because API latency varies with traffic patterns and incidents.<sup class='tn' data-note='N7'>7</sup>",
+          "例如，我们凭经验观察到，通过率会随一天中的时段波动，很可能是因为 API 延迟随流量模式和故障事件而变化。<sup class='tn' data-note='N7'>7</sup>"
+        ],
+        [
+          "We have not formally quantified this effect, but it illustrates a larger point: the boundary between \"model capability\" and \"infrastructure behavior\" is blurrier than a single benchmark score suggests.",
+          "我们没有正式量化这一效应，但它说明了一个更大的问题：「模型能力」与「基础设施行为」之间的界线，比单个基准分数所显示的要模糊得多。"
+        ],
+        [
+          "A model provider can shield its eval infrastructure from this by dedicating hardware, but external evaluators can't easily do the same.",
+          "模型提供商可以通过专用硬件，让自己的评测基础设施免受这一影响，但外部评测者不容易做到同样的事。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Public benchmarks are typically meant to measure pure model capabilities, but in practice they risk conflating them with infrastructure quirks.",
+          "公开基准通常意在衡量纯粹的模型能力，但在实践中，它们有把模型能力与基础设施的异常行为混为一谈的风险。"
+        ],
+        [
+          "Sometimes this may be desirable, as it enables end-to-end testing of the entire stack, but more often it's not.",
+          "有时这或许是好事，因为它能对整个技术栈做端到端测试；但多数时候并非如此。"
+        ],
+        [
+          "For coding evals meant to be shared publicly, running at multiple times and on multiple days would help average out the noise.",
+          "对于要公开分享的编程评测，在多个时间、多个日期运行有助于把噪声平均掉。"
+        ]
+      ]
+    }
+  ]
+}

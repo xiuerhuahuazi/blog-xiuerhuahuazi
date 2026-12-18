@@ -1,0 +1,97 @@
+{
+ "id": "trusted-environment",
+ "num": "02",
+ "level": 2,
+ "head_en": "Trusted environment",
+ "head_zh": "可信环境",
+ "gist_zh": "报告要求可信环境具备三件事：加密内存（由硬件隔离）、关闭调试、能证明运行的是正确代码。TPM 度量启动过程的每一步、给出一个哈希作为远程证明；密钥服务器检查这份证明，只有确认接收方安全时才发放解密密钥。不过，要把加密主机内存共享给加速器的功能还不成熟，目前仍依赖算力供应商守住物理数据中心和 hypervisor。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "The report describes the loader running in a confidential computing environment with a specific set of features:",
+     "报告描述了加载器运行在具备以下一组特性的机密计算环境里："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "1. Encrypted memory, isolated by hardware from other workloads;",
+     "1. 加密内存，由硬件与其他工作负载隔离；"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "2. Disabled debugging features;",
+     "2. 禁用调试功能；"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "3. Cryptographic proof that the correct code is being run.",
+     "3. 能证明被运行的是正确代码的密码学证明。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "(1) Protects against some forms of physical attack and against a malicious hypervisor, but the features required to share encrypted host memory with an accelerator aren't well established as of yet.<sup class='tn' data-note='N3'>3</sup>",
+     "第（1）条可以防住某些形式的物理攻击，也能防住恶意的 hypervisor；不过，要让加速器共享加密的主机内存所需的功能，目前还没有成熟。<sup class='tn' data-note='N3'>3</sup>"
+    ],
+    [
+     "We'll continue to work on closing this gap, but in the meantime we'll rely on our compute providers to maintain security at the physical datacenter and in hypervisor software.",
+     "我们会继续努力弥合这个差距；但在此期间，我们会依靠算力供应商来维护物理数据中心和 hypervisor 软件层面的安全。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "(2) and (3) can be achieved through widely supported confidential computing practices, using a trusted platform module (TPM) as the root of trust.",
+     "第（2）和第（3）条则可以通过已被广泛支持的机密计算实践来实现：用一个可信平台模块（TPM）作为信任根。"
+    ],
+    [
+     "The TPM measures each stage of the boot process and reports a hash representing the final result.<sup class='tn' data-note='N4'>4</sup>",
+     "TPM 会度量启动过程的每个阶段，并报告一个代表最终结果的哈希值。<sup class='tn' data-note='N4'>4</sup>"
+    ],
+    [
+     "This hash forms an attestation that the loader server is isolated the way we expect, is running our signed and reviewed code, and is configured to disable the relevant debugging features.",
+     "这个哈希构成一份远程证明：加载器服务器按照我们预期的方式被隔离，运行的是我们签名并审核过的代码，并且已配置为禁用相关调试功能。"
+    ],
+    [
+     "A keyserver can check this proof and only release decryption keys when the recipient has proven itself secure.",
+     "密钥服务器可以检查这份证明，只有当接收方证明自己安全时，才发放解密密钥。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The decision of whether an environment is “trusted” ultimately rests on the keyserver.",
+     "一个环境是否「可信」，最终由密钥服务器来裁定。"
+    ],
+    [
+     "We’re also exploring models of confidential computing where other parties validate the trusted code and manage independent keyservers.",
+     "我们也在探索其他模式：由别的参与方来验证可信代码，并管理独立的密钥服务器。"
+    ],
+    [
+     "This could allow us to provide stronger confidentiality assurances for each piece of data.",
+     "这可能让我们为每一份数据提供更强的保密保证。"
+    ]
+   ]
+  }
+ ]
+}

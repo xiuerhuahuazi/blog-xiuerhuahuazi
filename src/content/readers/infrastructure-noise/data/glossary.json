@@ -1,0 +1,137 @@
+{
+  "terms": [
+    {
+      "key": "agentic-coding-evals",
+      "en": "agentic coding evals",
+      "zh": "智能体编程评测",
+      "def_zh": "让模型在完整运行环境里写代码、跑测试、安装依赖并多轮迭代的评测；运行环境会直接影响成绩。",
+      "analogy_zh": "不是闭卷答题，而是在真实车间里交活。"
+    },
+    {
+      "key": "leaderboard",
+      "en": "leaderboard",
+      "zh": "排行榜",
+      "def_zh": "把各模型、各样跑的基准分数排在一起的榜单；小分差未必等于能力差。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "frontier-models",
+      "en": "frontier models",
+      "zh": "前沿模型",
+      "def_zh": "当前能力最强的一批大模型；基准榜常被用来比较它们的相对能力。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "resource-configuration",
+      "en": "resource configuration",
+      "zh": "资源配置",
+      "def_zh": "给每次评测分配的 CPU、内存、时间等资源及其上限；它会影响成功率与基础设施错误率。",
+      "analogy_zh": "像同一道菜，换灶台火力就会换结果。"
+    },
+    {
+      "key": "scaffold",
+      "en": "scaffold",
+      "zh": "评测脚手架",
+      "def_zh": "运行评测的外围代码与执行环境：发题、执行模型写出的代码、跑测试并收集结果。",
+      "analogy_zh": "给考生搭考场和监考流程。"
+    },
+    {
+      "key": "harness",
+      "en": "harness",
+      "zh": "运行框架",
+      "def_zh": "把模型、工具与任务串起来的框架代码；同一模型换一个运行框架，成绩也可能不同。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "headroom",
+      "en": "headroom",
+      "zh": "余量",
+      "def_zh": "资源上限高出实际需要或被保证数量的空间；余量越大，越不容易被瞬时峰值击中。",
+      "analogy_zh": "给车流多开几条备用车道。"
+    },
+    {
+      "key": "guaranteed-allocation",
+      "en": "guaranteed allocation",
+      "zh": "保证分配量",
+      "def_zh": "容器启动时保证能拿到、事先预留的资源；它和允许用到的最大值（硬性上限）是两个参数。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "hard-limit",
+      "en": "hard limit",
+      "zh": "硬性上限",
+      "def_zh": "容器最多可用的资源上限，达到就会被杀掉或受限；与保证分配量是两个独立参数。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "oom-kill",
+      "en": "OOM-kill",
+      "zh": "OOM 终止",
+      "def_zh": "内存耗尽（out of memory）时，运行环境把相关进程杀掉的机制；瞬时峰值也可能触发。",
+      "analogy_zh": "气球吹过头就爆。"
+    },
+    {
+      "key": "pod",
+      "en": "pod",
+      "zh": "pod",
+      "def_zh": "Kubernetes 里调度的最小工作单位，可含一个或多个容器；pod 出错或被杀，任务就中断。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "infra-error-rate",
+      "en": "infra error rate",
+      "zh": "基础设施错误率",
+      "def_zh": "因为 OOM、pod 错误等运行环境故障而失败的任务比例；区别于模型答错。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "transient-spike",
+      "en": "transient spikes",
+      "zh": "瞬时尖峰",
+      "def_zh": "短时间内突然升高的资源需求；如果没有任何余量，就可能触发 OOM 终止。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "overallocation",
+      "en": "overallocation",
+      "zh": "超额分配",
+      "def_zh": "容器临时使用超过其保证分配量、但未超过物理容量的资源；更宽松的沙箱允许这样做。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "confounder",
+      "en": "confounder",
+      "zh": "混杂因素",
+      "def_zh": "与所比较对象一同变化、可能解释成绩差异的其他变量，如硬件、并发、时段或出网带宽。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "egress-bandwidth",
+      "en": "egress bandwidth",
+      "zh": "出站带宽",
+      "def_zh": "运行环境向外发送数据的网络带宽；它也可能影响需要联网的操作与任务耗时。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "pass-rate",
+      "en": "pass rates",
+      "zh": "通过率",
+      "def_zh": "任务通过的比例；它会受资源、时段、并发等基础设施因素影响。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "confidence-interval",
+      "en": "confidence intervals",
+      "zh": "置信区间",
+      "def_zh": "由样本估计出的总体参数的区间；样本越少通常越宽，文章说朴素二项置信区间已有 1–2 个百分点宽。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "sampling-temperature",
+      "en": "sampling temperature",
+      "zh": "采样温度",
+      "def_zh": "控制模型输出随机性的解码参数；文章说资源配置也应像它一样被记录和控制。",
+      "analogy_zh": ""
+    }
+  ]
+}

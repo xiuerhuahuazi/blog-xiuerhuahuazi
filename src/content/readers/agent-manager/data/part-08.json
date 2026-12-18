@@ -1,0 +1,108 @@
+{
+  "id": "judgment",
+  "num": "07",
+  "level": 2,
+  "head_en": "Delegate the task, never the judgment",
+  "head_zh": "可以派活，不能派判断",
+  "gist_zh": "作者讲了亲历的一次翻车：把活派出去，差点把决定权也一起派出去。人守的是外层循环——约束、你实际读多少、留什么证据、哪些必须有人签字。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Best practice:</b> The agent does the work, you decide the important things: product calls, security boundaries, what ships.",
+          "<b>最佳实践：</b>活让智能体干，重要的决定由你来做：产品取舍、安全边界、什么东西上线。"
+        ],
+        [
+          "Treat every diff like you're going to get paged for it.",
+          "把每一份差异都当成「出事会把你叫起来」的那种改动来对待。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Anti-pattern:</b> Approving large diffs because the tests are green and the names look reasonable.",
+          "<b>反模式：</b>因为测试是绿的、命名看起来也合理，就批了一份大 diff。"
+        ],
+        [
+          "This is not code review, this is code ratification.",
+          "这不叫代码审查，这叫给代码盖章。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "No manager can say \"my report shipped that, not me.\"",
+          "没有哪个经理能说「那是我下属上线的，不是我」。"
+        ],
+        [
+          "The same is true for every agent you run.",
+          "——你跑的每一个智能体也一样。"
+        ],
+        [
+          "I've fallen into this trap myself.",
+          "我自己就掉进过这个坑。"
+        ],
+        [
+          "I told an agent to research gaps with competitors and write local PRs to close those gaps.",
+          "我让一个智能体去研究我们和竞品的差距，然后在本地仓库准备好 PR，把这些差距补上。"
+        ],
+        [
+          "I read the research, skimmed the code and almost went ahead and pushed changes that added complexity for users for little gain.",
+          "我读了研究报告、扫了一眼代码，差点就顺手推出去——而那个改动给用户添了复杂度，收益却很小。"
+        ],
+        [
+          "I had delegated the work, and almost delegated the decision as well.",
+          "我把活派出去了，还差点把决定权也一起派出去。"
+        ],
+        [
+          "It's an easy trap to fall into: it's a 600-line diff, the names look reasonable, the tests are green, approve.",
+          "这个坑太好掉了：600 行的 diff，命名看着还行，测试是绿的，批吧。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "It makes sense to split tasks this way: let agents do the style, linting, follow-ups to reviews, typical bugs and unit testing, but let humans handle security boundaries, compliance and product decisions.",
+          "这样分工是合理的：风格、lint、审查后的跟进、常见 bug 和单元测试交给智能体；安全边界、合规和产品决策交给人。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Coordination works the same way.",
+          "协调也是一样。"
+        ],
+        [
+          "An agent can keep track of handoffs, but deciding between competing requests and getting people to actually commit is still a human job.",
+          "智能体可以帮你盯交接，但在几个互相竞争的需求之间做取舍、并让人真的承诺下来，仍然是人的活。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "You don't need to be in the inner loop of every change.",
+          "你不需要待在每个改动的内层循环里。"
+        ],
+        [
+          "What you do need to own are the outer loops: what the constraints are, how much of the output you actually read, what evidence you keep, and what a human has to sign off on.",
+          "你要负责的是外层循环：约束是什么、产出你实际会读多少、留什么证据、哪些必须有人签字。"
+        ],
+        [
+          "And keep changes small, since the unit of review is the unit of comprehension.",
+          "并且让改动保持小——因为审查的单位就是理解的单位。"
+        ]
+      ]
+    }
+  ]
+}

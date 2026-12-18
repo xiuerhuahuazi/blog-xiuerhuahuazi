@@ -1,0 +1,53 @@
+{
+ "id": "intro",
+ "num": "",
+ "level": 0,
+ "head_en": "",
+ "head_zh": "",
+ "gist_zh": "作者点出问题：长任务会被切成一次一次断开的会话，每个新会话都不记得之前发生过什么；哪怕有上下文压缩，只给高层提示词的智能体循环也会在多个上下文窗口之间掉链子。解法分两层：初始化智能体先搭好环境，编码智能体在每个后续会话里增量推进并留下清楚的交接产物。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "As AI agents become more capable, developers are increasingly asking them to take on complex tasks requiring work that spans hours, or even days.",
+     "随着 AI 智能体越来越强，开发者越来越多地让它们接手复杂任务——这些任务的工作量要横跨几个小时，甚至几天。"
+    ],
+    [
+     "However, getting agents to make consistent progress across multiple context windows remains an open problem.",
+     "然而，怎样让智能体在多个上下文窗口之间保持一致的推进，仍然是一个悬而未决的问题。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The core challenge of long-running agents is that they must work in discrete sessions, and each new session begins with no memory of what came before.",
+     "长时运行的智能体，核心挑战在于它们只能在一次一次断开的会话里工作，而每个新会话开始时，都不记得此前发生过什么。"
+    ],
+    [
+     "Imagine a software project staffed by engineers working in shifts, where each new engineer arrives with no memory of what happened on the previous shift.",
+     "想象一个软件项目，工程师们轮班工作；每一位新来的工程师都不知道上一班发生了什么。"
+    ],
+    [
+     "Because context windows are limited, and because most complex projects cannot be completed within a single window, agents need a way to bridge the gap between coding sessions.",
+     "因为上下文窗口是有限的，也因为大多数复杂项目无法在单个窗口内完成，智能体需要一种方法来弥合编码会话之间的空档。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "We developed a two-fold solution to enable the <a data-link='L1'>Claude Agent SDK</a> to work effectively across many context windows: an <b>initializer agent</b> that sets up the environment on the first run, and a <b>coding agent</b> that is tasked with making incremental progress in every session, while leaving clear artifacts for the next session.<sup class='tn' data-note='N1'>1</sup>",
+     "我们为此开发了一套双管齐下的方案，让 <a data-link='L1'>Claude Agent SDK</a> 能在多个上下文窗口之间有效工作：一个<b>初始化智能体</b>负责在第一次运行时把环境搭好；一个<b>编码智能体</b>负责在每个会话里做增量推进，同时为下一个会话留下清晰的交接产物。<sup class='tn' data-note='N1'>1</sup>"
+    ],
+    [
+     "You can find code examples in the accompanying <a data-link='L2'>quickstart.</a>",
+     "你可以在配套的<a data-link='L2'>快速上手示例</a>里找到代码样例。"
+    ]
+   ]
+  }
+ ]
+}

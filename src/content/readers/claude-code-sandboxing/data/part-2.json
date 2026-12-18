@@ -1,0 +1,41 @@
+{
+ "id": "permission",
+ "num": "01",
+ "level": 2,
+ "head_en": "Keeping users secure on Claude Code",
+ "head_zh": "如何让 Claude Code 的用户保持安全",
+ "gist_zh": "Claude Code 默认只读：绝大多数改文件、跑命令的动作都要先批（echo、cat 这类安全命令会自动放行）。每次点“批准”会拖慢开发，还会造成“审批疲劳”——人对弹窗不再细看，开发反而更不安全。沙箱就是为了替代这种逐个动作审批。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Claude Code runs on a permission-based model: by default, it's read-only, which means it asks for permission before making modifications or running any commands.",
+     "Claude Code 运行在基于权限的机制上：默认情况下它是只读的——要修改东西或运行任何命令，都会先请求你的许可。"
+    ],
+    [
+     "There are some exceptions to this: we auto-allow safe commands like echo or cat, but most operations still need explicit approval.",
+     "也有少数例外：像 echo 或 cat 这类安全命令会自动放行，但大多数操作仍需要明确批准。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Constantly clicking \"approve\" slows down development cycles and can lead to ‘approval fatigue’, where users might not pay close attention to what they're approving, and in turn making development less safe.",
+     "不停地点“批准”会拖慢开发节奏，还可能导致“审批疲劳”：用户未必会仔细看自己到底批准了什么，结果反而让开发变得更不安全。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "To address this, we launched sandboxing for Claude Code.",
+     "为了解决这个问题，我们为 Claude Code 推出了沙箱隔离。"
+    ]
+   ]
+  }
+ ]
+}

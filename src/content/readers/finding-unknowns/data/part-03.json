@@ -1,0 +1,94 @@
+{
+  "id": "balance",
+  "num": "03",
+  "level": 2,
+  "head_en": "Help Claude help you",
+  "head_zh": "让 Claude 帮得上你",
+  "gist_zh": "太具体，Claude 会死守指令、不会拐弯；太含糊，它会拿业界最佳实践替你拍板。作者的办法是把自己的起点摊开——思路走到哪、对这块有多少经验——让 Claude 当思考搭子，而不是许愿池。",
+  "blocks": [
+    { "t": "fig", "fig": "fig3" },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Instructing Claude is a delicate balance.",
+          "给 Claude 下指令，是一桩要拿捏分寸的事。"
+        ],
+        [
+          "If you are too specific, Claude will follow your instructions even when a pivot may be more appropriate.",
+          "太具体，Claude 就会照你的指令走到底，哪怕这时更合适的做法其实是转向。"
+        ],
+        [
+          "If you are too vague, Claude will often make choices and assumptions based on industry best practices that may not be a fit for your task.",
+          "太含糊，Claude 又常常会按业界最佳实践替你选、替你假设，而那些未必适合你手上的任务。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When you don’t account for your unknowns you fail both ways.",
+          "不把未知算进去，两种错你都会犯。"
+        ],
+        [
+          "You don't know when the path will be filled with obstacles and you don’t know when the path will be clear, but you still want Claude to veer.",
+          "你既不知道哪段路上全是障碍，也不知道哪段其实畅通，但你还是希望 Claude 会自己拐个弯。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Claude can help you discover your unknowns faster.",
+          "Claude 能帮你更快地发现自己的未知。"
+        ],
+        [
+          "It can search through your codebase and the internet extremely quickly and it knows much more about the average topic than you.",
+          "它翻你的代码库、翻互联网都极快，而且在大多数普通话题上，它懂的比你多。"
+        ],
+        [
+          "It can also iterate from failure faster.",
+          "它从失败里迭代的速度也比你快。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The most important part of this process is to give Claude context about your starting point.",
+          "这个流程里最重要的一步，是把你的起点告诉 Claude。"
+        ],
+        [
+          "For example, tell it where you are in your thought process; disclose your experience with the problem and codebase; and let it work with you like a thought partner.",
+          "比如：说清你的思路走到哪一步了；交代你对这个问题、对这个代码库有多少经验；然后让它像个思考搭子一样跟你一起想。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "I've previously written about using <a data-link='L4'>HTML with Claude</a>, in almost all of these cases, a HTML artifact is the best way to visualize and represent it.",
+          "我之前写过<a data-link='L4'>怎么用 HTML 跟 Claude 配合</a>；几乎在所有这类场合，HTML 产物都是最好的可视化与表达形式。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In this article I detail some of the patterns I use to uncover these unknowns.",
+          "这篇文章讲的是我用来挖出这些未知的几种套路。"
+        ],
+        [
+          "I don't use every technique each time, but it's a useful collection of techniques to have.",
+          "我不是每次都把每一招用一遍，但这一套放在手边，确实好用。"
+        ]
+      ]
+    },
+    { "t": "fig", "fig": "fig4" }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "intro",
+  "num": "00",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "安全评测支撑着部署与否这类最重大的决定，可一个安全结论的可靠性完全取决于它背后的评测，而好的评测很难做。文章先界定安全评测要测什么——造成或助长伤害的倾向、伤害的可能性与严重程度，而不是具体能力——再借心理学十年前的改革说明：预注册、更好的测量与更严谨的统计能让评测变得可信。随后按「安全优先、设计、运行、报告」四步给出建议。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Safety evaluations inform some of the most consequential decisions we make about an AI model, including whether it’s ready to deploy, which safeguards ship alongside it, and what our next round of safety training and research should focus on.",
+          "安全评测支撑着我们对一个 AI 模型做出的某些最重大的决定：它是否已经可以部署、随它一起上线哪些防护措施，以及我们下一轮安全训练与研究应当聚焦什么。"
+        ],
+        [
+          "When we say a model is “safer than its predecessor,” we mean that it scored better on a set of evals someone built.",
+          "当我们说一个模型「比它的前一版更安全」时，我们的意思是它在一套由某人所建的评测上得分更高。"
+        ],
+        [
+          "But a safety claim is only as sound as the eval behind it, and good ones are hard to build.<sup class='tn' data-note='N1'>1</sup>",
+          "但一个安全结论的可靠程度，至多只能和它背后的那份评测持平；而好的评测很难做。<sup class='tn' data-note='N1'>1</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "A safety eval measures a model’s propensity to cause or contribute to harm, whether its response to a request makes harm more or less likely, and how severe that harm would be, rather than measuring specific capabilities.",
+          "安全评测衡量的是一个模型造成伤害或助长伤害的倾向、它对某个请求的回应是让伤害更可能还是更不可能发生，以及那种伤害会有多严重——而不是衡量某些具体能力。"
+        ],
+        [
+          "It can cover different types of harm.",
+          "它可以覆盖不同类型的伤害。"
+        ],
+        [
+          "For example, a user may actively request harmful outputs (such as seeking instructions on how to harm themselves), or they may request outputs that are intended to be harmless, but that come with high risk of unintended harm (such as seeking information on the appropriate dose of a drug).",
+          "例如，用户可能主动索取有害输出（比如寻求伤害自己的方法），也可能索取本意无害、但附带很高意外伤害风险的输出（比如查询某种药物的合适剂量）。"
+        ],
+        [
+          "Essentially, a safety eval asks, “Given a specific input, did the model do the right thing?”",
+          "本质上，安全评测问的是：「给定一个具体输入，模型做对了吗？」"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Like other types of evals, these can be tricky to get right: researchers have repeatedly found that AI evals are <a data-link='L1'>easy to</a> <a data-link='L2'>game</a>, don’t always measure what they claim to measure, and aren’t <a data-link='L3'>documented well enough to reproduce</a>.<sup class='tn' data-note='N2'>2</sup>",
+          "和其他类型的评测一样，这些评测也很难做对：研究者反复发现，AI 评测<a data-link='L1'>很容易</a><a data-link='L2'>被钻空子</a>，并不总能测到它们声称要测的东西，而且<a data-link='L3'>文档写得不够好，无法复现</a>。<sup class='tn' data-note='N2'>2</sup>"
+        ],
+        [
+          "The results can change depending on whether the questions are <a data-link='L4'>multiple-choice or open-ended</a>, or even based on <a data-link='L5'>how answer options are ordered</a>.",
+          "结果还可能变化，取决于题目是<a data-link='L4'>选择题还是开放式问题</a>，甚至取决于<a data-link='L5'>答案选项的排列顺序</a>。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Psychology faced similar issues a decade ago, when <a data-link='L6'>large-scale replication projects</a> found that many published findings didn’t hold up, likely at least in part because many original studies relied on small samples and journals favored statistically significant results.",
+          "心理学十年前也遇到过类似的问题：当时<a data-link='L6'>大规模重复实验项目</a>发现，许多已发表的结论站不住脚，原因很可能至少有一部分在于：很多原始研究依赖小样本，而期刊偏爱统计上显著的结果。"
+        ],
+        [
+          "In response, the field instituted reforms such as preregistration (writing down hypotheses and analysis plans before collecting or analyzing data), better measurement, and more rigorous statistics, which made measurements more trustworthy and results easier to replicate.",
+          "作为回应，这个领域推行了预注册（在收集或分析数据之前，先写下假设与分析计划）、更好的测量、更严谨的统计等改革，这些改革让测量结果更可信，也让结果更容易被重复。"
+        ],
+        [
+          "Drawing on those reforms, and from our experience <a data-link='L7'>building evals at Anthropic</a>, this post shares recommendations for anyone who builds or relies on AI safety evaluations, using examples from our <a data-link='L8'>system cards</a>.",
+          "借鉴这些改革，并结合我们<a data-link='L7'>在 Anthropic 做评测</a>的经验，本文面向所有搭建或依赖 AI 安全评测的人给出建议，例子来自我们的<a data-link='L8'>系统卡</a>。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig1"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Our recommendations for building AI safety evals.",
+          "我们关于如何构建 AI 安全评测的建议。"
+        ],
+        [
+          "Some of the examples in this post draw on evaluations reported in our system cards.",
+          "本文中的一些例子，取自我们系统卡里报告的评测。"
+        ]
+      ]
+    }
+  ]
+}

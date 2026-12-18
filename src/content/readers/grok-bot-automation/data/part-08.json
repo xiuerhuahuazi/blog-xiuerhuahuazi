@@ -1,0 +1,57 @@
+{
+ "id": "auto",
+ "num": "08",
+ "level": 2,
+ "head_en": "Making bots do work automatically",
+ "head_zh": "让机器人自动干活",
+ "gist_zh": "没有例程，机器人只在你叫它时才动。例程把「什么时候开工」定下来：邮件到达、收到消息，或固定时间表。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "The next thing is, when should the bot do the work?",
+     "接下来要问的是：机器人该在什么时候干活？"
+    ],
+    [
+     "Should it start when an email arrives, when someone sends a message, or on a regular schedule?",
+     "是邮件一到就开始，还是有人发来消息时开始，或者按固定时间表来？"
+    ],
+    [
+     "In Grok Bot, you set this up with routines.",
+     "在 Grok Bot 里，这件事是用例程来设置的。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Without a routine, bots will only do the work when you ask them to.",
+     "没有例程，机器人只会在你叫它的时候才干活。"
+    ],
+    [
+     "This is fine when you're first starting out with using bot, but if you want to streamline things, you'll want to figure out how to get the bot to do it automatically, so you're no longer the bottleneck.",
+     "刚开始用机器人的时候这没问题；但如果你想把事情理顺，就得想办法让它自动去做，这样你就不再是那个瓶颈。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Usually, the work happens with some kind of trigger like an email or Slack/Teams message.",
+     "通常，这些活儿是由某个触发器启动的，比如收到一封邮件或一条 Slack/Teams 消息。"
+    ],
+    [
+     "Or maybe it happens on a regular schedule, like once a week or every other day.",
+     "也可能按固定节奏发生，比如每周一次，或者隔天一次。"
+    ],
+    [
+     "Either way, if you ask your bot to set it up, it will!",
+     "不管是哪种，只要你让机器人去设，它就会设好！"
+    ]
+   ]
+  }
+ ]
+}

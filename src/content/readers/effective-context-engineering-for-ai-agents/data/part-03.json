@@ -1,0 +1,167 @@
+{
+ "id": "anatomy",
+ "num": "03",
+ "level": 2,
+ "head_en": "The anatomy of effective context",
+ "head_zh": "有效上下文的构成",
+ "gist_zh": "好上下文的指导原则：找到最小、信号最强的那组 token。具体到各组件：系统提示词要处在「恰当高度」——既不要把脆弱逻辑硬编码，也不要只剩含糊的高层指引；工具要少而清楚、描述明确、返回信息 token 高效；示例要选典型、多样的，不要堆一堆边缘情况。总目标是让上下文既有信息量，又保持紧凑。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Given that LLMs are constrained by a finite attention budget, <i>good</i> context engineering means finding the <i>smallest</i> <i>possible</i> set of high-signal tokens that maximize the likelihood of some desired outcome.",
+     "既然 LLM 受限于有限的注意力预算，<i>好的</i>上下文工程就意味着：找到一组<i>尽可能小</i>的高信号 token，最大化某些期望结果出现的可能性。"
+    ],
+    [
+     "Implementing this practice is much easier said than done, but in the following section, we outline what this guiding principle means in practice across the different components of context.",
+     "这件事说起来容易做起来难；下面我们就来说明，这条指导原则在上下文的各个组成部分上分别意味着什么。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>System prompts</b> should be extremely clear and use simple, direct language that presents ideas at the <i>right altitude</i> for the agent.<sup class='tn' data-note='N3'>3</sup>",
+     "<b>系统提示词</b>应当极其清晰，用简单、直接的语言，把想法摆在适合该智能体的<i>恰当高度</i>上。<sup class='tn' data-note='N3'>3</sup>"
+    ],
+    [
+     "The right altitude is the Goldilocks zone between two common failure modes.<sup class='tn' data-note='N4'>4</sup>",
+     "所谓恰当高度，就是两种常见失败模式之间的「金发姑娘区」——不太高也不太低，刚刚好。<sup class='tn' data-note='N4'>4</sup>"
+    ],
+    [
+     "At one extreme, we see engineers hardcoding complex, brittle logic in their prompts to elicit exact agentic behavior.",
+     "一个极端是，工程师把复杂而脆弱的逻辑硬编码进提示词，好让智能体表现出精确的行为。"
+    ],
+    [
+     "This approach creates fragility and increases maintenance complexity over time.",
+     "这种做法会造成脆弱性，而且随着时间推移，维护的复杂度会越来越高。"
+    ],
+    [
+     "At the other extreme, engineers sometimes provide vague, high-level guidance that fails to give the LLM concrete signals for desired outputs or falsely assumes shared context.",
+     "另一个极端是，工程师只给出含糊的高层指引，既没给 LLM 具体信号说明期望的输出，又错误地假设双方共享同一份背景。"
+    ],
+    [
+     "The optimal altitude strikes a balance: specific enough to guide behavior effectively, yet flexible enough to provide the model with strong heuristics to guide behavior.",
+     "最佳的高度要取得平衡：足够具体，能有效引导行为；又足够灵活，能向模型提供强有力的启发式来引导行为。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig2"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "We recommend organizing prompts into distinct sections (like <code>&lt;background_information&gt;</code>, <code>&lt;instructions&gt;</code>, <code>## Tool guidance</code>, <code>## Output description</code>, etc) and using techniques like XML tagging or Markdown headers to delineate these sections, although the exact formatting of prompts is likely becoming less important as models become more capable.",
+     "我们建议把提示词组织成泾渭分明的几个区块（比如 <code>&lt;background_information&gt;</code>、<code>&lt;instructions&gt;</code>、<code>## Tool guidance</code>、<code>## Output description</code> 等），并用 XML 标签或 Markdown 标题这类方式来划定区块的边界；不过随着模型越来越强，提示词的具体格式很可能越来越不重要。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Regardless of how you decide to structure your system prompt, you should be striving for the minimal set of information that fully outlines your expected behavior.",
+     "不管你的系统提示词最终怎么组织，都应追求用最少的信息完整说明期望的行为。"
+    ],
+    [
+     "(Note that minimal does not necessarily mean short; you still need to give the agent sufficient information up front to ensure it adheres to the desired behavior.)",
+     "（注意：最少并不一定意味着简短；你仍然需要在开头就给智能体足够的信息，确保它遵守期望的行为。）"
+    ],
+    [
+     "It’s best to start by testing a minimal prompt with the best model available to see how it performs on your task, and then add clear instructions and examples to improve performance based on failure modes found during initial testing.",
+     "最好的做法是：先用你手头最好的模型测试一个最小的提示词，看它在你的任务上表现如何；然后根据初始测试里发现的失败模式，补充清晰的指令和示例来改进表现。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Tools</b> allow agents to operate with their environment and pull in new, additional context as they work.",
+     "<b>工具</b>让智能体能够与环境交互，并在工作过程中拉入新的、额外的上下文。"
+    ],
+    [
+     "Because tools define the contract between agents and their information/action space, it’s extremely important that tools promote efficiency, both by returning information that is token efficient and by encouraging efficient agent behaviors.",
+     "由于工具定义了智能体与其信息/行动空间之间的契约，工具能否促进效率就极其重要——既要返回 token 效率高的信息，也要鼓励智能体养成高效的行为。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In <a data-link='L9'>Writing tools for AI agents – with AI agents</a>, we discussed building tools that are well understood by LLMs and have minimal overlap in functionality.",
+     "在<a data-link='L9'>Writing tools for AI agents – with AI agents</a>一文中，我们讨论了如何构建 LLM 容易理解、功能重叠最少的工具。"
+    ],
+    [
+     "Similar to the functions of a well-designed codebase, tools should be self-contained, robust to error, and extremely clear with respect to their intended use.",
+     "就像设计良好的代码库里的函数一样，工具应当自包含、对错误稳健，并且对自己的预期用途极其清楚。"
+    ],
+    [
+     "Input parameters should similarly be descriptive, unambiguous, and play to the inherent strengths of the model.",
+     "输入参数同样应当描述清楚、没有歧义，并且顺应模型固有的长处。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "One of the most common failure modes we see is bloated tool sets that cover too much functionality or lead to ambiguous decision points about which tool to use.",
+     "我们见到的最常见的失败模式之一，是臃肿的工具集：覆盖了太多功能，导致「该用哪个工具」的判断变得含糊。"
+    ],
+    [
+     "If a human engineer can’t definitively say which tool should be used in a given situation, an AI agent can’t be expected to do better.",
+     "如果一位人类工程师都说不准某种情况下该用哪个工具，就不能指望 AI 智能体做得更好。"
+    ],
+    [
+     "As we’ll discuss later, curating a minimal viable set of tools for the agent can also lead to more reliable maintenance and pruning of context over long interactions.",
+     "正如我们后面会谈到的，为智能体策展一套最小可行的工具集，还有助于在长交互中更可靠地维护和修剪上下文。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Providing examples, otherwise known as few-shot prompting, is a well known best practice that we continue to strongly advise.",
+     "提供示例，也就是大家熟知的少样本提示，是公认的最佳实践，我们仍然强烈推荐。"
+    ],
+    [
+     "However, teams will often stuff a laundry list of edge cases into a prompt in an attempt to articulate every possible rule the LLM should follow for a particular task.<sup class='tn' data-note='N5'>5</sup>",
+     "然而，团队常常会往提示词里塞进一大串边缘情况，试图把 LLM 在某项任务上要遵守的每一条可能规则都说清楚。<sup class='tn' data-note='N5'>5</sup>"
+    ],
+    [
+     "We do not recommend this.",
+     "我们不推荐这样做。"
+    ],
+    [
+     "Instead, we recommend working to curate a set of diverse, canonical examples that effectively portray the expected behavior of the agent.",
+     "我们建议的做法是：精心策展一组多样、典型的示例，让它们有效刻画出智能体应有的行为。"
+    ],
+    [
+     "For an LLM, examples are the “pictures” worth a thousand words.",
+     "对 LLM 来说，示例就是「一图胜千言」里的那张「图」。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Our overall guidance across the different components of context (system prompts<b>,</b> tools<b>,</b> examples<b>,</b> message history, etc) is to be thoughtful and keep your context informative, yet tight.",
+     "我们对上下文各个组成部分（系统提示词、工具、示例、消息历史等）的总体建议是：用心设计，让上下文信息充分，同时保持紧凑。"
+    ],
+    [
+     "Now let's dive into dynamically retrieving context at runtime.",
+     "现在，我们来看看如何在运行时动态地检索上下文。"
+    ]
+   ]
+  }
+ ]
+}

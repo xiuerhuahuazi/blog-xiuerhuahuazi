@@ -1,0 +1,185 @@
+{
+  "id": "why",
+  "num": "05",
+  "level": 2,
+  "head_en": "Why not tomorrow?",
+  "head_zh": "为什么不是明天？",
+  "gist_zh": "人们口中的「有野心」，往往只是给一个数字打了个折：30 天代替 90 天，听着大胆，其实还是按人手打字的速度算的。把估算除以 30，再问「要怎样才能在那天做到」，真正的障碍会立刻现形。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "When people talk about ambitious things, it usually translates to a \"respectable\" discount.",
+          "人们口中的「有野心」，往往只是一个「体面」的折扣。"
+        ],
+        [
+          "\"With AI, we can build this in 30 days instead of 90.\" Everyone nods.",
+          "「有了 AI，我们 30 天就能做完，不用 90 天。」所有人点头。"
+        ],
+        [
+          "It sounds ambitious, but it's usually a 3x efficiency gain on a human-typing approach, and nobody questions why it can't be done in three days.",
+          "听着很有野心，但那多半只是在「人打字」的做法上拿到 3 倍效率；没人追问：为什么不能三天做完。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Estimates are a recollection of the past.",
+          "估算，其实是对过去的回忆。"
+        ],
+        [
+          "Everything you've ever heard about \"how long something takes\" is a series of stories based on how many sprints it took to do the same thing before, which were based on how long it takes a human to type.",
+          "你听过的所有「这事要多久」，都是一串基于旧事的故事：以前做同样的事花几个冲刺，而那几个冲刺又基于人手打字要多久。"
+        ],
+        [
+          "But if implementation costs go down, your estimates don't update automatically; they just get discounted.",
+          "但实现成本降下来之后，你的估算不会自动更新，它只是被打了个折。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Here's an exercise you can use on any individual estimate.",
+          "这里有个练习，可以用在任何一个估算上。"
+        ],
+        [
+          "Take the estimate and divide by 30: three months becomes three days, three weeks becomes tomorrow.",
+          "把这个估算除以 30：三个月变成三天，三周变成明天。"
+        ],
+        [
+          "Don't commit to this estimate, instead ask yourself \"what would it take to make this happen by (date)?\" Write down all the answers, and notice that they fall into three categories:",
+          "不要把它当成承诺，而是问自己「要怎样才能在那个日期之前做到？」把所有答案写下来，你会发现它们分成三类："
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig7"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Let's take a very boring example: adding SSO to support enterprise customers.",
+          "举个最无聊的例子：为了服务企业客户，加 SSO 单点登录。"
+        ],
+        [
+          "The project is scoped for a quarter.",
+          "这个项目排了一个季度。"
+        ],
+        [
+          "Divided by 30, it's clear that the development portion isn't the constraint - an agent can have a working integration with a test IdP in a day.",
+          "除以 30 之后就很清楚：开发部分根本不是约束——智能体用一天就能做出一个能跑通测试 IdP 的集成。"
+        ],
+        [
+          "The real constraints are security review and coordination with your enterprise customers' IT admins.",
+          "真正的约束是安全评审，以及和企业客户的 IT 管理员协调。"
+        ],
+        [
+          "You can start on those today.",
+          "这两件事今天就能开始。"
+        ],
+        [
+          "The assumed constraint is a two-round design doc process, designed for a feature you couldn't prototype.",
+          "被误当成约束的，是那个两轮设计文档流程；它是为一个你当时没法做原型的功能设计的。"
+        ],
+        [
+          "The missing verification is automated tests against real IdP sandboxes.",
+          "缺失的验证，是针对真实 IdP 沙箱的自动化测试。"
+        ],
+        [
+          "It might take two weeks instead of three days, but it definitely isn't a quarter, and now you know why.",
+          "最后可能要两周，而不是三天；但它绝不是一季度，而且现在你知道为什么了。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<a data-link='L7'>The Empire State Building</a> took about thirteen months to build.",
+          "<a data-link='L7'>帝国大厦</a>盖起来大概用了十三个月。"
+        ],
+        [
+          "In fact, the steel framework went up several floors a week.",
+          "事实上，它的钢结构一周就能起好几层。"
+        ],
+        [
+          "That wasn't because of some super-human engineering feat; it was because the entire project was designed for speed.",
+          "这不是靠某些超人级的工程壮举，而是整个项目就是按速度来设计的。"
+        ],
+        [
+          "Materials were carefully timed to arrive on-site when they were needed.",
+          "材料经过精心排期，刚好在需要的时候到工地。"
+        ],
+        [
+          "Components were pre-cut and designed for a fast assembly.",
+          "构件预先切割好，是按快速装配来设计的。"
+        ],
+        [
+          "Work was coordinated so that workers weren't waiting on each other.",
+          "工序经过协调，工人之间不会互相等。"
+        ],
+        [
+          "Speed was a property of the plan, not of the people.",
+          "速度是计划自带的属性，不是人自带的。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig8"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "A few caveats.",
+          "几点提醒。"
+        ],
+        [
+          "First, don't see this as a commitment; it's an experiment.",
+          "第一，别把它当成承诺，它是一次实验。"
+        ],
+        [
+          "Try the \"tomorrow\" version under the radar.",
+          "偷偷试一下「明天版」。"
+        ],
+        [
+          "At minimum, it will show you where the three weeks of work was.",
+          "至少，它会让你看到那三周的工作原来藏在哪儿。"
+        ],
+        [
+          "It's better than you can hope for with most estimates.",
+          "对大多数估算来说，这已经比你能指望的更好。"
+        ],
+        [
+          "Second, remember that speed matters because of what it means.",
+          "第二，别忘了速度之所以重要，是因为它意味着什么。"
+        ],
+        [
+          "If you can ship in a day instead of a month, you'll have a month of real users, not a month of speculating.",
+          "如果一天就能上线，而不是花一个月，你就多出一个月和真实用户在一起，而不是多出一个月空想。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Speed isn't the point.",
+          "速度不是重点。"
+        ],
+        [
+          "It gets you evidence sooner, so you can decide sooner what to keep and what to kill.",
+          "它让你更早拿到证据，于是你能更早决定留什么、砍什么。"
+        ]
+      ]
+    }
+  ]
+}

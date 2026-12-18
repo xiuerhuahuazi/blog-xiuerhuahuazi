@@ -1,0 +1,129 @@
+{
+ "id": "intro",
+ "num": "00",
+ "level": 0,
+ "head_en": "",
+ "head_zh": "",
+ "gist_zh": "作者先摆出问题：给 Claude 的访问权限越大，单次故障可能造成的损失（影响范围）越大；只靠人在回路逐次批准已经证明不可靠（约 93% 的提示被批准），于是他们转向「约束环境」，并把同一思路按三款产品的用户不同做成三种隔离架构。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Twelve months ago, we'd have rejected out of hand the idea of granting Claude access sufficient to take down an internal Anthropic service.",
+     "十二个月前，要是有人提议给 Claude 足以搞垮 Anthropic 内部某项服务的访问权限，我们会当场否决。"
+    ],
+    [
+     "Today that level of access is routine, and Anthropic developers are more productive for it.",
+     "今天，这种级别的访问权限已经司空见惯，Anthropic 的开发者也因此更有生产力。"
+    ],
+    [
+     "The risk of these deployments has two components: how likely a failure is, and how much damage one could do.",
+     "这类部署的风险有两个组成部分：出故障的可能性有多高，以及一次故障能造成多大的破坏。"
+    ],
+    [
+     "Progress on safeguards and model training has steadily driven down the first; the second—the theoretical blast radius—only grows as capabilities and access expand.",
+     "安全保障和模型训练的进步，一直在稳步压低前者；而后者——理论上的影响范围——只会随着能力和访问权限的扩大而增长。"
+    ],
+    [
+     "Yet as agents become capable of doing work that once required a person or even a team, the cost of <i>not</i> deploying grows large enough that the risk-reward calculation tips heavily toward adoption, as long as products can be made safe.<sup class='tn' data-note='N1'>1</sup>",
+     "然而，随着智能体能够胜任曾经需要一个人、甚至一个团队才能完成的工作，<i>不</i>部署的代价会变得足够大，只要产品能做到安全，风险与收益的权衡就会大幅倒向采用。<sup class='tn' data-note='N1'>1</sup>"
+    ],
+    [
+     "The engineering question becomes how to cap the blast radius.",
+     "工程问题于是变成：怎样给影响范围封顶。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig1"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "There are broadly two ways to do this.",
+     "做到这一点，大致有两种办法。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The first is to supervise the agent’s behavior via a human-in-the-loop.",
+     "第一种，是通过「人在回路」来监督智能体的行为。"
+    ],
+    [
+     "Claude Code previously protected against agents taking unintended actions by asking users for permission at each turn.",
+     "Claude Code 过去保护用户、防止智能体做出非预期动作的办法，是在每一步都向用户请求许可。"
+    ],
+    [
+     "Theoretically that works, but we’ve found the approach to be fallible.",
+     "理论上这行得通，但我们发现这种办法并不可靠。"
+    ],
+    [
+     "Our telemetry showed users approved roughly 93% of permission prompts.",
+     "我们的遥测数据显示，用户批准了约 93% 的权限提示。"
+    ],
+    [
+     "The more approvals a user sees, the less attention they pay to each, becoming over time much less diligent in their supervision.",
+     "用户看到的批准请求越多，对每一条就越不走心；久而久之，他们的监督会变得懈怠得多。"
+    ],
+    [
+     "We recently built Claude Code auto mode, which <a data-link='L1'>automates safer approvals</a> in order to reduce this approval fatigue.",
+     "我们最近构建了 Claude Code auto mode，它<a data-link='L1'>把更安全的批准流程自动化</a>，以减少这种批准疲劳。"
+    ],
+    [
+     "Still, vulnerabilities remain—any probabilistic defense has a non-zero miss rate.<sup class='tn' data-note='N2'>2</sup>",
+     "尽管如此，漏洞依然存在——任何基于概率的防御，漏判率都不会是零。<sup class='tn' data-note='N2'>2</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The second approach to capping the blast radius—and the focus of much of this post—is containment.",
+     "给影响范围封顶的第二种办法——也是本文着墨最多的部分——是约束与隔离。"
+    ],
+    [
+     "Rather than supervising what the agent does, we supervise what it’s <i>able</i> to do by enforcing access boundaries through, for example, sandboxes, virtual machines, and egress controls.<sup class='tn' data-note='N3'>3</sup>",
+     "我们不再监督智能体实际做了什么，而是用沙箱、虚拟机和出站控制等手段强制划定访问边界，监督它<i>能够</i>做什么。<sup class='tn' data-note='N3'>3</sup>"
+    ],
+    [
+     "This is where Anthropic engineering has devoted the most effort, and also where many of the most surprising security failures have occurred.",
+     "Anthropic 的工程团队投入精力最多的地方正是这里，许多最出人意料的安全事故也发生在这里。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Over the past two years, we’ve shipped three primary agentic products: <a data-link='L2'>claude.ai</a>, Claude Code, and Claude Cowork.",
+     "过去两年，我们推出了三款主要的智能体产品：<a data-link='L2'>claude.ai</a>、Claude Code 和 Claude Cowork。"
+    ],
+    [
+     "Each serves a different audience, requiring a different containment architecture.",
+     "它们各自服务不同的用户群体，因此需要不同的约束与隔离架构。"
+    ],
+    [
+     "This article shares what’s held up, what’s broken, and what we’ve learned about agent security along the way.",
+     "本文分享一路走来哪些做法经受住了考验，哪些出了问题，以及我们对智能体安全学到的经验。"
+    ]
+   ]
+  },
+  {
+   "t": "foot",
+   "n": 1,
+   "s": [
+    [
+     "Claude Code auto mode delegates command approvals to a model-based classifier; it minimizes friction (roughly 0.4% of benign commands blocked) at the cost of missing a fraction of risky ones (~17% of overeager actions get through), so it's one layer of defense-in-depth inside a sandbox, not a substitute for one.",
+     "Claude Code auto mode 把命令批准交给一个基于模型的分类器：它把摩擦降到最低（约 0.4% 的良性命令被拦截），代价是漏掉一部分有风险的操作（约 17% 的过度急切动作会漏过）；所以它是沙箱之内的一层纵深防御，而不是沙箱的替代品。"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+{
+ "links": [
+  {
+   "id": "L1",
+   "anchor_en": "core loop",
+   "anchors_zh": [
+    "核心循环"
+   ],
+   "url": "https://www.anthropic.com/research/building-effective-agents",
+   "site": "anthropic.com",
+   "title_en": "Building effective agents",
+   "title_zh": "构建有效的智能体",
+   "what_zh": "Anthropic 的官方长文，给出 agent 的最小定义：模型在循环里调用工具，直到任务完成。",
+   "why_zh": "本文说常驻智能体「底层仍是同一个核心循环」，这篇就是那个循环的出处。",
+   "tier": "必读",
+   "order": 1,
+   "access": "ok",
+   "digest_zh": "agent = 模型 + 工具 + 循环；真正拉开差距的是循环外面的工程，而不是循环本身。",
+   "key_points_zh": [
+    "把 workflow 与 agent 分开：前者按预设路径走，后者自己决定下一步",
+    "工具设计、上下文管理、评估是三个主要工程面"
+   ]
+  },
+  {
+   "id": "L2",
+   "anchor_en": "one long-horizon coding benchmark",
+   "anchors_zh": [
+    "一项长时程编程基准测试"
+   ],
+   "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+   "site": "platform.claude.com",
+   "title_en": "Optimizing for cost and intelligence",
+   "title_zh": "为成本与智能做优化",
+   "what_zh": "官方文档：不同模型在典型负载与长时程任务上的成本对比与选型建议。",
+   "why_zh": "正文「Opus 5.5 每解决一项任务便宜 78%，典型负载只便宜 40%」的出处。",
+   "tier": "背景",
+   "order": 2,
+   "access": "region_blocked",
+   "access_note_zh": "本机访问显示「App unavailable in region」，换网络或代理可读；不影响本文结论。",
+   "digest_zh": "长时程任务的成本降幅远大于典型负载，这是常驻智能体重新变得可行的直接原因之一。",
+   "key_points_zh": [
+    "按任务长度看单任务成本，而不是只看每百万 token 单价",
+    "长时程任务对模型判断力更敏感"
+   ]
+  },
+  {
+   "id": "L3",
+   "anchor_en": "auto memory",
+   "anchors_zh": [
+    "自动记忆"
+   ],
+   "url": "https://code.claude.com/docs/en/memory",
+   "site": "code.claude.com",
+   "title_en": "How Claude remembers your project",
+   "title_zh": "Claude 如何记住你的项目",
+   "what_zh": "Claude Code 的项目记忆机制说明：CLAUDE.md、导入与自动记忆。",
+   "why_zh": "正文把「记忆」列为核心原语，这是现成实现之一。",
+   "tier": "背景",
+   "order": 3,
+   "access": "ok",
+   "digest_zh": "记忆可以是一个项目级文件，由人写规则、由模型在运行中补充；读什么、写什么都要显式规定。",
+   "key_points_zh": [
+    "CLAUDE.md 是每次会话都加载的常驻指令",
+    "自动记忆把「这次学到的东西」写回文件"
+   ]
+  },
+  {
+   "id": "L4",
+   "anchor_en": "memory tool",
+   "anchors_zh": [
+    "记忆工具"
+   ],
+   "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+   "site": "platform.claude.com",
+   "title_en": "Memory tool",
+   "title_zh": "记忆工具",
+   "what_zh": "让模型通过工具读写一个记忆目录的 API 文档。",
+   "why_zh": "对应正文「记忆是一组文件，运行中写、需要时读」的落地接口。",
+   "tier": "背景",
+   "order": 4,
+   "access": "region_blocked",
+   "access_note_zh": "本机显示区域不可用；换网络可读。",
+   "digest_zh": "把记忆做成目录 + 文件工具，模型可以自己决定记什么、何时读回。",
+   "key_points_zh": [
+    "工具只暴露目录内路径",
+    "适合跨会话保留小而稳定的信息"
+   ]
+  },
+  {
+   "id": "L5",
+   "anchor_en": "post on agent memory",
+   "anchors_zh": [
+    "关于智能体记忆的文章"
+   ],
+   "url": "https://www.anthropic.com/research/components-of-agent-memory",
+   "site": "anthropic.com",
+   "title_en": "The components of agent memory",
+   "title_zh": "智能体记忆的组成",
+   "what_zh": "官方研究博客，拆解智能体记忆由哪些部分组成、各自解决什么问题。",
+   "why_zh": "为正文「记忆读什么、写什么」的取舍提供背景。",
+   "tier": "可选",
+   "order": 5,
+   "access": "ok",
+   "digest_zh": "记忆不是一个向量库：指令、事实、经验、进度是不同种类，读写频率也不同。",
+   "key_points_zh": [
+    "按读写频率分层",
+    "遗忘与压缩是设计的一部分"
+   ]
+  },
+  {
+   "id": "L6",
+   "anchor_en": "prompt caching",
+   "anchors_zh": [
+    "提示缓存"
+   ],
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "site": "platform.claude.com",
+   "title_en": "Prompt caching",
+   "title_zh": "提示缓存",
+   "what_zh": "把稳定前缀缓存起来、降低重复计算成本的官方文档。",
+   "why_zh": "常驻智能体每次运行都带同一段系统提示与记忆，缓存直接决定单位成本。",
+   "tier": "背景",
+   "order": 6,
+   "access": "region_blocked",
+   "access_note_zh": "本机显示区域不可用；换网络可读。",
+   "digest_zh": "稳定前缀缓存后，重复的系统提示与工具定义不再按全价计费。",
+   "key_points_zh": [
+    "缓存命中按更低价计费",
+    "前缀要稳定，别把时间戳塞进系统提示"
+   ]
+  },
+  {
+   "id": "L7",
+   "anchor_en": "compact the older messages",
+   "anchors_zh": [
+    "压缩较旧的消息"
+   ],
+   "url": "https://platform.claude.com/docs/en/build-with-claude/compaction",
+   "site": "platform.claude.com",
+   "title_en": "Compaction",
+   "title_zh": "上下文压缩",
+   "what_zh": "把旧对话压成摘要、腾出上下文窗口的官方能力。",
+   "why_zh": "正文说「已有会话整段带回，直到压缩把旧记录变成摘要」，这是那条机制的文档。",
+   "tier": "必读",
+   "order": 7,
+   "access": "region_blocked",
+   "access_note_zh": "本机显示区域不可用；换网络可读。",
+   "digest_zh": "压缩是有损的：摘要能保住主线，但细节会丢，所以关键状态要另存到记忆。",
+   "key_points_zh": [
+    "压缩发生在会话内部",
+    "重要事实应写进外部记忆而不是只靠摘要"
+   ]
+  },
+  {
+   "id": "L8",
+   "anchor_en": "recommended pattern",
+   "anchors_zh": [
+    "推荐做法"
+   ],
+   "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment#credential-management",
+   "site": "code.claude.com",
+   "title_en": "Securely deploying AI agents",
+   "title_zh": "安全地部署智能体",
+   "what_zh": "Claude Code 安全部署文档里的凭据管理一节。",
+   "why_zh": "常驻智能体无人盯守，权限与凭据隔离是前置条件。",
+   "tier": "背景",
+   "order": 8,
+   "access": "ok",
+   "digest_zh": "每个用户、每个会话用自己的凭据，代理层不要持有万能钥匙。",
+   "key_points_zh": [
+    "凭据按用户隔离",
+    "高风险工具加审批门"
+   ]
+  },
+  {
+   "id": "L9",
+   "anchor_en": "auto mode",
+   "anchors_zh": [
+    "自动模式"
+   ],
+   "url": "https://www.anthropic.com/research/claude-code-auto-mode",
+   "site": "anthropic.com",
+   "title_en": "How we built Claude Code auto mode",
+   "title_zh": "我们如何构建 Claude Code 的自动模式",
+   "what_zh": "官方介绍：在无人逐步确认时，如何给工具调用分级放行。",
+   "why_zh": "对应正文「权限要规定什么时候必须问人」的分级思路。",
+   "tier": "背景",
+   "order": 9,
+   "access": "ok",
+   "digest_zh": "自动模式用分类器审查风险较高的操作，阻止其中被判定为危险的操作；最重要的决策仍需用户审查。",
+   "key_points_zh": [
+    "按动作风险分级",
+    "保留人工确认入口"
+   ]
+  },
+  {
+   "id": "L10",
+   "anchor_en": "a hook can defer a tool call",
+   "anchors_zh": [
+    "钩子可以延后一次工具调用"
+   ],
+   "url": "https://code.claude.com/docs/en/hooks#defer-a-tool-call-for-later",
+   "site": "code.claude.com",
+   "title_en": "Hooks reference · Defer a tool call",
+   "title_zh": "Hooks 参考 · 延后工具调用",
+   "what_zh": "hooks 文档中「把一次工具调用延后到以后」的机制说明。",
+   "why_zh": "正文描述发件箱里的 defer：调用被延后，运行结束，会话保存，等用户答复再继续。",
+   "tier": "必读",
+   "order": 10,
+   "access": "ok",
+   "digest_zh": "defer 让「问用户」不阻塞当前运行：先收工存档，答复作为新事件重新叫醒智能体。",
+   "key_points_zh": [
+    "延后不是失败，是正常路径",
+    "答复走事件收件箱回来"
+   ]
+  },
+  {
+   "id": "L11",
+   "anchor_en": "MCP Apps",
+   "anchors_zh": [
+    "MCP Apps"
+   ],
+   "url": "https://modelcontextprotocol.io/extensions/apps/overview",
+   "site": "modelcontextprotocol.io",
+   "title_en": "MCP Apps",
+   "title_zh": "MCP Apps",
+   "what_zh": "MCP 的交互式卡片扩展：工具可以返回可操作的 UI，而不只是文本。",
+   "why_zh": "正文举例：审批请求可以用 MCP Apps 做成卡片给用户点。",
+   "tier": "可选",
+   "order": 11,
+   "access": "ok",
+   "digest_zh": "把「批准/拒绝」做成卡片，用户点一下就是一个结构化答复，回到收件箱。",
+   "key_points_zh": [
+    "工具结果可以是 UI",
+    "适合审批与参数确认"
+   ]
+  }
+ ]
+}

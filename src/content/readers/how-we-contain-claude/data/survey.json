@@ -1,0 +1,31 @@
+{
+  "source": "how-we-contain-claude.html",
+  "generatedAt": "2026-12-18T02:54:58.138Z",
+  "counts": {
+    "figure": 5,
+    "img": 5,
+    "table": 1,
+    "video": 0,
+    "pre": 0,
+    "h2": 7,
+    "h3": 15,
+    "p": 81,
+    "links": {
+      "total": 29,
+      "unique": 24
+    },
+    "article": {
+      "img": 5,
+      "table": 4,
+      "pre": 0,
+      "links": 29
+    }
+  },
+  "notes": [
+    "原始 HTML 的 6 个 img 中 1 个是文章封面图（VYxBBq_CoverImage，alt=How we contain Claude across products），正文 <figure> 配图为 5 张，另有 5 张配图均登记在 figures.json；已按正文配图数对齐（未把封面当配图，也未做 meta.cover）。",
+    "defuddle md 吞掉了 1 张 div[role=table] 的四列对比表（Environment / Ephemeral container (claude.ai) / HITL sandbox (Claude Code) / Sealed VM (Claude Cowork)，共 4 行含表头）与 1 条脚注（Claude Code auto mode，编号 1）；已按原始 HTML 在 article.md 中重建表格并补回脚注正文。",
+    "逐段对照原始 HTML 重建 article.md：修复了 defuddle 的 3 类抽取瑕疵，例如把 a .claude/settings.json、and .claude folder 的空格吞掉，以及把 find . -name \"*.tmp\" -exec rm {} \\; 误写成 find. -name \"\\*.tmp\" -exec rm {} \\\\;。这些是抽取瑕疵，不计入 meta.typos。",
+    "原始 HTML 的 p=81、h2=7、h3=15 含站点导航/相关文章等页面 chrome；正文 article-body 内实际 h2=5、h3=3、h4=4，正文段落 70 段、脚注 1 条。",
+    "另按审校意见补入原文 data-article-body 后的 Acknowledgments 三段（Written by / We are also grateful / Special thanks），见 part-6 末尾 h3「Acknowledgments / 致谢」与 3 组句对；article.md 末尾同步加入。"
+  ]
+}

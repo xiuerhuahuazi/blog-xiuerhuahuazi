@@ -1,0 +1,79 @@
+{
+ "id": "intro",
+ "num": "00",
+ "level": 0,
+ "head_en": "",
+ "head_zh": "",
+ "gist_zh": "",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Over the past few months, we’ve seen a resurgence of always-on agents.",
+     "过去几个月，我们看到常驻智能体再度兴起。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Always-on agents are stateful and proactive, meaning they manage context across sessions and take actions without direct supervision.",
+     "常驻智能体是有状态的，并且会主动行动，也就是说，它们能够跨会话管理上下文，并在没有直接监督的情况下采取行动。"
+    ],
+    [
+     "Underneath, they run on the same <a data-link='L1'>core loop</a> as other agents.",
+     "在底层，它们与其他智能体一样，运行着相同的<a data-link='L1'>核心循环</a>。"
+    ],
+    [
+     "The difference is the surrounding architecture, which is built from primitives that control when the agents wake up, what carries over between runs, and how their work reaches the user.",
+     "区别在于外围架构：它由一组原语构成，这些原语控制智能体何时唤醒、哪些信息会在各次运行之间保留，以及工作成果如何送达用户。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The resurgence is largely due to recent model advancements, which have made always-on agents more practical to run.",
+     "这股复兴浪潮主要得益于近期模型的进步，这些进步让运行常驻智能体变得更加切实可行。"
+    ],
+    [
+     "First, the latest models have better judgment: they’re more reliable at understanding user intent and knowing when to check in.",
+     "首先，最新模型的判断力更强：它们能更可靠地理解用户意图，并判断何时需要向用户确认或汇报。"
+    ],
+    [
+     "Second, intelligence is becoming cheaper, with long-horizon tasks benefiting the most.",
+     "其次，智能的成本正在降低，耗时较长的任务受益最大。"
+    ],
+    [
+     "For example, on <a data-link='L2'>one long-horizon coding benchmark</a>, Opus 5.5 cost 78% less per solved task than Opus 5, compared with 40% less on typical workloads.",
+     "例如，在<a data-link='L2'>一项长时程编程基准测试</a>中，Opus 5.5 每解决一项任务的成本比 Opus 5 低 78%，而在典型工作负载中，成本降幅为 40%。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Customers have started to ask us how to integrate this type of experience into their own products.",
+     "客户已经开始询问我们，如何将这类体验融入他们自己的产品。"
+    ],
+    [
+     "Some companies want to make their existing agents more proactive, while others are looking to build them from the ground up.",
+     "一些公司希望让现有智能体更主动，另一些则希望从零开始构建。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This post breaks down the primitives behind always-on agents and walks through how they fit together.",
+     "本文将拆解常驻智能体背后的原语，并逐步介绍它们如何协同工作。"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "id": "where-the-loop-actually-lives",
+ "num": "05",
+ "level": 2,
+ "head_en": "Where the loop actually lives",
+ "head_zh": "循环到底住在哪",
+ "gist_zh": "循环在节点内，图在节点间；两个都要，缺一个就会得到「并行产出的未验证工作」或「队列里一个很好的步骤」。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "One sentence resolves the whole confusion.",
+     "一句话就能消除所有困惑。"
+    ],
+    [
+     "The loop lives inside a node.",
+     "循环存在于节点内部。"
+    ],
+    [
+     "The graph lives between them.",
+     "图存在于节点之间。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Inside one unit: produce, check, correct, repeat until green.",
+     "在一个工作单元内部：产出、检查、纠正，反复进行，直到检查通过。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Between units: split, fan out, merge, gate, send back.",
+     "在工作单元之间：拆分、扇出、合并、闸门检查、退回。"
+    ],
+    [
+     "None of the second list is expressible from inside a single unit.",
+     "第二组中的任何一项，都无法从单个工作单元内部表达出来。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "So you do not choose.",
+     "所以，你不必二选一。"
+    ],
+    [
+     "A graph without loops in its nodes produces unverified work in parallel, which is worse than serially because there is more of it.",
+     "节点内部没有循环的图，会并行产出未经验证的工作成果，这比串行产出更糟，因为未经验证的成果更多了。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "A loop without a graph around it is one very good step in a queue nobody designed.",
+     "没有图围绕的循环，只是一个无人设计的队列中完成得很好的一步。"
+    ]
+   ]
+  }
+ ]
+}

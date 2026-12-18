@@ -1,0 +1,135 @@
+{
+  "id": "patterns",
+  "num": "05",
+  "level": 2,
+  "head_en": "Helpful patterns when using dynamic workflows",
+  "head_zh": "值得组合的六种模式",
+  "gist_zh": "分类再行动、扇出再汇总、对抗性验证、生成再筛选、锦标赛、循环到完成——这六种模式可以单独用，也可以拼在一起。理解它们是为了在提示词里给出方向，而不是背术语。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "You can start using dynamic workflows just by asking Claude to make one, or by using the trigger word “`ultracode`” to ensure that Claude Code creates a workflow.",
+          "你只要让 Claude 做一个工作流就能用上动态工作流，也可以用触发词「`ultracode`」确保 Claude Code 一定会建工作流。"
+        ],
+        [
+          "But building a mental model for how dynamic workflows work will help you understand when to use them and how you might nudge Claude via prompts.",
+          "但先在脑子里建立「动态工作流怎么运作」的模型，能帮你判断何时该用它、以及怎么通过提示词去引导 Claude。"
+        ],
+        [
+          "There are a few common patterns that Claude might use and compose together when building workflows:",
+          "Claude 在搭工作流时会用到、并把它们组合起来的常见模式有这么几种："
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig3"
+    },
+    {
+      "t": "h3",
+      "en": "Classify-and-act",
+      "zh": "分类再行动"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Use a classifier agent to decide on the type of task, and then route to different agents or behavior based on the task.",
+          "用一个分类器智能体判断任务类型，再按类型把任务路由到不同的智能体或行为。"
+        ],
+        [
+          "Or, use a classifier at the end to determine output.",
+          "也可以在最后用一个分类器来决定输出。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Fan-out-and-synthesize",
+      "zh": "扇出再汇总"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Split up a task into many smaller steps, run an agent on each step and then synthesize those results.",
+          "把任务拆成许多更小的步骤，每一步跑一个智能体，然后把结果汇总。"
+        ],
+        [
+          "This is particularly useful for when there are a large number of smaller steps, or when each step benefits from its own clean context window so they don't interfere or cross-contaminate.",
+          "当步骤数量很多，或者每一步都受益于自己干净的上下文窗口（互不干扰、不交叉污染）时，这特别有用。"
+        ],
+        [
+          "The synthesize step is a barrier—it waits for all the fan-out agents, then merges their structured outputs into one result.",
+          "汇总这一步是个屏障——它等所有扇出智能体结束，再把它们各自的结构化输出合并成一个结果。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Adversarial verification",
+      "zh": "对抗性验证"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "For each spawned agent, run a separate spawned agent to adversarially verify its output against a rubric or criteria.",
+          "为每个派生出来的智能体，再派一个独立智能体，按评分标准或判据对抗性地验证它的输出。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Generate-and-filter",
+      "zh": "生成再筛选"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Generate a number of ideas on a topic and then filter them by a rubric or by verification, dedupe duplicates and return only the highest quality, tested ideas.",
+          "就一个题目生成一批想法，再按评分标准或验证结果筛掉，去重，只留下质量最高、经过检验的想法。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Tournament",
+      "zh": "锦标赛"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Instead of dividing the work, have agents compete on it.",
+          "不划分工作，而是让智能体在同一件事上竞争。"
+        ],
+        [
+          "Spawn N agents that each attempt the same task using different approaches.",
+          "派生 N 个智能体，每个用不同方法做同一项任务。"
+        ],
+        [
+          "Prompts or models then judge the results in a pairwise fashion using a judging agent until you have a winner.",
+          "再由提示词或模型以两两对比的方式评判结果，直到决出胜者。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Loop until done",
+      "zh": "循环到完成"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "For tasks with an unknown amount of work, loop spawning agents until a stop condition is met (no new findings, or no more errors in the logs) instead of a fixed number of passes.",
+          "对于工作量未知的任务，循环派生智能体，直到满足停止条件（没有新发现，或日志里不再有错误），而不是跑固定轮数。"
+        ]
+      ]
+    }
+  ]
+}

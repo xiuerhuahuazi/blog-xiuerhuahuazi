@@ -1,0 +1,115 @@
+{
+  "links": [
+    {
+      "id": "L1",
+      "anchor_en": "Claude Agent SDK",
+      "anchors_zh": [
+        "Claude Agent SDK"
+      ],
+      "url": "https://platform.claude.com/docs/en/agent-sdk/overview",
+      "site": "code.claude.com",
+      "title_en": "Agent SDK overview",
+      "title_zh": "Agent SDK 概览",
+      "what_zh": "Claude Agent SDK 的官方概览：用 Claude Code 作为库，构建能自己调用工具的 AI 智能体。",
+      "why_zh": "原文的方案就建在 Claude Agent SDK 上；它自带上下文管理（含压缩）等能力，这套 harness 才搭得起来。",
+      "tier": "必读",
+      "order": 1,
+      "access": "redirect",
+      "access_note_zh": "原文链接 platform.claude.com/docs/en/agent-sdk/overview 会 307 跳到 code.claude.com/docs/en/agent-sdk/overview（已实测 200）。",
+      "digest_zh": "文档说明 Agent SDK 是什么、能做什么、怎样开始用，并列出核心能力：运行 agent 循环、使用 Claude Code 的工具与功能、会话与会话持久化、自定义工具与 MCP、权限与钩子、成本与可观测性等。原文说它「强大、通用」，正是指这些。",
+      "key_points_zh": [
+        "用 Claude Code 作为库来构建生产级 AI 智能体",
+        "自带上下文管理与压缩；支持工具、MCP、权限、钩子"
+      ]
+    },
+    {
+      "id": "L2",
+      "anchor_en": "quickstart.",
+      "anchors_zh": [
+        "快速上手示例"
+      ],
+      "url": "https://github.com/anthropics/claude-quickstarts/tree/main/autonomous-coding",
+      "site": "github.com",
+      "title_en": "anthropics/claude-quickstarts — autonomous-coding",
+      "title_zh": "Anthropic 官方 quickstart：autonomous-coding 示例",
+      "what_zh": "原文配套的代码样例：一个最小化的长时自主编码 harness，实现了「初始化智能体 + 编码智能体」两段式模式。",
+      "why_zh": "原文说「配套的 quickstart 里有代码样例」；想看 init.sh、feature_list.json、claude-progress.txt 与两套提示词怎么落地，从这里读。",
+      "tier": "必读",
+      "order": 2,
+      "access": "ok",
+      "access_note_zh": "",
+      "digest_zh": "README 说明：第一个会话（初始化）读 app_spec.txt、生成含 200 条测试用例的 feature_list.json、搭好项目结构并初始化 git；之后每个编码会话接着上次的进度，一项一项实现功能，并在 feature_list.json 里标为 passing。每个会话都从全新上下文窗口开始，进度靠 feature_list.json 与 git 提交持久化；还配有 OS 级沙箱、文件系统限制与 Bash 允许列表。",
+      "key_points_zh": [
+        "两段式模式：Initializer Agent（会话 1）+ Coding Agent（会话 2+）",
+        "产物：feature_list.json（约 200 条）、init.sh、claude-progress.txt、git 提交",
+        "每个会话全新上下文；进度靠文件与 git 持久化"
+      ]
+    },
+    {
+      "id": "L4",
+      "anchor_en": "Claude 4 prompting guide",
+      "anchors_zh": [
+        "Claude 4 提示指南"
+      ],
+      "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices#multi-context-window-workflows",
+      "site": "docs.claude.com",
+      "title_en": "Claude 4 prompting guide — multi-context window workflows",
+      "title_zh": "Claude 4 提示指南：多上下文窗口工作流",
+      "what_zh": "Anthropic 的 Claude 4 提示指南里讲「多上下文窗口工作流」的章节；原文所说的「第一窗口用不同的提示词」就出自这里。",
+      "why_zh": "原文说「在更新后的 Claude 4 提示指南里，我们分享过一些多上下文窗口工作流的做法」，这就是出处。",
+      "tier": "背景",
+      "order": 3,
+      "access": "region_blocked",
+      "access_note_zh": "本机访问该 docs.claude.com 旧链接：302 → platform.claude.com/...（308 重定向到新 slug claude-prompting-best-practices）→ 307 → anthropic.com/app-unavailable-in-region → 301 → claude.com/app-unavailable-in-region。属区域受限（并伴随文档改名），不是死链。",
+      "digest_zh": "该指南给出为多上下文窗口设计工作流的建议，包括为第一个上下文窗口使用不同的提示词（初始化智能体据此搭环境）、让后续窗口能快速接手等；原文只做了更深一层的展开。",
+      "key_points_zh": [
+        "第一个上下文窗口可以用一段不同的提示词",
+        "原文的初始化智能体就按这个思路设"
+      ]
+    },
+    {
+      "id": "L3",
+      "anchor_en": "claude.ai",
+      "anchors_zh": [
+        "claude.ai"
+      ],
+      "url": "http://claude.ai",
+      "site": "claude.ai",
+      "title_en": "claude.ai",
+      "title_zh": "claude.ai：Claude 对话页面",
+      "what_zh": "Claude 的网页版对话入口：左侧会话列表、新建对话、底部输入框。",
+      "why_zh": "原文两次用「做一个 claude.ai 的克隆」当例子（200+ 项功能清单就照它拆出来）；想知道要克隆的页面长什么样，点这里。",
+      "tier": "背景",
+      "order": 4,
+      "access": "region_blocked",
+      "access_note_zh": "本机访问 http://claude.ai 被 302 到 claude.com/app-unavailable-in-region（标题「App unavailable in region」），属区域受限、不是死链；在可用区域可直接打开。",
+      "digest_zh": "这是 Claude 的网页对话界面（本机访问受限，未能看到页面）。原文的示例克隆是它的简化版：有新对话按钮、会话侧栏、消息输入框和 AI 回复；功能清单里的「打开新对话、输入问题、按回车、看到 AI 回复」等都来自这类界面。",
+      "key_points_zh": [
+        "原文贯穿全文的示例：克隆 claude.ai",
+        "功能清单的 200+ 条都照着这种聊天界面拆"
+      ]
+    },
+    {
+      "id": "L5",
+      "anchor_en": "anthropic.com/careers",
+      "anchors_zh": [
+        "anthropic.com/careers"
+      ],
+      "url": "http://anthropic.com/careers",
+      "site": "anthropic.com",
+      "title_en": "Careers | Anthropic",
+      "title_zh": "Anthropic 招聘页",
+      "what_zh": "Anthropic 官网的招聘页面，列出开放岗位与申请入口。",
+      "why_zh": "原文致谢最后一句说：有兴趣贡献力量的候选人，欢迎到 anthropic.com/careers 申请。",
+      "tier": "可选",
+      "order": 5,
+      "access": "redirect",
+      "access_note_zh": "原文链接 http://anthropic.com/careers 会 301 跳到 https://www.anthropic.com/careers（已实测 200）。",
+      "digest_zh": "Anthropic 的招聘页：介绍团队与使命，并提供开放岗位（Explore open roles）与申请入口。本机访问 http://anthropic.com/careers 会 301 跳到 https://www.anthropic.com/careers（200）。",
+      "key_points_zh": [
+        "原文致谢里的申请入口",
+        "页面含开放岗位与申请链接"
+      ]
+    }
+  ]
+}

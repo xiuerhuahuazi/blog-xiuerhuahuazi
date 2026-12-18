@@ -1,0 +1,40 @@
+{
+  "id": "when-to-use-agents",
+  "num": "02",
+  "level": 2,
+  "head_en": "When (and when not) to use agents",
+  "head_zh": "何时使用（以及何时不使用）智能体",
+  "gist_zh": "先找尽可能简单的解法，只在需要时加复杂度。智能体系统常拿延迟和成本换任务表现：定义明确的任务让工作流提供可预测性，需要在大规模场景下保持灵活性与模型驱动决策时才用智能体；很多场合优化单次 LLM 调用就够了。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "When building applications with LLMs, we recommend finding the simplest solution possible, and only increasing complexity when needed.",
+          "在用 LLM 构建应用时，我们建议先找尽可能简单的解决方案，只在确实需要时才增加复杂度。"
+        ],
+        [
+          "This might mean not building agentic systems at all.",
+          "这甚至可能意味着根本不构建智能体系统。"
+        ],
+        [
+          "Agentic systems often trade latency and cost for better task performance, and you should consider when this tradeoff makes sense.",
+          "智能体系统往往会用延迟和成本换取更好的任务表现，你应该想清楚这种取舍在什么时候划算。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When more complexity is warranted, workflows offer predictability and consistency for well-defined tasks, whereas agents are the better option when flexibility and model-driven decision-making are needed at scale.",
+          "当确实需要更多复杂度时，工作流能为定义明确的任务提供可预测性和一致性；而当你需要在大规模场景下保持灵活性、由模型驱动决策时，智能体才是更好的选择。"
+        ],
+        [
+          "For many applications, however, optimizing single LLM calls with retrieval and in-context examples is usually enough.",
+          "不过对许多应用来说，用检索和上下文内示例来优化单次 LLM 调用通常就够了。"
+        ]
+      ]
+    }
+  ]
+}

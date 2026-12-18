@@ -1,0 +1,1163 @@
+{
+ "id": "m4",
+ "num": "06",
+ "level": 2,
+ "head_en": "Month 4: ROS 2, simulation, and building robots the way companies do",
+ "head_zh": "第 4 个月：ROS 2、仿真，以及像公司那样造机器人",
+ "gist_zh": "这一节讲怎么用行业真正的做法造机器人：先选对 ROS 2 版本（从 Jazzy 起步，并且一眼认出 ROS 1 的旧教程），再吃透节点、话题、服务、动作这套图，用 URDF 和 TF 把机器人描述清楚。之后进 Gazebo 仿真、上 ros2_control、用 SLAM Toolbox 建图、用 Nav2 自主导航，全程不需要任何硬件。最常见的坑是：跟着 ROS 1 教程走、QoS 配错导致「发了没人收到」、TF 树缺一帧于是 SLAM 直接崩。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Your goal this month: build a robot in ROS 2, simulate it, and make it map a room and navigate autonomously",
+     "这个月的目标：在 ROS 2 里造一台机器人，把它仿真出来，再让它给一个房间建图并自主导航"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Everything up to now was you building robots your way",
+     "到目前为止，一切都是你按自己的方式在造机器人"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "ROS 2 is how the industry builds them, and it is the single most requested skill in robotics job listings",
+     "ROS 2 是行业里造机器人的方式，也是机器人招聘要求里出现最多的单项技能"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The best part of this month is that you can do all of it with no hardware at all, on a normal laptop, with no NVIDIA GPU.",
+     "这个月最好的地方是：这些事你完全不用任何硬件就能全做完，一台普通笔记本，不需要 NVIDIA 显卡。"
+    ],
+    [
+     "Say that to yourself twice, because the belief that robotics requires expensive equipment is the main reason people never start",
+     "把这句话跟自己念两遍，因为「机器人学需要昂贵设备」这个念头，正是大多数人永远不开始的头号原因"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "What to learn",
+   "zh": "要学什么"
+  },
+  {
+   "t": "h3",
+   "en": "1. Which ROS 2 to install, and the ROS 1 trap",
+   "zh": "1. 装哪个 ROS 2，以及 ROS 1 的坑"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "ROS 2 releases every May.<sup class='tn' data-note='N6'>6</sup>",
+     "ROS 2 每年 5 月发布一个版本。<sup class='tn' data-note='N6'>6</sup>"
+    ],
+    [
+     "Even years are LTS with five years of support, odd years get about eighteen months",
+     "偶数年是 LTS，支持五年；奇数年大约十八个月"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "As of September 2026 the picture is:",
+     "截至 2026 年 9 月，情况是这样："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Lyrical Luth, released May 2026, EOL May 2031, targets Ubuntu 26.04. The current LTS",
+      "Lyrical Luth，2026 年 5 月发布，2031 年 5 月停止支持（EOL），对应 Ubuntu 26.04。当前的 LTS"
+     ]
+    ],
+    [
+     [
+      "Jazzy Jalisco, released May 2024, EOL May 2029, targets Ubuntu 24.04",
+      "Jazzy Jalisco，2024 年 5 月发布，2029 年 5 月停止支持（EOL），对应 Ubuntu 24.04"
+     ]
+    ],
+    [
+     [
+      "Kilted Kaiju, EOL 31 December 2026. Do not start here",
+      "Kilted Kaiju，2026 年 12 月 31 日停止支持（EOL）。别从它开始"
+     ]
+    ],
+    [
+     [
+      "Humble Hawksbill, EOL May 2027. Legacy",
+      "Humble Hawksbill，2027 年 5 月停止支持（EOL）。老版本"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Start on Jazzy.",
+     "从 Jazzy 开始。"
+    ],
+    [
+     "Lyrical is newer and is what you would pick for a new production project, but as of now almost every course, book and YouTube series still targets Jazzy, and it has more than two and a half years of support left.",
+     "Lyrical 更新，如果是上新的生产项目，你会选它；但就目前而言，几乎所有课程、书和 YouTube 系列仍然对着 Jazzy 讲，而且它还剩两年半以上的支持期。"
+    ],
+    [
+     "Move to Lyrical once your tutorial stack catches up",
+     "等你的教程生态跟上了，再转到 Lyrical"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "ROS 1 is dead.",
+     "ROS 1 已经死了。"
+    ],
+    [
+     "Noetic reached end of life on 31 May 2025 and there is no successor.",
+     "Noetic 在 2025 年 5 月 31 日走到生命周期终点，而且没有后继版本。"
+    ],
+    [
+     "Enormous amounts of highly-ranked tutorial content is ROS 1, so learn to recognise it instantly: if you see catkin_make, roscore, rosrun, rospy or XML-only launch files, close the tab.",
+     "排名很高的教程内容里有大量是 ROS 1 的，所以要练到一眼就认出来：看到 catkin_make、roscore、rosrun、rospy，或者只有 XML 的 launch 文件，直接关掉这个标签页。"
+    ],
+    [
+     "ROS 2 uses colcon build, has no master, and uses ros2 run and Python launch files",
+     "ROS 2 用 colcon build，没有 master，用 ros2 run 和 Python 写的 launch 文件"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "2. ROS 2 core concepts",
+   "zh": "2. ROS 2 核心概念"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Resources:",
+     "资源："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "1. Official ROS 2 Tutorials (free)",
+     "1. ROS 2 官方教程（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L66'>https://docs.ros.org/en/jazzy/Tutorials.html</a>",
+     "链接：<a data-link='L66'>https://docs.ros.org/en/jazzy/Tutorials.html</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The canonical reference, structured exactly around nodes, topics, services, actions, parameters, launch files, tf2 and URDF.",
+     "权威参考，结构正好按节点、话题、服务、动作、参数、launch 文件、tf2 和 URDF 来组织。"
+    ],
+    [
+     "It is reference-grade rather than pedagogy, so pair it with video",
+     "它更像参考手册而不是教学材料，所以配着视频一起看"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "2. The Construct (free tier, paid from €39.97/month)",
+     "2. The Construct（有免费档，付费从每月 39.97 欧元起）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L67'>https://www.theconstruct.ai/</a>",
+     "链接：<a data-link='L67'>https://www.theconstruct.ai/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Everything runs in a browser-based ROS environment with simulated robots, which removes the single biggest friction point for beginners: no Ubuntu dual-boot, no install weekend, no GPU.",
+     "一切都在浏览器里的 ROS 环境里跑，配仿真机器人，这就消掉了初学者最大的一个摩擦点：不用装 Ubuntu 双系统，不用搭进去一个周末装环境，不用显卡。"
+    ],
+    [
+     "The free tier includes three complete courses",
+     "免费档包含三门完整课程"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "3. Edouard Renard, ROS 2 for Beginners, Level 1 (Udemy, roughly $10 to $20 on sale)",
+     "3. Edouard Renard《ROS 2 for Beginners》Level 1（Udemy，打折时大约 10 到 20 美元）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L68'>https://www.udemy.com/course/ros2-for-beginners/</a>",
+     "链接：<a data-link='L68'>https://www.udemy.com/course/ros2-for-beginners/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Thirteen hours in both Python and C++ covering nodes, packages, topics, services, custom interfaces, parameters and launch files.",
+     "十三个小时，Python 和 C++ 两条线都讲，覆盖节点、包、话题、服务、自定义接口、参数和 launch 文件。"
+    ],
+    [
+     "Never pay list price, Udemy discounts almost permanently",
+     "永远别按原价买，Udemy 几乎常年打折"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "4. Articulated Robotics, Josh Newans (free)",
+     "4. Articulated Robotics，Josh Newans（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L69'>https://articulatedrobotics.xyz/tutorials/</a>",
+     "链接：<a data-link='L69'>https://articulatedrobotics.xyz/tutorials/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The best free end-to-end narrative anywhere: design a robot, write the URDF, simulate it, add ros2_control, put it on a Raspberry Pi with a lidar, then SLAM and navigate.",
+     "全网最好的免费端到端叙事：设计一台机器人、写出 URDF、把它仿真出来、加上 ros2_control、搬到带激光雷达的树莓派上，然后做 SLAM 和导航。"
+    ],
+    [
+     "Uniquely good on ros2_control, which almost every other resource fumbles",
+     "在 ros2_control 上格外好，而其他几乎所有资源在这一点上都讲得含糊"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "5. MOGI-ROS, a full university course (free, Apache 2.0)",
+     "5. MOGI-ROS，一门完整的大学课程（免费，Apache 2.0）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L70'>https://github.com/orgs/MOGI-ROS/repositories</a>",
+     "链接：<a data-link='L70'>https://github.com/orgs/MOGI-ROS/repositories</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "A real semester-length syllabus on ROS 2 Jazzy with Gazebo Harmonic, running from pub/sub through URDF, sensors, navigation and MoveIt 2 arms, with working code for every week",
+     "一份真正的、一个学期长度的教学大纲，基于 ROS 2 Jazzy 和 Gazebo Harmonic，从 pub/sub 一路讲到 URDF、传感器、导航和 MoveIt 2 机械臂，每周都有能跑的代码"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "6. Automatic Addison (free)",
+     "6. Automatic Addison（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L71'>https://automaticaddison.com/tutorials/</a>",
+     "链接：<a data-link='L71'>https://automaticaddison.com/tutorials/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Recipe-style guides organised by distro, and notable for already carrying Lyrical tracks alongside Jazzy.",
+     "按发行版组织的配方式指南，值得提的是它已经在 Jazzy 之外也有了 Lyrical 的系列。"
+    ],
+    [
+     "This is where you go for \"how do I write an action in Jazzy\" rather than a full course",
+     "查「在 Jazzy 里怎么写一个动作」这类问题来这里，不是来上完整课程的"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "What to focus on:",
+     "要重点抓的："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Nodes, topics, services and actions, and knowing which of the three a given problem needs",
+      "节点、话题、服务和动作，以及知道一个问题该用这三者里的哪一个"
+     ]
+    ],
+    [
+     [
+      "Custom message and service definitions",
+      "自定义消息和服务定义"
+     ]
+    ],
+    [
+     [
+      "Parameters and YAML config files",
+      "参数和 YAML 配置文件"
+     ]
+    ],
+    [
+     [
+      "Launch files in Python, and passing arguments and remapping topics",
+      "用 Python 写 launch 文件，以及传参数和重映射话题"
+     ]
+    ],
+    [
+     [
+      "colcon workspaces and package layout",
+      "colcon 工作空间和包的结构"
+     ]
+    ],
+    [
+     [
+      "ros2 bag for recording and replaying, which is how you debug anything that only fails occasionally",
+      "ros2 bag 的记录与回放，凡是偶尔才复现的故障，就靠它来调"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Honest gap worth naming: DDS and QoS settings are covered badly by every resource I could find.",
+     "有个该说清楚的空白：DDS 和 QoS 设置，我能找到的每一份资源都讲得很差。"
+    ],
+    [
+     "No course does it well.",
+     "没有一门课把它讲好。"
+    ],
+    [
+     "When you hit mysterious \"my topic publishes but nothing receives\" problems, the answer is almost always a QoS mismatch, and you will be reading the official Concepts pages rather than a tutorial",
+     "当你撞上那种莫名其妙的「话题在发，但没人收到」的问题时，答案几乎总是 QoS 不匹配，而这时你要读的是官方 Concepts 页面，不是某个教程"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: build a multi-node system with no robot and no simulator at all.",
+     "动手任务：做一个多节点系统，不用机器人，也完全不用仿真器。"
+    ],
+    [
+     "A sensor publisher, a processing node, a service-based configuration node and a parameterised aggregator, with your own custom .msg and .srv, wired together in a Python launch file that takes arguments.",
+     "一个传感器发布节点、一个处理节点、一个基于服务的配置节点、一个带参数的聚合节点，消息和服务都用你自己写的 .msg 和 .srv，再用一个能收参数的 Python launch 文件把它们连起来。"
+    ],
+    [
+     "Record it with ros2 bag and replay it.",
+     "用 ros2 bag 录下来，再回放一遍。"
+    ],
+    [
+     "This costs nothing and it proves you understand the graph rather than that you can run turtlesim",
+     "这不花钱，还能证明你理解的是整个 ROS 计算图（节点和话题怎么连起来），而不只是会跑官方那个 turtlesim 小乌龟示例"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "3. URDF, TF and describing a robot",
+   "zh": "3. URDF、TF 与描述一台机器人"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Resources:",
+     "资源："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "1. Articulated Robotics, Coordinate Transforms for Robotics (free)",
+     "1. Articulated Robotics《Coordinate Transforms for Robotics》（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L72'>https://articulatedrobotics.xyz/category/coordinate-transforms-for-robotics</a>",
+     "链接：<a data-link='L72'>https://articulatedrobotics.xyz/category/coordinate-transforms-for-robotics</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "A dedicated series on frames and transforms, which is the concept that blocks most people's understanding of URDF",
+     "专门讲坐标系和变换的一个系列，而这正是卡住大多数人对 URDF 理解的那个概念"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "2. Edouard Renard, Level 2: TF, URDF, RViz, Gazebo (Udemy, roughly $10 to $20 on sale)",
+     "2. Edouard Renard，Level 2：TF、URDF、RViz、Gazebo（Udemy，打折时大约 10 到 20 美元）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L73'>https://www.udemy.com/course/ros2-tf-urdf-rviz-gazebo/</a>",
+     "链接：<a data-link='L73'>https://www.udemy.com/course/ros2-tf-urdf-rviz-gazebo/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The single best URDF resource, covering xacro macros, robot_state_publisher, RViz configuration and Gazebo plugins, ending in a mobile base with an arm on it",
+     "最好的 URDF 单一资源，覆盖 xacro 宏、robot_state_publisher、RViz 配置和 Gazebo 插件，最后做出一个带机械臂的移动底盘"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "3. Official URDF tutorial with robot_state_publisher (free)",
+     "3. 官方 URDF 教程，配 robot_state_publisher（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L74'>https://docs.ros.org/en/jazzy/Tutorials/Intermediate/URDF/Using-URDF-with-Robot-State-Publisher-cpp.html</a>",
+     "链接：<a data-link='L74'>https://docs.ros.org/en/jazzy/Tutorials/Intermediate/URDF/Using-URDF-with-Robot-State-Publisher-cpp.html</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The canonical walkthrough, available in both C++ and Python variants",
+     "权威的走查，C++ 和 Python 两个版本都有"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Common issues to learn:",
+     "要弄清的常见问题："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Confusing joint_state_publisher with robot_state_publisher. Fix: the first invents joint positions, the second computes transforms from them",
+      "把 joint_state_publisher 和 robot_state_publisher 搞混。解法：前者凭空造出关节位置，后者拿这些位置算出变换"
+     ]
+    ],
+    [
+     [
+      "Missing inertial tags. Fix: your robot explodes or sinks through the Gazebo floor without them, so always include mass and inertia",
+      "漏掉 inertial 标签。解法：没有它们，你的机器人会在 Gazebo 里炸开或者穿过地板沉下去，所以质量和惯量一定要写"
+     ]
+    ],
+    [
+     [
+      "A missing static transform to the lidar frame. Fix: this causes more beginner SLAM failures than any algorithm problem",
+      "漏掉到激光雷达坐标系的静态变换。解法：这造成的初学者 SLAM 失败，比任何算法问题都多"
+     ]
+    ],
+    [
+     [
+      "Writing 400 lines of XML by hand. Fix: use xacro macros from day one",
+      "手写 400 行 XML。解法：从第一天就用 xacro 宏"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: design your own robot in xacro, not TurtleBot.",
+     "动手任务：用 xacro 设计你自己的机器人，不要用 TurtleBot。"
+    ],
+    [
+     "A differential-drive base, a sensor mast and a two-DOF pan-tilt head, with correct inertias and separate collision and visual geometry.",
+     "一个差速驱动底盘、一根传感器立杆、一个两自由度云台，惯量要写对，碰撞几何和显示几何分开。"
+    ],
+    [
+     "Drive the joints with joint_state_publisher_gui and view the full TF tree in RViz.",
+     "用 joint_state_publisher_gui 驱动关节，在 RViz 里看整棵 TF 树。"
+    ],
+    [
+     "A screenshot of your own robot in RViz is the most legible signal in a beginner portfolio",
+     "你自己那台机器人在 RViz 里的截图，是初学者作品集里最容易看懂的一个信号"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "4. Simulation",
+   "zh": "4. 仿真"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The Gazebo naming history confuses everyone, so here it is cleanly",
+     "Gazebo 的改名史把所有人都绕晕了，这里一次说清"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Gazebo Classic, versions 1 to 11, reached end of life in January 2025.",
+     "Gazebo Classic，版本 1 到 11，在 2025 年 1 月走到生命周期终点。"
+    ],
+    [
+     "It was rewritten and briefly called Ignition Gazebo, then renamed back to plain Gazebo in an announcement in April 2022, with every ign command becoming gz.",
+     "它被重写，一度叫 Ignition Gazebo，然后在 2022 年 4 月的一则公告里又改回纯 Gazebo，所有 ign 命令都变成了 gz。"
+    ],
+    [
+     "If a tutorial types roslaunch gazebo_ros or ign gazebo, it is out of date",
+     "如果某个教程敲的是 roslaunch gazebo_ros 或者 ign gazebo，那它就是过时的"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Current releases are named alphabetically: Fortress, Garden, Harmonic, Ionic, Jetty",
+     "现在的版本按字母顺序命名：Fortress、Garden、Harmonic、Ionic、Jetty"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Install the version paired with your ROS 2 distro or you will fight build errors: Humble pairs with Fortress, Jazzy pairs with Harmonic, Kilted with Ionic, Lyrical with Jetty",
+     "装和你的 ROS 2 发行版配对的那个版本，否则你就要跟构建报错打架：Humble 配 Fortress，Jazzy 配 Harmonic，Kilted 配 Ionic，Lyrical 配 Jetty"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Resources:",
+     "资源："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "1. Gazebo documentation and tutorials (free)",
+     "1. Gazebo 文档和教程（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L75'>https://gazebosim.org/docs/latest/getstarted/</a>",
+     "链接：<a data-link='L75'>https://gazebosim.org/docs/latest/getstarted/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Building your own robot, moving it, SDF worlds, sensors, and spawning a URDF",
+     "自己搭一台机器人、让它动起来、SDF 世界、传感器，以及把 URDF 生成进场景"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "2. MuJoCo (free, open source)",
+     "2. MuJoCo（免费，开源）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L76'>https://mujoco.readthedocs.io/en/stable/overview.html</a>",
+     "链接：<a data-link='L76'>https://mujoco.readthedocs.io/en/stable/overview.html</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The fastest and most accurate contact dynamics available, CPU-first so it needs no GPU, and it is the research standard for locomotion and manipulation learning",
+     "现有最快、最准的接触动力学，以 CPU 为主所以不需要显卡，也是足式运动（locomotion）与操作（manipulation）学习领域的科研标配"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "3. NVIDIA Isaac Sim (free download)",
+     "3. NVIDIA Isaac Sim（免费下载）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L77'>https://docs.isaacsim.omniverse.nvidia.com/6.0.0/installation/requirements.html</a>",
+     "链接：<a data-link='L77'>https://docs.isaacsim.omniverse.nvidia.com/6.0.0/installation/requirements.html</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Photoreal simulation and synthetic data generation, and read that requirements link before getting excited: the minimum is an RTX 4080 with 16GB VRAM, and data-centre cards without RT cores such as the A100 and H100 are not supported at all",
+     "照片级真实感的仿真和合成数据生成，但在激动之前先看那个 requirements 链接：最低配置是 16GB 显存的 RTX 4080，而 A100、H100 这类没有 RT 核心的数据中心卡完全不支持"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Decision framework:",
+     "怎么选："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Learn Gazebo first, because it is the only simulator natively wired into ROS 2 and it runs on the laptop you already own",
+      "先学 Gazebo，因为它是唯一原生接进 ROS 2 的仿真器，而且能在你已经有的那台笔记本上跑"
+     ]
+    ],
+    [
+     [
+      "Go to MuJoCo when you want reinforcement learning or locomotion, and it still needs no GPU",
+      "要做强化学习或足式运动时转 MuJoCo，它同样不需要显卡"
+     ]
+    ],
+    [
+     [
+      "Go to Isaac Sim or Isaac Lab only when you have the RTX hardware and a specific reason",
+      "只有当你有了 RTX 硬件、而且有具体理由时，才上 Isaac Sim 或 Isaac Lab"
+     ]
+    ],
+    [
+     [
+      "Skip PyBullet, which has had no release since 2022 and whose maintainers closed the issue tracker",
+      "跳过 PyBullet，它自 2022 年起就没有新版本，维护者还关掉了 issue 区"
+     ]
+    ],
+    [
+     [
+      "Watch Genesis but do not build a portfolio on it yet, since v1.0 is fresh and it has no ROS 2 integration",
+      "Genesis 可以盯着，但先别把作品集建在它上面，因为 v1.0 刚出，而且它没有 ROS 2 集成"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: put your xacro robot from the last section into Gazebo, add a lidar plugin and a camera plugin, and build a custom SDF world with obstacles for it to sit in.",
+     "动手任务：把上一节那个 xacro 机器人放进 Gazebo，加上激光雷达插件和相机插件，再做一个带障碍物的自定义 SDF 世界把它放进去。"
+    ],
+    [
+     "Confirm the sensor data appears on ROS 2 topics and renders in RViz",
+     "确认传感器数据出现在 ROS 2 话题上，并且能在 RViz 里渲染出来"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "5. ros2_control",
+   "zh": "5. ros2_control"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This is the topic most self-taught candidates have never touched, which makes it the fastest way to differentiate yourself",
+     "这是大多数自学者从没碰过的题目，所以它也是让你跟别人拉开差距最快的一条路"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Resources:",
+     "资源："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "1. ros2_control documentation (free)",
+     "1. ros2_control 文档（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L78'>https://control.ros.org/rolling/index.html</a>",
+     "链接：<a data-link='L78'>https://control.ros.org/rolling/index.html</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Where URDF meets actuation: hardware interfaces, controller manager, and the &lt;ros2_control&gt; tags that go in your xacro",
+     "URDF 与执行器交汇的地方：硬件接口、控制器管理器，以及写进你 xacro 里的那些 &lt;ros2_control&gt; 标签"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "2. Articulated Robotics, ros2_control on real hardware (free)",
+     "2. Articulated Robotics，在真实硬件上跑 ros2_control（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L79'>https://articulatedrobotics.xyz/tutorials/mobile-robot/applications/ros2_control-real/</a>",
+     "链接：<a data-link='L79'>https://articulatedrobotics.xyz/tutorials/mobile-robot/applications/ros2_control-real/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The only resource that walks the simulation-to-real-hardware transition properly",
+     "唯一一份把「从仿真到真实硬件」这段过渡讲明白的资源"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: add &lt;ros2_control&gt; tags to your robot, configure diff_drive_controller and joint_state_broadcaster through YAML, and drive it in Gazebo with keyboard teleop.",
+     "动手任务：给你的机器人加上 &lt;ros2_control&gt; 标签，用 YAML 配好 diff_drive_controller 和 joint_state_broadcaster，在 Gazebo 里用键盘遥操作把它开起来。"
+    ],
+    [
+     "Then write an action server that drives a commanded distance and reports progress, with feedback and cancellation.",
+     "然后写一个动作服务器，让它开出一段指定距离并回报进度，要带反馈和取消。"
+    ],
+    [
+     "Actions plus ros2_control in one project is a genuinely strong portfolio piece",
+     "一个项目里同时有动作和 ros2_control，就是一件真有分量的作品集作品"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "6. SLAM and navigation",
+   "zh": "6. SLAM 与导航"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Resources:",
+     "资源："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "1. Nav2 Getting Started (free)",
+     "1. Nav2 入门（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L80'>https://docs.nav2.org/rolling/getting_started/index.html</a>",
+     "链接：<a data-link='L80'>https://docs.nav2.org/rolling/getting_started/index.html</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Launches Nav2 in simulation in under five minutes, with a pre-configured VS Code dev container that removes all install pain",
+     "五分钟内就能在仿真里起 Nav2，还提供一个预配置好的 VS Code 开发容器，把所有安装的痛都免了"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "2. Nav2 Tutorials (free)",
+     "2. Nav2 教程（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L81'>https://docs.nav2.org/rolling/tutorials/</a>",
+     "链接：<a data-link='L81'>https://docs.nav2.org/rolling/tutorials/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Covers SLAM, keepout zones, speed limits, collision monitoring, docking, GPS navigation, and writing your own planner, controller or behaviour-tree node",
+     "覆盖 SLAM、禁行区、速度限制、碰撞监测、自动回桩、GPS 导航，以及写你自己的规划器、控制器或行为树节点"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "3. SLAM Toolbox (free, open source)",
+     "3. SLAM Toolbox（免费，开源）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L82'>https://github.com/SteveMacenski/slam_toolbox</a>",
+     "链接：<a data-link='L82'>https://github.com/SteveMacenski/slam_toolbox</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The currently supported ROS 2 SLAM library, with synchronous, asynchronous, lifelong and localization-only modes, and multi-robot support",
+     "目前仍在支持的 ROS 2 SLAM 库，有同步、异步、终身建图和纯定位几种模式，还支持多机器人"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "4. RTAB-Map for ROS 2 (free, open source)",
+     "4. 面向 ROS 2 的 RTAB-Map（免费，开源）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L83'>https://github.com/introlab/rtabmap_ros</a>",
+     "链接：<a data-link='L83'>https://github.com/introlab/rtabmap_ros</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Appearance-based RGB-D and stereo SLAM with loop closure, for when you have a depth camera rather than a lidar, or want a 3D map",
+     "基于外观的 RGB-D 和双目 SLAM，带回环检测，适合你手里是深度相机而不是激光雷达、或者想要一张三维地图的时候"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "What to focus on:",
+     "要重点抓的："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "The difference between mapping and localizing, and when to switch SLAM Toolbox into localization mode",
+      "建图和定位的区别，以及什么时候该把 SLAM Toolbox 切到定位模式"
+     ]
+    ],
+    [
+     [
+      "Odometry quality, because SLAM Toolbox needs it and a smeared map is almost always an odometry problem rather than an algorithm problem",
+      "里程计质量，因为 SLAM Toolbox 依赖它，而糊掉的地图几乎总是里程计的问题，不是算法的问题"
+     ]
+    ],
+    [
+     [
+      "Costmap tuning: inflation radius, obstacle layers, and the local versus global split",
+      "代价地图调参：膨胀半径、障碍层，以及局部和全局的划分"
+     ]
+    ],
+    [
+     [
+      "Behaviour trees, which is how Nav2 orchestrates everything and the part beginners fail to grasp",
+      "行为树，Nav2 靠它调度一切，也是初学者抓不住的那部分"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Hardware for real SLAM, three tiers:",
+     "真机上做 SLAM 的硬件，三个档："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "$0: Gazebo with a simulated lidar. Do the entire SLAM and Nav2 curriculum here first",
+      "0 美元：Gazebo 加一个仿真激光雷达。整套 SLAM 和 Nav2 的课程先在这里做完"
+     ]
+    ],
+    [
+     [
+      "$250 to $450: DIY: RPLIDAR C1 at $69, a Raspberry Pi 4 or 5, a differential-drive base with encoders, a motor driver and a battery. Most learning per dollar, and the most yak-shaving",
+      "250 到 450 美元：自己攒：RPLIDAR C1 卖 69 美元，一个 Raspberry Pi 4 或 5，一个带编码器的差速底盘、一个电机驱动器和一块电池。每块钱学到的东西最多，折腾也最多"
+     ]
+    ],
+    [
+     [
+      "$300 to $535: a ready platform. Hiwonder MentorPi M1 from $299.99 runs ROS 2 Humble on a Pi 5 with lidar and a depth camera. Waveshare's UGV Rover ROS 2 kit at $534.99 splits a Pi host and an ESP32 real-time controller, which is how real robots are actually architected",
+      "300 到 535 美元：买现成平台。Hiwonder MentorPi M1 起价 299.99 美元，在 Pi 5 上跑 ROS 2 Humble，带激光雷达和深度相机。Waveshare 的 UGV Rover ROS 2 套件 534.99 美元，把 Pi 主机和 ESP32 实时控制器分开，真实机器人其实就是这么架构的"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L84'>https://www.hiwonder.com/products/mentorpi-m1</a>",
+     "链接：<a data-link='L84'>https://www.hiwonder.com/products/mentorpi-m1</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L85'>https://www.waveshare.com/ugv-rover-ros2-kit.htm</a>",
+     "链接：<a data-link='L85'>https://www.waveshare.com/ugv-rover-ros2-kit.htm</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: run SLAM Toolbox in your Gazebo world, teleop around it, save the map, then switch to localization mode and send Nav2 goals from RViz.",
+     "动手任务：在你的 Gazebo 世界里跑 SLAM Toolbox，用遥操作把它转一圈，保存地图，然后切到定位模式，在 RViz 里给 Nav2 发目标点。"
+    ],
+    [
+     "Tune the costmaps until it stops clipping corners.",
+     "调代价地图，直到它不再切角。"
+    ],
+    [
+     "Then screen-record it.",
+     "然后把它录屏下来。"
+    ],
+    [
+     "A video of a robot autonomously navigating a map it built itself is the most compelling artifact a self-taught roboticist can produce",
+     "一段机器人自主导航它自己建出来的地图的视频，是自学机器人的人能拿出的最有说服力的作品"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Month 4 Milestone",
+   "zh": "第 4 个月里程碑"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "By the end of this month you should be able to:",
+     "到这个月结束，你应该能做到："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Write ROS 2 nodes in both Python and C++ that use topics, services and actions",
+      "用 Python 和 C++ 都能写 ROS 2 节点，用上话题、服务和动作"
+     ]
+    ],
+    [
+     [
+      "Describe your own robot in xacro with correct frames, inertias and collision geometry",
+      "用 xacro 描述你自己的机器人，坐标系、惯量和碰撞几何都正确"
+     ]
+    ],
+    [
+     [
+      "Simulate that robot in Gazebo with working lidar and camera sensors",
+      "在 Gazebo 里仿真这台机器人，激光雷达和相机传感器都能正常工作"
+     ]
+    ],
+    [
+     [
+      "Configure ros2_control and drive the robot through a controller rather than raw commands",
+      "配好 ros2_control，让机器人通过控制器来驱动，而不是发原始指令"
+     ]
+    ],
+    [
+     [
+      "Build a map with SLAM Toolbox and navigate autonomously with Nav2",
+      "用 SLAM Toolbox 建一张地图，并用 Nav2 自主导航"
+     ]
+    ],
+    [
+     [
+      "Diagnose a broken TF tree, which is the most common failure in the entire stack",
+      "诊断一棵坏掉的 TF 树，这是整个技术栈里最常见的故障"
+     ]
+    ]
+   ]
+  }
+ ]
+}

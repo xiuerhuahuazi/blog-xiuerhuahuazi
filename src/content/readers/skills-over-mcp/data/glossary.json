@@ -1,0 +1,102 @@
+{
+  "terms": [
+    {
+      "key": "mcp",
+      "en": "Model Context Protocol",
+      "zh": "模型上下文协议（MCP）",
+      "def_zh": "Anthropic 2024 年开源的连接标准：用一套统一协议把 AI 客户端和外部系统（数据仓、代码仓、CRM 等）接起来，任何厂商都能实现。",
+      "analogy_zh": "相当于智能体世界的 USB 接口。"
+    },
+    {
+      "key": "mcp-server",
+      "en": "MCP server",
+      "zh": "MCP 服务器",
+      "def_zh": "按 MCP 协议对外提供能力的一方：一个进程或远程服务，能提供工具、资源，现在还能提供技能。",
+      "analogy_zh": "就是插在 USB 口上的那台设备。"
+    },
+    {
+      "key": "agent",
+      "en": "agent",
+      "zh": "智能体（agent）",
+      "def_zh": "能自己多步行动的系统：读任务、调工具、看结果、再决定下一步，而不是一问一答。",
+      "analogy_zh": "像会自己找工具的实习生。"
+    },
+    {
+      "key": "spec",
+      "en": "spec",
+      "zh": "规范（spec）",
+      "def_zh": "MCP 的正式文本：规定消息格式、能力协商、各扩展的必须与可选行为，是实现和兼容性的依据。",
+      "analogy_zh": "像插座标准，插头能不能插看它。"
+    },
+    {
+      "key": "public-beta",
+      "en": "public beta",
+      "zh": "公测（public beta）",
+      "def_zh": "功能已对所有用户开放，但接口和行为还可能调整；与 GA（正式可用、承诺稳定）相对。",
+      "analogy_zh": "能用了，但还会改。"
+    },
+    {
+      "key": "skill",
+      "en": "skills",
+      "zh": "技能（skills）",
+      "def_zh": "写给模型看的操作说明，通常是一个含 SKILL.md 的目录，可以带附属文件；只在需要时加载。",
+      "analogy_zh": "相当于随设备附赠的操作手册。"
+    },
+    {
+      "key": "tasks",
+      "en": "Tasks",
+      "zh": "任务（Tasks）",
+      "def_zh": "MCP 的异步执行机制：服务器先返回 taskId 和状态，客户端轮询，跑完再取结果，不必一直占着连接。",
+      "analogy_zh": "像取餐号：先给你号，好了再取。"
+    },
+    {
+      "key": "elicitation",
+      "en": "Elicitation",
+      "zh": "征求确认（Elicitation）",
+      "def_zh": "服务器在调用途中向用户要信息或确认的机制：可以弹表单（form 模式），也可以跳到外部链接（URL 模式）。",
+      "analogy_zh": "像付款前的确认弹窗。"
+    },
+    {
+      "key": "file-uploads",
+      "en": "File Uploads",
+      "zh": "文件上传（File Uploads）",
+      "def_zh": "MCP 扩展：客户端把 PDF、电子表格、图片等文件直接交给服务器，而不是把内容塞进对话上下文。",
+      "analogy_zh": "像递 U 盘，而不是把文件念一遍。"
+    },
+    {
+      "key": "extension",
+      "en": "extension",
+      "zh": "扩展（extension）",
+      "def_zh": "在 MCP 基础协议之外加的一层可选能力：双方都声明支持才启用，不支持就退回基础协议。",
+      "analogy_zh": "像协议上的可选配件。"
+    },
+    {
+      "key": "context-window",
+      "en": "context window",
+      "zh": "上下文窗口（context window）",
+      "def_zh": "模型一次能看到的全部内容上限（对话、工具定义、文件内容都算）；塞得越满，留给干活的空间越少。",
+      "analogy_zh": "像一张固定大小的书桌。"
+    },
+    {
+      "key": "tool-search",
+      "en": "tool search",
+      "zh": "工具检索（tool search）",
+      "def_zh": "先只把工具索引给模型，需要时再按需加载工具定义，避免几十个服务器的定义把上下文撑满。",
+      "analogy_zh": "像先看目录，再取书。"
+    },
+    {
+      "key": "stateless",
+      "en": "stateless",
+      "zh": "无状态（stateless）",
+      "def_zh": "每个请求自带所需信息，服务器不依赖上一次请求留下的会话；扩容、重连、部署到 serverless 都更容易。",
+      "analogy_zh": "像每次进门都重新报一遍身份。"
+    },
+    {
+      "key": "connector",
+      "en": "connector",
+      "zh": "连接器（connector）",
+      "def_zh": "Claude 目录里对 MCP 服务器的产品化叫法：一键连上某个服务，背后是一个 MCP 服务器或插件。",
+      "analogy_zh": "同一个东西，售卖页上的名字。"
+    }
+  ]
+}

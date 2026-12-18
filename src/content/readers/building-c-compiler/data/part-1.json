@@ -1,0 +1,58 @@
+{
+  "id": "intro",
+  "num": "00",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "作者让 16 个 Claude 智能体在没有人工干预的情况下并行写一个 Rust 版 C 编译器：近 2,000 次会话、约 2 万美元，产出 10 万行、能构建 Linux 6.9 的编译器。他要讲的不是编译器本身，而是如何为长时自主运行的智能体团队设计运行框架、测试与反馈。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "I've been experimenting with a new approach to supervising language models that we’re calling \"agent teams.\"",
+          "我一直在试验一种监督语言模型的新方法，我们称之为“智能体团队”（agent teams）。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "With agent teams, multiple Claude instances work in parallel on a shared codebase without active human intervention.",
+          "借助智能体团队，多个 Claude 实例可以在没有任何人类主动干预的情况下，并行地处理同一个共享代码库。"
+        ],
+        [
+          "This approach dramatically expands the scope of what's achievable with LLM agents.",
+          "这种方法极大地拓展了 LLM 智能体能完成的工作范围。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "To stress test it, I tasked 16 agents with writing a Rust-based C compiler, from scratch, capable of compiling the Linux kernel.",
+          "为了对它做压力测试，我给 16 个智能体布置了任务：从零开始写一个基于 Rust 的 C 编译器，而且要能编译 Linux 内核。"
+        ],
+        [
+          "Over nearly 2,000 Claude Code sessions and $20,000 in API costs, the agent team produced a 100,000-line compiler that can build Linux 6.9 on x86, ARM, and RISC-V.",
+          "在近 2,000 次 Claude Code 会话、约 20,000 美元的 API 开销之后，这个智能体团队产出了一个 100,000 行代码的编译器，能在 x86、ARM 和 RISC-V 上构建 Linux 6.9。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "vid1"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<a data-link='L1'>The compiler is an interesting artifact</a> on its own, but I focus here on what I learned about designing harnesses for long-running autonomous agent teams: how to write tests that keep agents on track without human oversight, how to structure work so multiple agents can make progress in parallel, and where this approach hits its ceiling.",
+          "<a data-link='L1'>编译器本身是个有趣的作品</a>，但本文关注的是我在设计长时自主运行的智能体团队运行框架时学到的东西：怎样写出能让智能体在无人盯着时也不跑偏的测试；怎样组织工作，让多个智能体并行推进；以及这种做法会在哪里撞上天花板。"
+        ]
+      ]
+    }
+  ]
+}

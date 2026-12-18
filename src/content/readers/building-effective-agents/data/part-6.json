@@ -1,0 +1,73 @@
+{
+  "id": "summary",
+  "num": "06",
+  "level": 2,
+  "head_en": "Summary",
+  "head_zh": "总结",
+  "gist_zh": "LLM 领域的成功不是造最复杂的系统，而是造恰好合适的系统：从简单提示词开始，用全面评估优化，简单方案不够时再加多步智能体系统。作者的三条核心原则：设计简单、过程透明、认真打造智能体—计算机接口。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Success in the LLM space isn’t about building the most sophisticated system.",
+          "在 LLM 领域取得成功，不在于构建最复杂的系统。"
+        ],
+        [
+          "It’s about building the right system for your needs.",
+          "而在于为你的需求构建合适的系统。"
+        ],
+        [
+          "Start with simple prompts, optimize them with comprehensive evaluation, and add multi-step agentic systems only when simpler solutions fall short.",
+          "从简单的提示词开始，用全面的评估去优化它们，只有在更简单的方案不够用时，才加入多步骤的智能体系统。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When implementing agents, we try to follow three core principles:",
+          "在实现智能体时，我们尽量遵循三条核心原则："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "ol": true,
+      "items": [
+        [
+          [
+            "Maintain simplicity in your agent’s design.",
+            "保持智能体设计的简单性。"
+          ]
+        ],
+        [
+          [
+            "Prioritize transparency by explicitly showing the agent’s planning steps.",
+            "优先考虑透明性，明确展示智能体的规划步骤。"
+          ]
+        ],
+        [
+          [
+            "Carefully craft your agent-computer interface (ACI) through thorough tool documentation and testing.<sup class='tn' data-note='N8'>8</sup>",
+            "精心打造你的智能体—计算机接口（ACI）——靠充分的工具文档与测试。<sup class='tn' data-note='N8'>8</sup>"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Frameworks can help you get started quickly, but don’t hesitate to reduce abstraction layers and build with basic components as you move to production.",
+          "框架能帮你快速上手，但当你走向生产环境时，不要犹豫，减少抽象层，用基础组件来构建。"
+        ],
+        [
+          "By following these principles, you can create agents that are not only powerful but also reliable, maintainable, and trusted by their users.",
+          "遵循这些原则，你就能构建出不仅强大，而且可靠、可维护、受用户信任的智能体。"
+        ]
+      ]
+    }
+  ]
+}

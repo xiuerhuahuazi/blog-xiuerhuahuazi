@@ -1,0 +1,270 @@
+{
+  "links": [
+    {
+      "id": "L1",
+      "anchor_en": "reviewed by Claude",
+      "anchors_zh": [
+        "审查"
+      ],
+      "url": "https://claude.dev/blog/solving-code-review-at-anthropic/",
+      "site": "claude.dev",
+      "title_en": "How the Claude Code team does code review",
+      "title_zh": "Claude Code 团队怎么做代码审查",
+      "what_zh": "同一团队的前一篇：当 Claude 写掉约 90% 的代码，审查这件事被重新设计成什么样子。",
+      "why_zh": "本文后半段所有做法（REVIEW.md、Important/Nit 标签、评测方式）都源自这套审查系统，先读它能省掉一半疑问。",
+      "tier": "必读",
+      "order": 1,
+      "access": "ok",
+      "digest_zh": "Claude 写的代码由 Claude 先审；审查规则写在基线分支的 REVIEW.md 里，PR 改不到它；发现的问题分「重要 / 小问题 / 既有问题」三档，既有问题不算作者的责任。",
+      "key_points_zh": [
+        "审查规则与代码分离，改动无法修改审判它的规则",
+        "问题按重要程度分级，降低噪声",
+        "用历史故障与回滚做评测集"
+      ]
+    },
+    {
+      "id": "L2",
+      "anchor_en": "way to verify their output",
+      "anchors_zh": [
+        "验证自己输出的途径"
+      ],
+      "url": "https://claude.com/blog/building-verification-loops-in-claude-code-with-skills",
+      "site": "claude.com",
+      "title_en": "Building verification loops in Claude Code with skills",
+      "title_zh": "用技能在 Claude Code 里搭验证循环",
+      "what_zh": "官方实操文：怎么把一个可重复的验证流程写成一个技能，让 Claude 每次改完自动跑。",
+      "why_zh": "本文说「验证循环是基石」，这一篇讲的是怎么在 Claude Code 里把它真正搭起来。",
+      "tier": "必读",
+      "order": 2,
+      "access": "redirect",
+      "digest_zh": "把验证步骤（启动、跑测试、截图比对）写成 .claude/skills/ 下的技能；模型在提交前主动调用；技能要快、要稳，因为它同时是你的冒烟测试载体。",
+      "key_points_zh": [
+        "验证流程固化成技能",
+        "提交前自动调用",
+        "速度与稳定性优先于覆盖面"
+      ],
+      "access_note_zh": "原链接跳转到 claude.com/resources/articles/ 同名文章。"
+    },
+    {
+      "id": "L3",
+      "anchor_en": "improved task success by up to 10 points",
+      "anchors_zh": [
+        "把任务成功率最多提升了 10 个百分点"
+      ],
+      "url": "https://claude.com/blog/claude-managed-agents",
+      "site": "claude.com",
+      "title_en": "Claude managed agents",
+      "title_zh": "Claude 托管智能体",
+      "what_zh": "介绍托管式智能体（agent 由平台托管运行）的官方文章，本文引用的「独立评分者提升 10 个百分点」出自这里的内部测试。",
+      "why_zh": "本文最硬的那个数字在这里，想核对「评分者为什么有效」可以点开看上下文。",
+      "tier": "背景",
+      "order": 6,
+      "access": "redirect",
+      "digest_zh": "把「干活」和「判分」分开：执行者写、评分者按评分标准检查，比让同一个模型自评更稳；在结构化文件生成任务上提升最明显。",
+      "key_points_zh": [
+        "执行与评分分离",
+        "评分标准先行",
+        "难任务收益更大"
+      ],
+      "access_note_zh": "原链接跳转到 claude.com/resources/articles/claude-managed-agents。"
+    },
+    {
+      "id": "L4",
+      "anchor_en": "CDP",
+      "anchors_zh": [
+        "CDP"
+      ],
+      "url": "https://chromedevtools.github.io/devtools-protocol/",
+      "site": "chromedevtools.github.io",
+      "title_en": "Chrome DevTools Protocol",
+      "title_zh": "Chrome 开发者工具协议",
+      "what_zh": "用程序控制 Chrome 的官方协议文档：开页面、点按钮、抓截图、读状态。",
+      "why_zh": "文章说「给智能体手和眼」，CDP 就是那双手：没有它，端到端测试只能靠人点。",
+      "tier": "背景",
+      "order": 7,
+      "access": "ok",
+      "digest_zh": "基于 WebSocket 的 JSON 协议，按域划分（Page、Runtime、Input 等）；能模拟输入、截屏、读取 DOM 与网络事件，是 headless 端到端测试的底层能力。",
+      "key_points_zh": [
+        "Page / Runtime / Input 三个域最常用",
+        "可截图与读取控制台",
+        "无头浏览器测试的共同底座"
+      ]
+    },
+    {
+      "id": "L5",
+      "anchor_en": "fast-check",
+      "anchors_zh": [
+        "fast-check"
+      ],
+      "url": "https://fast-check.dev/",
+      "site": "fast-check.dev",
+      "title_en": "fast-check",
+      "title_zh": "fast-check（JS/TS 属性测试库）",
+      "what_zh": "JavaScript/TypeScript 的属性测试库，自动生成输入并自动收缩到最小反例。",
+      "why_zh": "本文「属性测试」一节的动手入口：想试一条「编码再解码」的规律，用它最快。",
+      "tier": "可选",
+      "order": 9,
+      "access": "ok",
+      "digest_zh": "写一条 property，库会生成上千组随机输入；失败时自动 shrink 到最小反例，直接给你能复现的一段输入。",
+      "key_points_zh": [
+        "自动生成与收缩",
+        "与 Jest/Vitest 集成",
+        "可指定 arbitraries 控制输入分布"
+      ]
+    },
+    {
+      "id": "L6",
+      "anchor_en": "Hypothesis",
+      "anchors_zh": [
+        "Hypothesis"
+      ],
+      "url": "https://hypothesis.readthedocs.io/en/latest/",
+      "site": "hypothesis.readthedocs.io",
+      "title_en": "Hypothesis",
+      "title_zh": "Hypothesis（Python 属性测试库）",
+      "what_zh": "Python 里最常用的属性测试库，用 @given 装饰器把普通测试变成「对任意输入都要成立」。",
+      "why_zh": "本文给 Python 项目指的那条路；它的失败输出会直接给你一段可复现的输入。",
+      "tier": "可选",
+      "order": 10,
+      "access": "ok",
+      "digest_zh": "用 @given 声明输入类型范围，库自动生成并寻找反例；配合 .example() 与数据库可复现历史失败。",
+      "key_points_zh": [
+        "@given + strategies",
+        "失败自动最小化",
+        "可与 pytest 混用"
+      ]
+    },
+    {
+      "id": "L7",
+      "anchor_en": "proptest",
+      "anchors_zh": [
+        "proptest"
+      ],
+      "url": "https://proptest-rs.github.io/proptest/",
+      "site": "proptest-rs.github.io",
+      "title_en": "proptest",
+      "title_zh": "proptest（Rust 属性测试库）",
+      "what_zh": "Rust 的属性测试库，风格接近 Hypothesis，用 strategy 描述输入空间。",
+      "why_zh": "文章给 Rust 项目指的路；下一篇「混沌循环」里服务正是用 Rust 写的，两者可以对照看。",
+      "tier": "可选",
+      "order": 11,
+      "access": "ok",
+      "digest_zh": "用 strategy 组合出输入分布，proptest! 宏写断言；失败会持久化回归用例到 proptest-regressions 文件。",
+      "key_points_zh": [
+        "strategy 组合输入",
+        "自动收缩",
+        "回归用例落盘"
+      ]
+    },
+    {
+      "id": "L8",
+      "anchor_en": "large-scale migration",
+      "anchors_zh": [
+        "大规模迁移"
+      ],
+      "url": "https://claude.com/resources/articles/ai-code-migration",
+      "site": "claude.com",
+      "title_en": "AI code migration",
+      "title_zh": "用 Claude 做代码迁移",
+      "what_zh": "官方文章：把一套代码库迁到新框架/新语言时，怎么让 Claude 分批搬运并保留行为一致。",
+      "why_zh": "差分测试最典型的用武之地就是这种迁移——功能不该变，旧系统正好当标准答案。",
+      "tier": "背景",
+      "order": 5,
+      "access": "ok",
+      "digest_zh": "迁移拆成「建映射 → 分批改 → 每批跑同一套验证」；用旧实现作为行为基准，差异逐条确认后再合并。",
+      "key_points_zh": [
+        "以行为不变为目标",
+        "分批迁移、分批验证",
+        "差异需要人工确认清单"
+      ]
+    },
+    {
+      "id": "L9",
+      "anchor_en": "REVIEW.md",
+      "anchors_zh": [
+        "REVIEW.md"
+      ],
+      "url": "https://code.claude.com/docs/en/code-review-customize",
+      "site": "code.claude.com",
+      "title_en": "Customize code review",
+      "title_zh": "定制代码审查（REVIEW.md）",
+      "what_zh": "官方文档：REVIEW.md 怎么写，才能告诉审查者针对这份代码该注意什么。",
+      "why_zh": "本文两条做法直接依赖它：规则只从基线分支读、漏掉的 bug 变成规则写回这里。",
+      "tier": "必读",
+      "order": 3,
+      "access": "ok",
+      "digest_zh": "把项目特有的审查要点写进 REVIEW.md（放在基线分支）；审查时按这份文件判断，PR 里的改动无法替换它。",
+      "key_points_zh": [
+        "规则与代码同仓但分权",
+        "从基线分支读取",
+        "可写项目特有的坑"
+      ]
+    },
+    {
+      "id": "L10",
+      "anchor_en": "hook",
+      "anchors_zh": [
+        "钩子"
+      ],
+      "url": "https://code.claude.com/docs/en/hooks",
+      "site": "code.claude.com",
+      "title_en": "Hooks",
+      "title_zh": "钩子（Hooks）",
+      "what_zh": "官方文档：在 Claude 完成某个动作前后自动执行命令，比如跑测试、跑 linter。",
+      "why_zh": "文章用它来强制「先本地测过再推」，是把纪律变成机制的那一环。",
+      "tier": "背景",
+      "order": 8,
+      "access": "ok",
+      "digest_zh": "在 SessionStart、PreToolUse、Stop 等事件上挂命令；退出码非零可以阻止动作继续，适合做「测试不过不许提交」。",
+      "key_points_zh": [
+        "按事件触发",
+        "退出码可阻断",
+        "适合做本地闸门"
+      ]
+    },
+    {
+      "id": "L11",
+      "anchor_en": "/goal",
+      "anchors_zh": [
+        "/goal"
+      ],
+      "url": "https://code.claude.com/docs/en/goal",
+      "site": "code.claude.com",
+      "title_en": "/goal",
+      "title_zh": "/goal 指令",
+      "what_zh": "官方文档：给会话设一个可验证的目标，让 Claude 持续朝它推进。",
+      "why_zh": "文章给的另一种强制方式：不挂钩子，而是把「测试全过」写成目标。",
+      "tier": "背景",
+      "order": 12,
+      "access": "ok",
+      "digest_zh": "用 /goal 声明完成条件，模型会围绕这个条件循环；条件要能被命令验证，否则会变成空话。",
+      "key_points_zh": [
+        "目标是可验证的",
+        "贯穿整个会话",
+        "与钩子互补"
+      ]
+    },
+    {
+      "id": "L12",
+      "anchor_en": "Important, Nit or Pre-existing",
+      "anchors_zh": [
+        "重要、小问题、或既有问题"
+      ],
+      "url": "https://code.claude.com/docs/en/code-review-pull-requests",
+      "site": "code.claude.com",
+      "title_en": "Code review on pull requests",
+      "title_zh": "PR 上的代码审查",
+      "what_zh": "官方文档：Code Review 在 PR 上怎么工作，包括问题的三个等级标签。",
+      "why_zh": "文章说「好的审查者不只判对错，还判重不重要」，这三个标签就是那套分级的具体定义。",
+      "tier": "可选",
+      "order": 4,
+      "access": "ok",
+      "digest_zh": "发现分 Important（必须处理）、Nit（可改可不改）、Pre-existing（改动前就存在，不算作者的责任）；等级决定要不要拦合并。",
+      "key_points_zh": [
+        "三级分类",
+        "既有问题不归咎作者",
+        "与合并闸门联动"
+      ]
+    }
+  ]
+}

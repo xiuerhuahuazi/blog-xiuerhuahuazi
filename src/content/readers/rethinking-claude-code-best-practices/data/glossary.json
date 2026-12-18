@@ -1,0 +1,167 @@
+{
+  "terms": [
+    {
+      "key": "harness",
+      "en": "harness",
+      "zh": "harness（运行框架）",
+      "def_zh": "包在模型外面、决定它看到什么、能调用什么、何时停下的那层程序。本文里就是 Claude Code 本身。",
+      "analogy_zh": "像给工人配的整套工装与门禁：能干什么、被什么拦住，都由它定。"
+    },
+    {
+      "key": "auto mode",
+      "en": "auto mode",
+      "zh": "自动模式",
+      "def_zh": "用另一个模型（分类器）审批大部分工具调用的权限模式；从 2026 年 8 月起是 Claude Code 的默认权限模式。",
+      "analogy_zh": "像一个先替你把关的副手：拿不准的才回来问你。"
+    },
+    {
+      "key": "classifier",
+      "en": "classifier",
+      "zh": "分类器",
+      "def_zh": "自动模式里负责判断一个操作是否安全的第二个模型；它逐条看 Claude 想做什么，然后放行或拦下。",
+      "analogy_zh": "像门口的安检员：看的是你带来的东西，而不是你这个人。"
+    },
+    {
+      "key": "allow rule",
+      "en": "allow rule",
+      "zh": "允许规则",
+      "def_zh": "以前点「Yes, and don’t ask again」时保存下来的权限规则；特别宽泛的会被自动模式忽略，具体的仍会直接放行。",
+      "analogy_zh": "像一张长期通行证：进门时根本没人再查你。"
+    },
+    {
+      "key": "deny rule",
+      "en": "deny rule",
+      "zh": "拒绝规则",
+      "def_zh": "写在设置里的确定性权限规则；匹配到它，Claude Code 直接拦截，连自动模式的分类器都看不到这次调用。",
+      "analogy_zh": "像黑名单：不必再问任何人，直接不让进。"
+    },
+    {
+      "key": "permission mode",
+      "en": "permission mode",
+      "zh": "权限模式",
+      "def_zh": "决定 Claude Code 如何审批工具调用的模式，比如手动模式与自动模式。"
+    },
+    {
+      "key": "sandbox",
+      "en": "sandbox",
+      "zh": "沙箱",
+      "def_zh": "在操作系统层面限制命令及其子进程能读写哪些文件、能访问哪些主机的运行环境；它擅长拦无心之失，但不是安全边界。",
+      "analogy_zh": "像给访客发临时门卡：进得了大厅，进不了机房。"
+    },
+    {
+      "key": "cloud session",
+      "en": "cloud session",
+      "zh": "云端会话",
+      "def_zh": "跑在 Anthropic 云上一台独立机器里的会话：仓库是全新克隆的，你合上笔记本它也会继续跑。"
+    },
+    {
+      "key": "cloud environment",
+      "en": "cloud environment",
+      "zh": "云端环境",
+      "def_zh": "云端会话所用的机器配置，包含四项：网络访问、安装脚本、环境变量与网络密钥。"
+    },
+    {
+      "key": "setup script",
+      "en": "setup script",
+      "zh": "安装脚本",
+      "def_zh": "云端会话启动前运行的脚本，用来装机器上还没有的工具；结果会被缓存（原文说约五分钟以内）。"
+    },
+    {
+      "key": "network secret",
+      "en": "network secret",
+      "zh": "网络密钥",
+      "def_zh": "云端环境里的一种凭据：请求离开机器之后才由平台附上，Claude 用得上这把 key，却看不到它。"
+    },
+    {
+      "key": "hook",
+      "en": "hook",
+      "zh": "钩子",
+      "def_zh": "Claude Code 在某个时间点运行的脚本，比如每次编辑后跑 linter，或在 Claude 想停下时跑测试。"
+    },
+    {
+      "key": "Stop hook",
+      "en": "Stop hook",
+      "zh": "Stop 钩子",
+      "def_zh": "在 Claude 想停下时触发的钩子；退出码 0 放行、2 拦住并把 stderr 回传给 Claude，其它值会被当成钩子自身出错。"
+    },
+    {
+      "key": "CI",
+      "en": "CI",
+      "zh": "CI",
+      "def_zh": "持续集成：在可重复的环境里跑预先约定的检查。要让检查真正拦住合并，还须把它设为分支的必需项。",
+      "analogy_zh": "像每份作业都过同一台阅卷机，不看谁交上来的。"
+    },
+    {
+      "key": "CODEOWNERS",
+      "en": "CODEOWNERS",
+      "zh": "CODEOWNERS",
+      "def_zh": "GitHub 里的文件，规定哪些路径的改动必须由哪些人批准；只有分支规则要求 code owner 审查时它才拦得住合并。"
+    },
+    {
+      "key": "code owner",
+      "en": "code owner",
+      "zh": "code owners（代码所有者）",
+      "def_zh": "被 CODEOWNERS 指定对某类文件负责、必须给出审查或批准的人或团队。"
+    },
+    {
+      "key": "acceptance test",
+      "en": "acceptance test",
+      "zh": "验收测试",
+      "def_zh": "按用户视角检查结果是否「做完」的测试；原文建议在改代码之前先写，并让 Claude 没法自己改掉它们。"
+    },
+    {
+      "key": "compaction",
+      "en": "compaction",
+      "zh": "上下文压缩",
+      "def_zh": "把很长的对话压成摘要、腾出上下文窗口的机制；压缩之后，先前的指令可能不再原样保留。"
+    },
+    {
+      "key": "coordinator",
+      "en": "coordinator",
+      "zh": "协调器",
+      "def_zh": "Claude Code Projects 里那个主会话的角色：你只跟它说话，它拆解任务、启动线程并跟进回报。"
+    },
+    {
+      "key": "thread",
+      "en": "thread",
+      "zh": "线程",
+      "def_zh": "Projects 里由一个任务启动的会话。默认在云端自己的机器上运行，回报结果，并盯着自己的 PR。"
+    },
+    {
+      "key": "force push",
+      "en": "force push",
+      "zh": "强制推送",
+      "def_zh": "git push --force 这类会改写远端历史的推送；自动模式默认会拦下它。"
+    },
+    {
+      "key": "transcript",
+      "en": "transcript",
+      "zh": "会话记录",
+      "def_zh": "这次会话的完整记录；一旦密钥出现在里面，即使之后删掉，它也已经进了记录。"
+    },
+    {
+      "key": "MCP server",
+      "en": "MCP server",
+      "zh": "MCP 服务器",
+      "def_zh": "Model Context Protocol 服务器，给 Claude 提供额外工具的进程；它不在 shell 沙箱的覆盖范围内。"
+    },
+    {
+      "key": "branch rules",
+      "en": "branch rules",
+      "zh": "分支规则",
+      "def_zh": "GitHub 上对某个分支施加的合并限制：必需 PR、必需状态检查、必需审查、对话解决、分支最新等；可对管理员生效。"
+    },
+    {
+      "key": "auto-fix",
+      "en": "auto-fix",
+      "zh": "自动修复",
+      "def_zh": "PR 的检查失败或收到审查意见时，让 Claude 回到原会话修改的机制；按 PR 开启，也可以配合评论触发。"
+    },
+    {
+      "key": "default branch",
+      "en": "default branch",
+      "zh": "默认分支",
+      "def_zh": "仓库的主分支（通常是 main）；CI、合并权限与部署密钥的保护最终都落在它身上。"
+    }
+  ]
+}

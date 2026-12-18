@@ -1,0 +1,67 @@
+{
+  "id": "search",
+  "num": "02",
+  "level": 2,
+  "head_en": "Designing a search interface",
+  "head_zh": "设计一个搜索接口",
+  "gist_zh": "从 RAG 到 Grep：团队把「给 Claude 上下文」改成了「让 Claude 自己找上下文」。一年之内，Claude 从几乎不能自建上下文，到能跨多层文件做嵌套搜索。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "The most consequential tools we've built are the ones that let Claude find its own context.",
+          "我们做过的最重要的工具，是让 Claude 自己去找上下文的那些。"
+        ],
+        [
+          "When Claude Code was first released internally, we used RAG: a vector database would pre-index the codebase, and the harness would retrieve relevant snippets and hand them to Claude before each response..",
+          "Claude Code 刚在内部发布时，我们用的是 RAG：向量数据库预先索引代码库，运行框架在每次回复前检索相关片段交给 Claude。"
+        ],
+        [
+          "While RAG was powerful and fast, it required indexing and setup and could be fragile across a host of different environments.",
+          "RAG 强大且快，但它需要建索引、需要配置，而且在各种不同环境里可能很脆。"
+        ],
+        [
+          "Most importantly, Claude was <i>given</i> this context instead of finding the context itself.",
+          "最重要的是，这份上下文是<i>被给</i>Claude 的，而不是它自己找到的。"
+        ],
+        [
+          "But if Claude could search on the web, why couldn’t it also search your codebase?",
+          "可如果 Claude 能在网上搜索，为什么不能在代码库里搜索？"
+        ],
+        [
+          "By giving Claude a Grep tool, we could let it search for files and build context itself.",
+          "给 Claude 一个 Grep 工具，我们就能让它自己找文件、自己建立上下文。"
+        ],
+        [
+          "As Claude gets smarter, it becomes increasingly good at building its context when given the right tools.",
+          "随着 Claude 变聪明，只要给它对的工具，它建立上下文的能力就越来越强。"
+        ],
+        [
+          "When we introduced <a data-link='L11'>Agent Skills</a>, we formalized the idea of progressive disclosure, which allows agents to incrementally discover relevant context through exploration.",
+          "推出 <a data-link='L11'>Agent Skills</a> 时，我们把「渐进披露（progressive disclosure）」这个想法正式化了：让智能体通过探索逐步发现相关上下文。"
+        ],
+        [
+          "Claude could now read skill files and those files could then reference other files that the model could read recursively.",
+          "Claude 现在可以读技能文件，而那些文件又可以引用别的文件，模型可以递归往下读。"
+        ],
+        [
+          "In fact, a common use of skills is to add more search capabilities to Claude like giving it instructions on how to use an API or query a database.",
+          "事实上，技能的一个常见用法就是给 Claude 加更多检索能力，比如告诉它怎么用一个 API、怎么查一个数据库。"
+        ],
+        [
+          "Over the course of a year, Claude went from not really being able to build its own context to being able to do nested search across several layers of files to find the exact context it needed.",
+          "一年时间里，Claude 从几乎无法自己建立上下文，走到了能跨好几层文件做嵌套搜索、找到它真正需要的那点上下文。"
+        ],
+        [
+          "Progressive disclosure is now a common technique we use to add new functionality without adding a tool.",
+          "渐进披露现在成了我们常用的技巧：不新增工具，也能加上新功能。"
+        ],
+        [
+          "In the next section, we explain why.",
+          "下一节解释为什么。"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+ "id": "architecture",
+ "num": "02",
+ "level": 2,
+ "head_en": "Architecture overview for Research",
+ "head_zh": "Research 的架构概览",
+ "gist_zh": "Research 用的是「编排器—工作者」模式：主导智能体先分析问题、制定策略，再派出专门的子智能体并行搜索。子智能体像智能过滤器，反复调用搜索工具，把找到的公司清单交回主导者汇总。与传统静态检索（RAG）不同，这条链路是多步、动态、会随新发现调整的。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Our Research system uses a multi-agent architecture with an orchestrator-worker pattern, where a lead agent coordinates the process while delegating to specialized subagents that operate in parallel.",
+     "我们的 Research 系统采用「编排器—工作者」模式的多智能体架构：由主导智能体协调整个过程，同时把工作分派给并行运转的专门子智能体。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig1"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "When a user submits a query, the lead agent analyzes it, develops a strategy, and spawns subagents to explore different aspects simultaneously.",
+     "当用户提交查询时，主导智能体会分析它、制定策略，并派出子智能体同时探索不同的方面。"
+    ],
+    [
+     "As shown in the diagram above, the subagents act as intelligent filters by iteratively using search tools to gather information, in this case on AI agent companies in 2025, and then returning a list of companies to the lead agent so it can compile a final answer.",
+     "如上图所示，子智能体充当智能过滤器：它们反复使用搜索工具收集信息（这个例子里查的是 2025 年的 AI 智能体公司），然后把一份公司清单交回主导智能体，让它汇总出最终答案。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Traditional approaches using Retrieval Augmented Generation (RAG) use static retrieval.",
+     "用检索增强生成（RAG）的传统做法，用的是静态检索。"
+    ],
+    [
+     "That is, they fetch some set of chunks that are most similar to an input query and use these chunks to generate a response.",
+     "也就是说，它们取出与输入查询最相似的一批文本块，再用这些文本块生成回答。"
+    ],
+    [
+     "In contrast, our architecture uses a multi-step search that dynamically finds relevant information, adapts to new findings, and analyzes results to formulate high-quality answers.",
+     "相比之下，我们的架构使用多步搜索：动态地找到相关信息，根据新发现做出调整，并分析结果以形成高质量的回答。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig2"
+  }
+ ]
+}

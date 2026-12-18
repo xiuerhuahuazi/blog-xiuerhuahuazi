@@ -1,0 +1,144 @@
+{
+  "id": "context",
+  "num": "02",
+  "level": 2,
+  "head_en": "Set clear context",
+  "head_zh": "把上下文交代清楚",
+  "gist_zh": "好 brief 不是写得长，而是只写仓库里没有的东西：目标、为什么重要、约束、不做什么、怎么验收。文中拿「让仪表盘变快」示范了怎么把它改写成 prompt。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Best practice:</b> Provide a clear summary of what the agent can't know by inspecting the repo, including: the task's objective and why it's important, constraints, out-of-scope items, and success criteria.",
+          "<b>最佳实践：</b>把智能体靠翻仓库看不出、又必须知道的信息，清楚地概括给它：任务目标以及它为什么重要、约束、不在范围内的东西、以及验收标准。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Anti-pattern:</b> Passing a one-line task, while the real expectations live in your head, or padding the brief with things the agent would discover by reading the code.",
+          "<b>反模式：</b>丢过去一句话的任务，真正的期望全在你脑子里；或者反过来，把智能体读代码就能知道的东西全塞进 brief。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Effective managers provide clear descriptions of the desired outcome, constraints, and objectives.",
+          "有效的经理会把想要的结果、约束和目标讲清楚。"
+        ],
+        [
+          "They articulate what the work should accomplish, but give the person doing the work the freedom to figure out how to do it.",
+          "他们说清「这件事要达成什么」，但把「怎么做」的自由留给干活的人。"
+        ],
+        [
+          "In the military, they call it commander's intent.",
+          "军队里把这叫「指挥官意图」。"
+        ],
+        [
+          "At Netflix, they call it \"context, not control.\"",
+          "Netflix 的说法是「给上下文，别给控制」。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The challenge of working with agents is that it's hard to know what context the agent is missing.",
+          "跟智能体协作的难点在于：你很难知道它缺了哪块上下文。"
+        ],
+        [
+          "The first thing a coding agent does on every task is read your code.",
+          "编码智能体接到每个任务，第一件事都是读你的代码。"
+        ],
+        [
+          "Current models are fantastic at picking up on your folder structure, conventions, and test set-up much faster than you could describe them.",
+          "现在的模型很擅长自己从目录结构、约定和测试配置里读出规律，比你口头描述快得多。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Before you write anything down, think about what the agent can figure out on its own.",
+          "在动手写之前，先想想哪些东西智能体自己能搞清楚。"
+        ],
+        [
+          "If the agent can read it in your code, and it would actually go read it, you don't need to say anything.",
+          "凡是它读代码就能读到、而且它真的会去读的，你一个字都不用写。"
+        ],
+        [
+          "Spend your words on the parts that are not in the repo - e.g. a meeting decision, someone's internal process for deploying, why this task is important, and what it means to be done this time.",
+          "把话花在仓库里没有的部分上——比如某次会议的决定、某个人内部的部署流程、这个任务为什么重要、以及这次「做完」具体指什么。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Let's take the example of a vague task, \"make the dashboard faster\", and turn it into a prompt.",
+          "拿一个模糊任务当例子：把「让仪表盘变快」写成一个 prompt。"
+        ],
+        [
+          "The numbers here are just for example.",
+          "这里的数字只是举例。"
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "text": "Get p95 load time for the /team dashboard under 2s for orgs with 10k+ members.\n\nWhy: enterprise admins open it daily, and slow loads are their top support ticket.\n\nConstraints: no schema changes; keep the API response shape.\n\nOut of scope: UI changes; caching the whole page.\nCheck: run scripts/perf/team.sh and show before and after numbers.",
+      "label_zh": "示例：把「让 dashboard 变快」写成一个 prompt（英文原文，不译）",
+      "note_zh": "目标、为什么、约束、不做什么、怎么验证——五行正好对应这一节开头那条最佳实践。"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "You don't need to do this for every task.",
+          "不是每个任务都要这么写。"
+        ],
+        [
+          "If you're doing discovery work, it's totally fine to write a generic prompt.",
+          "如果是在探索阶段，写个泛泛的 prompt 完全没问题。"
+        ],
+        [
+          "You'll just refine a little more as you go.",
+          "边做边再磨细一点就行。"
+        ],
+        [
+          "If you're not ready to write a prompt, have the agent interview you until it could write the spec, save that spec to a file, and then start a new session with the agent to build from that.",
+          "如果你还没想清楚怎么写，就让智能体反过来采访你，直到它能替你写出这份 spec；把 spec 存成文件，再开一个新的会话来照着它实现。"
+        ],
+        [
+          "You can use that spec to review against later.",
+          "这份 spec 之后还能拿来当审查的标准。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "You might also need to give your agent access to other tools, like your issue tracker, error dashboard, or team chat.",
+          "你可能还需要给智能体开放别的工具，比如 issue 跟踪、错误仪表盘或者团队聊天。"
+        ],
+        [
+          "Treat your agent the same way you'd treat a new hire on your team.",
+          "把智能体当成团队里的新同事来对待。"
+        ],
+        [
+          "If it's a CLI tool it already knows about, like gh, you often won't need to tell it anything.",
+          "如果是它本来就熟的命令行工具（比如 gh），你通常什么都不用交代。"
+        ]
+      ]
+    }
+  ]
+}

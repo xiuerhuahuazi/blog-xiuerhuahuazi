@@ -1,0 +1,166 @@
+{
+ "id": "code",
+ "num": "03",
+ "level": 2,
+ "head_en": "Code",
+ "head_zh": "写码（Code）",
+ "gist_zh": "Code 阶段是安全团队唯一能「从源头改」的地方：把规则写进 CLAUDE.md 和技能，让漏洞在生成的那一刻就不出现；再用 /security-review 和插件在生成时、PR 时兜一层；同时把开发搬进出站白名单的远程 VM，把影响半径圈死。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Security professionals within an AI-native engineering organization have a new lever: they can directly shape how code is created, helping to prevent vulnerabilities at the source.",
+     "在 AI 原生的工程组织里，安全人员多了一个新杠杆：他们可以直接塑造代码是怎么被写出来的，从源头上预防漏洞。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Previously, teams observed recurring vulnerabilities and created secure coding guidelines to address them, but those guidelines were difficult to enforce and rarely standardized.",
+     "过去，团队观察到反复出现的漏洞，就写一份安全编码规范来应对；但这些规范很难落地执行，也很少被统一。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "At Anthropic, those guidelines are encoded in CLAUDE.md files and references to org-wide skills so the code follows these best practices the minute it's generated.",
+     "在 Anthropic，这些规范被写进 CLAUDE.md 文件、以及指向组织级技能的引用里，于是代码在生成的当下就遵守这些最佳实践。"
+    ],
+    [
+     "This is done as part of a closed loop.",
+     "这件事是在一个闭环里完成的。"
+    ],
+    [
+     "Once an agent discovers a bug class, the relevant file is updated to prevent it recurring in future code.",
+     "一旦某个 agent 发现了某一类 bug，相关文件就会被更新，防止它在未来的代码里重现。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig3"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Of course, that doesn't mean all code comes out perfect.",
+     "当然，这不意味着产出的代码都是完美的。"
+    ],
+    [
+     "Our team started with a CLAUDE.md file that instructs the agent to run <a data-link='L7'>/security-review</a> as a final step before opening a PR.",
+     "我们团队最初的做法，是在 CLAUDE.md 里把 <a data-link='L7'>/security-review</a> 定为开 PR 之前的最后一步。"
+    ],
+    [
+     "This generally available command, the productized version of our team's internal review workflow, looks for places where potential attacker-controllable input enters, scans for suspicious links, and then verifies its findings.",
+     "这个已公开发布的命令，是我们团队内部评审流程的产品化版本：它会找出攻击者可能控制的输入是从哪里进来的、扫描可疑链接，然后对自己发现的问题做验证。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Today, these reviews take place while Claude generates the code.",
+     "而现在，这类评审发生在 Claude 生成代码的过程当中。"
+    ],
+    [
+     "Once a <a data-link='L8'>security guidance plugin</a> is installed, Claude reviews the conversation and code as it goes.",
+     "装上一个<a data-link='L8'>安全指导插件</a>之后，Claude 会一边生成、一边审阅对话和代码。"
+    ],
+    [
+     "It suggests security improvements and addresses common vulnerabilities in the same session as it generates the code.",
+     "它会在生成代码的同一次会话里，提出安全改进、处理常见漏洞。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Other nudges at PR-time push internal, non-technical teams towards hosting their app on our low-code app-hosting platform, avoiding shadow IT that had traditionally plagued security teams.",
+     "PR 阶段还有些别的引导：把内部非技术团队推上我们自己的低代码应用托管平台，从而避开影子 IT——那一直是安全团队的老麻烦。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Some of our customers choose to integrate <a data-link='L7'>/security-review</a> with a PreToolUse hook, which makes this step a harder gate.",
+     "有些客户选择把 <a data-link='L7'>/security-review</a> 接在 PreToolUse 钩子上，让这一步变成更硬的闸门。"
+    ],
+    [
+     "That is also effective, but our team has chosen to incorporate our hard code review gate at the test/CI stage of the cycle.",
+     "那同样有效，但我们团队选择把硬性的代码评审闸门放在整个周期的测试/CI 阶段。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In addition to shaping and reviewing code, containing the blast radius is one of our primary concerns at this stage.",
+     "在这个阶段，除了塑造和评审代码，圈住影响半径也是我们的首要关切之一。"
+    ],
+    [
+     "We do this by setting hard boundaries around identity (more on that in the monitor section) and setting our devs up to code on virtual machines.",
+     "我们靠两件事做到：给身份划出硬边界（Monitor 一节还会展开），以及让开发者在虚拟机上写代码。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Moving our coding to remote VMs was a relatively painless shift and gave us increased control and visibility compared to laptops alone.",
+     "把写代码搬到远程虚拟机，是一次相对无痛的迁移；相比只靠笔记本电脑，它给了我们更强的控制力和可见性。"
+    ],
+    [
+     "Agent traffic on these VMs is egress-allowlisted.",
+     "这些 VM 上 agent 的出站流量走白名单。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "These tight egress controls matter especially when the agent is reading untrusted input which can carry a prompt-injection payload.",
+     "这种严格的出站控制尤其重要——当 agent 正在读不可信输入时，可能夹着一段专门骗它照做的指令（提示注入）。"
+    ],
+    [
+     "An injected instruction can't reach arbitrary destinations on the internet: exfiltration paths are limited to a small set of monitored services.",
+     "一条被注入的指令无法连到互联网上任意目的地：数据外泄的通道被限制在少数几个受监控的服务上。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Here again you can see a clear adaptation for an AI-native SDLC.",
+     "这里又看到一个针对 AI 原生 SDLC 的明确调整。"
+    ],
+    [
+     "Remote coding was previously used mainly to contain IP, and today we're seeing more mature AI coding teams adopt these environments as a means to contain agents.",
+     "远程写码过去主要用来保护知识产权；今天我们看到更成熟的 AI 编码团队，把这些环境当成圈住 agent 的手段。"
+    ]
+   ]
+  },
+  {
+   "t": "principle",
+   "s": [
+    [
+     "<b>Enduring Principle</b>: Shifting left in an AI-native engineering organization means closing the loop between vulnerability discovery and updating instructions to customize how Claude generates code. Limit the blast radius (Principle of Least Agency) and what an agent can access with hard boundaries as appropriate.",
+     "<b>耐久原则</b>：在 AI 原生工程组织里，「左移」意味着把「发现漏洞」和「更新指令、改变 Claude 生成代码的方式」这两件事闭成一个环。用硬边界，恰当地限制影响半径（最小自主权原则）<sup class='tn' data-note='N4'>3</sup>，以及 agent 能访问到的东西。"
+    ]
+   ]
+  }
+ ]
+}

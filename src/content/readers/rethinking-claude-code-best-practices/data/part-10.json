@@ -1,0 +1,477 @@
+{
+ "id": "orchestrate",
+ "num": "10",
+ "level": 2,
+ "head_en": "LET ONE SESSION START THE OTHERS",
+ "head_zh": "让一个会话启动其他会话",
+ "gist_zh": "最后一块：由一个主会话（协调器）启动并跟进多个线程，你只跟一个对话，不必为每个会话写提示词。但云端线程不会读仓库的 .claude/settings.json，拒绝规则和钩子带不过去，所以真正兜底的仍是 CI 与审查；把「做完的标准」写进项目指令，并让它先提方案、受控再动手。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Part 4 of 4: Orchestrating</b>",
+     "<b>第 4 部分（共 4 部分）：编排</b>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "There's one more thing you still do yourself, and that's starting all of these sessions.",
+     "还有一件事仍然由你亲自来做，那就是启动所有这些会话。"
+    ],
+    [
+     "This is already a pretty good place to be.",
+     "这已经是一个相当不错的位置了。"
+    ],
+    [
+     "You're still fully in control over what gets started and when you call a task done.",
+     "启动什么、什么时候宣布一个任务做完，仍然完全由你掌控。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Another thing that's changed is that you don't have to start all of those sessions yourself either.",
+     "另一点变化是，你也不必亲自启动所有这些会话了。"
+    ],
+    [
+     "Instead you have one main session that's really just an orchestrator.",
+     "你有一个主会话，它其实就是一个编排器（orchestrator）。"
+    ],
+    [
+     "You tell it what needs to be done, it splits that up, starts another session for each task, and keeps track of what comes back.",
+     "你告诉它需要做什么，它把工作拆开，为每个任务启动另一个会话，并跟进回来的一切。"
+    ],
+    [
+     "So instead of talking to eight sessions, you're talking to one.",
+     "于是你不再是对着八个会话说话，而是只对着一个。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig12"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "You can already see this in things like <a data-link='L4'>Claude Code Projects</a>.",
+     "这一点在 <a data-link='L4'>Claude Code Projects</a> 之类的东西里已经能看到了。"
+    ],
+    [
+     "There that main session is called the <b>coordinator</b>, and it starts a <b>thread</b> for each task.",
+     "在那里，那个主会话叫<b>协调器</b>（coordinator），它为每个任务启动一个<b>线程</b>（thread）。"
+    ],
+    [
+     "By default a thread runs in the cloud on its own machine, reports back when it's ready, and keeps watching its PR.",
+     "默认情况下，一个线程在云端属于它自己的机器上运行，准备好后回报，并持续盯着它的 PR。"
+    ],
+    [
+     "The main session sees those reports, not every step.",
+     "主会话看到的是这些汇报，而不是每一步。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Keep in mind:</b> Projects are in beta and still rolling out.",
+     "<b>请记住：</b>Projects 还在 beta，仍在逐步推出。"
+    ],
+    [
+     "If you don't have them, you can <a data-link='L53'>join the waitlist</a> (on Team and Enterprise, ask an Owner to turn them on), or just run <code>claude --cloud</code> once per task.",
+     "如果你还没有它，可以<a data-link='L53'>加入等候名单</a>（在 Team 和 Enterprise 上，请 Owner 打开它），或者每个任务就跑一次 <code>claude --cloud</code>。"
+    ],
+    [
+     "Your deny rules and hook even work there, you're just still the main session yourself.",
+     "你的拒绝规则和钩子在那里甚至也能用，只是主会话仍然得由你自己来当。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "With a setup like this, you also stop writing a prompt for every session.",
+     "有了这样的设置之后，你也不必为每个会话写一段提示词了。"
+    ],
+    [
+     "You write down once how work gets done here, and after that you only say what needs to happen, and what Claude can't know from the code.",
+     "你把这里的活儿要怎么做写下来一次，之后只需要说清要发生什么，以及 Claude 从代码里看不出来的东西。"
+    ],
+    [
+     "For example:",
+     "比如："
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "label_zh": "提示词：一句交代任务，其余交给协调器",
+   "note_zh": "一次迁移任务的完整提示词",
+   "text": "Move the web app off the v1 API, it shuts down next month. We're done when nothing in there calls v1 anymore and there's a test that shows people stay logged in. Leave the mobile routes alone for now, and remember that for later threads."
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "That's the whole prompt.",
+     "这就是全部提示词了。"
+    ],
+    [
+     "Claude works out how to split it up, starts the threads and keeps track of them.",
+     "Claude 会自己想办法拆开它、启动线程并跟进。"
+    ],
+    [
+     "From there it's one ongoing conversation, so you just send things as they come up.",
+     "从此它就是一个持续进行的对话，有什么事情冒出来你就发过去。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Another benefit is that we don't have to manage context in this setup, since that's done automatically.",
+     "另一个好处是，这种设置里我们不必自己管理上下文，因为那是自动完成的。"
+    ],
+    [
+     "So we no longer have to think about when to compact or clear.",
+     "所以我们不用再琢磨什么时候该压缩、什么时候该清空。"
+    ],
+    [
+     "But the PRs that come out of this still go through that exact same CI, so that part doesn't change.",
+     "但这样产出的 PR 仍然要走完全相同的 CI，所以那部分没有变。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Check what a thread gets from your repo",
+   "zh": "查清线程能从你的仓库拿到什么"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "But not everything we just set up comes along.",
+     "不过我们刚搭好的东西，并不是每一样都会跟过来。"
+    ],
+    [
+     "Cloud threads don't read the <code>.claude/settings.json</code> in your repo, so this is where your CI and your review really have to catch it:<sup class='tn' data-note='N14'>14</sup>",
+     "云端线程不会读你仓库里的 <code>.claude/settings.json</code>，所以这里就真的得靠你的 CI 和审查来兜住了：<sup class='tn' data-note='N14'>14</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    [
+     "",
+     ""
+    ],
+    [
+     "Your machine",
+     "你的机器"
+    ],
+    [
+     "Cloud session, one repo",
+     "云端会话，单仓库"
+    ],
+    [
+     "Project thread in the cloud",
+     "云端的项目线程"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "CLAUDE.md at the root",
+      "根目录的 CLAUDE.md"
+     ],
+     [
+      "Yes",
+      "有"
+     ],
+     [
+      "Yes",
+      "有"
+     ],
+     [
+      "Yes",
+      "有"
+     ]
+    ],
+    [
+     [
+      "Auto mode",
+      "自动模式"
+     ],
+     [
+      "By default",
+      "默认开启"
+     ],
+     [
+      "Usually, but check the dropdown",
+      "通常有，但要看下拉菜单"
+     ],
+     [
+      "By default",
+      "默认开启"
+     ]
+    ],
+    [
+     [
+      "Deny rules and hooks in your repo",
+      "仓库里的拒绝规则和钩子"
+     ],
+     [
+      "Yes",
+      "有"
+     ],
+     [
+      "Yes",
+      "有"
+     ],
+     [
+      "No",
+      "没有"
+     ]
+    ],
+    [
+     [
+      "Skills in your repo",
+      "仓库里的 skills"
+     ],
+     [
+      "Yes",
+      "有"
+     ],
+     [
+      "Yes",
+      "有"
+     ],
+     [
+      "Usually",
+      "通常有"
+     ]
+    ],
+    [
+     [
+      "CI on the PR",
+      "PR 上的 CI"
+     ],
+     [
+      "Yes",
+      "有"
+     ],
+     [
+      "Yes",
+      "有"
+     ],
+     [
+      "Yes",
+      "有"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Every thread does get your project instructions, so that's a good place to write down what you'd check yourself before calling something done.",
+     "每个线程确实都能拿到你的项目指令，所以很适合在那里写下：在你看来，什么才算做完，以及你到时候会怎么检查。"
+    ],
+    [
+     "Just keep in mind that it's still a prompt, so it's not enforced.",
+     "只要记住它仍然只是提示词，并不强制执行。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Learn more:</b> The docs have the full list of <a data-link='L54'>what threads pick up from your repo</a>.",
+     "<b>了解更多：</b>文档里有<a data-link='L54'>线程会从你的仓库拿到什么</a>的完整清单。"
+    ],
+    [
+     "And if you want Claude to run the project differently, you can <a data-link='L55'>just tell it</a>.",
+     "如果你想让 Claude 换一种方式运行这个项目，可以<a data-link='L55'>直接告诉它</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Start a session from a schedule or an event",
+   "zh": "按计划或事件启动会话"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Sometimes you don't even have to send that first message.",
+     "有时你甚至连第一条消息都不用发。"
+    ],
+    [
+     "If the work comes in on a schedule or from an event, like a new PR or an API call from a nightly build that failed, a <a data-link='L56'>scheduled task</a> can start the session.",
+     "如果活儿是按计划或由某个事件送来的——比如一个新的 PR，或者一个失败的夜间构建发来的 API 调用——一个<a data-link='L56'>计划任务</a>（scheduled task）可以启动会话。"
+    ],
+    [
+     "And if the work starts in a Slack thread anyway, that's what <a data-link='L5'>Claude Tag</a> is for.",
+     "而如果活儿本来就是在 Slack 的线程里开始的，那就用 <a data-link='L5'>Claude Tag</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Try it:</b> If you run <code>/schedule</code> in your terminal, Claude walks you through setting one up.",
+     "<b>试试看：</b>如果你在终端里运行 <code>/schedule</code>，Claude 会一步步带你建一个计划任务。"
+    ],
+    [
+     "Scheduled tasks are still in research preview though, and Claude Tag is available on Team and Enterprise.",
+     "不过计划任务还在 research preview，而 Claude Tag 只在 Team 和 Enterprise 上可用。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>What to change</b>",
+     "<b>要改什么</b>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Threads start from your default branch, so make sure <code>scripts/check.sh</code> and your <code>verify</code> skill are merged first.",
+      "线程从你的默认分支开始，所以确保 <code>scripts/check.sh</code> 和你的 <code>verify</code> skill 先合并了。"
+     ],
+     [
+      "Then, if you have Projects, you can create one and add your repo.",
+      "然后，如果你有 Projects，可以建一个，并把你的仓库加进去。"
+     ]
+    ],
+    [
+     [
+      "You can pick your cloud environment in <b>Project settings</b>.",
+      "你可以在 <b>Project settings</b> 里选云端环境。"
+     ],
+     [
+      "Your deny rules don't count here, so you only want to give it the secrets and hosts that every thread can use.",
+      "你的拒绝规则在这里不算数，所以你只该给它每个线程都能用的密钥和主机。"
+     ],
+     [
+      "Auto-fix is also on already, so skip repos where a comment can start a deploy.",
+      "自动修复也已经默认打开了，所以跳过那些一条评论就能触发部署的仓库。"
+     ]
+    ],
+    [
+     [
+      "Then add your project instructions under <b>General</b>:",
+      "然后在 <b>General</b> 下面加上你的项目指令："
+     ]
+    ]
+   ],
+   "ol": true
+  },
+  {
+   "t": "code",
+   "label_zh": "提示词：Project 的项目指令",
+   "note_zh": "做完的标准、禁区、需要先问的事情",
+   "text": "This project is for [what it covers, and in which repo].\n\nYou're done when scripts/check.sh passes and you've followed .claude/skills/verify/SKILL.md. Include the output when you report back.\n\n[These tests and files] are off limits, because they decide what passes. If one looks wrong, or you can't reach something you need, stop and say what's blocking you instead of working around it.\n\nAsk me before [anything that leaves the repo, like a deploy or a message]. Open a PR when you're done."
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Now you can send your first tasks.",
+      "现在你可以发你的第一批任务了。"
+     ],
+     [
+      "Every thread is a full session, so keep that in mind with regards to your <a data-link='L57'>usage</a>.",
+      "每个线程都是一个完整的会话，所以关于<a data-link='L57'>用量</a>要把这一点放在心上。"
+     ],
+     [
+      "You can also have Claude propose some threads before it actually kicks them off, so you're still in control:",
+      "你也可以先让 Claude 提议几个线程，等你确认再真正启动，这样主动权还在你手里："
+     ]
+    ]
+   ],
+   "ol": true
+  },
+  {
+   "t": "code",
+   "label_zh": "提示词：让协调器先提线程方案再动手",
+   "note_zh": "最多同时跑三个，且不能碰同一批文件",
+   "text": "Here's what needs to happen:\n1. [Task and why]. It's done when [check].\n2. [Task and why]. It's done when [check]. It needs the first one, so wait until that's merged.\nPropose the threads and wait for my go-ahead. Run three at a time at most, and not two that touch the same files. If one reports back without the output of the check, send it back."
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Good to know</b>",
+     "<b>顺带一提</b>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "You can set the models separately, so one model for the main session, and another one for the threads.",
+      "你可以分别设置模型：主会话用一个模型，线程用另一个。"
+     ],
+     [
+      "By default threads run on Opus, so they can go through your plan quickly.",
+      "默认情况下线程用 Opus，所以它们能很快把你们的套餐额度消耗掉。"
+     ]
+    ],
+    [
+     [
+      "Cloud threads can use all the connectors on your account, so keep that in mind when you connect something new.",
+      "云端线程可以使用你账号上的所有连接器，所以连接新东西时要把这一点放在心上。"
+     ]
+    ],
+    [
+     [
+      "If a thread asks for permission, it waits until you answer.",
+      "如果某个线程要申请权限，它会等到你回答为止。"
+     ],
+     [
+      "You can always do that in the thread itself.",
+      "你总是可以在那个线程里回答它。"
+     ]
+    ],
+    [
+     [
+      "You can also <a data-link='L58'>run a thread on your own computer</a> if you want your rules and hooks to apply.",
+      "如果你想让自己的规则和钩子生效，也可以<a data-link='L58'>在自己电脑上跑线程</a>。"
+     ]
+    ],
+    [
+     [
+      "There's no setting for the number of threads, so that limit of three is really just a request.<sup class='tn' data-note='N15'>15</sup>",
+      "线程数量没有对应的设置项，所以那个「最多三个」真的只是一个请求。<sup class='tn' data-note='N15'>15</sup>"
+     ]
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "id": "environment",
+ "num": "02",
+ "level": 2,
+ "head_en": "Environment management",
+ "head_zh": "环境管理",
+ "gist_zh": "环境管理三件事：① 功能清单——200+ 条端到端功能，初始标 failing，只许改 passes，用 JSON 而不是 Markdown；② 增量推进——一次只做一个功能，用 git 提交加进度文件留下可恢复的状态；③ 测试——明确要求用浏览器自动化工具做端到端验证，别只靠单元测试或 curl。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "In the updated <a data-link='L4'>Claude 4 prompting guide</a>, we shared some best practices for multi-context window workflows, including a harness structure that uses “a different prompt for the very first context window.”",
+     "在更新后的 <a data-link='L4'>Claude 4 提示指南</a>里，我们分享了一些多上下文窗口工作流的最佳实践，其中包含一种 harness 结构：为「第一个上下文窗口」使用「一段不同的提示词」。"
+    ],
+    [
+     "This “different prompt” requests that the initializer agent set up the environment with all the necessary context that future coding agents will need to work effectively.",
+     "这段「不同的提示词」要求初始化智能体把环境搭好，并准备好后续编码智能体要有效工作所需的全部上下文。"
+    ],
+    [
+     "Here, we provide a deeper dive on some of the key components of such an environment.",
+     "下面，我们深入介绍这种环境里的几个关键组成部分。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Feature list",
+   "zh": "功能清单"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "To address the problem of the agent one-shotting an app or prematurely considering the project complete, we prompted the initializer agent to write a comprehensive file of feature requirements expanding on the user’s initial prompt.",
+     "为了解决智能体一口气把应用一次成型、或者过早认为项目已经完成的问题，我们提示初始化智能体写一份详尽的、展开用户最初提示词的功能需求文件。"
+    ],
+    [
+     "In the <a data-link='L3'>claude.ai</a> clone example, this meant over 200 features, such as “a user can open a new chat, type in a query, press enter, and see an AI response.”",
+     "在 <a data-link='L3'>claude.ai</a> 克隆这个例子里，这意味着 200 多项功能，比如「用户可以打开一个新对话、输入问题、按回车，然后看到 AI 的回复」。"
+    ],
+    [
+     "These features were all initially marked as “failing” so that later coding agents would have a clear outline of what full functionality looked like.",
+     "这些功能最初全部被标为「未通过」（failing），这样后续的编码智能体就能清楚知道完整功能该是什么样子。"
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "label_zh": "示例：feature_list.json 里的一条功能条目",
+   "note_zh": "初始状态 passes: false；编码智能体只改 passes 字段",
+   "text": "{\n    \"category\": \"functional\",\n    \"description\": \"New chat button creates a fresh conversation\",\n    \"steps\": [\n      \"Navigate to main interface\",\n      \"Click the 'New Chat' button\",\n      \"Verify a new conversation is created\",\n      \"Check that chat area shows welcome state\",\n      \"Verify conversation appears in sidebar\"\n    ],\n    \"passes\": false\n  }"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "We prompt coding agents to edit this file only by changing the status of a passes field, and we use strongly-worded instructions like “It is unacceptable to remove or edit tests because this could lead to missing or buggy functionality.”",
+     "我们提示编码智能体只能通过修改 passes 字段的状态来编辑这个文件，而且用了措辞强硬的指令，比如「移除或修改测试是不可接受的，因为这可能导致功能缺失或出 bug」。"
+    ],
+    [
+     "After some experimentation, we landed on using JSON for this, as the model is less likely to inappropriately change or overwrite JSON files compared to Markdown files.<sup class='tn' data-note='N4'>4</sup>",
+     "经过一些试验，我们最终决定用 JSON 来做这件事：与 Markdown 文件相比，模型不太会不适当地改动或覆盖 JSON 文件。<sup class='tn' data-note='N4'>4</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Incremental progress",
+   "zh": "增量推进"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Given this initial environment scaffolding, the next iteration of the coding agent was then asked to work on only one feature at a time.",
+     "有了这套初始环境脚手架，接下来版本的编码智能体被要求一次只做一个功能。"
+    ],
+    [
+     "This incremental approach turned out to be critical to addressing the agent’s tendency to do too much at once.",
+     "事实证明，这种增量推进的做法对于纠正智能体一次做太多的倾向至关重要。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Once working incrementally, it’s still essential that the model leaves the environment in a clean state after making a code change.",
+     "改为增量推进之后，模型在改完代码后把环境留在干净状态，仍然至关重要。"
+    ],
+    [
+     "In our experiments, we found that the best way to elicit this behavior was to ask the model to commit its progress to git with descriptive commit messages and to write summaries of its progress in a progress file.",
+     "在实验中我们发现，要引出这种行为，最好的办法是让模型用描述清楚的提交信息把进度提交到 git，并在一个进度文件里写下进度摘要。"
+    ],
+    [
+     "This allowed the model to use git to revert bad code changes and recover working states of the code base.",
+     "这样一来，模型就能用 git 回退糟糕的代码改动，恢复代码库可工作的状态。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "These approaches also increased efficiency, as they eliminated the need for an agent to have to guess at what had happened and spend its time trying to get the basic app working again.",
+     "这些做法还提高了效率：智能体不必再去猜之前发生了什么，也不必花时间让基础应用重新跑起来。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Testing",
+   "zh": "测试"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "One final major failure mode that we observed was Claude’s tendency to mark a feature as complete without proper testing.",
+     "我们观察到的最后一个主要失败模式，是 Claude 倾向于在没有充分测试的情况下就把功能标为完成。"
+    ],
+    [
+     "Absent explicit prompting, Claude tended to make code changes, and even do testing with unit tests or <code>curl</code> commands against a development server, but <span class='typo' data-typo='0'>would fail recognize</span> that the feature didn’t work end-to-end.<sup class='tn' data-note='N5'>5</sup>",
+     "如果没有明确提示，Claude 往往会改完代码，甚至用单元测试或对着开发服务器跑 <code>curl</code> 命令做测试，却没能意识到这个功能并没有端到端地跑通。<sup class='tn' data-note='N5'>5</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In the case of building a web app, Claude mostly did well at verifying features end-to-end once explicitly prompted to use browser automation tools and do all testing as a human user would.",
+     "在构建 Web 应用这个例子里，只要明确提示它使用浏览器自动化工具、像真实用户那样完成所有测试，Claude 大多能把功能端到端地验证好。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig1"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Providing Claude with these kinds of testing tools dramatically improved performance, as the agent was able to identify and fix bugs that weren’t obvious from the code alone.",
+     "给 Claude 配备这类测试工具，显著提升了表现：智能体能够发现并修复那些单看代码看不出来的 bug。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Some issues remain, like limitations to Claude’s vision and to browser automation tools making it difficult to identify every kind of bug.",
+     "仍有一些问题存在，比如 Claude 的视觉能力、以及浏览器自动化工具本身的局限，使人难以识别出每一种 bug。"
+    ],
+    [
+     "For example, Claude can’t see browser-native alert modals through the Puppeteer MCP, and features relying on these modals tended to be buggier as a result.<sup class='tn' data-note='N6'>6</sup>",
+     "例如，Claude 通过 Puppeteer MCP 看不到浏览器原生的提示弹窗（alert modal），依赖这些弹窗的功能也因此往往更容易出 bug。<sup class='tn' data-note='N6'>6</sup>"
+    ]
+   ]
+  }
+ ]
+}

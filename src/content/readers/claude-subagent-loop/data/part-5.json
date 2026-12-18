@@ -1,0 +1,145 @@
+{
+ "id": "teams",
+ "num": "04",
+ "level": 2,
+ "head_en": "How several teams can contribute to a single agent",
+ "head_zh": "多个团队怎样一起为同一个智能体做贡献",
+ "gist_zh": "分权方式换了：团队不再「拥有一个智能体」，而是「拥有一些技能和工具」；系统提示词和端到端质量由一个小型中央团队守。三种载体各管一类东西——要动手做的走 MCP 工具，要懂「我们这行怎么干活」的走技能，偶尔才查一次的参考资料走知识库。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Domain reasoning can be retrieved from knowledge bases, skills, and MCP tools.",
+     "领域内的判断与知识，可以从知识库、技能和 MCP 工具里取。"
+    ],
+    [
+     "Individual teams can shift their ownership from agents to skills and tools, with one small central team keeping ownership of the system prompt and end-to-end quality.",
+     "各个团队可以把所有权从「智能体」转移到「技能和工具」上；系统提示词和端到端质量，由一个小型中央团队继续拥有。"
+    ],
+    [
+     "This involves vetting new skills, tools, and evals before they ship.",
+     "这也意味着：新的技能、工具和评测，在交付前都要过一遍审核。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "MCP tools",
+   "zh": "MCP 工具"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Tools are the right fit when the agent needs to take an action, read live data from a system, or return a result in a fixed shape.",
+     "当智能体需要「做一件事」、需要从某个系统里读实时数据、或者需要拿到固定格式的结果时，工具就是对的形态。"
+    ],
+    [
+     "You can also use tools as a way to keep calling subagents while you migrate.",
+     "迁移期间，你也可以把工具当作「继续调用子智能体」的手段。"
+    ],
+    [
+     "We recommend tools grouped by user intent (not one tool per API) because once you exceed 30-50 tool definitions in the system prompt, tool choice tends to degrade.",
+     "我们建议按用户意图给工具分组，而不是一个 API 配一个工具——因为系统提示词里的工具定义一旦超过 30-50 个，模型选工具的表现就开始下降。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Use <a data-link='L10'>tool search</a> with deferred loading, limit hard preconditions, and move any needed ones into the tools.",
+     "用<a data-link='L10'>工具检索</a>配合延迟加载，尽量少设硬性前置条件；确实需要的，就把它挪进工具内部。"
+    ],
+    [
+     "For example, if Y needs X's output, Y's tool checks for it and returns an instruction the model can act on.",
+     "举个例子：如果 Y 需要 X 的输出，就让 Y 的工具自己去检查，然后返回一条模型能照着做的指示。"
+    ],
+    [
+     "Per-user permissions work the same way.",
+     "按用户区分的权限也是同样的思路。"
+    ],
+    [
+     "Each tool checks what the calling user may see or do and returns a plain refusal the model can read, so one loop can serve users with different access without a separate agent per permission level.",
+     "每个工具自己检查调用者能看什么、能做什么；拒绝时返回一句模型读得懂的、平实的拒绝语。这样一个循环就能服务权限不同的用户，不必为每个权限等级单独配一个智能体。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Skills",
+   "zh": "技能"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Skills are the right fit when the agent needs to know how a team does work, like the steps, rules, and judgment calls a specialist subagent's prompt used to hold.",
+     "当智能体需要知道「某个团队是怎么干活的」——也就是原本塞在专家子智能体提示词里的那些步骤、规则和判断取舍——技能就是对的形态。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Our approach to growing skill libraries is to give the maintenance work back to the people writing the skills.",
+     "我们扩充技能库的思路，是把维护工作交回给写技能的人。"
+    ],
+    [
+     "Claude can do the heavy lifting with skills that can build, test, and prune other skills.",
+     "Claude 可以挑大梁：它可以用一些技能去构建、测试、修剪别的技能。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "To prevent skill sprawl, you can have DRIs per team own their skills and make sure they are well crafted, distinct, and shipped with appropriate evals.",
+     "为了防止技能泛滥，可以让每个团队各有一名直接责任人（DRI）拥有自己的技能，并确保这些技能做得精、彼此不重复、交付时附带相称的评测。"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "<b>/skill-creator</b> allows you to author new skills that start well-formed, and audit existing ones to trim, deduplicate, and restructure them.",
+      "<b>/skill-creator</b>：让你新写的技能从一开始就结构规整；也能把现有技能审一遍，做精简、去重和重构。"
+     ]
+    ],
+    [
+     [
+      "<b>/skill-doctor</b> allows you to see what each skill in your library costs and how often it's actually used, and delete dead weight.",
+      "<b>/skill-doctor</b>：让你看到技能库里的每个技能花了多少成本、实际被用的频率有多高，然后把没用的死重删掉。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Knowledge bases",
+   "zh": "知识库"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Knowledge bases are the right fit for reference material the agent only needs some of the time.",
+     "对于那些智能体只是有时候才需要（不是每一轮都要）的参考资料，知识库就是对的地方。"
+    ],
+    [
+     "Facts and reference material (policies, metric definitions, product specs) can sit behind a search or lookup tool the model calls, or ship as reference files inside a skill.",
+     "事实和参考资料（政策、指标口径、产品规格）可以放在检索或查询工具后面，让模型自己去调；也可以作为参考文件，打包在一个技能里。"
+    ],
+    [
+     "Avoid having <a data-link='L11'>code retrieve and paste this context into prompts</a>.",
+     "不要用<a data-link='L11'>代码把这类上下文捞出来、再贴进提示词里</a>。"
+    ]
+   ]
+  }
+ ]
+}

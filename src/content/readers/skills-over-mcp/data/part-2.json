@@ -1,0 +1,127 @@
+{
+  "id": "tasks",
+  "num": "02",
+  "level": 2,
+  "head_en": "MCP servers can now take on long-running, interactive work with Claude",
+  "head_zh": "MCP 服务器现在能在 Claude 里承担长时、可交互的工作",
+  "gist_zh": "以前工具调用必须当场跑完，Claude 才能往下走。现在有两条路：Tasks 把长活变成可轮询的后台任务；Elicitation 让服务器中途停下来问用户。第三条 File Uploads（文件直达服务器、不经过上下文窗口）即将推出。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Agents in production are taking on longer, more consequential jobs.",
+          "生产环境里的智能体，正在承担更长、后果也更重的活儿。"
+        ],
+        [
+          "Servers can now support that work by running it in the background, checking in with users, and receiving files from Claude.",
+          "服务器现在可以从三个方面支撑这类工作：把活儿放到后台执行、与用户沟通并征询意见、以及从 Claude 那里接收文件。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Hand off long-running work with</b> <a data-link='L7'>Tasks</a>.",
+          "<b>把长时工作交出去，用</b> <a data-link='L7'>任务（Tasks）</a><sup class='tn' data-note='N5'>5</sup>。"
+        ],
+        [
+          "Tool calls used to have to finish before Claude could move on.",
+          "以前工具调用必须跑完，Claude 才能继续往下做。"
+        ],
+        [
+          "With Tasks, servers can run operations that take time, or even full agent loops, while Claude keeps working and picks up the result when it's ready.",
+          "有了任务，服务器可以跑那些耗时的操作，甚至跑完整的智能体循环；与此同时 Claude 继续干自己的活，等结果好了再来取。"
+        ],
+        [
+          "Using Tasks, <a data-link='L8'>ZoomInfo</a> runs deeper accounts and contact research that previously took several prompts.",
+          "<a data-link='L8'>ZoomInfo</a> 用任务来做更深入的目标客户公司（accounts）与联系人调研——这种活儿以前要好几轮提示词才做得下来。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig2"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Ask for input mid-call with</b> <a data-link='L9'>Elicitation</a>.",
+          "<b>调用到一半需要输入，就用</b> <a data-link='L9'>征求确认（Elicitation）</a>。"
+        ],
+        [
+          "Some actions need a user's sign-off, like spending money or deleting data.",
+          "有些操作需要用户签字点头，比如花钱，或者删数据。"
+        ],
+        [
+          "With Elicitation, a server can pause to ask the user for input through a form or link, then continue where it left off.",
+          "有了征求确认，服务器可以中途停下来，通过表单或链接向用户要输入，然后从停下之处接着继续<sup class='tn' data-note='N6'>6</sup>。"
+        ],
+        [
+          "Using Elicitation:",
+          "用上征求确认的几家是这样："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<a data-link='L10'>Supabase</a> confirms costs before creating a paid project and before running destructive SQL.",
+            "<a data-link='L10'>Supabase</a> 在创建付费项目之前、在运行破坏性 SQL 之前，都会先确认费用。"
+          ]
+        ],
+        [
+          [
+            "<a data-link='L11'>Railway</a> asks before making potentially destructive changes, like removing a service.",
+            "<a data-link='L11'>Railway</a> 在做可能造成破坏的改动（比如删掉一个服务）之前，会先问一句。"
+          ]
+        ],
+        [
+          [
+            "<a data-link='L12'>GitHub</a> has users enter a repository's name before an agent deletes it.",
+            "<a data-link='L12'>GitHub</a> 会在智能体删除某个仓库之前，让用户先把仓库名输一遍。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Tasks and Elicitation are now generally available in Claude and Claude Code for Pro, Max, and Ultra plans, and rolling out to Team and Enterprise organizations.",
+          "任务和征求确认现在在 Claude 与 Claude Code 里对 Pro、Max、Ultra 套餐正式可用，并正在向 Team 与 Enterprise（企业版）组织逐步开放。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Send and receive files with</b> <a data-link='L13'>File Uploads</a>.",
+          "<b>收发文件，用</b> <a data-link='L13'>文件上传（File Uploads）</a>。"
+        ],
+        [
+          "Claude will be able to pass files to MCP servers, not just text.",
+          "Claude 将能把文件传给 MCP 服务器，而不只是文本。"
+        ],
+        [
+          "The File Uploads extension sends PDFs, spreadsheets, and images to a server without passing them through the context window.",
+          "文件上传（File Uploads）这个扩展会把 PDF、电子表格和图片发给服务器，而不必让它们经过上下文窗口<sup class='tn' data-note='N7'>7</sup>。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "File Uploads is rolling out soon in Claude and Claude Code to Pro, Max, Ultra, and eligible Team and Enterprise plans.",
+          "文件上传即将在 Claude 和 Claude Code 里向 Pro、Max、Ultra 以及符合条件的 Team 与 Enterprise（企业版）套餐推出。"
+        ]
+      ]
+    }
+  ]
+}

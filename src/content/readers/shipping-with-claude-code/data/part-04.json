@@ -1,0 +1,310 @@
+{
+  "id": "repo",
+  "num": "03",
+  "level": 2,
+  "head_en": "IN YOUR REPO",
+  "head_zh": "在你的仓库里",
+  "gist_zh": "同一句评论出现两次、同一个启动步骤反复解释、同一个检查老是飘——这些「重复」才是该写下来的东西。这一段给出一张「什么放哪儿、谁读」的表，再给三个文件的具体写法。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "As you get a few PRs under your belt, you'll start to notice patterns.",
+          "手上过几个 PR 之后，你就会开始看出一些套路。"
+        ],
+        [
+          "For instance:",
+          "比如："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "The same comment from the same reviewer",
+            "同一个评审者，每次都提同一条评论"
+          ]
+        ],
+        [
+          [
+            "A setup instruction that Claude has to figure out",
+            "一条 Claude 每次都得自己摸索的启动说明"
+          ]
+        ],
+        [
+          [
+            "A flaky check",
+            "一个老是偶发失败的检查"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "You can start to write these down for your team, in one of a few files, depending on which tool needs to read it:",
+          "你可以开始把这些写下来留给团队，放在几个文件里的某一个——取决于哪个工具需要读到它："
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        [
+          "What keeps repeating",
+          "反复出现的是什么"
+        ],
+        [
+          "Put it in",
+          "放在哪里"
+        ],
+        [
+          "Read by",
+          "谁来读"
+        ]
+      ],
+      "rows": [
+        [
+          [
+            "A convention that code should follow",
+            "代码应该遵守的约定"
+          ],
+          [
+            "`CLAUDE.md`",
+            "`CLAUDE.md`"
+          ],
+          [
+            "Claude Code, local `/code-review`, Code Review and PR Steward",
+            "Claude Code、本地 `/code-review`、Code Review 和 PR Steward"
+          ]
+        ],
+        [
+          [
+            "A rule about how PRs get reviewed",
+            "PR 该怎么被审的规则"
+          ],
+          [
+            "`REVIEW.md`",
+            "`REVIEW.md`"
+          ],
+          [
+            "Code Review and PR Steward, not local `/code-review`",
+            "Code Review 和 PR Steward，不含本地 `/code-review`"
+          ]
+        ],
+        [
+          [
+            "How to start and exercise the app",
+            "怎么把应用起起来、走一遍"
+          ],
+          [
+            "`.claude/skills/verify/SKILL.md`",
+            "`.claude/skills/verify/SKILL.md`"
+          ],
+          [
+            "Claude Code when it verifies a change",
+            "Claude Code 在验证一个改动时"
+          ]
+        ],
+        [
+          [
+            "How PRs here should be looked after",
+            "这个仓库的 PR 该怎么照看"
+          ],
+          [
+            "`.claude/skills/steward/SKILL.md`",
+            "`.claude/skills/steward/SKILL.md`"
+          ],
+          [
+            "`/ship`, `/steward` and PR Steward",
+            "`/ship`、`/steward` 和 PR Steward"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Repeat comments become review rules",
+      "zh": "重复的评论，变成审查规则"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Let's say you get asked by a peer twice to make sure a new query contains a tenant check.",
+          "假设一个同事两次要求你确认：新写的查询里带了租户（tenant）校验。"
+        ],
+        [
+          "If you use local review, you can write this down in <code>CLAUDE.md</code>, since <code>/ship</code> uses <code>/code-review</code> to review.",
+          "如果你用的是本地审查，可以把这条写进 <code>CLAUDE.md</code>，因为 <code>/ship</code> 就是用 <code>/code-review</code> 来审的。"
+        ],
+        [
+          "If you have Code Review on your repository, you can write review-only rules in the root <code>REVIEW.md</code>:",
+          "如果仓库里开了 Code Review，那你可以在根目录的 <code>REVIEW.md</code> 里写只给审查用的规则："
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "REVIEW.md 的示例",
+      "note_zh": "定义什么算重要、必须检查什么、哪些噪音要压掉",
+      "text": "# Review instructions\n\n## What Important means here\nWrong results, leaked data or anything that blocks a rollback.\nStyle and naming are Nit at most.\n\n## Always check\n- Database queries are scoped to the caller's tenant.\n- New API routes have an integration test.\n\n## Keep it quiet\n- Report at most five Nits.\n- Skip generated files and lockfiles.\n- Behavior claims need a file and line."
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Code Review won't read the <code>REVIEW.md</code> file from the PR being reviewed.",
+          "Code Review 不会读「正在被审的那个 PR」里的 <code>REVIEW.md</code>。"
+        ],
+        [
+          "It will also only respect some instructions, like excluding paths and limiting nits, when the default branch is protected.",
+          "而且只有在默认分支受保护时，它才会认其中一部分指令，比如排除某些路径、限制 nit 数量。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Not every comment should be elevated.",
+          "不是每条评论都值得升级成规则。"
+        ],
+        [
+          "On our team, we have a principle that a pattern has to be repeated on at least 2 PRs to be considered for a rule.",
+          "我们团队的原则是：一个模式至少在 2 个 PR 上重复出现，才会被考虑写成规则。<sup class='tn' data-note='N4'>4</sup>"
+        ],
+        [
+          "A person then approves the PR that adds the rule.",
+          "然后由一个人来批准那条新增规则的 PR。"
+        ],
+        [
+          "That's a good bar to adopt.",
+          "这个门槛值得照着用。"
+        ],
+        [
+          "You should also be deleting rules as needed.",
+          "该删的规则也要删。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Repeat setup becomes verify skills",
+      "zh": "重复的启动步骤，变成 verify skill"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "If you find yourself constantly telling Claude how to boot up the app and navigate to specific pages, you should just write it down.",
+          "如果你发现自己总在告诉 Claude 怎么把应用起起来、怎么走到某几个页面，那就干脆写下来。"
+        ],
+        [
+          "Create <code>.claude/skills/verify/SKILL.md</code>.",
+          "建一个 <code>.claude/skills/verify/SKILL.md</code>。"
+        ],
+        [
+          "This can be in the root or in the directory of the code.",
+          "放在根目录或代码所在目录都行。"
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "verify skill 的示例",
+      "note_zh": "五步：起服务、等健康检查、登录、走改动、报证据",
+      "text": "---\nname: verify\ndescription: Run the web app and exercise a change end to end. Use before committing.\n---\n\n1. Start the stack with npm run dev:stack.\n2. Wait for /healthz on port 3000 to return 200.\n3. Sign in with the seeded test account.\n4. Exercise the changed flow in the browser and take a screenshot.\n5. Report the steps you ran and what you saw. Don't report success without them."
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Be sure to customize the commands.",
+          "记得把里面的命令换成你自己的。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Have Claude run it a few times, and fix any flaky behaviors.",
+          "让 Claude 跑上几次，把不稳的行为修掉。"
+        ],
+        [
+          "People ignore verification they don't trust.",
+          "人不会理会自己不信任的验证。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Repeat PR maintenance becomes steward rules",
+      "zh": "重复的 PR 维护动作，变成 steward 规则"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "This one can be easy to miss.",
+          "这一条很容易被忽略。"
+        ],
+        [
+          "The local watch reads the <code>.claude/skills/steward/SKILL.md</code> file from your working directory.",
+          "本地值守读的是你工作目录里的 <code>.claude/skills/steward/SKILL.md</code>。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "PR Steward, which runs in Anthropic's cloud, reads it from the default branch.",
+          "跑在 Anthropic 云上的 PR Steward，读的是默认分支上的那一份。"
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "steward skill 的示例",
+      "note_zh": "两行设置让它不出现在斜杠菜单、也不被自动挑中",
+      "text": "---\nname: steward\ndescription: House rules for looking after PRs in this repository\nuser-invocable: false\ndisable-model-invocation: true\n---\n\n- Regenerate the lockfile with npm install; don't edit it by hand.\n- `e2e-nightly` is flaky. Re-run it once before looking for a cause.\n- Run npm test and npm run lint before pushing a fix.\n- Leave comments about API design to the author."
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In the example above, the two settings keep it out of the / menu and out of the skills Claude picks on its own.",
+          "上面这个例子里，那两行设置让它不出现在 <code>/</code> 菜单里，也不会被 Claude 自己挑中去用。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The steward file can't change the watch's restrictions.",
+          "steward 这个文件改不了值守的限制。"
+        ],
+        [
+          "However, anyone who can merge to the repository can edit the file, so review changes to it as carefully as you would review any changes to CI.",
+          "但任何能往仓库合并代码的人都能改这个文件，所以要像审 CI 改动那样审它的改动。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "If your team turns on PR Steward later, those guidelines will apply in Anthropic's cloud once they're on the default branch.",
+          "如果团队之后开了 PR Steward，这些约定只要进了默认分支，就会在 Anthropic 的云上生效。"
+        ]
+      ]
+    }
+  ]
+}

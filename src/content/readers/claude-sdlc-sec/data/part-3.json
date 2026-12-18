@@ -1,0 +1,96 @@
+{
+ "id": "plan",
+ "num": "02",
+ "level": 2,
+ "head_en": "Plan",
+ "head_zh": "规划（Plan）",
+ "gist_zh": "Plan 阶段的安全自动化最早只干一件事：把设计文档喂给 Claude，对照 MITRE ATT&CK 找问题。接上内部知识索引之后效果质变——省掉 AppSec 团队大部分时间，低风险项目甚至放给团队自己批。原则很朴素：把安全 agent 接到上下文本来就在的地方，而不是逼人写更细的文档。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "One of our first security automations ever was a simple Claude Opus powered PSR (project security review) web application.",
+     "我们最早的安全自动化之一，是一个由 Claude Opus 驱动的 PSR（项目安全评审）网页应用，很简单。"
+    ],
+    [
+     "It ingested a project design document and analyzed it against the <a data-link='L6'>MITRE ATT&CK framework</a> to identify potential vulnerabilities and suggested mitigations.",
+     "它读入项目设计文档，对照 <a data-link='L6'>MITRE ATT&CK 框架</a>做分析，找出潜在漏洞并给出缓解建议。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "We've significantly enhanced the system by connecting it to an internal knowledge index that provides much deeper context across our organization-wide policies, past decisions, and related systems.",
+     "我们后来大幅增强了这个系统：把它接到一个内部知识索引上，从而拿到深得多的上下文——全组织的政策、过去的决策、以及相关系统。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig2"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This gives us a better understanding of potential risk, and it also captures information missing from the PSR.",
+     "这让我们对潜在风险理解得更好，也补上了 PSR 本身抓不到的信息。"
+    ],
+    [
+     "This one implementation saved the majority of the AppSec team's time.",
+     "仅这一项实现，就省下了应用安全（AppSec）团队大部分时间。"
+    ],
+    [
+     "Once we gained confidence that Claude was accurate in assessing risk, we allowed teams to approve their own project, if Claude deemed the launch low enough risk.",
+     "在我们确信 Claude 的风险判断足够准之后，就允许各团队自行批准自己的项目——前提是 Claude 认为这次发布的风险足够低。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Here we can see one of the first key adaptations to an AI-native SDLC.",
+     "这里能看到针对 AI 原生 SDLC 最早的一批关键调整之一。"
+    ],
+    [
+     "A PSR was originally designed to catch security issues before the lengthy and expensive coding process.",
+     "PSR 原本的设计意图，是在漫长而昂贵的编码过程之前拦住安全问题。"
+    ],
+    [
+     "Catching an issue at this stage saved months of re-development.",
+     "在这个阶段拦下一个问题，能省掉几个月的返工。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Today, multiple prototypes of major features can be created in hours, making detailed architectural review a less critical gate.",
+     "但今天，几个主要功能的原型几个小时就能做出来，详细的架构评审因此不再是那个最关键的闸门。"
+    ],
+    [
+     "Connecting our PSR application to our knowledge index captures context that could otherwise be missed without creating an unnecessary speed bump.",
+     "把 PSR 应用接到知识索引上，能捕获本来会漏掉的上下文，同时又不会人为制造一个不必要的减速带。"
+    ],
+    [
+     "Creating a Claude Code skill allowed Claude to further fan out and capture additional context wherever it lived.",
+     "做一个 Claude Code 技能，则让 Claude 可以进一步铺开，把散落在各处的额外上下文也抓回来。"
+    ]
+   ]
+  },
+  {
+   "t": "principle",
+   "s": [
+    [
+     "<b>Enduring Principle</b>: Connect security agents to organizational context. As the planning cycle compresses, it is much more effective to bring these agents to where the context already lives – chat threads, prior reviews, the codebase – rather than forcing detailed documentation at stages that may no longer require them. Either way, agents need context outside of the code itself.",
+     "<b>耐久原则</b>：把安全 agent 接到组织上下文上。当规划周期被压缩，把 agent 送到上下文本来就在的地方——聊天记录、过往评审、代码库——远比强迫大家在可能已经不需要文档的阶段写详细文档有效。无论走哪条路，agent 都需要代码之外的上下文。"
+    ]
+   ]
+  }
+ ]
+}

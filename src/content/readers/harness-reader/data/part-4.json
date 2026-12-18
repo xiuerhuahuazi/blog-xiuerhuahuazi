@@ -1,0 +1,332 @@
+{
+  "id": "scaling-b",
+  "num": "",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "blocks": [
+    { "t": "h3", "en": "Iterating on the harness", "zh": "迭代改进这套 harness" },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The first set of harness results was encouraging, but it was also bulky, slow, and expensive.",
+          "第一套 harness 的结果令人鼓舞，但它也臃肿、慢、贵。"
+        ],
+        [
+          "The logical next step was to find ways to simplify the harness without degrading its performance.",
+          "顺理成章的下一步，是找到简化这套 harness、又不让性能下降的办法。"
+        ],
+        [
+          "This was partly common sense and partly a function of a more general principle: every component in a harness encodes an assumption about what the model can't do on its own, and those assumptions are worth stress testing, both because they may be incorrect, and because they can quickly go stale as models improve.",
+          "这一部分靠常识，一部分来自一条更普遍的原则：harness 里的每个组件，都在编码一个「模型自己做不到什么」的假设；这些假设值得反复做压力测试——既因为它们可能本来就是错的，也因为模型一进步，它们很快就会过时。"
+        ],
+        [
+          "Our blog post <a data-link='L7'>Building Effective Agents</a> frames the underlying idea as \"find the simplest solution possible, and only increase complexity when needed,\" and it's a pattern that shows up consistently for anyone maintaining an agent harness.",
+          "我们的博客文章<a data-link='L7'>《Building Effective Agents》</a>把背后的思路概括为「找到尽可能简单的方案，只在需要时才增加复杂度」——任何维护智能体 harness 的人都会反复遇到这个模式。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In my first attempt to simplify, I cut the harness back radically and tried a few creative new ideas, but I wasn't able to replicate the performance of the original.",
+          "我第一次尝试简化时，把 harness 大刀阔斧地砍了一通，还试了几个有创意的新点子，但没能复现原来的表现。"
+        ],
+        [
+          "It also became difficult to tell which pieces of the harness design were actually load-bearing, and in what ways.",
+          "同时也变得很难判断：这套 harness 设计里到底哪些部分是真正承重（load-bearing）的，又以什么方式承重。"
+        ],
+        [
+          "Based on that experience, I moved to a more methodical approach, removing one component at a time and reviewing what impact it had on the final result.",
+          "基于这次经验，我改用更有条理的做法：一次只移除一个组件，再看它对最终结果有什么影响。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "As I was going through these iteration cycles, we also released Opus 4.6, which provided further motivation to reduce harness complexity.",
+          "就在我走这些迭代循环的时候，我们又发布了 Opus 4.6，这进一步给了我们削减 harness 复杂度的动力。"
+        ],
+        [
+          "There was good reason to expect 4.6 would need less scaffolding than 4.5 did.",
+          "有充分理由预期：4.6 需要的脚手架（scaffolding）会比 4.5 少。"
+        ],
+        [
+          "From our <a data-link='L8'>launch blog:</a> \"[Opus 4.6] plans more carefully, sustains agentic tasks for longer, can operate more reliably in larger codebases, and has better code review and debugging skills to catch its own mistakes.\"",
+          "我们<a data-link='L8'>发布博客</a>里写道：「[Opus 4.6] 规划更仔细，能把 agentic 任务维持得更久，在更大的代码库里运行得更可靠，也有更好的代码评审和调试能力来抓自己的错误。」"
+        ],
+        [
+          "It also improved substantially on long-context retrieval.",
+          "它在长上下文检索上也有大幅提升。"
+        ],
+        [
+          "These were all capabilities the harness had been built to supplement.",
+          "这些全都是这套 harness 当初被造出来要补足的能力。"
+        ]
+      ]
+    },
+    { "t": "h3", "en": "Removing the sprint construct", "zh": "移除冲刺结构" },
+    {
+      "t": "p",
+      "s": [
+        [
+          "I started by removing the sprint construct entirely.",
+          "我先从彻底移除冲刺结构开始。"
+        ],
+        [
+          "The sprint structure had helped to decompose work into chunks for the model to work coherently.",
+          "冲刺结构原本有助于把工作拆成块，让模型能连贯地做完。"
+        ],
+        [
+          "Given the improvements in Opus 4.6, there was good reason to believe that the model could natively handle the job without this sort of decomposition.",
+          "考虑到 Opus 4.6 的进步，有充分理由相信：不用这种拆解，模型也能原生地把活干好。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "I kept both the planner and evaluator, as each continued to add obvious value.",
+          "我保留了规划器和评估器，因为它们各自都继续带来明显的价值。"
+        ],
+        [
+          "Without the planner, the generator under-scoped: given the raw prompt, it would start building without first speccing its work, and end up creating a less feature-rich application than the planner did.",
+          "没有规划器时，生成器会把范围做小：拿到原始提示词就直接开始构建，没有先给工作做规格，最终做出来的应用不如有规划器时那么功能丰富。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "With the sprint construct removed, I moved the evaluator to a single pass at the end of the run rather than grading per sprint.",
+          "移除冲刺结构后，我把评估器改成在整轮运行结束时做一次评估，而不是每个冲刺都评分。"
+        ],
+        [
+          "Since the model was much more capable, it changed how load-bearing the evaluator was for certain runs, with its usefulness depending on where the task sat relative to what the model could do reliably on its own.",
+          "因为模型能力强了很多，评估器在某些运行里到底有多大作用也变了：这取决于任务相对「模型能独立可靠完成的范围」落在哪一侧。"
+        ],
+        [
+          "On 4.5, that boundary was close: our builds were at the edge of what the generator could do well solo, and the evaluator caught meaningful issues across the build.",
+          "在 4.5 上，这条能力边界离任务很近：我们的构建正好卡在生成器单干能力的边缘，评估器在整个构建过程中都抓到了有意义的问题。"
+        ],
+        [
+          "On 4.6, the model's raw capability increased, so the boundary moved outward.",
+          "到 4.6，模型的原始能力提升了，边界就向外移了。"
+        ],
+        [
+          "Tasks that used to need the evaluator's check to be implemented coherently were now often within what the generator handled well on its own, and for tasks within that boundary, the evaluator became unnecessary overhead.",
+          "过去需要评估器把关才能实现得连贯的任务，现在往往落在生成器自己就能处理好的范围内；边界之内的任务，评估器就成了不必要的开销。"
+        ],
+        [
+          "But for the parts of the build that were still at the edge of the generator’s capabilities, the evaluator continued to give real lift.",
+          "但对构建里那些仍处在生成器能力边缘的部分，评估器依然带来了实在的提升。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The practical implication is that the evaluator is not a fixed yes-or-no decision.",
+          "实际含义是：评估器不是一个固定的「要不要」决策。"
+        ],
+        [
+          "It is worth the cost when the task sits beyond what the current model does reliably solo.",
+          "当任务超出当前模型单干能稳定做到的范围时，它才值得这份成本。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Alongside the structural simplification, I also added prompting to improve how the harness built AI features into each app, specifically getting the generator to build a proper agent that could drive the app's own functionality through tools.",
+          "除了结构简化，我还加了提示词，改进 harness 把 AI 功能做进每个应用的方式——具体说，就是让生成器构建一个像样的智能体，能通过工具驱动应用自身的功能。"
+        ],
+        [
+          "That took real iteration, since the relevant knowledge is recent enough that Claude's training data covers it thinly.",
+          "这花了不少迭代，因为相关知识足够新，Claude 的训练数据覆盖得很薄。"
+        ],
+        [
+          "But with enough tuning, the generator was building agents correctly.",
+          "但经过足够多的调优，生成器能正确地把智能体建出来了。"
+        ]
+      ]
+    },
+    { "t": "h3", "en": "Results from the updated harness", "zh": "更新版 harness 的结果" },
+    {
+      "t": "p",
+      "s": [
+        [
+          "To put the updated harness to the test, I used the following prompt to generate a Digital Audio Workstation (DAW), a music production program for composing, recording, and mixing songs:",
+          "为了测试更新后的 harness，我用下面这段提示词生成一个数字音频工作站（DAW）——一种用来作曲、录音、混音的音乐制作程序："
+        ]
+      ]
+    },
+    {
+      "t": "callout",
+      "s": [
+        [
+          "Build a fully featured DAW in the browser using the Web Audio API.",
+          "用 Web Audio API 在浏览器里构建一个功能完整的 DAW。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The run was still lengthy and expensive, at about 4 hours and $124 in token costs.",
+          "这次运行依然长且贵：大约 4 小时，token 成本 124 美元。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Most of the time went to the builder, which ran coherently for over two hours without the sprint decomposition that Opus 4.5 had needed.",
+          "大部分时间花在构建阶段（也就是生成器）上：它连续跑了两个多小时，没有采用 Opus 4.5 当年必需的那种冲刺拆解。"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [["Agent & Phase", "智能体与阶段"], ["Duration", "时长"], ["Cost", "成本"]],
+      "rows": [
+        [["Planner", "规划器"], ["4.7 min", "4.7 分钟"], ["$0.46", "0.46 美元"]],
+        [["Build (Round 1)", "构建（第 1 轮）"], ["2 hr 7 min", "2 小时 7 分"], ["$71.08", "71.08 美元"]],
+        [["QA (Round 1)", "质检（第 1 轮）"], ["8.8 min", "8.8 分钟"], ["$3.24", "3.24 美元"]],
+        [["Build (Round 2)", "构建（第 2 轮）"], ["1 hr 2 min", "1 小时 2 分"], ["$36.89", "36.89 美元"]],
+        [["QA (Round 2)", "质检（第 2 轮）"], ["6.8 min", "6.8 分钟"], ["$3.09", "3.09 美元"]],
+        [["Build (Round 3)", "构建（第 3 轮）"], ["10.9 min", "10.9 分钟"], ["$5.88", "5.88 美元"]],
+        [["QA (Round 3)", "质检（第 3 轮）"], ["9.6 min", "9.6 分钟"], ["$4.06", "4.06 美元"]],
+        [["**Total V2 Harness**", "**V2 harness 总计**"], ["**3 hr 50 min**", "**3 小时 50 分**"], ["**$124.70**", "**124.70 美元**"]]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "As with the previous harness, the planner expanded the one-line prompt into a full spec.",
+          "和完整版（v1）一样，规划器把一行提示词扩成了完整的产品规格。"
+        ],
+        [
+          "From the logs, I could see the generator model did a good job planning the app and the agent design, wiring the agent up, and testing it before handing off to QA.",
+          "从日志里我能看到，生成器模型把应用规划、智能体设计、给智能体接上工具和接口、以及测试都做得不错，然后才交给质检。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "That being said, the QA agent still caught real gaps.",
+          "话虽如此，作为质检的智能体还是抓到了真实的缺口。"
+        ],
+        [
+          "In its first-round feedback, it noted:",
+          "它在第一轮反馈里写道："
+        ]
+      ]
+    },
+    {
+      "t": "callout",
+      "s": [
+        [
+          "This is a strong app with excellent design fidelity, solid AI agent, and good backend.",
+          "这是一个很强的应用：设计还原度极佳，AI 智能体扎实，后端也不错。"
+        ],
+        [
+          "The main failure point is Feature Completeness — while the app looks impressive and the AI integration works well, several core DAW features are display-only without interactive depth: clips can't be dragged/moved on the timeline, there are no instrument UI panels (synth knobs, drum pads), and no visual effect editors (EQ curves, compressor meters).",
+          "主要失败点在功能完整性——应用看起来厉害、AI 集成也工作良好，但好几个核心 DAW 功能只是「显示」，没有交互深度：片段不能在时间线上拖动，没有乐器 UI 面板（合成器旋钮、鼓垫），也没有可视化的效果器编辑器（EQ 曲线、压缩器表）。"
+        ],
+        [
+          "These aren't edge cases — they're the core interactions that make a DAW usable, and the spec explicitly calls for them.",
+          "这些不是边界情况——它们是让 DAW 可用的核心交互，而规格里明确要求了这些。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In its second round feedback, it again caught several functionality gaps:",
+          "第二轮反馈里，它又抓到了几个功能缺口："
+        ]
+      ]
+    },
+    {
+      "t": "callout",
+      "s": [
+        [
+          "Remaining gaps: <br/>- Audio recording is still stub-only (button toggles but no mic capture) <br/>- Clip resize by edge drag and clip split not implemented <br/>- Effect visualizations are numeric sliders, not graphical (no EQ curve)",
+          "剩余缺口：<br/>- 音频录制仍然只是空壳（按钮能切换，但没有麦克风采集）<br/>- 拖动片段边缘缩放、切分片段都还没实现<br/>- 效果可视化只是数字滑杆，不是图形化的（没有 EQ 曲线）"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The generator was still liable to miss details or stub features when left to its own devices, and the QA still added value in catching those last mile issues for the generator to fix.",
+          "放任生成器自己干，它仍然可能漏细节或把功能做成空壳；而质检在抓这些「最后一公里」问题、交给生成器去修上，仍然是有价值的。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Based on the prompt, I was expecting a program where I could create melodies, harmonies, and drum patterns, arrange them into a song, and get help from an integrated agent along the way.",
+          "基于那段提示词，我期待的是一个能创作旋律、和声、鼓点模式，把它们编排成一首歌，并且全程有一个内置智能体帮忙的程序。"
+        ],
+        [
+          "The video below shows the result.",
+          "下面的视频展示了结果。"
+        ]
+      ]
+    },
+    { "t": "fig", "fig": "vid2" },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The app is far from a professional music production program, and the agent's song composition skills could clearly use a lot of work.",
+          "这个应用离专业音乐制作软件还差得远，智能体的作曲能力也明显还有很多要练。"
+        ],
+        [
+          "Additionally, Claude can’t actually hear, which made the QA feedback loop less effective with respect to musical taste.",
+          "另外，Claude 其实听不见声音，这让质检反馈循环在音乐品味这件事上效果打了折扣。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "But the final app had all the core pieces of a functional music production program: a working arrangement view, mixer, and transport running in the browser.",
+          "但最终这个应用具备了一个可用音乐制作程序的全部核心件：能用的编曲视图、混音台和播放控制条，都跑在浏览器里。"
+        ],
+        [
+          "Beyond that, I was able to put together a short song snippet entirely through prompting: the agent set the tempo and key, laid down a melody, built a drum track, adjusted mixer levels, and added reverb.",
+          "不仅如此，我完全靠提示词拼出了一小段歌曲：智能体设定了速度和调性，铺了旋律，搭了鼓轨，调了混音电平，还加了混响。"
+        ],
+        [
+          "The core primitives for song composition were present, and the agent could drive them autonomously, using tools to create a simple production from end to end.",
+          "作曲所需的基础能力都在，而且智能体能自主驱动它们，用工具端到端地做出一个简单作品。"
+        ],
+        [
+          "You might say it’s not pitch-perfect yet—but it’s getting there.<sup class='tn' data-note='N8'>8</sup>",
+          "可以说，它现在还称不上「音准完美」——但确实在朝那个方向走了。<sup class='tn' data-note='N8'>8</sup>"
+        ]
+      ]
+    }
+  ]
+}

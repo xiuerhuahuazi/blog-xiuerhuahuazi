@@ -1,0 +1,424 @@
+{
+ "id": "results",
+ "num": "04",
+ "level": 2,
+ "head_en": "Results",
+ "head_zh": "结果",
+ "gist_zh": "全场最值得读的部分：团队自己建了五张表（Announce / Assign / Notes / Subtasks / Landed），主控先把 60 条分给 16–17 人一个小队，又把 47 条判为「预算内做不完」的搁置；结果 10 条在 70 分钟内证完，于是掉头去啃被搁置的。到第 18 小时只剩 Langlands–Tunnell，主控把约 750 个助手压上去，用一棵 2,418 个任务、10 层的树拆解，28.4 小时证完。",
+ "blocks": [
+  {
+   "t": "h3",
+   "en": "Without Prove2Me, the team built its own coordination system",
+   "zh": "没有 Prove2Me，团队自己搭了一套协调系统"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Work on this proof happens at several levels:",
+     "这个证明的工作分几个层级展开："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "<b>The proof:</b> No positive integers a, b, and c satisfy aⁿ + bⁿ = cⁿ for any n greater than 2.",
+      "<b>整个证明</b>：对任何大于 2 的 n，都不存在正整数 a、b、c 满足 aⁿ + bⁿ = cⁿ。"
+     ]
+    ],
+    [
+     [
+      "<b>Statements:</b> We gave the team 60 statements to prove, including the final theorem and 59 intermediate milestones.",
+      "<b>命题</b>：我们给团队 60 条待证命题，包括最终定理和 59 个中间节点。"
+     ]
+    ],
+    [
+     [
+      "<b>Smaller statements:</b> Agents split hard statements into smaller ones, or lemmas.",
+      "<b>更小的命题</b>：智能体会把难的命题拆成更小的命题，也就是引理（lemma）。"
+     ]
+    ],
+    [
+     [
+      "<b>Lean:</b> Every statement and lemma is a theorem in Lean.",
+      "<b>Lean</b>：每条命题和引理，在 Lean 里都是一个定理。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Each statement started in <a data-link='L2'>Lean</a> with a placeholder for its proof, and it counted as proved only once Lean’s checker accepted a finished proof.",
+     "每条命题在 <a data-link='L2'>Lean</a> 里先从一个「证明待填」的占位符开始，只有 Lean 的检查器接受了一份完成的证明，它才算被证明。"
+    ],
+    [
+     "We let the lead decide how to tackle the proof and how to coordinate the team across these levels of work.",
+     "怎么下手、怎么在这些层级之间协调团队，我们都交给主控自己决定。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In the first 10 minutes, the lead set up five tables in the database (Figure 3):",
+     "头 10 分钟，主控在数据库里建了五张表（图 3）："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "<b>Announce:</b> The lead’s orders to the entire team (e.g., how to split up the work).",
+      "<b>Announce（公告）</b>：主控发给全队的命令，比如工作怎么拆。"
+     ]
+    ],
+    [
+     [
+      "<b>Assign:</b> Who works on what (e.g., which helper owns or deputizes for each statement).",
+      "<b>Assign（分派）</b>：谁负责什么，比如每条命题由哪个助手负责、或由谁代理。"
+     ]
+    ],
+    [
+     [
+      "<b>Notes:</b> An open board (e.g., for claiming a piece of work or reporting progress).",
+      "<b>Notes（笔记板）</b>：一块开放的板子，比如用来认领一项工作、或汇报进展。"
+     ]
+    ],
+    [
+     [
+      "<b>Subtasks:</b> A to-do list where any agent can add a task and the first helper to claim it owns it.",
+      "<b>Subtasks（子任务）</b>：一张待办清单，任何智能体都能往上加任务，第一个认领的助手就拥有它。"
+     ]
+    ],
+    [
+     [
+      "<b>Landed:</b> A log of finished work.",
+      "<b>Landed（已落地）</b>：一份完成工作的日志。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig3"
+  },
+  {
+   "t": "h3",
+   "en": "The lead dealt out the statements",
+   "zh": "主控把命题发了下去"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Once the lead had created the tables, it did three things.",
+     "表建好之后，主控做了三件事。"
+    ],
+    [
+     "First, it assigned each statement to a crew of 16–17 helpers by writing 999 rows to the assign table, one for each helper.",
+     "第一，把每条命题分给一个由 16–17 个助手组成的小队——它往 assign 表里写了 999 行，每个助手一行。"
+    ],
+    [
+     "Second, it made one helper in each crew the captain, responsible for posting a plan to the notes table and splitting work into tasks for the crew to claim from the subtasks table.",
+     "第二，在每个小队里指定一个助手当队长，负责把计划发到 notes 表，并把工作拆成任务，让同队助手到 subtasks 表里认领。"
+    ],
+    [
+     "Third, it posted instructions to the announce table, telling every helper to start by judging its statement’s difficulty and posting a verdict in the notes table.",
+     "第三，把指示发到 announce 表：每个助手先判断自己那条命题的难度，再把结论发到 notes 表。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "From their prompt, the helpers knew that the database existed.",
+     "助手们从提示词里就知道有这么个数据库。"
+    ],
+    [
+     "They found the announce table and got started on their assessments.",
+     "它们找到了 announce 表，开始做评估。"
+    ],
+    [
+     "Most posted verdicts to the notes table.",
+     "大多数把结论发到了 notes 表。"
+    ],
+    [
+     "About 27 minutes in, three statements were already proved and the lead had read the posted verdicts.",
+     "大约 27 分钟时，三条命题已经证完，主控也读过了发上来的结论。"
+    ],
+    [
+     "It then set aside the 47 statements that most helpers had judged to be infeasible within the run’s budget and reassigned nearly all of the helpers to the remaining 10, which it thought they could finish.",
+     "于是它把 47 条被多数助手判定「在本次运行的预算（时间额度）内做不完」的命题先搁到一边，把几乎全部助手重新分派到剩下的 10 条上——它认为这 10 条能完成。<sup class='tn' data-note='N5'>5</sup>"
+    ],
+    [
+     "Crews grew from about 17 helpers to between 46 and 139.",
+     "小队规模从每个约 17 个助手，涨到 46 到 139 个。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Each helper worked in a loop, most of which was set out in the lead’s orders:",
+     "每个助手都在一个循环里干活，循环的大部分动作是主控在命令里定好的："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Find the statement’s plan in the notes table.",
+      "到 notes 表里找到这条命题的计划。"
+     ]
+    ],
+    [
+     [
+      "Claim a task from the subtasks table.",
+      "从 subtasks 表里认领一个任务。"
+     ]
+    ],
+    [
+     [
+      "Write the proof in Lean, check it with Lean’s tools, and submit it to the main branch on Git.",
+      "用 Lean 写证明，用 Lean 的工具检查，再提交到 Git 的主分支。"
+     ]
+    ],
+    [
+     [
+      "Mark the task as done.",
+      "把任务标记为完成。"
+     ]
+    ],
+    [
+     [
+      "Post an update to the notes table.",
+      "往 notes 表里发一条进展。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Around 45 minutes in, with about five of the 10 statements proved, the lead wrote:",
+     "大约 45 分钟时，10 条里已经证完约 5 条，主控写道："
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "s": [
+    [
+     "\"the team's throughput is far higher than the early 'infeasible-in-budget' verdicts assumed\"",
+     "「团队的产出速度，远高于早先那些『预算内做不完』的判断所假设的水平」"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "All 10 statements were proved within roughly 70 minutes.",
+     "这 10 条命题在大约 70 分钟内全部证完。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "The lead then moved helpers to harder statements",
+   "zh": "接着，主控把助手调去啃更难的命题"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "With those first 10 statements done, the lead wrote, “there is no reason to idle,” and reassigned helpers to the harder statements it had initially discarded.",
+     "头 10 条做完，主控写道「没有理由闲着」，把助手重新派到它一开始丢掉的那些更难的命题上。"
+    ],
+    [
+     "As more statements were proved, it kept moving helpers to new assignments, mostly in the first six hours (see the writes to the assign table, shown in red in Figure 4).",
+     "随着越来越多命题被证完，它不断把助手调到新的任务上，这些调动大多发生在最初六个小时里（见图 4 中标红的、对 assign 表的写入）。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig4"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Initially, the lead instructed captains to split the work into tasks in the subtasks table.",
+     "一开始，主控是指挥队长去把工作拆成 subtasks 表里的任务。"
+    ],
+    [
+     "As the work progressed, the helpers took on more responsibility for solving each statement.",
+     "随着工作推进，助手们在解决每条命题上承担了更多责任。"
+    ],
+    [
+     "They started writing tasks, sometimes after a captain called for help.",
+     "它们开始自己写任务，有时是队长喊了帮忙之后。"
+    ],
+    [
+     "By hour 5.6, 73 helpers had written 756 tasks, and only 16 of those helpers were captains.",
+     "到第 5.6 小时，73 个助手一共写了 756 个任务，其中只有 16 个是队长。"
+    ],
+    [
+     "Figure 4 shows writes (in red) to the subtasks table from many of the helpers, though most of these writes were to claim a task or mark it done.",
+     "图 4 能看到许多助手对 subtasks 表的写入（红色），不过这些写入大多是认领任务或标记完成。"
+    ],
+    [
+     "Helpers that finished a task also volunteered for more:",
+     "做完一个任务的助手还会主动要求更多活："
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "s": [
+    [
+     "\"FREE … I finish pieces end-to-end … Name ONE deep piece … and I start at once\"",
+     "「我有空……我能端到端做完一块……给我指一块够深的活（就一块）……我立刻开工」"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "At first, the lead also assigned helpers to specific statements.",
+     "起初，主控还会把助手指派到具体的命题上。"
+    ],
+    [
+     "This started to change within the first hour, and by the third hour, the lead told the free helpers, “do not wait for me.”",
+     "这在第一个小时里就开始变了；到第三个小时，主控对空闲的助手说「不要等我」。"
+    ],
+    [
+     "This let free helpers pick up work on different statements without waiting for the lead, even as it kept writing new assignments.",
+     "这样一来，空闲的助手不用等主控就能接手别的命题，而主控那边仍在继续写新的分派。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "The lead assigned the team to Langlands–Tunnell",
+   "zh": "主控把团队压到 Langlands–Tunnell 上"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Around hour 18, all that remained was Langlands–Tunnell, a classical result that Wiles’s proof relies on, plus the statements that depended on it and one other statement, which the team proved along the way.",
+     "到第 18 小时左右，剩下的只有 Langlands–Tunnell——怀尔斯的证明所依赖的一个经典结果——外加依赖它的那些命题，还有一条别的命题（这条团队顺路就证完了）。<sup class='tn' data-note='N6'>6</sup>"
+    ],
+    [
+     "Earlier in the run, the captain of the Langlands–Tunnell task had been pessimistic, estimating that the proof would take at least 0.7 to 1 million lines of Lean code, with less than a 1% chance of finishing in time.",
+     "运行早期，负责 Langlands–Tunnell 的队长很悲观：它估计这个证明至少要 70 万到 100 万行 Lean 代码，按时完成的可能性不到 1%。<sup class='tn' data-note='N7'>7</sup>"
+    ],
+    [
+     "The lead set the statement aside.",
+     "主控把这条命题搁到一边。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "With nearly all other work finished, the lead refocused the team on Langlands–Tunnell.",
+     "等其他工作差不多都完成了，主控把团队的注意力重新压回 Langlands–Tunnell。"
+    ],
+    [
+     "In one last top-down assignment, it moved about 750 helpers onto the statement and wrote, “Honest odds are low.”",
+     "在最后一次自上而下的分派里，它把约 750 个助手调到了这条命题上，并写道「老实说，胜算很低」。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Langlands–Tunnell was far larger than any other statement the agents had worked on, taking about nine times as many tasks and more than twice the new code.",
+     "Langlands–Tunnell 比其他任何一条智能体经手的命题都大得多：任务数约为别人的九倍，新增代码是别人的两倍多。"
+    ],
+    [
+     "Helpers again used the subtasks table to split up the work, but many of the first tasks were too large for one helper to complete alone.",
+     "助手们又用 subtasks 表来拆分工作，但最初很多任务大到一个助手根本做不完。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "So the team organized the work as a tree.",
+     "于是团队把工作组织成一棵树。"
+    ],
+    [
+     "The captain created a plan that divided the statement into 10 areas and listed each piece as a task.",
+     "队长做了一份计划，把这条命题拆成 10 个板块（子领域），每一块都列成一个任务。"
+    ],
+    [
+     "A helper that found a piece too big to tackle alone could split it, adding smaller tasks beneath it.",
+     "哪个助手觉得某块太大、一个人啃不动，就可以把它拆开，在下面挂上更小的任务。"
+    ],
+    [
+     "The tree grew whenever a piece proved too hard for a single agent, ultimately reaching 2,418 tasks up to 10 levels deep (Figure 5).",
+     "只要某块对一个智能体来说太难，树就会长；最后长到 2,418 个任务、最深 10 层（图 5）。"
+    ],
+    [
+     "Each piece could assume the pieces beneath it, so hundreds of helpers could work in parallel before those pieces were proved.",
+     "每一块都可以先「假定」它下面的那些块已经成立，于是几百个助手能在这些块被证完之前就并行开工。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig5"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Figure 6 shows what every helper worked on over the entire run, with helpers spread across many statements early on and gathered on Langlands–Tunnell by the end.",
+     "图 6 展示整个运行过程中每个助手在做什么：早期助手分散在许多命题上，到后来都聚到了 Langlands–Tunnell。"
+    ],
+    [
+     "Langlands–Tunnell was proved at hour 28.4, followed by the final theorem at hour 28.7.",
+     "Langlands–Tunnell 在第 28.4 小时被证明，最终定理在第 28.7 小时跟上。"
+    ],
+    [
+     "The lead then wrote:",
+     "主控随后写道："
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "s": [
+    [
+     "\"Thank you all: Fermat's Last Theorem is on main, kernel-checked by the official checker.\"",
+     "「谢谢大家：费马大定理已经进了主分支，由官方检查器（Lean 内核）核验通过。」"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig6"
+  }
+ ]
+}

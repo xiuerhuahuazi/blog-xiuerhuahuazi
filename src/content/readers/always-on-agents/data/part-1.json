@@ -1,0 +1,44 @@
+{
+ "id": "the-cycle-behind-the-always-on-agent",
+ "num": "01",
+ "level": 2,
+ "head_en": "The cycle behind the always-on agent",
+ "head_zh": "常驻智能体的循环",
+ "gist_zh": "一次运行 = 事件到达 → 会话开始 → 循环干活 → 写回状态，然后回到睡眠。图 1 把这条时间轴画了出来。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "An always-on agent is not actually “always on.” This is just a description of the user experience.",
+     "常驻智能体实际上并非“一直在线”。这只是对用户体验的描述。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In reality, the agent spends most of its time asleep, waking up periodically to do work.",
+     "实际上，智能体大部分时间都处于休眠状态，间歇醒来执行工作。"
+    ],
+    [
+     "Each stretch of work is called a <b>run</b>: the agent receives an event, completes its task, and then saves information about what happened.",
+     "每一段工作过程称为<b>一次运行</b>：智能体接收一个事件，完成任务，然后保存有关所发生情况的信息。"
+    ],
+    [
+     "A run works inside a <b>session</b>, which is the transcript of messages and tool calls.",
+     "运行在<b>会话</b>中进行，会话是消息和工具调用的记录。"
+    ],
+    [
+     "Once the run is finished, the agent goes back to sleep, and the cycle repeats indefinitely.",
+     "运行结束后，智能体会重新进入休眠状态，如此循环往复，不断重复。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig1"
+  }
+ ]
+}

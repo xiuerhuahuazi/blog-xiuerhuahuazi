@@ -1,0 +1,198 @@
+{
+  "id": "reviewer",
+  "num": "04",
+  "level": 2,
+  "head_en": "How we make the reviewer better",
+  "head_zh": "我们怎样把审查者越调越好",
+  "gist_zh": "这一节讲方法论：用事故做评测集、用人的反应衡量噪音、用轮次上限和「只看新增 diff」让审查收敛——那组从 2.08 降到 1.32 的数字就出自这里。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Our code review process is an ongoing cycle of improvement:",
+          "我们的代码审查流程，是一个持续改进的循环："
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We use incidents as an evaluation metric.",
+          "我们把事故当成一项评测指标。"
+        ],
+        [
+          "The team collected incident-causing PRs, their fix-forwards and reverts, and had the engineers who understand the codebase verify the location and correctness of each bug.",
+          "团队收集了那些引发事故的 PR、它们后续的修复（fix-forward）与撤销，并请真正懂这块代码库的工程师逐条确认每个 bug 的位置和判断是否正确。"
+        ],
+        [
+          "The review system is evaluated daily against this collection.",
+          "审查系统每天都会拿这个集合跑一遍评分。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "figD"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Every incident adds to the collection and every change to the review system is evaluated against the entire collection.",
+          "每出一次事故，就往集合里加一条；审查系统的每一次改动，都要拿整个集合来评测。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "To measure noise, we observe how humans react to the review comments.",
+          "为了衡量噪音，我们观察人对审查评论的反应。"
+        ],
+        [
+          "It's easy to improve our bug-finding rate if we're okay with reporting lots of non-bugs, so this needs to be regulated.",
+          "如果我们不在乎多报一堆不是 bug 的东西，把「能找出多少真 bug」这个数字做上去是很容易的——所以这一点必须被约束。"
+        ],
+        [
+          "We categorize each review comment into how the person on the PR handled it: fixed the issue, rejected it, clarified it as intentional, or decided it didn't matter.",
+          "我们把每条审查评论按「PR 上的人怎么处理它」分类：修掉了、驳回了、说明这是有意为之、还是判定它不重要。"
+        ],
+        [
+          "Additionally, we run the review system on PRs we know to be clean and observe how often the system reports something that would have resulted in a harmful change.",
+          "另外，我们还会拿已知是干净的 PR 去跑审查系统，看它多频繁地报出一条问题——而照着那条去改，反而会把代码改坏。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Our stated priorities are first, detecting real bugs, and second, reducing the number of review cycles.",
+          "我们公开声明的优先级是：第一，发现真 bug；第二，减少审查轮次。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "It's more costly for an author to have to deal with a review comment when they're an agent.",
+          "当作者是智能体时，处理一条审查评论的代价更高。"
+        ],
+        [
+          "It only takes a second for a human to dismiss a nit, but when an agent has to address it, this results in another commit, and another cycle of review.",
+          "人打发一条小意见（nit）只要一秒钟，但轮到智能体去处理，就会多出一次提交，进而多一轮审查。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The review process must converge.",
+          "审查过程必须收敛。"
+        ],
+        [
+          "It's possible for an agent author and an agent reviewer to cycle forever.",
+          "智能体作者和智能体审查者是可以无限循环下去的。"
+        ],
+        [
+          "We observed one PR in our CLI project cycle more than fifty times overnight, due to the back-and-forth between the agent author and the agent reviewer.",
+          "我们在 CLI 项目里见过一个 PR，因为智能体作者和智能体审查者来回拉扯，一夜之间循环了五十多次。"
+        ],
+        [
+          "This cycle was stopped manually, but it could have gone on indefinitely.",
+          "这个循环是被人工叫停的，但它本来可以一直转下去。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When we ran git blame on what the review system kept flagging, ~59% of it was code that had been there since its first pass.<sup class='tn' data-note='N4'>4</sup>",
+          "我们对审查系统反复指出的内容跑了 git blame，发现其中约 59% 是第一次审查时就已经存在的老代码。<sup class='tn' data-note='N4'>4</sup>"
+        ],
+        [
+          "Essentially, the review system was rarely finding new bugs, but finding a few more old ones on each cycle.",
+          "也就是说，审查系统很少在发现新 bug，每一轮只是多找出几个老问题。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We made this worse because we had gotten into the habit of running several review cycles by default, because each cycle can find a different bug.",
+          "我们还把这件事弄得更糟了——因为已经养成了默认跑好几轮审查的习惯，理由是每一轮都可能发现不同的 bug。"
+        ],
+        [
+          "While it can be useful to iterate through several review cycles for a high-risk change, it's not needed for every PR.",
+          "对高风险改动，多迭代几轮可能有用，但每个 PR 都这么做没有必要。"
+        ],
+        [
+          "Our team started tracking the number of cycles-to-pass in addition to recall, and updated re-review to:",
+          "团队开始在召回率之外，也跟踪「通过所需的轮次数」，并把重新审查改成："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Limit the number of cycles.",
+            "限制轮次上限。"
+          ],
+          [
+            "The review system asks the author to re-evaluate the approach after three cycles.",
+            "三轮之后，审查系统会要求作者重新评估方案本身。"
+          ]
+        ],
+        [
+          [
+            "Limit re-review to just diff after the initial cycles.",
+            "初始几轮之后，重新审查只看这次新增的 diff。"
+          ]
+        ],
+        [
+          [
+            "Specify the class of bugs, so the author can correct all of them, not just one line.",
+            "指定 bug 的类别，好让作者一次把这一类全改掉，而不是只改某一行。"
+          ]
+        ],
+        [
+          [
+            "Avoid re-reporting issues already observed.",
+            "已经指出过的问题不要重复上报。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The review agents are also run on the current codebase overnight, helping us identify historical bugs before they propagate.",
+          "审查智能体也会在夜间对当前代码库跑一遍，帮我们在老 bug 扩散之前把它们找出来。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "figE"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Reduction in the average number of review rounds per internal pull request after Convergence.",
+          "收敛之后，内部拉取请求平均审查轮次的下降情况。"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+ "figures": [
+  {
+   "id": "fig1",
+   "alt_en": "The MCP client loads tool definitions into the model's context window and orchestrates a message loop where each tool call and result passes through the model between operations.",
+   "title_zh": "MCP 客户端怎么把工具定义、调用和结果串成一条消息循环",
+   "caption_zh": "画面分三列：左 Model、中 MCP client、右 MCP server。MCP client 里套着一个 Context window：最上面是 System prompt，接着是 Tool 1 def、Tool 2 def 两条工具定义，然后才是 User msg 1、Assistant msg 1、Call tool 1、Call tool 1 result、Assistant msg 2、User msg 2……右边 MCP client 与 MCP server 之间，先 tools/list 换来 tools/list result，再 tools/call (tool1) 换来 tools/call result；左边每次送给模型的上下文条都越叠越长。",
+   "how_to_read": [
+    "先认三列：左边 Model，中间 MCP client，右边 MCP server；中间那列里套着的 Context window，就是模型真正看到的上下文。",
+    "Context window 从上往下排着 System prompt、Tool 1 def、Tool 2 def、User msg 1……——工具定义（Tool 1 def / Tool 2 def）一开始就占在上下文里。",
+    "看右上的两条箭头：客户端向服务器发 tools/list，收到 tools/list result；工具定义就是这样被列出来、再放进上下文窗口的。",
+    "看右下的调用：客户端发 tools/call (tool1)，服务器返回 tools/call result；中间 Context window 里依次出现 Call tool 1 和 Call tool 1 result。",
+    "再看左边 Model 与 MCP client 之间的短条：每来一轮消息，整个上下文都要重新送进模型——工具定义、调用和结果一起挤在窗口里。"
+   ],
+   "takeaway_zh": "工具定义预先占满窗口、每次调用结果再穿过模型——这正是代码执行想省掉的两笔开销。",
+   "frame_note_zh": "",
+   "video_url": ""
+  }
+ ]
+}

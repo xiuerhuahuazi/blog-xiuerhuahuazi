@@ -1,0 +1,46 @@
+{
+  "figures": [
+    {
+      "id": "fig1",
+      "alt_en": "Diagram titled \"Finding the sweet spot\": a spectrum from \"no structure\" to \"too rigid\". Modified markdown output sits near \"no structure\" (free but messy, hard to format). An ExitPlanTool parameter sits near \"too rigid\" (the plan is already formed, so the questions come too late). The AskUserQuestion tool is highlighted in the middle (structured, composable, with a clear UI surface).",
+      "title_zh": "找甜点区：结构太少 vs 结构太多",
+      "caption_zh": "标题是 Finding the sweet spot。一条从 no structure 到 too rigid 的光谱：最左「no structure」（自由但乱、难格式化），最右「too rigid」（计划已成型，问题问得太晚）。中间三点分别标着修改过的 markdown 输出、ExitPlanTool 加参数、AskUserQuestion 工具，只有最后这个落在两端之间的甜点区。",
+      "how_to_read": [
+        "最左端标着 no structure：自由但乱，输出难格式化；最右端标着 too rigid：计划已成型，问题问得太晚。",
+        "靠近左端的是「修改 markdown 输出格式」那一次尝试——结构太松，模型经常破格。",
+        "靠近右端的是「给 ExitPlanTool 加参数」那一次——结构太紧，问题被塞进已经定型的计划里。",
+        "中间高亮的是 AskUserQuestion 工具：结构化、可组合、有明确的界面，落在甜点区。"
+      ],
+      "takeaway_zh": "太松会破格，太紧问得太晚，甜点区在中间。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig2",
+      "alt_en": "The AskUserQuestion tool in the Claude Code terminal: tabs for Paradigm, Theme, Snacks, Indentation and Submit, the question \"Which programming paradigm do you prefer for this project?\", and numbered options: Functional, Object-Oriented, Procedural, Mixed, Type something, and Chat about this.",
+      "title_zh": "真正的 AskUserQuestion 界面",
+      "caption_zh": "Claude Code 终端里弹出的 AskUserQuestion 界面：顶部一排页签 Paradigm、Theme、Snacks、Indentation、Submit；中间是问题「Which programming paradigm do you prefer for this project?」；下面编号选项 Functional、Object-Oriented、Procedural、Mixed、Type something、Chat about this。",
+      "how_to_read": [
+        "顶部页签 Paradigm、Theme、Snacks、Indentation 是四个问题分组，最后一格 Submit 用来提交。",
+        "中间的问题是 Which programming paradigm do you prefer for this project?，一次只问一个维度。",
+        "选项 Functional、Object-Oriented、Procedural、Mixed 是预设答案，省掉用户打字。",
+        "最后两项 Type something 与 Chat about this 保留了自由输入与追问的出口——结构化不等于逼选。"
+      ],
+      "takeaway_zh": "结构化的选项，加上自由输入与追问的出口。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig3",
+      "alt_en": "Diagram titled \"From todos to tasks\": on the left, a single agent with a checklist (set up project, write tests, implement feature, deploy). An arrow labeled \"models improve\" points to the right, where Agent A and Agent B share tasks with dependencies: Tasks 1 and 2 are done and feed Task 3, which is in progress, followed by Task 4.",
+      "title_zh": "从 todos 到 tasks",
+      "caption_zh": "标题 From todos to tasks。左边：单个智能体拿着一张清单（set up project、write tests、implement feature、deploy）。中间一个箭头写着 models improve 指向右边：Agent A 与 Agent B 共享带依赖的任务——Tasks 1 和 2 已完成并喂给 Task 3。",
+      "how_to_read": [
+        "左边是单个智能体拿着清单：set up project、write tests、implement feature、deploy，一条条勾掉。",
+        "中间箭头写着 models improve，表示这不是替换，而是随模型能力演进的产物。",
+        "右边 Agent A 与 Agent B 共享任务：Tasks 1、2 已完成并汇入 Task 3，Task 3 之后再传给后续任务。",
+        "同样是「待办」，左侧是自我约束，右侧是协作与依赖。"
+      ],
+      "takeaway_zh": "从「约束自己」变成「互相协调」。",
+      "frame_note_zh": ""
+    }
+  ]
+}

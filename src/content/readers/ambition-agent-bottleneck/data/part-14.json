@@ -1,0 +1,149 @@
+{
+  "id": "move",
+  "num": "13",
+  "level": 2,
+  "head_en": "Move the machines",
+  "head_zh": "把机器挪走",
+  "gist_zh": "挑一个你一直拖着的大项目，估计除以 30，问要怎样才能赶上那个日期，把挡路的写下来。有些障碍只是因为建造曾经很慢；先把它们去掉，再把目标交给智能体。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Pick a project soon, ideally one you've been putting off because it seems too big.",
+          "尽快挑一个项目，最好是那个因为「看着太大」而一直拖着没做的。"
+        ],
+        [
+          "Take the estimate and divide it by a number like 30.",
+          "把那个估算除以 30 这样的数。"
+        ],
+        [
+          "Then ask what would have to be true to hit that date.",
+          "然后问：要满足什么条件，才能在这个日期前做到？"
+        ],
+        [
+          "Write down everything in the way.",
+          "把所有挡路的东西写下来。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Start on those today.",
+          "今天就开始处理它们。"
+        ],
+        [
+          "Some of it will be there because building used to be slow.",
+          "其中有些障碍存在，只是因为过去建造很慢。"
+        ],
+        [
+          "Try the project without those steps.",
+          "试着把这些步骤去掉做这个项目。"
+        ],
+        [
+          "The rest will be checks you don't have yet.",
+          "剩下的，是你还没有的检查。"
+        ],
+        [
+          "Build those first.",
+          "先把那些建起来。"
+        ],
+        [
+          "Then give the agent the goal, along with guardrails, a clear definition of done and a way to check its work.",
+          "然后再把目标交给智能体，同时给它护栏、清晰的完成定义，以及检查它工作的方式。"
+        ],
+        [
+          "See how far it gets.",
+          "看它能走多远。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "If it works, try something bigger!",
+          "如果成了，就试个更大的！"
+        ],
+        [
+          "If it doesn't, find out why.",
+          "如果没成，搞清楚为什么。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Maybe the goal was vague, the checks were missing or the model can't do it yet.",
+          "也许是目标太模糊、检查缺失，或者模型确实还做不到。"
+        ],
+        [
+          "Fix what you can, add the rest to IMPOSSIBLE.md, and try again when the next model comes out.",
+          "能修的修掉，剩下的写进 IMPOSSIBLE.md，等下一个模型出来再试。"
+        ],
+        [
+          "Keep an eye on your revert rate, how long decisions take, and whether you kill things on time.",
+          "盯住你的回滚率、决策耗时，以及你是否按时砍掉该砍的东西。"
+        ],
+        [
+          "If reverts start climbing, fix your checks before you add another zero.",
+          "如果回滚率开始爬升，先修检查，再加下一个零。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Electric motors helped factories, but many still had layouts built around the old shafts.",
+          "电动机帮到了工厂，但很多厂房依然沿用围绕旧传动轴设计的布局。"
+        ],
+        [
+          "To get more out of the motors, they had to move the machines.",
+          "要从电动机里榨出更多，他们必须把机器挪走。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Your plan was probably made when building was expensive.",
+          "你的计划，多半是在建造还很贵的时候做出来的。"
+        ],
+        [
+          "Before you ask an agent to do it faster, ask if you'd still make the same plan today.",
+          "在让智能体把它做快之前，先问：今天你还会做同样的计划吗？"
+        ],
+        [
+          "If you wouldn't, start there.",
+          "如果不会，就从那里开始。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "I know I'm writing this from the perspective of someone at an AI lab and most folks have to think about a token budget.",
+          "我知道我是站在 AI 实验室的人的视角写这些，而大多数人得盘算 token 预算。"
+        ],
+        [
+          "I'm not suggesting you burn through these.",
+          "我不是在建议你把它们烧光。"
+        ],
+        [
+          "Pick one ambitious task on your existing plan that would teach you most about what your agent can do and start there.",
+          "在现有计划里挑一个最有野心、也最能让你看清智能体能做什么的任务，从那里开始。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig18"
+    }
+  ]
+}

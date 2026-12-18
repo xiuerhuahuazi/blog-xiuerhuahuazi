@@ -1,0 +1,558 @@
+{
+  "id": "building-blocks",
+  "num": "04",
+  "level": 2,
+  "head_en": "Building blocks, workflows, and agents",
+  "head_zh": "基础构件、工作流与智能体",
+  "gist_zh": "从基础构件「增强型 LLM」出发，按复杂度展开五种工作流：提示词链（中间可加 Gate）、路由、并行化（分工 Sectioning／投票 Voting）、编排者—工作者、评估者—优化者；最后是让模型在环境反馈中循环行动的智能体。每种都配有原始示意图与各自的适用条件、例子。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "In this section, we’ll explore the common patterns for agentic systems we’ve seen in production.",
+          "在本节中，我们会探讨在生产环境中见过的智能体系统常见模式。"
+        ],
+        [
+          "We’ll start with our foundational building block—the augmented LLM—and progressively increase complexity, from simple compositional workflows to autonomous agents.",
+          "我们会从基础构件——增强型 LLM——出发，逐步增加复杂度，从简单的可组合工作流一直讲到自主智能体。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Building block: The augmented LLM",
+      "zh": "基础构件：增强型 LLM"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The basic building block of agentic systems is an LLM enhanced with augmentations such as retrieval, tools, and memory.",
+          "智能体系统的基本构件，是一个用检索、工具、记忆等增强手段武装起来的 LLM。"
+        ],
+        [
+          "Our current models can actively use these capabilities—generating their own search queries, selecting appropriate tools, and determining what information to retain.",
+          "我们当前的模型能够主动使用这些能力——生成自己的搜索查询、选择合适的工具，并判断该保留哪些信息。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig1"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We recommend focusing on two key aspects of the implementation: tailoring these capabilities to your specific use case and ensuring they provide an easy, well-documented interface for your LLM.",
+          "我们建议把重点放在实现的两个关键方面：让这些能力适配你的具体用例，并确保它们为你的 LLM 提供易用、文档清晰的接口。"
+        ],
+        [
+          "While there are many ways to implement these augmentations, one approach is through our recently released <a data-link='L8'>Model Context Protocol</a>, which allows developers to integrate with a growing ecosystem of third-party tools with a simple <a data-link='L9'>client implementation</a>.<sup class='tn' data-note='N4'>4</sup>",
+          "实现这些增强有不少方式，其中一种途径是我们最近发布的<a data-link='L8'>模型上下文协议</a>（Model Context Protocol）：它让开发者用一个简单的<a data-link='L9'>客户端实现</a>就能接入不断壮大的第三方工具生态。<sup class='tn' data-note='N4'>4</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "For the remainder of this post, we’ll assume each LLM call has access to these augmented capabilities.",
+          "在本文余下的部分，我们假设每次 LLM 调用都能使用这些增强后的能力。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Workflow: Prompt chaining",
+      "zh": "工作流：提示词链"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Prompt chaining decomposes a task into a sequence of steps, where each LLM call processes the output of the previous one.",
+          "提示词链把一个任务拆解为一系列步骤，其中每次 LLM 调用都会处理上一次调用的输出。"
+        ],
+        [
+          "You can add programmatic checks (see “gate” in the diagram below) on any intermediate steps to ensure that the process is still on track.",
+          "你可以在任意中间步骤加入程序化的检查（见下图的「Gate」），确保流程仍在正轨上。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig2"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When to use this workflow: This workflow is ideal for situations where the task can be easily and cleanly decomposed into fixed subtasks.",
+          "何时使用这个工作流：当任务可以轻松、干净地拆成固定的子任务时，这个工作流最为理想。"
+        ],
+        [
+          "The main goal is to trade off latency for higher accuracy, by making each LLM call an easier task.",
+          "主要目标是用延迟换取更高的准确率：让每次 LLM 调用都变成一个更简单的任务。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Examples where prompt chaining is useful:",
+          "提示词链适用于这些例子："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Generating Marketing copy, then translating it into a different language.",
+            "先生成营销文案，再把它翻译成另一种语言。"
+          ]
+        ],
+        [
+          [
+            "Writing an outline of a document, checking that the outline meets certain criteria, then writing the document based on the outline.",
+            "先写一份文档大纲，检查大纲是否满足某些标准，再根据大纲写出整份文档。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Workflow: Routing",
+      "zh": "工作流：路由"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Routing classifies an input and directs it to a specialized followup task.",
+          "路由先对输入进行分类，再把它导向一项专门化的后续任务。"
+        ],
+        [
+          "This workflow allows for separation of concerns, and building more specialized prompts.",
+          "这个工作流可以分离关注点，并让你构建更专门化的提示词。"
+        ],
+        [
+          "Without this workflow, optimizing for one kind of input can hurt performance on other inputs.",
+          "没有这个工作流时，为某一类输入做优化，可能会损害模型在其他输入上的表现。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig3"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When to use this workflow: Routing works well for complex tasks where there are distinct categories that are better handled separately, and where classification can be handled accurately, either by an LLM or a more traditional classification model/algorithm.",
+          "何时使用这个工作流：如果复杂任务存在明显不同的类别、分开处理更好，而且无论是用 LLM 还是更传统的分类模型或算法都能准确分类，那么路由就很合适。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Examples where routing is useful:",
+          "路由适用于这些例子："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Directing different types of customer service queries (general questions, refund requests, technical support) into different downstream processes, prompts, and tools.",
+            "把不同类型的客户服务查询（一般问题、退款请求、技术支持）导向不同的下游流程、提示词和工具。"
+          ]
+        ],
+        [
+          [
+            "Routing easy/common questions to smaller, cost-efficient models like Claude Haiku 4.5 and hard/unusual questions to more capable models like Claude Sonnet 4.5 to optimize for best performance.<sup class='tn' data-note='N5'>5</sup>",
+            "把简单或常见的问题路由给更小、更省成本的模型（如 Claude Haiku 4.5），把困难或不寻常的问题交给能力更强的模型（如 Claude Sonnet 4.5），以获得最佳表现。<sup class='tn' data-note='N5'>5</sup>"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Workflow: Parallelization",
+      "zh": "工作流：并行化"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "LLMs can sometimes work simultaneously on a task and have their outputs aggregated programmatically.",
+          "LLM 有时可以同时处理同一个任务，再由程序汇总它们的输出。"
+        ],
+        [
+          "This workflow, parallelization, manifests in two key variations:",
+          "这个工作流——并行化——有两种主要变体："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Sectioning: Breaking a task into independent subtasks run in parallel.",
+            "分工：把任务拆成彼此独立、可以并行运行的子任务。"
+          ]
+        ],
+        [
+          [
+            "Voting: Running the same task multiple times to get diverse outputs.",
+            "投票：把同一个任务运行多次，以获得多样的输出。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig4"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When to use this workflow: Parallelization is effective when the divided subtasks can be parallelized for speed, or when multiple perspectives or attempts are needed for higher confidence results.",
+          "何时使用这个工作流：当拆出来的子任务能并行以便提速，或者需要多种视角、多次尝试来获得更有把握的结果时，并行化就很有效。"
+        ],
+        [
+          "For complex tasks with multiple considerations, LLMs generally perform better when each consideration is handled by a separate LLM call, allowing focused attention on each specific aspect.",
+          "对于有多重考量因素的复杂任务，如果每个因素都由单独的 LLM 调用来处理，让注意力能集中在每个具体方面，LLM 的表现通常会更好。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Examples where parallelization is useful:",
+          "并行化适用于这些例子："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Sectioning:",
+            "分工："
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "depth": 1,
+      "items": [
+        [
+          [
+            "Implementing guardrails where one model instance processes user queries while another screens them for inappropriate content or requests.",
+            "实施护栏：一个模型实例处理用户查询，另一个则为不当内容或请求做筛查。"
+          ],
+          [
+            "This tends to perform better than having the same LLM call handle both guardrails and the core response.",
+            "这种做法往往比让同一个 LLM 调用同时负责护栏和核心回复表现更好。"
+          ]
+        ],
+        [
+          [
+            "Automating evals for evaluating LLM performance, where each LLM call evaluates a different aspect of the model’s performance on a given prompt.",
+            "为评估 LLM 表现而自动化评测：让每个 LLM 调用评估模型在某个提示词下表现的一个不同方面。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Voting:",
+            "投票："
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "depth": 1,
+      "items": [
+        [
+          [
+            "Reviewing a piece of code for vulnerabilities, where several different prompts review and flag the code if they find a problem.",
+            "审查一段代码是否有漏洞：用几个不同的提示词分别审查，一旦发现问题就标记这段代码。"
+          ]
+        ],
+        [
+          [
+            "Evaluating whether a given piece of content is inappropriate, with multiple prompts evaluating different aspects or requiring different vote thresholds to balance false positives and negatives.",
+            "评估某段内容是否不当：可以用多个提示词评估不同方面，或者要求不同的投票阈值，以平衡假阳性和假阴性。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Workflow: Orchestrator-workers",
+      "zh": "工作流：编排者—工作者"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In the orchestrator-workers workflow, a central LLM dynamically breaks down tasks, delegates them to worker LLMs, and synthesizes their results.<sup class='tn' data-note='N6'>6</sup>",
+          "在编排者—工作者工作流中，一个中心 LLM 会动态地拆解任务，把它们委派给工作者 LLM，并综合它们的结果。<sup class='tn' data-note='N6'>6</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig5"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When to use this workflow: This workflow is well-suited for complex tasks where you can’t predict the subtasks needed (in coding, for example, the number of files that need to be changed and the nature of the change in each file likely depend on the task).",
+          "何时使用这个工作流：当你无法预测需要哪些子任务时，这个工作流很适合复杂任务（例如编程中，需要改动的文件数量以及每个文件要改什么，很可能都取决于任务本身）。"
+        ],
+        [
+          "Whereas it’s topographically similar, the key difference from parallelization is its flexibility—subtasks aren’t pre-defined, but determined by the orchestrator based on the specific input.",
+          "它在结构上看似与并行化相近，关键区别在于灵活性——子任务不是预先定义的，而是由编排者根据具体输入决定的。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Example where orchestrator-workers is useful:",
+          "编排者—工作者工作流适用于这样的例子："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Coding products that make complex changes to multiple files each time.",
+            "每次都要对多个文件做复杂改动的编程产品。"
+          ]
+        ],
+        [
+          [
+            "Search tasks that involve gathering and analyzing information from multiple sources for possible relevant information.",
+            "涉及从多个来源收集并分析信息、寻找可能相关线索的搜索任务。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Workflow: Evaluator-optimizer",
+      "zh": "工作流：评估者—优化者"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In the evaluator-optimizer workflow, one LLM call generates a response while another provides evaluation and feedback in a loop.",
+          "在评估者—优化者工作流中，一个 LLM 调用负责生成回复，另一个则在循环中提供评估和反馈。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig6"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When to use this workflow: This workflow is particularly effective when we have clear evaluation criteria, and when iterative refinement provides measurable value.",
+          "何时使用这个工作流：当有清晰的评估标准，并且迭代改进能带来可衡量的价值时，这个工作流特别有效。"
+        ],
+        [
+          "The two signs of good fit are, first, that LLM responses can be demonstrably improved when a human articulates their feedback; and second, that the LLM can provide such feedback.",
+          "适合使用的两个信号是：第一，当人类把反馈讲清楚时，LLM 的回复能明显得到改进；第二，LLM 自己也能提供这样的反馈。"
+        ],
+        [
+          "This is analogous to the iterative writing process a human writer might go through when producing a polished document.",
+          "这就像人类作家打磨一份文稿时可能经历的反复写作过程。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Examples where evaluator-optimizer is useful:",
+          "评估者—优化者工作流适用于这些例子："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Literary translation where there are nuances that the translator LLM might not capture initially, but where an evaluator LLM can provide useful critiques.",
+            "文学翻译：其中有些细微差别，翻译 LLM 一开始可能捕捉不到，而评估 LLM 能给出有用的批评意见。"
+          ]
+        ],
+        [
+          [
+            "Complex search tasks that require multiple rounds of searching and analysis to gather comprehensive information, where the evaluator decides whether further searches are warranted.",
+            "需要多轮搜索和分析才能收集全面信息的复杂搜索任务；由评估者决定是否值得继续搜索。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Agents",
+      "zh": "智能体"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Agents are emerging in production as LLMs mature in key capabilities—understanding complex inputs, engaging in reasoning and planning, using tools reliably, and recovering from errors.",
+          "随着 LLM 在关键能力上逐渐成熟——理解复杂输入、进行推理和规划、可靠地使用工具、从错误中恢复——智能体正在生产环境中出现。"
+        ],
+        [
+          "Agents begin their work with either a command from, or interactive discussion with, the human user.",
+          "智能体开始工作时，要么接到人类用户的一条命令，要么与人类用户进行互动讨论。"
+        ],
+        [
+          "Once the task is clear, agents plan and operate independently, potentially returning to the human for further information or judgement.",
+          "任务明确后，智能体会独立规划和执行，也可能回到人类那里获取更多信息或请求判断。"
+        ],
+        [
+          "During execution, it’s crucial for the agents to gain “ground truth” from the environment at each step (such as tool call results or code execution) to assess its progress.",
+          "执行过程中，智能体在每一步都从环境获得真实反馈（ground truth，例如工具调用结果或代码执行输出），以评估进展，这一点至关重要。"
+        ],
+        [
+          "Agents can then pause for human feedback at checkpoints or when encountering blockers.",
+          "智能体随后可以在检查点暂停、等待人类反馈，或者在遇到阻碍时这样做。"
+        ],
+        [
+          "The task often terminates upon completion, but it’s also common to include stopping conditions (such as a maximum number of iterations) to maintain control.",
+          "任务通常在完成时终止，但为了保持控制，也很常见地会设置停止条件（例如最大迭代次数）。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Agents can handle sophisticated tasks, but their implementation is often straightforward.",
+          "智能体能处理复杂的任务，但它们的实现往往很直接。"
+        ],
+        [
+          "They are typically just LLMs using tools based on environmental feedback in a loop.",
+          "它们通常只是 LLM 在循环中根据环境反馈使用工具。"
+        ],
+        [
+          "It is therefore crucial to design toolsets and their documentation clearly and thoughtfully.",
+          "因此，清晰地、用心地设计工具集及其文档至关重要。"
+        ],
+        [
+          "We expand on best practices for tool development in Appendix 2 (“Prompt Engineering your Tools”).",
+          "我们在附录 2（「为你的工具做提示词工程」）中进一步讨论了工具开发的最佳实践。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig7"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When to use agents: Agents can be used for open-ended problems where it’s difficult or impossible to predict the required number of steps, and where you can’t hardcode a fixed path.",
+          "何时使用智能体：智能体可用于开放式问题——这类问题很难或无法预测需要多少步，也没法把路径写死。"
+        ],
+        [
+          "The LLM will potentially operate for many turns, and you must have some level of trust in its decision-making.",
+          "LLM 可能运行很多轮，因此你必须对它的决策有一些信任。"
+        ],
+        [
+          "Agents’ autonomy makes them ideal for scaling tasks in trusted environments.",
+          "智能体的自主性让它们很适合在可信环境中扩展任务规模。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The autonomous nature of agents means higher costs, and the potential for compounding errors.",
+          "智能体的自主特性意味着更高的成本，以及错误不断累积放大的可能。"
+        ],
+        [
+          "We recommend extensive testing in sandboxed environments, along with the appropriate guardrails.",
+          "我们建议在沙盒环境中做充分测试，并配上适当的护栏。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Examples where agents are useful:",
+          "智能体适用于这样的例子："
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The following examples are from our own implementations:",
+          "下面这些例子来自我们自己的实现："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "A coding Agent to resolve <a data-link='L10'>SWE-bench tasks</a>, which involve edits to many files based on a task description;<sup class='tn' data-note='N7'>7</sup>",
+            "一个用于解决<a data-link='L10'>SWE-bench 任务</a>的编程智能体：这类任务需要根据一段任务描述，修改许多文件；<sup class='tn' data-note='N7'>7</sup>"
+          ]
+        ],
+        [
+          [
+            "Our <a data-link='L11'>“computer use” reference implementation</a>, where Claude uses a computer to accomplish tasks.",
+            "我们的<a data-link='L11'>「计算机使用」参考实现</a>：Claude 像人一样使用计算机来完成任务。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig8"
+    }
+  ]
+}

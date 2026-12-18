@@ -1,0 +1,62 @@
+{
+ "figures": [
+  {
+   "id": "fig1",
+   "alt_en": "Diagram with Harness at the center, connected to Session, Sandbox, Tools, and Orchestration.",
+   "title_zh": "Harness 居中，四个接口围着它",
+   "caption_zh": "正文说把 agent 拆成 session、harness、sandbox 三块，对接口形状有主见、对实现没有。图上 Harness 居正中，另四个方框分挂四侧，每条连线都是一实一虚的反向箭头。",
+   "how_to_read": [
+    "先看正中橙色星芒的 Harness 方框：全图只有它和另外四个方框都有连线，是唯一的枢纽。",
+    "左边 Session 方框里是勾加横线的清单图标，对应正文里「按序追加的事件日志」。",
+    "右边 Sandbox 方框里是 >_ 终端提示符，说明它是跑代码的地方，不是存数据的地方。",
+    "上下两框是 Tools（带 + Resources / MCP 小字）和 Orchestration（循环图标）。",
+    "每条连线都是一实一虚的反向箭头，但图上没有图例说明哪条是调用、哪条是返回。"
+   ],
+   "takeaway_zh": "Harness 只对接口有主见，四边的实现都能独立替换。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig2",
+   "alt_en": "Table listing six agent components (Session, Orchestration, Harness, Sandbox, Resources, Tools), each with an interface signature and a list of services that can satisfy it.",
+   "title_zh": "组件、接口，以及谁能满足它",
+   "caption_zh": "正文说三块各自成为接口、彼此少做假设，并能独立失败或替换。这张图把六个组件排成一张表，逐行给出调用形状与可替换物，等于把「接口长什么样」直接列成了清单。",
+   "how_to_read": [
+    "三列表头是 Component、Interface、Satisfied by：谁、长什么样、能换成什么。",
+    "Session 行有三个函数：getSession、getEvents 与 emitEvent，读取和写入都在这里。",
+    "Harness 行只有 yield Effect&lt;T&gt; -&gt; EffectResult&lt;T&gt;；接口只承诺产出效果，实现还要把进度追加到会话日志。",
+    "Sandbox 行给出 execute(name, input) -> String：配好之后当工具反复调。",
+    "最右列是可替换物举例：Postgres、SQLite、cron job、Filestore、S3、MCP server 等。"
+   ],
+   "takeaway_zh": "六个组件各只承诺一个接口，背后换成什么都行。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig3",
+   "alt_en": "Session on the left and Harness on the right: Events flow from Session to Harness, while getEvents is called back from the Harness.",
+   "title_zh": "Events 进，getEvents 出",
+   "caption_zh": "正文说 session 是活在 Claude 上下文窗口之外的上下文对象，靠 getEvents() 按位置切片取事件。图上 Session 与 Harness 之间正好是这两条反向箭头：一条标 Events，一条标 getEvents。",
+   "how_to_read": [
+    "左边 Session 卡片里是勾选清单图标，右边 Harness 卡片里是橙色星芒，两张卡之间只有两条水平箭头。",
+    "上面那条实线箭头向右、标着 Events，是事件从会话流向 Harness 的方向。",
+    "下面那条实线箭头向左、标着 getEvents，是大脑回头按位置切片取事件的接口。",
+    "Harness 卡片内部还有一条虚线箭头指向星芒：取回来的事件会先在 harness 里变换，再进上下文窗口。"
+   ],
+   "takeaway_zh": "上下文放在窗口外，取哪一段由大脑自己决定。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig4",
+   "alt_en": "Two stacks: many Harness instances on the left and many Sandbox instances on the right, connected by arrows so a harness can reach a sandbox on demand.",
+   "title_zh": "一摞 Harness，对一摞 Sandbox",
+   "caption_zh": "正文说解耦之后，扩到多个 brain 就是多起几份无状态 harness，再按需连上多只手。图上左右各是一摞向后错位的卡片，左边标 Harness、右边标 Sandbox，中间仍是一虚一实两条反向箭头。",
+   "how_to_read": [
+    "左右两摞都向后错开叠了三层，这是整张图表达「多个」的唯一手段，画面里没有写任何数量。",
+    "左边每张卡都标 Harness 并配橙色星芒，右边每张卡都标 Sandbox 并配 >_ 终端符。",
+    "中间上面是一条指向 Sandbox 的虚线箭头，下面是一条指回 Harness 的实线箭头。",
+    "图里只留 Harness 和 Sandbox 两类卡片，没有画出具体的执行环境。"
+   ],
+   "takeaway_zh": "脑与手解耦后，两边都能各自横向堆叠更多份。",
+   "frame_note_zh": ""
+  }
+ ]
+}

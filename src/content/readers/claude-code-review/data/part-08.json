@@ -1,0 +1,87 @@
+{
+  "id": "humans",
+  "num": "05",
+  "level": 2,
+  "head_en": "Humans in the loop",
+  "head_zh": "留在环里的人",
+  "gist_zh": "自动化再强，也有五件事得由人做：要不要做、危险代码、架构、验证证据、承担责任。作者逐条给了理由。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Having a senior engineer stop working to review a common error is an expensive process compared to automating that process.",
+          "让一位资深工程师停下手里的活去看一个常见错误，相比把这件事自动化，代价很高。"
+        ],
+        [
+          "Human reviewers are still essential for some tasks:",
+          "但对有些任务，人审仍然不可替代："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Should we even build this?",
+            "这东西到底该不该做？"
+          ],
+          [
+            "Deciding whether or not to build something, setting the vision, taste, and goals for the product.",
+            "决定要不要做某个东西、为产品定方向、定品味、定目标。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "One team that claims they have solved the bottleneck of code review still performs human review for changes from outside the team to ensure that it is the right thing to build.",
+            "有一个团队声称自己已经解决了代码审查的瓶颈，但对来自团队外部的改动仍然保留人审，以确保要建的是对的东西。"
+          ]
+        ]
+      ],
+      "depth": 1
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Auditing dangerous code (billing, auto-updater, CI workflows).",
+            "审计危险代码（计费、自动更新器、CI 工作流）。"
+          ]
+        ],
+        [
+          [
+            "Architecture review, because those choices set the conventions others follow.",
+            "架构审查，因为这些选择会成为别人遵循的约定。"
+          ]
+        ],
+        [
+          [
+            "Verifying proofs (test output, commands run, screenshots, reviewer comments).",
+            "验证证据（测试输出、跑过的命令、截图、审查者评论）。"
+          ],
+          [
+            "If you can't describe what the checks would miss, don't ask for a 👍, you need a real review!",
+            "如果你说不清这些检查会漏掉什么，就别只求一个 👍，你需要一次真正的审查！"
+          ]
+        ],
+        [
+          [
+            "Taking responsibility.",
+            "承担责任。"
+          ],
+          [
+            "A person answers for every change that ships, whoever typed it.",
+            "每一个上线的改动都由一个人负责，不管是谁敲的代码。"
+          ]
+        ]
+      ]
+    }
+  ]
+}

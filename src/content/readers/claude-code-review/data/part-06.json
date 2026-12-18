@@ -1,0 +1,174 @@
+{
+  "id": "layers3",
+  "num": "",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "第 5–7 项讲人的位置、合并的机制和最后一道防线：风险档位决定几个人批、批准只绑那一次提交、合并队列与功能开关怎么用，末端是回滚。",
+  "blocks": [
+    {
+      "t": "h3",
+      "en": "5. Human approval, scaled by risk",
+      "zh": "5. 按风险分级的批准"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Some changes are more risky than others (e.g. a docs fix vs. an auto-updater change), so they require different levels of review.",
+          "有些改动比另一些更有风险（比如改文档 vs. 改自动更新器），所以需要的审查程度也不同。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "figC"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The tier is determined by the change, not the author.",
+          "风险档位（tier）由改动本身决定，不由作者决定。"
+        ],
+        [
+          "A classifier determines the risk level based on the change.",
+          "一个分类器根据改动内容判定风险等级。"
+        ],
+        [
+          "Another classifier determines if a particular change actually requires another approval, even if the tier does not say it does.",
+          "还有另一个分类器判断：某次改动是否实际需要再一个人批准，即使档位上说不需要。"
+        ],
+        [
+          "Some paths always require another approval -- anything marked as sensitive by owners, and any CI workflow file.",
+          "有些路径永远需要再一个人批准——所有被所有者标记为敏感的路径，以及任何 CI 工作流文件。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Only authors on the repo's trusted list receive relaxed review requirements, and that's generally the team that owns the repo.",
+          "只有仓库信任名单（trusted list）上的作者才能享受放宽的审查要求，这个名单基本上就是拥有这个仓库的团队。"
+        ],
+        [
+          "All others require a second person to approve.",
+          "其它所有人都需要第二个人来批准。"
+        ],
+        [
+          "Agent approvals don't count as human approvals.",
+          "智能体的批准不算人工批准。"
+        ],
+        [
+          "Automated review can clear a low-risk change, but it can't stand in for a human when one is required.",
+          "自动审查可以为一个低风险改动放行，但需要人来批的时候，它顶替不了人。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The author of the change is responsible for it, so if an agent authors a PR the operator of the agent is always counted as one of the required reviewers.<sup class='tn' data-note='N3'>3</sup>",
+          "改动的作者对它负责，所以如果 PR 是智能体写的，智能体的操作者始终算作必需的审查人之一。<sup class='tn' data-note='N3'>3</sup>"
+        ],
+        [
+          "A PR approval is only good for one commit.",
+          "一次 PR 批准只对一次提交有效。"
+        ],
+        [
+          "If a new commit lands that can't be trusted (e.g. an agent pushed something, or someone resolved a merge by hand), the PR must be reapproved.",
+          "如果之后落进来一个不可信的提交（比如智能体推了东西上来，或者有人手工解决了一次合并），这个 PR 就必须重新批准。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "6. Merge queue, feature flags and staged rollouts",
+      "zh": "6. 合并队列、功能开关与分阶段发布"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The merge queue ensures that all the checks run on main with the change applied.",
+          "合并队列（merge queue）保证所有检查都在「把这次改动应用上去的」最新 main 上重跑一遍。"
+        ],
+        [
+          "This prevents merging two successful PRs into a broken main.",
+          "这样就避免了「两个各自都通过的 PR 合到一起，却把 main 弄坏」的情况。"
+        ],
+        [
+          "Typically, new features are rolled out behind a feature flag, with Anthropic employees getting access first.",
+          "通常，新功能会挂在一个功能开关（feature flag）后面分阶段发布，Anthropic 员工先拿到访问权限。"
+        ],
+        [
+          "Because we use the product extensively, we often notice regressions before our users do.",
+          "因为我们在大量使用自己的产品，所以常常在用户之前就发现回归问题。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When we roll out publicly, changes go to the latest channel first, and the stable channel trails behind.",
+          "对外发布时，改动先进 latest 通道，stable 通道跟在后面。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "7. Fast feedback and rollback",
+      "zh": "7. 快速反馈与回滚"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Some bad merges will inevitably make it through.",
+          "有些坏合并终究会漏过去。"
+        ],
+        [
+          "This is our last line of defense, focused on identifying these as quickly as possible.",
+          "这是我们的最后一道防线，重点是尽快把它们识别出来。"
+        ],
+        [
+          "Changes behind feature flags can be disabled without deploying.",
+          "挂在功能开关后面的改动，不用部署就能关掉。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Claude Code runs a weekly on-call rotation and any incident reviews involve looking back to see what layer should have caught the problem.",
+          "Claude Code 有每周轮换的 on-call 值班，任何事故复盘都会往回看：本该是哪一层抓住这个问题。"
+        ],
+        [
+          "It's still up to the author and on-call to notice bad merges, in addition to monitoring the revert and incident dashboards.",
+          "除了盯着撤销与事故看板之外，发现坏合并仍然要靠作者和值班的人。"
+        ],
+        [
+          "We don't yet have circuit breaker mechanisms that adjust approval requirements based on these, but it's something we're looking into as we're making progress toward less human intervention in merging.",
+          "我们还没有那种「据此调整批准要求」的熔断机制，但随着我们朝着「合并需要的人工介入更少」推进，这件事我们正在研究。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "One team member noted that slowing down and reducing output can actually improve accuracy, but that's mostly because the amount of work being done decreases overall.",
+          "有位团队成员指出，放慢速度、减少产出其实能提高准确率，但这主要是因为单位时间里做的工作总量变少了。"
+        ],
+        [
+          "Our priority is really on improving our ability to identify and correct issues quickly.",
+          "我们的优先级，确实是把「快速发现问题并修正」的能力提高。"
+        ]
+      ]
+    }
+  ]
+}

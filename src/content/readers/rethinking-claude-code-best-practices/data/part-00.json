@@ -1,0 +1,199 @@
+{
+ "id": "intro",
+ "num": "",
+ "level": 0,
+ "head_en": "",
+ "head_zh": "",
+ "gist_zh": "作者先回顾旧会话：模型停得早，人也得逐步批准；如今模型能连续跑几小时、还能编排别的会话，于是「引导、审批、检查、编排」这些事必须交给别的东西接手。接手的只有三层：模型、harness（Claude Code）、运行环境。全文分四部分：引导、审批、检查、编排。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Our best practices moved from the prompt to your setup.",
+     "我们的最佳实践已经从「提示词」转向了「你的配置」。"
+    ],
+    [
+     "Here’s how to set up long-running sessions that are more secure, stay on task, and end up with code that passes your checks.",
+     "下面来讲怎样搭起更安全、能始终对准任务、最终还能让代码通过你自己检查的长时运行会话。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Our best practices for Claude Code have shifted a lot this year.",
+     "今年，我们针对 Claude Code 的最佳实践发生了很大变化。"
+    ],
+    [
+     "They used to be about <a data-link='L1'>the prompt</a>; you wanted to make sure that you were prompting the model in the right way, and giving it enough context to work with.",
+     "它们过去讲的是<a data-link='L1'>提示词</a>：你要确保自己用正确的方式提示模型，并给它足够多可供处理的上下文。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Now they're a lot more about <a data-link='L2'>your setup</a>.",
+     "现在，它们更多讲的是<a data-link='L2'>你的整体配置</a>。"
+    ],
+    [
+     "Models have gotten really good at understanding our intent and running for hours at a time, so now you want to make sure that your long-running sessions run in a secure way and that you end up with high-quality code that passes your own verification.",
+     "模型已经很擅长理解我们的意图、连续运行好几个小时，所以现在你要确保的是：长时运行的会话足够安全，并且最终拿到的是能通过你自己验证的高质量代码。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This article is for both you <i>and</i> Claude.",
+     "这篇文章既是写给你的，<i>也</i>是写给 Claude 的。"
+    ],
+    [
+     "You can just paste it into your session (there are example prompts you can copy directly, and <a data-link='L3'>one at the end</a> that sets it all up!), but I'd love for you to spend some time reading it too.",
+     "你可以直接把它粘贴到你的会话里（里面有可以直接复制的示例提示词，末尾还有<a data-link='L3'>一段</a>能把这一切都配好！），不过我也希望你自己花点时间读一读。"
+    ],
+    [
+     "A lot of this depends on your own project and goals, so it really helps to know why each part is there.",
+     "这里面很多东西取决于你自己的项目和目标，所以弄明白每一部分为什么在这里，确实很有帮助。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Earlier this year, sessions used to look a bit like this:",
+     "今年早些时候，会话看起来大概是这样："
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig1"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "We'd use a model like Opus 4.5, which was a great model for its time, but compared to today it would stop a lot earlier.",
+     "我们会用 Opus 4.5 这样的模型——在它那个年代是很好的模型，但和今天比，它会早得多就停下来。"
+    ],
+    [
+     "It would run in smaller bursts, so we'd have to keep reminding it to \"keep going\", correcting it, reminding it to do things, and adding things like IMPORTANT to our CLAUDE.md file.",
+     "它一次只能跑一小段，所以我们得不断提醒它「继续」，纠正它，提醒它做事，还要往 CLAUDE.md 文件里加 IMPORTANT 之类的东西。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "And auto mode didn't exist yet at the start of the year, so we were approving almost every tool call (like <code>Edit</code> or <code>Bash</code>) manually.",
+     "而且年初还没有自动模式，所以几乎每个工具调用（比如 <code>Edit</code> 或 <code>Bash</code>）都要我们手动批准。"
+    ],
+    [
+     "Or maybe you were taking the riskier approach with <code>--dangerously-skip-permissions</code>.",
+     "或者，你可能在走风险更高的路子：用 <code>--dangerously-skip-permissions</code>。"
+    ],
+    [
+     "Either way, we as developers were very much in the loop: we usually knew what Claude was doing as we were writing the instructions and/or approving every step.",
+     "不管哪种，作为开发者的我们都深度在环：一边写指令、一边批准每一步，通常都知道 Claude 当时在做什么。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "But as these models got better at taking on bigger tasks, our sessions also changed.",
+     "但随着模型越来越擅长承担大任务，我们的会话方式也变了。"
+    ],
+    [
+     "Today, a lot of us on the Claude Code team are running many sessions at the same time, for example with <a data-link='L4'>Projects</a> or <a data-link='L5'>Claude Tag</a>.",
+     "今天，Claude Code 团队的很多人会同时跑很多个会话，比如用 <a data-link='L4'>Projects</a> 或 <a data-link='L5'>Claude Tag</a>。"
+    ],
+    [
+     "Some of them run <a data-link='L6'>in the cloud</a> for hours, verifying their own results along the way, and we even have sessions orchestrate other sessions.",
+     "有些会话<a data-link='L6'>在云端</a>连续跑上几个小时，一边跑一边验证自己的结果；我们甚至会让一些会话来编排另一些会话。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig2"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "So naturally, the best practices changed as well.",
+     "所以很自然，最佳实践也跟着变了。"
+    ],
+    [
+     "Whereas they used to assume we were in the loop to steer sessions, approve commands, say no, check the output, and start them, that's just no longer feasible at every step of these long-running sessions.",
+     "以前它们默认我们人在环里：引导会话、批准命令、说「不行」、检查输出、启动会话；但在这种长时运行的每一步都这么做，已经不再现实。"
+    ],
+    [
+     "As the models get better we hand more off to Claude, but the steering, approving and checking still has to happen.",
+     "模型越强，我们交给 Claude 的就越多，但引导、审批和检查仍然必须发生。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "That means that everywhere we step out of the loop, something else has to take over.",
+     "这意味着：我们每从环里退出一步，就得有别的什么接手。"
+    ],
+    [
+     "That's either the <b>model</b>, the <b>harness</b> (so Claude Code itself), or the <b>environment</b> it's running in (like your laptop, a sandbox, or a machine in the cloud).<sup class='tn' data-note='N1'>1</sup>",
+     "接手的要么是<b>模型</b>，要么是 <b>harness</b>（运行框架，也就是 Claude Code 本身），要么是它运行的<b>环境</b>（比如你的笔记本、沙箱，或云端的一台机器）。<sup class='tn' data-note='N1'>1</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "So if we aren't in the loop to approve every command and we're running so many sessions at the same time, there are two questions:",
+     "那么，如果我们不在环里批准每一条命令，同时又同时跑着这么多会话，就有两个问题："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "How can we make sure that the code it's writing is still high-quality?",
+      "怎么确保它写出来的代码仍然是高质量的？"
+     ]
+    ],
+    [
+     [
+      "And most importantly, if these sessions are running for hours without our supervision, how can we make sure that it's running safely?",
+      "而最重要的是：如果这些会话一连几个小时都没人盯着，怎么确保它运行得安全？"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Let's go through that by taking this old session and seeing what we have to change.",
+     "我们就拿这个旧会话走一遍，看看需要改什么。"
+    ],
+    [
+     "We'll do it in four parts: steering, approving, checking, and orchestrating.",
+     "我们会分四部分来讲：引导、审批、检查、编排。"
+    ]
+   ]
+  }
+ ]
+}

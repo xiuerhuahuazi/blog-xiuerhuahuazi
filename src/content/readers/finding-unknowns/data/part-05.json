@@ -1,0 +1,70 @@
+{
+  "id": "during",
+  "num": "05",
+  "level": 2,
+  "head_en": "During implementation",
+  "head_zh": "实现之中",
+  "gist_zh": "计划再周全，实现里也总有未知的未知蹲着。作者的两个动作：换一个新会话把计划与原型喂进去；让 Claude Code 随手记一份 implementation-notes.md，遇到必须偏离计划的边界情况时，选保守做法、记一笔、继续走。",
+  "blocks": [
+    { "t": "h3", "en": "Implementation notes", "zh": "实施笔记" },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Once I am satisfied with my plan, I make a new session and pass any artifacts to the prompt.",
+          "计划让我满意之后，我会开一个新会话，把所有产物都塞进提示词里。"
+        ],
+        [
+          "For example, I might pass in a spec file and a prototype and ask an agent to implement it.",
+          "比如把一份规格文件和一份原型传进去，让智能体照着实现。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "But the truth is that no matter how much planning you do, there are always unknown unknowns lurking.",
+          "但实话是：不管你计划得多细，总还有未知的未知蹲在暗处。"
+        ],
+        [
+          "The agent may find during its work that it needs to take a different tack due to an edge case it found in the code.",
+          "智能体干活时可能发现，代码里冒出的某个边界情况逼着它换一条路走。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "I ask Claude Code to keep a temporary ‘<a data-link='L5'>implementation-notes.md</a>’ (or .html) file where it keeps track of decisions it makes so we can learn from our next attempt.",
+          "我会让 Claude Code 随手维护一份临时的「<a data-link='L5'>实施笔记</a>」（implementation-notes.md，或者 .html），把途中做过的决定记下来，好让下一次尝试能从里面学到东西。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Example prompts:</b>",
+          "<b>示例提示词：</b>"
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "\"Keep an <a data-link='L5'>implementation-notes.md</a> file.",
+            "“维护一个<a data-link='L5'>实施笔记文件</a>。"
+          ],
+          [
+            "If you hit an edge case that forces you to deviate from the plan, pick the conservative option, log it under 'Deviations', and keep going.\"",
+            "如果撞上某个边界情况、逼得你偏离计划，就选那个保守的做法，把它记在「Deviations」（偏离）栏下，然后接着往下做。”"
+          ]
+        ]
+      ]
+    }
+  ]
+}

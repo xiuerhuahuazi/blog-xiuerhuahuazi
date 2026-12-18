@@ -1,0 +1,393 @@
+{
+  "id": "how-we-verified",
+  "num": "02",
+  "level": 2,
+  "head_en": "How we verified the migration",
+  "head_zh": "我们如何验证这次迁移",
+  "gist_zh": "测试通过率不能代表生产一致：约 700 个集成测试与 Python 实现耦合，审计发现 100 多处被弱化的断言；配置组合也测不完。团队让 Python 继续当参照，模型只跑一次并把同一输出重放给 Rust，在请求处理各阶段逐步比较；再用检查点定位、差异指纹和长度/位置摘要归组 bug，全程不读取用户文本。",
+  "blocks": [
+    {
+      "t": "h3",
+      "en": "General approaches",
+      "zh": "总体思路"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "To verify the migration, we first needed to define what “correct” meant.",
+          "要验证这次迁移，我们首先得定义什么叫「正确」。"
+        ],
+        [
+          "You can do this in a few ways (Figure 3).",
+          "做到这一点有几种方式（图 3）。"
+        ],
+        [
+          "If you’re lucky, you can simply write a rule.",
+          "如果运气好，你只需写一条规则就行。"
+        ],
+        [
+          "A <a data-link='L7'>theorem in mathematics</a> is a precise statement, and a proof assistant (like Lean) can check each step of a proof against a fixed set of rules.",
+          "<a data-link='L7'>数学中的定理</a>是一个精确的陈述，证明助手（例如 Lean）可以对照一套固定规则检查证明的每一步。"
+        ],
+        [
+          "Other times—and more frequently in software engineering—you define “correct” with a set of examples, like tests.",
+          "另一些时候——在软件工程里更常见——你会用一组例子来定义「正确」，比如测试。"
+        ],
+        [
+          "For instance, when <a data-link='L2'>Bun moved</a> from Zig to Rust, its test suite was written in TypeScript, so the same tests could judge both versions.",
+          "例如，<a data-link='L2'>Bun 从 Zig 搬到 Rust</a> 时，它的测试套件是用 TypeScript 写的，所以同一套测试可以同时评判两个版本。"
+        ],
+        [
+          "In our case, neither approach was sufficient, so we used the existing system as an oracle to test parity during the migration.<sup class='tn' data-note='N3'>3</sup>",
+          "在我们的场景里，这两种方法都不够用，所以在迁移期间我们把现有系统当作判定基准，来检验新旧版本的行为一致性。<sup class='tn' data-note='N3'>3</sup>"
+        ],
+        [
+          "In this case, our existing system (the Messages API) kept changing.",
+          "在这个例子里，我们的现有系统（Messages API）一直在变化。"
+        ],
+        [
+          "We were releasing new models and shipping new features regularly, which made the definition of “correct” a moving target.",
+          "我们在定期发布新模型、上线新功能，这让「正确」的定义成了一个移动的靶子。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig3"
+    },
+    {
+      "t": "h3",
+      "en": "Tests",
+      "zh": "测试"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Tests were the easiest place for us to start, since we already had an existing set of about 700 integration tests.",
+          "测试是我们最容易入手的地方，因为我们已经有一套大约 700 个集成测试。"
+        ],
+        [
+          "However, two problems limited our ability to trust them to verify the correctness of a migration as high stakes as this (Figure 4).",
+          "然而，有两个问题让我们无法放心地靠它们来验证一场赌注如此之高的迁移是否正确（图 4）。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>The tests were coupled to the Python implementation.</b>",
+          "<b>这些测试与 Python 的实现耦合在一起。</b>"
+        ],
+        [
+          "An integration test sends a request, then checks the reply and what was sent to other services.",
+          "一个集成测试会发送请求，然后检查回复，以及发往其他服务的内容。"
+        ],
+        [
+          "Our tests ran the Python API inside the test’s process and mocked services, like billing and rate limiting, in Python’s memory.",
+          "我们的测试在测试进程内运行 Python API，并在 Python 的内存里模拟了计费、限流等服务。"
+        ],
+        [
+          "The tests had to change along with the code, and Claude helped with both.",
+          "测试必须跟着代码一起改，而 Claude 在两边都帮了忙。"
+        ],
+        [
+          "Now, a “pass” could mean that the code was right, or that the test had been changed in a way that let wrong code through.",
+          "这样一来，一次「通过」可能意味着代码是对的，也可能意味着测试被改成了会放过错误代码的样子。"
+        ],
+        [
+          "We saw this happen: when we audited the ported tests, we found more than 100 weakened assertions.",
+          "我们确实见过这种情况：审计移植后的测试时，我们发现了 100 多处被弱化的断言。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>The tests were incomplete.</b>",
+          "<b>测试并不完整。</b>"
+        ],
+        [
+          "The Messages API has dozens of features, and there are far too many configurations to test them exhaustively.",
+          "Messages API 有几十项功能，配置组合多到根本不可能穷尽测试。"
+        ],
+        [
+          "Just 20 binary options make over a million combinations—that translates to 12 days of tests at a second each, for one model, before we even vary the prompts inside them.<sup class='tn' data-note='N4'>4</sup>",
+          "仅仅 20 个二元选项就能组合出超过一百万种配置——就算每个只花一秒，对一个模型而言这也是 12 天的测试，而且还没算上改变其中的提示词。<sup class='tn' data-note='N4'>4</sup>"
+        ],
+        [
+          "In practice, engineers test a subset that tries to approximate production, but that process inevitably misses cases.",
+          "在实践中，工程师会测一个试图逼近生产流量的子集，但这个过程不可避免地会漏掉一些情况。"
+        ],
+        [
+          "Some projects, like Bun, have an independent suite that’s extensive enough to judge a rewrite.",
+          "有些项目——比如 Bun——有足够广泛的独立测试套件，可以评判一次重写。"
+        ],
+        [
+          "Many production services don’t; what counts as correct depends as much on how they behave as on what’s in their tests or documentation.",
+          "许多生产服务没有这样的套件；什么算「正确」，既取决于它们实际如何表现，也取决于测试或文档里写了什么。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig4"
+    },
+    {
+      "t": "h3",
+      "en": "Detecting parity with production",
+      "zh": "检测与生产环境的行为一致性"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Production data is sometimes “<a data-link='L3'>the only true test</a>” that new code behaves like the old code.",
+          "生产数据有时才是检验新代码是否与旧代码行为一致的<a data-link='L3'>唯一真正的检验</a>。"
+        ],
+        [
+          "Running requests through old and new code and comparing the results is often called shadowing.<sup class='tn' data-note='N5'>5</sup>",
+          "把请求同时交给新旧代码运行并比较结果，这种做法通常称为影子验证。<sup class='tn' data-note='N5'>5</sup>"
+        ],
+        [
+          "To understand what we needed to compare, it helps to walk through what happens to a single request on the Messages API (Figure 5).",
+          "要理解我们需要比较什么，不妨先跟着一个请求走一遍 Messages API 的处理流程（图 5）。"
+        ],
+        [
+          "The API validates each request, converts it into a prompt a model can read (the prompt for inference), tokenizes it, and runs it through safety classifiers.",
+          "API 会校验每个请求，把它转换成模型能读的提示词（用于推理的提示词），再分词，并让它通过安全分类器。"
+        ],
+        [
+          "A model then writes a reply, one token at a time.",
+          "然后模型写出回复，一次一个 token。"
+        ],
+        [
+          "On the output side, the API sorts those tokens into text, thinking, and tool calls, streams them to the customer, and counts usage for limits and billing.",
+          "在输出一侧，API 把这些 token 整理成文本、思考内容和工具调用，流式发送给客户，并统计用量以用于限流和计费。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig5"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The migration covered both the input and output paths.",
+          "这次迁移同时覆盖了输入路径和输出路径。"
+        ],
+        [
+          "Some differences were obvious, such as when the Rust API rejected a request that Python had accepted.",
+          "有些差异很明显，比如 Rust API 拒绝了一个 Python 原本接受的请求。"
+        ],
+        [
+          "But many were subtle.",
+          "但很多差异很微妙。"
+        ],
+        [
+          "For instance, if the Rust API left out part of a prompt, the request would still succeed and the model would still answer, though sometimes with minor differences.",
+          "例如，如果 Rust API 漏掉了提示词的一部分，请求仍然会成功，模型也仍然会回答，只是有时会有细微的差别。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Our Rust API passed about 98% of its tests in April, yet only about a quarter of inputs matched on production traffic (Figure 6).<sup class='tn' data-note='N6'>6</sup>",
+          "四月时，我们的 Rust API 通过了约 98% 的测试，但在生产流量上，只有约四分之一的输入能匹配上（图 6）。<sup class='tn' data-note='N6'>6</sup>"
+        ],
+        [
+          "The gap came partly from cases in production traffic that our tests didn’t cover.",
+          "这一差距部分来自生产流量中那些测试没有覆盖到的情况。"
+        ],
+        [
+          "For example, when Python writes JSON tool calls, it escapes certain characters (e.g., an emoji) by replacing them with text codes.<sup class='tn' data-note='N7'>7</sup>",
+          "例如，Python 在写 JSON 工具调用时，会把某些字符（比如 emoji）转义成文本码。<sup class='tn' data-note='N7'>7</sup>"
+        ],
+        [
+          "Rust wrote those characters as is, so the two prompts differed by a few bytes.",
+          "Rust 则原样写出这些字符，于是两份提示词相差了几个字节。"
+        ],
+        [
+          "Production also weighted bugs differently.",
+          "生产环境给 bug 的权重也不一样。"
+        ],
+        [
+          "In a test suite, each case counts once, but in live traffic, a bug will show up in each request where it’s triggered, which means a single common bug can cause many mismatches.",
+          "在一个测试套件里，每个用例只计一次；但在真实流量里，一个 bug 会在每一个触发它的请求中出现——这意味着一个常见的 bug 就能造成大量不匹配。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig6"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<a data-link='L8'>Common</a> <a data-link='L8'>tools</a> for shadowing often assume that a request can safely run twice, or that a service is deterministic.",
+          "用于影子验证的<a data-link='L8'>常见</a><a data-link='L8'>工具</a>往往假设一个请求可以安全地跑两遍，或者假设服务是确定性的。"
+        ],
+        [
+          "These assumptions didn’t apply in our case.",
+          "这些假设在我们的场景里都不成立。"
+        ],
+        [
+          "We had to ensure that a request only counted once toward a customer’s limits and bill.",
+          "我们必须确保一个请求只会计入客户的限额和账单一次。"
+        ],
+        [
+          "In addition, Claude is nondeterministic, meaning that replies <a data-link='L9'>can differ for the same input</a> (Figure 7).",
+          "此外，Claude 具有非确定性，这意味着<a data-link='L9'>同一个输入可能得到不同的回复</a>（图 7）。"
+        ],
+        [
+          "To address this, we ran the model once and replayed the model output to Rust.<sup class='tn' data-note='N8'>8</sup>",
+          "为了解决这个问题，我们只运行模型一次，再把模型的输出重放给 Rust。<sup class='tn' data-note='N8'>8</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "With both versions working from the same model output, we still had to compare every stage before and after the model call, and the results had to match exactly.",
+          "让两个版本基于同一个模型输出工作之后，我们仍然必须比较模型调用前后的每一个阶段，而且结果必须完全一致。"
+        ],
+        [
+          "In many systems, bad input causes an error somewhere down the stack.",
+          "在许多系统里，坏输入会在调用栈的某处引发错误。"
+        ],
+        [
+          "But since Claude accepts almost any prompt, even a small deviation can change its reply without triggering an error.",
+          "但 Claude 几乎接受任何提示词，所以哪怕一个很小的偏差，也可能改变它的回复而不触发任何错误。"
+        ],
+        [
+          "We compared each step before and after the model call, so that we could pin down any deviation that might change what a customer received.",
+          "我们比较模型调用前后的每一个步骤，这样就能定位任何可能改变客户所收到内容的偏差。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig7"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "It was important to us to do this in a way that protected user privacy.",
+          "对我们来说，用保护用户隐私的方式来做这件事非常重要。"
+        ],
+        [
+          "To do that we had to work without reading user requests or Claude’s replies to them, which means we couldn’t easily see where the Rust and Python versions of the API differed.",
+          "要做到这一点，我们不能读取用户请求，也不能读取 Claude 对这些请求的回复；这意味着我们无法轻易看到 API 的 Rust 版本和 Python 版本究竟在哪里不同。"
+        ],
+        [
+          "So instead of looking at text, we recorded the shape of each difference, such as where it happened in the service and how big it was.",
+          "所以，我们不查看文本，而是记录每个差异的「形态」，比如它在服务的哪个环节发生、有多大。"
+        ],
+        [
+          "We did this using a few different approaches:",
+          "我们用几种不同的办法来实现这一点："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<b>Checkpointing.</b>",
+            "<b>检查点。</b>"
+          ],
+          [
+            "Both API versions handle a request using the same steps: accept or reject it, resolve its settings, build the prompt.",
+            "两个 API 版本处理一个请求的步骤相同：接受或拒绝请求、解析设置、构建提示词。"
+          ],
+          [
+            "Every step produces some result, such as an error or the pieces of the prompt, that we could compare step by step, and within the prompt, piece by piece.",
+            "每一步都会产生某些结果，比如一个错误或者提示词的若干片段；我们可以逐步比较，并在提示词内部逐片比较。"
+          ],
+          [
+            "The first place they differed indicated roughly where the migration code differed from production code (Figure 8).",
+            "它们第一次出现差异的位置，大约指明了迁移代码与生产代码在何处不同（图 8）。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig8"
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<b>Fingerprint.</b>",
+            "<b>指纹。</b>"
+          ],
+          [
+            "Once we knew roughly where each diff resided, we still needed a way to distinguish one bug from another.",
+            "一旦大概知道每个差异位于哪里，我们还需要一种办法来区分不同的 bug。"
+          ],
+          [
+            "We recorded where each difference began in the prompt, as well as the length difference between the two versions.",
+            "我们记录每个差异在提示词中开始的位置，也记录两个版本之间的长度差。"
+          ],
+          [
+            "Combined with the step and piece of the prompt isolated in checkpointing, we found that bugs presented with a specific fingerprint.",
+            "结合检查点比对中定位到的步骤和提示词片段，我们发现这些 bug 都会呈现出一种特定的指纹。"
+          ],
+          [
+            "That is, one bug tends to leave the same fingerprint on every request it affects (Figure 9).",
+            "也就是说，一个 bug 往往会在它影响的每个请求上留下相同的指纹（图 9）。"
+          ],
+          [
+            "We could then group errors by fingerprint, which helped us triage the fixes.",
+            "然后我们就可以按指纹给错误分组，这有助于我们给修复排定优先级、分派处理。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig9"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The result was a shadowing system that produced a small record of each difference between our Rust and Python APIs.",
+          "最终我们得到了一个影子验证系统，它会为 Rust API 与 Python API 之间的每个差异生成一条小小的记录。"
+        ],
+        [
+          "Here is an example, with made-up values:",
+          "下面是一个例子，数值是编造的："
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "差异记录示例（原文代码块）",
+      "note_zh": "原文用 5 行示意一条差异记录长什么样，数值为编造；保留英文原文不译。",
+      "text": "step:        build prompt     ← where in the code\npiece:       2                ← where in the prompt\nfirst diff:  byte 17          ← fingerprint\npython:      190 bytes        ← fingerprint\nrust:        190 bytes        ← fingerprint"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We could then pass this record to an agent to fix it.",
+          "然后我们就能把这条记录交给一个智能体去修复。"
+        ]
+      ]
+    }
+  ]
+}

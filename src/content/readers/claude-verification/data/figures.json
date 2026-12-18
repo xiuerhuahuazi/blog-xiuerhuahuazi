@@ -1,0 +1,18 @@
+{
+  "figures": [
+    {
+      "id": "fig1",
+      "alt_en": "FIG A A unit test may show “Error: Timeout after 30 seconds,” but an end-to-end test can show a screenshot with a description of what’s broken.",
+      "title_zh": "单元测试失败 vs 端到端测试失败",
+      "caption_zh": "左边是单元测试失败：只有一行「Error: Timeout after 30s」，caption 写着「像蒙着眼打枪，没有步骤、没有轨迹」。右边是端到端测试失败：给出分步轨迹（注册 ✓、加购 ✓、结账 ✗、确认页未到达）、一张结账页截图，并明确指出「Place order 按钮一直灰着，因为支付表单没加载」。",
+      "how_to_read": [
+        "先看左侧标题「UNIT TEST FAILURE」：终端里只有 FAIL 与 Error: Timeout after 30s，你将拿不到任何关于「哪一步坏了」的信息。",
+        "再看右侧「END-TO-END TEST FAILURE」：TRACE 一栏用 ✓/✗ 标出注册、加购、结账、确认页四步，✗ 落在 Checkout。",
+        "SCREENSHOT 一栏是 shop.example/checkout 的真实截图，Payment 表单下方红字写着 “Payment form failed to load”。",
+        "底部「WHAT STEP FAILED」把结论写成一句话：Place order 一直不可点，因为支付表单从未加载。"
+      ],
+      "takeaway_zh": "端到端测试的产出不是「失败了」，而是「哪一步、为什么、长什么样」。",
+      "frame_note_zh": ""
+    }
+  ]
+}

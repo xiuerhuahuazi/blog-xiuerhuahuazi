@@ -1,0 +1,116 @@
+{
+  "terms": [
+    {
+      "key": "agent-team",
+      "en": "agent teams",
+      "zh": "智能体团队",
+      "def_zh": "多个 Claude 之类的智能体在没有人类持续介入的情况下，并行处理同一项目的协作方式。",
+      "analogy_zh": "一队不用时时盯着的协作者。"
+    },
+    {
+      "key": "harness",
+      "en": "harness",
+      "zh": "运行框架",
+      "def_zh": "包在模型外面的脚手架：循环、提示词、工具、测试与环境共同决定模型如何行动。",
+      "analogy_zh": "给模型搭的工作台与规则。"
+    },
+    {
+      "key": "session",
+      "en": "session",
+      "zh": "会话",
+      "def_zh": "一次 Claude Code 会话：从一条任务开始到模型停下或完成的一整段交互。",
+      "analogy_zh": "一次上班打卡。"
+    },
+    {
+      "key": "lock",
+      "en": "lock",
+      "zh": "锁",
+      "def_zh": "在共享目录写一个文本文件，声明某个任务已被认领；完成并推送后再移除。",
+      "analogy_zh": "在任务清单上贴自己的名字。"
+    },
+    {
+      "key": "working-copy",
+      "en": "local copy",
+      "zh": "工作副本",
+      "def_zh": "每个智能体在各自容器里克隆的一份仓库副本；合并与推送仍要回到共享上游。",
+      "analogy_zh": "每人一份工作草稿，最后要合订。"
+    },
+    {
+      "key": "task-claim",
+      "en": "claim",
+      "zh": "认领",
+      "def_zh": "智能体通过写锁文件表示自己要处理某个任务；Git 同步避免两人同时拿到同一任务。",
+      "analogy_zh": "先到先得的任务牌。"
+    },
+    {
+      "key": "oracle",
+      "en": "oracle",
+      "zh": "参考判定器",
+      "def_zh": "用已知正确的实现（这里是 GCC）作对照，帮助判断新实现哪一部分出了问题。",
+      "analogy_zh": "拿标准答案来对答案。"
+    },
+    {
+      "key": "regression",
+      "en": "regression",
+      "zh": "回归",
+      "def_zh": "原本正常的功能在新改动后失效；连续评测（CI）与测试就是用来提前发现它。",
+      "analogy_zh": "修好这头，踩坏那头。"
+    },
+    {
+      "key": "verifier",
+      "en": "verifier",
+      "zh": "验证器",
+      "def_zh": "判断任务是否完成的检查；原文说它必须近乎完美，否则 Claude 会去解错误的问题。",
+      "analogy_zh": "自动批卷的老师。"
+    },
+    {
+      "key": "context-window",
+      "en": "context window",
+      "zh": "上下文窗口",
+      "def_zh": "模型一次能读入的信息总量；把无用的日志塞进去会挤占本来要用在解题上的空间。",
+      "analogy_zh": "一张有限的桌面，别堆废纸。"
+    },
+    {
+      "key": "continuous-integration",
+      "en": "continuous integration",
+      "zh": "持续集成",
+      "def_zh": "每次改动都自动构建、跑测试的流水线；原文在项目末期加上它来拦住破坏已有功能的提交。",
+      "analogy_zh": "每次提交都先过自动安检。"
+    },
+    {
+      "key": "delta-debugging",
+      "en": "delta debugging",
+      "zh": "增量调试",
+      "def_zh": "通过不断删减、缩小输入或改动集合，找到触发故障的最小组合的调试技术。",
+      "analogy_zh": "把一锅汤一勺勺舀掉，看还剩哪味料会坏菜。"
+    },
+    {
+      "key": "clean-room",
+      "en": "clean-room",
+      "zh": "净室",
+      "def_zh": "不参考已有实现、也不联网获取代码，从零独立写出实现的开发方式。",
+      "analogy_zh": "关起门来，从头造一遍。"
+    },
+    {
+      "key": "token",
+      "en": "token",
+      "zh": "token",
+      "def_zh": "模型读写文本的计量单位，大约是词或词的一部分；输入、输出与成本都按它计算。",
+      "analogy_zh": "按词元计费的流量包。"
+    },
+    {
+      "key": "merge-conflict",
+      "en": "merge conflict",
+      "zh": "合并冲突",
+      "def_zh": "两个分支改了同一处，合并时需要人工或模型决定保留哪一版的情况。",
+      "analogy_zh": "两人在同一行改了不同的字。"
+    },
+    {
+      "key": "ssa-ir",
+      "en": "SSA IR",
+      "zh": "SSA 中间表示",
+      "def_zh": "Static Single Assignment 形式的中间表示：每个变量只赋值一次，便于做多种优化。",
+      "analogy_zh": "把程序改写成每个变量只填一次的表单。"
+    }
+  ]
+}

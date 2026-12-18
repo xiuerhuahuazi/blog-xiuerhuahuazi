@@ -1,0 +1,130 @@
+{
+ "id": "progressive",
+ "num": "02",
+ "level": 2,
+ "head_en": "Using an agent loop with progressive disclosure",
+ "head_zh": "用「渐进披露」的智能体循环",
+ "gist_zh": "「渐进披露」是本文的技术核心：智能体先只看到技能和工具的简短说明，需要时才把完整内容加载进来。它一次解决三件事——共享上下文让答案更好、按需加载让提示词不必臃肿、模型本身变强让更多决策可以搬进模型。这三条合起来，就是「一个循环就够」的底气。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "The orchestrator-subagent design described above is a reasonable approach to coordinating specialists built across teams, but often a more effective approach can be <b>progressively disclosing context via skills</b> and <b>progressively disclosing tools via tool search</b>.",
+     "前面讲的「编排器 + 子智能体」设计，是在跨团队协调专家能力时一种合理的做法；但通常更有效的做法是：<b>通过技能（skills）渐进披露上下文</b>，以及<b>通过工具检索（tool search）渐进披露工具</b>。"
+    ],
+    [
+     "In other words, the agent sees short descriptions of the skills and tools, which are fully loaded only when needed.",
+     "换句话说，智能体一开始只看到这些技能和工具的简短说明，真正需要时才把完整内容加载进来。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "There are three reasons why this approach can make sense:",
+     "这个做法之所以成立，有三个原因："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "<b>Shared context produces better answers:</b> for longer-running agents, we want the context from several different tasks to sit in the main context window.",
+      "<b>共享上下文能产出更好的答案</b>：对运行时间较长的智能体来说，我们希望来自好几个不同任务的上下文都留在主上下文窗口里。"
+     ],
+     [
+      "An agent that has seen the result of each earlier step can connect them, which leads to richer outputs and better insights than a set of summaries handed back by subagents.",
+      "一个亲眼看过前面每一步结果的智能体，才能把这些结果串起来，产出比「由子智能体递回来的一堆摘要」更丰富的内容、更好的判断。"
+     ],
+     [
+      "It also means <a data-link='L6'>fewer context windows and fewer lossy handoffs</a>.",
+      "这也意味着<a data-link='L6'>更少的上下文窗口、更少的有损交接</a>。"
+     ]
+    ],
+    [
+     [
+      "<b>Progressive disclosure prevents context bloat:</b> <span class='typo' data-typo='0'>this techniqueallows</span> teams to build single agents that can accomplish a wide variety of tasks without requiring all of the context to be immediately loaded into one long system prompt.",
+      "<b>渐进披露能防止上下文膨胀</b>：团队因此可以构建单个智能体来完成五花八门的任务，而不必把所有上下文一股脑塞进一条很长的系统提示词里。"
+     ],
+     [
+      "This removes the main reason teams previously split work across subagents.",
+      "这也消除了团队过去把工作拆给子智能体的主要理由。"
+     ],
+     [
+      "In fact, we <a data-link='L7'>reduced Claude Code's system prompt for more advanced models by over 80%</a> which included cuts related to progressively disclosing skills and tools.",
+      "事实上，我们<a data-link='L7'>针对更强的模型把 Claude Code 的系统提示词减掉了 80% 以上</a>，其中一部分削减正是与「渐进披露技能和工具」相关的。"
+     ]
+    ],
+    [
+     [
+      "<b>Models are more capable:</b> starting with Opus 4.5, models became capable of managing far more in a single loop than most teams expected.",
+      "<b>模型本身更强了</b>：从 Opus 4.5 开始，模型能在单个循环里处理的事情，远超大多数团队的预期。"
+     ],
+     [
+      "You cannot turn off thinking on Opus 5.5, and Fable 5.1, and recent models increasingly narrate their progress and check their work as they go, which makes some harness elements redundant.",
+      "在 Opus 5.5 和 Fable 5.1<sup class='tn' data-note='N5'>4</sup> 上已经无法关闭「思考」（thinking），而且新近的模型会越来越多地边做边汇报进度、边做边检查自己的工作，这让 harness 里的一些部件变得多余。"
+     ],
+     [
+      "Each new model lets you move more of the decision-making out of the harness and into the model itself.",
+      "每出一代新模型，你都能把更多决策从 harness 挪进模型自身。"
+     ],
+     [
+      "A simpler loop is also easier to move to the next model; in migrations we have helped customers with, rigid multi-agent structures were often what stopped the new model from doing more of the work.",
+      "更简单的循环也更容易迁移到下一代模型；在我们帮客户做的迁移里，卡住新模型、让它做不了更多活的，往往就是那套僵化的多智能体结构。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The single agent loop design requires discipline: a carefully managed system prompt, skill and tool descriptions that trigger at the right times, and deliberate handling of context windows, memory, and note-taking.",
+     "单智能体循环的设计是有纪律要求的：系统提示词要精心维护；技能和工具的说明要在正确的时机被触发；上下文窗口、记忆、记笔记都要有意识地处理。"
+    ],
+    [
+     "This article goes deeper into migration and design considerations in subsequent sections.",
+     "本文后面的小节会更深入地讲迁移和设计上的考量。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "One central team should own end-to-end quality and the system prompt, vetting every new tool and eval before it ships.",
+     "应当有一个中央团队对端到端质量和系统提示词负责，任何新工具、新评测在交付前都要经过它把关。"
+    ],
+    [
+     "Keeping that central team small helps iteration move quickly and lowers coordination cost across a large org.",
+     "把这个中央团队保持在小规模，能让迭代跑得更快，也能降低大组织内部的协调成本。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "If you go the multi-agent route, start with the simplest pattern (generator-verifier, orchestrator-subagent, or other) that could work.",
+     "如果你还是走多智能体路线，就从「可能奏效的最简单模式」开始——生成器—验证器、编排器—子智能体，或者其他哪种都行。"
+    ],
+    [
+     "Decompose boundaries effectively by <b>dividing by context: give each subagent a piece of work that needs little from the rest of the system and have it hand back a compact result</b> (good candidates are independent research paths, separate components with clean interfaces, or black-box verification).",
+     "切分边界要切得有效，办法是<b>按上下文来分：给每个子智能体一块「几乎不需要系统其余部分」的工作，让它只递回一个紧凑的结果</b>（合适的候选是各自独立的研究路径、接口干净的独立组件，或者黑箱验证）。"
+    ],
+    [
+     "When agents are split by problem type, they engage in a “telephone game,” passing information back and forth with each handoff degrading fidelity.",
+     "如果按「问题类型」去拆智能体，它们就会陷入一场传话游戏<sup class='tn' data-note='N4'>5</sup>：信息来回传递，每交接一次，保真度就掉一档。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig2"
+  }
+ ]
+}

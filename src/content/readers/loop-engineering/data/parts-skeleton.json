@@ -1,0 +1,664 @@
+[
+ {
+  "id": "intro",
+  "num": "",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "",
+  "blocks": [
+   {
+    "t": "p",
+    "s": [
+     [
+      "Agents are useful because they help us automate work by taking actions in the real world.",
+      ""
+     ],
+     [
+      "But getting agents to do valuable work reliably takes more than just a good model: it requires a carefully designed harness that's fit to a set of tasks.",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "s": [
+     [
+      "The core agent algorithm is simple: give the LLM context and let it call tools in a loop until it's done.",
+      ""
+     ],
+     [
+      "This is the most fundamental loop.",
+      ""
+     ],
+     [
+      "But it’s far from the only loop that powers agents. \u0000L0\u0000 recently wrote a great piece on \u0000L1\u0000, the idea that you can stack and extend loops to build more effective agents.",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "s": [
+     [
+      "Here's how we think about that stack, and how to instrument each level with LangChain primitives.",
+      ""
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "loop-1-the-agent",
+  "num": "01",
+  "level": 2,
+  "head_en": "Loop 1: The Agent",
+  "head_zh": "",
+  "gist_zh": "",
+  "blocks": [
+   {
+    "t": "p",
+    "s": [
+     [
+      "At its core, an agent is just a model calling tools in a loop until a task is complete.",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "fig",
+    "fig": "fig1"
+   },
+   {
+    "t": "p",
+    "s": [
+     [
+      "This is what LangChain’s \u0000L2\u0000 gives you.",
+      ""
+     ],
+     [
+      "Pick any model, plug in tools, and you have a working agent loop. \u0000L3\u0000 are what give the agent the power to take action in the real world.",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "s": [
+     [
+      "Take our internal docs agent as an example (which we’ll use as a motivating example for the rest of this blog).",
+      ""
+     ],
+     [
+      "At the first loop level, it receives a request for a documentation improvement, the model plans and draft changes, and it uses tools to clone repos, read files, write docs, open a pull request, etc.",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "fig",
+    "fig": "fig2"
+   }
+  ]
+ },
+ {
+  "id": "level-2-verification-loo",
+  "num": "02",
+  "level": 2,
+  "head_en": "Level 2: Verification loop",
+  "head_zh": "",
+  "gist_zh": "",
+  "blocks": [
+   {
+    "t": "p",
+    "s": [
+     [
+      "The agent loop gets work done, but it doesn't always produce correct or consistent work on the first pass.",
+      ""
+     ],
+     [
+      "When consistency matters, it's often useful to wrap it in a verification loop that checks the output and sends feedback back to the model when it falls short.",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "fig",
+    "fig": "fig3"
+   },
+   {
+    "t": "p",
+    "s": [
+     [
+      "The verification loop adds a grader: something that checks the agent's output against a rubric and, if it fails, sends the result back with feedback.",
+      ""
+     ],
+     [
+      "Graders can either be deterministic or agentic (\u0000L4\u0000 is a classic example, here).",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "s": [
+     [
+      "\u0000L5\u0000 handles this pattern, or you can wire it up with an \u0000L6\u0000 on <code>create_agent</code>.",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "s": [
+     [
+      "For our docs writer example, the grader runs tests after each attempt, checking that all links resolve, all CI checks pass, and the diff is scoped to what was actually requested.",
+      ""
+     ],
+     [
+      "No manual review needed to catch those classes of error.",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "s": [
+     [
+      "One tradeoff: adding verification increases latency and cost per run.",
+      ""
+     ],
+     [
+      "It's worth it when quality matters more than speed, which is most production use cases.",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "fig",
+    "fig": "fig4"
+   }
+  ]
+ },
+ {
+  "id": "level-3-event-driven-loo",
+  "num": "03",
+  "level": 2,
+  "head_en": "Level 3: Event driven loop",
+  "head_zh": "",
+  "gist_zh": "",
+  "blocks": [
+   {
+    "t": "p",
+    "s": [
+     [
+      "One of the most important parts of agent development is the integrations layer: connecting your agent to your ecosystem so that it can run in the background.",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "s": [
+     [
+      "The event-driven loop connects your agent to your ecosystem.",
+      ""
+     ],
+     [
+      "An event fires — a new document lands, a schedule triggers, a webhook arrives — and the agent runs.",
+      ""
+     ],
+     [
+      "The agent isn't something you invoke manually; it's a component running continuously inside a larger system.",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "fig",
+    "fig": "fig5"
+   },
+   {
+    "t": "p",
+    "s": [
+     [
+      "\u0000L7\u0000 supports the trigger infrastructure, including support for \u0000L8\u0000 and \u0000L9\u0000.",
+      ""
+     ],
+     [
+      "One popular example of crons in action is “heartbeats” in \u0000L10\u0000, which turn your agent into an always-on, proactive assistant.",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "s": [
+     [
+      "Our docs agent is powered by \u0000L11\u0000, our no-code agent builder.",
+      ""
+     ],
+     [
+      "Fleet's \u0000L12\u0000 and \u0000L13\u0000 handle event-driven and cron-style triggers.",
+      ""
+     ],
+     [
+      "We use a channel to fire off the docs agent whenever a message is sent in our <code>#docs-plz</code> Slack channel.",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "fig",
+    "fig": "fig6"
+   }
+  ]
+ },
+ {
+  "id": "level-4-hill-climbing-lo",
+  "num": "04",
+  "level": 2,
+  "head_en": "Level 4: Hill climbing loop",
+  "head_zh": "",
+  "gist_zh": "",
+  "blocks": [
+   {
+    "t": "p",
+    "s": [
+     [
+      "The first three loops automate work.",
+      ""
+     ],
+     [
+      "The fourth (and arguably most important) automates improvement!",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "fig",
+    "fig": "fig7"
+   },
+   {
+    "t": "p",
+    "s": [
+     [
+      "Every agent run \u0000L14\u0000: a record of what the model did, the tools it called, grader feedback, etc.",
+      ""
+     ],
+     [
+      "Those traces contain high value signal regarding what's working and what isn't.",
+      ""
+     ],
+     [
+      "The hill climbing loop runs an analysis agent over those traces and uses the findings to rewrite the harness with improved configuration.",
+      ""
+     ],
+     [
+      "That can include prompt/tool tweaks or grader tweaks.",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "s": [
+     [
+      "In LangSmith, you can use \u0000L15\u0000, our trace analysis agent, to instrument this fourth loop.",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "s": [
+     [
+      "Wrapping up the docs agent analogy, we run engine over the docs agent traces to detect any issues.",
+      ""
+     ],
+     [
+      "When multiple traces signal a potential problem, an issue is filed requesting changes to the offending prompt or tool.",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "fig",
+    "fig": "fig8"
+   },
+   {
+    "t": "p",
+    "s": [
+     [
+      "The key move here is that the return arrow doesn't just loop back to the top — it reaches inside and updates the agent loop directly.",
+      ""
+     ],
+     [
+      "Each cycle of the outer loop makes the inner loops more effective.",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "s": [
+     [
+      "<b>Looking forward:</b> prompt and tool configuration are the most simple things to improve, but they're not the only options.For teams running open-weight models, the hill climbing loop can feed into RL fine-tuning, using trace or eval outcomes as training signal to improve the model itself.Auxiliary context like memory and retrieved skills can be improved the same way.",
+      ""
+     ],
+     [
+      "The loop is the pattern; what it optimizes is up to you.",
+      ""
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "human-oversight-and-expe",
+  "num": "05",
+  "level": 2,
+  "head_en": "Human oversight and expertise",
+  "head_zh": "",
+  "gist_zh": "",
+  "blocks": [
+   {
+    "t": "p",
+    "s": [
+     [
+      "Automation doesn't mean removing humans from the loop.",
+      ""
+     ],
+     [
+      "At every level, there are natural points where human oversight adds value.",
+      ""
+     ],
+     [
+      "An automated grader can check whether links resolve; it takes a human to notice the framing is wrong for the audience.",
+      ""
+     ],
+     [
+      "That kind of judgment, earned from context, experience, and taste, is exactly where human review earns its place.",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "s": [
+     [
+      "Some expertise should be codified in the prompt/tools themselves, but for sensitive actions, live human review is essential (think financial transactions, DB operations, etc).",
+      ""
+     ],
+     [
+      "LangChain makes it straightforward to instrument these touch points in every loop:",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "ul",
+    "items": [
+     [
+      [
+       "In the agent loop, \u0000L16\u0000 before sensitive actions/tool calls",
+       ""
+      ]
+     ],
+     [
+      [
+       "In the verification loop, a human can act as the grader for sensitive workflows",
+       ""
+      ]
+     ],
+     [
+      [
+       "In the application loop, a human can approve outputs before they’re returned to the end user",
+       ""
+      ]
+     ],
+     [
+      [
+       "In the hill climbing loop, harness improvements can flow through human review before deployment",
+       ""
+      ]
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "s": [
+     [
+      "All of LangChain’s open source frameworks make adding a “human in the loop” a \u0000L17\u0000.",
+      ""
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "putting-it-all-together",
+  "num": "06",
+  "level": 2,
+  "head_en": "Putting it all together",
+  "head_zh": "",
+  "gist_zh": "",
+  "blocks": [
+   {
+    "t": "p",
+    "s": [
+     [
+      "In case you’d prefer a more tabular view, here’s how those four loops stack together:",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "table",
+    "rows": [
+     [
+      [
+       "Loop",
+       ""
+      ],
+      [
+       "What it does",
+       ""
+      ],
+      [
+       "Impact",
+       ""
+      ],
+      [
+       "LangChain primitive",
+       ""
+      ]
+     ],
+     [
+      [
+       "1. Agent loop",
+       ""
+      ],
+      [
+       "Model calls tools repeatedly until a task is complete",
+       ""
+      ],
+      [
+       "Automate work",
+       ""
+      ],
+      [
+       "create_agent, any LangChain-supported model",
+       ""
+      ]
+     ],
+     [
+      [
+       "2. Verification loop",
+       ""
+      ],
+      [
+       "Agent runs, output is scored against a rubric, retried with feedback if it fails",
+       ""
+      ],
+      [
+       "Ensure work quality and correctness",
+       ""
+      ],
+      [
+       "RubricMiddleware",
+       ""
+      ]
+     ],
+     [
+      [
+       "3. Event driven loop",
+       ""
+      ],
+      [
+       "Events trigger agent runs that update a real system",
+       ""
+      ],
+      [
+       "Automated work at scale",
+       ""
+      ],
+      [
+       "LangSmith Deployment with cron triggers / webhooks or Fleet channels",
+       ""
+      ]
+     ],
+     [
+      [
+       "4. Hill climbing loop",
+       ""
+      ],
+      [
+       "Traces from production runs feed an analysis agent that improves the harness config",
+       ""
+      ],
+      [
+       "Harness improvements",
+       ""
+      ],
+      [
+       "LangSmith Engine",
+       ""
+      ]
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "s": [
+     [
+      "This is what loop engineering — or \u0000L18\u0000, as swyx puts it — actually looks like in practice.",
+      ""
+     ],
+     [
+      "AI leaders like \u0000L19\u0000, \u0000L20\u0000, and \u0000L21\u0000 have all arrived at the same conclusion: the potential in agents is in the loops you build around them.",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "s": [
+     [
+      "We’ve been thinking about loops 1 and 2 for a while.",
+      ""
+     ],
+     [
+      "But focus should pivot to loops 3 and 4 where value compounds by embedding agents into your ecosystem that continuously improve in response to your criteria.",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "s": [
+     [
+      "Satya \u0000L22\u0000: companies that build learning loops early,where human judgment and token capital compound together, will build an advantage that's hard to replicate.",
+      ""
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "acknowledgements",
+  "num": "07",
+  "level": 2,
+  "head_en": "Acknowledgements",
+  "head_zh": "",
+  "gist_zh": "",
+  "blocks": [
+   {
+    "t": "p",
+    "s": [
+     [
+      "Thanks to \u0000L23\u0000, \u0000L24\u0000, \u0000L25\u0000, and \u0000L26\u0000 for thoughtful review.",
+      ""
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "reference",
+  "num": "08",
+  "level": 2,
+  "head_en": "Reference",
+  "head_zh": "",
+  "gist_zh": "",
+  "blocks": [
+   {
+    "t": "ul",
+    "items": [
+     [
+      [
+       "\u0000L27\u0000",
+       ""
+      ]
+     ],
+     [
+      [
+       "\u0000L28\u0000",
+       ""
+      ]
+     ],
+     [
+      [
+       "\u0000L29\u0000",
+       ""
+      ]
+     ],
+     [
+      [
+       "\u0000L30\u0000, \u0000L31\u0000",
+       ""
+      ]
+     ],
+     [
+      [
+       "\u0000L32\u0000",
+       ""
+      ]
+     ],
+     [
+      [
+       "\u0000L33\u0000",
+       ""
+      ]
+     ],
+     [
+      [
+       "\u0000L34\u0000 (DeepLearning.AI course)",
+       ""
+      ]
+     ]
+    ]
+   }
+  ]
+ }
+]

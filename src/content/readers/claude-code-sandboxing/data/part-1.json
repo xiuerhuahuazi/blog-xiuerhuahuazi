@@ -1,0 +1,40 @@
+{
+ "id": "intro",
+ "num": "00",
+ "level": 0,
+ "head_en": "Introduction",
+ "head_zh": "引言",
+ "gist_zh": "Claude Code 能读写代码、跑命令，权限给得太大就有风险，尤其是提示注入。Anthropic 在 Claude Code 上叠加了沙箱隔离：内部使用中权限提示少了 84%，同时让 Claude 更自主。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "In <a data-link='L1'>Claude Code</a>, Claude writes, tests, and debugs code alongside you, navigating your codebase, editing multiple files, and running commands to verify its work.",
+     "在<a data-link='L1'>Claude Code</a> 里，Claude 会陪你写代码、测试和调试：浏览你的代码库、编辑多个文件，并运行命令来验证自己的成果。"
+    ],
+    [
+     "Giving Claude this much access to your codebase and files can introduce risks, especially in the case of prompt injection.",
+     "给 Claude 这么大的权限去碰你的代码库和文件，会引入风险——尤其是遇到提示注入（prompt injection）的时候。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "To help address this, we’ve introduced two new features in Claude Code built on top of sandboxing, both of which are designed to provide a more secure place for developers to work, while also allowing Claude to run more autonomously and with fewer permission prompts.",
+     "为了应对这一点，我们在 Claude Code 里推出了两项基于沙箱隔离的新功能。它们既想给开发者一个更安全的工作环境，也想让 Claude 更自主地干活、少弹几次权限提示。"
+    ],
+    [
+     "In our internal usage, we've found that sandboxing safely reduces permission prompts by 84%.",
+     "在我们的内部使用中，沙箱隔离把权限提示安全地减少了 84%。<sup class='tn' data-note='N1'>1</sup>"
+    ],
+    [
+     "By defining set boundaries within which Claude can work freely, they increase security and agency.",
+     "先划定一组边界、让 Claude 在边界之内自由行动，它们带来的是安全性和自主性的同时提升。"
+    ]
+   ]
+  }
+ ]
+}

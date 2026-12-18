@@ -1,0 +1,165 @@
+{
+ "terms": [
+  {
+   "key": "agent-memory",
+   "en": "agent memory",
+   "zh": "智能体记忆",
+   "def_zh": "文章定义为从用户互动、被派任务等经验中获得、跨会话保留、可日后读作上下文的知识；明说排除改权重、上下文学习与压缩。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "dreaming",
+   "en": "dreaming",
+   "zh": "做梦",
+   "def_zh": "指用空闲算力回看日志与会话记录，纠错、写笔记、造记忆表示，并决定下次预载什么；它在后台跑，产出不一定立刻可用。",
+   "analogy_zh": "像人睡觉时大脑把白天的经历慢慢整理成长期知识。"
+  },
+  {
+   "key": "memory-notes",
+   "en": "memory notes",
+   "zh": "记忆笔记",
+   "def_zh": "Claude 在会话中把显著发现写进记忆文件夹的短条；文章强调它只看得到写那一刻的上下文，可能一开始就错，也会随环境漂移。",
+   "analogy_zh": "像随手贴的便签：好找，但不保证还准。"
+  },
+  {
+   "key": "transcripts",
+   "en": "transcripts",
+   "zh": "会话记录",
+   "def_zh": "图注称其为可搜索的事件日志，记下 Claude 每个会话做过的事；它是校验记忆笔记时的依据，也是做梦的原料。",
+   "analogy_zh": "像行车记录仪，事后可以回查。"
+  },
+  {
+   "key": "representations",
+   "en": "memory representations",
+   "zh": "记忆表示",
+   "def_zh": "指 Claude 为方便翻记忆而新建的组织结构，典型是 wiki；链接像一张地图，让检索走得更快，但要花算力维护。",
+   "analogy_zh": "像给书库编目录并加交叉引用。"
+  },
+  {
+   "key": "wiki",
+   "en": "wiki",
+   "zh": "维基",
+   "def_zh": "Claude 自己写并维护、互相链接的页面集合，汇集它对某主题所知；链接等于一张可检索记忆的地图，但它也可能膨胀到比原文还大。",
+   "analogy_zh": "像一张越画越细、彼此链接的地图。"
+  },
+  {
+   "key": "injected-context",
+   "en": "injected context",
+   "zh": "注入上下文",
+   "def_zh": "指每个会话开头由运行框架抢先载入的记忆层，Claude 不用搜索、甚至不必知道有东西可搜；它吃 token，必须保持很小。",
+   "analogy_zh": "像每天开工时摆在手边的提要卡。"
+  },
+  {
+   "key": "salience",
+   "en": "salience",
+   "zh": "显著性",
+   "def_zh": "指 Claude 当场判断什么值得记；实验发现强模型自由判断比预设规则更有效，「只记失败」这类规则反而削弱收益。",
+   "analogy_zh": "像编辑判断哪句话值得进标题。"
+  },
+  {
+   "key": "consolidation",
+   "en": "consolidation",
+   "zh": "巩固",
+   "def_zh": "指部分经历被巩固成长时知识的过程，人脑多在离线时发生；文章把做梦比作智能体版：从日志里提炼笔记与表示。",
+   "analogy_zh": "像把当天的录像剪进长期档案。"
+  },
+  {
+   "key": "replay",
+   "en": "replay",
+   "zh": "重放",
+   "def_zh": "指海马体在睡眠和安静休息时反复回放近期经历；被标记为重要的记忆回放得更频繁，从而稳定并整合进长期记忆。",
+   "analogy_zh": "像大脑在离线时反复回放同一段经历。"
+  },
+  {
+   "key": "hippocampus",
+   "en": "hippocampus",
+   "zh": "海马体",
+   "def_zh": "文章说它当场捕捉经历，让记忆快速形成、立刻可用；但它只管录入，长期知识要靠离线巩固进新皮层。",
+   "analogy_zh": "像临时便签本：存得快，但不长久。"
+  },
+  {
+   "key": "neocortex",
+   "en": "neocortex",
+   "zh": "新皮层",
+   "def_zh": "文章称它是存放我们多数「知识」的脑区；离线时海马体回放经历，慢慢把它们提炼并整合到这里。",
+   "analogy_zh": "像脑子里那只长期档案柜。"
+  },
+  {
+   "key": "context-window",
+   "en": "context window",
+   "zh": "上下文窗口",
+   "def_zh": "指模型一次能装下的上下文容量；文章说压缩是为了在新窗口里接着干，并明确把它排除在智能体记忆之外。",
+   "analogy_zh": "像一张只摊得开几页的桌面。"
+  },
+  {
+   "key": "in-context-learning",
+   "en": "in-context learning",
+   "zh": "上下文学习",
+   "def_zh": "指单次对话之内获得的知识；文章把它与跨会话保留的智能体记忆并列为不同机制，只有后者算记忆。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "compaction",
+   "en": "compaction",
+   "zh": "压缩",
+   "def_zh": "指 Claude 写摘要替换较早的对话轮次，好在新上下文窗口继续工作；文章明确不把它算作智能体记忆。",
+   "analogy_zh": "像把旧对话压成一页摘要。"
+  },
+  {
+   "key": "sleep-time-compute",
+   "en": "sleep-time compute",
+   "zh": "睡眠时计算",
+   "def_zh": "Letta 与 UC Berkeley 提出：让模型在交互之间的空闲时间重整已有上下文；文章把它看作做梦这个想法的出处。",
+   "analogy_zh": "像下班后留在工位上整理材料。"
+  },
+  {
+   "key": "cl-bench",
+   "en": "CL-Bench",
+   "zh": "CL-Bench",
+   "def_zh": "持续学习基准，测智能体能否靠记忆完成长程任务；文章的数据库问答要求答错后记录、立论、验证并写成规则。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "memory-directory",
+   "en": "memory directory",
+   "zh": "记忆目录",
+   "def_zh": "跨会话持久、可读可写的文件夹，是文章多个实验里 Claude 唯一的记忆载体；放多少文件、怎么组织直接影响表现。",
+   "analogy_zh": "像跨会话共用的一个文件柜。"
+  },
+  {
+   "key": "harness",
+   "en": "harness",
+   "zh": "运行框架",
+   "def_zh": "指包在模型外、驱动智能体的那层装置：管会话循环与工具，并在每轮开头把注入上下文预载进来。",
+   "analogy_zh": "像舞台的灯光与提词器，不是演员。"
+  },
+  {
+   "key": "learning-loop",
+   "en": "learning loop",
+   "zh": "学习闭环",
+   "def_zh": "指答错后记录失败、提出猜想、动手验证，再把结论写成下次可用的规则；文章说 Opus 5 是第一个真正闭环的模型。",
+   "analogy_zh": "像复盘、立论、验证再改规则的循环。"
+  },
+  {
+   "key": "graded-criteria",
+   "en": "graded criteria",
+   "zh": "评分要点",
+   "def_zh": "指评测里逐条打分的项目，如简报该覆盖哪些事实；文章用命中比例衡量 wiki 的价值，25 题里从 13% 升到 48%。",
+   "analogy_zh": "像阅卷时逐条对照的得分点。"
+  },
+  {
+   "key": "legal-brief",
+   "en": "legal brief",
+   "zh": "法律简报",
+   "def_zh": "指 Harvey LAB 要求 Claude 依据给定文件写出、再按清单判分的法律文书；文章用它比较 wiki 与纯搜索的表现。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "token",
+   "en": "token",
+   "zh": "token",
+   "def_zh": "模型读写上下文的最小计量单位，大致相当于一个词或词的一部分。本文用它衡量两件事的成本：把记忆注入每次会话，以及用「做梦」维护记忆。",
+   "analogy_zh": "像按字数收费：字越多，钱和注意力都越贵。"
+  }
+ ]
+}

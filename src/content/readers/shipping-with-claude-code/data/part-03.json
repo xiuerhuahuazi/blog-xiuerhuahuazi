@@ -1,0 +1,587 @@
+{
+  "id": "ownprs",
+  "num": "02",
+  "level": 2,
+  "head_en": "ON YOUR OWN PRS",
+  "head_zh": "在你自己的 PR 上",
+  "gist_zh": "这一段是「今天就能上手」的部分：推送前先用 /code-review 自查，下一个 PR 用 /ship 让它开 PR、审一遍、再盯七天；已经开好的 PR 用 /steward 只做值守。所有命令都跑在你自己的会话里。",
+  "blocks": [
+    {
+      "t": "h3",
+      "en": "Getting started today with /code-review",
+      "zh": "从今天开始：/code-review"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "If you only do one thing from this post, review your branch before you push it.",
+          "如果这篇文章你只做一件事，那就是在推送之前先把自己的分支审一遍。"
+        ],
+        [
+          "Bugs you catch here are less likely to come back as review comments or failed checks that pull you off your next task.",
+          "在这个阶段抓到的 bug，之后变成评审评论或失败的检查、再把你从下一件事上拽走的概率就低得多。"
+        ],
+        [
+          "At the Claude Code prompt, enter this command:",
+          "在 Claude Code 的提示符下，输入这条命令："
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "最常用的那一条",
+      "note_zh": "审查当前分支的提交与未提交改动，找正确性 bug",
+      "text": "/code-review"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "It reviews the commits on your branch and your uncommitted changes for correctness bugs.",
+          "它会审查你分支上的提交，以及还没提交的改动，找的是正确性 bug。"
+        ],
+        [
+          "A few variations to keep in mind:",
+          "有几条变体可以记一下："
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "四条变体",
+      "note_zh": "力度、直接改、发到 PR、云端深审",
+      "text": "/code-review high 1234       # review PR 1234 at high effort\n/code-review --fix           # apply the findings to your working tree\n/code-review --comment 1234  # post the findings on the PR\n/code-review ultra           # run a deeper review in the cloud"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The effort goes from low to max.",
+          "力度（effort）从 low 到 max。"
+        ],
+        [
+          "At low you only see the findings the review is most sure about.",
+          "用 low，你只会看到它最有把握的那些发现。"
+        ],
+        [
+          "Go higher and you see more, including some it's less sure about.",
+          "往上调就能看到更多，包括一些它自己也没那么确定的。"
+        ],
+        [
+          "Claude remembers the last level you used, so if the risk changes, set it again.",
+          "Claude 会记住你上次用的档位；风险变了，记得重新设。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "A few caveats:",
+          "有几点要注意："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "You will want to take extra care when using the ultra setting, which runs in the cloud, needs a login at claude.ai, and can be billed separately from your plan.",
+            "用 ultra 档要格外小心：它跑在云端，需要登录 claude.ai，而且可能和你的套餐分开计费。"
+          ],
+          [
+            "Read the <a data-link='L4'>ultrareview docs</a> before trying it.",
+            "试之前先读一下<a data-link='L4'>ultrareview 文档</a>。"
+          ]
+        ],
+        [
+          [
+            "Edits made by <code>--fix</code> during a background review may not be caught by <code>/rewind</code>.",
+            "后台审查期间由 <code>--fix</code> 做出的修改，<code>/rewind</code> 可能抓不到。"
+          ],
+          [
+            "Commit first if you want an easy way back.",
+            "想留一条好回退的路，就先提交。"
+          ]
+        ],
+        [
+          [
+            "Local <code>/code-review</code> reads your <code>CLAUDE.md</code> files, but not <code>REVIEW.md</code>.",
+            "本地的 <code>/code-review</code> 会读你的 <code>CLAUDE.md</code>，但不读 <code>REVIEW.md</code>。"
+          ],
+          [
+            "This matters later.",
+            "这一点后面会用到。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The first thing you should do is run <code>/code-review</code> a few times to understand what it catches and where it gets things wrong.",
+          "你该做的第一件事，是把 <code>/code-review</code> 跑上几次，摸清它能抓到什么、又在哪里会判断错。"
+        ],
+        [
+          "You'll use this later.",
+          "后面你会用到这个判断。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Run /ship for your next PR",
+      "zh": "下一个 PR，跑 /ship"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Once you're ready, type:",
+          "准备好了，就输入："
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "开 PR 并盯着它",
+      "note_zh": "要本地的 GitHub 仓库，需要 Claude Code v2.1.330 以上",
+      "text": "/ship"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "If you don't have a PR for your branch yet, <code>/ship</code> will:",
+          "如果你的分支还没有对应的 PR，<code>/ship</code> 会做这几件事："
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "1. Commit your pending changes. It behaves as if you had run <code>git add -A</code>, so it will respect your <code>.gitignore</code>. It will create a branch if necessary, and it will use your session to write the commit message. You will be notified of this before the commit, and can abort by hitting Esc.",
+          "1. 提交你还没提交的改动。它的行为等同于你跑了 <code>git add -A</code>，所以会遵守你的 <code>.gitignore</code>。必要的话它会新建分支，并用你当前这个会话写提交信息。提交之前它会先告诉你，你可以按 Esc 中止。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "2. Push and create the PR as you.",
+          "2. 以你的身份推送，并以你的身份开 PR。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "3. Perform a code review using <code>/code-review</code>, unless the commit has already been reviewed by Code Review. If the code review reports any issues, it will fix the ones it judges as valid for you.",
+          "3. 用 <code>/code-review</code> 做一次代码审查——除非这次提交已经被 Code Review 审过。如果审查报了问题，它会把它认为成立的那些直接帮你改掉。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "4. Watch the PR for up to seven days. It will work on failing checks, conflicts, and review comments, and will exit if the PR is merged or closed.",
+          "4. 照看这个 PR，最多七天。它会处理失败的检查、冲突和评审评论；PR 一旦合并或被关闭，它就退出。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The first step, where <code>/ship</code> commits your pending changes as if you had run <code>git add -A</code>, sometimes catches people by surprise, so be sure to run <code>git status</code> before running <code>/ship</code>.",
+          "第一步——<code>/ship</code> 像跑了 <code>git add -A</code> 那样提交你的待提交改动——有时会让人措手不及，所以跑 <code>/ship</code> 之前一定先跑一遍 <code>git status</code>。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The command will not commit changes that touch files with names that look like secrets, or files that set rules, like <code>CLAUDE.md</code>, <code>REVIEW.md</code>, or anything in the <code>.claude/</code> or <code>.github/</code> directories.",
+          "有些改动它不会替你提交：名字看起来像密钥的文件，以及用来定规则的文件，比如 <code>CLAUDE.md</code>、<code>REVIEW.md</code>，还有 <code>.claude/</code> 或 <code>.github/</code> 目录里的任何东西。"
+        ],
+        [
+          "You will need to make these commits manually beforehand.",
+          "这些提交你得自己先手动做好。<sup class='tn' data-note='N2'>2</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Also, if you are working in a public repository, the command will not commit any changes for you.",
+          "另外，如果你在一个公开仓库里工作，这条命令不会替你提交任何改动。"
+        ],
+        [
+          "You will need to commit any pending changes manually before you can proceed, and if the PR already exists, it won't include your pending changes.",
+          "你得先把待提交的改动自己提交掉才能往下走；如果 PR 已经存在，它也不会把这些还没提交的改动带进去。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Optional: specifying effort level, PR, or bot</b>",
+          "<b>可选：指定力度、PR 编号或机器人</b>"
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "四条参数",
+      "note_zh": "力度放最前面；+名字 表示额外读某个机器人的评论",
+      "text": "/ship high            # run at high effort\n/ship 41              # work on pull request #41\n/ship +my-lint-bot    # also read comments from my-lint-bot\n/ship stop            # end the watch"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The command will by default read comments by you, people with write access, and the Claude GitHub App.",
+          "默认情况下，它会读你的评论、有写权限的人的评论，以及 Claude GitHub App 的评论。"
+        ],
+        [
+          "You can specify additional bots in the form <code>+name</code>.",
+          "你可以用 <code>+名字</code> 的形式额外指定别的机器人。"
+        ],
+        [
+          "If that bot comments, it will be treated as an assertion to check against the code.",
+          "那个机器人一旦评论，这条评论就会被当成一条断言，拿去和代码核对。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Letting Claude watch the PR",
+      "zh": "让 Claude 替你盯着 PR"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Claude watches the PR as you, on your machine, and uses your quota.",
+          "Claude 是以你的身份、在你的机器上盯着这个 PR 的，用的是你的额度。"
+        ],
+        [
+          "Closing your laptop stops it, so keep the session open and the machine awake.",
+          "合上笔记本它就停了，所以要让会话开着、机器保持唤醒。"
+        ],
+        [
+          "You'll also need to be logged in to the GitHub CLI (run <code>gh auth login</code> first), and it only watches a PR that you opened.",
+          "你还需要登录 GitHub CLI（先跑 <code>gh auth login</code>），而且它只盯你自己开的 PR。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "For anything other than <a data-link='L5'>auto mode</a>, <a data-link='L6'>the watch</a> stops at every prompt and requires your response.",
+          "只要不是 <a data-link='L5'>auto 模式</a>，<a data-link='L6'>值守</a>在每一个提示处都会停下来，等你回应。"
+        ],
+        [
+          "It won't watch in bypass-permissions mode.",
+          "在跳过权限的模式下，它不会值守。"
+        ],
+        [
+          "Note that on Windows, <code>/ship</code> opens the PR and reviews, but the watch doesn't start.",
+          "注意：在 Windows 上，<code>/ship</code> 会开 PR、也会审，但值守不会启动。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Ensure that the watch has its own checkout.",
+          "要保证值守有自己的一份检出。"
+        ],
+        [
+          "You need to leave the branch checked out.",
+          "你得让那个分支一直处于检出状态。"
+        ],
+        [
+          "If you're just going to jump straight into your next task, then make sure to use a separate worktree for one of them.",
+          "如果你马上要跳进下一件事，那就给其中一边单独开一个工作树。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "If the watch fails to start, Claude will explain why but still review the PR.",
+          "如果值守没能启动，Claude 会说明原因，但仍然会把 PR 审完。"
+        ],
+        [
+          "For example, you can't run a watch if you have a <code>PreToolUse</code> or <code>PermissionRequest</code> hook on Bash in the <code>.claude/settings.json</code> of your repo.",
+          "举个例子：如果仓库的 <code>.claude/settings.json</code> 里给 Bash 挂了 <code>PreToolUse</code> 或 <code>PermissionRequest</code> 钩子，值守就跑不起来。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Additionally, the watch uses up model turns while you're away, so it counts against your plan usage or API bill.",
+          "另外，你不在的时候值守也在消耗模型轮次，所以会计入你的套餐用量或 API 账单。"
+        ],
+        [
+          "The first time you use it, it's a good idea to be near your machine to make sure usage is within your expectations.",
+          "第一次用的时候，最好人就在机器旁边，确认消耗在你预期之内。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Only run the watch on repos you trust",
+      "zh": "只在你信任的仓库上跑值守"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The watch will merge the base branch into yours when necessary and then run commands like your tests.",
+          "值守会在需要时把主干分支合进你的分支，然后跑你的测试之类的命令。"
+        ],
+        [
+          "In other words, anyone who has the ability to land changes on the base branch has the ability to run commands on your machine during the watch.",
+          "换句话说，任何有能力把改动落进主干分支的人，都有能力在值守期间于你的机器上执行命令。"
+        ],
+        [
+          "<b>Only run the watch locally on a repo where you trust everyone who can land changes on the base branch.</b>",
+          "<b>只有在这样一个仓库里——你信任每一个能把改动落进主干的人——才在本地跑值守。</b><sup class='tn' data-note='N3'>3</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Claude is told never to merge the PR, and Claude Code also constrains the gh and git commands it can run during an unattended turn, preventing direct merging or force-pushing.",
+          "Claude 被明确要求永远不要合并这个 PR；Claude Code 也会在无人值守的轮次里限制它能跑的 gh 和 git 命令，防止直接合并或强推。"
+        ],
+        [
+          "The watch's own commits also leave out the files that set the rules: <code>.github/</code>, <code>CODEOWNERS</code>, <code>CLAUDE.md</code>, <code>.claude/</code>, git hooks, etc.",
+          "值守自己做的提交，也会绕开那些定规则的文件：<code>.github/</code>、<code>CODEOWNERS</code>、<code>CLAUDE.md</code>、<code>.claude/</code>、git hooks 等等。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "However, this doesn't protect against all vectors.",
+          "不过，这防不住所有路径。"
+        ],
+        [
+          "For example, the test script also runs under your credentials, and if you type a message during a turn, that will allow the constraints to be lifted for that turn.",
+          "比如测试脚本本身也是用你的凭证跑的；而如果你在某一轮进行中打了一句话，那一轮的约束就会被解除。"
+        ],
+        [
+          "Additionally, if auto-merge is enabled, a fix from the watch could end up being what allows GitHub to merge.",
+          "另外，如果开了自动合并，值守推上去的一个修复，就可能正好凑齐 GitHub 合并所需的条件。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Furthermore, the commits and pushes made by Claude during the watch are not affected by git hooks in your repo, so make sure any checks that need to be present are added to CI and branch rules.",
+          "还有一点：值守期间 Claude 做的提交和推送不受你仓库里 git hooks 的影响，所以凡是必须存在的检查，一定要加进 CI 和分支规则。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "For the full terms of the watch, run <code>/ship terms</code> in the product before your first time using it.",
+          "值守的完整条款，第一次用之前在产品里跑一下 <code>/ship terms</code> 看一遍。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "/steward for existing PRs",
+      "zh": "已经开好的 PR：/steward"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Many PRs don't need another review, but need someone to see them through to merge.",
+          "很多 PR 并不需要再审一遍，只是需要有人把它一路看到能合并。"
+        ],
+        [
+          "If you have such a PR, check out the branch and run:",
+          "手上要是有这样的 PR，检出那个分支然后跑："
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "只值守、不重审",
+      "note_zh": "数字是 PR 编号；不写就盯当前分支对应的那个",
+      "text": "/steward 41"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "It will run just the watch component of <code>/ship</code>.",
+          "它只跑 <code>/ship</code> 里的值守那一部分。"
+        ],
+        [
+          "It will watch the PR you opened and do things like fix failing checks, resolve conflicts, and address comments, without reviewing it first.",
+          "它会盯着你开的这个 PR，处理失败的检查、化解冲突、回应评论之类，但不会先审一遍。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "If you don't specify a PR number, it will watch the PR for the current branch.",
+          "如果不指定 PR 编号，它就盯当前分支对应的那个 PR。"
+        ],
+        [
+          "It will take the same <code>+name</code> bots, and the same caveats as before apply.",
+          "它同样接受 <code>+名字</code> 形式的机器人，前面那些注意事项也照样适用。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "However, if a PR is already labeled Steward, it will not run the local watch.",
+          "不过，如果一个 PR 已经被标上了 Steward，它就不会再跑本地值守。"
+        ],
+        [
+          "And if it is unable to run a watch, <code>/steward</code> will not do anything.",
+          "而如果它没法启动值守，<code>/steward</code> 就什么也不做。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "If you want to stop the watch, you can use either <code>/steward stop</code> or <code>/ship stop</code>.",
+          "想停掉值守，用 <code>/steward stop</code> 或 <code>/ship stop</code> 都行。"
+        ],
+        [
+          "Since a session can only run one watch at a time, starting a new one will terminate the previous one.",
+          "一个会话同时只能跑一个值守，所以开新的会把前一个终止掉。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Don't confuse <code>/steward</code> with PR Steward, which is a team service that runs as <code>claude[bot]</code> after being enabled by an admin.",
+          "别把 <code>/steward</code> 和 PR Steward 搞混：后者是团队服务，由管理员开启后以 <code>claude[bot]</code> 的身份运行。"
+        ],
+        [
+          "The <code>/steward</code> command runs as you, in your session.",
+          "<code>/steward</code> 这条命令是以你的身份、在你自己的会话里跑的。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "A PR that has red checks is a good place to start.",
+          "一个检查飘红的 PR，是个不错的起点。"
+        ],
+        [
+          "A PR that gets stuck in a conflict loop is also a good candidate.",
+          "一个反复卡在冲突里的 PR，也很适合。"
+        ],
+        [
+          "On the flip side, a PR that's in the middle of a design debate is a bad one because that's your debate to settle.",
+          "反过来，一个正处在设计争论中的 PR 就不适合——那场争论该由你自己去定。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Claude escalates bigger calls to you",
+      "zh": "更大的决定，Claude 会交回给你"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "As part of the watch, Claude is told to make small changes and elevate the bigger ones.",
+          "值守过程中，Claude 被要求只做小改动，把更大的事情往上交。"
+        ],
+        [
+          "Things like:",
+          "比如："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "A request to redesign something, like a new API or a bigger scope",
+            "有人要求重新设计某个东西，比如一个新 API，或者更大的范围"
+          ]
+        ],
+        [
+          [
+            "A security issue it wasn't able to resolve",
+            "一个它没能解决的安全问题"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "It also pushes at most 3 times for a given issue, and then reports the attempted solutions.",
+          "同一个问题，它最多推 3 次，然后把试过的方案报上来。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "That's roughly equivalent to our claim in the <a data-link='L2'>verification blog post</a>: if we keep running the same check and it keeps failing after three rounds, then the approach is probably wrong.",
+          "这大致对应我们在<a data-link='L2'>那篇讲验证的博文</a>里的说法：同一个检查一直跑、跑了三轮还是失败，那多半是思路错了。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "At this point, it escalates to the author of the code.",
+          "到这个地步，它就上报给写这段代码的作者。"
+        ]
+      ]
+    }
+  ]
+}

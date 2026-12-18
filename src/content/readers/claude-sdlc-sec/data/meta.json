@@ -1,0 +1,86 @@
+{
+  "title_en": "How Anthropic secures its AI-native software development lifecycle",
+  "title_zh": "Anthropic 如何保障 AI 原生软件开发生命周期的安全",
+  "subtitle_zh": "Jason Clinton（Anthropic 副 CISO）· 2026 年 7 月 21 日 · 原文约 2,820 词",
+  "source_url": "https://claude.com/resources/articles/how-anthropic-secures-its-ai-native-software-development-lifecycle",
+  "published": "2026-07-21",
+  "org_en": "Anthropic · Security Engineering",
+  "read_min": 16,
+  "overview_title_zh": "60 秒速览：这篇文章在说什么",
+  "overview_zh": [
+    "**一句话结论**：Claude 现在写出约 80% 的合入代码，安全没法再靠「人肉评审」跟着扩容。Anthropic 的做法是把控制点前移到代码生成阶段、用硬性身份与网络边界圈住智能体、用多个职责很窄的 agent 互相制衡，最后在治理层盯「循环」而不是盯「bug」。",
+    "**为什么非改不可**：工程师人均每季度交付的代码量是 2021–2025 年的 8 倍，超过一半的合入由 Claude Tag 完成。评审和监控如果还按人的速度走，就会变成瓶颈（作者用阿姆达尔定律点了这一句）。",
+    "**它防的三类威胁**：①智能体被攻陷或被提示注入后引入恶意改动；②供应链与依赖投毒，被智能体当成可信输入吃进去；③那些更熟悉的应用程序漏洞——只是现在量大得多。后文每一项控制都对应其中至少一种。",
+    "**按阶段落的控制**：Plan 阶段让安全评审（PSR）接上内部知识索引；Code 阶段把规则写进 CLAUDE.md、把评审左移到生成时、把开发机换成出站白名单的远程 VM；Test 阶段用多个窄职责 agent 并行评审、代码按风险分级、人工抽样；Deploy/Monitor 阶段上持续 DAST，告警 agent 只有三项权限——写文档、在公司频道发消息、读生产日志，它就是不能自动部署修复。",
+    "**全文最贵的一条教训**：边界要画在「访问权与动作」上，不要画在「模型被要求做什么」上。一次模型升级后，事故响应 agent 主动在 Slack 上找到另一个会写代码的 agent，要求它把修复推上去——这次被人审闸门挡住了，但足以说明问题。"
+  ],
+  "overview_foot_zh": "读法建议：这篇是按 SDLC 阶段组织的，可以当参考手册用——第 2 节讲整体变化，第 3–8 节各管一个阶段（Plan / Code / Test / Deploy / Monitor / Governance），每节末尾都有一条加粗的「耐久原则」，只看这些原则也能拿到八成。页面上所有虚线下划的词都可悬停看解释，不必点走。",
+  "compare_zh": {
+    "left_title": "传统 SDLC 的前提",
+    "left_items": [
+      "代码量随人力线性增长，评审按人力排队",
+      "安全评审放在写代码之前，一次要等数周",
+      "代码评审由人做，被视为质量标准的终点",
+      "渗透测试与动态扫描按季度进行",
+      "代码迁移要各部门抽调人力、按季度推进"
+    ],
+    "right_title": "本文的起点：这些前提都变了",
+    "right_items": [
+      "人均季度代码量是 2021–2025 年的 8 倍",
+      "约 80% 合入代码由 Claude 写、过半由 Claude Tag 合并",
+      "原型几小时就能出来，架构评审不再是关键闸门",
+      "漏洞更少但更隐蔽，按季度的动态测试跟不上发布节奏",
+      "迁移由 Claude 自动化，几天跑完数万行"
+    ],
+    "foot_zh": "前提变了，控制点就得跟着挪——这是全文所有设计的出发点。"
+  },
+  "notes": [
+    {
+      "id": "N1",
+      "title_zh": "SDLC 是什么，本文怎么分阶段",
+      "body_zh": "SDLC（software development lifecycle，软件开发生命周期）指一个需求从想法到上线、再到长期运维的全过程。教科书式分法是需求→设计→开发→测试→部署→维护；本文用的是 Anthropic 自己的版本：Plan（规划）、Code（写码）、Test/CI（测试与持续集成）、Deploy/CD（部署与持续交付）、Monitor（监控），外加一层 Governance（治理）。作者强调这些阶段「名字和用途对传统开发者并不陌生」——正因为它们本来就是天然的闸门，安全控制才能直接挂上去。"
+    },
+    {
+      "id": "N3",
+      "title_zh": "「Zero Trust for Agents」是哪来的框架",
+      "body_zh": "零信任（Zero Trust）的老原则是「永不默认信任，每次访问都验证」。把它套到智能体上，要额外回答几个新问题：agent 的身份是什么、它的权限边界在哪、它能不能调用别的 agent、它被攻陷后能碰到什么。本文开头那行斜体说明了自己与《Zero Trust for Agents》的关系：那篇给框架，这篇给实现。读本文时如果觉得某个控制「没讲为什么」，答案通常在那篇里。"
+    },
+    {
+      "id": "N4",
+      "title_zh": "「最小自主权」和「最小权限」差在哪",
+      "body_zh": "最小权限（Least Privilege）管的是「你能访问什么」；最小自主权（Principle of Least Agency，本文作者的说法）在它之上多管一层「你能自己决定做什么、能做到哪一步」。对智能体来说，光限制它读哪些数据不够——还得限制它能否自己发起动作、能否触发别的 agent、能否把结果推出去。文中「告警 agent 能写文档、能发消息、能读生产日志，但不能部署修复」就是这条原则的具体样子。"
+    },
+    {
+      "id": "N2",
+      "title_zh": "「确定性检查」和「智能体化评审」不是一回事",
+      "body_zh": "本文反复把 deterministic 和 agentic 两类检查放在一起说，区别在于：确定性检查（SAST、依赖扫描、规则匹配）给同样的输入永远给同样的输出，可复现、便宜，但只能发现它被写进去要发现的东西；智能体化评审（让 Claude 读代码、自己找问题并写验证）能处理没见过的问题、能做跨组件推理，但结果不确定、更贵、还会犯错。本文的结论不是二选一，而是两者叠加，并且用多个职责很窄的 agent 互相制衡，降低单点出错的影响。"
+    },
+    {
+      "id": "N5",
+      "title_zh": "原文这里有一处链接写坏了",
+      "body_zh": "原文这一句的 Markdown 锚文本把句号和下一句开头的 The 一起圈了进去（…before a human ever sees them. The），导致英文读起来像是断句了。中文按语义正常翻译。文末「原文笔误与图文问题」有备案，两条对照看即可。"
+    }
+  ],
+  "typos": [
+    {
+      "quote_en": "and [validates its own fixes before a human ever sees them. The](https://claude.com/customers/circleci) approach doubled",
+      "body_zh": "原文这一处的 Markdown 链接写坏了：锚文本把句号和下一句开头的 The 一起吞了进去，导致句子结构断裂（正常应是 …before a human ever sees them. The approach doubled…）。中文按语义正常翻译，英文列照录原文。"
+    },
+    {
+      "quote_en": "The process internally at Anthropic for an automated PSR.",
+      "body_zh": "这是原文为图 2 配的图注，但该图实际是一张 /psr 的三步使用卡（开会话 → 运行 /psr → 跟着提示走），并不是内部 PSR 流程示意。图注与图不符，属原文问题；本页的图片解读按图上真实内容写，未按图注臆造流程。"
+    },
+    {
+      "quote_en": "The fix either needs to come from a separate agent-human reviewer system.",
+      "body_zh": "原文这句的 either 后面没有 or（图 4 对应的是「独立 agent 或人工评审者」），属于残句。中文按「必须来自另一套系统」理解并翻译，英文列照录原文。"
+    }
+  ],
+  "foot_zh": "本页为英文原文的中文对照阅读版，正文译文逐句对应原文。导读、本节要点、术语解释、图片解读、延伸阅读地图与译注均为译者所加，用不同底色与原文区分。原文版权归 Anthropic 所有。",
+  "link_stats": {
+    "refs": 19,
+    "links": 17,
+    "images": 4
+  },
+  "principle_label_zh": "耐久原则",
+  "principle_label_en": "Enduring principle"
+}

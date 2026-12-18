@@ -1,0 +1,148 @@
+{
+  "links": [
+    {
+      "id": "L1",
+      "anchor_en": "Piper",
+      "anchors_zh": [
+        "Piper"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Piper_(source_control_system)",
+      "site": "Wikipedia",
+      "title_en": "Piper (source control system)",
+      "title_zh": "Piper（源码控制系统）",
+      "what_zh": "英文维基百科条目，介绍 Google 内部自研的集中式版本控制系统 Piper，它支撑着存放数十亿行代码的单体仓库。",
+      "why_zh": "本文把 Piper 列为超大单体仓库源码控制的先行者，说明 Scion 的设计并非凭空而来；想弄清 Google 这套系统与 Git 的根本差别，从这里入门最直接。",
+      "tier": "必读",
+      "order": 1,
+      "access": "ok",
+      "digest_zh": "这个条目讲的是 Google 的 Piper：当年 Google 找不到能承载单体仓库规模的现成版本控制系统，于是在 Perforce 的思路基础上自研。它先架在 Bigtable 上、后迁到 Spanner，分布在多个数据中心并用 Paxos 保证一致性；配合 CitC，开发者的工作区无需完整克隆，只把改动叠加在全库视图上，代码评审通过后才提交到中央主干。这套「单库 + 虚拟化工作区 + 服务端集中提交」的思路，是后来超大仓库专用 SCM 的重要参照。",
+      "key_points_zh": [
+        "Google 为撑住单体仓库自研 Piper，思路来自对 Perforce 的重写",
+        "早期部署于 Bigtable，后迁移到 Spanner，多数据中心用 Paxos 保证一致性",
+        "与 CitC 配合：工作区不必完整克隆，改动叠加即可看到全库",
+        "提交须经代码评审，之后才进入中央仓库的单一主干"
+      ],
+      "access_note_zh": "链接有效（英文维基条目存在），但本机网络无法解析维基百科域名（DNS 受限），无法直接抓取正文；卡内要点依据条目检索结果与公开资料交叉核对。"
+    },
+    {
+      "id": "L2",
+      "anchor_en": "Sapling",
+      "anchors_zh": [
+        "Sapling"
+      ],
+      "url": "https://sapling-scm.com/",
+      "site": "sapling-scm.com",
+      "title_en": "Sapling from Meta",
+      "title_zh": "Sapling：可扩展、易用的源码控制系统",
+      "what_zh": "Meta 开源的版本控制系统 Sapling 的官网首页，主打可扩展到超大仓库、界面易用，并且兼容 Git。",
+      "why_zh": "本文把 Meta 的 Sapling 与 Google 的 Piper 并列为 Scion 的先行者。点开可看到它的定位：能撑住世界上最大的仓库、界面易用，还能直接读写 Git 仓库——这正是 Scion 想借鉴又想在 agent 时代超越的路线。",
+      "tier": "必读",
+      "order": 2,
+      "access": "ok",
+      "digest_zh": "Sapling 自称是一个可扩展、易用的源码控制系统，官网强调两点：一是规模，能撑住世界上最大的仓库；二是体验，把常见流程做简单、提供好用的 UI，并省掉分支和 detached HEAD 带来的麻烦。它还支持直接 clone 与操作 Git 仓库，个人开发者可以拿它配合 GitHub 使用。本文脚注补充：Sapling 的服务端组件就是 Mononoke，下文 L5 的 README 正是那个项目。",
+      "key_points_zh": [
+        "可扩展到世界最大级别的仓库，同时提供直观的 UI",
+        "用 stack 管理并行工作，绕开分支与 detached HEAD 的麻烦",
+        "客户端兼容 Git，可直接与 GitHub 等托管服务交互",
+        "官网提供文档入口、GitHub 仓库与 Discord 社区"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L5",
+      "anchor_en": "Mononoke",
+      "anchors_zh": [
+        "Mononoke"
+      ],
+      "url": "https://github.com/facebook/sapling/blob/main/eden/mononoke/README.md",
+      "site": "GitHub",
+      "title_en": "Mononoke",
+      "title_zh": "Mononoke（Sapling 的服务端）",
+      "what_zh": "GitHub 上 Sapling 项目里 Mononoke 组件的 README，说明这个服务端系统是什么、用什么语言写、有哪些限制。",
+      "why_zh": "本文脚注指出 Scion 借鉴的正是 Sapling 的服务端 Mononoke。读 README 能知道它的野心：每小时接收数千次提交、横跨数百万文件、用 Rust 编写——理解它，才能看懂 Scion 在服务端规模上对标的是什么。",
+      "tier": "必读",
+      "order": 3,
+      "access": "ok",
+      "digest_zh": "Mononoke 是为 Sapling 打造的服务端，目标是在数百万文件、每小时数千次提交的规模下工作，主要用 Rust 编写；开源构建包含 MySQL、SQLite、文件系统与 S3 四种后端。README 明确提醒它仍在开发中，GitHub 版本省略了部分内部功能，比如 Thrift API、MySQL failover 与 CacheLib 缓存。仓库里另附集成测试、packblob 存储和 graph walker 等少数子系统的文档。",
+      "key_points_zh": [
+        "Sapling 的服务端，面向每小时数千次提交、数百万文件的规模",
+        "主要用 Rust 编写，开源版支持 MySQL、SQLite、文件与 S3 后端",
+        "GitHub 版省略了 Thrift API、MySQL failover、CacheLib 等内部功能",
+        "仓库内附集成测试、packblob 存储与 graph walker 的说明文档"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L6",
+      "anchor_en": "Bonsai",
+      "anchors_zh": [
+        "Bonsai"
+      ],
+      "url": "https://github.com/facebook/sapling/blob/79071c2a3ea20c36ed71332608535e5801101bba/eden/mononoke/mononoke_types/serialization/bonsai.thrift#L50",
+      "site": "GitHub",
+      "title_en": "BonsaiChangeset (bonsai.thrift)",
+      "title_zh": "BonsaiChangeset：Bonsai 变更集的数据结构",
+      "what_zh": "Mononoke 的 Bonsai 变更集在 Thrift 里的结构定义，即 BonsaiChangeset 的字段清单与配套注释。",
+      "why_zh": "本文脚注说 Mononoke 首创了 Scion 使用的许多技术，尤其是 Bonsai 数据模型。点开正确定位到第 50 行的 struct BonsaiChangeset，能直观看到一次提交被拆成 parents、author、file_changes、subtree_changes 等字段——这就是 Scion 设计 changeset 时的参照。",
+      "tier": "必读",
+      "order": 4,
+      "access": "ok",
+      "digest_zh": "BonsaiChangeset 是 Mononoke 内部表示中的基本提交对象：parents 有序存储并参与哈希，这与 Git 一致，却不同于 Mercurial 与 Sapling 的无序哈希，因此同一个 Sapling 变更集理论上可能对应两个 Mononoke 变更集。字段还包含 author、committer、message、file_changes，以及可选的 snapshot_state、git 相关头和 subtree_changes。注释说明有序 map 与 set 保证序列化确定性，file_changes 不区分新增与修改，子目录变更先应用、文件变更再叠加。",
+      "key_points_zh": [
+        "BonsaiChangeset 是 Mononoke 的基本提交对象，parents 有序且参与哈希",
+        "除 author 与 message 外，还带 snapshot_state、git_extra_headers 等可选字段",
+        "有序 map 与 set 保证序列化确定性，file_changes 不区分新增与修改",
+        "注释里定义了子树变更与文件变更的叠加顺序及路径冲突规则"
+      ],
+      "access_note_zh": "链接固定到 79071c2 提交并锚定第 50 行，正好是 struct BonsaiChangeset 的定义，后续提交不会让锚点漂移。"
+    },
+    {
+      "id": "L3",
+      "anchor_en": "Claude Mythos Preview",
+      "anchors_zh": [
+        "Claude Mythos Preview"
+      ],
+      "url": "https://www.anthropic.com/claude/mythos",
+      "site": "anthropic.com",
+      "title_en": "Claude Mythos 5.5",
+      "title_zh": "Claude Mythos 5.5（Anthropic 模型页）",
+      "what_zh": "Anthropic 的 Claude Mythos 模型产品页，介绍这款主打网络安全与生物学研究的模型、访问申请渠道与安全措施。",
+      "why_zh": "本文提到用 Claude Mythos Preview 重写 ingest 流水线后，内存降到 1/20、速度快 4 倍，还保留了所有隐含不变量。点开能了解这类模型的定位与访问限制，也就明白为什么源码控制要按 agent 规模重新设计。",
+      "tier": "背景",
+      "order": 5,
+      "access": "ok",
+      "digest_zh": "页面现在的主题是 Claude Mythos 5.5：Anthropic 称它是面向网络安全与生物学研究的最强模型类，只通过 Cyber Verification Program 与 Life Sciences Verification Program 开放给受审核机构，定价为每百万输入 token 10 美元、输出 50 美元。页面还列出时间线——2026 年 6 月的 Mythos 5 是 Mythos Preview 的最新更新版，之后迭代到 5.1 与 5.5；使用它默认要接受 30 天数据保留用于安全监控。原文锚指的 Claude Mythos Preview 是更早的内部预览版本，点进来看到的已是现行产品页。",
+      "key_points_zh": [
+        "Mythos 系列定位为网络安全与生物学研究的最强模型，需审核才能访问",
+        "开放渠道：Cyber Verification Program 与 Life Sciences Verification Program",
+        "Mythos 5 于 2026-06-09 成为 Mythos Preview 的最新更新，后续迭代至 5.5",
+        "默认 30 天数据保留用于安全监控；定价 10 美元输入、50 美元输出每百万 token"
+      ],
+      "access_note_zh": "链接有效且无跳转，但目标页已改版：原文写作时对应的是内部预览版 Claude Mythos Preview，现在打开是 Claude Mythos 5.5 的模型产品页。"
+    },
+    {
+      "id": "L4",
+      "anchor_en": "Claude Tag",
+      "anchors_zh": [
+        "Claude Tag"
+      ],
+      "url": "https://www.anthropic.com/news/introducing-claude-tag",
+      "site": "anthropic.com",
+      "title_en": "Introducing Claude Tag",
+      "title_zh": "介绍 Claude Tag",
+      "what_zh": "Anthropic 官方的产品公告，介绍 Claude Tag：把 Claude 作为团队成员拉进 Slack，任何人都能 @ 它分派任务。",
+      "why_zh": "本文说 Claude Tag 与 Mythos 同时面世，既放大了对 Scion 的需求，也加快了构建速度；后文那些盯着单个组件健康的 superfans，正是 Claude Tag 的延伸玩法。点开能看懂这些段落背后的产品是什么。",
+      "tier": "背景",
+      "order": 6,
+      "access": "ok",
+      "digest_zh": "Claude Tag 让 Claude 以一个团队成员的身份加入 Slack 频道：管理员授予它频道、工具与数据访问权限后，任何人 @Claude 就能分派任务，它会拆解步骤、在 thread 里回报结果。文章强调它 multiplayer、会随频道积累上下文、开启 ambient 模式后能主动提醒并跟进，还能长期自主排期；Anthropic 内部 65% 的产品代码由内部版 Claude Tag 生成。它目前对 Claude Enterprise 与 Team 客户开放 beta，替换原来的 Claude in Slack 应用，底层使用 Opus 4.8。",
+      "key_points_zh": [
+        "@Claude 进 Slack 当队友：分派任务、拆解步骤、在 thread 回报",
+        "多人共享同一个 Claude，会随频道积累上下文并主动提醒跟进",
+        "Anthropic 内部 65% 的产品代码由内部版 Claude Tag 生成",
+        "Product 博客发布于 2026-06-23，beta 面向 Enterprise 与 Team 客户"
+      ],
+      "access_note_zh": ""
+    }
+  ]
+}

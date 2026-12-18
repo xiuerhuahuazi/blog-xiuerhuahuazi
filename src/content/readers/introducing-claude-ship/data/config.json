@@ -1,0 +1,102 @@
+{
+  "termPatterns": [
+    {
+      "key": "agent",
+      "en": "\\bagents?\\b",
+      "enFlags": "i",
+      "zh": "智能体"
+    },
+    {
+      "key": "pr",
+      "en": "\\bpull requests?\\b|\\bPRs?\\b",
+      "enFlags": "i",
+      "zh": "拉取请求|PR"
+    },
+    {
+      "key": "codereview",
+      "en": "\\bCode Review\\b",
+      "enFlags": "",
+      "zh": "代码审查|Code Review"
+    },
+    {
+      "key": "ci",
+      "en": "\\bCI\\b",
+      "enFlags": "",
+      "zh": "持续集成|CI"
+    },
+    {
+      "key": "branchprotection",
+      "en": "\\bbranch protection\\b",
+      "enFlags": "i",
+      "zh": "分支保护"
+    },
+    {
+      "key": "classifier",
+      "en": "\\bclassifiers?\\b",
+      "enFlags": "i",
+      "zh": "分类器"
+    },
+    {
+      "key": "observemode",
+      "en": "\\bobserve mode\\b",
+      "enFlags": "i",
+      "zh": "观察模式"
+    },
+    {
+      "key": "reviewlevel",
+      "en": "\\breview level\\b",
+      "enFlags": "i",
+      "zh": "审查力度"
+    },
+    {
+      "key": "spendlimit",
+      "en": "\\bspend limits?\\b",
+      "enFlags": "i",
+      "zh": "花费上限"
+    },
+    {
+      "key": "zdr",
+      "en": "\\bzero data retention\\b|\\bZDR\\b",
+      "enFlags": "i",
+      "zh": "零数据保留"
+    },
+    {
+      "key": "hipaa",
+      "en": "\\bHIPAA\\b",
+      "enFlags": "",
+      "zh": "HIPAA"
+    },
+    {
+      "key": "cmek",
+      "en": "\\bCMEK\\b|\\bcustomer-managed encryption keys\\b",
+      "enFlags": "i",
+      "zh": "客户自管密钥"
+    }
+  ],
+  "figureAssets": {
+    "fig1": {
+      "alt_en": "Claude Ship helps teams review PRs, fix them, and decides what’s ready to merge. Claude Ship uses AI and may miss bugs, security vulnerabilities, or other issues.",
+      "still": "fig1.webp"
+    },
+    "fig2": {
+      "alt_en": "Example of Code Review posting findings on a pull request.",
+      "still": "fig2.webp"
+    },
+    "fig3": {
+      "alt_en": "Example of PR Steward working on fixes on a pull request.",
+      "still": "fig3.webp"
+    },
+    "fig4": {
+      "alt_en": "Example of a Claude Approvals policy file.",
+      "still": "fig4.webp"
+    },
+    "fig5": {
+      "alt_en": "Example of a pull request that met its approval policy.",
+      "still": "fig5.webp"
+    },
+    "fig6": {
+      "alt_en": "Example of running /ship in Claude Code.",
+      "still": "fig6.webp"
+    }
+  }
+}

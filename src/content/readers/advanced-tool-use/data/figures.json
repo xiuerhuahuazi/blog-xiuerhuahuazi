@@ -1,0 +1,66 @@
+{
+ "figures": [
+  {
+   "id": "fig1",
+   "alt_en": "Tool Search Tool diagram",
+   "title_zh": "上下文占用对比：传统做法 vs. 工具搜索工具",
+   "caption_zh": "上下两条都是 200k 的上下文条：传统做法（Traditional approach）用掉 77.2k，只剩 61.4% 空余；工具搜索工具（Tool search tool）只用 8.7k，空余 95.65%。图例把系统提示、工具、MCP 工具、消息与空余空间分别列了 token 数。",
+   "how_to_read": [
+    "先看上下两条的总占用：Traditional approach 是 77.2k/200k tokens、61.4% Free space；Tool search tool 是 8.7k/200k tokens、95.65% Free space。",
+    "传统做法里最大的一块是浅蓝色的 MCP tools: 72,000；启用搜索后，MCP 只占蓝色的 Discovered MCP tools: 3,000。",
+    "工具搜索工具只额外花了绿色的 Tool Search Tool: 500；其余的 System prompt: 3,000、System tools: 2,000、Messages: 200 保持不变（传统图里同类叫 Custom tools: 2,000）。",
+    "右侧空白是 Free space：传统做法 122,800 (tokens)，工具搜索工具 191,300 (tokens)——正是正文那句 preserves 191,300 tokens of context compared to 122,800。"
+   ],
+   "takeaway_zh": "把 72,000 token 的 MCP 工具定义换成 500 token 的搜索入口 + 3,000 token 的按需工具，空余上下文从 122,800 升到 191,300。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig2",
+   "alt_en": "Programmatic tool calling flow",
+   "title_zh": "程序化工具调用的时序：脚本在容器里跑，模型只等最终结果",
+   "caption_zh": "时序图：User 发 Request，API 把请求交给 Claude（Sampling）；Claude 写出一段调用自定义工具的 Python 脚本交回 API，API 在容器里运行它（Run script in container）。脚本调用工具时暂停，经 API 向 User 取回结果后继续，最后把 Script result 交回 Claude 解释，再由 API 返回 Response。",
+   "how_to_read": [
+    "从左到右三个参与者：User、API、Claude；中间绿色竖条和右侧虚线框标注的 Code Execution Tool 是脚本运行的地方。",
+    "找到 Claude 回给 API 的那句 Claude generates Python script with custom tool calls：模型交出去的是代码，不是一串逐个的工具调用。",
+    "跟着中间的往返：Run script in container → Script pauses at custom tool call → Response with custom tool call → Request with custom tool result → Resume script with custom tool result → Script result。工具结果在 User 与 API 之间走，没有回到 Claude。",
+    "最后两步 Sampling with script result 与 Claude interprets script result 才把结果送回 Claude；所以模型只看到最终输出。"
+   ],
+   "takeaway_zh": "脚本把多次工具调用压缩成一次模型往返：Claude 只写一次 Python，结果的汇总在代码执行环境里完成。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "vid1",
+   "alt_en": "Video thumbnail",
+   "title_zh": "演示视频封面：Sonnet 4.5 与 Opus 4.5 的密室逃脱挑战对照",
+   "caption_zh": "YouTube 视频缩略图：左栏 Sonnet 4.5、右栏 Opus 4.5（with advanced tool use enabled）参加 Escape Room Challenge——两者是不同模型、两道不同谜题；左栏上下文窗口用掉 46%、总账 token 1,207,000，右栏是 5.9% 与 146,000。",
+   "how_to_read": [
+    "先看两栏顶部的名字：左 Sonnet 4.5，右 Opus 4.5；右栏下方小字 with advanced tool use enabled 标出右侧启用了高级工具调用。",
+    "看各自挑战的名字：左边的 Chinese puzzle box (2/7) 与右边的 Medieval shield lock (3/7)，都属于 Escape Room Challenge。",
+    "比较两栏底部的大数字：Context window 46% 对 5.9%；Total billable tokens 1,207,000 对 146,000。",
+    "左下是反复尝试组合的对话；右下写着 [Executing Code with PTC]，并展示 import asyncio 的编排代码——正是原文 Programmatic Tool Calling 的用法。",
+    "注意：左右是两个不同模型（Sonnet 4.5 / Opus 4.5）、两道不同谜题（Chinese puzzle box vs Medieval shield lock），只有右侧标了 with advanced tool use enabled；封面数字只照录，不能把差值全归给高级工具调用。"
+   ],
+   "takeaway_zh": "封面把 Sonnet 4.5 与 Opus 4.5 并排对照：数字差距明显，但两者是不同模型、不同谜题，不能把差值全归给高级工具调用。",
+   "frame_note_zh": "本页展示的是 YouTube 视频的缩略图（封面），不是视频中的某一帧；视频未内嵌，点「看演示视频」会跳到 YouTube（需联网）。",
+   "video_url": "https://youtu.be/2MJDdzSXL74",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig3",
+   "alt_en": "Translator's diagram (not in the original article): three common failures and where to fix them",
+   "title_zh": "译者图解：三种常见故障，分别在 01 / 02 / 03 哪一层修",
+   "caption_zh": "本站旧短读里的原创图解（不是原文配图，也不是原文截图）：三张卡片——01 找错工具（命名和按需发现）、02 处理太慢（代码编排和结果收敛）、03 参数用错（对照实例和服务校验）。图上的文字全是中文，没有英文标签。",
+   "how_to_read": [
+    "01 找错工具 → 命名和按需发现：对应原文的 Tool Search Tool，以及「工具搜索按名称和描述匹配」。",
+    "02 处理太慢 → 代码编排和结果收敛：对应原文的 Programmatic Tool Calling，把多步调用交给 Python 在代码执行环境里跑。",
+    "03 参数用错 → 对照实例和服务校验：对应原文的 Tool Use Examples 加上 JSON Schema 约束或服务端校验。",
+    "三列之间没有连线或箭头；左上角的 01–03 只是并列序号，不表示先后顺序；整张图只表示「症状 → 该看哪一项功能」的并排对照（原文的原则是「从最大的瓶颈开始」）。"
+   ],
+   "takeaway_zh": "先定位失败发生在发现、执行还是入参，再决定加哪一项功能。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  }
+ ]
+}

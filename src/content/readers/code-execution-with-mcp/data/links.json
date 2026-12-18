@@ -1,0 +1,163 @@
+{
+ "links": [
+  {
+   "id": "L1",
+   "anchor_en": "The Model Context Protocol (MCP)",
+   "anchors_zh": [
+    "模型上下文协议（MCP）"
+   ],
+   "url": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+   "site": "modelcontextprotocol.io",
+   "title_en": "What is the Model Context Protocol (MCP)?",
+   "title_zh": "什么是模型上下文协议（MCP）？",
+   "what_zh": "MCP 官方文档的总览页：介绍模型上下文协议是什么、能做什么，以及客户端/服务器的基本结构。",
+   "why_zh": "原文第一句定义的来源：MCP 是一套把 AI 应用接到数据源、工具和工作流的开放标准。想弄清术语和客户端/服务器分工，从这里开始。",
+   "tier": "必读",
+   "order": 1,
+   "access": "redirect",
+   "digest_zh": "MCP（Model Context Protocol）是一个开放标准，让 AI 应用连接外部系统——数据源（本地文件、数据库）、工具（搜索、计算器）和工作流（专门提示词）。官方把它比作 AI 应用的 USB-C 口：一次接入，到处连接。文档还列出生态支持（Claude、ChatGPT、VS Code、Cursor 等）以及架构、安全、构建服务器/客户端的入口。当前官网文档已按日期分版本，原根地址会跳到最新版「What is MCP?」页面。",
+   "key_points_zh": [
+    "MCP 是 AI 应用连接外部数据、工具与工作流的开放标准。",
+    "官方比喻：AI 应用的 USB-C 口。",
+    "文档含架构、安全、构建服务器/客户端的入口。"
+   ],
+   "access_note_zh": "原地址 modelcontextprotocol.io 现在会跳到 /docs/2026-07-28/getting-started/intro（最新版文档），这里直接用跳转后的地址。"
+  },
+  {
+   "id": "L2",
+   "anchor_en": "MCP servers",
+   "anchors_zh": [
+    "MCP 服务器"
+   ],
+   "url": "https://github.com/modelcontextprotocol/servers",
+   "site": "github.com",
+   "title_en": "modelcontextprotocol/servers: Model Context Protocol Reference Servers",
+   "title_zh": "MCP 官方参考服务器仓库",
+   "what_zh": "MCP 官方仓库里的参考服务器集合（Reference Servers）：展示 MCP 功能与 SDK 用法的示例实现。",
+   "why_zh": "原文提到「社区建了数千个 MCP 服务器」；这个仓库是官方维护的那一小撮参考实现，适合看真实 MCP 服务器怎么写。",
+   "tier": "背景",
+   "order": 3,
+   "access": "ok",
+   "digest_zh": "这个仓库是 MCP steering group 维护的少量参考服务器，用来演示协议特性和官方 SDK 的用法（不是生产即用；生产方案要自己评估安全）。README 列出 Filesystem、Git、Memory、Fetch、Time 等参考服务器，并说明服务器通常用对应语言的 MCP SDK 实现。想找更多社区服务器，README 指向 MCP Registry。",
+   "key_points_zh": [
+    "官方参考实现，用来学习 MCP 功能与 SDK 用法，不是生产级方案。",
+    "含 Filesystem、Git、Fetch、Memory、Time 等示例服务器。",
+    "更多社区服务器看 MCP Registry。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L3",
+   "anchor_en": "SDKs",
+   "anchors_zh": [
+    "SDK"
+   ],
+   "url": "https://modelcontextprotocol.io/docs/2026-07-28/sdk",
+   "site": "modelcontextprotocol.io",
+   "title_en": "SDKs - Model Context Protocol",
+   "title_zh": "MCP 官方 SDK 列表",
+   "what_zh": "MCP 官方 SDK 列表：TypeScript、Python、C#、Go、Rust、Ruby、Java、Kotlin、PHP、Swift 等。",
+   "why_zh": "原文说「SDK 覆盖所有主流编程语言」；这页可以查各语言的官方仓库与特性完整度分级（Tier）。",
+   "tier": "可选",
+   "order": 6,
+   "access": "redirect",
+   "digest_zh": "MCP 为各语言提供官方 SDK：TypeScript、Python、C#、Go、Rust、Ruby、Java、Kotlin、PHP、Swift 等，并按特性完整度、协议支持、维护承诺划分为不同 Tier。文档还链接了 server/client 构建指南与示例。原文说 MCP 被业界迅速采用时，引的就是这一页。",
+   "key_points_zh": [
+    "官方 SDK 覆盖 TypeScript、Python、Go、Rust 等主流语言。",
+    "SDK 按 Tier 分级：协议支持与维护承诺不同。"
+   ],
+   "access_note_zh": "原文地址 /docs/sdk 会跳到 /docs/2026-07-28/sdk（最新版文档），这里用跳转后的地址。"
+  },
+  {
+   "id": "L4",
+   "anchor_en": "published similar findings",
+   "anchors_zh": [
+    "也发表了类似的发现"
+   ],
+   "url": "https://blog.cloudflare.com/code-mode/",
+   "site": "blog.cloudflare.com",
+   "title_en": "Code Mode: the better way to use MCP | Cloudflare Blog",
+   "title_zh": "Cloudflare：Code Mode——用 MCP 的更好方式",
+   "what_zh": "Cloudflare 的 Code Mode 博客：把 MCP 工具转成 TypeScript API，让模型写代码调用，而不是直接暴露工具。",
+   "why_zh": "原文点名「Cloudflare 发表了类似的发现，把这种做法叫 Code Mode」。想看看另一支团队的实验与理由，读这篇。",
+   "tier": "必读",
+   "order": 2,
+   "access": "ok",
+   "digest_zh": "Cloudflare 说「我们一直把 MCP 用错了」：多数 agent 直接把工具定义交给模型，而他们试的是把 MCP 工具转成 TypeScript API，让 LLM 写代码去调用。他们发现工具越多、越复杂时，这种呈现越好——LLM 的 TypeScript 语料远比「人为构造的工具调用例子」丰富；连续多次调用时，中间结果不必每次穿过模型，只读回最后需要的结果。核心结论：LLM 写代码调 MCP，比直接调 MCP 更擅长。",
+   "key_points_zh": [
+    "把 MCP 工具转成 TypeScript API，让模型写代码调用。",
+    "连续多步调用时，中间结果不必每次传回模型，只取所需结果。",
+    "原文引用的「Code Mode」即此。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L5",
+   "anchor_en": "Skills",
+   "anchors_zh": [
+    "技能（Skills）"
+   ],
+   "url": "https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview",
+   "site": "docs.claude.com",
+   "title_en": "Agent Skills overview – Claude Docs",
+   "title_zh": "智能体技能（Agent Skills）概览",
+   "what_zh": "Claude Agent Skills 官方文档：可复用的指令、脚本和资源文件夹，让模型在专门任务上表现更好。",
+   "why_zh": "原文在「State persistence and skills」里说，把保存下来的函数加一个 SKILL.md，就成了结构化技能；这一页解释 Skills 的整体概念。",
+   "tier": "背景",
+   "order": 4,
+   "access": "region_blocked",
+   "digest_zh": "Agent Skills 是装着指令、脚本和资源的文件夹，模型可以按需加载，用来在特定任务上表现得更稳定。每个技能由一个 SKILL.md 说明何时以及怎样使用，配合脚本和资源可以重复执行一套流程。原文说，给保存下来的可复用代码加一个 SKILL.md，就得到了模型可以引用和使用的结构化技能，久而久之形成更高层的工具箱。",
+   "key_points_zh": [
+    "技能 = 装着指令、脚本、资源的文件夹。",
+    "SKILL.md 描述用法；可按需加载，提升专门任务的表现。",
+    "原文用它承接「把可复用函数沉淀为技能」。"
+   ],
+   "access_note_zh": "本机（本区域）打开 docs.claude.com 会 302 到 claude.com/app-unavailable-in-region；链接本身有效，但本区域打不开。"
+  },
+  {
+   "id": "L6",
+   "anchor_en": "sandboxing",
+   "anchors_zh": [
+    "沙箱隔离"
+   ],
+   "url": "https://www.anthropic.com/research/claude-code-sandboxing",
+   "site": "anthropic.com",
+   "title_en": "Making Claude Code safer with sandboxing | Anthropic",
+   "title_zh": "用沙箱让 Claude Code 更安全",
+   "what_zh": "Anthropic 的文章《用沙箱让 Claude Code 更安全》：介绍 Claude Code 在沙箱里运行、减少权限弹窗的做法。",
+   "why_zh": "原文最后提醒运行智能体生成的代码需要合适的 sandboxing、资源限制和监控；这篇讲沙箱怎么落地，以及为什么它不是免费的。",
+   "tier": "背景",
+   "order": 5,
+   "access": "redirect",
+   "digest_zh": "Claude Code 用基于沙箱的两项新功能，把「能自由工作」的范围界定出来：一方面减少用户每次的权限确认，一方面提高自主性与安全性。文章说内部使用中，沙箱把权限提示减少了约 84%。它从「基于权限的模型」讲起，再说沙箱隔离（文件系统、网络）如何让智能体在设定边界内工作得更自主。原文引它佐证：运行生成代码必须有安全执行环境。",
+   "key_points_zh": [
+    "Claude Code 在沙箱边界内运行，减少权限弹窗、提高自主性。",
+    "内部使用中权限提示减少约 84%。",
+    "原文引它说明代码执行需要沙箱、资源限制与监控。"
+   ],
+   "access_note_zh": "原文 /engineering/ 链接会跳到 /research/claude-code-sandboxing，这里直接用最终地址。"
+  },
+  {
+   "id": "L7",
+   "anchor_en": "MCP community",
+   "anchors_zh": [
+    "MCP 社区"
+   ],
+   "url": "https://modelcontextprotocol.io/community/communication",
+   "site": "modelcontextprotocol.io",
+   "title_en": "Communication - Model Context Protocol",
+   "title_zh": "MCP 社区沟通渠道",
+   "what_zh": "MCP 社区的沟通渠道说明：Discord、讨论、决策记录等，以及哪些渠道可能私有。",
+   "why_zh": "原文结尾邀请实现这套做法的人把发现分享给 MCP 社区；这张卡告诉你该去哪。",
+   "tier": "可选",
+   "order": 7,
+   "access": "ok",
+   "digest_zh": "这一页列出 MCP 项目的沟通渠道、哪些情况可以私下沟通、决策在哪里记录。它是经 SEP-994 通过、由 Process SEP 修改的流程文档。原文结尾邀请你把自己的实践发现分享给 MCP 社区——入口就在这里。",
+   "key_points_zh": [
+    "官方协作与沟通渠道说明：Discord、决策记录等。",
+    "原文结尾邀请分享实践发现的去处。"
+   ],
+   "access_note_zh": ""
+  }
+ ]
+}

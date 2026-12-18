@@ -1,0 +1,125 @@
+{
+  "id": "intro",
+  "num": "00",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "这篇文章回答两个问题：怎么给智能体写工具，以及怎么让智能体帮你写。先记住主线：工具不是把 API 端点包一层，而是写给「非确定性的调用者」的契约；方法是先做原型、用评测驱动迭代，再落到五条设计原则。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "The <a data-link='L1'>Model Context Protocol (MCP)</a> can empower LLM agents with potentially hundreds of tools to solve real-world tasks.",
+          "<a data-link='L1'>模型上下文协议（MCP）</a>能让 LLM 智能体拥有可能多达数百种的工具，去解决真实世界的任务。"
+        ],
+        [
+          "But how do we make those tools maximally effective?",
+          "可是，怎样才能让这些工具发挥出最大效力？"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In this post, we describe our most effective techniques for improving performance in a variety of agentic AI systems<sup>1</sup>.",
+          "本文介绍我们最有效的一些技巧，用来提升各类智能体 AI 系统（agentic AI systems）的表现<sup>1</sup>。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We begin by covering how you can:",
+          "我们先讲你可以怎么做："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Build and test prototypes of your tools",
+            "为你的工具搭建原型，并进行测试"
+          ]
+        ],
+        [
+          [
+            "Create and run comprehensive evaluations of your tools with agents",
+            "与智能体一起，为你的工具创建并运行全面的评测"
+          ]
+        ],
+        [
+          [
+            "Collaborate with agents like Claude Code to automatically increase the performance of your tools",
+            "与 Claude Code 这类智能体协作，自动提升你工具的表现"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We conclude with key principles for writing high-quality tools we’ve identified along the way:",
+          "最后，我们总结一路走来发现的关键原则，讲怎样写出高质量的工具："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Choosing the right tools to implement (and not to implement)",
+            "选对要实现的工具（以及不去实现的工具）"
+          ]
+        ],
+        [
+          [
+            "Namespacing tools to define clear boundaries in functionality",
+            "用命名空间划分工具，为功能定下清晰的边界"
+          ]
+        ],
+        [
+          [
+            "Returning meaningful context from tools back to agents",
+            "让工具向智能体返回有意义的上下文"
+          ]
+        ],
+        [
+          [
+            "Optimizing tool responses for token efficiency",
+            "围绕 token 效率优化工具的返回结果"
+          ]
+        ],
+        [
+          [
+            "Prompt-engineering tool descriptions and specs",
+            "用提示工程打磨工具描述与规范"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig1"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Building an evaluation allows you to systematically measure the performance of your tools.",
+          "建立一套评测，你就能系统地衡量工具的表现。"
+        ],
+        [
+          "You can use Claude Code to automatically optimize your tools against this evaluation.",
+          "你还可以用 Claude Code，对照这套评测自动优化你的工具。"
+        ]
+      ]
+    }
+  ]
+}

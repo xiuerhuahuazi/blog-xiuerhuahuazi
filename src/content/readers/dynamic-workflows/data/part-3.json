@@ -1,0 +1,68 @@
+{
+  "id": "why",
+  "num": "03",
+  "level": 2,
+  "head_en": "Why dynamic workflows",
+  "head_zh": "为什么要动态工作流",
+  "gist_zh": "默认运行框架要求「计划」和「执行」挤在同一个上下文窗口里，长任务就会露出三种失败模式：智能体性怠工、自我偏好偏差、目标漂移。工作流把工作拆给上下文独立、目标聚焦的子智能体，从结构上避开它们。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "When you ask the default Claude Code harness to do a task, it needs to both plan and execute in the same context window.",
+          "当你把任务交给默认的 Claude Code 运行框架时，它得在同一个上下文窗口里既做计划又做执行。"
+        ],
+        [
+          "For many coding tasks, this is highly effective, but it can break down over long-running, massively parallel, highly structured and/or adversarial tasks.",
+          "对很多编码任务，这非常有效；但碰上长时间运行、大规模并行、高度结构化或对抗性的任务，就会撑不住。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "This is because the longer Claude works on a complex task in a single context window, the more it becomes susceptible to a few specific failure modes:",
+          "原因是：Claude 在单个上下文窗口里干复杂任务干得越久，就越容易落入几种特定的失败模式："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<b>Agentic laziness</b> refers to when Claude stops before finishing a particularly complex, multi-part task and declares the job done after partial progress, for example addressing 35 of the 50 items in a security review.",
+            "<b>智能体性怠工</b>（agentic laziness）：Claude 在一项特别复杂、由多部分组成的任务上，做到一半就宣布完成，比如安全审查 50 项只处理了 35 项。"
+          ]
+        ],
+        [
+          [
+            "<b>Self-preferential bias</b> refers to Claude’s tendency to prefer its own results or findings, especially when asked to verify or judge them against a rubric.",
+            "<b>自我偏好偏差</b>（self-preferential bias）：Claude 倾向于偏爱自己的结果或发现，尤其是被要求按评分标准验证或评判自己时。"
+          ]
+        ],
+        [
+          [
+            "<b>Goal drift</b> refers to the gradual loss of fidelity to the original objective across many turns, especially after compaction.",
+            "<b>目标漂移</b>（goal drift）：在许多轮之后逐渐偏离最初的目标，压缩（compaction）之后尤其明显。"
+          ],
+          [
+            "Each summarization step is lossy, and details like edge-case requirements or “don't do X” constraints can get lost.",
+            "每一次摘要都是有损的，边界情况的要求、以及「不要做 X」这类约束，很容易在过程中丢掉。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Creating a workflow helps combat these by orchestrating separate Claude subagents with their own context windows and focused, isolated goals.",
+          "建一个工作流能对抗这些：它调度多个各自拥有独立上下文窗口、目标聚焦且隔离的 Claude 子智能体。"
+        ]
+      ]
+    }
+  ]
+}

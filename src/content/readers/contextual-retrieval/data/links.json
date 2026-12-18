@@ -1,0 +1,256 @@
+{
+  "links": [
+    {
+      "id": "L1",
+      "anchor_en": "our cookbook",
+      "anchors_zh": [
+        "我们的 cookbook"
+      ],
+      "url": "https://platform.claude.com/cookbook/capabilities-contextual-embeddings-guide",
+      "site": "platform.claude.com",
+      "title_en": "Enhancing RAG with contextual retrieval | Claude Cookbook",
+      "title_zh": "用上下文检索增强 RAG — Claude Cookbook",
+      "what_zh": "Anthropic 官方的 Claude Cookbook 教程：用 Claude 给每个切片补上定位上下文，再做嵌入与 BM25 检索。",
+      "why_zh": "正文开头、实现一节和结尾三次让读者看它。文章给的是原理与提示词，这里是可以照着跑的完整代码、示例和提示词缓存用法。",
+      "tier": "必读",
+      "order": 1,
+      "access": "ok",
+      "access_note_zh": "2026-12-18 实测 200，text/html；页面自述由 Anthropic 于 2024-09-13 发布。",
+      "digest_zh": "cookbook 的动手版：先讲传统 RAG 的切片为何缺少上下文，再一步步演示 Contextual Embeddings——用提示词让 Claude 给每个 chunk 生成上下文，拼接后再嵌入；并演示如何配合 prompt caching 复用同一篇文档，避免为每个 chunk 重复传整篇文档。页面署名 Anthropic，发布于 2024-09-13，并建议先读配套博客。",
+      "key_points_zh": [
+        "可运行代码：chunk → Claude 生成上下文 → 拼接 → 嵌入",
+        "用 prompt caching 把整篇文档缓存起来，逐 chunk 复用",
+        "页面自述 2024-09-13 发布，配套博客即本文"
+      ]
+    },
+    {
+      "id": "L2",
+      "anchor_en": "prompt caching",
+      "anchors_zh": [
+        "提示词缓存"
+      ],
+      "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
+      "site": "docs.anthropic.com",
+      "title_en": "Prompt caching — Claude Docs",
+      "title_zh": "提示词缓存 — Claude 文档",
+      "what_zh": "Claude API 的提示词缓存文档：把反复出现的提示词前缀缓存起来，降低延迟与成本。",
+      "why_zh": "正文提到「几周前发布了 prompt caching」，并说上下文检索的低成本正靠它；想看缓存怎么计费、怎么设置，先读这里。",
+      "tier": "背景",
+      "order": 3,
+      "access": "region_blocked",
+      "access_note_zh": "2026-12-18 实测：原链接 307 → platform.claude.com/docs/en/build-with-claude/prompt-caching → 跳到 claude.com/app-unavailable-in-region（App unavailable in region）。链接本身有效，但在本区域打不开正文，所以 digest 不转述页面细节。",
+      "digest_zh": "这是 Anthropic 关于提示词缓存的官方文档入口。按本文的说法，缓存让重复使用的提示词前缀不必每次重传、重算，从而降低延迟与成本；上下文检索也正是因为同一篇文档会被反复用到，才能把生成成本压到每百万文档 token 约 1.02 美元。页面在本区域被重定向到「App unavailable in region」，未读到正文；具体价格与操作请看可访问的 cookbook（L3）。",
+      "key_points_zh": [
+        "讲 prompt caching 的用途与原理",
+        "正文的 $1.02 估算依赖它",
+        "本区域受限，未读到正文；配套 cookbook 可访问"
+      ]
+    },
+    {
+      "id": "L3",
+      "anchor_en": "prompt caching cookbook",
+      "anchors_zh": [
+        "提示词缓存 cookbook"
+      ],
+      "url": "https://platform.claude.com/cookbook/misc-prompt-caching",
+      "site": "platform.claude.com",
+      "title_en": "Prompt caching through the Claude API | Claude Cookbook",
+      "title_zh": "通过 Claude API 使用提示词缓存 — Claude Cookbook",
+      "what_zh": "Claude Cookbook 的提示词缓存教程：演示如何缓存并复用提示词上下文。",
+      "why_zh": "正文说 prompt caching 让上下文检索变得便宜，并在括号里让读者读这篇 cookbook 看它怎么工作。",
+      "tier": "背景",
+      "order": 2,
+      "access": "ok",
+      "access_note_zh": "2026-12-18 实测 200，text/html；标题 Prompt caching through the Claude API | Claude Cookbook。",
+      "digest_zh": "页面（2026-12-18 读取）开宗明义：prompt caching 可以存储并复用提示词里的上下文，对重复性任务可以把延迟降低 2 倍、成本最多降低 90%。它给出两种开启方式：自动缓存（在请求顶层加 cache_control，由系统管理断点，官方推荐）和显式断点（在单个内容块上放 cache_control，精细控制）。随后用一篇约 187k token 的长文本做演示。",
+      "key_points_zh": [
+        "官方说缓存可把延迟降低 2x、成本最高 -90%（页面当前口径）",
+        "两种用法：自动缓存（推荐）/ 显式 cache_control 断点",
+        "示例用长文档（约 187k token）演示缓存命中"
+      ]
+    },
+    {
+      "id": "L4",
+      "anchor_en": "adding generic document summaries to chunks",
+      "anchors_zh": [
+        "给切片添加通用的文档摘要"
+      ],
+      "url": "https://aclanthology.org/W02-0405.pdf",
+      "site": "aclanthology.org",
+      "title_en": "Using Summaries in Document Retrieval",
+      "title_zh": "在文档检索中使用摘要（ACL 2002）",
+      "what_zh": "ACL 2002 论文（Wasson, LexisNexis）：研究把摘要用于文档检索的效果。",
+      "why_zh": "正文说「给切片添加通用的文档摘要」是他们试过但收益很有限的做法；这个 PDF 是那类摘要检索研究的代表。",
+      "tier": "可选",
+      "order": 6,
+      "access": "ok",
+      "access_note_zh": "2026-12-18 实测 200，application/pdf，47 KB，8 页。",
+      "digest_zh": "论文比较只用摘要检索与只用全文检索：30 个查询在大型文档集合上跑，两种评价范围。结论是：想要更小、更聚焦于高相关文档的结果集的人，用摘要检索有好处；想找全某个话题所有引用的人，还是该搜全文。注意：这是 2002 年的摘要检索研究，不是上下文检索——原文引用它，是用来说「把通用摘要加到切片上」这条路他们试过、收益有限。",
+      "key_points_zh": [
+        "2002 年 LexisNexis 论文，8 页",
+        "摘要检索与全文检索各有适用人群",
+        "不是 Contextual Retrieval 本身"
+      ]
+    },
+    {
+      "id": "L5",
+      "anchor_en": "hypothetical document embedding",
+      "anchors_zh": [
+        "假设文档嵌入"
+      ],
+      "url": "https://arxiv.org/abs/2212.10496",
+      "site": "arxiv.org",
+      "title_en": "[2212.10496] Precise Zero-Shot Dense Retrieval without Relevance Labels",
+      "title_zh": "HyDE：无相关性标注的精确零样本稠密检索",
+      "what_zh": "arXiv 2212.10496（Gao 等）：提出 Hypothetical Document Embeddings（HyDE）的零样本稠密检索论文。",
+      "why_zh": "原文把它列为另一种「利用上下文」的思路；理解它有助于分清本文的做法与 HyDE 的差别。",
+      "tier": "背景",
+      "order": 5,
+      "access": "ok",
+      "access_note_zh": "2026-12-18 实测 200，arXiv abs 页，标题 [2212.10496] Precise Zero-Shot Dense Retrieval without Relevance Labels。",
+      "digest_zh": "HyDE 的招数是让指令模型先针对查询「编」出一篇假设文档，再用无监督对比学习编码器把它编码成向量，用这个向量去检索真实文档——假设文档可能包含虚假细节，但它的向量能落在相似的真实文档附近。论文标题「Precise Zero-Shot Dense Retrieval without Relevance Labels」，2022-12-20 提交，作者 Luyu Gao、Xueguang Ma、Jimmy Lin、Jamie Callan。",
+      "key_points_zh": [
+        "HyDE：先让模型写一份「假设答案」再拿它去检索",
+        "属于零样本稠密检索，不需相关性标注",
+        "与本文「给真实切片补上下文」不同"
+      ]
+    },
+    {
+      "id": "L6",
+      "anchor_en": "summary-based indexing",
+      "anchors_zh": [
+        "基于摘要的索引"
+      ],
+      "url": "https://www.llamaindex.ai/blog/a-new-document-summary-index-for-llm-powered-qa-systems-9a32ece2f9ec",
+      "site": "llamaindex.ai",
+      "title_en": "Document Summary Index: Better Retrieval for RAG | LlamaIndex",
+      "title_zh": "文档摘要索引：为 RAG 做更好的检索 — LlamaIndex",
+      "what_zh": "LlamaIndex 的博客：介绍他们的 Document Summary Index（给文档做摘要再建索引）。",
+      "why_zh": "原文说「基于摘要的索引」他们评测过、表现不佳；链接是这类做法的一个代表。",
+      "tier": "可选",
+      "order": 7,
+      "access": "ok",
+      "access_note_zh": "2026-12-18 实测 200，text/html，标题 Document Summary Index: Better Retrieval for RAG | LlamaIndex。",
+      "digest_zh": "LlamaIndex 在 2023-05-08 发的博客，介绍他们的 Document Summary Index：为每篇文档生成摘要并据此建索引，以改进 RAG 的检索效果。正文把它归为 summary-based indexing 一类，并说在 Anthropic 的评测里表现不佳——原文引用它是为了对照，并不是背书。",
+      "key_points_zh": [
+        "LlamaIndex 的文档摘要索引结构",
+        "博客发布于 2023-05-08",
+        "原文说他们评测过、表现不佳"
+      ]
+    },
+    {
+      "id": "L7",
+      "anchor_en": "Appendix II",
+      "anchors_zh": [
+        "附录 II"
+      ],
+      "url": "https://assets.anthropic.com/m/1632cded0a125333/original/Contextual-Retrieval-Appendix-2.pdf",
+      "site": "assets.anthropic.com",
+      "title_en": "Contextual Retrieval — Appendix II (PDF)",
+      "title_zh": "上下文检索 — 附录 II（PDF）",
+      "what_zh": "Anthropic 的 Contextual Retrieval 附录 II（PDF，12 页）：@10 与 @5 的结果明细、各数据集示例问答。",
+      "why_zh": "正文的 Methodology 与 Appendix I 两处都指向它：正文只报了 @20 的平均，想看 @10 与 @5 和每个数据集的示例题，点这里。",
+      "tier": "背景",
+      "order": 4,
+      "access": "ok",
+      "access_note_zh": "2026-12-18 实测：原链接 302 → assets.claude.com/5722e7658c9302d8b97a3238de1bb8e6afdf04b9.pdf，application/pdf，1.56 MB，12 页。",
+      "digest_zh": "附录 II 的标题是「Full breakdown of experiment results」（实验结果的完整拆分）：跨数据集、嵌入供应商、top-k 的选择、是否在嵌入之外加 BM25、是否使用上下文检索、是否使用重排的结果；正文提到它给出 Retrievals @ 10 与 @ 5 的明细，以及每个数据集的示例问题与答案。正文的图 6 是 @20 的明细，附录 II 补全其余档位。",
+      "key_points_zh": [
+        "12 页 PDF，1.56 MB；原链接会 302 到 assets.claude.com",
+        "包含 @10 与 @5 的拆分与各数据集示例问答",
+        "正文的 Appendix I 只展示 @20 的部分"
+      ]
+    },
+    {
+      "id": "L8",
+      "anchor_en": "Gemini",
+      "anchors_zh": [
+        "Gemini"
+      ],
+      "url": "https://ai.google.dev/gemini-api/docs/embeddings",
+      "site": "ai.google.dev",
+      "title_en": "Embeddings - Gemini API | Google AI Studio",
+      "title_zh": "嵌入（Embeddings）— Gemini API 文档",
+      "what_zh": "Google Gemini API 的 Embeddings 文档：用 Gemini 的嵌入模型为文本、图像等生成嵌入。",
+      "why_zh": "原文的 Methodology 说表现最好的嵌入配置是 Gemini Text 004；链接指向 Gemini 的嵌入模型文档。",
+      "tier": "背景",
+      "order": 8,
+      "access": "ok",
+      "access_note_zh": "2026-12-18 经代理复核：原链接 301 → aistudio.google.com/docs/embeddings?auto_signin=false，200，标题 Embeddings - Gemini API | Google AI Studio。",
+      "digest_zh": "Gemini API 的嵌入文档（2026-12-18 读取）：提供为文本、图像、视频等内容生成嵌入的模型，用于语义搜索、分类、聚类；页面提到最新的 gemini-embedding-2 是多模态嵌入模型，纯文本场景可以用 gemini-embedding-001。注意：本文写于 2024 年，正文里的「Gemini Text 004」是当时的模型名，文档里的模型已更新。",
+      "key_points_zh": [
+        "Gemini API 的嵌入模型文档",
+        "当前页提到 gemini-embedding-2 / gemini-embedding-001",
+        "原文的 Gemini Text 004 是 2024 年的模型名"
+      ]
+    },
+    {
+      "id": "L9",
+      "anchor_en": "Voyage",
+      "anchors_zh": [
+        "Voyage"
+      ],
+      "url": "https://www.voyageai.com/",
+      "site": "voyageai.com",
+      "title_en": "Voyage AI | Home",
+      "title_zh": "Voyage AI 官网",
+      "what_zh": "Voyage AI 官网：提供文本嵌入与重排模型的公司。",
+      "why_zh": "原文把它与 Gemini 并列为「表现最好的嵌入」，并在重排一节说 Voyage 也有重排器；官网可以看到它的模型产品线。",
+      "tier": "背景",
+      "order": 9,
+      "access": "ok",
+      "access_note_zh": "2026-12-18 实测 200，text/html，标题 Voyage AI | Home。",
+      "digest_zh": "Voyage AI 的官网（2026-12-18 读取）。原文在结论里说 Voyage 和 Gemini 是它测试过的嵌入里表现最好的；这篇 2024 年的文章用的 Voyage 嵌入名称是 Voyage-2、Voyage Large-2（见图 6 横轴）。重排方面，原文说 Voyage also offers a reranker，但没来得及测。",
+      "key_points_zh": [
+        "Voyage AI 官网，嵌入与重排模型供应商",
+        "原文实测过的嵌入：Voyage-2、Voyage Large-2",
+        "它的重排器原文没有测"
+      ]
+    },
+    {
+      "id": "L10",
+      "anchor_en": "Cohere reranker",
+      "anchors_zh": [
+        "Cohere 重排器"
+      ],
+      "url": "https://cohere.com/rerank",
+      "site": "cohere.com",
+      "title_en": "Rerank | Boost Enterprise Search and Retrieval | Cohere",
+      "title_zh": "Rerank：提升企业搜索与检索 — Cohere",
+      "what_zh": "Cohere Rerank 产品页：Cohere 的重排模型（给查询与候选文档打分、重新排序）。",
+      "why_zh": "原文的 67% 重排结果用的就是 Cohere reranker；想弄清「rerank」这一步是什么产品，看这一页。",
+      "tier": "背景",
+      "order": 10,
+      "access": "ok",
+      "access_note_zh": "2026-12-18 经代理复核 200，text/html，标题 Rerank | Boost Enterprise Search and Retrieval | Cohere。",
+      "digest_zh": "Cohere 的 Rerank 产品页（2026-12-18 读取）。页面标题 Rerank | Boost Enterprise Search and Retrieval | Cohere，h1 是「Refine your enterprise search and retrieval with precise result ranking」。原文说：市场上有多家重排模型，他们的测试用的是 Cohere reranker；结果把前 20 的检索失败率从 5.7% 降到 1.9%（加上上下文检索与 BM25 后）。",
+      "key_points_zh": [
+        "Cohere 的重排模型/产品页",
+        "原文 67% 结果所用的重排器",
+        "页面当前定位：企业搜索与检索的结果排序"
+      ]
+    },
+    {
+      "id": "L11",
+      "anchor_en": "also offers a reranker",
+      "anchors_zh": [
+        "也提供了一款重排器"
+      ],
+      "url": "https://docs.voyageai.com/docs/reranker",
+      "site": "docs.voyageai.com",
+      "title_en": "Rerankers — Voyage AI docs",
+      "title_zh": "Rerankers（重排器）— Voyage AI 文档",
+      "what_zh": "Voyage AI 的 Rerankers 文档：Voyage 的重排模型 API。",
+      "why_zh": "原文说 Voyage 也提供重排器，但没来得及测试；这里能看到它是什么。",
+      "tier": "可选",
+      "order": 11,
+      "access": "ok",
+      "access_note_zh": "2026-12-18 实测 200，text/html，标题 Rerankers。",
+      "digest_zh": "Voyage AI 文档的 Rerankers 页面（2026-12-18 实测 200，标题 Rerankers）。原文只提了一句：Voyage also offers a reranker, though we did not have time to test it——所以正文的 67% 结论等数字都来自 Cohere 重排器，不代表 Voyage 重排器的效果。",
+      "key_points_zh": [
+        "Voyage 的重排模型文档",
+        "原文没测它，不能外推 67% 的结论"
+      ]
+    }
+  ]
+}

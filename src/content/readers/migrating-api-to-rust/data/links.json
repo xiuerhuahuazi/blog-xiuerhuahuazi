@@ -1,0 +1,296 @@
+{
+  "links": [
+    {
+      "id": "L1",
+      "anchor_en": "proofs",
+      "anchors_en": [
+        "proofs"
+      ],
+      "anchors_zh": [
+        "证明"
+      ],
+      "url": "https://alpo.ge/remark.pdf",
+      "site": "alpo.ge",
+      "title_en": "A 4-page note claiming a proof of the Riemann Hypothesis",
+      "title_zh": "一篇声称证明黎曼猜想的 4 页短文（PDF）",
+      "what_zh": "一份 4 页的 LaTeX 短文，开头声称与 Claude 合作得到了黎曼猜想（以及广义黎曼猜想）的证明，并说论证已形式化。",
+      "why_zh": "正文把它挂在「数学中把证明形式化」这个例子上，出现在文章开头讲生成器—验证器差距的那一句；属于延伸趣闻，不是理解迁移方法的必需。",
+      "tier": "可选",
+      "order": 11,
+      "access": "ok",
+      "access_note_zh": "HTTP 200，application/pdf，4 页，可直接下载。",
+      "digest_zh": "短文开篇写道，作者与 Claude 合作、相信自己发现了黎曼猜想的证明，并称方法可推广到广义黎曼猜想；正文用大量数论术语列出论证思路与工作日期，还写到「I decided to only present Lean」。它被本文放在「形式化证明」的例子里，其数学结论是否成立不在本文讨论范围。",
+      "key_points_zh": [
+        "4 页 PDF，2026-11 生成",
+        "声称得到黎曼猜想及 GRH 的证明",
+        "本文只把它当作形式化证明的例子"
+      ]
+    },
+    {
+      "id": "L2",
+      "anchor_en": "migrating",
+      "anchors_en": [
+        "migrating",
+        "Bun moved"
+      ],
+      "anchors_zh": [
+        "迁移",
+        "Bun 从 Zig 搬到 Rust"
+      ],
+      "url": "https://bun.com/blog/bun-in-rust",
+      "site": "bun.com",
+      "title_en": "Rewriting Bun in Rust | Bun Blog",
+      "title_zh": "用 Rust 重写 Bun｜Bun 官方博客",
+      "what_zh": "Bun 官方博客复盘把运行时从 Zig 重写为 Rust 的过程：尽量做机械移植、沿用原有测试套件、用 Claude 跑多轮修复—评审工作流。",
+      "why_zh": "正文两处引用它：开头当作大规模迁移的例子；测试一节拿它说明「测试独立于实现语言，同一套测试才能评判两个版本」。",
+      "tier": "背景",
+      "order": 2,
+      "access": "ok",
+      "access_note_zh": "HTTP 200，页面直接可达；文章较长（约 22 分钟读完）。",
+      "digest_zh": "Bun 团队把 Rust 重写当作一次机械移植，尽量减少行为变化，并沿用原有测试套件——文中强调 Bun 的测试套件用 TypeScript 写成，不依赖运行时语言，所以同一套测试能评判 Zig 旧版与 Rust 新版。作者还用 Claude 驱动大量修复—评审循环，并报告迁移后的性能与维护性收益。",
+      "key_points_zh": [
+        "测试套件用 TypeScript 写，不依赖运行时语言",
+        "尽量机械移植、沿用现有测试",
+        "作者用了预发布版 Claude Fable 5 参与重写"
+      ]
+    },
+    {
+      "id": "L3",
+      "anchor_en": "fall outside the test suite",
+      "anchors_en": [
+        "fall outside the test suite",
+        "the only true test"
+      ],
+      "anchors_zh": [
+        "落在测试套件之外",
+        "唯一真正的检验"
+      ],
+      "url": "https://github.blog/2016-02-03-scientist/",
+      "site": "github.blog",
+      "title_en": "Scientist: Measure Twice, Cut Once - The GitHub Blog",
+      "title_zh": "Scientist：量两次，剪一次",
+      "what_zh": "GitHub 2016 年的博客，介绍内部库 Scientist：让旧代码（control）与新代码（candidate）同时跑请求、比较结果并发布差异。",
+      "why_zh": "正文三处链接指向它：哪些行为落在测试之外、生产数据是「唯一真正的检验」，以及常见影子对照工具——它就是这套旧/新对照思路的代表作。",
+      "tier": "必读",
+      "order": 1,
+      "access": "redirect",
+      "access_note_zh": "访问 github.blog 原文地址会重定向到 blog.github.com 的当前地址，最终 HTTP 200、标题正常。",
+      "digest_zh": "Scientist 把旧实现叫 control、新实现叫 candidate：调用时两边都跑（顺序随机化），旧实现的结果照常返回给用户，同时比较并记录两者的差异，再把结果发布出来供修正。文章强调：测试覆盖再全也难覆盖生产里的脏数据，系统面对生产输入时的行为才是「唯一真正的检验」。",
+      "key_points_zh": [
+        "control 返回给用户，candidate 只用于比较",
+        "同时运行两条路径并发布不一致",
+        "生产数据与真实行为是测试之外的唯一真检验"
+      ]
+    },
+    {
+      "id": "L4",
+      "anchor_en": "a definition of “correct” that covers everything",
+      "anchors_en": [
+        "a definition of “correct” that covers everything",
+        "formal verification"
+      ],
+      "anchors_zh": [
+        "能覆盖一切的「正确」定义",
+        "形式化验证"
+      ],
+      "url": "https://www.anthropic.com/research/formal-verification",
+      "site": "www.anthropic.com",
+      "title_en": "LLMs are making formal software verification feasible at a much larger scale",
+      "title_zh": "大模型正让形式化软件验证在更大规模上变得可行",
+      "what_zh": "Anthropic 2026-10-22 的研究文章：用 Claude 为 123 个开源库的 RISC-V 汇编级安全属性生成形式化证明。",
+      "why_zh": "正文两处引用它：一处说很难写出覆盖一切的「正确」定义，一处说除测试外还有形式化验证这条获取信心的路。",
+      "tier": "背景",
+      "order": 3,
+      "access": "ok",
+      "access_note_zh": "直接可达 HTTP 200；文章发布时间 2026-10-22。",
+      "digest_zh": "文章报告 Claude 在数周内为 123 个 OSS-Fuzz 开源库的 239 个入口证明：在不超过 64 MB 的任意输入下程序不会触发内存安全错误或断言失败，并顺带发现了此前多年未被发现的 bug。文中还把现有测试转成规约、介绍证明工程流程，并讨论了局限性，用来说明形式化验证已开始能用于真实代码。",
+      "key_points_zh": [
+        "123 个开源库、239 个入口、RISC-V 汇编级证明",
+        "约 1.8 亿行 Rocq 证明",
+        "证明从测试与规约中构造出来"
+      ]
+    },
+    {
+      "id": "L5",
+      "anchor_en": "Messages API",
+      "anchors_en": [
+        "Messages API"
+      ],
+      "anchors_zh": [
+        "Messages API"
+      ],
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+      "site": "platform.claude.com",
+      "title_en": "Working with the Messages API",
+      "title_zh": "使用 Messages API",
+      "what_zh": "Anthropic 官方文档中「Working with the Messages API」一章，介绍 Messages API 的请求/回复结构、工具调用、流式等用法。",
+      "why_zh": "本文的主角就是这套生产 API；如果你不熟悉它的输入处理与输出结构，读正文的「输入路径 / 输出路径」会比较抽象。",
+      "tier": "背景",
+      "order": 6,
+      "access": "region_blocked",
+      "access_note_zh": "链接本身有效；本机访问时 platform.claude.com 会 307 跳转、最终落到 claude.com/app-unavailable-in-region，页面标题为 App unavailable in region。属区域受限，不是死链。",
+      "digest_zh": "这是 Messages API 的官方使用文档入口。本文只借它说明被迁移的系统是什么：客户和 Anthropic 自己的应用都通过这套 API 把请求发给 Claude；具体请求字段、流式事件与工具调用格式请以文档为准（本环境区域受限，未能抓取全文）。",
+      "key_points_zh": [
+        "Messages API = 客户与 Anthropic 应用触达 Claude 的主要接口",
+        "本环境区域受限，未能抓取正文核验"
+      ]
+    },
+    {
+      "id": "L6",
+      "anchor_en": "more than 80% of the code Anthropic merged",
+      "anchors_en": [
+        "more than 80% of the code Anthropic merged"
+      ],
+      "anchors_zh": [
+        "Anthropic 合并的代码中超过 80%"
+      ],
+      "url": "https://www.anthropic.com/institute/recursive-self-improvement",
+      "site": "www.anthropic.com",
+      "title_en": "When AI builds itself",
+      "title_zh": "当 AI 开始构建自己",
+      "what_zh": "Anthropic Institute 关于递归自我改进的报告：AI 已在多大程度上参与 Anthropic 自身的研发，以及这一趋势的含义。",
+      "why_zh": "正文用「到 2026 年 5 月 Claude 写了 Anthropic 合并代码的 80% 以上」支撑「现在更值得问如何验证」；这句话的出处就在这篇报告里。",
+      "tier": "背景",
+      "order": 4,
+      "access": "ok",
+      "access_note_zh": "直接可达 HTTP 200。",
+      "digest_zh": "报告写明：截至 2026 年 5 月，Anthropic 合并进代码库的代码中超过 80% 由 Claude 撰写，而在 Claude Code 2025 年 2 月发布研究预览版之前，这个比例还只有个位数。报告还讨论了任务时长的倍增、基准测试饱和，以及它给出的 >80% 是「合并进生产的行数」口径——与更宽泛的 90% 口径要区分。",
+      "key_points_zh": [
+        "截至 2026-05，合并代码 >80% 由 Claude 撰写",
+        "口径是合并进代码库的行数",
+        "报告称 AI 正加速 AI 开发，但尚未实现完全递归自我改进"
+      ]
+    },
+    {
+      "id": "L7",
+      "anchor_en": "theorem in mathematics",
+      "anchors_en": [
+        "theorem in mathematics"
+      ],
+      "anchors_zh": [
+        "数学中的定理"
+      ],
+      "url": "https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/",
+      "site": "claude.dev",
+      "title_en": "Safely scaling multi-agent teams with Claude Fable 5.2",
+      "title_zh": "用 Claude Fable 5.2 安全地扩展多智能体团队",
+      "what_zh": "claude.dev 的博客：一支由 1,000 个运行 Fable 5.2 早期版本的智能体组成的团队，用通用工具与共享数据库复现费马大定理的形式化证明。",
+      "why_zh": "正文把它挂在一句「数学中的定理是精确陈述」上，作为证明助手与数学形式化的背景举例；也连接到多智能体验证循环可以扩大规模这一主题。",
+      "tier": "可选",
+      "order": 10,
+      "access": "ok",
+      "access_note_zh": "直接可达 HTTP 200；文章较长，可按 PROBLEM / HARNESS / SAFETY / RESULTS 结构跳读。",
+      "digest_zh": "文章讲一支 1,000 个智能体的团队如何在无网络沙盒里协作：每个智能体有 shell 和文件编辑器，命令先经分类器检查，另有离线监控；它们把 Lean 证明提交到共享的 Git main 分支，由评分器检查，另用共享 Postgres 数据库认领任务、共享笔记、记录完成的工作。作者报告这套通用工具堆栈能安全地扩展到长时程的数学形式化任务，并给出了安全边界与结果。",
+      "key_points_zh": [
+        "1,000 个智能体、Fable 5.2 早期版本",
+        "共享数据库 + 无网络沙盒 + 命令分类器与离线监控",
+        "把费马大定理的形式化当作长时程验证任务"
+      ]
+    },
+    {
+      "id": "L8",
+      "anchor_en": "Common",
+      "anchors_en": [
+        "Common",
+        "tools"
+      ],
+      "anchors_zh": [
+        "常见",
+        "工具"
+      ],
+      "url": "https://blog.x.com/en/engineering/diffy-testing-services-without-writing-tests",
+      "site": "blog.x.com",
+      "title_en": "Diffy: testing services without writing tests",
+      "title_zh": "Diffy：不写测试也能测试服务",
+      "what_zh": "X（原 Twitter）工程博客的 Diffy 介绍：把每个请求多播给基准、候选与生产三套实例，比较响应来发现服务回归。",
+      "why_zh": "正文用它代表「常见的影子对照 / diff 工具」，并接着指出它们默认请求可安全跑两次、或服务是确定性的——这两条在 Messages API 上都不成立。",
+      "tier": "背景",
+      "order": 5,
+      "access": "region_blocked",
+      "access_note_zh": "本机直接访问 blog.x.com 连接超时（fetch failed / curl 无响应），未能取到页面；按区域受限记录，不代表链接已失效。",
+      "digest_zh": "Diffy 是 Twitter 开源的 API 回归测试与影子对照工具：请求同时发给旧版、候选和生产实例，比较响应之间的差异，从而不必为服务手写测试用例。它假定可以重复发送同一请求并比较输出——本文指出，对生成式 API 而言这个前提不成立：计费副作用不能重放，模型本身也不确定。",
+      "key_points_zh": [
+        "多播请求到旧版、候选、生产三套实例并比较响应",
+        "适合无需手写测试的 API 回归",
+        "本文指出其前提在生成式 API 上不成立"
+      ]
+    },
+    {
+      "id": "L9",
+      "anchor_en": "can differ for the same input",
+      "anchors_en": [
+        "can differ for the same input"
+      ],
+      "anchors_zh": [
+        "同一个输入可能得到不同的回复"
+      ],
+      "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+      "site": "platform.claude.com",
+      "title_en": "Glossary",
+      "title_zh": "Claude 术语表",
+      "what_zh": "Anthropic 官方文档的 Claude 术语表，解释模型能力与 API 相关的常用词汇。",
+      "why_zh": "正文在「Claude is nondeterministic」这句话里链接它，作为「同一个输入可能得到不同回复」的释义来源。",
+      "tier": "可选",
+      "order": 9,
+      "access": "region_blocked",
+      "access_note_zh": "链接本身有效；本机访问时 platform.claude.com 会 307 跳转、最终落到 claude.com/app-unavailable-in-region，属区域受限。",
+      "digest_zh": "官方术语表入口，可用来查 Claude 平台常用的术语（包括模型输出的非确定性等）。本文具体要记住的一点已在正文：同一个输入可能得到不同回复，所以不同输出不必然是 bug。（本环境区域受限，未能抓取全文。）",
+      "key_points_zh": [
+        "官方术语表",
+        "本环境区域受限，未能抓取全文"
+      ]
+    },
+    {
+      "id": "L10",
+      "anchor_en": "memory",
+      "anchors_en": [
+        "memory"
+      ],
+      "anchors_zh": [
+        "记忆"
+      ],
+      "url": "https://www.anthropic.com/research/components-of-agent-memory",
+      "site": "www.anthropic.com",
+      "title_en": "The components of agent memory",
+      "title_zh": "智能体记忆的组成部分",
+      "what_zh": "Anthropic 研究博客：讨论智能体如何跨会话保留经验——包括会话记录、记忆笔记、记忆表示，以及用「做梦」在离线时整理记忆。",
+      "why_zh": "正文在记忆循环一节把 memory 指向它，说明「把评审纠正沉淀成规则供后续智能体读」这件事在更广义的智能体记忆里属于哪一类组件。",
+      "tier": "背景",
+      "order": 7,
+      "access": "ok",
+      "access_note_zh": "直接可达 HTTP 200。",
+      "digest_zh": "文章把智能体记忆比作人的记忆：经历经筛选、复述与巩固，只有重要的事才跨会话留下；提出用「做梦」（dreaming）在离线时整理记忆笔记、纠正错误、建立更易检索的记忆表示。文中用 CL-Bench、宝可梦地图等评测展示记忆对长时程任务的作用。",
+      "key_points_zh": [
+        "记忆包括记录、笔记、表示等多层",
+        "dreaming 离线整理记忆、纠错",
+        "知识来自经验并在会话间保留"
+      ]
+    },
+    {
+      "id": "L11",
+      "anchor_en": "CLAUDE.md",
+      "anchors_en": [
+        "CLAUDE.md"
+      ],
+      "anchors_zh": [
+        "CLAUDE.md"
+      ],
+      "url": "https://code.claude.com/docs/en/memory",
+      "site": "code.claude.com",
+      "title_en": "How Claude remembers your project - Claude Code Docs",
+      "title_zh": "Claude 如何记住你的项目",
+      "what_zh": "Claude Code 官方文档：CLAUDE.md 与 AGENTS.md 如何提供持久指令，以及自动记忆如何积累 Claude 自己的笔记。",
+      "why_zh": "正文说一个智能体把团队约 60 条评审意见提炼成规则，经工程师批准后写进 CLAUDE.md——这是记忆循环的具体落地方式。",
+      "tier": "背景",
+      "order": 8,
+      "access": "ok",
+      "access_note_zh": "直接可达 HTTP 200。",
+      "digest_zh": "文档说明每个 Claude Code 会话都从全新的上下文窗口开始，跨会话的持久信息靠两类东西：你写的 CLAUDE.md / AGENTS.md 指令文件，以及 Claude 根据你的纠正自己写的自动记忆。它建议用 CLAUDE.md 引导行为，自动记忆让 Claude 无需手动整理就能从纠正中学习。",
+      "key_points_zh": [
+        "CLAUDE.md / AGENTS.md 给持久指令",
+        "自动记忆记录纠正与偏好",
+        "每个会话从新上下文开始"
+      ]
+    }
+  ]
+}

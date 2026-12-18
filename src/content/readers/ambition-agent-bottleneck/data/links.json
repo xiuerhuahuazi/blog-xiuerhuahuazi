@@ -1,0 +1,221 @@
+{
+  "links": [
+    {
+      "id": "L3",
+      "anchor_en": "The Dynamo and the Computer",
+      "anchors_zh": [
+        "《发电机与计算机》（The Dynamo and the Computer）"
+      ],
+      "url": "http://www.dklevine.com/archive/refs4115.pdf",
+      "site": "dklevine.com",
+      "title_en": "The Dynamo and the Computer: An Historical Perspective on the Modern Productivity Paradox",
+      "title_zh": "发电机与计算机：现代生产率悖论的历史视角",
+      "what_zh": "经济史学家 Paul David 1990 年发表于《美国经济评论》的经典论文：电力花了几十年才真正变成生产率。",
+      "why_zh": "正文用它解释「换电机不等于换工厂」。这篇给出完整证据链：收益要等到厂房按电力重新设计之后才出现，也就是本文说的流程重写。",
+      "tier": "必读",
+      "order": 1,
+      "access": "ok",
+      "digest_zh": "核心观察：美国工厂 1890 年代就开始装电动机，但生产率的跃升要等到 1920 年代。原因是工厂仍按蒸汽时代布局——中央传动轴、多层楼、机器围着动力源摆，换了动力却没换流程。等到「一台机器一个电机」、单层厂房、按工序流布置成为常态，收益才兑现。David 由此提出生产率悖论的历史类比：技术就位与组织重组之间隔着几十年的学习曲线。",
+      "key_points_zh": [
+        "1890 年代装电机，1920 年代才见生产率",
+        "瓶颈不是技术，是厂房布局与组织流程",
+        "「一台机器一个电机 + 单层 + 按流程布局」才算真正重设计",
+        "作者明确把它类比为计算机时代的生产率悖论"
+      ],
+      "access_note_zh": "AER 官网与 JSTOR 正版入口有付费墙或人机校验；这条是同一篇论文的公开 PDF 镜像（JSTOR 扫描版，AER 80(2), 1990, pp.355-361）。"
+    },
+    {
+      "id": "L4",
+      "anchor_en": "Astro Teller",
+      "anchors_zh": [
+        "Astro Teller"
+      ],
+      "url": "https://www.wired.com/2013/02/moonshots-matter-heres-how-to-make-them-happen/",
+      "site": "wired.com",
+      "title_en": "Google X Head on Moonshots: 10X Is Easier Than 10 Percent",
+      "title_zh": "Google X 负责人谈登月：10 倍比 10% 更容易",
+      "what_zh": "Wired 2013 年专访 Astro Teller：为什么「改进 10%」比「做到 10 倍」更难。",
+      "why_zh": "正文直接引他「10x 常常比 10% 更容易」，这篇是本人展开讲的原始出处：10% 只会在同一套假设里加资源，10x 逼你换框架。",
+      "tier": "必读",
+      "order": 2,
+      "access": "ok",
+      "digest_zh": "Teller 的说法是：定 10% 的目标时，你会自然沿用现有工具和假设，最后靠加班、加钱、加人硬凑；定 10 倍的目标时，现有路径直接失效，你被迫去找「勇气和创造力」那条路。文中用肯尼迪的登月演讲作类比：目标定得足够离谱，才会逼出全新的组织方式。这也是 X 看人看项目的标准——能不能把「不可能」拆成可验证的假设。",
+      "key_points_zh": [
+        "10% 目标 = 在旧框架里加资源",
+        "10x 目标 = 换框架，逼出创造力",
+        "登月演讲是「用目标倒逼组织」的原型",
+        "X 的做法：先找出最大风险，再快速证伪"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L1",
+      "anchor_en": "How to be more ambitious: A tutorial for humans with models",
+      "anchors_zh": [
+        "《How to be more ambitious: A tutorial for humans with models》"
+      ],
+      "url": "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/",
+      "site": "felixrieseberg.com",
+      "title_en": "How to be more ambitious: A tutorial for humans with models",
+      "title_zh": "如何更有野心：写给人类与模型的教程",
+      "what_zh": "Anthropic 工程师 Felix Rieseberg 的随笔：把「野心」拆成速度、高度、深度、广度四类。",
+      "why_zh": "正文那句「用今天的模型，你常常能拿到 10x 或 100x 的目标，只是你和模型都觉得不行」在这篇里有实操版：它讲清了「更有野心」具体该长什么样。",
+      "tier": "必读",
+      "order": 3,
+      "access": "ok",
+      "digest_zh": "作者先引 Terence Tao：模型的能力增长是「锯齿状」的——某些方向惊人，另一些方向完全不够用。所以给模型加野心不是调参，而是换命题：从「修掉这个崩溃」到「让整个 app 不再崩溃」，从「填好季度汇报模板」到「搭一套比季度汇报更早发现问题的机制」。文章把野心分成 Speed、Altitude、Depth、Range 四类，重点在 Altitude 和 Depth，并给出可复制的 prompt 模板，其中一条是「不要让模型给自己打分，去找外部裁判」。结尾用四分钟一英里、两小时马拉松和 Linux「只是个爱好」提醒：先例一破，能力边界就移动了。",
+      "key_points_zh": [
+        "模型不是均匀变强，野心要按能力形状下注",
+        "Altitude：先问「你到底想发生什么」，再把目标抬一层",
+        "Depth：让模型用领域专家的方法（数据库、统计建模），而不是漂亮的 markdown 表",
+        "验证靠外部裁判，别让模型自评",
+        "先例效应：四分钟一英里被破后 46 天就有人跟上"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L7",
+      "anchor_en": "Empire State Building",
+      "anchors_zh": [
+        "帝国大厦"
+      ],
+      "url": "https://www.esbnyc.com/about/history",
+      "site": "esbnyc.com",
+      "title_en": "Empire State Building History: 1928 to Today",
+      "title_zh": "帝国大厦简史：1928 年至今",
+      "what_zh": "帝国大厦官网的历史时间线：从 1928 年设计到 1931 年落成，含施工速度的官方口径。",
+      "why_zh": "正文说它「十三个月建成、钢结构每周起好几层，速度是计划的属性」；官网时间线给出同一组事实：破纪录的一年零 45 天、每周约 4.5 层。",
+      "tier": "背景",
+      "order": 4,
+      "access": "ok",
+      "digest_zh": "官方时间线记录：1930 年 3 月 17 日开工，1931 年 5 月 1 日由胡佛总统点灯启用，以「破纪录的一年零 45 天」完工，共 102 层。施工高峰期钢结构每周上升约四层半，靠的是材料按时到场、构件预制、工序穿插——也就是正文那句「速度写在计划里，不在人身上」。",
+      "key_points_zh": [
+        "1930-03-17 开工，1931-05-01 启用",
+        "一年零 45 天完工，共 102 层",
+        "钢结构峰值每周约上升 4.5 层",
+        "速度来自计划、预制与工序协同"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L5",
+      "anchor_en": "Ronny Kohavi",
+      "anchors_zh": [
+        "Ronny Kohavi"
+      ],
+      "url": "https://www.exp-platform.com/Documents/ExPThinkWeek2009Public.pdf",
+      "site": "exp-platform.com",
+      "title_en": "Online Controlled Experiments: Introduction, Learnings, and Humbling Statistics",
+      "title_zh": "在线对照实验：导论、经验与令人沮丧的统计",
+      "what_zh": "Ronny Kohavi 的演讲幻灯片：亚马逊与 Bing 大规模 A/B 测试的经验和「成功率不到一半」的统计。",
+      "why_zh": "正文那句「亚马逊测试的改动超过一半没有提升指标」就出自这份材料，它补上了「为什么必须靠验证而不是靠品味」的数据底座。",
+      "tier": "背景",
+      "order": 5,
+      "access": "ok",
+      "digest_zh": "幻灯片给出的核心数字是：在亚马逊，几乎每个新功能都会被评估，但成功率低于 50%；在 Microsoft 和 Bing 的多数实验里，约只有三分之一改进了目标指标。作者据此论证：直觉命中率低得惊人，所以组织要把「先做小实验再放大」变成默认动作。文中还举了 Greg Linden 的购物车推荐（被高层否掉、靠实验翻案）和「延迟 100 毫秒损失约 1% 销售」这类反直觉结果。",
+      "key_points_zh": [
+        "亚马逊新功能成功率低于 50%",
+        "Microsoft/Bing 约三分之一实验为正",
+        "先定 OEC（总体评估标准）再看结果",
+        "购物车推荐被否后靠实验翻案",
+        "性能也是指标：100ms 约等于 1% 销售"
+      ],
+      "access_note_zh": "PDF 幻灯片；同一份材料的汇总页在 exp-platform.com/experiments-at-microsoft/。"
+    },
+    {
+      "id": "L2",
+      "anchor_en": "Booking.com",
+      "anchors_zh": [
+        "Booking.com"
+      ],
+      "url": "https://booking.com/",
+      "site": "booking.com",
+      "title_en": "Booking.com — Official Site",
+      "title_zh": "Booking.com 官网",
+      "what_zh": "全球最大的在线住宿预订平台官网。正文把它当作「实验文化已经写进产品基因」的样板。",
+      "why_zh": "正文说它同时跑着一千多个实验；点开官网你会看到这家公司长什么样——一个把 A/B 测试当日常运营、而不是当项目的组织。",
+      "tier": "背景",
+      "order": 6,
+      "access": "ok",
+      "digest_zh": "Booking.com 是总部在阿姆斯特丹的在线旅行平台，覆盖酒店、民宿、机票与租车。正文引用它「任何时候都在跑上千个实验」来描述一种把实验嵌进产品文化的组织：不是做完实验再上线，而是产品本身就由实验驱动。这也是本文反驳「我们不是 Booking.com」时的参照物。",
+      "key_points_zh": [
+        "在线住宿与旅行预订平台，总部阿姆斯特丹",
+        "正文用它对照「我们不是 Booking.com」这种推脱",
+        "站点有 AWS WAF 人机校验，自动化抓取会被拦"
+      ],
+      "access_note_zh": "脚本抓取会撞 AWS WAF 人机校验（HTTP 202、空响应）；浏览器正常打开。"
+    },
+    {
+      "id": "L6",
+      "anchor_en": "Jakob Nielsen",
+      "anchors_zh": [
+        "Jakob Nielsen"
+      ],
+      "url": "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/",
+      "site": "nngroup.com",
+      "title_en": "Why You Only Need to Test with 5 Users",
+      "title_zh": "为什么只需要 5 个用户做测试",
+      "what_zh": "Nielsen Norman Group 2000 年的经典文章：用一条公式说明 5 个用户就能暴露大部分可用性问题。",
+      "why_zh": "正文把它当作「小样本也能拿到大部分信号」的依据；这篇给出那条曲线的推导，也解释了为什么「多轮 5 人」比「一轮 15 人」划算。",
+      "tier": "背景",
+      "order": 7,
+      "access": "ok",
+      "digest_zh": "文章用「发现问题数 = N(1-(1-L)^n)」说明：单个用户平均能发现约 31% 的可用性问题，测到第 5 个用户时累计覆盖约 85%。所以最划算的做法是测 5 个用户、修完再测下一轮，而不是一次找 15 个人。作者也提醒：5 人是「每个同质用户群」的下限，用户群差异大就要分组各测。",
+      "key_points_zh": [
+        "单用户平均发现约 31% 的可用性问题",
+        "5 个用户累计约 85%",
+        "多轮小样本优于一轮大样本",
+        "不同用户群要分别测"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L8",
+      "anchor_en": "Intel",
+      "anchors_zh": [
+        "Intel"
+      ],
+      "url": "https://www.npr.org/2012/04/06/150057676/intel-legends-moore-and-grove-making-it-last",
+      "site": "npr.org",
+      "title_en": "Intel Legends Moore And Grove: Making It Last",
+      "title_zh": "英特尔传奇摩尔与格鲁夫：如何让辉煌持续",
+      "what_zh": "NPR 口述史：1985 年英特尔被日本存储芯片逼到墙角，随后弃存储转处理器。",
+      "why_zh": "正文引的「如果被开除、新 CEO 会怎么做」就出自这段；它把本文的「100x 问题」还原成一个真实的董事会时刻——不是优化现有业务，而是换掉它。",
+      "tier": "背景",
+      "order": 8,
+      "access": "ok",
+      "digest_zh": "节目讲的是 1980 年代中期：日本厂商用更低的价格和更高的质量把 DRAM 变成大宗商品，英特尔的核心业务陷入亏损。格鲁夫问摩尔：如果董事会把我们开除、换个新 CEO，他会怎么做？摩尔立刻回答：退出存储业务。格鲁夫接着说，那为什么我们不自己走出这扇门、再走回来做这件事？随后英特尔关厂、大规模裁员，把资源压向微处理器。",
+      "key_points_zh": [
+        "日本厂商把 DRAM 打成大宗商品",
+        "1985 年英特尔存储业务深度亏损",
+        "「新 CEO 会怎么做」这一问促成转向",
+        "关厂裁员后全力押注微处理器"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L9",
+      "anchor_en": "inventory",
+      "anchors_zh": [
+        "库存"
+      ],
+      "url": "https://www.lean.org/lexicon-terms/inventory/",
+      "site": "lean.org",
+      "title_en": "Inventory — Lean Lexicon",
+      "title_zh": "库存（精益词典条目）",
+      "what_zh": "精益企业研究院（LEI）词典对「库存」的定义：价值流中停留在工序之间的物料与信息。",
+      "why_zh": "正文用 inventory 形容第二行里那些「做完了但还没发布」的东西；这条给出精益的原始定义，并说明降库存的前提是先降波动。",
+      "tier": "可选",
+      "order": 9,
+      "access": "ok",
+      "digest_zh": "LEI 的定义很克制：「价值流中两个加工步骤之间存在的物料（和信息）」。库存按位置分为原材料、在制品、成品，按用途分为缓冲库存、安全库存、发运库存，同一批货可以同时属于多个类别。条目里最实用的一句是：要降库存，先降低下游需求的波动、再提升上游工序的能力，否则只会让客户失望——这正是正文警告的「别把做完的活堆成仓库」。",
+      "key_points_zh": [
+        "库存 = 工序之间停留的物料与信息",
+        "按位置分：原材料 / 在制品 / 成品",
+        "按用途分：缓冲 / 安全 / 发运",
+        "降库存的前提是先降波动、提能力"
+      ],
+      "access_note_zh": "站点对脚本抓取返回人机校验页（HTTP 200 但正文是 Client Challenge），浏览器可正常打开。"
+    }
+  ]
+}

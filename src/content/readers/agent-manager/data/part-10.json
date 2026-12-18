@@ -1,0 +1,86 @@
+{
+  "id": "scale",
+  "num": "09",
+  "level": 2,
+  "head_en": "Scale verification, not attention",
+  "head_zh": "扩验证，别扩注意力",
+  "gist_zh": "「编排税」：过掉最初几个智能体之后，每多一个，要的注意力都比上一个更多。扩数量只能靠「需要盯得更少」，不能靠「盯得更多」；指标要量系统，不是量活动量。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Best practice:</b> Scale up the use of agents only as fast as checks, goals and fresh reviewers can take over the watching, and measure quality in addition to throughput.",
+          "<b>最佳实践：</b>只有当检查、目标和带全新上下文的审查者（没见过你这次对话的人）能替你盯住时，才继续加智能体；而且除了吞吐量，也要看质量。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Anti-pattern:</b> Opening more sessions than you can review well, and measuring success by how much code the AI wrote.",
+          "<b>反模式：</b>开的会话多到自己审不过来，还用「AI 写了多少代码」来衡量成功。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Managers learn their span of control pretty quickly.",
+          "经理很快就摸清自己的管理幅度。"
+        ],
+        [
+          "Past a certain number of direct reports, everyone gets less of the manager and the quality goes down.",
+          "直接汇报的人超过某个数，每个人分到的经理就更少，质量也就下来了。"
+        ],
+        [
+          "The same is true for agents.",
+          "智能体也是一样。"
+        ],
+        [
+          "It's what I call the orchestration tax: Past the first few agents, each additional agent requires more of your attention than the last.",
+          "我把它叫「编排税」：过掉最初几个智能体之后，每多一个，要求的注意力都比上一个更多。"
+        ],
+        [
+          "Most days I run four or five background agents and a few local sessions, and some days that's too many.",
+          "大多数日子我同时跑四五个后台智能体，加几个本地会话；有些天这已经太多了。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Managing lots of sessions isn't about being super-focused, it's about delegating most of the monitoring to self-evaluation, goals and new-context reviewers and reserving attention for decisions.",
+          "管很多会话靠的不是超强专注，而是把大部分盯梢工作交给自我评估、目标和全新上下文的审查者，把注意力留给决定。"
+        ],
+        [
+          "It also helps to have notifications instead of polling and a centralized view of the background jobs.",
+          "另外也有帮助的是：用通知代替轮询，以及有一个统一的地方看后台任务。"
+        ],
+        [
+          "You can't scale the number of agents by monitoring more, only by needing to monitor less.",
+          "想扩智能体的数量，不能靠「监看得更多」，只能靠「需要监看得更少」。"
+        ],
+        [
+          "Then measure the system rather than the activity.",
+          "然后，量系统，而不是量活动量。"
+        ],
+        [
+          "Useful metrics include cycle time for PRs, ramp up time for new employees and the frequency of reverts or rework.",
+          "有用的指标包括 PR 的周期时间、新人上手时间，以及撤销或返工的频次。"
+        ],
+        [
+          "Measuring the percentage of AI-written code isn't a useful goal, because what you're aiming for is quality and reliability.",
+          "「AI 写了多少比例的代码」不是个有用的目标，因为你要的是质量和可靠性。"
+        ],
+        [
+          "Grove's rule of measuring with a countermeasure applies here: If you measure the number of PRs merged, then also measure reverts and rework.",
+          "Grove 那条「测量要配一个反制测量」的规则在这儿适用：如果你量合并了多少 PR，就同时量撤销和返工。"
+        ]
+      ]
+    }
+  ]
+}

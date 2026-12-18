@@ -1,0 +1,108 @@
+{
+ "id": "level-4-hill-climbing-lo",
+ "num": "04",
+ "level": 2,
+ "head_en": "Level 4: Hill climbing loop",
+ "head_zh": "第四层：爬坡循环",
+ "gist_zh": "本层回答「怎么越跑越好」：运行记录喂给分析智能体，产出的改动直接写回运行框架；这是唯一自动化「改进」的循环。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "The first three loops automate work.",
+     "前三层循环自动化的是「工作」。"
+    ],
+    [
+     "The fourth (and arguably most important) automates improvement!",
+     "第四层（也可以说最重要的一层）自动化的是「改进」！"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig7"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Every agent run <a data-link='L10'>produce a trace</a>: a record of what the model did, the tools it called, grader feedback, etc.",
+     "智能体的每一次运行都会 <a data-link='L10'>产生一条运行记录</a><sup class='tn' data-note='N6'>6</sup>：记录模型做了什么、调用了哪些工具、评分器的反馈，等等。"
+    ],
+    [
+     "Those traces contain high value signal regarding what's working and what isn't.",
+     "这些运行记录里带着很有价值的信号：什么在起作用，什么没有。"
+    ],
+    [
+     "The hill climbing loop runs an analysis agent over those traces and uses the findings to rewrite the harness with improved configuration.",
+     "爬坡循环（hill climbing loop）会用一个分析智能体扫这些运行记录，并用结论重写运行框架的配置。"
+    ],
+    [
+     "That can include prompt/tool tweaks or grader tweaks.",
+     "这可以包括调 prompt、调工具，或者调评分器。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In LangSmith, you can use <a data-link='L11'>Engine</a>, our trace analysis agent, to instrument this fourth loop.",
+     "在 LangSmith 里，你可以用 <a data-link='L11'>Engine</a>——我们的运行记录分析智能体——来把第四层循环实现出来。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Wrapping up the docs agent analogy, we run engine over the docs agent traces to detect any issues.",
+     "最后用文档智能体收个尾：我们让 Engine 跑在它的运行记录上，找出问题。"
+    ],
+    [
+     "When multiple traces signal a potential problem, an issue is filed requesting changes to the offending prompt or tool.",
+     "当多条运行记录都指向潜在问题时，就会开一个 issue，要求修改有问题的 prompt 或工具。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig8"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The key move here is that the return arrow doesn't just loop back to the top — it reaches inside and updates the agent loop directly.",
+     "这里的关键动作是：那条回箭头不只是绕回顶部，而是伸进内层，直接更新智能体循环。"
+    ],
+    [
+     "Each cycle of the outer loop makes the inner loops more effective.",
+     "外层循环每转一圈，内层循环就变得更有效一点。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Looking forward:</b> prompt and tool configuration are the most simple things to improve, but they're not the only options.",
+     "<b>展望：</b> prompt 和工具配置是最简单的改进点，但它们不是唯一的选项。"
+    ],
+    [
+     "For teams running open-weight models, the hill climbing loop can feed into RL fine-tuning, using trace or eval outcomes as training signal to improve the model itself.",
+     "对使用开放权重模型（open-weight）的团队来说，爬坡循环可以把运行记录或评测（eval）的结果当作训练信号，喂给强化学习微调（fine-tuning），直接改进模型本身。"
+    ],
+    [
+     "Auxiliary context like memory and retrieved skills can be improved the same way.",
+     "记忆、检索到的技能这类辅助上下文，也可以用同样的方式改进。"
+    ],
+    [
+     "The loop is the pattern; what it optimizes is up to you.",
+     "循环是模式；它优化什么，由你决定。"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "id": "conclusions",
+ "num": "05",
+ "level": 2,
+ "head_en": "Conclusions",
+ "head_zh": "结论",
+ "gist_zh": "作者的三条收束：这次结果不能替代领域专用平台；人的指导在「智能体想放弃」的时刻仍然有用；安全边界是敢跑这个实验的前提。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "This toy experiment let us study how a team of 1,000 agents worked through a long, difficult task.",
+     "这个玩具实验让我们得以观察：一支 1,000 个智能体的团队，是怎么啃下一个又长又难的任务的。"
+    ],
+    [
+     "Using only Git and a shared database, the agents designed tables to assign roles and share results, formed teams, and built a task tree to break down the most challenging statement, which its own captain had given under a 1% chance of finishing in time.",
+     "只靠 Git 和一个共享数据库，这些智能体自己设计了表来分配角色、共享结果，自己组了队，还为最难的那条命题搭了一棵任务树——而这条命题，它自己的队长曾判定按时完成的可能性不到 1%。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This result doesn’t obviate the need for domain-specific harnesses or platforms.",
+     "这个结果并不等于说，领域专用的运行框架或平台就不需要了。"
+    ],
+    [
+     "Prove2Me, for example, may still improve efficiency by helping agents compile Lean code faster and letting them search for and reuse human results.",
+     "比如 Prove2Me，它仍可能通过帮智能体更快地编译 Lean 代码、让它们检索并复用人类已有的成果，来提升效率。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Human direction can also still be useful at certain points.",
+     "在某些节点上，人的指导也仍然有用。"
+    ],
+    [
+     "Agents tend to give up on hard problems and misjudge their difficulty.",
+     "智能体往往会在难题上放弃，也会误判难度。"
+    ],
+    [
+     "Early on, helpers judged 47 of the 60 statements infeasible within the run’s budget, yet the team went on to prove most of them.",
+     "早期，助手们判定 60 条命题里有 47 条在本次运行预算内做不完，可团队后来把其中大多数都证完了。"
+    ],
+    [
+     "Human encouragement at such moments can keep agents from stopping too early.",
+     "这种时候，人给一点鼓励，就能让智能体不至于太早停下。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Carefully designed safety boundaries gave us the confidence to run this experiment in the first place.",
+     "正是因为安全边界设计得仔细，我们一开始才敢跑这个实验。"
+    ],
+    [
+     "Claude could tackle the problem however it chose with the tools we provided, but only inside a sandbox with no network access and under two separate monitors.",
+     "Claude 可以用我们给的工具，按自己选的方式去解题——但只能在一个无法上网的沙箱里，并且处在两套独立的监控之下。<sup class='tn' data-note='N8'>8</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "We expect these methods to evolve quickly, and as teams like this one take on harder work, the safety boundaries around them will need to keep pace.",
+     "我们预计这些方法会很快演进；当这样的团队去接更硬的工作时，围在它们周围的安全边界也得同步跟上。"
+    ],
+    [
+     "We believe that multi-agent teams, scaled safely, will help solve some of our most challenging problems in the years to come.",
+     "我们相信，在安全的前提下扩大规模的多智能体团队，会在未来几年帮助我们解决一些最棘手的问题。"
+    ]
+   ]
+  }
+ ]
+}

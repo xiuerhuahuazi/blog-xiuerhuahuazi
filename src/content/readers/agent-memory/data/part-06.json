@@ -1,0 +1,109 @@
+{
+ "id": "representations",
+ "num": "06",
+ "level": 2,
+ "head_en": "Dreaming can build new memory representations",
+ "head_zh": "「做梦」可以搭出新的记忆表示",
+ "gist_zh": "维基是给记忆画的一张地图：一页一个主题，页间互相链接。在 Stainless 约 4.2 亿 token 的内部文档上，把「做梦」从 2 次会话扩到 128 次，25 个问题的得分从 13% 涨到 48%；但维基不是万能——能靠单份文档检索到的任务，它几乎没有增益，甚至会长得比原始文档还大。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    ["With dreaming, Claude can build representations to help navigate memory (Figure 9).", "借助「做梦」，Claude 可以搭出一些记忆表示——帮它整理和查找记忆的结构——用来在记忆里导航（图 9）。"],
+    ["One type of memory representation it uses is called a <a data-link='L16'><i>wiki</i></a>, a collection of pages written and maintained by Claude that gathers what Claude knows about one subject and links it to other notes.<sup class='tn' data-note='N8'>8</sup>", "它使用的一类记忆表示叫<a data-link='L16'><i>维基</i></a>：一组由 Claude 自己撰写和维护的页面，汇集它关于某个主题所知的内容，并链接到其他笔记。<sup class='tn' data-note='N8'>8</sup>"],
+    ["These links effectively provide Claude with a map it can use to sift through its memory and efficiently locate memories when they’re needed.", "这些链接实际上给了 Claude 一张地图，让它能翻检记忆，在需要时高效定位。"]
+   ]
+  },
+  { "t": "fig", "fig": "fig9" },
+  {
+   "t": "p",
+   "s": [
+    ["Dreaming can build memory representations.", "「做梦」可以搭出记忆表示。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["Representations like wikis can help Claude traverse its ever-growing knowledge base.", "像维基这样的记忆表示，能帮 Claude 穿行于它不断增长的知识库。"],
+    ["We explored the benefit of wikis as a memory representation using a corpus of internal documents—about 350,000 files, roughly 420M tokens—from Stainless, a software company we acquired in May.", "为了考察维基作为一种记忆表示的价值，我们用了一批内部文档——约 35 万个文件、约 4.2 亿 token——来自我们五月收购的软件公司 Stainless。"],
+    ["We created an evaluation set of 25 questions about this corpus and gave Claude a search tool to explore it.", "我们围绕这批语料设计了 25 个问题的评测集，并给 Claude 一个搜索工具去翻找。"],
+    ["We also instructed Claude to build a wiki based on these files using dreaming.", "我们还指示 Claude 用「做梦」基于这些文件建一个维基。"],
+    ["Over 128 sessions, we prompted Opus 5 agents to explore the files, write or correct linked wiki pages, merge duplicates, and check claims against the sources.", "在 128 次会话里，我们让 Opus 5 智能体去翻文件、撰写或修正互相链接的维基页面、合并重复页面，并对照来源核对论断。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["Each session built on the progress that agents made in prior sessions, using a shared log to coordinate work.", "每次会话都建立在之前会话的进展之上，并用一份共享日志来协调工作。"],
+    ["As we scaled dreaming from two sessions to 128, performance on the 25 questions grew from 13% to 48% of graded criteria (Figure 10).", "当「做梦」从两次会话扩到 128 次，25 个问题上的表现从满足 13% 的评分要点升到 48%（图 10）。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["Claude builds its wikis incrementally.", "Claude 是逐步搭维基的。"],
+    ["After creating an initial wiki, it uses subsequent rounds of dreaming to add to, edit, or prune it.", "建好初始维基后，它用后续几轮「做梦」来补充、修改或修剪。"],
+    ["In the early rounds of dreaming, Claude’s knowledge is like that of a new employee, and its ability to answer questions based on the wiki alone is limited.", "在「做梦」的头几轮，Claude 的知识像新员工，光靠维基答题的能力有限。"],
+    ["The more it dreams, the richer its knowledge map grows, like that of a seasoned employee.", "做梦的轮次越多，它的知识地图越丰富，像老员工那样。"],
+    ["In our tests, we found that the wiki helped Claude the most when we also gave it access to a search tool.", "在测试里我们发现，当我们同时给它搜索工具时，维基的帮助最大。"],
+    ["When it used both search and the wiki, Claude’s aggregate score rose from 54% to 61% as that wiki grew, compared with 53% when it had access to the search tool alone.", "同时用搜索和维基时，随着维基长大，Claude 的总分从 54% 升到 61%；只有搜索工具时是 53%。"],
+    ["Claude’s best score was 48% when it used only the wiki to answer questions.", "只用维基答题时，Claude 的最好成绩是 48%。"],
+    ["Using search and the wiki also saved about 20,000 tokens per question.", "同时用搜索和维基，每道题还省了约 2 万 token。"]
+   ]
+  },
+  { "t": "fig", "fig": "fig10" },
+  {
+   "t": "p",
+   "s": [
+    ["Center: scores on 25 questions about a corpus of documents from a company as Claude built wikis over sequential sessions.", "中：Claude 在连续会话里建维基时，对一家公司文档语料的 25 个问题的得分。"],
+    ["Left and right: an example wiki after two and 128 sessions; each dot is a page, and lines join linked pages.", "左与右：一个示例维基在两次和 128 次会话后的样子；每个点是一页，连线表示页面之间有链接。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["We wanted to test which kinds of tasks benefited from Claude having a wiki.", "我们想测试哪几类任务能从「Claude 有维基」中受益。"],
+    ["To do this, we used the <a data-link='L17'>Harvey LAB</a> benchmark along with a collection of documents about a merger.", "为此我们用了 <a data-link='L17'>Harvey LAB</a> 基准，外加一批关于一次并购的文档。"],
+    ["The benchmark gives Claude a set of documents and asks Claude to generate a legal brief based on their content.", "这个基准给 Claude 一组文档，要求它根据内容生成一份法律简报。"],
+    ["The benchmark then grades the brief against a list of criteria.", "然后按一份评分要点清单给简报打分。"],
+    ["While a tad less engaging, perhaps, than a Pokémon run, these evaluations give us diverse collections of documents to build wikis from.", "这些评测也许比玩宝可梦枯燥一点，但它们提供了多样的文档集合，可以用来建维基。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["We instructed Claude to build a wiki from the documents.", "我们指示 Claude 从这些文档建一个维基。"],
+    ["We then asked Claude to answer questions (about the merger) or generate legal briefs (the LAB benchmark) both from the wiki and from a direct file search.", "然后要求 Claude 分别通过维基、以及直接搜文件，来回答（关于这次并购的）问题、或生成法律简报（LAB 基准）。"],
+    ["One test asked 24 questions about the merger (Figure 11, left), more than half of which needed Claude to find information across several documents, and many of which also needed Claude to use judgment or do math.", "其中一项测试问了 24 个关于并购的问题（图 11 左），超过一半要求 Claude 跨好几份文档找信息，很多还需要它做判断或算数。"],
+    ["On those items (red and orange lines), Claude scored 87% when it consulted the wiki, compared with 73% when it used search alone.", "在这些条目上（红线和橙线），查维基时 Claude 得 87%，只用搜索时是 73%。"]
+   ]
+  },
+  { "t": "fig", "fig": "fig11" },
+  {
+   "t": "p",
+   "s": [
+    ["Each panel lists what was graded (left) and the source documents needed to meet each one (right).", "每个面板左列是被打分的条目，右列是满足它所需的来源文档。"],
+    ["Left: 24 questions about a merger, which can be answered by looking at mostly public filings.", "左：24 个关于并购的问题，所需文件大多是公开申报文件。"],
+    ["More than half of the criteria required combining information from several documents.", "超过一半的评分要点需要综合好几份文档的信息。"],
+    ["Right: a LAB task where the wiki showed no clear gain.", "右：一项维基没有明显收益的 LAB 任务。"],
+    ["Most criteria could be met from a single document.", "多数评分要点靠单份文档就能满足。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["In other cases, the wiki was less useful.", "在另一些情况下，维基就没那么有用。"],
+    ["On one LAB task (Figure 11, right), brief criteria often could be retrieved with a text search from a single document, and the wiki showed no clear gain in performance relative to search.", "在一项 LAB 任务里（图 11 右），简报的评分要点常常用文本搜索就能从单份文档里检索到，维基相对搜索没有明显的表现增益。"],
+    ["On another LAB task, the wiki grew larger than the documents themselves (Figure 12).", "在另一项 LAB 任务里，维基长得比文档本身还大（图 12）。"],
+    ["Like the mapmakers in Borges’s one-paragraph short story “On Exactitude in Science,” who drafted a map so detailed it was as large as the empire it represented, Claude had made an extremely detailed wiki that effectively abstracted nothing.<sup class='tn' data-note='N9'>9</sup>", "就像博尔赫斯那篇只有一段的短篇小说《论科学的精确性》里的制图师，画出的地图精细到和它所描绘的帝国一样大；Claude 也做了一个极其详尽的维基，实际上什么也没抽象出来。<sup class='tn' data-note='N9'>9</sup>"]
+   ]
+  },
+  { "t": "fig", "fig": "fig12" },
+  {
+   "t": "p",
+   "s": [
+    ["The wiki grew to be larger than the raw files.", "维基长得比原始文件还大。"]
+   ]
+  }
+ ]
+}

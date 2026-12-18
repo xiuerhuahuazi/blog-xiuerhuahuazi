@@ -1,0 +1,102 @@
+{
+ "terms": [
+  {
+   "key": "meta-harness",
+   "en": "meta-harness",
+   "zh": "元框架",
+   "def_zh": "套在具体运行框架之外的一层系统，只约定会话、沙箱等接口的形状。本文指 Managed Agents：将来要哪种运行框架都能接进来。",
+   "analogy_zh": "像插座标准：电器随便换，墙上的孔不必改。"
+  },
+  {
+   "key": "managed-agents",
+   "en": "Managed Agents",
+   "zh": "托管智能体",
+   "def_zh": "Anthropic 推出的托管服务，替你跑长周期的智能体。本文指由会话、运行框架、沙箱三个接口组成的那套平台。",
+   "analogy_zh": "像请了个包工头：你只提要求，工序和材料他张罗。"
+  },
+  {
+   "key": "harness",
+   "en": "harness",
+   "zh": "运行框架",
+   "def_zh": "包在模型外面、循环调用 Claude 并把工具调用接到相应基础设施的那层代码。本文里它可以整体换掉、崩了直接重启。",
+   "analogy_zh": "像司机：车（模型）不换，开法可以整套换。"
+  },
+  {
+   "key": "session",
+   "en": "session",
+   "zh": "会话",
+   "def_zh": "把发生过的每件事按序追加写下的日志，在本文里它独立于运行框架存在。正因如此，运行框架崩溃后才能从最后一条事件接着跑。",
+   "analogy_zh": "像行车记录仪：车撞坏了，录像还在。"
+  },
+  {
+   "key": "sandbox",
+   "en": "sandbox",
+   "zh": "沙箱",
+   "def_zh": "Claude 跑代码、改文件的执行环境。本文里它是一个可随时弃置重开的执行器，凭证刻意不放在里面，生成代码读不到令牌。",
+   "analogy_zh": "像一次性手套，脏了就扔，不必洗。"
+  },
+  {
+   "key": "interface",
+   "en": "interface",
+   "zh": "接口",
+   "def_zh": "只规定调用形状、不规定背后实现的约定，例如 execute(name, input) → string。本文强调只对形状有主见，对实现没有。",
+   "analogy_zh": "像 USB-C 口：只管插得进，不管里面是什么。"
+  },
+  {
+   "key": "context-window",
+   "en": "context window",
+   "zh": "上下文窗口",
+   "def_zh": "模型单次推理能看到的 token 上限。本文指出长任务会超出它，而 session 就是放在这个窗口之外、可被反复取用的上下文。",
+   "analogy_zh": "像一张只能摊开固定大小的桌面。"
+  },
+  {
+   "key": "context-engineering",
+   "en": "context engineering",
+   "zh": "上下文工程",
+   "def_zh": "决定把哪些内容、按什么顺序放进上下文窗口的手艺，压缩和裁剪都算。本文把它留在 harness 里，因为未来模型需要什么无法预判。",
+   "analogy_zh": "像出门前挑行李：带什么、怎么塞。"
+  },
+  {
+   "key": "compaction",
+   "en": "compaction",
+   "zh": "压缩",
+   "def_zh": "把窗口里已有的上下文压成摘要，腾出空间继续跑。本文指送入窗口前的不可逆变换，被压掉的原文只有存进会话日志才找得回。",
+   "analogy_zh": "像把长会记成纪要，细节得另存一份。"
+  },
+  {
+   "key": "ttft",
+   "en": "TTFT / time-to-first-token",
+   "zh": "首 token 延迟",
+   "def_zh": "从会话接下任务，到吐出第一个 token 之间用户等待的时间。本文用它量化解耦收益：p50 降约 60%，p95 降幅超过 90%。",
+   "analogy_zh": "像点单到上第一道菜之间的等待。"
+  },
+  {
+   "key": "vpc",
+   "en": "VPC",
+   "zh": "虚拟私有云",
+   "def_zh": "企业自己划定、外部默认进不去的云上网络。本文指客户希望 Claude 直接操作自己 VPC 里的资源，而旧设计逼他们先打通两个网络。",
+   "analogy_zh": "像自家院子，外人默认进不来。"
+  },
+  {
+   "key": "prompt-injection",
+   "en": "prompt injection",
+   "zh": "提示注入",
+   "def_zh": "把指令藏进 Claude 会读到的内容里，诱使它违反原意去操作。本文指耦合设计下攻击者只要让 Claude 读自己的环境就能拿到凭证。",
+   "analogy_zh": "像在信封里夹一张假便条。"
+  },
+  {
+   "key": "mcp",
+   "en": "MCP",
+   "zh": "MCP",
+   "def_zh": "让模型用统一方式调用外部工具和数据的开放协议。本文指自定义工具走 MCP，OAuth 令牌存在沙箱外的保险库里，由代理代为取用。",
+   "analogy_zh": "像万能转接头，各家工具都插得上。"
+  },
+  {
+   "key": "stateless",
+   "en": "stateless",
+   "zh": "无状态",
+   "def_zh": "自身不保存状态、随时可以新起一份实例的进程。本文指运行框架无状态，所以能直接横向扩到多个大脑，失败了也换一份重来。",
+   "analogy_zh": "像共享单车，谁骑都行，坏了换一辆。"
+  }
+ ]
+}

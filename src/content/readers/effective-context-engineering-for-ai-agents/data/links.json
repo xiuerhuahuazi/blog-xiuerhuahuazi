@@ -1,0 +1,416 @@
+{
+ "links": [
+  {
+   "id": "L1",
+   "anchor_en": "our docs",
+   "anchors_zh": [
+    "我们的文档"
+   ],
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+   "site": "docs.anthropic.com",
+   "title_en": "Prompt engineering overview",
+   "title_zh": "提示工程概览（Claude 文档）",
+   "what_zh": "Anthropic 文档里的提示工程总览：如何写好系统提示、少样本示例、思维链等常用策略。",
+   "why_zh": "正文用「我们的文档」作提示工程的定义出处：提示工程关心的是怎么写、怎么组织指令。",
+   "tier": "背景",
+   "order": 12,
+   "access": "region_blocked",
+   "access_note_zh": "链接本身有效；复核时访问 docs.anthropic.com 会跳到 claude.com/app-unavailable-in-region（App unavailable in region）。文档现已迁到 platform.claude.com/docs。",
+   "digest_zh": "Claude 官方提示工程指南的入口，汇集系统提示、角色设定、少样本示例、思维链、输出格式等常用技巧。原文把它作为「提示工程」的参考资料：重点是把一条指令写清楚。",
+   "key_points_zh": [
+    "官方提示工程指南入口（系统提示、few-shot、CoT 等）。",
+    "说明 prompt engineering 关心的是「怎么写指令」。",
+    "本区域访问会被重定向，可改用可用地区的网络访问。"
+   ]
+  },
+  {
+   "id": "L2",
+   "anchor_en": "Model Context Protocol",
+   "anchors_zh": [
+    "模型上下文协议"
+   ],
+   "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+   "site": "modelcontextprotocol.io",
+   "title_en": "What is the Model Context Protocol (MCP)?",
+   "title_zh": "什么是模型上下文协议（MCP）？",
+   "what_zh": "MCP 官方文档的入门页：一种开放标准，用来把 AI 应用连接到外部数据源、工具和工作流。",
+   "why_zh": "正文把 MCP 列为「整个上下文状态」的一员：提示词之外，工具与协议定义也会占上下文。",
+   "tier": "背景",
+   "order": 9,
+   "access": "ok",
+   "access_note_zh": "官方文档入门页；复核时两次请求连接超时（modelcontextprotocol.io），地址与标题经检索确认。",
+   "digest_zh": "MCP 是连接 AI 应用与外部系统的开放标准，官方用 USB-C 接口来比喻：用同一套协议接数据源（本地文件、数据库）、工具（搜索、计算器）和工作流。页面还给出客户端/服务器的架构分法与一些接入示例（如 Claude 接 Google Calendar、Notion）。",
+   "key_points_zh": [
+    "开放标准：把 AI 应用连到外部数据、工具与工作流。",
+    "「AI 应用的 USB-C 接口」；MCP 服务器暴露工具，客户端来连接。",
+    "正文把它列为上下文状态的一部分：工具定义也占 token。"
+   ]
+  },
+  {
+   "id": "L3",
+   "anchor_en": "art and science",
+   "anchors_zh": [
+    "艺术与科学"
+   ],
+   "url": "https://x.com/karpathy/status/1937902205765607626?lang=en",
+   "site": "x.com",
+   "title_en": "Andrej Karpathy on X: context engineering",
+   "title_zh": "Karpathy：上下文工程是「艺术与科学」",
+   "what_zh": "Andrej Karpathy 在 X 上的推文：把上下文工程称作把恰好合适的信息填进上下文窗口的「微妙艺术与科学」。",
+   "why_zh": "正文直接引用它的措辞「art and science」。看原帖才知道这个提法的背景，以及它列的「科学」与「艺术」各指什么。",
+   "tier": "背景",
+   "order": 13,
+   "access": "ok",
+   "access_note_zh": "x.com 公开推文；复核时连接超时，引文经检索到的多处转述核对。",
+   "digest_zh": "Karpathy 的推文写道：在每个工业级 LLM 应用里，context engineering 是「delicate art and science of filling the context window with just the right information for the next step」。它是对 Tobi Lütke「context engineering」提法的 +1。科学的一面包括任务描述、few-shot 示例、RAG、工具、状态与历史、压缩等；艺术的一面是对 LLM「心理」的直觉。",
+   "key_points_zh": [
+    "「把刚好合适的信息填进上下文窗口，为下一步服务」；原文的 art and science 就链到这里。",
+    "「科学」= 任务描述、示例、RAG、工具、状态与历史；「艺术」= 对 LLM 心理的直觉。",
+    "2025 年 6 月的推文，是该术语流行的关键节点。"
+   ]
+  },
+  {
+   "id": "L4",
+   "anchor_en": "context rot",
+   "anchors_zh": [
+    "上下文衰减"
+   ],
+   "url": "https://research.trychroma.com/context-rot",
+   "site": "trychroma.com",
+   "title_en": "Context Rot: How Increasing Input Tokens Impacts LLM Performance",
+   "title_zh": "上下文衰减：输入 token 变多如何影响 LLM 表现",
+   "what_zh": "Chroma 2025-07-14 的技术报告：评测 18 个模型，观察输入变长后性能逐步变差的现象。",
+   "why_zh": "正文「context rot」的出处与证据；理解它才知道为什么说上下文是有限资源、收益递减。",
+   "tier": "必读",
+   "order": 2,
+   "access": "redirect",
+   "access_note_zh": "原链接 research.trychroma.com/context-rot 现跳到 www.trychroma.com/research/context-rot（200）；报告日期 2025-07-14。",
+   "digest_zh": "Chroma 团队评测了 18 个 LLM（含 GPT-4.1、Claude 4、Gemini 2.5、Qwen3），发现模型不会均匀地使用上下文：输入越长，性能越不稳定，即使简单任务也如此。报告把经典的「针在草堆」扩展成多种变体（重复词、干扰项、长对话记忆等），显示「上下文越大越好」的假设不成立。",
+   "key_points_zh": [
+    "18 个模型、多种任务上都出现输入变长→性能下降。",
+    "「针」的语义相似度、干扰项、位置等都会影响结果。",
+    "结论：上下文不是均匀可用的，长窗口不等于稳。"
+   ]
+  },
+  {
+   "id": "L5",
+   "anchor_en": "limited working memory capacity",
+   "anchors_zh": [
+    "有限的工作记忆容量"
+   ],
+   "url": "https://journals.sagepub.com/doi/abs/10.1177/0963721409359277",
+   "site": "journals.sagepub.com",
+   "title_en": "The Magical Mystery Four: How is Working Memory Capacity Limited, and Why?",
+   "title_zh": "神奇的数字四：工作记忆容量为何有限？",
+   "what_zh": "Nelson Cowan 2010 年发表于 Current Directions in Psychological Science 的综述：人的工作记忆只能同时保持少量（约 3–5 个）有意义的项目。",
+   "why_zh": "正文用它类比 LLM 的「注意力预算」：人类有限的工作记忆与模型有限的注意力是同一个直觉。",
+   "tier": "背景",
+   "order": 14,
+   "access": "ok",
+   "access_note_zh": "出版商页面复核时连接超时；DOI 10.1177/0963721409359277 对应的论文经 PubMed / Scopus 检索确认。",
+   "digest_zh": "Cowan 这篇综述认为，工作记忆的底层是一个只能容纳约 3 到 5 个有意义项目的中央存储；任务不同，能复述的数量会变，但这个核心限制相当稳定。它常被引作「人的工作记忆容量很小」的证据。",
+   "key_points_zh": [
+    "成人的工作记忆中央存储约 3–5 个「块」。",
+    "容量限制稳定存在，但可通过分组等策略提高效率。"
+   ]
+  },
+  {
+   "id": "L6",
+   "anchor_en": "transformer architecture",
+   "anchors_zh": [
+    "Transformer 架构"
+   ],
+   "url": "https://arxiv.org/abs/1706.03762",
+   "site": "arxiv.org",
+   "title_en": "Attention Is All You Need",
+   "title_zh": "Attention Is All You Need（Transformer 原论文）",
+   "what_zh": "Vaswani 等 2017 年的 Transformer 论文：完全用注意力机制代替循环和卷积。",
+   "why_zh": "正文说 LLM 的注意力稀缺来自 Transformer 架构：每个 token 都要和所有 token 算两两关系，n² 就是这么来的。",
+   "tier": "背景",
+   "order": 8,
+   "access": "ok",
+   "access_note_zh": "arXiv 摘要页，直连可达（HTTP 200）。",
+   "digest_zh": "这篇论文提出了 Transformer 架构：仅用注意力机制、去掉循环与卷积，在机器翻译上取得当时最好的成绩，而且更可并行、训练更省时。它是今天几乎所有 LLM 的底层架构。",
+   "key_points_zh": [
+    "提出 Transformer：仅用注意力机制。",
+    "翻译基准上超过此前最好结果（英德 28.4 BLEU）。",
+    "正是「每个 token 关注每个 token」这种计算的来源。"
+   ]
+  },
+  {
+   "id": "L7",
+   "anchor_en": "attend to every other token",
+   "anchors_zh": [
+    "关注其他每一个 token"
+   ],
+   "url": "https://huggingface.co/blog/Esmail-AGumaan/attention-is-all-you-need",
+   "site": "huggingface.co",
+   "title_en": "Transformers: Attention Is All You Need (Hugging Face blog)",
+   "title_zh": "Hugging Face 博客：图解 Attention Is All You Need",
+   "what_zh": "Hugging Face 社区博客对 Transformer 与注意力机制的白话图解。",
+   "why_zh": "正文用它注解「每个 token 都能关注其他每个 token」：想细看自注意力的机制，可以看这篇。",
+   "tier": "可选",
+   "order": 17,
+   "access": "ok",
+   "access_note_zh": "复核时连接超时；页面经检索确认存在（标题 Transformers，作者 Esmail AGumaan）。",
+   "digest_zh": "一篇面向初学者的 Transformer 解读：用图解讲清注意力函数如何用查询（Q）、键（K）、值（V）算权重，以及自注意力让每个 token 都能看到上下文里的其他 token。适合配合正文「n² 对关系」那句话看。",
+   "key_points_zh": [
+    "图解 self-attention 的 Q/K/V 与权重计算。",
+    "解释「每个 token 都能 attend 到所有 token」的直觉。"
+   ]
+  },
+  {
+   "id": "L8",
+   "anchor_en": "position encoding interpolation",
+   "anchors_zh": [
+    "位置编码插值"
+   ],
+   "url": "https://arxiv.org/pdf/2306.15595",
+   "site": "arxiv.org",
+   "title_en": "Extending Context Window of Large Language Models via Positional Interpolation",
+   "title_zh": "用位置插值扩展大语言模型的上下文窗口",
+   "what_zh": "Chen 等 2023 年的论文（arXiv:2306.15595）：提出 Position Interpolation，用少量微调把 RoPE 模型的上下文窗口扩到 32768。",
+   "why_zh": "正文说这类技术能延长可用的上下文，但 token 位置理解会打折扣——「性能是渐变的，不是断崖」由此而来。",
+   "tier": "背景",
+   "order": 7,
+   "access": "ok",
+   "access_note_zh": "arXiv PDF 直连可达（HTTP 200）；题目与摘要另从 arXiv 摘要页核对。",
+   "digest_zh": "论文提出位置插值（PI）：把输入位置索引线性按比例缩小到原训练窗口内，而不是外推，从而以少量微调把 RoPE 类模型的上下文从 2k 扩到 32k；并说明外推会产生过高的注意力分数。原文用「though with some degradation in token position understanding」点了一下这项技术的代价。",
+   "key_points_zh": [
+    "把位置索引线性压缩回原训练范围，而非外推。",
+    "少量微调即可扩窗到 32768。",
+    "在超长窗口里仍保留原窗口内的质量。"
+   ]
+  },
+  {
+   "id": "L9",
+   "anchor_en": "Writing tools for AI agents – with AI agents",
+   "anchors_zh": [
+    "Writing tools for AI agents – with AI agents"
+   ],
+   "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+   "site": "anthropic.com",
+   "title_en": "Writing effective tools for AI agents",
+   "title_zh": "为 AI 智能体写出好用的工具",
+   "what_zh": "Anthropic Engineering 2025-09-11 的文章：怎么设计、评测和优化给智能体用的工具。",
+   "why_zh": "正文用它说明工具要「被 LLM 理解、功能重叠最少」，以及要自洽、容错、描述清晰。",
+   "tier": "背景",
+   "order": 4,
+   "access": "redirect",
+   "access_note_zh": "原 /engineering/writing-tools-for-agents 现跳到 /research/writing-tools-for-agents（200，标题 Writing effective tools for AI agents）。",
+   "digest_zh": "文章总结了写高质量智能体工具的原则：选对要实现（和不实现）的工具、用命名空间划清边界、返回对模型有意义的上下文、优化 token 效率、写好工具描述与规格，并用评测驱动改进。它还把「工具」看成确定性系统与不具确定性的智能体之间的契约。",
+   "key_points_zh": [
+    "原则：选工具、命名空间、返回有意义的上下文、token 效率、工具描述、评测。",
+    "工具描述要清楚、无歧义、互不重叠。",
+    "工具是确定性系统与非确定性智能体之间的契约。"
+   ]
+  },
+  {
+   "id": "L10",
+   "anchor_en": "Building effective AI agents",
+   "anchors_zh": [
+    "Building effective AI agents"
+   ],
+   "url": "https://www.anthropic.com/research/building-effective-agents",
+   "site": "anthropic.com",
+   "title_en": "Building effective AI agents",
+   "title_zh": "构建有效的 AI 智能体",
+   "what_zh": "Anthropic 2024-12-19 的文章：比较工作流与智能体，给出可组合的模式与实用建议。",
+   "why_zh": "正文区分「LLM 工作流」与「智能体」的出处；后来对 agent 的定义也由此演进。",
+   "tier": "背景",
+   "order": 5,
+   "access": "ok",
+   "access_note_zh": "直连可达（HTTP 200）。",
+   "digest_zh": "文章把带 LLM 与工具的系统统称为 agentic systems，但区分两类：workflows 是按预设代码路径编排 LLM 和工具；agents 则让 LLM 动态决定自己的过程和工具使用。作者建议先用最简单的可组合模式，别急着上复杂框架。",
+   "key_points_zh": [
+    "区分 workflow（预设路径）与 agent（动态决定）。",
+    "最成功的实现多用简单、可组合的模式。",
+    "发布 2024-12-19，早于本文。"
+   ]
+  },
+  {
+   "id": "L11",
+   "anchor_en": "simple definition",
+   "anchors_zh": [
+    "简单定义"
+   ],
+   "url": "https://simonwillison.net/2025/Sep/18/agents/",
+   "site": "simonwillison.net",
+   "title_en": "I think “agent” may finally have a widely enough agreed upon definition to be useful jargon now",
+   "title_zh": "Simon Willison：Agent 这个词终于有了够用的共识定义",
+   "what_zh": "Simon Willison 2025-09-18 的博文：给「agent」下了一个简短定义，并回顾了这个词的定义乱象。",
+   "why_zh": "正文这句「simple definition」就链到这里：「LLM 在循环里自主使用工具」。",
+   "tier": "背景",
+   "order": 10,
+   "access": "ok",
+   "digest_zh": "Willison 说，过去几年「agent」是个每人心里定义不同的 buzzword；他收集过 211 个定义，最后接受了一个简单版本：An LLM agent runs tools in a loop to achieve a goal. 文章也梳理了 agent 定义的历史（1994 年的 Wooldridge 等）。",
+   "key_points_zh": [
+    "定义：An LLM agent runs tools in a loop to achieve a goal.",
+    "作者收集过 211 个定义，归类为 13 组。",
+    "原文引用它作为 agent 的「simple definition」。"
+   ],
+   "access_note_zh": "复核时链接可访问（HTTP 200）。"
+  },
+  {
+   "id": "L12",
+   "anchor_en": "Claude Code",
+   "anchors_zh": [
+    "Claude Code"
+   ],
+   "url": "https://www.anthropic.com/claude-code",
+   "site": "claude.com",
+   "title_en": "Claude Code by Anthropic",
+   "title_zh": "Claude Code：Anthropic 的 AI 编程智能体",
+   "what_zh": "Claude Code 产品主页：在终端、IDE、桌面和 Slack 里干活、可设置权限的编程智能体。",
+   "why_zh": "正文举的「按需检索上下文」的现实例子：Claude Code 用查询、head/tail、glob/grep 在环境里找资料。",
+   "tier": "可选",
+   "order": 16,
+   "access": "redirect",
+   "access_note_zh": "原 anthropic.com/claude-code 会跳到 claude.com/product/claude-code（200）。",
+   "digest_zh": "Claude Code 的产品页：把 bug 修复、测试、多日迁移交给它，用户负责设定权限并从桌面、终端、IDE、Slack 或网页查看与纠偏。支持 macOS、Linux、Windows；有终端、网页、移动端与 IDE 插件等入口。",
+   "key_points_zh": [
+    "可在终端 / IDE / Slack / 网页使用，自己可设权限。",
+    "页面描述为能接手多日迁移的编程智能体。"
+   ]
+  },
+  {
+   "id": "L13",
+   "anchor_en": "CLAUDE.md",
+   "anchors_zh": [
+    "CLAUDE.md"
+   ],
+   "url": "http://claude.md",
+   "site": "code.claude.com",
+   "title_en": "How Claude remembers your project",
+   "title_zh": "Claude 如何记住你的项目（Claude Code 文档）",
+   "what_zh": "Claude Code 文档关于 CLAUDE.md 与记忆的页面：每次会话开始时读入的持久指令文件。",
+   "why_zh": "正文说 Claude Code 会把 CLAUDE.md「直接放进上下文」，同时又用 glob/grep 按需找文件——混合策略的典型。",
+   "tier": "背景",
+   "order": 11,
+   "access": "redirect",
+   "access_note_zh": "http://claude.md 会跳到 https://code.claude.com/docs/en/memory（200，标题 How Claude remembers your project）。",
+   "digest_zh": "CLAUDE.md 是一份写给 Claude 的 Markdown 文件，用来为项目、个人工作流或整个组织提供持久指令，Claude 每次会话开始都会读取它。文档建议把它当作「否则你要反复解释的内容」的存盘处，例如同一个错误出现第二次时、代码审查发现遗漏时。",
+   "key_points_zh": [
+    "CLAUDE.md = 每次会话开始时读入的持久指令。",
+    "还包括用户级 / 组织级与规则目录等扩展方式。",
+    "正文用它代表「预先丢进上下文」的那部分。"
+   ]
+  },
+  {
+   "id": "L14",
+   "anchor_en": "feature on the Claude Developer Platform",
+   "anchors_zh": [
+    "Claude 开发者平台上的功能",
+    "一个记忆工具"
+   ],
+   "url": "https://www.anthropic.com/news/context-management",
+   "site": "claude.com",
+   "title_en": "Managing context on the Claude Developer Platform",
+   "title_zh": "在 Claude 开发者平台上管理上下文",
+   "what_zh": "Anthropic 2025-09-29 的产品公告：推出 context editing（上下文编辑）与 memory tool（记忆工具）两项能力。",
+   "why_zh": "正文两处都指向它：一处说「清掉旧的工具结果」是上下文编辑，一处说「记忆工具」让 Claude 通过文件系统存取上下文之外的信息。",
+   "tier": "必读",
+   "order": 3,
+   "access": "redirect",
+   "access_note_zh": "原 anthropic.com/news/context-management（含无 www 的 http 版本）都跳到 claude.com/resources/articles/context-management（200，2025-09-29）。",
+   "digest_zh": "公告介绍两项能力：context editing 在接近 token 上限时自动清掉过期的工具调用与结果，保留对话流；memory tool 让 Claude 在专门的记忆目录里创建、读取、更新、删除文件，跨会话保存知识库和项目状态。文章称它们配合 Claude Sonnet 4.5，可以在不撞上下文上限、不丢关键信息的前提下把长任务性能做得更好。",
+   "key_points_zh": [
+    "context editing：自动清掉过期 tool 调用与结果。",
+    "memory tool：在外部文件系统里跨会话读写记忆。",
+    "同日随 Claude Sonnet 4.5 发布；正文两个锚点都指向它。"
+   ]
+  },
+  {
+   "id": "L15",
+   "anchor_en": "Claude playing Pokémon",
+   "anchors_zh": [
+    "Claude 玩《宝可梦》"
+   ],
+   "url": "https://www.twitch.tv/claudeplayspokemon",
+   "site": "twitch.tv",
+   "title_en": "ClaudePlaysPokemon on Twitch",
+   "title_zh": "Twitch 直播：Claude 玩《宝可梦》",
+   "what_zh": "Twitch 上的直播频道：Claude 实时游玩《宝可梦 红》。",
+   "why_zh": "正文用它当「记忆如何改变智能体能力」的例子：游戏里它自己维护地图、成就和战斗笔记。",
+   "tier": "可选",
+   "order": 18,
+   "access": "ok",
+   "access_note_zh": "Twitch 频道；复核时请求连接超时。报道（Times of India 等）称频道由 Anthropic 的 David Hershey 于 2025 年 2 月开播。",
+   "digest_zh": "这是 Claude 在 Twitch 上直播玩《宝可梦 红》的频道，观众能看到模型实时游玩与思考。原文用它说明：没有任何记忆结构的提示，它也会攒出地图、记住已解锁的关键成就，并维护战斗策略笔记；上下文重置后还会读自己的笔记继续。",
+   "key_points_zh": [
+    "Claude 实时玩《宝可梦 红》的 Twitch 直播。",
+    "原文的观察：它会自发写下地图、成就与战斗笔记。",
+    "2025 年 2 月由 Anthropic 的 David Hershey 开播。"
+   ]
+  },
+  {
+   "id": "L16",
+   "anchor_en": "Sonnet 4.5 launch",
+   "anchors_zh": [
+    "Sonnet 4.5 发布"
+   ],
+   "url": "https://www.anthropic.com/news/claude-sonnet-4-5",
+   "site": "anthropic.com",
+   "title_en": "Introducing Claude Sonnet 4.5",
+   "title_zh": "发布 Claude Sonnet 4.5",
+   "what_zh": "Anthropic 2025-09-29 的 Sonnet 4.5 发布公告：称其为当时最强的编码模型、构建复杂智能体的最强模型。",
+   "why_zh": "正文提到「作为 Sonnet 4.5 发布的一部分」，记忆工具同日推出。原文的 href 写成了本文地址（实测 404）；这里改链到实际发布公告。",
+   "tier": "背景",
+   "order": 15,
+   "access": "ok",
+   "access_note_zh": "原文 href 为 https://www.anthropic.com/effective-context-engineering-for-ai-agents（实测 404，疑似作者笔误）；按锚文本改链到 2025-09-29 的 Sonnet 4.5 发布公告（https://www.anthropic.com/news/claude-sonnet-4-5，200）。",
+   "digest_zh": "2025-09-29 的发布公告。官方称 Sonnet 4.5 在编码、复杂智能体与电脑操作上表现突出，并同步推出 Claude Code 的升级与开发者能力（含记忆工具、上下文编辑）；API 定价与 Sonnet 4 相同（每百万 token $3/$15）。",
+   "key_points_zh": [
+    "2025-09-29 发布，定价与 Sonnet 4 相同。",
+    "官方定位：最强编码模型、构建复杂智能体的最强模型。",
+    "与上下文管理能力同日推出。"
+   ]
+  },
+  {
+   "id": "L17",
+   "anchor_en": "How we built our multi-agent research system",
+   "anchors_zh": [
+    "How we built our multi-agent research system"
+   ],
+   "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+   "site": "anthropic.com",
+   "title_en": "How we built our multi-agent research system",
+   "title_zh": "我们是怎么搭建多智能体研究系统的",
+   "what_zh": "Anthropic 2025-06-13 的文章：Research 的多智能体架构、经验教训与工程挑战。",
+   "why_zh": "正文用它给「子智能体架构」做佐证：子智能体负责深挖、主智能体负责协调与综合，复杂研究任务上明显优于单智能体。",
+   "tier": "背景",
+   "order": 6,
+   "access": "redirect",
+   "access_note_zh": "原 /engineering/multi-agent-research-system 现跳到 /research/multi-agent-research-system（200）。",
+   "digest_zh": "文章讲 Claude 的 Research 功能：主导智能体拆题、并行派出子智能体各自带着上下文窗口搜索，再由 CitationAgent 定位引用；还讲了提示词、评测、可靠性（检查点、彩虹部署、同步执行的瓶颈）与 token 成本（多智能体约 15× 聊天）。",
+   "key_points_zh": [
+    "编排器—工作者架构；子智能体独立搜索后回传摘要。",
+    "多智能体比单智能体在内部研究评测高 90.2%，但耗约 15× 于聊天（chat）。",
+    "工程主题：检查点、可观测性、彩虹部署、同步瓶颈。"
+   ]
+  },
+  {
+   "id": "L18",
+   "anchor_en": "memory and context management",
+   "anchors_zh": [
+    "记忆与上下文管理"
+   ],
+   "url": "https://platform.claude.com/cookbook/tool-use-memory-cookbook",
+   "site": "platform.claude.com",
+   "title_en": "Memory & context management with Claude",
+   "title_zh": "Claude 的记忆与上下文管理（Cookbook）",
+   "what_zh": "Claude Cookbook 的 notebook（Alex Notov）：用记忆工具（memory tool）与 context editing 给长时任务构建持久记忆。",
+   "why_zh": "正文结尾给的实操入口：想动手试试 compaction、memory tool 与 context editing，从这里开始。",
+   "tier": "必读",
+   "order": 1,
+   "access": "ok",
+   "access_note_zh": "platform.claude.com Cookbook，直连可达（HTTP 200，标题 Memory & context management with Claude）。",
+   "digest_zh": "面向长时运行智能体的 Cookbook：先指出两个痛点——跨会话会忘、上下文会涨满——然后演示用 Claude 的 memory tool 与 context editing 解决。它给了一个代码审查助手示例，配 Python 环境、API key、代码与最佳实践。",
+   "key_points_zh": [
+    "长时任务的两个问题：忘掉学到的模式、上下文被填满。",
+    "演示 memory tool 与 context editing 的配合。",
+    "作者 Alex Notov。"
+   ]
+  }
+ ]
+}

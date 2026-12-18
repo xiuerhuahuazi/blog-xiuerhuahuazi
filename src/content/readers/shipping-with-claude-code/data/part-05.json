@@ -1,0 +1,504 @@
+{
+  "id": "team",
+  "num": "04",
+  "level": 2,
+  "head_en": "ACROSS YOUR TEAM'S PRS",
+  "head_zh": "在团队的 PR 上",
+  "gist_zh": "这一段是跟管理员谈的那部分：要一个仓库、几个志愿者、一点时间；按顺序开三个 agent；用一份观察模式的策略先收集判断，再对照人审结果决定收紧到哪一步。核心风险是「Claude 的批准算真批准」。",
+  "blocks": [
+    {
+      "t": "h3",
+      "en": "Standardizing the post-PR process",
+      "zh": "把开完 PR 之后的流程标准化"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Once you've run <code>/ship</code> on a few of your own PRs, you'll have a good sense of what Claude Ship could do across your team's PRs.",
+          "在自己的几个 PR 上跑过 <code>/ship</code> 之后，你对 Claude Ship 能在团队的 PR 上做什么就有了底。"
+        ],
+        [
+          "The rest of this post is for that conversation with your admins: what to ask for, and how to roll it out safely.",
+          "文章剩下的部分是留给你和管理员谈那场话用的：要什么，以及怎么安全地推开。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "To <a data-link='L7'>get started</a>, you'll need to ask your administrators for a single repository, a few volunteers, and a limited amount of time to test Claude Ship on your own pull requests.",
+          "要<a data-link='L7'>起步</a>，你需要向管理员要一个仓库、几个志愿者，以及一段有限的时间，在你们自己的 PR 上试 Claude Ship。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "1. <b>Agree on your budget constraints ahead of time.</b>",
+          "1. <b>先把预算的边界谈清楚。</b>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "2. <b>Protect the default branch of the repository.</b> A repository admin can set up this requirement, ensuring that any updates require a PR with an approval on the latest push, and that the Claude GitHub App is not on the bypass list.",
+          "2. <b>保护仓库的默认分支。</b> 仓库管理员可以设这条要求：任何更新都必须走 PR，且批准必须针对最新那次推送；同时把 Claude GitHub App 排除在绕过名单之外。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "3. <b>Enable Code Review for this repository.</b> An Owner, the admin role in your Claude organization, can enable Code Review.",
+          "3. <b>给这个仓库开代码审查。</b> Owner——你 Claude 组织里的管理员角色——可以开启 Code Review。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "4. <b>Enable PR Steward in Manual mode.</b> The same Owner can enable PR Steward to kick in when a user with write access comments <code>@claude steward</code>, or when authors opt in for it to kick in automatically. Comment <code>@claude stop</code> to stop Steward.",
+          "4. <b>用 Manual 模式开 PR Steward。</b> 同一个 Owner 可以把它设成：有写权限的人评论 <code>@claude steward</code> 时启动，或者作者选择让它自动启动。评论 <code>@claude stop</code> 可以让 Steward 停下。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "5. <b>Create an observe mode approval policy.</b> This file acts like any other file; you can create it in your own PR, but since merging this file enables Approvals for the repository, clear it with an Owner first.",
+          "5. <b>建一份观察模式的批准策略。</b> 这个文件和其他文件一样，你可以在自己的 PR 里建；但把它并进去就等于给这个仓库开了 Approvals，所以先跟 Owner 报备。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "PR Steward is designed not to approve or merge pull requests, so make sure you use branch protection to require the approvals you want before merging.",
+          "PR Steward 的设计就是不批准、也不合并 PR，所以合并前你需要几次批准，得靠分支保护去要求。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "PR Steward reads the comments from reviewers and performs some actions based on them.",
+          "PR Steward 会读评审者的评论，并根据评论做一些动作。"
+        ],
+        [
+          "Like any text-parsing agent, it can be fooled by what people say.",
+          "和任何做文本解析的智能体一样，它会被人的说法骗过去。"
+        ],
+        [
+          "Make sure you use it only in repositories with trusted collaborators, and check the changes made by PR Steward on comments from untrusted users.",
+          "所以只在协作者可信的仓库里用它，并且要检查那些由不可信用户的评论触发的改动。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Configure your first approval policy",
+      "zh": "配出你的第一份批准策略"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "For approval policies, Claude Approvals reads from the <code>.claude/approvals.yml</code> file on the default branch.",
+          "批准策略方面，Claude Approvals 读的是默认分支上的 <code>.claude/approvals.yml</code>。"
+        ],
+        [
+          "A simple first policy could be:",
+          "第一份策略可以写得很简单："
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "第一份 approvals.yml",
+      "note_zh": "两套要求：普通改动两人；动到规则文件也两人，且继承到子目录",
+      "text": "# .claude/approvals.yml\nversion: 1\nmode: observe\nrules:\n  - purpose: \"A change takes two people.\"\n    paths: [\"**\"]\n    verdict: { claude: comments, seats: 2 }\n    advisory: [claude/code_review]\n  - purpose: \"A change to the review rules takes two people.\"\n    paths: [\"**/.claude/**\", \"**/REVIEW.md\", \"**/CLAUDE.md\", \"**/CODEOWNERS\", \".github/**\"]\n    nested: inherit\n    verdict: { claude: comments, seats: 2 }"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<code>seats</code> is the number of people who have to approve, and the author can take one of those seats.",
+          "<code>seats</code>（席位）是要几个人批准；作者本人可以占其中一个席位。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "There's one catch.",
+          "有个坑。"
+        ],
+        [
+          "After the watch has merged the base branch, the most recent commit will be a merge commit, and nobody sits in the author's seat for it, so the PR author should comment <code>@claude approve</code>.",
+          "值守把主干分支合进来之后，最新那次提交会是一个合并提交，这次提交上没人占作者席位，所以 PR 作者要评论一句 <code>@claude approve</code>。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When a rule's verdict is <code>claude: comments</code>, Claude won't approve.",
+          "当一条规则的判定是 <code>claude: comments</code> 时，Claude 不会批准。"
+        ],
+        [
+          "If more than one rule matches, the strictest one wins.",
+          "多条规则同时命中，取最严的那条。"
+        ],
+        [
+          "In observe mode the check just tells you what it would have decided.",
+          "观察模式下，这个检查只告诉你「它本来会怎么判」。"
+        ],
+        [
+          "Claude doesn't approve anything.",
+          "Claude 什么都不批准。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Don't drop the advisory line.",
+          "别把 advisory 那一行删掉。"
+        ],
+        [
+          "Once the policy file is on the default branch, Code Review only kicks off automatically on PRs that match a rule naming it.",
+          "策略文件一进默认分支，代码审查就只会在「命中了点名它的规则」的那些 PR 上自动启动。"
+        ],
+        [
+          "Without that line, your automatic reviews just stop.",
+          "没有那一行，你的自动审查就直接停了。"
+        ],
+        [
+          "Advisory reviews don't change the verdict, and they run on whatever settings you already have.",
+          "advisory 审查不改变判定，而且用的是你已有的设置。"
+        ],
+        [
+          "A policy that names Code Review can start billed reviews, even where Code Review is turned off.",
+          "一份点名了 Code Review 的策略，即使在 Code Review 关着的地方也能拉起计费审查。<sup class='tn' data-note='N5'>5</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "If you want to see where a passing Claude review could lower what a path needs, swap the advisory line for an override, and update the rule's purpose to match, for example “When Claude's review passes, one is enough and Claude approves.”",
+          "如果你想知道「Claude 的审查通过时，某条路径的要求能降到多低」，就把 advisory 那一行换成覆盖规则，并把规则的 purpose 改成对应的说法，比如「Claude 的审查通过时，一个人就够，且由 Claude 批准」。"
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "把 advisory 换成 override",
+      "note_zh": "审查通过时，判定换成「一个席位 + Claude 批准」",
+      "text": "override:\n  - { if: \"claude/code_review = pass\", verdict: { claude: approves, seats: 1 } }"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The override names Code Review too, so those pull requests still get automatic reviews.",
+          "这条覆盖规则同样点名了 Code Review，所以那些 PR 仍然会有自动审查。"
+        ],
+        [
+          "When a review passes, the override swaps the rule's decision for one seat plus Claude's approval.",
+          "审查通过时，覆盖规则把原判定换成「一个席位 + Claude 的批准」。"
+        ],
+        [
+          "The author can fill that one seat, so the check can now report that Claude would have approved.",
+          "作者可以占掉那一个席位，于是检查就能报出「Claude 本来会批准」。"
+        ],
+        [
+          "But text in a pull request can sway Claude's review, and when it does, this override lowers what that pull request needs.",
+          "但 PR 里的文字能影响 Claude 的审查；一旦被影响，这条覆盖规则就会降低那个 PR 的要求。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "If there are some paths that need to always require a human, put them in a rule without an override (next section, step 1).",
+          "如果有些路径永远需要人来批，就把它们放进一条不带覆盖规则的规则里（下一节第 1 步）。"
+        ],
+        [
+          "Before you merge this, tell the budget owner.",
+          "合并之前，先告诉管预算的人。"
+        ],
+        [
+          "<b>A policy that uses Claude's review this way starts billing Code Reviews, even in observe mode.</b>",
+          "<b>这样用 Claude 审查的策略，即使在观察模式下也开始给代码审查计费。</b>"
+        ],
+        [
+          "It can bill whenever you push, regardless of your Code Review settings.",
+          "它可能在你每次推送时计费，跟你 Code Review 的设置无关。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "You can also build your own classifiers for questions like “is this PR related to a migration?” <a data-link='L8'>Custom classifiers</a> live in <code>.claude/classifiers/&lt;name&gt;/def.yml</code> on the default branch, and each run is billed, even in observe mode.",
+          "你也可以为自己的问题建分类器，比如「这个 PR 和迁移有关吗？」<a data-link='L8'>自定义分类器</a>放在默认分支的 <code>.claude/classifiers/<名字>/def.yml</code>，每次运行都计费，观察模式也一样。"
+        ],
+        [
+          "Start out by focusing on paths and the Code Review result.",
+          "起步阶段，先盯路径和代码审查的结果就好。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Monitoring and transitioning to enforcement",
+      "zh": "观察，然后过渡到强制执行"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Our team uses the same process as observe mode for our own internal commit gate.",
+          "我们团队自己的内部提交门禁，用的也是观察模式这套流程。"
+        ],
+        [
+          "It logs the decisions it would have made in observe mode, so we can analyze false positives before making them mandatory.",
+          "它会把「如果在观察模式下会怎么判」记进日志，这样我们能在强制之前先分析误判。"
+        ],
+        [
+          "You will see the decisions in the Claude Approvals check and the associated comment.",
+          "这些判定你会在 Claude Approvals 的检查和它附带的评论里看到。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Keep in mind that you only get the value of observe mode if you actually monitor it.",
+          "记住：只有你真的去看，观察模式才有价值。"
+        ],
+        [
+          "After a week or two of having it in place, revisit the merged PRs and see how the decisions compare to your reviewers' behavior.",
+          "跑上一两周之后，回头翻那些已经合并的 PR，看看它的判定和你们评审者的实际行为差在哪。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The first two rows apply once you've added the override.",
+          "前两行要等你加了覆盖规则之后才成立。"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        [
+          "The policy said",
+          "策略当时怎么判"
+        ],
+        [
+          "Your reviewers",
+          "你们的评审者"
+        ],
+        [
+          "What to do",
+          "该怎么做"
+        ]
+      ],
+      "rows": [
+        [
+          [
+            "Would approve",
+            "会批准"
+          ],
+          [
+            "Approved with nothing to add",
+            "看了一眼就批了，没补充"
+          ],
+          [
+            "Keep the rule",
+            "保留这条规则"
+          ]
+        ],
+        [
+          [
+            "Would approve",
+            "会批准"
+          ],
+          [
+            "Asked for changes",
+            "要求改"
+          ],
+          [
+            "Add a path rule that needs a person, or fix `REVIEW.md` if review should have caught it",
+            "加一条需要人批的路径规则；如果本来就该被审查抓到，就去修 `REVIEW.md`"
+          ]
+        ],
+        [
+          [
+            "Needs two people",
+            "需要两个人"
+          ],
+          [
+            "Approved at a glance every time",
+            "每次都扫一眼就批"
+          ],
+          [
+            "Consider narrowing the rule once you've seen enough examples",
+            "看够例子之后，考虑把这条规则收窄"
+          ]
+        ],
+        [
+          [
+            "Needs two people",
+            "需要两个人"
+          ],
+          [
+            "Had real questions",
+            "真的提了问题"
+          ],
+          [
+            "Keep the rule",
+            "保留这条规则"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Go through a few example PRs.",
+          "拿几个真实的 PR 过一遍。"
+        ],
+        [
+          "How would you have decided?",
+          "你会怎么判？"
+        ],
+        [
+          "Which rule made the decision?",
+          "是哪条规则做的这个判定？"
+        ],
+        [
+          "What would you change?",
+          "你会改什么？"
+        ],
+        [
+          "Pay the most attention to the second row, and fix those before you relax any rules.",
+          "最该盯的是第二行；在放宽任何规则之前，先把这一类修掉。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "One thing to know before you enforce: Claude's approvals count as real approvals on GitHub.",
+          "强制执行之前要知道一件事：Claude 的批准，在 GitHub 上算真批准。<sup class='tn' data-note='N6'>6</sup>"
+        ],
+        [
+          "If a ruleset only needs one approval, Claude's can be enough on its own.",
+          "如果一套规则只要求一次批准，Claude 这一次就够。"
+        ],
+        [
+          "So read your policy and your branch rules together.",
+          "所以要把你的策略和分支规则放在一起读。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "If you use auto-merge, and have policies that only the author can fulfill (like the override above), you can have PRs that get merged without anyone doing anything.",
+          "如果你用了自动合并，而策略里又有「只有作者能满足」的条件（比如上面那条覆盖规则），就可能出现谁都没动手、PR 自己合了。"
+        ],
+        [
+          "Decide explicitly whether that's OK for each path, and write it down.",
+          "每条路径是否接受这种结果，都要显式决定，并写下来。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Then lock it down in this order:",
+          "然后按这个顺序收紧："
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "1. Use a rule without an if or override for paths where you always need a second set of eyes. No classifier result can override it, and <code>nested: inherit</code> carries it into subdirectories that have their own policies.",
+          "1. 对那些永远需要第二双眼睛的路径，用一条不带 if、也不带 override 的规则。任何分类器的结果都覆盖不了它；<code>nested: inherit</code> 会把它带进有自己策略的子目录。"
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "第 1 步那条规则的完整写法",
+      "note_zh": "认证、计费、CI 三块永远要一个不是作者的人",
+      "text": "- purpose: \"Auth, billing and CI take a person who isn't an author.\"\n  paths: [\"src/auth/**\", \"src/billing/**\", \".github/**\"]\n  nested: inherit\n  verdict:\n    claude: comments\n    seats: [{ count: 1, from: [humans, \"!pr/authors\"] }]"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "2. Remove <code>mode: observe</code> and merge. Now Claude can approve wherever the rules say it approves.",
+          "2. 删掉 <code>mode: observe</code> 再合并。这样规则说它能批的地方，Claude 就能批了。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "3. About five minutes later, comment <code>@claude approvals rerun</code> on open PRs, so any stale results get cleaned up. Reruns can charge for classifiers again.",
+          "3. 大约五分钟后，在还开着的 PR 上评论 <code>@claude approvals rerun</code>，把过期的结果清理掉。重跑会再次给分类器计费。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "4. Ask a repository admin to make the Claude Approvals check required, and to pick the Claude app as its source. Until then, your PR can get merged regardless of what the check says.",
+          "4. 请仓库管理员把 Claude Approvals 这个检查设成必需，并把 Claude 应用指定为它的来源。在这之前，不管这个检查说什么，你的 PR 都可能被合掉。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Claude Ship and the local commands use AI, and they can miss bugs, security problems, and other issues, so keep all your existing tests, scanners, and reviewers.",
+          "Claude Ship 和本地这些命令都用 AI，它们会漏掉 bug、安全问题和其他毛病，所以现有的测试、扫描器和评审者都要留着。"
+        ]
+      ]
+    }
+  ]
+}

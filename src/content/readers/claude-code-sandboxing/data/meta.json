@@ -1,0 +1,74 @@
+{
+ "title_en": "Beyond permission prompts: making Claude Code more secure and autonomous",
+ "title_zh": "少弹确认框，不少设权限：Claude Code 的沙箱设计",
+ "subtitle_zh": "先划好文件系统与网络两道边界，再让 Claude 在边界里更安全、更自在地自主干活",
+ "source_url": "https://www.anthropic.com/research/claude-code-sandboxing",
+ "published": "2025-10-20",
+ "org_en": "David Dworken、Oliver Weller-Davies · Anthropic Engineering",
+ "read_min": 7,
+ "overview_title_zh": "60 秒速览：这篇文章在说什么",
+ "overview_zh": [
+  "**一句话结论**：Claude Code 默认只读，绝大多数动作都要先问（只有 echo、cat 这类安全命令等少数例外）；与其逐动作审批，不如先划一组 Claude 可以自由活动的边界（沙箱）——内部使用中权限提示少了 84%，同时更安全、更自主。",
+  "**两道边界缺一不可**：文件系统隔离让 Claude 只能访问或修改特定目录；网络隔离让它只能连接已批准的服务器。少了网络隔离，被攻陷的智能体能外传 SSH 密钥之类的敏感文件；少了文件系统隔离，它又能逃出沙箱去找网络。",
+  "**两项新功能**：① 沙箱化的 bash 工具（底层是新的 sandbox runtime，beta 研究预览、已开源）：在 OS 级限制（Linux bubblewrap / macOS seatbelt）下运行命令，连命令派生的脚本、子进程也受约束；默认允许读写当前工作目录，但阻止修改目录以外的文件，联网只走沙箱外的代理服务器（这个运行时也可给任意进程、智能体、MCP 服务器加沙箱）。② Claude Code on the web 为每个云端会话起独立沙箱：敏感凭据不进沙箱，git 经自定义代理验证凭据、分支名与仓库目的地后才发往 GitHub。",
+  "**怎么上手**：在 Claude Code 里运行 /sandbox，或到 claude.com/code 试用 Claude Code on the web；自己搭智能体的可以看开源的 sandbox-runtime。",
+  "**怎么理解 84%**：原文说的是 Anthropic 内部使用中「权限提示」条数的降幅，不是事故率、漏洞率或成功率的降幅，也不是第三方基准。",
+  "**定位**：这不是「给 Claude 更多权限」，而是把「绝大多数动作都要问」换成「先定好范围，范围内放心做，越界再问」——原文的标题就叫「更安全、也更自主的做法」。"
+ ],
+ "overview_foot_zh": "读法建议：先看 §02 的两道边界，再看两张图（本地沙箱架构、云端 Git 代理）；读前问自己：审批疲劳是什么？读完再判断：上手前该盘点哪些权限？留一个提醒：原文写于 2025-10-20，其链接的现行文档（2026）口径已有变化——bash 沙箱默认关闭，且文档明确说它不是完整的安全边界（见 L2 的延伸阅读卡）。读后可以自己试：选一个没有生产权限的小任务，分别验证「允许」与「拒绝」两类用例是否都按预期发生。留一个开放问题：84% 的提示降幅能否在你的任务上复现？原文没有足够信息可直接外推。",
+ "compare_zh": {
+  "left_title": "只靠权限弹窗：绝大多数动作都要问「允不允许」",
+  "left_items": [
+   "默认只读；改文件、跑命令前逐次请求许可，少数安全命令自动放行",
+   "用户不停点“批准”，容易审批疲劳、不再细看",
+   "Claude 的自主动作被下一次弹窗卡住，开发节奏变慢",
+   "靠人盯住每一次操作，可每次判断的质量并不稳定"
+  ],
+  "right_title": "沙箱：先划边界，再让它在边界内自主",
+  "right_items": [
+   "文件系统隔离 + 网络隔离，两道边界缺一不可",
+   "本地用 OS 级原语（Linux bubblewrap / macOS seatbelt）约束 bash 工具及其子进程",
+   "边界内：无权限提示安全执行；越界：立刻通知，由你决定是否放行",
+   "Claude Code on the web：云沙箱独立会话，凭据不进沙箱，git 经代理验证凭据、分支与仓库后才发往 GitHub"
+  ],
+  "foot_zh": "这张对比卡是译者按全文归纳的，不是原文的表格；「靠弹窗逐次审批」是原文描述的做法，不是凭空立的靶子。"
+ },
+ "notes": [
+  {
+   "id": "N1",
+   "title_zh": "84% 是权限提示的降幅，不是事故率",
+   "body_zh": "原文说「In our internal usage… sandboxing safely reduces permission prompts by 84%」——84% 是 Anthropic 内部使用中权限提示条数相对减少的幅度，不是事故率、漏洞率或成功率的变化，也不是第三方基准；别把它读成「安全性提升了 84%」。"
+  },
+  {
+   "id": "N2",
+   "title_zh": "为什么文件和网络必须一起隔离",
+   "body_zh": "原文给出一条相互依赖的推理：如果只有文件系统隔离、没有网络隔离，被攻陷的智能体仍可把 SSH 密钥这类敏感文件外传；如果只有网络隔离、没有文件系统隔离，它又能从沙箱逃出去并获得网络访问。两种隔离要一起开，才算真正把风险关住。"
+  },
+  {
+   "id": "N3",
+   "title_zh": "沙箱运行时和容器有什么区别",
+   "body_zh": "原文强调这个沙箱运行时不需要「启动和管理容器」的开销：它直接借助操作系统特性给进程设限，因此更轻。它既可以沙箱化 Claude Code 的 bash 工具，也可以拿来沙箱任意进程、智能体和 MCP 服务器；文档与开源仓库分别在 L2 / L3。"
+  },
+  {
+   "id": "N4",
+   "title_zh": "bubblewrap 与 seatbelt 是什么",
+   "body_zh": "Linux bubblewrap 是 Linux 上常用的非特权沙箱工具（Flatpak 等在用）；macOS seatbelt 是苹果系统的沙箱机制。原文在这两个 OS 级原语之上施加限制，所以受约束的不只是 Claude Code 的直接交互，还包括命令派生出的脚本、程序和子进程。"
+  },
+  {
+   "id": "N5",
+   "title_zh": "本地沙箱 vs 云端沙箱：两套不同的边界",
+   "body_zh": "本地的沙箱化 bash 工具由你机器上的操作系统原语约束路径与网络；Claude Code on the web 则是在云端另起独立的会话沙箱，敏感凭据不放进沙箱，git 走自定义代理。两者是两种实现，别把一边的默认设置直接套到另一边。"
+  }
+ ],
+ "typos": [
+  {
+   "quote_en": "command.As",
+   "body_zh": "原文这里在句号后漏了一个空格：应为「…by the command. As described above…」。正文照录原文写成 command.As，只在这个词上加了笔误标注。"
+  }
+ ],
+ "foot_zh": "本页是学习用途的中英对照精读版：英文原文版权归 Anthropic 及作者 David Dworken、Oliver Weller-Davies 所有；中文译文、速览、对比卡、术语卡与译注为译者所加，不是官方译文。原文发布于 2025-10-20，文中提到的产品、数字与链接状态都是原文当时的情形。",
+ "link_stats": {
+  "refs": 11,
+  "images": 2
+ }
+}

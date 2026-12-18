@@ -1,0 +1,103 @@
+{
+  "id": "tips",
+  "num": "08",
+  "level": 2,
+  "head_en": "Tips for building dynamic workflows",
+  "head_zh": "搭工作流的具体建议",
+  "gist_zh": "四条实操：提示词要写细、可以配 /loop 与 /goal、能设 token 预算、能把运行存下来当技能分发。分发那条尤其值得看：把 JavaScript 文件放进技能目录，并在 SKILL.md 里当模板引用。",
+  "blocks": [
+    {
+      "t": "h3",
+      "en": "Prompting",
+      "zh": "提示词怎么写"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Detailed prompting, using the specific techniques we described above, for dynamic workflows creates the best results.",
+          "用上面讲到的具体技巧，为动态工作流写细致的提示词，效果最好。"
+        ],
+        [
+          "Workflows are not just for large tasks.",
+          "工作流不只是为大任务准备的。"
+        ],
+        [
+          "You can prompt the model to use a “quick workflow.” For example, you can create a quick adversarial review of an assumption.",
+          "你可以让模型跑一个「快速工作流」，比如对某个假设做一次快速的对抗性审查。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Combine with /goal and /loop",
+      "zh": "和 /goal、/loop 搭配"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When using workflows that can be repeated, for example triage, research, or verification, pair them with `/loop` to be <a data-link='L16'>run at regular intervals</a>, and /goal to set a hard completion requirement.",
+          "对于那些可以重复的工作流，比如分诊、研究、验证，把它们和 `/loop` 搭配就能<a data-link='L16'>定期运行</a>，再用 /goal 设一个硬性的完成条件。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Token usage budgets",
+      "zh": "token 预算"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "You can set explicit token usage budgets for dynamic workflows to limit how many tokens a task uses.",
+          "你可以给动态工作流设定明确的 token 预算，限制一项任务能花多少 token。"
+        ],
+        [
+          "You can prompt it with a budget like: “use 10k tokens,” which will set the cap.",
+          "可以在提示里直接给预算，比如「用 10k token」，它就会把这个上限设好。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Saving and sharing dynamic workflows",
+      "zh": "保存与分享工作流"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "You can save workflows by pressing “s” in the workflow menu.",
+          "在工作流菜单里按「s」就能保存工作流。"
+        ],
+        [
+          "You can check these into `~/.claude/workflows` or distribute them via a skill.",
+          "你可以把它们提交到 `~/.claude/workflows`，或通过技能分发出去。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig8"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "To share them via a skill, put your JavaScript workflow files in the skill folder and reference them in the `SKILL.md`.",
+          "通过技能分享的做法是：把 JavaScript 工作流文件放进技能目录，并在 `SKILL.md` 里引用它们。"
+        ],
+        [
+          "To allow for more flexibility, you may want to prompt Claude to think of the workflows in the skill as a template instead of a script that needs to be run verbatim.",
+          "为了留出更大灵活度，你可以提示 Claude 把技能里的工作流当成模板，而不是必须照字面执行的脚本。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig9"
+    }
+  ]
+}

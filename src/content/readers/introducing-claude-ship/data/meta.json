@@ -1,0 +1,77 @@
+{
+  "title_en": "Introducing Claude Ship",
+  "title_zh": "Claude Ship 发布：审、修、批，都可以交给 Claude",
+  "subtitle_zh": "Anthropic 的 PR 之后全自动方案：三个 agent 串成一条流水线，批到什么程度由仓库里的策略文件决定",
+  "source_url": "https://claude.com/resources/articles/introducing-claude-ship",
+  "published": "2026-11-23",
+  "org_en": "ANTHROPIC · CLAUDE SHIP 发布公告",
+  "read_min": 9,
+  "overview_title_zh": "60 秒速览：这篇公告在说什么",
+  "overview_zh": [
+    "**先知道一件事**：这是「决策篇」，讲是什么、多少钱、谁能用。真要动手配，看姊妹篇《用 Claude Code 把 PR 一路送到可合并》——页底延伸阅读地图里标 L8 的那张卡，点开就跳到那一页。",
+    "**一句话**：开完 PR 之后那堆活——审、修、批——Anthropic 现在打包成了三个 agent；能不能合不再靠人去催，而是靠仓库里一份策略文件。",
+    "**三个 agent 的分工**：Code Review 找问题（正式可用，按仓库选 Quick / Standard / Deep）；PR Steward 把 PR 养绿但**不批准、不合并**（公测）；Claude Approvals 按策略文件决定要不要批（公测）。",
+    "**两条入口**：开发者在自己机器上敲 `/ship`，会话内最多盯 7 天；管理员在组织设置里逐仓库打开，PR 一开就自动跑，开发者不用手动敲。",
+    "**钱怎么算**：按 token 计；Enterprise 可领至少 $10,000 额度（领取后 30 天内用完，2027-01-15 截止，金额按席位在 $10,000–$50,000 之间）。管理员可给 Code Review 和 PR Steward 设花费上限。",
+    "**最容易忽略的坑**：观察模式不是免费——策略只要点名 Claude 的审查，就会触发计费的 Code Review；Approvals 的分类器也按 token 计费。",
+    "**用不了的三类组织**：启用零数据保留（ZDR）的、套用 HIPAA 配置的、用客户自管密钥（CMEK）的。",
+    "**真实链路**：产品经理读客户反馈 → 让 Claude Tag 开 PR → Code Review 无阻塞 → 文档评审签字 → Approvals 通过 → 当晚合并。变的是「谁能对反馈动手」。",
+    "**这篇与配套指南的关系**：这篇讲「是什么、多少钱、怎么开」；隔天发布的《A practical guide to shipping with Claude Code》讲 `/ship` 与规则文件具体怎么写。"
+  ],
+  "overview_foot_zh": "读法建议：先看第一节的三段流水线（配图 1 是全文坐标系），再看「两条入口」判断自己是开发者还是管理员，最后读「可用性」算钱和合规。要动手配置，转到配套的实操指南。",
+  "compare_zh": {
+    "left_title": "过去：PR 之后靠人救火",
+    "left_items": [
+      "开完 PR 就去干下一件事，评审回来再切回去",
+      "CI 红了、冲突了，等人回来处理",
+      "找有权限的人来点批准，人不在就卡住",
+      "规则存在脑子里，每次口头重复"
+    ],
+    "right_title": "这篇公告：三段分层接手",
+    "right_items": [
+      "Code Review 在 PR 上直接贴问题单（问题、触发条件、修法）",
+      "PR Steward 接 CI 失败、冲突、评审反馈，每推一次都写清怎么撤回",
+      "Claude Approvals 按仓库里的策略文件判，观察模式先只报判断",
+      "「谁能批」写成文件，按路径分松紧"
+    ],
+    "foot_zh": "这张对比卡是译者按正文归纳的，不是原文的表格。原文强调的边界是：Steward 不批准、不合并；Approvals 要挡住合并，得在 GitHub 里把它的检查设成必需。"
+  },
+  "notes": [
+    {
+      "id": "N1",
+      "title_zh": "「至少 $10,000」不等于人人一万",
+      "body_zh": "原文写 at least $10,000；帮助中心的口径是：金额在领取那一刻按组织的活跃 Claude Code 席位数定，落在 $10,000–$50,000 之间，领一次、30 天内用完，未用完不结转。只对付费的 Enterprise 组织开放，Team 套餐、经销商计费、试用中的组织都不行。"
+    },
+    {
+      "id": "N2",
+      "title_zh": "这里的 review level 不是本地那个 effort",
+      "body_zh": "公告里的 Quick / Standard / Deep 是管理员按仓库设的云端审查档位（Code Review 跑在 Anthropic 的基础设施上，越深越贵）；配套指南里 `/code-review` 的 low→max 是本地命令的 effort 档位。两套东西名字像，作用范围不同：一个管团队 PR 的自动审查，一个管你自己会话里的一次审查。"
+    },
+    {
+      "id": "N3",
+      "title_zh": "观察模式也会花钱",
+      "body_zh": "「先观察、不批准」听起来像免费试用，但官方文档写明 Observe mode is billed：策略里只要点名 claude/code_review，就会在符合规则的 PR 上触发计费的 Code Review，哪怕 Claude 最后什么都不批。开之前先跟管预算的人说一声。"
+    },
+    {
+      "id": "N4",
+      "title_zh": "Approvals 不是「打开开关」，是「放一个文件」",
+      "body_zh": "Code Review 和 PR Steward 由管理员逐仓库打开；Claude Approvals 的启动条件是「已连接的仓库、默认分支上有 .claude/approvals.yml」。反过来说，删掉这个文件就等于把它关掉；管理员也可以在设置里关。三种 agent 可以只开其中一两个。"
+    },
+    {
+      "id": "N5",
+      "title_zh": "花费上限覆盖到哪儿，原文没说全",
+      "body_zh": "公告与文档都只写「管理员可以给 Code Review 和 PR Steward 设花费上限」，同时又写 Approvals 的分类器按 token 计费、策略点名的审查会计费。这两笔是否受同一个月度上限约束，原文没有交代——按「上限只覆盖前两者」来读更稳妥，超支风险要自己盯。"
+    },
+    {
+      "id": "N6",
+      "title_zh": "三类配置为什么用不了，原文没解释",
+      "body_zh": "零数据保留（ZDR）、HIPAA 配置、客户自管密钥（CMEK）这三种组织用不了 Claude Ship。原文只给了结论，没有说明原因；从产品形态看，这三类都要求把数据处理路径收得更紧，而云端多 agent 要读代码、写评论、跑分类器——具体限制条款以官方文档为准，别在这里替它编理由。"
+    }
+  ],
+  "typos": [],
+  "foot_zh": "原文：Anthropic《Introducing Claude Ship》，2026-11-23。本页为逐句对照精读；速览、对比卡、术语卡、图解读与译注均为译者所加，正文英文逐字照录。配图为原文自带的界面截图，图为产品示意，界面细节可能随版本变化。姊妹篇《用 Claude Code 把 PR 一路送到可合并》回答「怎么在自己仓库里配」，见本页底部延伸阅读地图里标着「L8」的那张卡（站内页面，点开即跳转）。",
+  "link_stats": {
+    "refs": 9,
+    "images": 6
+  }
+}

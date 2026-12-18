@@ -1,0 +1,232 @@
+{
+  "id": "best-practices",
+  "num": "04",
+  "level": 2,
+  "head_en": "Best practices",
+  "head_zh": "最佳实践",
+  "gist_zh": "三项功能互补：按需发现保证找对工具，代码编排保证执行高效，调用示例保证参数正确。最佳实践是先修最大的瓶颈、再按需叠加；工具名与描述要写清、常用工具常驻加载、为代码编排写清返回格式、示例要用真实数据并覆盖歧义。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Building agents that take real-world actions means handling scale, complexity, and precision simultaneously.",
+          "构建能在真实世界里采取行动的智能体，意味着同时应对规模、复杂度和精确性。"
+        ],
+        [
+          "These three features work together to solve different bottlenecks in tool use workflows.",
+          "这三项功能各解工具使用工作流里的一类瓶颈，可以配合使用。"
+        ],
+        [
+          "Here's how to combine them effectively.",
+          "下面是有效组合它们的做法。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Layer features strategically",
+      "zh": "分层叠加功能，有的放矢"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Not every agent needs to use all three features for a given task.",
+          "对某个任务来说，不是每个智能体都需要把三项功能全部用上。"
+        ],
+        [
+          "Start with your biggest bottleneck:",
+          "从你最大的瓶颈入手："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Context bloat from tool definitions → Tool Search Tool",
+            "工具定义造成的上下文膨胀 → 工具搜索工具"
+          ]
+        ],
+        [
+          [
+            "Large intermediate results polluting context → Programmatic Tool Calling",
+            "巨大的中间结果污染上下文 → 程序化工具调用"
+          ]
+        ],
+        [
+          [
+            "Parameter errors and malformed calls → Tool Use Examples",
+            "参数错误和格式不当的调用 → 工具使用示例"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "This focused approach lets you address the specific constraint limiting your agent's performance, rather than adding complexity upfront.",
+          "这种有的放矢的做法，让你直接处理限制智能体表现的那个具体约束，而不是一上来就增加复杂度。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Then layer additional features as needed.",
+          "然后按需要叠加其他功能。"
+        ],
+        [
+          "They're complementary: Tool Search Tool ensures the right tools are found, Programmatic Tool Calling ensures efficient execution, and Tool Use Examples ensure correct invocation.",
+          "它们是互补的：工具搜索工具保证找对工具，程序化工具调用保证高效执行，工具使用示例保证调用正确。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Set up Tool Search Tool for better discovery",
+      "zh": "把工具搜索工具配好，提高发现准确率"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Tool search matches against names and descriptions, so clear, descriptive definitions improve discovery accuracy.",
+          "工具搜索是按名称和描述来匹配的，所以清晰、有描述性的定义能提高发现的准确率。"
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "好命名与坏命名：原文注释里的 Good 与 Bad",
+      "text": "// Good\n{\n    \"name\": \"search_customer_orders\",\n    \"description\": \"Search for customer orders by date range, status, or total amount. Returns order details including items, shipping, and payment info.\"\n}\n\n// Bad\n{\n    \"name\": \"query_db_orders\",\n    \"description\": \"Execute order query\"\n}"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Add system prompt guidance so Claude knows what's available:",
+          "在系统提示里加一段说明，让 Claude 知道有哪些工具可用："
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "在系统提示词里说明有哪些工具可用",
+      "text": "You have access to tools for Slack messaging, Google Drive file management, \nJira ticket tracking, and GitHub repository operations. Use the tool search \nto find specific capabilities."
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Keep your three to five most-used tools always loaded, defer the rest.",
+          "把你最常用的三到五个工具始终保持加载，其余的都延迟加载。"
+        ],
+        [
+          "This balances immediate access for common operations with on-demand discovery for everything else.",
+          "这样既让常用操作可以立即访问，又让其余工具按需发现。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Set up Programmatic Tool Calling for correct execution",
+      "zh": "把程序化工具调用配好，保证执行正确"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Since Claude writes code to parse tool outputs, document return formats clearly.",
+          "既然 Claude 要写代码来解析工具输出，就要把返回格式写清楚。"
+        ],
+        [
+          "This helps Claude write correct parsing logic:",
+          "这能帮 Claude 写出正确的解析逻辑："
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "把 get_orders 的返回格式写清楚，方便 Claude 写解析代码",
+      "text": "{\n    \"name\": \"get_orders\",\n    \"description\": \"Retrieve orders for a customer.\nReturns:\n    List of order objects, each containing:\n    - id (str): Order identifier\n    - total (float): Order total in USD\n    - status (str): One of 'pending', 'shipped', 'delivered'\n    - items (list): Array of {sku, quantity, price}\n    - created_at (str): ISO 8601 timestamp\"\n}"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "See below for opt-in tools that benefit from programmatic orchestration:",
+          "下面这些适合选择加入（opt-in）程序化编排的工具："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Tools that can run in parallel (independent operations)",
+            "可以并行运行的工具（相互独立的操作）"
+          ]
+        ],
+        [
+          [
+            "Operations safe to retry (idempotent)",
+            "可以安全重试的操作（幂等）"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Set up Tool Use Examples for parameter accuracy",
+      "zh": "把工具使用示例配好，提高参数准确率"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Craft examples for behavioral clarity:",
+          "为了让行为更清晰，示例要这样写："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Use realistic data (real city names, plausible prices, not \"string\" or \"value\")",
+            "用贴近真实的数据（真实城市名、合理的价格，而不是 \"string\" 或 \"value\"）"
+          ]
+        ],
+        [
+          [
+            "Show variety with minimal, partial, and full specification patterns",
+            "展示多样性：最少、部分、完整三种填写模式"
+          ]
+        ],
+        [
+          [
+            "Keep it concise: 1-5 examples per tool",
+            "保持精简：每个工具 1-5 个示例"
+          ]
+        ],
+        [
+          [
+            "Focus on ambiguity (only add examples where correct usage isn't obvious from schema)",
+            "瞄准有歧义的地方（只在正确用法无法从 schema 一眼看出时才加示例）"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig3"
+    }
+  ]
+}

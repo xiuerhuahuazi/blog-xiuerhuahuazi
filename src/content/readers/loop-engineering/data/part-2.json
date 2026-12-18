@@ -1,0 +1,79 @@
+{
+ "id": "level-2-verification-loo",
+ "num": "02",
+ "level": 2,
+ "head_en": "Level 2: Verification loop",
+ "head_zh": "第二层：验证循环",
+ "gist_zh": "本层回答「做得对不对」：在外面套一个评分器，按量表打分，不合格就带反馈重试。代价是延迟与成本上升。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "The agent loop gets work done, but it doesn't always produce correct or consistent work on the first pass.",
+     "智能体循环能把活干完，但第一次就做对、做一致，并不总能保证。"
+    ],
+    [
+     "When consistency matters, it's often useful to wrap it in a verification loop that checks the output and sends feedback back to the model when it falls short.",
+     "当一致性很重要时，通常值得在它外面再套一层验证循环：检查输出，不达标就把反馈送回模型。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig3"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The verification loop adds a grader: something that checks the agent's output against a rubric and, if it fails, sends the result back with feedback.",
+     "验证循环增加了一个评分器（grader）：它拿评分量表（rubric）<sup class='tn' data-note='N3'>3</sup> 去检查智能体的输出，不合格就把结果连同反馈一起退回。"
+    ],
+    [
+     "Graders can either be deterministic or agentic (<a data-link='L4'>LLM as a judge</a> is a classic example, here).",
+     "评分器既可以按固定规则检查（deterministic），也可以交给智能体判断（agentic）——<a data-link='L4'>LLM 当裁判</a> 就是后者的经典例子。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<a data-link='L5'><code>RubricMiddleware</code></a> handles this pattern, or you can wire it up with an <a href='https://docs.langchain.com/oss/python/langchain/middleware/overview' target='_blank' rel='noopener'><code>after_agent</code> hook</a> on <code>create_agent</code>.",
+     "<a data-link='L5'>RubricMiddleware</a> 能处理这种模式，也可以在 <code>create_agent</code> 上挂一个 <a href='https://docs.langchain.com/oss/python/langchain/middleware/overview' target='_blank' rel='noopener'>after_agent 钩子</a> 自己接。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "For our docs writer example, the grader runs tests after each attempt, checking that all links resolve, all CI checks pass, and the diff is scoped to what was actually requested.",
+     "在文档智能体这个例子里，评分器在每次尝试后跑测试，检查所有链接都能解析、所有 CI 检查都通过、diff 的范围确实就是被要求改的那部分。"
+    ],
+    [
+     "No manual review needed to catch those classes of error.",
+     "这几类错误不需要人工 review 就能抓住。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "One tradeoff: adding verification increases latency and cost per run.",
+     "一个代价是：加验证会增加每次运行的延迟和成本。"
+    ],
+    [
+     "It's worth it when quality matters more than speed, which is most production use cases.",
+     "当质量比速度更重要时——大多数生产场景都是如此——这笔投入是值得的。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig4"
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+  "figures": [
+    {
+      "id": "fig1",
+      "alt_en": "The same task continues across an IM group chat and a GitHub Pull Request review",
+      "title_zh": "同一件事在群聊与 PR 之间来回接力",
+      "caption_zh": "一件小事走完十个气泡：群里有人提「三种字体要分开配」，维护者一句 @，它便回 Pull Request ready；讨论搬到 GitHub 的 PR 后，另一个人又提了两轮改法，最后它报 Pull Request merged 收工。渠道换了两次，会话没换。",
+      "how_to_read": [
+        "看左侧小标签：前五条是 IM，中间四条换成 GitHub，末条又回到 IM，任务在两处来回。",
+        "蓝色气泡都署名 Super-agent，从 Pull Request ready 到 merged 是同一件事的一头一尾。",
+        "User B 在 IM 里追问字号能否也分开配，它答 added to the same Pull Request，没另起会话。"
+      ],
+      "takeaway_zh": "用户只跟一个 agent 说话，渠道换了几次，会话始终没换。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig2",
+      "alt_en": "The agent monitors a public group chat and, without being @-mentioned, finds a bug and opens a Pull Request to fix it",
+      "title_zh": "群里没人 @，它自己定位并修好 bug",
+      "caption_zh": "群聊照常在聊产品细节，没人 @ 它也没人派活。标着 Silent execution 的灰虚线气泡说明它已判定这是具体 bug：在后台复现、读代码；最后才用蓝色气泡报 Fixed 与 Pull Request opened，并点出双击被误判的根因。",
+      "how_to_read": [
+        "标签 Group messages 与 User A 都是灰虚线气泡：群聊在进行，没有一句在叫它。",
+        "Silent execution 这行是关键：它自己认定这是具体 bug，后台复现并读代码，没有 @。",
+        "只有末行是蓝色气泡，开口就是 Fixed 与 Pull Request opened，并附前后对比截图。"
+      ],
+      "takeaway_zh": "没人 @ 它，它也能从群聊噪音里认出值得修的 bug。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig3",
+      "alt_en": "Overall architecture of a Super-agent, with labels [2] through [6] corresponding to Sections 2 through 6",
+      "title_zh": "一张图串起五个模块与章节编号",
+      "caption_zh": "左起是触发事件与两段式过滤，中间最大的 Router Layer 连着对外的交互渠道；下方两个工作会话各自隔离，会话数据库收着所有持久状态，看门狗在外部盯着它。方框编号 [2] 到 [6] 就是文章的章节号。",
+      "how_to_read": [
+        "方框编号 [2] 到 [6] 就是章节号，同一编号的方块都在讲同一节：顺编号读图等于顺文章读。",
+        "中间最大的 Router Layer 是唯一连到 Interaction Channels 的出口，人和系统只在这里交接。",
+        "蓝色虚线 Subscription Pass-through：事件绕过 Router，直接插进 Worker Session 1。",
+        "最下方 [5] Session Database 收着所有会话的持久状态，[6] Watchdog 用虚线指着它。"
+      ],
+      "takeaway_zh": "事件进、Router 分、工作会话干活，状态与环境在两侧兜底。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig4",
+      "alt_en": "Two-level architecture: the Router layer handles all routing and external interaction, while multiple isolated Worker Sessions execute tasks concurrently",
+      "title_zh": "Router 居中，三个隔离工作会话在右",
+      "caption_zh": "三个渠道框（IM、GitHub、邮箱日历）用一条双向箭头与中间蓝色的 Router Layer 相连；右边三个工作会话各自标着 Isolated Context，彼此没有连线。路由器层包办对外交互与派活，工作会话只跑各自的任务。",
+      "how_to_read": [
+        "渠道一侧：IM、GitHub、Email / Calendar 只连到 Router Layer，没有一根连 Worker。",
+        "右边三个工作会话都标着 Isolated Context，中间没有任何连线，上下文互不可见。",
+        "Worker 一侧还有一支箭头指回 Router Layer：结果往上汇报，再由它统一对外说话。"
+      ],
+      "takeaway_zh": "对外交互收在一个 Router，干活散在多个隔离工作会话。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig5",
+      "alt_en": "Two-stage filtering: programmatic policies first screen out most irrelevant messages, and semantic policies judge the rest",
+      "title_zh": "两段式过滤：代码先砍，模型后判",
+      "caption_zh": "三条触发事件从左进：群聊里的 Where to eat lunch?、The new UI looks clean，外加一条 bug 报告。第一级按确定性规则丢掉无关那条，另两条作为 Candidates 进第二级语义判断，最后只有一条被路由出去。",
+      "how_to_read": [
+        "Trigger 1 属 Unmonitored Group，Trigger 3 是 bug 报告：场景不同，去留就不同。",
+        "蓝框 Programmatic Policy 只跑规则，框下注 no LLM call：这一级不花模型钱。",
+        "Candidates 进 Slow Path 后判成 Silence Trigger 2、Act on 3，只剩一条真正落地。"
+      ],
+      "takeaway_zh": "先用代码砍掉大部分噪音，再让模型只判少量候选。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig6",
+      "alt_en": "Thread example: consecutive Triggers under the same IM topic or GitHub Pull Request form a Thread",
+      "title_zh": "话题串：一个话题或一个 PR 的连续事件",
+      "caption_zh": "这张图像一条时间线：左框 Thread #08 是 IM 群话题，从第一条求助到一句 @ 它动手，三条事件串成一条；右框 Thread #15 是一个 PR，从开 PR、CI 报错到评审意见同样三条。编号不连续也算同一条话题串。",
+      "how_to_read": [
+        "两框标题就是定义：Thread #08 标 IM Group Topic，Thread #15 标 Pull Request #128。",
+        "竖箭头自上而下串起 #39、#40、#42，括号标着 Initial Message 与两次 Topic Reply。",
+        "末条（#42、#58）边框加粗并 @ 到 agent，那才是需要它动手的一跳。"
+      ],
+      "takeaway_zh": "同一话题或同一 PR 下的连续事件，自动归并成一条话题串。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig7",
+      "alt_en": "Subscription and pass-through: the initial event goes through the Router layer to create a subscribed Worker, and follow-up events in the same Thread go directly to that Worker",
+      "title_zh": "订阅与直通：第一条建会话，后续走快路径",
+      "caption_zh": "同一话题串里的第一条事件走灰色虚线，先经 Router Layer 建出工作会话并完成订阅；之后同一串里的消息走蓝色实线 Follow-up Pass-through，直接进工作会话，这条快路径不再绕回 Router，省一次往返。",
+      "how_to_read": [
+        "两条线从 Events in a Thread 分出：上面灰虚线是 Initial Event，下面实线是快路径。",
+        "灰虚线先过 Router Layer：由它建出工作会话并完成订阅，才落到 Worker Session。",
+        "后续消息走蓝实线绕开 Router，直进 Worker Session，这里标着 Subscribed to Thread。"
+      ],
+      "takeaway_zh": "第一条事件建订阅，后续事件直通，Router 只管冷启动。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig8",
+      "alt_en": "Chain of Recall: each recalled object inlines the IDs of next-hop objects, letting context expand hop by hop along references",
+      "title_zh": "回忆链：每个对象只内联下一跳的 id",
+      "caption_zh": "这张图画的是一跳一跳：每个被回忆出的对象只带下一跳的线索。最左的 Trigger #42 只内联两个 id，调用 read_thread(#08) 拿到 Thread #08，里面又内联下一跳，模型顺着引用追下去即可，不用一次装满窗口。",
+      "how_to_read": [
+        "Trigger #42 标着 Inlined：只放头 50 个字符与邻居，另加两个 id——这就是内联。",
+        "虚线箭头都带工具名：read_trigger(#42)、read_thread(#08)，一次只跳一步。",
+        "Thread #08 里内联 trigger_ids 与 worker_ids，那就是下一跳的地址。",
+        "标着 Overflow Spilled 与 Earlier history Spilled 的部分先外溢，用时再取回。"
+      ],
+      "takeaway_zh": "只内联下一跳的 id，上下文就能一跳一跳按需取回。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig9",
+      "alt_en": "Speculative execution example: while the group is still discussing a solution, the Super-agent has already opened a Pull Request with a fix in the background",
+      "title_zh": "讨论还没收敛，PR 已经开好了",
+      "caption_zh": "User A 说波浪号被渲染成删除线，Group discussion 里还在争论改训练还是改渲染规则。此时它已开好 PR：只有 ~~text~~ 成删除线，单个 ~（如 10~20）保持原样。被追问依据，它搬出 Pandoc 与 GFM 的语法差异。",
+      "how_to_read": [
+        "灰虚线的 Group discussion 里还在争改训练还是改渲染规则；没人 @ 它，它已经动手。",
+        "蓝色气泡抢在争论结束前报 Pull Request opened：只有 ~~text~~ 成删除线，单个 ~ 不变。",
+        "User B 追问依据，它答出 Pandoc 与 GFM 对单个 ~ 的不同处理，先做再补理由。"
+      ],
+      "takeaway_zh": "讨论还没收敛，后台的推测执行已经把 PR 摆上桌。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig10",
+      "alt_en": "Classic and asynchronous ReAct loops compared: an asynchronous call returns a Started notice immediately, and the session can still respond to new messages while background tools run",
+      "title_zh": "同步与异步 ReAct 循环的分岔",
+      "caption_zh": "上排 Call run() 之后整条主线被标着 Synchronously blocked 的虚线框挡住，要等工具跑完才放行；下排改用 start()，立刻收到 Started 提示，主线还能接 User Msg 2 并即时回答，后台结果再作为新消息送回。",
+      "how_to_read": [
+        "上排 Call run() 之后标着 Synchronously blocked：整轮卡在这里，前台被占死。",
+        "下排 Call start() 立刻回 Immediate Started Notice，主线还能接 User Msg 2 并即时回答。",
+        "后台长条改成 Asynchronous Tool Execution in Background，结果才作为新消息回到主线。"
+      ],
+      "takeaway_zh": "把 run() 换成 start()，长工具搬后台，前台就能边跑边回话。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig11",
+      "alt_en": "Compute-storage separation and decoupled execution environments: in the cloud, the Agent Loop is separate from persistent state and reaches different execution environments on demand through endpoint daemons",
+      "title_zh": "算存分离：算力上云，环境留在原地",
+      "caption_zh": "虚线以上是云：Agent Loop 跑在无状态的弹性容器里，与存着持久状态的会话数据库双向相连；虚线以下是执行环境，三类设备各挂一个 endpoint daemon，只执行命令、不存状态，由云端按需接入。",
+      "how_to_read": [
+        "虚线以上两个框：Agent Loop 标 Stateless Elastic Cloud Containers，中间是双向箭头。",
+        "横贯全图的灰虚线是云与设备的分界；线下三个框都挂着 endpoint daemon，只执行、不存状态。",
+        "左下 Personal Dev Machine 与右下那台时断时续的机器，就是 BYOM 要接的自家设备。"
+      ],
+      "takeaway_zh": "算力与状态上云，环境留在原地，靠 daemon 按需接入。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig12",
+      "alt_en": "Cumulative arrivals of work requests and cumulative completions under each of the four designs (mean of 5 runs; message intervals and work durations scaled by 1/4; model call times not scaled)",
+      "title_zh": "四种设计，谁先把手上的活交完",
+      "caption_zh": "黑线 Work requests (arrivals) 在 17 分钟左右爬满 21 条就拉平；蓝线与绿虚线（Super-agent 与不带直通的那版）几乎重合，约 30 分钟到顶；两条单会话曲线要到 34 分钟上下才追上，红线台阶最碎。横轴是整轮实验的时钟，不是单个任务的耗时。",
+      "how_to_read": [
+        "先认黑线 Work requests (arrivals)：17 分钟左右以一路台阶爬满 21 条再拉平，需求这时到齐。",
+        "蓝线 Super-agent 与绿虚线 without Pass-through 几乎重合、交替领先，都在 30 分钟左右到顶。",
+        "20 分钟处紫线 delegation-first 约 11 条，红线 neutral prompt 只有 5 条，同一件事差出一倍。",
+        "红线台阶最碎、最晚到底，尾部还跳一大格：主会话自己扛活时被新消息反复打断。"
+      ],
+      "takeaway_zh": "整轮实验里两层架构 30 分钟交完，单会话要拖到 34 分钟前后（单任务耗时仍是 p50 12.4 分钟）。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig13",
+      "alt_en": "Batch size, time per request, and amortized inference time per decision for the Router Session at different Trigger arrival rates",
+      "title_zh": "到达率越高，批量越大、单决策越便宜",
+      "caption_zh": "左图双轴：蓝圆点读 Batch size B，从到达率 1 时的 1.0 升到 40 时的 2.8；橙方块读右轴 Time per request T，同期只从 2.5 s 升到 3.9 s。右图每个决策摊到的推理时间反而从 6.4 s 降到 1.6 s。",
+      "how_to_read": [
+        "左图两条 y 轴：蓝圆点读左边 Batch size B，橙方块读右边 Time per request T，不能放同一把尺子。",
+        "蓝线从 1.0 升到 2.8；同一段到达率里，橙线几乎贴着右轴 2.5 s 爬到 3.9 s（按图读数会略高 0.1–0.2 s，属刻度误差）。",
+        "右图 Inference time per decision 从 6.4 s 掉到 1.6 s：合并的触发事件在预填充里并行算掉了。"
+      ],
+      "takeaway_zh": "到达率翻 40 倍，批量 2.8、单决策成本降到四分之一。",
+      "frame_note_zh": ""
+    }
+  ]
+}

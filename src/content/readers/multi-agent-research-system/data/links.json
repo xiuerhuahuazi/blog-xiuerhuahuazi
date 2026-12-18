@@ -1,0 +1,210 @@
+{
+ "links": [
+  {
+   "id": "L1",
+   "anchor_en": "Research capabilities",
+   "anchors_zh": [
+    "研究能力"
+   ],
+   "url": "https://www.anthropic.com/news/research",
+   "site": "anthropic.com",
+   "title_en": "Claude takes research to new places",
+   "title_zh": "Claude 把研究带到新高度（Research 发布公告）",
+   "what_zh": "Anthropic 在 2025-04-15 介绍 Research 功能的产品更新文章：跨网页与 Google Workspace 搜索，给出带引用的调研答案。",
+   "why_zh": "正文开头说的 Research capabilities 就是它。读它能看功能发布时的原始定位：主动做多轮递进搜索、答案带可核查的引用。",
+   "tier": "背景",
+   "order": 6,
+   "access": "redirect",
+   "access_note_zh": "原链接 anthropic.com/news/research 会跳到 claude.com/resources/articles/research（2025-04-15 的页面，200）。",
+   "digest_zh": "文章宣布 Claude 能跨网页与 Google Workspace（邮件、日历、文档）做深度检索，给出带引用的完整答案。它把 Research 描述成「主动地做多次搜索、用每次搜索的结果决定下一步查什么」，并强调几分钟内交付、来源可点击核对。",
+   "key_points_zh": [
+    "Research 会做多次递进搜索，自动覆盖问题的不同角度。",
+    "答案附可核查的引用，也可接入 Gmail、Calendar、Docs。",
+    "页面日期为 2025-04-15，早于本文的 2025-06-13。"
+   ]
+  },
+  {
+   "id": "L2",
+   "anchor_en": "BrowseComp",
+   "anchors_zh": [
+    "BrowseComp"
+   ],
+   "url": "https://openai.com/index/browsecomp/",
+   "site": "openai.com",
+   "title_en": "BrowseComp: a benchmark for browsing agents",
+   "title_zh": "BrowseComp：浏览型智能体的基准测试",
+   "what_zh": "OpenAI 2025-04-10 发布的开放基准：1,266 道困难问题，考浏览型智能体查找难找、纠缠信息的能力。",
+   "why_zh": "正文用它的评测数据说：三个因素解释 95% 的性能方差，token 用量单独解释 80%。读它才知道这个「方差」是怎么测的。",
+   "tier": "必读",
+   "order": 2,
+   "access": "ok",
+   "access_note_zh": "直连可达（HTTP 200）。",
+   "digest_zh": "BrowseComp 是 1,266 道「答案短、可验证、但极难找到」的题目：训练者先选一个事实再反推成问题，要求现有模型在没浏览时答不出、搜前几页也找不到。OpenAI 自己说明它测的是深度浏览与坚持，短答案设定与真实开放式使用有差距。",
+   "key_points_zh": [
+    "1,266 道题，短答案、单一正确、易核实。",
+    "题目用「先有事实、再倒过来出题」的方式制造检索难度。",
+    "与真实用户分布是否相关并不确定，作者自己承认这一取舍。"
+   ]
+  },
+  {
+   "id": "L3",
+   "anchor_en": "Console",
+   "anchors_zh": [
+    "Console"
+   ],
+   "url": "https://console.anthropic.com/",
+   "site": "console.anthropic.com",
+   "title_en": "Anthropic Console",
+   "title_zh": "Anthropic 开发者控制台",
+   "what_zh": "Anthropic 的开发者控制台：申请 API key、在 Workbench 里试提示词、管理用量与账单。",
+   "why_zh": "正文说他们用 Console 配上系统里一模一样的提示词与工具搭模拟环境，一步步观察智能体。这里能自己复现。",
+   "tier": "可选",
+   "order": 9,
+   "access": "redirect",
+   "access_note_zh": "console.anthropic.com 会跳到 platform.claude.com；自动化探测撞上 Cloudflare 验证（403 Just a moment...），用浏览器登录账号即可访问。",
+   "digest_zh": "面向开发者的网页控制台，登录后可创建 API 密钥、在 Workbench 试提示词、查看用量。正文所说的「用 Console 搭建模拟环境、看模型一步步做什么」就要在这里做，需要账号。",
+   "key_points_zh": [
+    "网页控制台；需要登录。",
+    "可创建 API key、在 Workbench 试提示词、看用量。"
+   ]
+  },
+  {
+   "id": "L4",
+   "anchor_en": "MCP servers",
+   "anchors_zh": [
+    "MCP 服务器"
+   ],
+   "url": "https://modelcontextprotocol.io/introduction",
+   "site": "modelcontextprotocol.io",
+   "title_en": "What is the Model Context Protocol (MCP)?",
+   "title_zh": "什么是模型上下文协议（MCP）？",
+   "what_zh": "MCP 官方文档的介绍页：一个开放标准，让 AI 应用连接外部数据源、工具和工作流。",
+   "why_zh": "正文说接上 MCP 服务器后，智能体会碰到大量没见过的工具、描述质量参差——为什么工具描述与选择很关键，看这页就明白。",
+   "tier": "背景",
+   "order": 7,
+   "access": "redirect",
+   "access_note_zh": "原链接 /introduction 现会跳到 docs/2026-07-28/getting-started/intro 的《What is MCP?》（200）。",
+   "digest_zh": "MCP 是连接 AI 应用与外部系统的开放标准，官方用 USB-C 来比喻：用同一套协议接数据源（本地文件、数据库）、工具（搜索、计算器）和工作流。文中列了 Claude 接 Google Calendar、Notion，Claude Code 用 Figma 设计生成网页等例子，并给出客户端 / 服务器的架构分法。",
+   "key_points_zh": [
+    "开放标准：把 AI 应用连到外部数据、工具和工作流。",
+    "类比：AI 应用的 USB-C 接口。",
+    "同一接口下工具千差万别，正是正文说的「看不到的工具 + 描述质量参差」。"
+   ]
+  },
+  {
+   "id": "L5",
+   "anchor_en": "Extended thinking mode",
+   "anchors_zh": [
+    "扩展思考模式"
+   ],
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking",
+   "site": "docs.anthropic.com",
+   "title_en": "Extended thinking",
+   "title_zh": "扩展思考：让 Claude 先想再答",
+   "what_zh": "Anthropic 文档里关于扩展思考的章节：模型在给出正式回答前先输出一段可见的思考过程。",
+   "why_zh": "正文第 7 条原则说，主导智能体把思考当草稿板来规划方法、评估工具、定子智能体数量；读官方说明能看清它是什么、怎么用。",
+   "tier": "背景",
+   "order": 4,
+   "access": "region_blocked",
+   "access_note_zh": "链接本身有效，但本机访问 docs.anthropic.com 会跳到 claude.com/app-unavailable-in-region（App unavailable in region）；需在可用地区访问。文档现在已移到 platform.claude.com/docs 的 thinking 章节。",
+   "digest_zh": "扩展思考让模型在正式回答前生成一段思考文本，并可通过预算（thinking budget）控制投入的 token；官方说它有助于复杂推理。思考内容会占用输出 token 的额度，属于「用额外算力换推理质量」的开关。",
+   "key_points_zh": [
+    "思考过程对用户可见，可设定预算。",
+    "正文把它当作可控的草稿板。",
+    "文档现在改名为 thinking，位于 platform.claude.com/docs；本区域访问会被重定向。"
+   ]
+  },
+  {
+   "id": "L6",
+   "anchor_en": "interleaved thinking",
+   "anchors_zh": [
+    "交错思考"
+   ],
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking#interleaved-thinking",
+   "site": "docs.anthropic.com",
+   "title_en": "Interleaved thinking",
+   "title_zh": "交错思考：在工具调用之间接着想",
+   "what_zh": "同一篇扩展思考文档里的锚点小节：让 Claude 在工具调用之间继续思考，逐条处理工具返回的结果。",
+   "why_zh": "正文说子智能体拿到工具结果后用 interleaved thinking 评估质量、找缺口、改进下一次查询——这正是它和普通思考的区别。",
+   "tier": "背景",
+   "order": 3,
+   "access": "region_blocked",
+   "access_note_zh": "与 L5 同一篇文档，本区域同样被跳到 claude.com/app-unavailable-in-region；链接本身有效。",
+   "digest_zh": "交错思考让模型在两次工具调用之间继续推理：先想清楚上一次工具结果的含义，再决定下一步做什么、要不要把多个工具调用串起来。它需要把思考块随工具结果一并回传；在 Claude 4 模型上通过 beta 头开启。",
+   "key_points_zh": [
+    "在工具调用之间插入推理：读完结果再决定下一步。",
+    "可把多个工具调用用带推理的步骤串起来。",
+    "需要把思考块传回 API；Claude 4 模型支持。"
+   ]
+  },
+  {
+   "id": "L7",
+   "anchor_en": "open-source prompts in our Cookbook",
+   "anchors_zh": [
+    "Cookbook 里的开源提示词"
+   ],
+   "url": "https://platform.claude.com/cookbook/patterns-agents-basic-workflows",
+   "site": "platform.claude.com",
+   "title_en": "Basic workflows | Claude Cookbook",
+   "title_zh": "Claude Cookbook：基础工作流",
+   "what_zh": "Claude Cookbook 里的《Basic workflows》notebook（Anthropic，2024-12-19）：三种多 LLM 工作流模式的示例代码。",
+   "why_zh": "正文把它当作系统示例提示词的入口。注意：当前打开的是「三种基础工作流」（链式、并行、路由）的 notebook，页面也标了是示例代码、不是生产代码。",
+   "tier": "必读",
+   "order": 1,
+   "access": "ok",
+   "access_note_zh": "直连可达（HTTP 200）；页面标题为 Basic workflows。",
+   "digest_zh": "这个 notebook 演示三种用多个 LLM 换取更好效果的工作流：Prompt-Chaining（把任务拆成先后相接的子任务）、Parallelization（把互相独立的子任务分给多个 LLM 同时做）、Routing（按输入类型动态选专门的入口）。每种都配 Python 示例（链式处理报表、并行分析利益相关方、路由客服工单）。作者提醒这些是示范核心概念的样例实现，不是生产代码。",
+   "key_points_zh": [
+    "三种模式：Prompt-Chaining / Parallelization / Routing。",
+    "每种都有可运行的示例与提示词。",
+    "页面注记：示例实现，不是生产代码；与本文系统的提示词不一定逐字一致。"
+   ]
+  },
+  {
+   "id": "L8",
+   "anchor_en": "rainbow deployments",
+   "anchors_zh": [
+    "彩虹部署"
+   ],
+   "url": "https://brandon.dimcheff.com/2018/02/rainbow-deploys-with-kubernetes/",
+   "site": "brandon.dimcheff.com",
+   "title_en": "Rainbow Deploys with Kubernetes",
+   "title_zh": "用 Kubernetes 做彩虹部署",
+   "what_zh": "Brandon Dimcheff 2018-02-13 的博文：把一个有状态服务的每次部署用 git 提交哈希标记成一个新颜色，新旧并存。",
+   "why_zh": "正文用这个词讲怎么在不打断正在运行的智能体的前提下更新版本：新旧同时跑，流量逐步切换。这篇是词源与机制出处。",
+   "tier": "背景",
+   "order": 5,
+   "access": "ok",
+   "access_note_zh": "直连可达（HTTP 200）。",
+   "digest_zh": "作者在 Olark 遇到的问题：有状态服务（WebSocket/XMPP 长连接）一次滚动发布就会踢掉全部连接；蓝绿部署只有两个颜色，一天只能发一次。彩虹部署改成每次部署用新的 git 哈希当「颜色」：新建 Deployment，就绪后把 Service 切过去，旧连接自然断开后再删旧 Deployment；回滚只需把 Service 切回旧哈希。",
+   "key_points_zh": [
+    "起点：滚动发布会断开有状态服务的长连接。",
+    "每个部署版本一个 git 哈希「颜色」，新旧版本同时在线。",
+    "切 Service 指流量；旧连接耗尽后删除旧 Deployment。"
+   ]
+  },
+  {
+   "id": "L9",
+   "anchor_en": "Clio",
+   "anchors_zh": [
+    "Clio"
+   ],
+   "url": "https://www.anthropic.com/research/clio",
+   "site": "anthropic.com",
+   "title_en": "Clio: Privacy-preserving insights into AI use",
+   "title_zh": "Clio：在保护隐私的前提下理解 AI 的真实用法",
+   "what_zh": "Anthropic 2024-12-12 的 Clio 介绍：把海量对话自动抽取特征、语义聚类、生成描述——图 3 的嵌入点图就出自这套分析。",
+   "why_zh": "正文图 3 的那张嵌入点图就是 Clio 的聚类可视化。了解它的隐私设计（匿名化、聚类、最小人数门槛）才知道这类图是怎么来的。",
+   "tier": "可选",
+   "order": 8,
+   "access": "ok",
+   "access_note_zh": "原图注里的 Clio 链接；页面顶部注明该工具现名为 Anthropic Insights（2026-08-24 更新）。",
+   "digest_zh": "Clio（Claude Insights and Observations）把对话自动转成主题簇：先抽 facets（主题、轮数、语言等），再语义聚类，每个簇生成标题与摘要，最后组织成多层级的交互界面。全程由 Claude 完成，只给人类看聚合后的簇，并设最小用户数门槛与成员检查来保护隐私。文章用它对 100 万条 claude.ai 对话做了分析。",
+   "key_points_zh": [
+    "流程：抽 facets → 语义聚类 → 生成簇描述 → 建层级。",
+    "只给分析师看聚合后的主题簇，并设最小人数门槛。",
+    "2026-08-24 页面注明该工具现名为 Anthropic Insights。"
+   ]
+  }
+ ]
+}

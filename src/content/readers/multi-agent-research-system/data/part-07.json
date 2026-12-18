@@ -1,0 +1,102 @@
+{
+ "id": "appendix",
+ "num": "07",
+ "level": 2,
+ "head_en": "Appendix",
+ "head_zh": "附录",
+ "gist_zh": "附录给了三条零散但实用的建议：对会改动状态的智能体做「最终状态评估」，别强行要求固定轨迹；超长对话要管理上下文——总结已完成的阶段、把关键信息存进外部记忆，必要时用干净的上下文重开子智能体；让子智能体把产物直接写进文件系统，只把轻量的引用交回协调者，减少层层转述造成的损耗。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Below are some additional miscellaneous tips for multi-agent systems.",
+     "下面是一些关于多智能体系统的额外杂项建议。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>End-state evaluation of agents that mutate state over many turns.</b> Evaluating agents that modify persistent state across multi-turn conversations presents unique challenges.",
+     "<b>对会改变状态的智能体做最终状态评估。</b> 评估那些在多轮对话中改动持久状态的智能体，会带来独特的挑战。"
+    ],
+    [
+     "Unlike read-only research tasks, each action can change the environment for subsequent steps, creating dependencies that traditional evaluation methods struggle to handle.",
+     "和只读的研究任务不同，每一步动作都可能改变后续步骤的环境，由此产生的依赖关系是传统评测方法难以应对的。"
+    ],
+    [
+     "We found success focusing on end-state evaluation rather than turn-by-turn analysis.",
+     "我们发现，把重点放在最终状态评估而不是逐轮分析，是行之有效的。"
+    ],
+    [
+     "Instead of judging whether the agent followed a specific process, evaluate whether it achieved the correct final state.",
+     "与其判断智能体有没有走某个特定流程，不如评估它有没有达到正确的最终状态。"
+    ],
+    [
+     "This approach acknowledges that agents may find alternative paths to the same goal while still ensuring they deliver the intended outcome.",
+     "这种做法承认，智能体可能找到通往同一目标的其他路径，同时仍然确保它们交付预期的结果。"
+    ],
+    [
+     "For complex workflows, break evaluation into discrete checkpoints where specific state changes should have occurred, rather than attempting to validate every intermediate step.",
+     "对于复杂的工作流，把评估拆成一个个离散的检查点——在那些点上某些状态变化本应已经发生——而不是试图验证每一个中间步骤。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Long-horizon conversation management.</b> Production agents often engage in conversations spanning hundreds of turns, requiring careful context management strategies.",
+     "<b>长时程的对话管理。</b> 生产环境里的智能体常常参与横跨数百轮的对话，这要求有细致的上下文管理策略。"
+    ],
+    [
+     "As conversations extend, standard context windows become insufficient, necessitating intelligent compression and memory mechanisms.",
+     "随着对话变长，标准的上下文窗口会不够用，这就需要有智能的压缩和记忆机制。"
+    ],
+    [
+     "We implemented patterns where agents summarize completed work phases and store essential information in external memory before proceeding to new tasks.",
+     "我们实现了一些模式：智能体在进入新任务之前，先总结已经完成的工作阶段，并把关键信息存进外部记忆。"
+    ],
+    [
+     "When context limits approach, agents can spawn fresh subagents with clean contexts while maintaining continuity through careful handoffs.",
+     "当上下文快要到上限时，智能体可以派生拥有干净上下文的新子智能体，并通过细致的交接来保持连续性。"
+    ],
+    [
+     "Further, they can retrieve stored context like the research plan from their memory rather than losing previous work when reaching the context limit.",
+     "此外，它们可以从记忆里取回已存的上下文（比如研究计划），而不是在碰到上下文上限时丢掉先前的工作。"
+    ],
+    [
+     "This distributed approach prevents context overflow while preserving conversation coherence across extended interactions.",
+     "这种分布式做法能防止上下文溢出，同时在长时间的交互中保持对话的连贯。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Subagent output to a filesystem to minimize the ‘game of telephone.’</b> Direct subagent outputs can bypass the main coordinator for certain types of results, improving both fidelity and performance.",
+     "<b>让子智能体把输出写到文件系统，尽量减少「传话游戏」。</b> 对某些类型的结果，子智能体的输出可以直接绕开主协调者，既提高保真度，也提升性能。"
+    ],
+    [
+     "Rather than requiring subagents to communicate everything through the lead agent, implement artifact systems where specialized agents can create outputs that persist independently.",
+     "与其要求子智能体把所有事情都通过主导智能体来传话，不如实现一套产物系统：专门的智能体可以创建独立持久保存的输出。"
+    ],
+    [
+     "Subagents call tools to store their work in external systems, then pass lightweight references back to the coordinator.",
+     "子智能体调用工具把工作存进外部系统，然后只把轻量的引用传回协调者。"
+    ],
+    [
+     "This prevents information loss during multi-stage processing and reduces token overhead from copying large outputs through conversation history.",
+     "这能避免多阶段处理过程中的信息损失，也减少把大段输出在对话历史里拷来拷去带来的 token 开销。"
+    ],
+    [
+     "The pattern works particularly well for structured outputs like code, reports, or data visualizations where the subagent's specialized prompt produces better results than filtering through a general coordinator.",
+     "这种模式对结构化输出尤其有效，比如代码、报告或数据可视化——在这些地方，子智能体的专门提示词比经由一个通用协调者转手过滤效果更好。"
+    ]
+   ]
+  }
+ ]
+}

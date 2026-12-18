@@ -1,0 +1,95 @@
+{
+  "id": "compound",
+  "num": "03",
+  "level": 2,
+  "head_en": "Make every correction compound",
+  "head_zh": "让每次纠正都复利",
+  "gist_zh": "同一件事纠正两次，就该从「口头纠正」升级成「写下来的规则」：CLAUDE.md 或一个共享技能。这一节还列了适合写进去的四类内容。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Best practice:</b> When you correct the same thing more than once, document it in the team's <a data-link='L4'>CLAUDE.md</a> or turn it into a shared skill.",
+          "<b>最佳实践：</b>同一件事你纠正了不止一次，就把它写进团队的 <a data-link='L4'>CLAUDE.md</a>，或者做成一个共享技能。"
+        ],
+        [
+          "Over time, check if newer models reduce the need for these corrections.",
+          "过一段时间回来看看：新模型是不是让这些纠正变少了。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Anti-pattern:</b> Manually correcting the same thing every session or relying on tacit knowledge that only exists on your own machine.",
+          "<b>反模式：</b>每次会话都手工纠正同一件事，或者依赖只存在于你本机上的隐性知识。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Teams that maximize the value of CLAUDE.md update it <span class='typo' data-typo='0'>semi often</span> and write down lessons learned from mistakes worth preventing.",
+          "把 CLAUDE.md 用出价值的团队，会隔一阵子就更新它，把「值得防住的错误」里学到的教训写下来。"
+        ],
+        [
+          "Some teams even mention @claude in code reviews, turning feedback into a permanent policy.",
+          "有些团队甚至会在代码审查里 @claude，把一次反馈变成长期策略。"
+        ],
+        [
+          "Keep CLAUDE.md concise.",
+          "CLAUDE.md 要保持简短。"
+        ],
+        [
+          "Here are the types of things that belong in it:",
+          "适合写进去的东西有这么几类："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "How to verify something (exact commands)",
+            "怎么验证某个东西（具体命令）"
+          ]
+        ],
+        [
+          [
+            "Misleading areas of the code",
+            "代码里容易误导人的地方"
+          ]
+        ],
+        [
+          [
+            "Decisions that don't exist in the repo",
+            "不写在仓库里的那些决定"
+          ]
+        ],
+        [
+          [
+            "Anything you've corrected twice",
+            "任何你纠正过两次的事"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "These are all examples of the compounding nature of written information.",
+          "这些都是「写下来的信息会复利」的例子。"
+        ],
+        [
+          "It outlasts people changing teams and models getting replaced.",
+          "它的寿命比人员换团队、比模型被替换都长。"
+        ]
+      ]
+    }
+  ]
+}

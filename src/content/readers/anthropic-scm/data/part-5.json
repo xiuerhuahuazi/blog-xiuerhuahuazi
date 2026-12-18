@@ -1,0 +1,112 @@
+{
+  "id": "lessons",
+  "num": "04",
+  "level": 2,
+  "head_en": "What we learned building Scion",
+  "head_zh": "建 Scion 学到的几件事",
+  "gist_zh": "本节要点（译者所加）：六条讲的是「写代码变便宜之后，团队会怎么变」——人更少、系统被测得更狠、工程师的工作从写代码变成判断和说「不」、运维开始交给智能体盯着。",
+  "blocks": [
+    { "t": "p", "s": [
+      ["We started building Scion around the same time as <a data-link='L3'>Claude Mythos Preview</a> and <a data-link='L4'>Claude Tag</a> became available internally.",
+       "我们开始构建 Scion 的时间，和 <a data-link='L3'>Claude Mythos Preview</a> 与 <a data-link='L4'>Claude Tag</a> 在内部开放的时间差不多。"],
+      ["Both of these releases simultaneously amplified the need for Scion and meaningfully accelerated how quickly we could build it.",
+       "这两个版本同时放大了对 Scion 的需求，也实实在在地加快了我们把它做出来的速度。"]
+    ]},
+    { "t": "p", "s": [
+      ["Here’s a particularly striking example.",
+       "这里有一个特别扎眼的例子。"],
+      ["Earlier in the year, we had largely handwritten the first version of the git-to-Scion ingestion pipeline as a prototype.",
+       "今年早些时候，我们基本是手写了 git 到 Scion 的摄入流水线（ingestion pipeline）的第一版，作为原型。"],
+      ["We thought it was good—until we got our hands on an early internal snapshot of Claude Mythos Preview.",
+       "我们本以为它已经不错了——直到拿到 Claude Mythos Preview 的一个早期内部版本。"],
+      ["We asked it to rewrite the whole thing, and with no further instructions, it produced a version that consumed 20x less memory and was 4x faster, while preserving all of the implicit invariants around ingestion ordering and data structures.",
+       "我们让它把整条流水线重写一遍，没有给更多说明，它交出的版本内存占用降到二十分之一、速度快到原来的四倍，同时保住了摄入顺序和数据结构上所有隐式的不变量。"]
+    ]},
+    { "t": "fig", "fig": "fig5" },
+    { "t": "p", "s": [
+      ["What we learned building and operating Scion offers some interesting lessons for what building agent-scale software could look like.",
+       "在构建和运维 Scion 的过程中学到的东西，对「智能体规模的软件工程会是什么样」给出了一些有意思的参考。"]
+    ]},
+    { "t": "principle", "label_zh": "经验教训 1", "label_en": "Lesson 1", "s": [
+      ["<b>Rapid development with a small team will become more common.</b>", "<b>小团队快速开发会变得更常见。</b>"],
+      ["A team of seven people built both Scion <i>and</i> Antique (our code review tool, which we could easily write a whole other blog post about), not to mention half a dozen related systems, and fully migrated to them in five months.",
+       "一支七个人的团队同时建起了 Scion <i>和</i> Antique（我们的代码评审工具，它本身足够再写一篇博客），还做了另外半打相关系统，并在五个月里完成了完整迁移。"],
+      ["We did all this while the volume of code merged per day increased by 10x.",
+       "而这期间，每天合并的代码量变成了原来的 10 倍。"],
+      ["In the past, developing and deploying a source control system like this would have taken a company years of iterative migration, with many more engineers.",
+       "放在过去，开发并部署这样一套版本控制系统，需要一家公司投入几年时间反复迭代迁移，还要多得多的工程师。"],
+      ["We think this sort of fast, nimble migration will become more common in the future.",
+       "我们认为，这种快速、轻巧的迁移，未来会越来越常见。"]
+    ]},
+    { "t": "principle", "label_zh": "经验教训 2", "label_en": "Lesson 2", "s": [
+      ["<b>Engineers are no less valuable, but their work is changing.</b>", "<b>工程师的价值没有下降，但他们的工作在变。</b>"],
+      ["All of the engineers who worked on this system would now rate Claude as better at <i>writing</i> code than them.",
+       "参与这套系统的所有工程师，现在都会认为 Claude 在<i>写代码</i>上比自己更强。"],
+      ["But our engineers still supplied the invaluable understanding of the high-level inter-system components and the design-level tradeoffs, making informed choices around the problems we wanted to solve and the scale we knew we needed to achieve.",
+       "但我们的工程师仍然提供了不可替代的判断：他们清楚各子系统之间怎么衔接、设计上的取舍要付什么代价，并据此为我们想解决的问题和必须达到的规模做出有依据的选择。"],
+      ["Very often, we found that the role of the engineers was to tell Claude “no.”",
+       "我们经常发现，工程师的角色是向 Claude 说「不行」。"],
+      ["Agents will sometimes violate core system constraints to satisfy a pattern that should never have been allowed in the first place.",
+       "智能体有时为了满足某个本来就不该被允许的模式，会违背系统的核心约束。"],
+      ["This was particularly common in our migration.",
+       "这在我们迁移过程中尤其常见。"],
+      ["For example, there were multiple systems that tried to brute force looking up when a change merged to main by linearly reading the commit log instead of asking our code review tool.",
+       "举个例子：有好几个系统试图用「线性读提交日志」这种蛮力方式，去查一个改动是什么时候合入主干的，而不是去问我们的代码评审工具。"],
+      ["Anthropic also makes extensive use of adversarial review, and, while this is incredibly effective in many ways, it can also be myopic, so skilled engineers needed to steer Claude away from over-engineering parts of the system in response to hypothetical concerns.",
+       "Anthropic 还大量使用对抗式评审；这种方式在很多方面极其有效，但也可能变得短视，所以有经验的工程师需要把 Claude 从「为假设中的担忧过度设计系统某些部分」拉回来。"],
+      ["For example, one such review was overly defensive about trusting another internal service, which resulted in Claude adding excessive validation and complexity.",
+       "比如，有一次这样的评审对「信任另一个内部服务」过度防御，结果 Claude 加了一堆多余的校验和复杂度。"],
+      ["Our team members still review every change request for the system, but they now examine the <i>intent</i> of the change as opposed to reading every line of code.",
+       "我们的团队成员仍然评审这个系统的每一个变更请求，但他们现在看的是改动的<i>意图</i>，而不是逐行读代码。"]
+    ]},
+    { "t": "principle", "label_zh": "经验教训 3", "label_en": "Lesson 3", "s": [
+      ["<b>We were able to substantially improve optimization and quality.</b>", "<b>我们得以大幅提升优化与质量。</b>"],
+      ["By virtue of Claude’s ability to write immense amounts of code much faster than we could ourselves, Scion is among the most well-tested and well-defended codebases we have ever worked on.",
+       "借助 Claude 以远超我们的速度写出海量代码的能力，Scion 成了我们做过的最经得起测试、防御最完备的代码库之一。"],
+      ["Even on our tight timeline, we were able to build hermetic simulations of every non-trivial infrastructure and source control interaction we’ve ever encountered, as well as fuzzing and sophisticated rate limiting.",
+       "即便时间很紧，我们仍然为遇到过的每一种非平凡的基础设施与版本控制交互都建了封闭式仿真（hermetic simulation），还做了模糊测试（fuzzing）和精细的限流。"],
+      ["Claude also casually found significant optimizations—for example, an algorithmic optimization to ancestry queries that missed one of our indexes—that would have taken an expert days or weeks of analysis and tuning… and then did it all again the next day.",
+       "Claude 还顺手找到了一些重要优化——比如针对祖先查询的一处算法优化，它原本漏掉了我们的一个索引——这些如果交给专家，要花几天到几周的分析和调优……而它第二天又照样来了一遍。"]
+    ]},
+    { "t": "fig", "fig": "fig6" },
+    { "t": "principle", "label_zh": "经验教训 4", "label_en": "Lesson 4", "s": [
+      ["<b>We laid the groundwork for new forms of monorepo security.</b>", "<b>我们为单体仓库的安全打下了新基础。</b>"],
+      ["Managing safety, security, and compliance in a massive monorepo is as important as managing the size and scale.",
+       "在一个巨型单体仓库里管理安全、信息安全与合规，和管理它的体量与规模同样重要。"],
+      ["We built Scion with these in mind from the start.",
+       "我们从一开始就是带着这些考虑来建 Scion 的。"],
+      ["It supports rich access control on repositories, as well as the ability to apply permissions to individual directories in order to protect the most sensitive code without losing the benefits of a monorepo.",
+       "它支持丰富的仓库访问控制，也能把权限设到单个目录上，从而在不放弃单体仓库好处的前提下保护最敏感的代码。"],
+      ["Furthermore, the code review tooling we built can express complex semantic constraints on approvals, which lets us differentiate simple things like comment-only changes from sensitive logical changes, so that human reviewers can focus on the most consequential changes.",
+       "此外，我们做的代码评审工具可以表达复杂的审批语义约束，从而把「只改了注释」这类简单改动和敏感的逻辑改动区分开，让人工评审把精力集中在影响最大的改动上。"]
+    ]},
+    { "t": "principle", "label_zh": "经验教训 5", "label_en": "Lesson 5", "s": [
+      ["<b>A new level of operational excellence is possible.</b>", "<b>运维水平可以再上一个台阶。</b>"],
+      ["Our team uses Claude Tag heavily, which has helped us monitor each component of the system.",
+       "我们团队大量使用 Claude Tag，它帮我们监控系统的每个组件。"],
+      ["For example, we created Slack channels where we tasked Claude with being obsessively focused on the health of a single component.",
+       "比如，我们建了一些 Slack 频道，让 Claude 只痴迷于某一个组件的健康状况。"],
+      ["We call these Claudes “superfans.”<sup class='tn' data-note='N7'>7</sup>",
+       "我们把这些 Claude 叫做「superfans」（超级粉丝）。<sup class='tn' data-note='N7'>7</sup>"],
+      ["We have a scion-daemon superfan, a scion-cache superfan, an Antique merge queue superfan, and so on.",
+       "我们有 scion-daemon 的 superfan、scion-cache 的 superfan、Antique 合并队列的 superfan，等等。"],
+      ["They have access to our telemetry and logs, and act like an experienced engineer who has nothing better to do than to refresh charts and look for anything strange.",
+       "它们能访问我们的遥测和日志，表现得像一个经验丰富的工程师，除了刷图表、找异常之外没别的事可做。"],
+      ["We also have traditional alerts for all of our systems, but our superfans can detect subtle and novel issues that make these alerts seem one-dimensional by comparison.",
+       "我们所有系统也都有传统告警，但 superfans 能发现一些细微而新颖的问题，相比之下那些告警显得太单薄了。"]
+    ]},
+    { "t": "principle", "label_zh": "经验教训 6", "label_en": "Lesson 6", "s": [
+      ["<b>We’re completely rethinking our priors.</b>", "<b>我们在彻底重想过去的默认做法。</b>"],
+      ["This project prompted us to take a very hard look at other workflows designed for human scale.",
+       "这个项目促使我们认真重新审视其他为人类规模设计的工作流程。"],
+      ["A proper merge queue, for example, doesn’t make much sense at agent scale.",
+       "比如，一个正规的合并队列（merge queue）在智能体规模下就不太说得通。"],
+      ["What does CI even mean when hundreds or even thousands of changes can merge while tests are running?",
+       "当成百上千个改动可以在测试还在跑的时候合入，持续集成到底还意味着什么？"],
+      ["We haven’t been able to effectively replicate the industry standard of a global repository lock on the merge queue, so instead, we’ve invested in post-merge and pre-deploy automated testing.<sup class='tn' data-note='N8'>8</sup>",
+       "业界标准做法是在合并队列上给整个仓库加锁，我们没能有效地复刻它，于是转而投入「合并后、部署前」的自动化测试。<sup class='tn' data-note='N8'>8</sup>"],
+      ["This does mean that concurrent changes can conflict, but Claude can typically fix these conflicts faster than humans can even identify them.",
+       "这确实意味着并发改动可能冲突，但 Claude 修这些冲突的速度，通常比人发现冲突还快。"]
+    ]}
+  ]
+}

@@ -1,0 +1,74 @@
+{
+ "figures": [
+  {
+   "id": "fig1",
+   "alt_en": "When bounds can be placed on the relative damage of an autonomous agent—such as through control over its environment—high-utility capabilities can motivate deployment. Claude Mythos Preview is an example of a model whose blast radius was deemed too high to ship in April 2026. However, we expect broader release of models with similar levels of capability to become appropriate as defenders harden critical systems and safeguards mature—even though some risk will always remain. Model capability is an important factor in the total risk of an agent’s deployment.",
+   "title_zh": "风险与收益的天平：什么时候该发布？",
+   "caption_zh": "三架天平：『Contained risk』下 P(harm) 与 blast radius 被压住，可选 Ship；中间 blast radius 太重，只能 Reject；『High utility』的 reward 最大，也选 Ship。影响范围可控才谈收益。",
+   "how_to_read": [
+    "先看三栏结论：左『Contained risk』配『Ship →』，中是『Reject ✕』，右『High utility』配『Ship →』。",
+    "每架天平左边是 P(harm) 与 blast radius，右边是 reward；方块越大，权重越大。",
+    "中间 blast radius 最大，把天平压到 Reject：影响范围不可接受时就判 Reject。",
+    "右栏 reward 最大、仍 Ship：正文说能力收益足够高、又能控住风险时，天平会倒向采用。"
+   ],
+   "takeaway_zh": "发布与否不只看出错概率，而是概率、影响范围与收益三者的平衡。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig2",
+   "alt_en": "Three components to defend: the model, the environment in which it runs, and the external content the agent can reach.",
+   "title_zh": "防御智能体的三个部件",
+   "caption_zh": "外部的『Inputs in』与『Actions out』两头都标着 audit, scan；中间的 Environment 标着 hard ceiling，里面虚线框的 Model 标着 probabilistic。三层防御一眼对齐。",
+   "how_to_read": [
+    "最外层大框是 Environment，副标题 hard ceiling：这是给出确定性硬边界的一层。",
+    "框内虚线框是 Model，副标题 probabilistic：模型层只能影响倾向，不能保证不越界。",
+    "两侧红框都叫 External，副标题 audit, scan；上方标着 Inputs in 与 Actions out。",
+    "两个 External 框都在 Environment 之外：外部内容要靠限制工具权限与实时检查来兜。"
+   ],
+   "takeaway_zh": "环境设硬上限、模型是概率性的、外部输入输出都要审计。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig3",
+   "alt_en": "The six main isolation mechanisms of Claude Cowork’s VM. Two are enforced outside the guest kernel and would thus survive the agent achieving root-level access within the VM. The other four are guest-enforced and kept deliberately minimal because the outer layers carry the rest.",
+   "title_zh": "Claude Cowork 虚拟机里的六道隔离",
+   "caption_zh": "左栏 Hypervisor-enforced 两道（Hypervisor boundary、vsock）在来宾机 root 之下仍守得住；右栏 Guest-enforced 四道：seccomp、Mount namespaces、Egress proxy、Per-session user。",
+   "how_to_read": [
+    "左栏 Hypervisor-enforced：Hypervisor boundary 与 vsock，副标题 Survives root-in-guest。",
+    "右栏 Guest-enforced：seccomp、Mount namespaces、Egress proxy、Per-session user 四格。",
+    "中间虚线是 Guest kernel boundary：左在边界外强制，右在边界内强制，所以右边只留薄薄四道。",
+    "小字是职责：Mount namespaces 只让工作区可见；Egress proxy 是 Domain allowist（图上拼写如此）。"
+   ],
+   "takeaway_zh": "隔离分两层：宿主强制的两道越不过，来宾机里的四道刻意做薄。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig4",
+   "alt_en": "Having the agent loop inside the VM meant that any failure in the VM caused Cowork to become unusable. Host-mode is more reliable because the agent can still respond if the VM crashes, and it still provides important security guarantees by isolating code execution.",
+   "title_zh": "全 VM 模式 vs. 宿主机循环（已上线）",
+   "caption_zh": "A『Full-VM mode』把 Agent loop 与 Code execution 都关在 VM sandbox 里；B『Host-loop mode (shipped)』只留 Code execution 在 VM，Agent loop 与 Local MCPs 都回到宿主机。",
+   "how_to_read": [
+    "先看两个标题：左『A – Full-VM mode』，右『B – Host-loop mode (shipped)』——B 才实际交付。",
+    "A 里 Agent loop 被关在 VM sandbox：VM 启动一旦失败，Cowork 整个不可用。",
+    "B 把 Agent loop 放到宿主机，经 vsock 调 VM 里的 Code execution；另一箭头直连 Local MCPs。",
+    "A 的两个 Local MCPs 方框：一个标 (vm) 一个标 (host)，旧方案还得为 MCP 绕 vsock。"
+   ],
+   "takeaway_zh": "循环搬到宿主机更稳，代码执行留在 VM 里仍然守得住安全边界。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig5",
+   "alt_en": "Top: traffic to api.anthropic.com is let through, resulting in egress. Bottom: fix with a man-in-the-middle proxy intercepting traffic to our API.",
+   "title_zh": "经由已批准域名外泄：攻击与修复",
+   "caption_zh": "上图：恶意文件带攻击者密钥，经 Claude injection 与 Egress proxy 抵达攻击者账户。下图：MTM proxy 核验 checks token、拒掉 attacker key，目的地 never reached。",
+   "how_to_read": [
+    "上图 The attack：Malicious file → Claude injection → Egress proxy（domain ✓）→ attacker's account。",
+    "下图 The fix：MTM proxy（checks token，图上拼写）把 attacker key 打叉；api.anthropic.com never reached。",
+    "关键差别在虚线框 Cowork VM 之内：代理有没有核验请求是否带本 VM 的令牌。",
+    "原文结论：沙箱没坏，数据还是走出去了——允许域名，等于允许它背后的全部功能。"
+   ],
+   "takeaway_zh": "只按域名放行不够；关键要在 VM 内核验请求令牌与来源。",
+   "frame_note_zh": ""
+  }
+ ]
+}

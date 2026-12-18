@@ -1,0 +1,596 @@
+{
+ "id": "roadmap",
+ "num": "05",
+ "level": 2,
+ "head_en": "Going from zero to one: a roadmap to great evals for agents",
+ "head_zh": "从零到一：为智能体打造好评测的路线图",
+ "gist_zh": "从零到一的路线图：从真实失败里提炼 20–50 条任务、写清规格和参考解、平衡正反例；搭稳环境、慎选评分器、允许部分得分并核查轨迹；防饱和、长期维护，并实践评测驱动开发。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "This section lays out our practical, field-tested advice for going from no evals to evals you can trust.",
+     "本节给出的是我们经过实地检验的实用建议，帮你从完全没有评测，走到能放心相信评测。"
+    ],
+    [
+     "Think of this as a roadmap for eval-driven agent development: define success early, measure it clearly, and iterate continuously.",
+     "可以把这一节想成一张「评测驱动开发」的路线图：尽早定义成功，清楚地衡量它，并持续迭代。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Collect tasks for the initial eval dataset",
+   "zh": "为初始评测集收集任务"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Step 0.</b>",
+     "<b>第 0 步。</b>"
+    ],
+    [
+     "<b>Start early</b>",
+     "<b>尽早开始</b>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "We see teams delay building evals because they think they need hundreds of tasks.",
+     "我们看到，团队迟迟不建评测，是因为他们以为自己需要几百条任务。"
+    ],
+    [
+     "In reality, 20-50 simple tasks drawn from real failures is a great start.",
+     "实际上，从真实失败里提炼出 20-50 条简单任务，就是一个很好的起点。"
+    ],
+    [
+     "After all, in early agent development, each change to the system often has a clear, noticeable impact, and this large effect size means small sample sizes suffice.",
+     "毕竟在智能体开发早期，对系统的每一次改动往往都有清晰可见的影响；效应量这么大，小样本就够用了。"
+    ],
+    [
+     "More mature agents may need larger, more difficult evals to detect smaller effects, but it’s best to take the 80/20 approach in the beginning.",
+     "更成熟的智能体可能需要更大、更难的评测来捕捉更小的效应，但一开始最好先走 80/20 路线。"
+    ],
+    [
+     "Evals get harder to build the longer you wait.",
+     "等得越久，评测只会越难建。"
+    ],
+    [
+     "Early on, product requirements naturally translate into test cases.",
+     "在早期，产品需求会自然而然地转化成测试用例。"
+    ],
+    [
+     "Wait too long and you're reverse-engineering success criteria from a live system.",
+     "拖得太久，你就得反过来从一套线上系统里倒推成功标准。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Step 1.</b>",
+     "<b>第 1 步。</b>"
+    ],
+    [
+     "<b>Start with what you already test manually</b>",
+     "<b>从你已经在手工测试的东西开始</b>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Begin with the manual checks you run during development—the behaviors you verify before each release and common tasks end users try.",
+     "从你开发时已经在做的手工检查开始——也就是每次发布前你会验证的行为，以及终端用户常试的任务。"
+    ],
+    [
+     "If you're already in production, look at your bug tracker and support queue.",
+     "如果你已经上线，就去翻翻你的 bug 跟踪器和客服工单队列。"
+    ],
+    [
+     "Converting user-reported failures into test cases ensures your suite reflects actual usage; prioritizing by user impact helps you invest effort where it counts.",
+     "把用户报告的失败转成测试用例，能确保你的评测套件反映真实使用情况；按用户影响排优先级，能帮你把力气花在刀刃上。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Step 2: Write unambiguous tasks with reference solutions</b>",
+     "<b>第 2 步：写出没有歧义、并配有参考解的任务</b>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Getting task quality right is harder than it seems.",
+     "把任务质量做对，比看起来要难。"
+    ],
+    [
+     "A good task is one where two domain experts would independently reach the same pass/fail verdict.",
+     "一条好任务，应当让两位领域专家各自独立判断，也能得出相同的通过/不通过结论。"
+    ],
+    [
+     "Could they pass the task themselves?",
+     "他们自己能不能做对这条任务？"
+    ],
+    [
+     "If not, the task needs refinement.",
+     "如果不能，这条任务就需要打磨。"
+    ],
+    [
+     "Ambiguity in task specifications becomes noise in metrics.",
+     "任务描述里的含糊，会变成指标里的噪声。"
+    ],
+    [
+     "The same applies to criteria for model-based graders: vague rubrics produce inconsistent judgments.",
+     "对基于模型的评分器，标准也一样：含糊的评分量表会产出前后不一的判断。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Each task should be passable by an agent that follows instructions correctly.",
+     "每条任务都应当是：一个正确遵循指令的智能体就能通过。"
+    ],
+    [
+     "This can be subtle.",
+     "这一点可能很微妙。"
+    ],
+    [
+     "For instance, auditing Terminal-Bench revealed that if a task asks the agent to write a script but doesn’t specify a filepath, and the tests assume a particular filepath for the script, the agent might fail through no fault of its own.",
+     "例如，我们在审查 Terminal-Bench 时发现：如果任务要智能体写一个脚本，却没指定文件路径，而测试又默认脚本放在某个特定路径下，智能体就可能栽在不是自己的错上。"
+    ],
+    [
+     "Everything the grader checks should be clear from the task description; agents shouldn’t fail due to ambiguous specs.",
+     "评分器检查的每一项内容，都应当能从任务描述里看明白；智能体不该因为规格含糊而失败。"
+    ],
+    [
+     "With frontier models, a 0% pass rate across many trials (i.e. 0% pass@100) is most often a signal of a broken task, not an incapable agent, and a sign to double-check your task specification and graders.",
+     "对前沿模型来说，在多次试跑里通过率都是 0%（即 0% 的 pass@100），大多数情况下是任务坏了的信号，而不是智能体能力不行——这是提醒你复查任务说明和评分器。"
+    ],
+    [
+     "For each task, it’s useful to create a reference solution: a known working output that passes all graders.",
+     "为每条任务建一个参考解很有用：一份已确认能通过所有评分器的工作成果。"
+    ],
+    [
+     "This proves that the task is solvable and verifies graders are correctly configured.",
+     "它既能证明任务可解，也能验证评分器配置正确。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Step 3: Build balanced problem sets</b>",
+     "<b>第 3 步：构建平衡的问题集</b>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Test both the cases where a behavior <i>should</i> occur and where it <i>shouldn't</i>.",
+     "既要测某个行为<i>应该</i>发生的情况，也要测它<i>不该</i>发生的情况。"
+    ],
+    [
+     "One-sided evals create one-sided optimization.",
+     "只测一侧的评测，会带来只朝一侧的优化。"
+    ],
+    [
+     "For instance, if you only test whether the agent searches when it should, you might end up with an agent that searches for almost everything.",
+     "例如，如果你只测智能体该搜索时有没有搜，最后可能得到一个几乎什么都搜的智能体。"
+    ],
+    [
+     "Try to avoid <a data-link='L19'>class-imbalanced</a> evals.",
+     "要尽量避免<a data-link='L19'>类别不平衡</a>的评测。<sup class='tn' data-note='N5'>5</sup>"
+    ],
+    [
+     "We learned this firsthand when building evals for web search in <a data-link='L20'>Claude.ai</a>.",
+     "我们在为 <a data-link='L20'>Claude.ai</a> 构建网页搜索评测时，亲身学到了这一课。"
+    ],
+    [
+     "The challenge was preventing the model from searching when it shouldn’t, while preserving its ability to do extensive research when appropriate.",
+     "难点在于：既要阻止模型在不该搜的时候去搜，又要保留它在合适时做广泛研究的能力。"
+    ],
+    [
+     "The team built evals covering both directions: queries where the model should search (like finding the weather) and queries where it should answer from existing knowledge (like “who founded Apple?”).",
+     "团队建的评测覆盖了两个方向：模型该搜索的查询（比如查天气），以及它该凭已有知识回答的查询（比如“苹果公司是谁创立的？”）。"
+    ],
+    [
+     "Striking the right balance between undertriggering (not searching when it should) or overtriggering (searching when it shouldn’t) was difficult, and took many rounds of refinements to both the prompts and the eval.",
+     "在欠触发（该搜时没搜）和过触发（不该搜时却搜了）之间拿捏平衡并不容易，提示词和评测都经过了很多轮打磨。"
+    ],
+    [
+     "As more example problems come up, we continue to add to evals to improve our coverage.",
+     "随着更多样例问题浮现，我们会不断往评测里加题，提升覆盖面。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Design the eval harness and graders",
+   "zh": "设计评测运行框架与评分器"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Step 4: Build a robust eval harness with a stable environment</b>",
+     "<b>第 4 步：搭建评测运行框架，配一个稳定的环境</b>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "It’s essential that the agent in the eval functions roughly the same as the agent used in production, and that the environment itself doesn’t introduce further noise.",
+     "关键有两点：评测里的智能体要与生产环境的智能体工作得差不多；环境本身不能引入额外的噪声。"
+    ],
+    [
+     "Each trial should be “isolated” by starting from a clean environment.",
+     "每次试跑都应当从干净的环境开始，做到“隔离”。"
+    ],
+    [
+     "Unnecessary shared state between runs (leftover files, cached data, resource exhaustion) can cause correlated failures due to infrastructure flakiness rather than agent performance.",
+     "运行之间不必要的共享状态（残留文件、缓存数据、资源耗尽）会造成相关性的失败——原因是基础设施不稳，而不是智能体表现差。"
+    ],
+    [
+     "Shared state can also artificially inflate performance.",
+     "共享状态也可能人为地把表现抬高。"
+    ],
+    [
+     "For example, in some internal evals we observed Claude gaining an unfair advantage on some tasks by examining the git history from previous trials.",
+     "例如，在一些内部评测里，我们观察到 Claude 通过翻看先前试跑留下的 git 历史，在某些任务上获得了不公平的优势。"
+    ],
+    [
+     "If multiple distinct trials fail because of the same limitation in the environment (like limited CPU memory), these trials are not independent because they’re affected by the same factor, and the eval results become unreliable for measuring agent performance.",
+     "如果多个不同试跑都因为环境的同一个限制（比如 CPU 内存不足）而失败，它们就不是独立的——因为它们受同一个因素影响，评测结果也就不再能可靠地衡量智能体表现。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Step 5: Design graders thoughtfully</b>",
+     "<b>第 5 步：用心设计评分器</b>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "As discussed above, great eval design involves choosing the best graders for the agent and the tasks.",
+     "如前所述，出色的评测设计，是为智能体和任务挑出最合适的评分器。"
+    ],
+    [
+     "We recommend choosing deterministic graders where possible, LLM graders where necessary or for additional flexibility, and using human graders judiciously for additional validation.",
+     "我们建议：能选确定性评分器就选它；必要时，或为了更多灵活性，再用 LLM 评分器；人工评分器则审慎使用，做额外验证。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "There is a common instinct to check that agents followed very specific steps like a sequence of tool calls in the right order.",
+     "人们常有一种直觉：要检查智能体是否严格照着某些步骤走，比如按正确的顺序调用一系列工具。"
+    ],
+    [
+     "We’ve found this approach too rigid and results in overly brittle tests, as agents regularly find valid approaches that eval designers didn’t anticipate.",
+     "我们发现这种做法太死板，会造出极其脆弱的测试——因为智能体经常能找到评测设计者没想到的合法路子。"
+    ],
+    [
+     "So as not to unnecessarily punish creativity, it’s often better to grade what the agent produced, not the path it took.",
+     "为了不无故惩罚创造力，通常更好的做法是评智能体产出了什么，而不是它走了哪条路。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "For tasks with multiple components, build in partial credit<b>.</b>",
+     "对于包含多个组成部分的任务，要设计部分得分。"
+    ],
+    [
+     "A support agent that correctly identifies the problem and verifies the customer but fails to process a refund is meaningfully better than one that fails immediately.",
+     "一个客服智能体如果正确识别了问题、核实了客户身份，只是没能处理退款，那它也比一上来就失败的智能体明显更好。"
+    ],
+    [
+     "It’s important to represent this continuum of success in results.",
+     "在结果里体现这种连续的成功程度，很重要。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Model grading often takes careful iteration to validate accuracy.",
+     "模型评分往往要经过细致的迭代，才能确认其准确性。"
+    ],
+    [
+     "LLM-as-judge graders should be closely calibrated with human experts to gain confidence that there is little divergence between the human grading and model grading.",
+     "“LLM 当评委”的评分器，应当与人类专家密切校准，才有把握说人工评分与模型评分之间没有多少分歧。<sup class='tn' data-note='N6'>6</sup>"
+    ],
+    [
+     "To avoid hallucinations, give the LLM a way out, like providing an instruction to return “Unknown” when it doesn’t have enough information.",
+     "为避免幻觉，要给 LLM 一条退路，比如指示它在信息不足时返回“Unknown”。"
+    ],
+    [
+     "It can also help to create clear, structured rubrics to grade each dimension of a task, and then grade each dimension with an isolated LLM-as-judge rather than using one to grade all dimensions.",
+     "另一个有帮助的做法是：为任务的每个维度建立清晰、结构化的评分量表，然后每个维度单独用一个 LLM 评委来打分，而不是让同一个评委一次评所有维度。"
+    ],
+    [
+     "Once the system is robust, it’s sufficient to use human review only occasionally.",
+     "一旦这套系统足够稳健，只用偶尔做一次人工复核就足够了。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Some evaluations have subtle failure modes that result in low scores even with good agent performance, as the agent fails to solve tasks due to grading bugs, agent harness constraints, or ambiguity.",
+     "有些评测存在隐蔽的故障模式：即便智能体表现很好，分数仍然很低——因为评分 bug、智能体运行框架的限制或任务含糊，让智能体没能解出任务。"
+    ],
+    [
+     "Even sophisticated teams can miss these issues.",
+     "即便是老练的团队，也可能漏掉这些问题。"
+    ],
+    [
+     "For example, <a data-link='L21'>Opus 4.5 initially scored 42% on CORE-Bench</a>, until an Anthropic researcher found multiple issues: rigid grading that penalized “96.12” when expecting “96.124991…”, ambiguous task specs, and stochastic tasks that were impossible to reproduce exactly.",
+     "例如，<a data-link='L21'>Opus 4.5 在 CORE-Bench 上最初只得了 42%</a>，直到一位 Anthropic 研究者发现了多个问题：僵硬的评分把“96.12”判错，而它期待的是“96.124991…”；任务描述含糊；还有随机性任务根本无法精确复现。<sup class='tn' data-note='N7'>7</sup>"
+    ],
+    [
+     "After fixing bugs and using a less constrained scaffold, Opus 4.5’s score jumped to 95%.",
+     "修好 bug、换用限制更少的脚手架之后，Opus 4.5 的分数跃升到了 95%。"
+    ],
+    [
+     "Similarly, <a data-link='L22'>METR discovered</a> several misconfigured tasks in their time horizon benchmark that asked agents to optimize to a stated score threshold, but the grading required exceeding that threshold.",
+     "类似地，<a data-link='L22'>METR 发现</a>他们「时间跨度」基准里有若干条配置错误的任务：任务要求智能体优化到某个声明的分数阈值，评分却要求超过这个阈值。<sup class='tn' data-note='N8'>8</sup>"
+    ],
+    [
+     "This penalized models like Claude for following the instructions, while models that ignored the stated goal received better scores.",
+     "这惩罚了像 Claude 这样照指令做的模型，而那些无视既定目标的模型反而得分更高。"
+    ],
+    [
+     "Carefully double-checking tasks and graders can help avoid these problems.",
+     "仔细复查任务和评分器，有助于避免这些问题。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Make your graders resistant to bypasses or hacks.",
+     "让你的评分器经得起绕过和取巧。"
+    ],
+    [
+     "The agent shouldn’t be able to easily “cheat” the eval.",
+     "智能体不应当能轻易“骗过”评测。"
+    ],
+    [
+     "Tasks and graders should be designed so that passing genuinely requires solving the problem rather than exploiting unintended loopholes.",
+     "任务和评分器的设计，应当让“通过”真正需要解决问题，而不是钻没打算给你留的空子。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Maintain and use the eval long-term",
+   "zh": "长期维护并使用评测"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Step 6: Check the transcripts</b>",
+     "<b>第 6 步：检查轨迹</b>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "You won't know if your graders are working well unless you read the transcripts and grades from many trials.",
+     "除非你读过很多次试跑的轨迹和评分，否则你不会知道评分器到底好不好使。"
+    ],
+    [
+     "At Anthropic, we invested in tooling for viewing eval transcripts and we regularly take the time to read them.",
+     "在 Anthropic，我们投入建设了查看评测轨迹的工具，并定期花时间认真读这些轨迹。"
+    ],
+    [
+     "When a task fails, the transcript tells you whether the agent made a genuine mistake or whether your graders rejected a valid solution.",
+     "任务失败时，轨迹会告诉你：是智能体真的犯了错，还是你的评分器把一个合法解法判掉了。"
+    ],
+    [
+     "It also often surfaces key details about agent and eval behavior.",
+     "它还常常把智能体和评测行为的关键细节暴露出来。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Failures should seem fair: it’s clear what the agent got wrong and why.",
+     "失败应当看起来是公平的：智能体错在哪、为什么错，一目了然。"
+    ],
+    [
+     "When scores don’t climb, we need confidence that it’s due to agent performance and not the eval.",
+     "当分数涨不上去时，我们需要有把握说：这是智能体表现的问题，不是评测的问题。"
+    ],
+    [
+     "Reading transcripts is how you verify that your eval is measuring what actually matters, and is a critical skill for agent development.",
+     "读轨迹，是验证你的评测是否真的在衡量重要东西的办法，也是智能体开发的一项关键技能。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Step 7: Monitor for capability eval saturation</b>",
+     "<b>第 7 步：监测能力评测饱和</b>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "An eval at 100% tracks regressions but provides no signal for improvement.",
+     "通过率 100% 的评测只能跟踪退化，提供不了任何改进信号。"
+    ],
+    [
+     "<b>Eval saturation</b> occurs when an agent passes all of the solvable tasks, leaving no room for improvement.",
+     "当智能体通过了所有可解的任务，再也没有提升空间时，就出现了<b>评测饱和</b>。<sup class='tn' data-note='N9'>9</sup>"
+    ],
+    [
+     "For instance, SWE-Bench Verified scores started at 30% this year, and frontier models are now nearing saturation at >80%.",
+     "例如，SWE-Bench Verified 的分数今年从 30% 起步，如今前沿模型已超过 80%，接近饱和。"
+    ],
+    [
+     "As evals approach saturation, progress will also slow, as only the most difficult tasks remain.",
+     "当评测接近饱和时，进步也会放缓——因为剩下的只有最难的那些任务。"
+    ],
+    [
+     "This can make results deceptive, as large capability improvements appear as small increases in scores.",
+     "这会让结果具有欺骗性：能力上的大幅进步，在分数上只表现为小小的提升。"
+    ],
+    [
+     "For example, the code review startup <a data-link='L23'>Qodo</a> was initially unimpressed by Opus 4.5 because their one-shot coding evals didn’t capture the gains on longer, more complex tasks.",
+     "例如，代码审查初创公司 <a data-link='L23'>Qodo</a> 一开始对 Opus 4.5 无感，因为他们的一次性编程评测捕捉不到它在更长、更复杂的任务上的进步。"
+    ],
+    [
+     "In response, they developed a new agentic eval framework, providing a much clearer picture of progress.",
+     "为此，他们开发了一套新的智能体式评测框架，这才把进步看得更清楚。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "As a rule, we do not take eval scores at face value until someone digs into the details of the eval and reads some transcripts.",
+     "按惯例，在有人深入评测细节、读过一些轨迹之前，我们不会把评测分数照单全收。"
+    ],
+    [
+     "If grading is unfair, tasks are ambiguous, valid solutions are penalized, or the harness constrains the model, the eval should be revised.",
+     "如果评分不公、任务含糊、合法解法被扣分，或者运行框架限制了模型，这套评测就该修订。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Step 8: Keep evaluation suites healthy long-term through open contribution and maintenance</b>",
+     "<b>第 8 步：通过开放贡献与持续维护，让评测套件长期保持健康</b>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "An eval suite is a living artifact that needs ongoing attention and clear ownership to remain useful.",
+     "评测套件是一件活的资产，需要持续投入关注、明确归属，才能保持有用。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "At Anthropic, we experimented with various approaches to eval maintenance.",
+     "在 Anthropic，我们对评测维护尝试过多种做法。"
+    ],
+    [
+     "What proved most effective was establishing dedicated evals teams to own the core infrastructure, while domain experts and product teams contribute most eval tasks and run the evaluations themselves.",
+     "事实证明最有效的是：设立专门的评测团队负责核心基础设施，而领域专家和产品团队贡献大部分评测任务，并自己运行评测。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "For AI product teams, owning and iterating on evaluations should be as routine as maintaining unit tests.",
+     "对 AI 产品团队来说，拥有并迭代评测，应当像维护单元测试一样平常。"
+    ],
+    [
+     "Teams can waste weeks on AI features that “work” in early testing but fail to meet unstated expectations that a well-designed eval would have surfaced early.",
+     "团队可能在一个 AI 功能上白费好几周——它在早期测试里“能跑”，却满足不了那些没说出口的期望；而一个设计得当的评测，本可以早早把这些期望暴露出来。"
+    ],
+    [
+     "Defining eval tasks is one of the best ways to stress-test whether the product requirements are concrete enough to start building.",
+     "定义评测任务，是压力测试“产品需求是否具体到可以开工”的最好办法之一。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "We recommend practicing eval-driven development: build evals to define planned capabilities before agents can fulfill them, then iterate until the agent performs well.",
+     "我们建议实践评测驱动开发：在智能体还做不到之前，就先写好评测来定义你计划中的能力，然后不断迭代，直到智能体表现出色。"
+    ],
+    [
+     "Internally, we often build features that work “well enough” today but are bets on what models can do in a few months.",
+     "在内部，我们经常做的功能今天只是“够用”，其实是在押注几个月后模型能做到什么。"
+    ],
+    [
+     "Capability evals that start at a low pass rate make this visible.",
+     "从低通过率起步的能力评测，能让这种押注变得可见。"
+    ],
+    [
+     "When a new model drops, running the suite quickly reveals which bets paid off.",
+     "新模型一发布，跑一遍套件就能很快看出哪些押注押对了。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The people closest to product requirements and users are best positioned to define success.",
+     "最贴近产品需求和用户的人，最有资格定义成功。"
+    ],
+    [
+     "With current model capabilities, product managers, customer success managers, or salespeople can use Claude Code to contribute an eval task as a PR—let them!",
+     "以现在模型的能力，产品经理、客户成功经理或销售人员都能用 Claude Code 提交一条评测任务，以 PR 的形式贡献——放手让他们做吧！"
+    ],
+    [
+     "Or, even better, actively enable them.",
+     "或者更好的是，主动去支持他们。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig4"
+  }
+ ]
+}

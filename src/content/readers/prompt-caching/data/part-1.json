@@ -1,0 +1,92 @@
+{
+  "id": "layout",
+  "num": "01",
+  "level": 2,
+  "head_en": "Lay out your prompt for caching",
+  "head_zh": "为缓存排布你的提示词",
+  "gist_zh": "提示缓存是前缀匹配，所以顺序决定成本：静态系统提示词 → CLAUDE.md → 会话上下文 → 对话消息。这套顺序很容易被无意破坏——一个时戳、一次工具顺序打乱，就全废。",
+  "blocks": [
+    {
+      "t": "fig",
+      "fig": "fig1"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Prompt caching works by prefix matching—the API caches everything from the start of the request up to each `cache_control` breakpoint.",
+          "提示缓存的原理是前缀匹配——API 会从请求开头一直缓存到每个 `cache_control` 断点。"
+        ],
+        [
+          "This means the order you put things in matters enormously, you want as many of your requests to share a prefix as possible.",
+          "这意味着你把东西放的顺序极其重要：你希望尽可能多的请求共享同一段前缀。"
+        ],
+        [
+          "How you structure a prompt matters for output quality too, not just cache hits — the <a data-link='L2'>prompt engineering fundamentals</a> are the other half of the discipline.",
+          "提示词怎么排布，不只影响缓存命中，也影响输出质量——<a data-link='L2'>提示词工程的基本功</a>是这套功夫的另一半。"
+        ],
+        [
+          "The best way to do this is static content first, dynamic content last.",
+          "最好的做法是静态内容在前、动态内容在后。"
+        ],
+        [
+          "For <a data-link='L3'>Claude Code</a> this looks like:",
+          "对 <a data-link='L3'>Claude Code</a> 来说，顺序是这样的："
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "1. <b>Static system prompt</b> & Tools (globally cached)",
+          "1. <b>静态系统提示词</b>与工具定义（全局缓存）"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "2. <b>CLAUDE.md</b> (cached within a project)",
+          "2. <b>CLAUDE.md</b>（在一个项目内缓存）"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "3. <b>Session context</b> (cached within a session)",
+          "3. <b>会话上下文</b>（在一次会话内缓存）"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "4. <b>Conversation messages</b>",
+          "4. <b>对话消息</b>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "This way we maximize how many sessions share cache hits.",
+          "这样我们就能让尽可能多的会话共享缓存命中。"
+        ],
+        [
+          "But this approach can be surprisingly fragile.",
+          "但这套做法出人意料地脆。"
+        ],
+        [
+          "We’ve broken this ordering before for a variety of reasons, including: putting an in-depth timestamp in the static system prompt, shuffling tool order definitions non-deterministically, and updating parameters of tools (e.g., what agents the Agent tool can call).",
+          "我们以前因为各种原因破坏过这个顺序，包括：在静态系统提示词里塞了一个精确到分钟的时戳、不确定性地打乱了工具定义的顺序、以及更新工具的某些参数（比如 Agent 工具能调用哪些智能体）。"
+        ]
+      ]
+    }
+  ]
+}

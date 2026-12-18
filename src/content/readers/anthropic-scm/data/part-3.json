@@ -1,0 +1,85 @@
+{
+  "id": "principles",
+  "num": "02",
+  "level": 2,
+  "head_en": "Principles for agent-scale source control",
+  "head_zh": "为智能体规模的版本控制定原则",
+  "gist_zh": "本节要点（译者所加）：六条原则可以压成一句话——把「离线、完整副本、客户端什么都能干」这三个 git 的前提全部反过来，换成「永远在线、服务端权威、按需取数据」。",
+  "blocks": [
+    { "t": "p", "s": [
+      ["With agentic coding, many common assumptions about how software is developed are evolving.",
+       "在智能体编程（agentic coding）之下，关于软件如何开发的许多常见假设都在变化。"],
+      ["We embraced these changes when building Scion, which allowed us to take a fundamentally different approach than git on several core principles.",
+       "构建 Scion 时我们拥抱了这些变化，因此得以在几个核心原则上采取与 git 根本不同的做法。"],
+      ["Source control for huge monorepos has prior art, notably Google’s <a data-link='L1'>Piper</a> and Meta’s <a data-link='L2'>Sapling</a>,<sup class='fn'>2</sup> so we were able to build Scion with their hard-won lessons in mind.",
+       "超大单体仓库的版本控制已有先例，尤其是 Google 的 <a data-link='L1'>Piper</a> 和 Meta 的 <a data-link='L2'>Sapling</a>,<sup class='fn'>2</sup> 所以我们能在吸取它们来之不易的教训之后再动手。"],
+      ["Our principles are:",
+       "我们的原则是："]
+    ]},
+    { "t": "principle", "label_zh": "设计原则 1", "label_en": "Design principle 1", "s": [
+      ["<b>Clients are always online.</b>", "<b>客户端永远在线。</b>"],
+      ["Git assumes that clients work offline and need a complete copy of the repository.",
+       "git 假设客户端离线工作，并且需要一份完整的仓库副本。"],
+      ["Since nearly all of our clients are agents and jobs, we designed Scion’s client and protocols around a server that is always reachable, and have clients fetch data when they need it.",
+       "既然我们的客户端几乎全是智能体和作业，我们就围绕一台永远可达的服务器来设计 Scion 的客户端与协议，让客户端在需要数据时才去取。"]
+    ]},
+    { "t": "principle", "label_zh": "设计原则 2", "label_en": "Design principle 2", "s": [
+      ["<b>Client-server asymmetry.</b>", "<b>客户端与服务器不对称。</b>"],
+      ["In git, every client is capable of being a full-fledged server.",
+       "在 git 里，每个客户端都有能力充当一台完整的服务器。"],
+      ["In Scion, the server answers questions about file history and blame, creates commits, performs merges and rebases, and so on.",
+       "在 Scion 里，服务器回答关于文件历史和 blame 的问题、创建提交、执行合并与变基，等等。"],
+      ["The client maintains a bounded local object cache, lays out the working copy files on disk, monitors for filesystem changes, and gives users an ergonomic way to work with the server.",
+       "客户端维护一个有边界的本地对象缓存，把工作副本的文件摆到磁盘上，监测文件系统的变化，并为用户提供一套顺手的方式与服务端交互。"],
+      ["It can compute very little on its own but, in exchange, it requires much less data locally.",
+       "客户端自己几乎算不了什么，但作为交换，它在本地需要的数据少得多。"]
+    ]},
+    { "t": "principle", "label_zh": "设计原则 3", "label_en": "Design principle 3", "s": [
+      ["<b>A comprehensive source control service can power many novel applications.</b>",
+       "<b>一个完整的版本控制服务可以支撑很多新应用。</b>"],
+      ["With git, a CI job or tool that needs to ask a question about the repository, such as who last changed a line or how two commits are related, has to maintain a local copy of the repo or hope that vendor-specific APIs provide the answer.",
+       "在 git 里，一个 CI 作业或工具如果想问仓库相关的问题——比如某一行最后是谁改的、两个提交是什么关系——要么自己维护一份本地仓库副本，要么指望厂商提供的专有 API 能给出答案。"],
+      ["With Scion, all of the source control queries the client uses are also exposed via API, so in many cases jobs don’t need a local repository at all.",
+       "在 Scion 里，客户端用到的所有版本控制查询同时也都通过 API 暴露出来，所以很多情况下作业根本不需要本地仓库。"],
+      ["Many internal tools, such as our automated bisect and revert pipelines, wouldn’t be practical at scale without this cheap, programmatic access to source control.",
+       "许多内部工具——比如我们自动化的 bisect（二分定位）与 revert 流水线——如果没有这种廉价、可编程的版本控制访问，是不可能大规模跑起来的。"]
+    ]},
+    { "t": "principle", "label_zh": "设计原则 4", "label_en": "Design principle 4", "s": [
+      ["<b>Everything must be horizontally scalable.</b>", "<b>所有东西都必须能水平扩展。</b>"],
+      ["At our peak, we ran several hundred git mirrors, which significantly strained capacity and no longer scaled once the repo outgrew the mirrors’ disks or memory limits.",
+       "高峰时我们跑着几百个 git 镜像，这极大地消耗了容量；当仓库大到超出镜像的磁盘或内存上限后，这套做法就再也扩不动了。"],
+      ["In Scion, the repository’s data is distributed, and every component is independently scalable; there is no fully materialized copy of the repo anywhere, even on the server.",
+       "在 Scion 里，仓库数据是分布式的，每个组件都能独立扩展；仓库在任何地方都没有一份完整物化的副本，服务器上也没有。"],
+      ["There is no equivalent of packfiles (git’s compressed bundles of objects), so no repository maintenance is needed.<sup class='tn' data-note='N3'>3</sup>",
+       "它没有打包文件（packfile，git 把对象压缩成的包）这样的对应物，因此不需要做仓库维护。<sup class='tn' data-note='N3'>3</sup>"]
+    ]},
+    { "t": "principle", "label_zh": "设计原则 5", "label_en": "Design principle 5", "s": [
+      ["<b>Commits must be cheap, incremental, and lock-free.</b>", "<b>提交必须廉价、增量、无锁。</b>"],
+      ["In git, you commit locally and then push to share your work.",
+       "在 git 里，你先在本地提交，再 push 出去分享。"],
+      ["In Scion, every commit, rebase, or merge happens on the server, so there’s nothing to push, but each of those operations needs to be fast.",
+       "在 Scion 里，每一次提交、变基或合并都发生在服务器上，所以没有东西需要 push；但正因如此，这些操作每一个都必须很快。"],
+      ["The cost of creating a commit and updating its downstream data structures has to scale with the size of the change, not the overall size of the repo, or the server can’t keep up.",
+       "创建一个提交、并更新依赖它的那些数据结构的开销，必须随改动的大小增长，而不是随整个仓库的大小增长——否则服务器跟不上。"],
+      ["The development lifecycle in Scion discourages refs (pointers to commits, such as branches and tags), except for the main ref or release branches, because <i>global</i> state that every server has to agree on is a looming scaling problem.<sup class='tn' data-note='N4'>4</sup>",
+       "Scion 的开发流程不鼓励使用 ref（引用，指向提交的指针，比如分支和标签），只有主引用或发布分支例外；因为需要每台服务器达成一致的<i>全局</i>状态，是迟早会爆的扩展性难题。<sup class='tn' data-note='N4'>4</sup>"]
+    ]},
+    { "t": "principle", "label_zh": "设计原则 6", "label_en": "Design principle 6", "s": [
+      ["<b>The working copy is optional, and sparse by design.</b>", "<b>工作副本是可选的，而且天生稀疏。</b>"],
+      ["Because our monorepo is so large, and because we check out code tens of millions of times a day for CI, we wanted to avoid checkouts whenever we could.",
+       "我们的单体仓库太大了，而为了 CI 每天又要检出几千万次代码，所以只要能避免检出，我们就不检出。"],
+      ["With Scion, a CI job that needs the diff between a commit and its merge base, for example, can ask the server for it.",
+       "在 Scion 里，比如一个 CI 作业需要某次提交与其合并基线（merge base）之间的差异，直接向服务器要就行。"],
+      ["The same goes for writes: many write workloads can also skip the checkout and function entirely via API.",
+       "写入也一样：很多写负载同样可以跳过检出，完全通过 API 完成。"],
+      ["Scion’s protocol is centered around sparse checkouts, which only contain the directories the client asks for, and virtualized checkouts, which materialize files on demand, so when a job does need files on disk, the client only pays for what it actually reads.",
+       "Scion 的协议以稀疏检出（sparse checkout）和虚拟化检出（virtualized checkout）为中心：前者只包含客户端要的那些目录，后者按需把文件物化出来。这样当作业确实需要磁盘上的文件时，客户端只为它真正读到的东西付出代价。"]
+    ]},
+    { "t": "foot", "n": 2, "s": [
+      ["Specifically, the server component of Sapling, <a data-link='L5'>Mononoke</a>.",
+       "具体来说，指的是 Sapling 的服务器组件 <a data-link='L5'>Mononoke</a>。"],
+      ["It pioneered many of the techniques we use in Scion, in particular the <a data-link='L6'>Bonsai</a> data model.",
+       "它开创了我们用在 Scion 里的许多技术，尤其是 <a data-link='L6'>Bonsai</a> 数据模型。"]
+    ]}
+  ]
+}

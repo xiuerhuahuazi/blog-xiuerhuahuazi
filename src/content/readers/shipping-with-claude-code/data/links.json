@@ -1,0 +1,213 @@
+{
+  "links": [
+    {
+      "id": "L1",
+      "anchor_en": "here",
+      "anchors_zh": [
+        "之前写过"
+      ],
+      "url": "https://claude.dev/blog/solving-code-review-at-anthropic/",
+      "site": "claude.dev",
+      "title_en": "How the Claude Code team does code review",
+      "title_zh": "Claude Code 团队怎么做代码审查",
+      "what_zh": "上一篇：当 Claude 写了约 90% 的代码，团队怎么重排代码审查的分层、度量与人的位置。",
+      "why_zh": "本文所有「为什么值得把读代码交给机器」的前提都在这篇里。先读它，再看这篇的落地步骤，顺序反过来会觉得作者在跳步。",
+      "tier": "必读",
+      "order": 1,
+      "access": "ok",
+      "digest_zh": "6 月到 9 月，合并进 Claude Code 的 PR 数量翻了一倍多，需要撤销的比例反而降了 40% 以上。做法不是把审查做快，而是把大部分「读」自动化，再把人的注意力按风险重新分配：验证前置、每个 PR 的 AI 审查、能阻断合并的安全审查、CI、按风险分级的人审、合并队列加功能开关、回滚兜底。批准只对那一次提交有效。",
+      "key_points_zh": [
+        "多半「读」发生在 PR 存在之前：验证前置 + 用新上下文的子智能体审 diff。",
+        "六层检查叠起来，一层漏了还有下一层；回滚是托底的底座，不算一层。",
+        "度量看「每个 PR 的人工批准数」和「等人时长」，护栏是撤销率与事故率。",
+        "人剩下的四件事：决定该不该做、审危险代码、定架构、对结果负责。"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L2",
+      "anchor_en": "here",
+      "anchors_zh": [
+        "之前写过",
+        "那篇讲验证的博文"
+      ],
+      "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
+      "site": "claude.dev",
+      "title_en": "How the Claude Code team thinks about verification",
+      "title_zh": "Claude Code 团队怎么看待验证",
+      "what_zh": "验证流程的方法论：给 Claude 一个能返回 pass/fail 的检查，让它自己闭环，而不是靠人盯着看。",
+      "why_zh": "本文「同一项检查连跑三次还失败就上报」和「watch 只做小改动、大改交回作者」两条，都直接来自这套原则。",
+      "tier": "必读",
+      "order": 2,
+      "access": "ok",
+      "digest_zh": "核心是给 Claude 可运行的检查：测试、构建退出码、linter、截图对比都算，有了它 Claude 才能自己判断改对了没有。同一个检查连跑三轮还失败，就停下来找人，而不是继续换花样硬试——这通常意味着思路错了。reviewer 用全新上下文审 diff，避免「我刚写完，肯定没问题」的偏差。",
+      "key_points_zh": [
+        "最有用的一行 CLAUDE.md 往往是跑检查的那条命令。",
+        "检查要能自己返回 pass/fail，人只负责看证据，不负责复述结果。",
+        "三轮不收敛 = 换人，不是加轮次。",
+        "让没参与写代码的审查者看 diff，视角才干净。"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L3",
+      "anchor_en": "Claude Ship launch",
+      "anchors_zh": [
+        "Claude Ship 发布"
+      ],
+      "url": "https://claude.com/resources/articles/introducing-claude-ship",
+      "site": "claude.com",
+      "title_en": "Introducing Claude Ship",
+      "title_zh": "Claude Ship 发布公告",
+      "what_zh": "Claude Ship 的发布公告：三个 agent 各管一段，以及哪些组织能用。",
+      "why_zh": "本文开头那句「我们刚发布 Claude Ship」的出处。想先弄清产品边界（谁能用、怎么计费），十分钟读完这篇再去读本文会顺很多。",
+      "tier": "必读",
+      "order": 3,
+      "access": "ok",
+      "digest_zh": "Claude Ship 是把 PR 从「开出来」送到「可合并」的一组 agent：Code Review 找问题，PR Steward 处理反馈与失败检查，Claude Approvals 按你写的策略判断还差谁批。Code Review 已正式可用，另两个在公测；面向 Team 与 Enterprise，按 token 走 usage credits 单独计费。什么能合，最终还是由你的设置与 GitHub 分支规则决定。",
+      "key_points_zh": [
+        "三个 agent 可以分开开，不必一次全上。",
+        "PR Steward 在设计上不批准、不合并，合并门槛仍靠分支保护。",
+        "组织级能力：需要 Owner 角色，个人计划用不了云端这三个。"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L4",
+      "anchor_en": "ultrareview docs",
+      "anchors_zh": [
+        "ultrareview 文档"
+      ],
+      "url": "https://code.claude.com/docs/en/ultrareview",
+      "site": "code.claude.com",
+      "title_en": "Find bugs with ultrareview - Claude Code Docs",
+      "title_zh": "用 ultrareview 找 bug（官方文档）",
+      "what_zh": "`/code-review ultra` 的官方文档：云端沙箱里跑一队审查 agent，做深度审查。",
+      "why_zh": "正文提醒「ultra 要单独登录 claude.ai、可能单独计费」，具体条件、价格和降级行为都在这份文档里，动手前值得看一眼。",
+      "tier": "背景",
+      "order": 5,
+      "access": "ok",
+      "digest_zh": "每条发现都会被独立复现、验证过才报出来，所以噪音比本地审查低；覆盖也更广，但一次要跑 5–15 分钟。Pro / Max / Ultra 各有 3 次一次性免费额度，之后按用量计费，通常每次 5–25 美元。需要 claude.ai 账号登录；用 Bedrock、Google Cloud Agent Platform、Microsoft Foundry，或组织开了 ZDR / HIPAA / CMEK 时不可用，会退回本地审查。",
+      "key_points_zh": [
+        "跑在云端沙箱，不占你本地的机器和终端。",
+        "免费额度用完即计费，组织必须先打开 usage credits。",
+        "PR 模式不会上传你本地工作区，只从 github.com 克隆该 PR。"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L5",
+      "anchor_en": "auto mode",
+      "anchors_zh": [
+        "auto 模式"
+      ],
+      "url": "https://code.claude.com/docs/en/permission-modes",
+      "site": "code.claude.com",
+      "title_en": "Choose a permission mode - Claude Code Docs",
+      "title_zh": "选择权限模式（官方文档）",
+      "what_zh": "Claude Code 的权限模式说明，包括 auto 模式的判定方式、开启条件与它挡不住的东西。",
+      "why_zh": "正文说「非 auto 模式下，watch 在每个提示处都要你回应」。为什么 auto 能不打断、它又靠什么判断危险动作，这份文档讲得最清楚。",
+      "tier": "背景",
+      "order": 6,
+      "access": "ok",
+      "digest_zh": "auto 模式由一个独立的分类器模型在动作执行前审查：超出你请求范围的、指向陌生基础设施的、看起来被 Claude 读到的恶意内容驱动的动作会被拦下；显式写的 ask 规则仍然会弹提示。新版里它已是交互式会话的默认起始模式。文档明确说：它减少打断，但不保证安全，敏感操作仍应保留人工审查。",
+      "key_points_zh": [
+        "auto 不是「全部放行」，是「分类器先过一遍」。",
+        "bypassPermissions 会连安全检查一起关掉，只适合容器里完全无人值守。",
+        "ask 规则优先级高于 auto，写死的提示不会被跳过。"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L6",
+      "anchor_en": "the watch",
+      "anchors_zh": [
+        "值守"
+      ],
+      "url": "https://code.claude.com/docs/en/ship-command",
+      "site": "code.claude.com",
+      "title_en": "Get a pull request ready with /ship and /steward",
+      "title_zh": "用 /ship 与 /steward 把 PR 养到可合并",
+      "what_zh": "/ship 与 /steward 的完整参考：watch 期间 Claude 具体会做哪些动作、哪些命令被挡住。",
+      "why_zh": "正文里关于 watch 的每条限制——不合并、不强推、hooks 不生效、什么时候可能被合——都能在这份文档找到原文与边界条件。",
+      "tier": "必读",
+      "order": 4,
+      "access": "ok",
+      "digest_zh": "watch 用你的 gh / git 登录身份工作，会改代码、推提交、把主干合进来、重跑失败的检查、回评论、重新请求审查。无人值守时会挡住合并 PR、批准、打开自动合并、强推这几类命令，并把 gh / git 限制在一个短名单里。但这些限制不覆盖一切：测试脚本以你的凭证运行，脚本自己就能合并或强推；你在它空闲时插一句话，那一轮的约束会解除。",
+      "key_points_zh": [
+        "watch 只在你自己开的 PR 上跑，且需要本地检出那个分支。",
+        "同一个会话同时只能跑一个 watch，开新的会终止旧的。",
+        "完整条款在产品里用 `/ship terms` 看，用之前先看一遍。"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L7",
+      "anchor_en": "get started",
+      "anchors_zh": [
+        "起步"
+      ],
+      "url": "https://code.claude.com/docs/en/claude-ship",
+      "site": "code.claude.com",
+      "title_en": "Claude Ship - Claude Code Docs",
+      "title_zh": "Claude Ship（官方文档）",
+      "what_zh": "Claude Ship 的组织级设置文档：谁能开、按什么顺序开、每个 agent 怎么计费。",
+      "why_zh": "正文那段「找管理员要一个仓库、几个志愿者、一点时间」的清单，就是这份文档的精简版。真要落地，照着它一步步开最稳。",
+      "tier": "背景",
+      "order": 7,
+      "access": "ok",
+      "digest_zh": "入口是 Organization settings > Claude Ship，需要 Owner 角色。建议一次只开一个仓库里的一个 agent：先 Code Review，再 PR Steward（触发方式从 Manual 开始），最后 Claude Approvals（先 observe）。三者都按 token 计 usage credits，observe 模式同样计费；关掉 usage credits 不会让已开的 agent 停跑，要按顺序显式关。",
+      "key_points_zh": [
+        "PR Steward 没有自己的花费上限，除非你先设一个。",
+        "策略文件一进默认分支就会改变哪些 PR 会被自动审查。",
+        "关闭顺序：先 Approvals，再 PR Steward，最后 Code Review。"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L8",
+      "anchor_en": "Custom classifiers",
+      "anchors_zh": [
+        "自定义分类器"
+      ],
+      "url": "https://code.claude.com/docs/en/approvals-classifiers",
+      "site": "code.claude.com",
+      "title_en": "Claude Approvals classifiers",
+      "title_zh": "Claude Approvals 分类器（官方文档）",
+      "what_zh": "自定义分类器：在 `.claude/classifiers/<name>/def.yml` 里写一个问题，让模型对 PR 给出答案。",
+      "why_zh": "正文结尾提到「你也能为『这个 PR 是不是和迁移有关』建分类器」。真要做，定义文件怎么写、答案怎么被规则读走，都在这份文档。",
+      "tier": "可选",
+      "order": 8,
+      "access": "ok",
+      "digest_zh": "def.yml 里写 `prompt`（问什么）、`model`（用哪个模型）、`outputs`（可选答案），再在 `approvals.yml` 的 `advisory` 或 `if` 里引用它。每次调用模型都计费，包括 observe 模式和最后没给出答案的失败run；单次默认花费上限 10 美元，可用 `budget` 调低。建议先从路径和 Code Review 结果入手，别一上来就堆分类器。",
+      "key_points_zh": [
+        "advisory 里的分类器只出答案，不改变判定。",
+        "答案可以之后挪进 override 的 if，让规则依赖它。",
+        "模型写家族名（opus / sonnet）会随新版变化，成本和答案都可能变。"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L9",
+      "anchor_en": "",
+      "anchors_zh": [],
+      "url": "/blog-xiuerhuahuazi/readers/introducing-claude-ship/",
+      "site": "本站 · 姊妹篇",
+      "title_en": "Introducing Claude Ship",
+      "title_zh": "Claude Ship 发布：审、修、批，都可以交给 Claude（姊妹篇）",
+      "what_zh": "发布公告：三个 agent 各管一段、按 token 计费、谁能用、三类合规配置为什么用不了、关闭顺序。",
+      "why_zh": "本文讲「怎么配」，那篇讲「多少钱、谁能用、什么时候别开」。动手之前先花十分钟读它，能避开观察模式也计费、Approvals 不设必需检查就不挡合并这类坑。",
+      "tier": "必读",
+      "order": 9,
+      "access": "ok",
+      "digest_zh": "公告把 PR 之后拆成三段：Code Review 找问题（正式可用，按仓库选 Quick / Standard / Deep），PR Steward 把 PR 养绿但不批准、不合并（公测），Claude Approvals 按仓库里的策略文件判要不要批（公测）。开发者用 /ship，管理员逐仓库开；计费按 token，观察模式也计费；ZDR、HIPAA、CMEK 组织用不了。",
+      "key_points_zh": [
+        "三种 agent 可以只开其中一个，不必整套上。",
+        "策略只要点名 Claude 的审查，观察模式下也会拉起一次计费的 Code Review。",
+        "Approvals 只有在 GitHub 里被设成必需检查，才真的挡合并。",
+        "关闭顺序：先 Approvals、再 PR Steward、最后 Code Review。"
+      ],
+      "access_note_zh": "站内页面，点开直接跳转"
+    }
+  ]
+}

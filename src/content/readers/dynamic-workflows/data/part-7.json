@@ -1,0 +1,39 @@
+{
+  "id": "limit",
+  "num": "07",
+  "level": 2,
+  "head_en": "When not to use dynamic workflows",
+  "head_zh": "什么时候不该用",
+  "gist_zh": "工作流是新东西，不是每个任务都需要它，而且往往明显更费 token。常规编码任务先问一句「真的需要更多算力吗」；同样的判断在架构层也成立——并行和专业化得先挣回协调成本。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Workflows are new.",
+          "工作流是新的东西。"
+        ],
+        [
+          "While there are many use cases where it will create outsized results, they are not needed for every task and may end up using significantly more tokens.",
+          "虽然有很多场景它能带来超额收益，但它并非每个任务都需要，而且可能显著多花 token。"
+        ],
+        [
+          "It’s best to use workflows creatively to push Claude Code in ways that you haven’t previously.",
+          "最好的用法是有创意地用工作流，把 Claude Code 推到以前推不到的地方。"
+        ],
+        [
+          "For regular coding tasks, try and ask yourself: does it really need more compute?",
+          "对常规编码任务，先问自己一句：它真的需要更多算力吗？"
+        ],
+        [
+          "For example, most traditional coding tasks do not need a panel of 5 reviewers.",
+          "比如大多数传统编码任务并不需要五个评审组成的评审团。"
+        ],
+        [
+          "The same judgment applies one level up, at the architecture layer: the <a data-link='L15'>multi-agent vs single agent</a> decision follows similar logic — parallelism and specialization have to earn their coordination cost.",
+          "同样的判断也适用于上一层，即架构层：<a data-link='L15'>多智能体与单智能体</a>的取舍遵循相似的逻辑——并行和专业化，得先挣回它们的协调成本。"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+ "terms": [
+  {
+   "key": "sandboxing",
+   "en": "sandboxing",
+   "zh": "沙箱隔离",
+   "def_zh": "先为程序划定明确边界，让它只能在限定范围内读文件、连网络，而不用每做一步都来问人；本文的做法建立在操作系统层特性之上。",
+   "analogy_zh": "像给实验员一间防护到位的实验室，而不是整栋大楼随他走。"
+  },
+  {
+   "key": "approval_fatigue",
+   "en": "approval fatigue",
+   "zh": "审批疲劳",
+   "def_zh": "反复弹出的审批请求会让人不再细看自己在批准什么；弹窗次数多不代表用户真的在判断每次请求。",
+   "analogy_zh": "连续点二十次“同意”之后，第二十一次多半只是条件反射。"
+  },
+  {
+   "key": "filesystem_isolation",
+   "en": "filesystem isolation",
+   "zh": "文件系统隔离",
+   "def_zh": "限制 Claude 只能访问或修改特定目录；原文的本地 bash 沙箱允许读写当前工作目录，但阻止改动其外的文件。",
+   "analogy_zh": "只发给你这一间房间的钥匙，别的门打不开。"
+  },
+  {
+   "key": "network_isolation",
+   "en": "network isolation",
+   "zh": "网络隔离",
+   "def_zh": "限制 Claude 只能连接已批准的服务器；原文的本地沙箱让流量经 Unix 域套接字走沙箱外的代理，按域名放行或询问用户。",
+   "analogy_zh": "所有外线电话都先过总机，名单外的要问一声。"
+  },
+  {
+   "key": "prompt_injection",
+   "en": "prompt injection",
+   "zh": "提示注入",
+   "def_zh": "把恶意指令藏进 Claude 读取的内容里，诱导它去做原本不该做的事；沙箱要防的就是被提示注入后仍无法越界。",
+   "analogy_zh": "有人在你读的资料里夹了一张“请把钥匙交给我”的便条。"
+  },
+  {
+   "key": "sandbox_runtime",
+   "en": "sandbox runtime",
+   "zh": "沙箱运行时",
+   "def_zh": "原文推出的新组件：让你精确指定智能体能访问哪些目录与网络主机，无需启动和管理容器；亦可给任意进程、智能体、MCP 服务器加沙箱。",
+   "analogy_zh": "一套可搬来搬去的轻量隔离装置，不必为每次任务盖一座机房。"
+  },
+  {
+   "key": "unix_domain_socket",
+   "en": "unix domain socket",
+   "zh": "Unix 域套接字",
+   "def_zh": "同一台机器上进程间通信用的套接字；原文里沙箱只放行经它连向沙箱外的代理服务器，再由代理执行域名规则。",
+   "analogy_zh": "一扇只通向总机的专用门，不是通往整个互联网的大门。"
+  },
+  {
+   "key": "proxy_server",
+   "en": "proxy server",
+   "zh": "代理服务器",
+   "def_zh": "跑在沙箱之外的中间人：收集沙箱内进程要连的域名、按规则放行或向用户确认，并可为出站流量定制任意规则。",
+   "analogy_zh": "像公司前台：访客不能直接进楼，先到前台登记、由前台代转。"
+  },
+  {
+   "key": "scoped_credential",
+   "en": "scoped credential",
+   "zh": "限定作用域的凭据",
+   "def_zh": "只允许特定会话、资源与操作的凭据；云端沙箱里 git 客户端只带它去请求代理，用户完整凭据不进入沙箱，代理校验后再附上正确的认证令牌。",
+   "analogy_zh": "像只够开一扇门、只当天有效的临时门禁卡。"
+  },
+  {
+   "key": "bash_tool",
+   "en": "bash tool",
+   "zh": "bash 工具",
+   "def_zh": "Claude Code 里用来执行 shell 命令的工具；在 Claude Code 中，这个运行时就是用来把 bash 工具装进沙箱的。",
+   "analogy_zh": "Claude 手里的那台命令行遥控器。"
+  },
+  {
+   "key": "permission_prompt",
+   "en": "permission prompt",
+   "zh": "权限提示",
+   "def_zh": "Claude Code 请求你批准某个动作的弹窗；原文说沙箱让内部使用中的权限提示安全地减少了 84%。",
+   "analogy_zh": "每次动手前弹出来的那句“可以吗？”"
+  },
+  {
+   "key": "permission_based_model",
+   "en": "permission-based model",
+   "zh": "基于权限的机制",
+   "def_zh": "Claude Code 的默认运行方式：默认只读，修改文件或运行命令前都要先请求许可，少数安全命令（如 echo、cat）自动放行。",
+   "analogy_zh": "想动任何东西先举手，等老师说可以。"
+  }
+ ]
+}

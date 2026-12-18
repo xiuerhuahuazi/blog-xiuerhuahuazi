@@ -1,0 +1,132 @@
+{
+  "id": "engine",
+  "num": "01",
+  "level": 2,
+  "head_en": "The engine and the motor",
+  "head_zh": "引擎与马达",
+  "gist_zh": "1900 年前后的美国工厂把蒸汽机换成了电动机，生产率却几十年不动；直到厂房按“一台机器一个电机”重排，曲线才抬起来。把智能体塞进旧流程，是同一件事：换动力不换布局，结果一样。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Starting around 1900, US factories began swapping steam engines for electric motors.",
+          "大约从 1900 年起，美国工厂开始把蒸汽机换成电动机。"
+        ],
+        [
+          "But many kept the old layout which was line shafts and belts running through the building and multiple floors to keep every machine close to a shaft.",
+          "但很多工厂保留了旧布局：传动轴和皮带贯穿整栋厂房、穿过多个楼层，只为了让每台机器都紧挨着一根轴。"
+        ],
+        [
+          "Productivity didn't change much!",
+          "生产率几乎没怎么变。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "It wasn't until the 1920s that factories were widely built around the motor (one per machine), single stories, and layouts designed for the workflow.",
+          "直到 1920 年代，工厂才普遍围绕电动机来规划：一台机器配一个电机、单层厂房、布局按工序流向来设计。"
+        ],
+        [
+          "The economic historian Paul David<sup class='tn' data-note='N1'>1</sup> uses this example in his 1990 paper <a data-link='L3'>The Dynamo and the Computer</a> to explain why computers were also failing to turn up in productivity stats.",
+          "经济史学家 Paul David<sup class='tn' data-note='N1'>1</sup>在 1990 年的论文<a data-link='L3'>《发电机与计算机》（The Dynamo and the Computer）</a>里用了这个例子，解释为什么计算机当年也没能在生产率统计里显形。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig1"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "If you put a new motor in the same building as the old engine, you get the same old results.",
+          "把新电动机装进和旧蒸汽机同一栋楼里，你得到的还是老结果。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The common take is about process.",
+          "常见的解读落在流程上。"
+        ],
+        [
+          "David's explanation is partly economic: it often didn't pay to replace a plant that still worked.",
+          "David 的解释有一部分是经济账：一座还在正常运转的工厂，换掉它往往并不划算。"
+        ],
+        [
+          "The factory owners weren't stupid.",
+          "工厂主并不蠢。"
+        ],
+        [
+          "But I think there's a lesson about courage here for us, because trying a new design now costs far less than rebuilding a factory.",
+          "但我认为这里有一条关于勇气的教训：今天试一套新设计的成本，远低于重建一座工厂。"
+        ],
+        [
+          "Swapping the engine still feels like the obvious choice, and a completely new design still feels unreasonable.",
+          "换电动机依然像那个显而易见的选择，彻底重画一套设计依然显得不切实际。"
+        ],
+        [
+          "Every week, I see teams do the same with agents: \"We'll get a 3x speedup, this is going to take 30 days instead of 90.\" They keep the same plan, same three features, but faster.",
+          "每周我都能看到团队对智能体做同样的事：“我们能拿到 3 倍加速，这事 30 天就能做完，不用 90 天。”计划不变，还是那三个功能，只是更快。"
+        ],
+        [
+          "They give the agent the same small task they'd give an intern, and judge it by its performance on that.",
+          "他们交给智能体的，还是原本会给实习生的那种小任务，然后用它在这一个任务上的表现来评判它。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<a data-link='L4'>Astro Teller</a><sup class='tn' data-note='N2'>2</sup>, who runs X, Alphabet's moonshot factory, has been saying for years that a 10x improvement is often easier than a 10% one.",
+          "掌管 Alphabet 登月工厂 X 的 <a data-link='L4'>Astro Teller</a><sup class='tn' data-note='N2'>2</sup>多年来一直在说：做出 10 倍改进，往往比做出 10% 的改进更容易。"
+        ],
+        [
+          "A 10% improvement is in the same framework, but a 10x is a different framework.",
+          "10% 的改进还在同一个框架里，10 倍则换了一个框架。"
+        ],
+        [
+          "There was a time when this was advice for a few moonshot teams.",
+          "这话曾只适用于少数几个登月团队。"
+        ],
+        [
+          "It's now normal for any team building a product.",
+          "现在它对任何做产品的团队都是常态。"
+        ],
+        [
+          "So the essay says plainly: be more ambitious than feels reasonable with agents.",
+          "所以这篇文章把话说白：对智能体，要开出比“感觉合理”更大的野心。"
+        ],
+        [
+          "Often, you can get the 10x or 100x version of your goal with today's models, but both you and the model think it won't work.",
+          "你往往能用今天的模型拿到目标的 10 倍甚至 100 倍版本，只是你和模型都认为这行不通。"
+        ],
+        [
+          "We'll explore why and what you have to build to make sure it doesn't end up as scaled-up slop.",
+          "下面我们来拆解：为什么，以及你还要建什么，才能保证结果不是一份规模放大的垃圾产出。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "10x production is easy these days, but I'd say 10x validated production is the goal now.",
+          "如今做出 10 倍的产出很容易，但我认为现在的目标是 10 倍“已验证”的产出。"
+        ],
+        [
+          "By validation, I mean doing well on three things: verifying that the work is right, deciding whether it's worth shipping and killing it when it isn't. <span class='typo' data-typo='0'>colleague Felix Rieseberg's essay,</span> <a data-link='L1'>How to be more ambitious: A tutorial for humans with models</a>)",
+          "我说的验证，指在三件事上做得好：确认工作本身是对的、判断它值不值得上线、以及在不值的时候把它砍掉。另外可以看我的同事 Felix Rieseberg 这篇随笔<a data-link='L1'>《How to be more ambitious: A tutorial for humans with models》</a>，讲的就是同一件事。"
+        ]
+      ]
+    }
+  ]
+}

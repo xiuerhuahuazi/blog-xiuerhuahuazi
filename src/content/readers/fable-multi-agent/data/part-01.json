@@ -1,0 +1,61 @@
+{
+ "id": "intro",
+ "num": "",
+ "level": 0,
+ "head_en": "",
+ "head_zh": "",
+ "gist_zh": "这篇文章讲一个「玩具实验」：1,000 个智能体，只靠 shell、文件编辑器、Lean（含 Mathlib）、Git 和一个共享数据库，在 28.7 小时里把费马大定理的形式化证明重做了一遍。它想回答的是：不给专用平台、也不给研究员，多智能体团队还能不能自己组织起来；以及要把它们放开到什么程度才安全。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Multi-agent teams can solve challenging, long-horizon problems. <a data-link='L1'>In September</a>, we published the first end-to-end formalization of Fermat’s Last Theorem, written by dozens of agents running an internal research model roughly comparable to Claude Fable 5.1.",
+     "由多个智能体组成的团队，能解决有挑战性的、长周期的问题。<a data-link='L1'>今年 9 月</a>，我们发表了费马大定理的第一个端到端形式化结果，它由几十个智能体写出，跑的是一个内部研究模型，能力大概相当于 Claude Fable 5.1。"
+    ],
+    [
+     "That work relied on Prove2Me, a platform for formalizing mathematics, and direction from a researcher.",
+     "那项工作依赖 Prove2Me——一个把数学形式化的平台——以及一位研究员的指导。"
+    ],
+    [
+     "In a new toy experiment, a team of 1,000 agents running an early version of Claude Fable 5.2 reproduced the proof without the scaffolding provided by Prove2Me or steering from a researcher.",
+     "在一次新的玩具实验里，一支由 1,000 个智能体组成的团队跑的是 Claude Fable 5.2 的早期版本；在没有 Prove2Me 提供的脚手架、也没有研究员掌舵的情况下，它把这个证明复现了出来。"
+    ],
+    [
+     "The team took 28.7 hours, used one-third as many output tokens, and wrote a proof one-seventh the length of the original.",
+     "这支团队用了 28.7 小时，输出词元只有原来的三分之一，写出的证明长度是原来的七分之一。<sup class='tn' data-note='N1'>1</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Each agent worked in a sandbox with no internet access.",
+     "每个智能体都在自己的沙箱里工作，不能上网。"
+    ],
+    [
+     "A classifier checked every shell command and file edit before it ran, and an offline monitor reviewed each of the team’s actions.",
+     "每条 shell 命令、每次文件编辑在执行之前，都会先过一个分类器；另有一个离线监控器审查团队的每一个动作。"
+    ],
+    [
+     "We gave the agents a list of 60 statements, a one-sentence sketch of the classical route, the definitions those statements use, and 47 proved lemmas from our earlier formalization, and assigned lead and helper roles.",
+     "我们给这些智能体的东西是：60 条待证命题的清单、一句关于古典路线的概要、这些命题用到的定义，以及我们早先那次形式化里已经证过的 47 条引理；此外还分了主控（lead）和助手（helper）两种角色。"
+    ],
+    [
+     "We offered no other guidance on how to prove the theorem or organize themselves.",
+     "至于怎么证明这个定理、怎么自行组织，我们没有再给任何指导。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This toy experiment suggests that teams of agents running models like Fable 5.2 can accomplish ambitious, long-horizon goals within carefully designed safety boundaries.",
+     "这个玩具实验提示：跑着 Fable 5.2 这类模型的智能体团队，在精心设计的安全边界之内，能够完成雄心勃勃的长周期目标。"
+    ]
+   ]
+  }
+ ]
+}

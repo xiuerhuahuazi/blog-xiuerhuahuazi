@@ -1,0 +1,156 @@
+{
+  "id": "unknown",
+  "num": "08",
+  "level": 2,
+  "head_en": "Product ambition 3: Build what you don't know",
+  "head_zh": "产品野心之三：去做你不知道答案的东西",
+  "gist_zh": "过去「搞清楚」和「下决心」一样贵，所以我们靠类比和辩论做决定。现在「搞清楚」几乎不要钱；但另一半同样成立：建得便宜，不意味着维护得便宜。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Product orgs often have a list of possible features they might do in the future.",
+          "产品组织往往有一张单子，列着未来可能做的功能。"
+        ],
+        [
+          "Should we have a public API?",
+          "我们要不要开放公共 API？"
+        ],
+        [
+          "Should we build a mobile app?",
+          "要不要做一个移动 App？"
+        ],
+        [
+          "Three of our competitors have done a Slack integration, so should we?",
+          "三个竞争对手都做了 Slack 集成，那我们是不是也该做？"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "It sits in the planning docs for months or years.",
+          "它就在规划文档里躺几个月，甚至几年。"
+        ],
+        [
+          "In the past, the cost of discovery was nearly equal to the cost of commitment.",
+          "过去，「搞清楚」的成本和「下决心做」的成本差不多。"
+        ],
+        [
+          "So we made decisions by arguing and analogizing.",
+          "所以我们靠辩论和类比来做决定。"
+        ],
+        [
+          "\"Competitor X has this, so we should do this too.\" Analogy, not data.",
+          "「对手 X 有，所以我们也该有。」这是类比，不是数据。"
+        ],
+        [
+          "They're going all-in for their users.",
+          "他们在为用户全力以赴。"
+        ],
+        [
+          "But now, the cost of discovery is almost zero.",
+          "但现在，「搞清楚」的成本几乎是零。"
+        ],
+        [
+          "Just build a decent guess, flag it, show it to the users who asked for it, and you know a week later.",
+          "只要做一个像样的猜测、打上标记、拿给提出需求的用户看，一周后你就知道了。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Being cheap to build means being cheap to know.",
+          "建得便宜，就意味着知道得便宜。"
+        ],
+        [
+          "Now, for the real counter and counter-counter-argument: being cheap to build does not mean being cheap to maintain.",
+          "现在说真正的反驳，以及对这个反驳的反驳：建得便宜，不代表维护得便宜。"
+        ],
+        [
+          "Every feature you build, you're also adding support ticket volume, documentation, edge cases, security exposure, and one more thing that your users are going to ignore.",
+          "你每建一个功能，同时也增加了客服工单量、文档、边界情况、安全暴露面，以及又多了一个用户会忽略的东西。"
+        ],
+        [
+          "It's rare for a product to be expensive to build, but it's common for a product to be expensive to maintain.",
+          "很少有产品是「建起来贵」，但「维护起来贵」的产品很常见。"
+        ],
+        [
+          "That means that any organization that builds everything that's cheap to build is quickly going to be left with a bunch of features, a bunch of confusion, and a bunch of incomprehensible product.",
+          "这意味着，任何「凡是建得便宜就都建」的组织，很快就会剩下一堆功能、一堆困惑，和一个没人看得懂的产品。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Code is cheap.",
+          "代码很便宜。"
+        ],
+        [
+          "Promises aren't.",
+          "承诺不是。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Here's a path forward that explicitly distinguishes between build for learning and build for maintaining:",
+          "下面这条路，明确区分了「为了学习而建」和「为了维护而建」："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Put your metrics upfront: \"If 15% of requesters are actively using this weekly after 30 days, we'll keep it.\" Document the metric.",
+            "把指标写在前面：「如果三十天后，提出需求的用户里有 15% 每周都在用它，我们就保留。」把这个指标写进文档。"
+          ],
+          [
+            "Date it.",
+            "写上日期。"
+          ],
+          [
+            "Before you launch.",
+            "在上线之前。"
+          ]
+        ],
+        [
+          [
+            "Put a kill date on it: \"If we don't keep it by [date], it gets killed.\" And by default, it gets killed.",
+            "给它一个死亡日期：「如果到某日期我们还没决定保留，它就下掉。」默认结果是下掉。"
+          ],
+          [
+            "If you've planned for it, killing is cheap too.",
+            "如果你提前计划好了，下掉也很便宜。"
+          ]
+        ],
+        [
+          [
+            "Minimize blast radius: Mark it, put it in a cohort, label it \"experimental,\" make it explicit.",
+            "把爆炸半径压到最小：打上标记、放进一个小人群、标明「实验性」，明说。"
+          ]
+        ],
+        [
+          [
+            "Celebrate the kill: Teller's lab at X is famous for incentivizing people to kill their own ideas early, rather than the norm across companies of quietly frowning on it.",
+            "为「砍掉」庆祝：X 的 Teller 实验室以奖励人们早早砍掉自己的想法而出名，而不是行业常态那样暗暗不赞成。"
+          ],
+          [
+            "If killing is a career-impacting activity, nobody is going to really run an experiment.",
+            "如果砍掉会伤到职业前途，就没人会真去做实验。"
+          ]
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+ "figures": [
+  {
+   "id": "fig1",
+   "alt_en": "Line-shaft factory drawing where the steam engine is gone and an electric motor has replaced it",
+   "title_zh": "换了电机，传动轴没换",
+   "caption_zh": "1900 年前后，工厂把蒸汽机换成电动机，却留下了天轴、皮带和楼层布局。作者用这张图说明：真正的瓶颈常常不是动力源，而是围绕旧动力源长出来的整套结构。",
+   "how_to_read": [
+    "左侧虚线框标 “steam engine (gone)”，蒸汽机搬走了，框和管道还在原地。",
+    "左下角红字 “electric motor” 指向新电机，动力换了，位置没换。",
+    "右侧结构标 “old line shaft and belts”，天轴、皮带、楼层都没动。"
+   ],
+   "takeaway_zh": "换掉动力源容易，拆掉围着它长出来的结构才难。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig2",
+   "alt_en": "Two stacks of business, product, feature and small task, one under a small-task frame and one under a superintelligent frame",
+   "title_zh": "给多大任务，见多大能力",
+   "caption_zh": "左列写 “good for small stuff”，右列标 “the superintelligent version”，红箭头是 “the task you give”。作者说：给 agent 的任务层级，决定你能探到它能力的哪一层。",
+   "how_to_read": [
+    "左列 business、product、feature 是虚线框，最下面的 small task 是实心块——虚线是你事后才知道的范围，实心块是你真正递出去的那个任务。",
+    "右列 business 被涂红、整摞变实线，标着 “the superintelligent version”。",
+    "两处 “what you found out” 在底部两侧，指你实际测到的能力。"
+   ],
+   "takeaway_zh": "任务给到哪一层，你对模型能力的认知就停在哪一层。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig3",
+   "alt_en": "Printing press beside a tall stack of printed books and a short stack of validated ones",
+   "title_zh": "印刷快了，验证慢了两百年",
+   "caption_zh": "左边是印刷机 press，中间一摞高得多的 printed，右边只剩薄薄一叠 validated，上方一个红色对勾。作者借此对比：产出成本骤降之后，验证与确认才是真正拖时间的环节。",
+   "how_to_read": [
+    "机器下方标 “press”，中间那摞明显更高的书标 “printed”，代表产量。",
+    "右侧矮得多的一摞标 “validated”，配红色对勾，代表真正确认可用的部分。",
+    "图注前半句说 “Books got cheap”，后半句说验证多花了两百年。"
+   ],
+   "takeaway_zh": "生产成本降下来之后，验证成本就会浮出水面。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig4",
+   "alt_en": "Table of four verification layers from automated rejection to a spec written down first",
+   "title_zh": "四层验证：从测试到写清规格",
+   "caption_zh": "两列表格 Layer 与 What it looks like，列出自动拒绝、安全暴露、真实信号、先写规格四层。作者的意思是：要让 agent 提速，得先把“怎么算对”做成机器能执行的分层检查。",
+   "how_to_read": [
+    "首行 “Automated rejection” 对应 Tests、evals、type systems 这些自动门。",
+    "第二行 “Safe exposure” 是 preview 环境、feature flag、kill switch。",
+    "末行要求先写清 “What good means”，括号说团队最常跳过这一步。"
+   ],
+   "takeaway_zh": "验证要分层建，最容易被跳过的是先把“好”写清楚。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig5",
+   "alt_en": "Ladder showing 2x tools, 5x process, 10x verification and 100x decisions",
+   "title_zh": "每一档倍数，撞不同的墙",
+   "caption_zh": "阶梯从下往上标 2x、5x、10x、100x，右侧 “what breaks” 依次写着 tools、process、verification、decisions，10x 那一级用红字标出。作者用它说明：每加一个零，瓶颈就换一个位置。",
+   "how_to_read": [
+    "最底层 “2x” 对应 “tools”：只换工具，做的事和以前一样。",
+    "往上 “5x” 对 “process”、“100x” 对 “decisions”，越往上越不是工具问题。",
+    "10x 一行的 “verification” 被标红，是全文重点：多数团队第一次卡在这里。"
+   ],
+   "takeaway_zh": "倍数每加一档，瓶颈就从工具挪到流程、验证和判断。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig6",
+   "alt_en": "Table mapping each multiplier to what changes, where the bottleneck moves and the question to ask",
+   "title_zh": "四档倍数各自要改什么",
+   "caption_zh": "表格把 2x、5x、10x、100x 拆成“真正在做什么、要改什么、瓶颈移到哪、该问什么”。作者的关键判断是：倍数越高，要改的东西越靠人这一侧，从工具一路改到决策与品味。",
+   "how_to_read": [
+    "2x 行要改的是 “Your tools”，问题栏写 “What can I delegate?”。",
+    "10x 行改成 “Your verification”，瓶颈从 coordinating 移到 checking。",
+    "100x 行要改 “Your decisions”，瓶颈落到 “judgment and taste”。"
+   ],
+   "takeaway_zh": "倍数越高，要改的越不是工具，而是验证和决策方式。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig7",
+   "alt_en": "Table sorting constraints into real, inherited and verification piles",
+   "title_zh": "把“限制”分成三堆",
+   "caption_zh": "三列表格 Pile、Sounds like、What to do with it，把限制分成真实约束、继承约束、验证约束。建议很具体：真实约束立刻并行开工，继承约束逐条质询，验证约束才是该投资的真天花板。",
+   "how_to_read": [
+    "“Real constraints” 举 “Legal has to review it.”，结论是今天就并行开工。",
+    "“Inherited constraints” 举 “design review first”，要逐条质询。",
+    "第三行 “Verification constraints” 的处理栏是 “Invest here.”，后面还有一句：这是你能跑多快的真正天花板。"
+   ],
+   "takeaway_zh": "多数所谓限制是继承来的，真正该投资的是验证能力。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig8",
+   "alt_en": "Steel truck delivering on schedule to a skyscraper rising several floors a week",
+   "title_zh": "帝国大厦：材料按需到场",
+   "caption_zh": "卡车旁标着 “steel on schedule”，楼体右侧写 “several floors a week”。图注说帝国大厦只用了大约十三个月，因为材料在需要时刚好到场。作者用这个例子说明：速度快来自节拍对齐。",
+   "how_to_read": [
+    "左下卡车上方红字 “steel on schedule”，强调钢材按计划到场。",
+    "楼体右上方灰字 “several floors a week”，是这座楼的施工节拍。",
+    "图注说 “took about thirteen months”，材料在需要时到场。"
+   ],
+   "takeaway_zh": "提速的关键是让供给对上节拍，而不是铺开更多活。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig9",
+   "alt_en": "Four-quadrant matrix of risk versus ease of verification with four response modes",
+   "title_zh": "按风险与可验证性分四格",
+   "caption_zh": "横轴是 “easy to verify” 到 “hard to verify”，纵轴是 “low risk” 到 “high risk”，四格按可批量、试放、看证据、留给人分。作者要求按这两维给待办排序。",
+   "how_to_read": [
+    "左上格 “batch it” 画了十二个小方块，易验证、低风险的事可以成批交。",
+    "右上格 “ship small, watch” 只有两个实心方块加一个虚线方块。",
+    "右下格 “your human time” 单独一个红色方块，唯一留给人亲自做。"
+   ],
+   "takeaway_zh": "先按风险与可验证性分格，再决定哪些事不该占人。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig10",
+   "alt_en": "Table turning the risk and verification matrix into concrete tactics",
+   "title_zh": "四格落成具体做法",
+   "caption_zh": "与上一张矩阵同构的表格，把四格写成可执行动作：低风险又易验证的批量交 agent 加自动门禁，高风险难验证的“真产品工作”明确留给人。作者用例子说明分格不是分类游戏，而是排班表。",
+   "how_to_read": [
+    "Low risk 与 Easy to verify 交叉格写 “Batch it”，例子是纸屑级小修。",
+    "Low risk、Hard to verify 格写的是 “Ship small to a subset of users, watch, keep or roll back.”：先小范围放出去，看着，再留或回滚。",
+    "高风险格点名 pricing、core UX，写 “Spend your human time here.”。"
+   ],
+   "takeaway_zh": "人的时间要花在难验证又高风险的判断上，其余交给系统。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig11",
+   "alt_en": "Funnel from ten built to five dogfooded to two or three in a cohort to one A/B test",
+   "title_zh": "十个点子只剩一个做 A/B",
+   "caption_zh": "漏斗从上到下是 10 built、5 after dogfooding、2-3 to a small cohort、1 to A/B test。作者想说明：多数想法应在内部试用和小样本测试里被砍掉，越早砍越省，而不是全做到上线再比。",
+   "how_to_read": [
+    "顶层 “10 built” 十个方块，代表全量想法。",
+    "第二层 “5 after dogfooding” 剩五个，内部试用已经砍掉一半。",
+    "最底层 “1 to A/B test” 只剩一个红方块，图注说多数想法在上半段被砍。"
+   ],
+   "takeaway_zh": "漏斗的价值在上半段：越早砍，越省验证和决策成本。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig12",
+   "alt_en": "A person walks out of a door and comes back in, asking what a new team would build",
+   "title_zh": "走出去，再走回来问一次",
+   "caption_zh": "一个人穿过门 “walk out”，绕一圈又从 “come back in” 回来，门上方的问句是 “what would a new team build?”。作者借这个动作提出一种自查：假装从零开始，你会砍掉什么、重建什么。",
+   "how_to_read": [
+    "两条箭头分别标 “walk out” 与 “come back in”，构成一次离开再回来。",
+    "上方唯一的问题是 “what would a new team build?”，才是这张图的重点。",
+    "图注 “Walk out, come back in” 把动作和问题绑在一起。"
+   ],
+   "takeaway_zh": "用“新团队会怎么建”重问一遍，才看得出哪些包袱该扔。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig13",
+   "alt_en": "Table of five constraints agents do not fix: customer attention, decision cadence, rest of the company, collisions, taste",
+   "title_zh": "agent 修不了的五种约束",
+   "caption_zh": "三列表格列 Constraint、Why agents don't fix it、What to do about it，五行是客户注意力、决策节奏、公司其他部门、并行冲突和品味。作者在说：工程提速后，瓶颈会整块搬到组织与判断上。",
+   "how_to_read": [
+    "“Decision cadence” 说季度决策时，建得越快只是越多成品等批准。",
+    "“Collisions” 说二十条并行流会互相踩脚，解法是讲清归属和接口。",
+    "“Taste” 一行写的是 “Knowing what not to build doesn't get easier. It gets more valuable.”：知道什么不该做并没有变简单，只是更值钱了。"
+   ],
+   "takeaway_zh": "工程之外的五种约束不会因 agent 变松，反而更值钱。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig14",
+   "alt_en": "Warehouse shelves stacked with finished boxes labeled inventory, done not shipped",
+   "title_zh": "做完没上线，就是库存",
+   "caption_zh": "三层货架堆满纸箱，右侧红字写 “inventory”，下面补一句 “done, not shipped”。作者把做完却卡在评审或发布前的成果直接类比成库存：占着资金和注意力，却不产生任何用户价值。",
+   "how_to_read": [
+    "三层货架码满箱子，中间一层有一个被涂红，代表被点出的库存。",
+    "右侧 “inventory” 下方两行小字 “done, not shipped” 给出定义。",
+    "图注把话写死：done but not shipped is inventory。"
+   ],
+   "takeaway_zh": "做完而没交付的活不是进度，是压着的库存。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig15",
+   "alt_en": "Table of prerequisites and arrival signals for each multiplier from 2x to 100x",
+   "title_zh": "每一档的前置条件与到位信号",
+   "caption_zh": "三列表 Next level、Prerequisites、You've arrived when，逐档写清 2x 到 100x 要先建什么、怎么算真到位。作者的用意是把它当自检表：先说清“到了”长什么样，再谈提速。",
+   "how_to_read": [
+    "2x 行的前置是“写清任务、本地测试、审查 diff”；到位信号是“对边界清晰的简单任务，你敢信 agent 的 diff”。",
+    "10x 行要求 evals、visual regression，到位信号是 revert rate 不上升。",
+    "100x 行要求 “weekly rather than quarterly decisions”，到位是没人争结果。"
+   ],
+   "takeaway_zh": "先定义“到位”长什么样，再一档一档往上加零。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig16",
+   "alt_en": "Line chart of revert rate: checks skipped rises with the multiplier while checks built stays flat",
+   "title_zh": "跳过检查，回滚率随倍数上扬",
+   "caption_zh": "纵轴是 “revert rate”，横轴从 2x 到 100x。虚线 “checks skipped” 随倍数一路陡升，实线 “checks built” 几乎贴地。作者用两条线的分叉说明：提速本身不抬回滚率，省掉检查才抬。",
+   "how_to_read": [
+    "纵轴只标 “revert rate”，横轴四档是 “2x、5x、10x、100x”。",
+    "橙色虚线标 “checks skipped”，从 5x 起就开始抬升，10x 之后差距最大。",
+    "黑线 “checks built” 到 100x 仍水平，图注说逐档加零并盯回滚率。"
+   ],
+   "takeaway_zh": "回滚率的分叉来自检查建没建，而不是倍数本身。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig17",
+   "alt_en": "Prompt card asking an agent to rewrite the roadmap as if building were ten times cheaper",
+   "title_zh": "一段可以直接拿去问的提示",
+   "caption_zh": "灰色代码块里是一段完整提示：先给 roadmap 和 backlog，再假设构建成本降到十分之一、评审与用户注意力不变，要求重写路线图、把估算除以 30、并分清三类约束。它是可照抄的工具。",
+   "how_to_read": [
+    "开头要求填入 “[roadmap]” 与 “[backlog]”，把上下文交给 agent。",
+    "核心假设是构建便宜十倍，但 “same review capacity” 不变。",
+    "动作是 “Divide each estimate by 30”，再分清三类约束。"
+   ],
+   "takeaway_zh": "把假设写成具体问题，agent 才会给出突破当前节奏的答案。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig18",
+   "alt_en": "Pangram badge showing the text is 99 percent human-written",
+   "title_zh": "文末的人写检测结果",
+   "caption_zh": "一张 Pangram 检测卡片：标题 “Fully Human-Written”，进度条几乎全绿，标注 AI 1%、AI-assisted 0%、Human 99%。这是全文最后一张配图，用来公示这篇文章本身由人写成，而不是模型代笔。",
+   "how_to_read": [
+    "顶部标题 “Fully Human-Written”，下方一条几乎填满的绿色进度条。",
+    "图例三行分别是 “AI 1%”、“AI-assisted 0%”、“Human 99%”。",
+    "底部一行是 Pangram 的结论：this text was written by a human。"
+   ],
+   "takeaway_zh": "一张检测截图，用来证明这篇长文是人写的。",
+   "frame_note_zh": ""
+  }
+ ]
+}

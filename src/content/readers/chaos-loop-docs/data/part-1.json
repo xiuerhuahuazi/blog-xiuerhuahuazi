@@ -1,0 +1,168 @@
+{
+  "id": "loop",
+  "num": "01",
+  "level": 2,
+  "head_en": "The chaos loop",
+  "head_zh": "混沌循环",
+  "gist_zh": "循环本身很简单：挑场景 → 跑测试载体 → 读遥测 → 提选项 → 人拍板 → 部署到预发 → 重跑。难点不在循环，而在让它一次跑两周都不跑偏，并且把「难以撤销的决定」留给人。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "A few thousand internal users on one machine told us nothing about whether the service would survive launch, and we obviously didn't have launch traffic to test with.",
+          "一台机器上几千个内部用户，完全说明不了这服务能不能扛住发布，而我们显然也没有发布流量可以拿来测。"
+        ],
+        [
+          "We wanted real evidence to decide how fast we could roll out.",
+          "我们想要真实的证据，来决定能多快地把量放上去。"
+        ],
+        [
+          "So on September 4, about two weeks before launch, I had Claude drive a staging cluster that mirrored production at over a million synthetic docs a day and break core components on purpose.",
+          "于是在 9 月 4 日，也就是发布前大约两周，我让 Claude 去驱动一个镜像了生产环境的预发集群，每天造一百万份以上的合成文档，并故意弄坏核心组件。"
+        ],
+        [
+          "And then...",
+          "然后……"
+        ],
+        [
+          "I just left it running (I've included the full cost at the end of this article).",
+          "我就只是让它一直跑着（这篇文章末尾我列出了完整的花费）。"
+        ],
+        [
+          "My setup was pretty simple.",
+          "我的搭法很简单。"
+        ],
+        [
+          "The loop was a session in Claude Code that I left running: pick a scenario, run the harness, read the telemetry, propose a fix, ship it to staging, repeat.",
+          "这个循环，就是我在 Claude Code 里一直开着的一个会话：挑一个场景、跑测试载体、读遥测、提修复方案、发到预发、重复。"
+        ],
+        [
+          "That session acted as a coordinator and handed most of the work to sub-agents.",
+          "那个会话充当调度者，把大部分活派给子智能体。"
+        ],
+        [
+          "In the busiest week, that usually meant about 11 sub-agents running at a time, and 30 at the peak.",
+          "最忙的一周，通常同时有大约 11 个子智能体在跑，峰值到 30 个。"
+        ],
+        [
+          "The coordinator also talked to our internal variant of Claude Tag (beta) via the Slack MCP to learn from other infrastructure teams at Anthropic who had scaled similar services.",
+          "调度者还通过 Slack MCP，跟我们的内部版 Claude Tag（beta）聊，去向 Anthropic 内部其他扩展过类似服务的团队取经。"
+        ],
+        [
+          "Their agents checked our scaling approach for pitfalls they’d already hit.",
+          "他们的智能体拿自己踩过的坑，来检查我们的扩展方案。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The fun part was picking scenarios I thought were paranoid:",
+          "有意思的部分，是挑那些我认为偏执的场景："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "10M new docs created in a single day",
+            "单日新建 1000 万份文档"
+          ]
+        ],
+        [
+          [
+            "22,000 live connections reconnecting at once",
+            "22,000 条实时连接同时重连"
+          ]
+        ],
+        [
+          [
+            "One hot doc with hundreds of viewers, a server killed while it was still loading a doc, and the database stalling",
+            "一份有几百人围观的热文档，加上一台服务器在还在加载文档时被杀掉，数据库再卡住"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Each iteration looked the same.",
+          "每一轮看起来都一样。"
+        ],
+        [
+          "Our testing harness selected a feature like document creation and pushed creation to saturation.",
+          "我们的测试载体挑一个功能，比如文档创建，把创建打到饱和。"
+        ],
+        [
+          "Claude then read telemetry using the Datadog MCP and came back with a short menu of options and a recommendation.",
+          "然后 Claude 用 Datadog MCP 读遥测，回来给出一个短短的选项菜单和一条推荐。"
+        ],
+        [
+          "If the recommendation was easy to undo, Claude wrote and deployed the change to staging and reran the test.",
+          "如果推荐的做法容易撤销，Claude 就写好改动、部署到预发，再重跑测试。"
+        ],
+        [
+          "We had telemetry on every operation the service ran.",
+          "服务跑的每一个操作，我们都有遥测。"
+        ],
+        [
+          "Every database query, for example, reported its name and how many rows it scanned versus how many it returned, so Claude could spot a bad query and rewrite it.",
+          "比如每一次数据库查询，都会报告它的名字、扫了多少行、返回了多少行，这样 Claude 就能发现坏的查询并把它重写。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig1"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Before the loop started, I told Claude which decisions needed my approval; basically anything hard to undo, like changing the database schema or key layout, or changing how a doc is stored and materialized.",
+          "在循环开始之前，我告诉过 Claude 哪些决定需要我来批：基本上就是任何难以撤销的事，比如改数据库 schema、改键的布局，或者改一份文档如何存储与物化。"
+        ],
+        [
+          "When Claude ran into one of those, it stopped and asked me, usually with a recommendation that I ended up approving.",
+          "当 Claude 撞上这类决定，它会停下来问我，通常还带着一条推荐，而我最后大多批了。"
+        ],
+        [
+          "Schema changes were the classic case where I wanted to be consulted: there are usually a few reasonable answers, and changing directions is often painful.",
+          "schema 改动是我最想被征询的典型情况：通常有好几个都说得通的答案，而中途换方向往往很痛。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "And during the whole testing process, Claude had to conform to two invariants:",
+          "而且在整个测试过程中，Claude 必须遵守两条不变量："
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "1. Docs had to open almost instantly (even ones with a long history)",
+          "1. 文档必须几乎瞬间打开（历史很长的也一样）"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "2. Once the server acknowledged an edit, tests had to show the edit was still there",
+          "2. 服务器一旦确认了某次编辑，测试就必须证明确实没丢"
+        ]
+      ]
+    }
+  ]
+}

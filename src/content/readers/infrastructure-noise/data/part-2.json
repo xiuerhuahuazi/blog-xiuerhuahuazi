@@ -1,0 +1,115 @@
+{
+  "id": "how-this-affects-measurement",
+  "num": "02",
+  "level": 2,
+  "head_en": "How this affects measurement",
+  "head_zh": "这如何影响测量结果",
+  "gist_zh": "约 3x 以内，追加资源只是在修补基础设施可靠性；超过 3x 后，额外资源让大依赖、重子进程、吃内存的测试套件等策略变得可行，开始改变评测衡量的能力。文中以 bn-fit-modify 说明模型默认策略的差异，并在 SWE-bench 上跨 227 题、每题 10 个样本复现：5x 内存相比 1x 只高 1.54 个百分点。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Up to roughly 3x Terminal-Bench specs, the additional resources fix infrastructure reliability problems, namely transient resource spikes.",
+          "在 Terminal-Bench 规格的大约 3x 以内，追加的资源修复的是基础设施可靠性问题，也就是瞬时资源尖峰。"
+        ],
+        [
+          "The sandboxing provider used by the Terminal-Bench maintainers is implicitly doing this behind the scenes; the eval gets more stable without getting easier.",
+          "Terminal-Bench 维护者所用的沙箱提供商，其实正在幕后隐含地做这件事；评测变得更稳定，却没有变得更容易。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Above the 3x mark, however, additional resources start actively helping the agent solve problems it couldn't solve before, which shows that limits can actually change what the eval measures.",
+          "然而，超过 3x 这个刻度后，追加的资源开始主动帮助智能体解决它原本解决不了的问题——这说明，资源限制确实可以改变评测衡量的东西。"
+        ],
+        [
+          "Tight limits inadvertently reward very efficient strategies, while generous limits are more forgiving and reward agents that can better exploit all available resources.",
+          "紧的限制会无意中奖励非常高效的策略，而宽松的限制更宽容，奖励的是能更好利用所有可用资源的智能体。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "An agent that writes lean, efficient code very fast will do well under tight constraints.",
+          "一个能飞快写出精简、高效代码的智能体，在紧张的约束下会表现很好。"
+        ],
+        [
+          "An agent that brute-forces solutions with heavyweight tools will do well under generous ones.",
+          "一个用重量级工具蛮力求解的智能体，在宽松的约束下会表现很好。"
+        ],
+        [
+          "Both are legitimate things to test, but collapsing them into a single score without specifying the resource configuration makes the differences—and real-world generalizability—hard to interpret.",
+          "两者都是值得测试的正当能力，但如果不说明资源配置就把它们压成一个分数，这些差异——以及对现实世界的可推广性——就很难解读了。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "On `bn-fit-modify`, a Terminal-Bench task requiring Bayesian network fitting, some models’ first move is to install the standard Python data science stack: `pandas`, `networkx`, `scikit-learn,` and all their toolchain.",
+          "在 `bn-fit-modify` 这个需要拟合贝叶斯网络的 Terminal-Bench 任务上，有些模型的第一步是安装标准的 Python 数据科学工具链：`pandas`、`networkx`、`scikit-learn`，以及整套配套工具。"
+        ],
+        [
+          "Under generous limits, this works.",
+          "在宽松的限制下，这样做可行。"
+        ],
+        [
+          "Under tight ones, the pod runs out of memory during installation, before the agent writes a single line of solution code.",
+          "在紧张的限制下，pod 会在安装过程中耗尽内存——此时智能体连一行解题代码都还没写。"
+        ],
+        [
+          "A leaner strategy exists (implementing the math from scratch using only the standard library), and some models do default to it.",
+          "也有更精简的路线（只用标准库从头实现数学），有些模型确实默认走这条路。"
+        ],
+        [
+          "Others don’t.",
+          "另一些模型则不会。"
+        ],
+        [
+          "Different models have different default approaches, and the resource configuration determines which of those approaches happen to <span class='typo' data-typo='0'>succeed.We</span> replicated the core finding across different Anthropic models.",
+          "不同模型有不同的默认路线，而资源配置决定了其中哪条路线恰好能<span class='typo' data-typo='0'>成功。我们</span>在 Anthropic 的不同模型上复现了这一核心发现。"
+        ],
+        [
+          "The direction of the effect was consistent, while the magnitude varied.",
+          "效应的方向一致，只是幅度不同。"
+        ],
+        [
+          "The same trends seem to hold on models other than Claude, but we haven’t rigorously tested them.",
+          "在 Claude 之外的模型上，同样的趋势似乎也成立，但我们尚未严格测试。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We also tested whether this pattern holds on evals outside Terminal-Bench by running a crossover experiment on SWE-bench.",
+          "我们还在 SWE-bench 上运行了一次交叉实验，以检验这个规律在 Terminal-Bench 之外的评测上是否成立。"
+        ],
+        [
+          "We varied the total available RAM up to 5x the baseline across 227 problems with 10 samples each.",
+          "我们在 227 道题、每题 10 个样本上，把可用内存总量变化到基线的 5 倍。"
+        ],
+        [
+          "The same effect held, though the magnitude was smaller: Scores again increased monotonically with RAM, but were only 1.54 percentage points higher at 5x than 1x.",
+          "同样的效应成立，只是幅度更小：分数再次随 RAM 单调上升，但 5x 仅比 1x 高 1.54 个百分点。"
+        ],
+        [
+          "SWE-bench tasks are less resource-intensive, so a smaller effect is expected, but it shows resource allocation isn't neutral there either.",
+          "SWE-bench 的任务资源开销更小，效应更小也在意料之中；但它说明，资源分配在那里同样不是中性的。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig1"
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "termPatterns": [
+    {
+      "key": "urdf",
+      "en": "\\bURDF\\b",
+      "enFlags": "",
+      "zh": "URDF"
+    },
+    {
+      "key": "tf2",
+      "en": "\\btf2\\b",
+      "enFlags": "i",
+      "zh": "tf2"
+    },
+    {
+      "key": "ros2_control",
+      "en": "\\bros2_control\\b",
+      "enFlags": "",
+      "zh": "ros2_control"
+    },
+    {
+      "key": "nav2",
+      "en": "\\bNav2\\b",
+      "enFlags": "",
+      "zh": "Nav2"
+    },
+    {
+      "key": "slam",
+      "en": "\\bSLAM\\b",
+      "enFlags": "",
+      "zh": "SLAM"
+    },
+    {
+      "key": "moveit2",
+      "en": "\\bMoveIt( 2)?\\b",
+      "enFlags": "",
+      "zh": "MoveIt 2"
+    },
+    {
+      "key": "gazebo",
+      "en": "\\bGazebo\\b",
+      "enFlags": "",
+      "zh": "Gazebo"
+    },
+    {
+      "key": "pid",
+      "en": "\\bPID\\b",
+      "enFlags": "",
+      "zh": "PID"
+    },
+    {
+      "key": "lqr",
+      "en": "\\bLQR\\b",
+      "enFlags": "",
+      "zh": "LQR"
+    },
+    {
+      "key": "mpc",
+      "en": "\\bMPC\\b",
+      "enFlags": "",
+      "zh": "MPC"
+    },
+    {
+      "key": "state_space",
+      "en": "state[ -]space",
+      "enFlags": "i",
+      "zh": "状态空间"
+    },
+    {
+      "key": "closed_loop",
+      "en": "closed[ -]loop",
+      "enFlags": "i",
+      "zh": "闭环"
+    },
+    {
+      "key": "kalman_filter",
+      "en": "Kalman filters?",
+      "enFlags": "",
+      "zh": "卡尔曼滤波"
+    },
+    {
+      "key": "pwm",
+      "en": "\\bPWM\\b",
+      "enFlags": "",
+      "zh": "PWM"
+    },
+    {
+      "key": "imu",
+      "en": "\\bIMU\\b",
+      "enFlags": "",
+      "zh": "IMU"
+    },
+    {
+      "key": "servo",
+      "en": "\\bservos?\\b",
+      "enFlags": "i",
+      "zh": "舵机"
+    },
+    {
+      "key": "encoder",
+      "en": "\\bencoders?\\b",
+      "enFlags": "i",
+      "zh": "编码器"
+    },
+    {
+      "key": "bldc",
+      "en": "brushless",
+      "enFlags": "i",
+      "zh": "无刷电机"
+    },
+    {
+      "key": "h_bridge",
+      "en": "H[ -]bridge",
+      "enFlags": "i",
+      "zh": "H 桥"
+    },
+    {
+      "key": "policy",
+      "en": "\\bpolic(y|ies)\\b",
+      "enFlags": "i",
+      "zh": "策略"
+    },
+    {
+      "key": "imitation_learning",
+      "en": "imitation learning",
+      "enFlags": "i",
+      "zh": "模仿学习"
+    },
+    {
+      "key": "reinforcement_learning",
+      "en": "reinforcement learning|\\bRL\\b",
+      "enFlags": "",
+      "zh": "强化学习"
+    },
+    {
+      "key": "sim2real",
+      "en": "sim[ -]to[ -]real",
+      "enFlags": "i",
+      "zh": "仿真到现实"
+    },
+    {
+      "key": "vla",
+      "en": "\\bVLA\\b|vision[ -]language[ -]action",
+      "enFlags": "i",
+      "zh": "(?<![A-Za-z])VLA(?![A-Za-z])"
+    },
+    {
+      "key": "cad",
+      "en": "\\bCAD\\b",
+      "enFlags": "",
+      "zh": "CAD"
+    },
+    {
+      "key": "tolerance",
+      "en": "tolerances?",
+      "enFlags": "i",
+      "zh": "公差"
+    },
+    {
+      "key": "backlash",
+      "en": "\\bbacklash\\b",
+      "enFlags": "i",
+      "zh": "背隙"
+    },
+    {
+      "key": "gear_ratio",
+      "en": "\\bgear ratios?\\b",
+      "enFlags": "i",
+      "zh": "减速比"
+    },
+    {
+      "key": "kinematics",
+      "en": "kinematics?",
+      "enFlags": "i",
+      "zh": "运动学"
+    },
+    {
+      "key": "inverse_kinematics",
+      "en": "inverse kinematics|\\bIK\\b",
+      "enFlags": "",
+      "zh": "逆运动学"
+    },
+    {
+      "key": "jacobian",
+      "en": "Jacobians?",
+      "enFlags": "i",
+      "zh": "雅可比"
+    },
+    {
+      "key": "dof",
+      "en": "\\bDoF\\b|degrees? of freedom",
+      "enFlags": "i",
+      "zh": "自由度"
+    },
+    {
+      "key": "actuator",
+      "en": "actuators?",
+      "enFlags": "i",
+      "zh": "执行器"
+    },
+    {
+      "key": "gripper",
+      "en": "grippers?",
+      "enFlags": "i",
+      "zh": "夹爪"
+    },
+    {
+      "key": "teleop",
+      "en": "teleop(eration)?",
+      "enFlags": "i",
+      "zh": "遥操作"
+    },
+    {
+      "key": "lidar",
+      "en": "(?<![A-Za-z])lidars?(?![A-Za-z])",
+      "enFlags": "i",
+      "zh": "激光雷达"
+    },
+    {
+      "key": "sensor_fusion",
+      "en": "sensor fusion",
+      "enFlags": "i",
+      "zh": "传感器融合"
+    },
+    {
+      "key": "odometry",
+      "en": "odometry",
+      "enFlags": "i",
+      "zh": "里程计"
+    },
+    {
+      "key": "singularity",
+      "en": "singularit(y|ies)",
+      "enFlags": "i",
+      "zh": "奇异点"
+    },
+    {
+      "key": "diffusion_policy",
+      "en": "diffusion policy",
+      "enFlags": "i",
+      "zh": "扩散策略"
+    },
+    {
+      "key": "ros2",
+      "en": "\\bROS ?2\\b",
+      "enFlags": "",
+      "zh": "ROS 2"
+    },
+    {
+      "key": "locomotion",
+      "en": "\\blocomotion\\b",
+      "enFlags": "i",
+      "zh": "足式运动"
+    }
+  ],
+  "figureAssets": {
+    "figF": {
+      "still": "figF.webp",
+      "anim": null
+    }
+  }
+}

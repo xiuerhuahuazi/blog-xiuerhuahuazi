@@ -1,0 +1,31 @@
+{
+  "id": "static",
+  "num": "04",
+  "level": 2,
+  "head_en": "Dynamic vs static workflows",
+  "head_zh": "动态与静态工作流的区别",
+  "gist_zh": "静态工作流（Agent SDK、claude -p）必须覆盖所有边界情况，所以趋于通用；动态工作流则是 Claude 现写一套只为眼前任务服务的运行框架。两者的差别就是「通用研究报告」和「具体建议」的差别。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "You may have previously created a static workflow using the Claude Agent SDK or `claude -p` to coordinate multiple instances of Claude Code together.",
+          "你以前可能用 Claude Agent SDK 或 `claude -p` 建过静态工作流，把多个 Claude Code 实例协调起来。"
+        ],
+        [
+          "But because static workflows need to work for all edge cases, they are usually more generic.",
+          "但静态工作流得覆盖所有边界情况，所以通常更通用。"
+        ],
+        [
+          "With <a data-link='L9'>Claude Opus 4.8</a> and dynamic workflows, Claude is now intelligent enough to write a custom harness tailor-made for your use case.",
+          "有了 <a data-link='L9'>Claude Opus 4.8</a> 和动态工作流，Claude 现在聪明到能为你的具体场景现写一套量身定制的运行框架。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig2"
+    }
+  ]
+}

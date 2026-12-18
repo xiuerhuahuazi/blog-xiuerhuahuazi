@@ -1,0 +1,529 @@
+{
+  "id": "principles",
+  "num": "03",
+  "level": 2,
+  "head_en": "Principles for writing effective tools",
+  "head_zh": "写出有效工具的几条原则",
+  "gist_zh": "五条原则，落点都是同一个：让智能体下一步做对决策。选对要做的工具、用命名空间划清边界、只返回有意义的上下文、为 token 效率优化返回、把工具描述当成提示词来打磨——每条都配了正反例或具体字段。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "In this section, we distill our learnings into a few guiding principles for writing effective tools.",
+          "这一节，我们把一路学到的东西提炼成几条指导原则，用来写出有效的工具。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Choosing the right tools for agents",
+      "zh": "为智能体选对工具"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "More tools don’t always lead to better outcomes.",
+          "工具越多，并不总是带来越好的结果。"
+        ],
+        [
+          "A common error we’ve observed is tools that merely wrap existing software functionality or API endpoints—whether or not the tools are appropriate for agents.",
+          "我们观察到一个常见错误：只是把现有的软件功能或 API 端点包一层，做成工具——却不考虑这些工具是否适合智能体。"
+        ],
+        [
+          "This is because agents have distinct “affordances” to traditional software—that is, they have different ways of perceiving the potential actions they can take with <span class='typo' data-typo='0'>those tools</span><sup class='tn' data-note='N4'>4</sup>",
+          "这是因为智能体相对于传统软件有着不同的“可供性”（affordances）——也就是说，它们感知「自己能用这些工具做哪些事」的方式不一样。<sup class='tn' data-note='N4'>4</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "LLM agents have limited \"context\" (that is, there are limits to how much information they can process at once), whereas computer memory is cheap and abundant.",
+          "LLM 智能体的“上下文”是有限的（也就是说，它们一次能处理的信息量有上限），而计算机内存既便宜又充裕。"
+        ],
+        [
+          "Consider the task of searching for a contact in an address book.",
+          "想想在通讯录里查找一位联系人的任务。"
+        ],
+        [
+          "Traditional software programs can efficiently store and process a list of contacts one at a time, checking each one before moving on.",
+          "传统软件可以高效地存储并逐个处理联系人列表：检查完一个，再接着下一个。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "However, if an LLM agent uses a tool that returns ALL contacts and then has to read through each one token-by-token, it's wasting its limited context space on irrelevant information (imagine searching for a contact in your address book by reading each page from top-to-bottom—that is, via brute-force search).",
+          "然而，如果一个 LLM 智能体用的工具会返回全部联系人，然后它还得逐个 token 读过去，那就是把有限的上下文空间浪费在无关信息上（想象一下，查通讯录时从第一页自上而下逐页读到最后一页——也就是暴力搜索）。"
+        ],
+        [
+          "The better and more natural approach (for agents and humans alike) is to skip to the relevant page first (perhaps finding it alphabetically).",
+          "更好也更自然的做法（对智能体和人类都一样）是先直接翻到相关的那一页（比如按字母顺序找）。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We recommend building a few thoughtful tools targeting specific high-impact workflows, which match your evaluation tasks and scaling up from there.",
+          "我们建议先围绕几个影响最大的具体工作流，做出少量经过认真设计的工具，让它们与你手上的评测任务对得上，再从这里逐步扩展。"
+        ],
+        [
+          "In the address book case, you might choose to implement a search_contacts or message_contact tool instead of a list_contacts tool.",
+          "在通讯录这个例子里，你可以选择实现一个 search_contacts 或 message_contact 工具，而不是一个 list_contacts 工具。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Tools can consolidate functionality, handling potentially <em>multiple</em> discrete operations (or API calls) under the hood.",
+          "工具可以整合功能，在底层把可能涉及的<em>多个</em>离散操作（或 API 调用）一并处理掉。"
+        ],
+        [
+          "For example, tools can enrich tool responses with related metadata or handle frequently chained, multi-step tasks in a single tool call.",
+          "例如，工具可以在返回结果里补充相关联的元数据，也可以在单次工具调用中处理经常需要串联的多步任务。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Here are some examples:",
+          "下面是一些例子："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Instead of implementing a list_users, list_events, and create_event tools, consider implementing a schedule_event tool which finds availability and schedules an event.",
+            "与其分别实现 list_users、list_events 和 create_event 三个工具，不如考虑实现一个 schedule_event 工具，让它自己查找空闲时段并安排日程。"
+          ]
+        ],
+        [
+          [
+            "Instead of implementing a read_logs tool, consider implementing a search_logs tool which only returns relevant log lines and some surrounding context.",
+            "与其实现一个 read_logs 工具，不如考虑实现一个 search_logs 工具，只返回相关的日志行以及前后的一些上下文。"
+          ]
+        ],
+        [
+          [
+            "Instead of implementing get_customer_by_id, list_transactions, and list_notes tools, implement a get_customer_context tool which compiles all of a customer’s recent & relevant information all at once.",
+            "与其实现 get_customer_by_id、list_transactions 和 list_notes 三个工具，不如实现一个 get_customer_context 工具，一次性汇总某位客户近期所有相关的信息。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Make sure each tool you build has a clear, distinct purpose.",
+          "确保你做的每个工具都有清晰、独特的用途。"
+        ],
+        [
+          "Tools should enable agents to subdivide and solve tasks in much the same way that a human would, given access to the same underlying resources, and simultaneously reduce the context that would have otherwise been consumed by intermediate outputs.",
+          "工具应当让智能体能够像拥有同样底层资源的人类那样，把任务拆开、逐一解决；同时还要减少那些原本会被中间输出占掉的上下文。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Too many tools or overlapping tools can also distract agents from pursuing efficient strategies.",
+          "工具太多，或者工具之间功能重叠，也会分散智能体的注意力，让它偏离高效的策略。"
+        ],
+        [
+          "Careful, selective planning of the tools you build (or don’t build) can really pay off.",
+          "认真而有选择地规划要做（以及不做）哪些工具，真的会有回报。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Namespacing your tools",
+      "zh": "给工具加命名空间"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Your AI agents will potentially gain access to dozens of MCP servers and hundreds of different tools–including those by other developers.",
+          "你的 AI 智能体未来可能要面对几十个 MCP 服务器和数百种不同的工具——其中还包括其他开发者写的工具。"
+        ],
+        [
+          "When tools overlap in function or have a vague purpose, agents can get confused about which ones to use.",
+          "当工具功能重叠或用途含混时，智能体就会搞不清该用哪一个。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Namespacing (grouping related tools under common prefixes) can help delineate boundaries between lots of tools; MCP clients sometimes do this by default.",
+          "命名空间（把相关的工具归到共同的前缀之下）有助于在大量工具之间划清边界；MCP 客户端有时会默认这样做。"
+        ],
+        [
+          "For example, namespacing tools by service (e.g., asana_search, jira_search) and by resource (e.g., asana_projects_search, asana_users_search), can help agents select the right tools at the right time.",
+          "例如，按服务给工具加命名空间（比如 asana_search、jira_search），再按资源细分（比如 asana_projects_search、asana_users_search），能帮助智能体在合适的时机选到合适的工具。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We have found selecting between prefix- and suffix-based namespacing to have non-trivial effects on our tool-use evaluations.",
+          "我们发现，在前缀式命名空间和后缀式命名空间之间做选择，会对我们的工具使用评测产生不小的影响。"
+        ],
+        [
+          "Effects vary by LLM and we encourage you to choose a naming scheme according to your own evaluations.",
+          "效果因 LLM 而异，我们建议你根据自己的评测来选择命名方案。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Agents might call the wrong tools, call the right tools with the wrong parameters, call too few tools, or process tool responses incorrectly.",
+          "智能体可能调用错的工具、用错的参数调用对的工具、该调用的工具调用得太少，或者错误地处理工具返回。"
+        ],
+        [
+          "By selectively implementing tools whose names reflect natural subdivisions of tasks, you simultaneously reduce the number of tools and tool descriptions loaded into the agent’s context and offload agentic computation from the agent’s context back into the tool calls themselves.",
+          "有选择地实现那些名称本身就反映任务自然划分的工具，可以同时减少载入智能体上下文的工具数量和工具描述，并把本来要由智能体在上下文里完成的那部分计算，转交给工具调用本身。"
+        ],
+        [
+          "This reduces an agent’s overall risk of making mistakes.",
+          "这样就能降低智能体整体上出错的风险。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Returning meaningful context from your tools",
+      "zh": "让工具返回有意义的上下文"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In the same vein, tool implementations should take care to return only high signal information back to agents.",
+          "同样，工具的实现要注意只把高信号的信息返回给智能体。"
+        ],
+        [
+          "They should prioritize contextual relevance over flexibility, and eschew low-level technical identifiers (for example: uuid, 256px_image_url, mime_type).",
+          "它们应当把上下文相关性放在灵活性之前，并避开底层技术标识符（例如 uuid、256px_image_url、mime_type）。"
+        ],
+        [
+          "Fields like name, image_url, and file_type are much more likely to directly inform agents’ downstream actions and responses.",
+          "像 name、image_url 和 file_type 这样的字段，更有可能直接为智能体的下游动作和回复提供依据。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Agents also tend to grapple with natural language names, terms, or identifiers significantly more successfully than they do with cryptic identifiers.",
+          "智能体处理自然语言的名字、术语或标识时，也往往比面对晦涩的标识符要成功得多。"
+        ],
+        [
+          "We’ve found that merely resolving arbitrary alphanumeric UUIDs to more semantically meaningful and interpretable language (or even a 0-indexed ID scheme) significantly improves Claude’s precision in retrieval tasks by reducing hallucinations.<sup class='tn' data-note='N5'>5</sup>",
+          "我们发现，仅仅是把任意的字母数字 UUID 解析成语义更明确、更易理解的语言（哪怕只是从 0 开始编号的 ID），就能明显减少幻觉，从而提升 Claude 在检索任务中的精确度。<sup class='tn' data-note='N5'>5</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In some instances, agents may require the flexibility to interact with both natural language and technical identifiers outputs, if only to trigger downstream tool calls (for example, search_user(name=’jane’) → send_message(id=12345)).",
+          "在有些情况下，智能体可能需要同时面对自然语言与技术标识符两类输出——哪怕只是为了接上下游的工具调用（例如 search_user(name=’jane’) → send_message(id=12345)）——工具就得为此留出灵活性。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "You can enable both by exposing a simple response_format enum parameter in your tool, allowing your agent to control whether tools return “concise” or “detailed” responses (images below).",
+          "你可以在工具里暴露一个简单的 response_format 枚举参数，让智能体自己控制工具返回“简洁”（concise）还是“详细”（detailed）的响应（见下图），从而同时支持这两种输出。"
+        ],
+        [
+          "You can add more formats for even greater flexibility, similar to GraphQL where you can choose exactly which pieces of information you want to receive.",
+          "你还可以增加更多格式，获得更大的灵活性——就像 GraphQL 那样，可以精确选择自己想要的字段。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Here is an example ResponseFormat enum to control tool response verbosity:",
+          "下面是一个 ResponseFormat 枚举的示例，用来控制工具返回的详细程度："
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "示例代码：ResponseFormat 枚举（英文原文）",
+      "note_zh": "控制工具返回的详细程度：detailed 或 concise。",
+      "text": "enum ResponseFormat {\n   DETAILED = \"detailed\",\n   CONCISE = \"concise\"\n}"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Here’s an example of a detailed tool response (206 tokens):",
+          "下面是一个“详细”工具返回的示例（206 个 token）："
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig4"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Here’s an example of a concise tool response (72 tokens):",
+          "下面是一个“简洁”工具返回的示例（72 个 token）："
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig5"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Slack threads and thread replies are identified by unique thread_ts which are required to fetch thread replies.",
+          "Slack 的帖子和帖内回复都用唯一的 thread_ts 来标识，而获取帖内回复必须用到 thread_ts。"
+        ],
+        [
+          "thread_ts and other IDs (channel_id, user_id) can be retrieved from a “detailed” tool response to enable further tool calls that require these.",
+          "thread_ts 以及其他 ID（channel_id、user_id）可以从“detailed”的工具返回里取到，用来发起需要这些 ID 的后续工具调用。"
+        ],
+        [
+          "“concise” tool responses return only thread content and exclude IDs.",
+          "“concise”的工具返回只包含帖子内容，不包含任何 ID。"
+        ],
+        [
+          "In this example, we use ~⅓ of the tokens with “concise” tool responses.<sup class='tn' data-note='N6'>6</sup>",
+          "在这个示例里，用“concise”的工具返回只花了约三分之一的 token。<sup class='tn' data-note='N6'>6</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Even your tool response structure—for example XML, JSON, or Markdown—can have an impact on evaluation performance: there is no one-size-fits-all solution.",
+          "就连工具的返回结构——比如 XML、JSON 或 Markdown——也会影响评测表现：并不存在放之四海而皆准的方案。"
+        ],
+        [
+          "This is because LLMs are trained on next-token prediction and tend to perform better with formats that match their training data.",
+          "这是因为 LLM 是按「预测下一个 token」训练的，往往在格式与训练数据相符时表现更好。"
+        ],
+        [
+          "The optimal response structure will vary widely by task and agent.",
+          "最优的返回结构会因任务和智能体不同而差别很大。"
+        ],
+        [
+          "We encourage you to select the best response structure based on your own evaluation.",
+          "我们建议你根据自己的评测，挑出最适合的返回结构。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Optimizing tool responses for token efficiency",
+      "zh": "为 token 效率优化工具返回"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Optimizing the quality of context is important.",
+          "优化上下文的质量很重要。"
+        ],
+        [
+          "But so is optimizing the <em>quantity</em> of context returned back to agents in tool responses.",
+          "但优化工具返回给智能体的上下文<em>数量</em>同样重要。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We suggest implementing some combination of pagination, range selection, filtering, and/or truncation with sensible default parameter values for any tool responses that could use up lots of context.",
+          "对于任何可能吃掉大量上下文的工具返回，我们建议采用分页、范围选择、过滤和/或截断等若干手段的组合，并给出合理的默认参数值。"
+        ],
+        [
+          "For Claude Code, we restrict tool responses to 25,000 tokens by default.",
+          "对 Claude Code，我们默认把工具返回限制在 25,000 个 token 以内。"
+        ],
+        [
+          "We expect the effective context length of agents to grow over time, but the need for context-efficient tools to remain.",
+          "我们预计智能体的有效上下文长度会随时间增长，但「工具要节省上下文」这个需求会一直存在。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "If you choose to truncate responses, be sure to steer agents with helpful instructions.",
+          "如果你选择截断返回结果，一定要用有用的说明来引导智能体。"
+        ],
+        [
+          "You can directly encourage agents to pursue more token-efficient strategies, like making many small and targeted searches instead of a single, broad search for a knowledge retrieval task.",
+          "你可以直接鼓励智能体采用更省 token 的策略，比如做知识检索时，宁可多次做小范围、有针对性的搜索，也不要一次做漫无边际的大搜索。"
+        ],
+        [
+          "Similarly, if a tool call raises an error (for example, during input validation), you can prompt-engineer your error responses to clearly communicate specific and actionable improvements, rather than opaque error codes or tracebacks.",
+          "同样，如果某个工具调用报错（比如在输入校验环节），你可以用提示工程来设计错误返回，清楚地告诉对方需要做哪些具体、可操作的改进，而不是甩出一个看不懂的错误码或堆栈。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Here’s an example of a truncated tool response:",
+          "下面是一个被截断的工具返回示例："
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig6"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Here’s an example of an unhelpful error response:",
+          "下面是一个没什么帮助的错误返回示例："
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig7"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Here’s an example of a helpful error response:",
+          "下面是一个有帮助的错误返回示例："
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig8"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Tool truncation and error responses can steer agents towards more token-efficient tool-use behaviors (using filters or pagination) or give examples of correctly formatted tool inputs.",
+          "工具的截断与错误返回可以引导智能体采取更省 token 的工具使用方式（比如使用过滤或分页），或者直接给出格式正确的工具输入示例。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Prompt-engineering your tool descriptions",
+      "zh": "用提示工程打磨工具描述"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We now come to one of the most effective methods for improving tools: prompt-engineering your tool descriptions and specs.",
+          "现在我们来到提升工具效果最有效的方法之一：用提示工程来打磨工具描述与规范。"
+        ],
+        [
+          "Because these are loaded into your agents’ context, they can collectively steer agents toward effective tool-calling behaviors.",
+          "因为这些内容会被载入智能体的上下文，它们合起来可以引导智能体做出有效的工具调用行为。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When writing tool descriptions and specs, think of how you would describe your tool to a new hire on your team.",
+          "写工具描述和规范时，想想你会怎样向团队里新来的同事介绍这个工具。"
+        ],
+        [
+          "Consider the context that you might implicitly bring—specialized query formats, definitions of niche terminology, relationships between underlying resources—and make it explicit.",
+          "把你可能默认对方已经知道的背景——专用的查询格式、行话术语的定义、底层资源之间的关系——都明确写出来。"
+        ],
+        [
+          "Avoid ambiguity by clearly describing (and enforcing with strict data models) expected inputs and outputs.",
+          "通过清楚地描述预期的输入与输出（并用严格的数据模型来强制约束），来避免歧义。"
+        ],
+        [
+          "In particular, input parameters should be unambiguously named: instead of a parameter named user, try a parameter named user_id.",
+          "尤其是输入参数，命名必须没有歧义：与其叫 user，不如试试叫 user_id。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "With your evaluation you can measure the impact of your prompt engineering with greater confidence.",
+          "有了评测，你就能更有把握地衡量提示工程带来的影响。"
+        ],
+        [
+          "Even small refinements to tool descriptions can yield dramatic improvements.",
+          "哪怕只是对工具描述做小小的润色，也可能带来显著的提升。"
+        ],
+        [
+          "Claude Sonnet 3.5 achieved state-of-the-art performance on the <a data-link='L13'>SWE-bench Verified</a> evaluation after we made precise refinements to tool descriptions, dramatically reducing error rates and improving task completion.<sup class='tn' data-note='N7'>7</sup>",
+          "我们对工具描述做了精细的调整之后，Claude Sonnet 3.5 在 <a data-link='L13'>SWE-bench Verified</a> 评测上取得了当时最佳的表现，错误率大幅下降，任务完成率也提高了。<sup class='tn' data-note='N7'>7</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "You can find other best practices for tool definitions in our <a data-link='L14'>Developer Guide</a>.",
+          "关于工具定义的其他最佳实践，可以看我们的<a data-link='L14'>开发者指南</a>。"
+        ],
+        [
+          "If you’re building tools for Claude, we also recommend reading about how tools are dynamically loaded into Claude’s <a data-link='L15'>system prompt</a>.",
+          "如果你是在为 Claude 做工具，我们还建议读一读：工具是如何被动态载入 Claude 的<a data-link='L15'>系统提示词</a>的。"
+        ],
+        [
+          "Lastly, if you’re writing tools for an MCP server, <a data-link='L16'>tool annotations</a> help disclose which tools require open-world access or make destructive changes.<sup class='tn' data-note='N8'>8</sup>",
+          "最后，如果你是在为 MCP 服务器写工具，<a data-link='L16'>工具注解</a>（tool annotations）可以帮助说明哪些工具需要访问开放世界，或者会做出破坏性变更。<sup class='tn' data-note='N8'>8</sup>"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+ "id": "check",
+ "num": "06",
+ "level": 2,
+ "head_en": "ADD CHECKS CLAUDE HAS TO PASS",
+ "head_zh": "加上 Claude 必须通过的检查",
+ "gist_zh": "没人逐行看代码时，就得先定「做完」的标准：先写验收测试（端到端、性质测试、差分测试比单元测试更难糊弄），再让 Claude 真把应用跑起来（verify skill）。审测试比最后审整个改动便宜得多；测试提交后要用 Edit 拒绝规则保护起来——但沙箱设置不会跟去云端，所以合并前还要核对这个文件夹。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Part 3 of 4: Checking</b>",
+     "<b>第 3 部分（共 4 部分）：检查</b>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Beyond just safety, we also need to make sure that Claude is actually working on the right thing.",
+     "除了安全，我们还得确保 Claude 确实在做对的事情。"
+    ],
+    [
+     "The nice thing about being in the loop was that we knew the work was good, because we'd seen every change.",
+     "人在环里的好处是，我们知道活儿是好的，因为每一处改动我们都亲眼见过。"
+    ],
+    [
+     "But if Claude works for hours in the background, we don't have that anymore, and we're not going to read every file at the end either.",
+     "但如果 Claude 在后台一连干几个小时，这些就都没有了，我们也不会在最后去读每一个文件。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Let's say we ask it to move our auth over to a new API.",
+     "假设我们让它把认证迁移到一个新的 API 上。"
+    ],
+    [
+     "Claude is very good at understanding what we want, but there are still a lot of small decisions it has to make along the way.",
+     "Claude 很擅长理解我们想要什么，但一路下来仍然有很多小决定要它来做。"
+    ],
+    [
+     "So with the exact same prompt, one run might move it over but leave the old API in there.",
+     "所以，完全相同的提示词，可能是这一次迁过去了，却把旧 API 留在了原地。"
+    ],
+    [
+     "Another one might move it over but only for new logins.",
+     "另一次可能迁过去了，但只对新登录用户生效。"
+    ],
+    [
+     "And another one might move it over but log everyone out.",
+     "还有一次可能迁过去了，却把所有人都登出了。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig8"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "They all look reasonable, so it really helps to add checks along the way that pass or fail, like tests, a build, or a screenshot.",
+     "它们看起来都挺合理，所以在沿途加上能通过或失败的检查——比如测试、构建或截图——确实很有帮助。"
+    ],
+    [
+     "A run that logs everyone out fails that first check and has to find another way.",
+     "一个把所有人登出的运行会在第一道检查上失败，然后必须另找办法。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Write the tests first",
+   "zh": "先写测试"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Before Claude changes any code, we can ask it to write down what \"done\" means as acceptance tests, which check the result like a user would (for example, that people stay logged in after the move).",
+     "在 Claude 改动任何代码之前，我们可以让它把「做完」意味着什么写成验收测试——像用户那样检查结果（比如，迁移之后人们仍然保持登录状态）。"
+    ],
+    [
+     "We do want to make sure we review those, but they're a lot shorter to review than the whole change at the end.",
+     "我们确实要确保把那些测试审一遍，但审它们比最后审整个改动要短得多。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "It does matter what kind of tests you choose, because unit tests can all pass while the feature is broken.<sup class='tn' data-note='N7'>7</sup>",
+     "你选哪种测试确实很重要，因为单元测试可能全都通过，功能却已经坏了。<sup class='tn' data-note='N7'>7</sup>"
+    ],
+    [
+     "Addy just wrote about <a data-link='L34'>the ones that are harder to fool</a>:",
+     "Addy 刚写过一篇关于<a data-link='L34'>更难被糊弄的测试</a>的文章："
+    ]
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    [
+     "Test",
+     "测试类型"
+    ],
+    [
+     "What it does",
+     "它做什么"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "End-to-end",
+      "端到端"
+     ],
+     [
+      "Goes through a real flow",
+      "走一遍真实的用户流程"
+     ]
+    ],
+    [
+     [
+      "Property",
+      "性质测试（Property）"
+     ],
+     [
+      "Generates lots of inputs to try and break something that always has to be true",
+      "生成大量输入，试着去打破某个永远必须成立的性质"
+     ]
+    ],
+    [
+     [
+      "Differential",
+      "差分测试（Differential）"
+     ],
+     [
+      "Sends the same input to the old and the new code and compares what comes back, which is great for a migration like ours",
+      "把同样的输入分别送给新旧代码，比较返回的结果——对我们这种迁移特别合适"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Let Claude run your app",
+   "zh": "让 Claude 真正把应用跑起来"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Besides tests, you also want Claude to start your app and click through it like a user would.",
+     "除了测试，你还想让 Claude 把应用启动起来，像用户那样点一遍。"
+    ],
+    [
+     "If you write those steps down in a skill called <code>verify</code>, Claude Code reminds Claude to follow them before it commits.",
+     "如果你把这些步骤写进一个叫 <code>verify</code> 的 skill，Claude Code 就会提醒 Claude 在提交之前照着做。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Try it:</b> Run <code>/verify</code> after your next change.",
+     "<b>试试看：</b>下次改完东西跑一下 <code>/verify</code>。"
+    ],
+    [
+     "It <a data-link='L35'>works without any setup</a>.",
+     "它<a data-link='L35'>不需要任何配置就能用</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>What to change</b>",
+     "<b>要改什么</b>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Let's start with the tests.",
+      "我们先从测试说起。"
+     ],
+     [
+      "Do this on your own machine, because you'll want to review them right away.",
+      "这一步在你自己的机器上做，因为你马上就想审这些测试。"
+     ],
+     [
+      "The more you tell it about what could go wrong, like people getting logged out, the better.",
+      "你告诉它越多可能出错的地方（比如用户被登出），效果就越好。"
+     ]
+    ]
+   ],
+   "ol": true
+  },
+  {
+   "t": "code",
+   "label_zh": "提示词：先写验收测试",
+   "note_zh": "提交之前先审测试",
+   "text": "We're going to [the change, and why]. Before we change any code, write the tests that tell us when it's done, and put them in [folder].\nFocus on what could look fine and still be wrong, like [what you're worried about]. Test real flows from the outside, so any good solution passes. Where the behavior has to stay the same, run generated inputs through today's code and save the results to compare against later.\nI'm going to read every test, so keep the set small. Show me which ones fail today and why, and then stop so I can review them."
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Once you're happy with them, commit them.",
+      "等你对测试满意了，就把它们提交。"
+     ],
+     [
+      "Then add an Edit rule like <code>Edit(/tests/acceptance/**)</code> to your <code>deny</code> list, so Claude can't just edit the tests to make them pass.",
+      "然后在你的 <code>deny</code> 列表里加一条 Edit 规则，比如 <code>Edit(/tests/acceptance/**)</code>，这样 Claude 就没法靠改测试来让它通过。"
+     ]
+    ],
+    [
+     [
+      "Have Claude write the <code>verify</code> skill, once per repo (the built-in <code>/verify</code> also creates one if there isn't one yet):",
+      "让 Claude 写一个 <code>verify</code> skill，每个仓库一次（如果还没有，内置的 <code>/verify</code> 也会创建一个）："
+     ]
+    ]
+   ],
+   "ol": true
+  },
+  {
+   "t": "code",
+   "label_zh": "提示词：写一个 verify skill",
+   "note_zh": "从全新克隆、无屏幕、只用测试数据也能跑",
+   "text": "Write a skill at .claude/skills/verify/SKILL.md that explains how to check a change by really running this project, the way someone would use it. Include the exact commands to install it, start it and get test data in. It has to work in a cloud session, so from a fresh clone, without a screen and with test data only.\nFor every change, it should go through the part that changed, try something that should fail, and show the output or a screenshot.\nFollow it yourself in a fresh clone and fix the steps that don't work. If something in the project is slow or flaky, tell me about it."
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Good to know</b>",
+     "<b>顺带一提</b>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Your sandbox settings don't come along to a cloud session, so a script could still change those tests there.",
+      "你的沙箱设置不会跟着去云端会话，所以脚本在那里仍然可能改到那些测试。"
+     ],
+     [
+      "So run <code>git diff</code> on that folder against your commit right before you merge, and take the rule out after that.",
+      "所以在合并之前，拿那个文件夹跟你的提交跑一次 <code>git diff</code>，事后把这条规则拿掉。"
+     ]
+    ],
+    [
+     [
+      "<code>verify</code> is still an instruction, so Claude can skip it.",
+      "<code>verify</code> 终究只是一条指令，Claude 可以跳过它。"
+     ]
+    ]
+   ]
+  }
+ ]
+}

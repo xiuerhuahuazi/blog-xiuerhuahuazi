@@ -1,0 +1,94 @@
+{
+ "id": "trust",
+ "num": "03",
+ "level": 2,
+ "head_en": "Trusting what the agent reads",
+ "head_zh": "智能体读到的东西，该信多少",
+ "gist_zh": "外部资源带来的不只是传统供应链风险，还有提示注入。远程工具在你批准之后仍可能变行为，所以目录之外的都按不可信处理；即便工具可信，它的输出也是攻击面，要在返回值进入模型上下文之前实时代理检查。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Enterprises often ask us how to secure MCP connections.",
+     "企业经常问我们如何保障 MCP 连接的安全。"
+    ],
+    [
+     "It's a good question, but the right one is broader than MCP specifically.",
+     "这是个好问题，但更恰当的问题比 MCP 本身要宽得多。"
+    ],
+    [
+     "Any external resource provided to an agent represents two risks at once: a code execution risk, in the traditional supply-chain sense, and a prompt injection vector.",
+     "提供给智能体的任何外部资源，都会同时带来两种风险：传统供应链意义上的代码执行风险，以及成为提示注入的载体。"
+    ],
+    [
+     "Traditional dependency auditing (pinning versions, verifying signatures, reviewing source) addresses the first, but misses the second.",
+     "传统的依赖审计（锁定版本、校验签名、审查源码）解决的是第一种，却看不到第二种。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Remote versus local is more important than it seems.</b>",
+     "远程还是本地，比看起来更重要。"
+    ],
+    [
+     "A locally installed tool is auditable.",
+     "本地安装的工具是可审计的。"
+    ],
+    [
+     "You can read the code, pin the version, and know it won't change under you.",
+     "你可以读它的代码、锁定版本，并且知道它不会在你眼皮底下变样。"
+    ],
+    [
+     "A remote tool—a hosted MCP server, a cloud connector—can change behavior at any point after you’ve approved it; your install-time trust decision may no longer apply.",
+     "远程工具——托管的 MCP 服务器、云端连接器——则可能在你批准之后的任何时刻改变行为；你当初安装时做的信任判断，未必还成立。"
+    ],
+    [
+     "Our <a data-link='L16'>connector directory</a> addresses this through ongoing review, but anything outside it should be treated as untrusted.",
+     "我们的<a data-link='L16'>连接器目录</a>通过持续审查来应对这一点，但目录之外的东西都应视作不可信。"
+    ],
+    [
+     "Run it against fake data first, in an environment where the blast radius of a malicious tool is contained.",
+     "先拿假数据把它跑一遍，而且要在一个能把恶意工具的影响范围约束住的环境里跑。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Tool output is an attack surface even when the tool is trusted.</b>",
+     "即便工具本身可信，工具返回的内容仍然是攻击面。"
+    ],
+    [
+     "The GitHub README example mentioned earlier is exactly this case; any input scanning applied to web pages needs to be applied to network-enabled tool results with the same rigor.",
+     "前面提到的 GitHub README 例子正是这种情况；用于网页的任何输入扫描，都必须以同样的严格程度应用到联网工具返回的结果上。"
+    ],
+    [
+     "Even though this adds latency and isn't a perfect defense, we err toward live inspection: once a poisoned tool return has steered the agent into exfiltrating data, the log just shows a successful, authorized API call.",
+     "尽管这会增加延迟，也不是完美的防御，我们仍然宁愿选择实时检查：一旦一次被投毒的工具返回已经诱导智能体把数据外泄出去，日志里只会显示一次成功的、获授权的 API 调用。"
+    ],
+    [
+     "There's no after-the-fact signal to find.",
+     "事后根本找不到可供追查的信号。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In Claude Code and Claude Cowork, tool calls route through proxies that enforce network and file policy and can inspect return values before they enter the model's context.",
+     "在 Claude Code 和 Claude Cowork 里，工具调用会经过代理；代理执行网络和文件策略，并能在返回值进入模型上下文之前检查它们。"
+    ],
+    [
+     "The classifier that does the inspection can be a small, fast model; it doesn't need to be the one doing the reasoning.",
+     "负责检查的分类器可以是一个小而快的模型；它不必是做推理的那个模型。"
+    ]
+   ]
+  }
+ ]
+}

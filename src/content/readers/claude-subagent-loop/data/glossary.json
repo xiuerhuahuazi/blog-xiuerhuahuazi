@@ -1,0 +1,196 @@
+{
+ "terms": [
+  {
+   "key": "agent-loop",
+   "en": "agent loop",
+   "zh": "智能体循环",
+   "def_zh": "模型反复「调用工具、看结果、再决定下一步」，直到给出答案或撞上预算，这个循环就叫 agent loop。",
+   "analogy_zh": "像做菜边尝边调味，而不是照着菜谱一口气做完。",
+   "first_mention_zh": "开头：讨论把路由、规划和领域子智能体折进主循环。"
+  },
+  {
+   "key": "subagent",
+   "en": "subagent",
+   "zh": "子智能体",
+   "def_zh": "有自己独立的上下文窗口、工具和指令，由协调者调度的一类智能体，擅长校验、并行和按模块划分权限。",
+   "analogy_zh": "像外包给另一个小组的一整件事，对方有自己的资料和工具。",
+   "first_mention_zh": "开头：子智能体被列为智能体设计的核心组件。"
+  },
+  {
+   "key": "orchestrator",
+   "en": "orchestrator",
+   "zh": "编排器（orchestrator）",
+   "def_zh": "把大任务拆给多个子智能体、再把结果收上来的上层组件；本文也指公司中心团队搭的那一层。",
+   "analogy_zh": "像项目经理：分派工作，再汇总结果。",
+   "first_mention_zh": "失败模式一节：中心团队在各部门智能体之上搭协调器。"
+  },
+  {
+   "key": "context-window",
+   "en": "context window",
+   "zh": "上下文窗口",
+   "def_zh": "模型一次能同时「看见」的文字总量上限，系统提示、对话历史和工具返回的结果都算在里面。",
+   "analogy_zh": "像一张书桌，一次只摊得开这么多材料。",
+   "first_mention_zh": "开头：子智能体拥有自己的上下文窗口。"
+  },
+  {
+   "key": "context-engineering",
+   "en": "context engineering",
+   "zh": "上下文工程",
+   "def_zh": "决定每一轮往上下文窗口里放什么、什么时候按需加载的工程实践，本文的技能与工具检索都属此列。",
+   "analogy_zh": "",
+   "first_mention_zh": "渐进披露一节：刻意管理上下文窗口、记忆和笔记。"
+  },
+  {
+   "key": "context-bloat",
+   "en": "context bloat",
+   "zh": "上下文膨胀",
+   "def_zh": "上下文里堆了太多用不上或重复的内容，既挤占窗口空间，也让模型更难抓住重点、变慢变贵。",
+   "analogy_zh": "像书桌堆满用不上的纸，真正要用的反而找不着。",
+   "first_mention_zh": "「何时仍要子智能体」：上下文膨胀导致可测的性能下降。"
+  },
+  {
+   "key": "progressive-disclosure",
+   "en": "progressive disclosure",
+   "zh": "渐进披露（progressive disclosure）",
+   "def_zh": "先只让模型看见技能和工具的简短描述，等确实需要时再加载全文，避免一上来就把上下文塞满。",
+   "analogy_zh": "像先看目录，需要时再翻那一章。",
+   "first_mention_zh": "「用渐进披露的智能体循环」一节标题。"
+  },
+  {
+   "key": "skill",
+   "en": "skill",
+   "zh": "技能",
+   "def_zh": "一份教模型「这个团队是怎么干这类活」的说明书，包含步骤、规则和判断标准，需要时才加载进上下文。",
+   "analogy_zh": "像交接时留下的操作手册，不用每次都口头讲一遍。",
+   "first_mention_zh": "开头：单个智能体加技能，常胜过子智能体方案。"
+  },
+  {
+   "key": "tool",
+   "en": "tool",
+   "zh": "工具",
+   "def_zh": "模型可以调用的一个具体动作接口，用来读实时数据、执行操作，或按固定格式把结果交回来。",
+   "analogy_zh": "",
+   "first_mention_zh": "开头：4—5 个薄数据工具加防护栏，就够覆盖多数场景。"
+  },
+  {
+   "key": "tool-search",
+   "en": "tool search",
+   "zh": "工具检索（tool search）",
+   "def_zh": "一种按需加载工具的机制：系统提示里先只放工具名和短描述，模型需要时再检索出完整定义。",
+   "analogy_zh": "",
+   "first_mention_zh": "渐进披露一节：通过 tool search 按需加载工具。"
+  },
+  {
+   "key": "mcp",
+   "en": "MCP",
+   "zh": "MCP（模型上下文协议）",
+   "def_zh": "一套让模型连接外部系统和数据的通用协议；本文建议把子智能体的 API 调用改写成 MCP 工具。",
+   "analogy_zh": "",
+   "first_mention_zh": "失败模式一节：把各智能体作为 MCP 工具暴露给上层。"
+  },
+  {
+   "key": "eval",
+   "en": "eval",
+   "zh": "评测（eval）",
+   "def_zh": "一组固定任务加上判分办法，用来反复测智能体答得好不好、改动之后有没有变差。",
+   "analogy_zh": "像考试的题库和评分表，改完一次就重考一次。",
+   "first_mention_zh": "失败模式一节：各团队自建、只优化自家子任务的 eval。"
+  },
+  {
+   "key": "rubric",
+   "en": "rubric",
+   "zh": "评分量表（rubric）",
+   "def_zh": "把「什么叫答得好」拆成一条条具体要求的打分表，用来给智能体的最终回答判分。",
+   "analogy_zh": "",
+   "first_mention_zh": "任务完成评估一节：用 rubric 给最终回答打分。"
+  },
+  {
+   "key": "harness",
+   "en": "harness",
+   "zh": "harness（运行框架）",
+   "def_zh": "包在模型外面、负责跑循环、管预算、调工具的那层代码；模型本身之外的事基本都由它做。",
+   "analogy_zh": "像汽车底盘：发动机是模型，跑起来还得靠它。",
+   "first_mention_zh": "失败模式一节：客户把多智能体 harness 与单循环做对比。"
+  },
+  {
+   "key": "handoff",
+   "en": "handoff",
+   "zh": "交接（handoff）",
+   "def_zh": "把任务和已有信息从一个智能体转交给另一个；每转一次，细节就可能丢失或走样。",
+   "analogy_zh": "就是传话游戏：每传一手，话就走样一点。",
+   "first_mention_zh": "渐进披露一节：更少的上下文窗口和更少的损耗性交接。"
+  },
+  {
+   "key": "generator-verifier",
+   "en": "generator-verifier",
+   "zh": "生成器—验证器（generator-verifier）",
+   "def_zh": "最简单的多智能体分工之一：一个智能体负责产出，另一个只负责检查它做得对不对。",
+   "analogy_zh": "",
+   "first_mention_zh": "折叠那一节：走多智能体路线时先从最简模式开始。"
+  },
+  {
+   "key": "task-budget",
+   "en": "task budget",
+   "zh": "任务预算",
+   "def_zh": "给一次任务设的预算上限，比如轮数或花费，用完循环就停，防止智能体无休止地跑下去。",
+   "analogy_zh": "像给任务配的倒计时和油表。",
+   "first_mention_zh": "折叠那一节：循环在给出答案或撞上预算时停止。"
+  },
+  {
+   "key": "guardrails",
+   "en": "guardrails",
+   "zh": "护栏（guardrails）",
+   "def_zh": "在模型动手前后设的硬性限制，比如数据校验、审批闸门；不合规的动作或输出不放行。",
+   "analogy_zh": "",
+   "first_mention_zh": "开头：薄数据工具加 firm output guardrails，覆盖多数场景。"
+  },
+  {
+   "key": "prompt-caching",
+   "en": "prompt caching",
+   "zh": "提示缓存（prompt caching）",
+   "def_zh": "把反复用到的提示前缀缓存下来，下次直接复用，从而省掉重复计算的钱和时间。",
+   "analogy_zh": "像把每次都要说的开场白背下来，不用每次重说。",
+   "first_mention_zh": "工具加速一节：cost-optimize 会指出提示缓存等省钱选项。"
+  },
+  {
+   "key": "conways-law",
+   "en": "Conway's law",
+   "zh": "康威定律（Conway's law）",
+   "def_zh": "一种组织规律：系统结构往往长得像做它的团队结构；本文提醒别让智能体架构变成组织架构的复制品。",
+   "analogy_zh": "像照镜子：系统结构映出团队结构。",
+   "first_mention_zh": "开头：每个团队或问题类型各配子智能体，架构成了组织架构图。"
+  },
+  {
+   "key": "frankenprompt",
+   "en": "Frankenprompt",
+   "zh": "「缝合怪」提示词（Frankenprompt）",
+   "def_zh": "每个团队都往同一份系统提示里加一句，最后规则互相冲突、声音也不统一的那种提示词。",
+   "analogy_zh": "像一份被所有人各改一句、最后互相打架的文档。",
+   "first_mention_zh": "失败模式一节：每个团队往系统提示里加一句。"
+  },
+  {
+   "key": "skill-sprawl",
+   "en": "skill sprawl",
+   "zh": "技能泛滥（skill sprawl）",
+   "def_zh": "技能越建越多、彼此重复又没人维护，导致选不准该加载哪个、质量也没人兜底。",
+   "analogy_zh": "像抽屉里塞满重复又没人整理的说明书。",
+   "first_mention_zh": "技能一节：让 DRI 负责自家技能，防止技能泛滥。"
+  },
+  {
+   "key": "golden-examples",
+   "en": "golden examples",
+   "zh": "黄金样例（golden examples）",
+   "def_zh": "一小批被人工确认「这样答就是好」的示例，用来当评测的起点；本文说十个就够开始。",
+   "analogy_zh": "",
+   "first_mention_zh": "任务完成评估一节：10 个黄金样例就够起步。"
+  },
+  {
+   "key": "dri",
+   "en": "DRI",
+   "zh": "直接责任人（DRI）",
+   "def_zh": "对某件事负最终责任的那个人；本文指每个团队里负责把自家技能做对、做精的负责人。",
+   "analogy_zh": "像每件事只写一个名字，没法互相踢皮球。",
+   "first_mention_zh": "技能一节：每个团队设 DRI 拥有自家技能并配评估。"
+  }
+ ]
+}

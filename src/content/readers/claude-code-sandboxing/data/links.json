@@ -1,0 +1,166 @@
+{
+ "links": [
+  {
+   "id": "L1",
+   "anchor_en": "Claude Code",
+   "anchors_zh": [
+    "Claude Code"
+   ],
+   "url": "https://claude.com/product/claude-code",
+   "site": "claude.com",
+   "title_en": "Claude Code by Anthropic | AI coding agent and assistant",
+   "title_zh": "Claude Code 产品页",
+   "what_zh": "Claude Code 的产品首页：把 bug 修复、测试或多天迁移交给它，并可从桌面、终端、IDE、Slack 或网页里跟进和审查。",
+   "why_zh": "本文开篇的场景就是 Claude Code 在你身边写代码、跑命令；这是它的产品入口，也交代了它能在哪些界面里行动。",
+   "tier": "背景",
+   "order": 4,
+   "access": "redirect",
+   "digest_zh": "当前的 Claude Code 介绍是：把 bug 修复、测试、多天的迁移任务交给 Claude，由你设定权限（You set its permissions），再从桌面、终端、IDE、Slack 或网页端跟进与审查。页面列出可用平台（macOS、Linux、Windows；终端、Web、iOS、Android、GitHub、VS Code、JetBrains、Slack）。它说明了 Claude Code 的能力范围——也是原文为什么要给它加沙箱的出发点。",
+   "key_points_zh": [
+    "把 bug 修复、测试、多天迁移交给 Claude，权限由你设定。",
+    "可用界面很多：桌面、终端、IDE、Slack、Web 等。",
+    "原文讨论的 bash 工具就长在这个产品里。"
+   ],
+   "access_note_zh": "原文链接带 www，会跳到不带 www 的 claude.com/product/claude-code；这里用最终地址。"
+  },
+  {
+   "id": "L2",
+   "anchor_en": "a new sandbox runtime / more technical details / our docs",
+   "anchors_zh": [
+    "一个新的沙箱运行时",
+    "更多技术细节",
+    "我们的文档"
+   ],
+   "url": "https://code.claude.com/docs/en/sandboxing",
+   "site": "code.claude.com",
+   "title_en": "Bash sandboxing overview - Claude Code Docs",
+   "title_zh": "Bash 沙箱总览（Claude Code 官方文档）",
+   "what_zh": "Claude Code 的 bash 沙箱官方文档：哪些命令受它约束、与权限模型怎么配合、怎么开启，以及它的边界。",
+   "why_zh": "原文多处链接到它（a new sandbox runtime / more technical details / our docs）。想真的配置 /sandbox，或核对「哪些能写、哪些能连」的细节，读这份。",
+   "tier": "必读",
+   "order": 1,
+   "access": "redirect",
+   "digest_zh": "文档说明 bash sandboxing 把 Claude 的 shell 命令放进操作系统限制里。按现行文档（2026）：沙箱默认是关的，要手动开启；写入默认只能到启动 Claude Code 的文件夹与它建的临时目录，联网在连接未允许的域名时可先询问，读取则仍能读到大多数文件（包括不少凭据，可按文件拒绝）。重要提示：现行文档明确说「Bash sandboxing isn't a security boundary」——能决定 Claude 运行哪些命令的人（例如通过恶意仓库）可绕过，比如让它重新在沙箱外跑一条命令；要限制 Claude Code 本身能碰到什么，要用容器或虚拟机。支持 macOS、Linux 与 WSL2。",
+   "key_points_zh": [
+    "现行文档：沙箱默认关闭，需手动开启；支持 macOS/Linux/WSL2。",
+    "写入限制在启动目录与临时目录，联网可逐域名询问。",
+    "现行文档提醒它不是完整安全边界（可能被诱导在沙箱外重跑命令）。"
+   ],
+   "access_note_zh": "原文 docs.claude.com/en/docs/claude-code/sandboxing 现在跳到 code.claude.com/docs/en/sandboxing（标题为 Bash sandboxing overview）；这里用最终地址。原文写于 2025-10，现行文档口径已变，请分开看。"
+  },
+  {
+   "id": "L3",
+   "anchor_en": "an open source research preview / open sourced / open-sourced sandboxing code",
+   "anchors_zh": [
+    "开源研究预览",
+    "开源",
+    "开源的沙箱代码"
+   ],
+   "url": "https://github.com/anthropics/sandbox-runtime",
+   "site": "github.com",
+   "title_en": "anthropics/sandbox-runtime: A lightweight sandboxing tool for enforcing filesystem and network restrictions on arbitrary processes at the OS level, without requiring a container.",
+   "title_zh": "sandbox-runtime：轻量级 OS 级沙箱（开源仓库）",
+   "what_zh": "Claude Code 沙箱运行时的开源仓库：在操作系统层给任意进程加文件系统与网络限制，无需容器。",
+   "why_zh": "原文说 a new sandbox runtime 同时开放为 open source research preview，并鼓励其他团队拿它构建更安全的智能体——代码、文档、issue 都在这里。",
+   "tier": "必读",
+   "order": 2,
+   "access": "redirect",
+   "digest_zh": "仓库自述是一个轻量级沙箱工具：在操作系统层对任意进程施加文件系统与网络限制，不需要容器。原文发布时的地址是 github.com/anthropic-experimental/sandbox-runtime，现在组织名已改成 github.com/anthropics/sandbox-runtime。当前 README 更长（含 Linux/macOS/Windows 的文件系统与网络规则说明等）；原文说的是它作为 beta 研究预览、用于沙箱 bash 工具，以及其他进程、智能体、MCP 服务器。",
+   "key_points_zh": [
+    "OS 级、轻量，不需要容器；给任意进程加文件系统与网络限制。",
+    "原文叫 open source research preview；仓库现已迁到 anthropics 组织。",
+    "README 包含较细的 allow/deny 配置说明，可对照原文的范围说明看。"
+   ],
+   "access_note_zh": "原文链接指向 github.com/anthropic-experimental/sandbox-runtime，现 301 到 github.com/anthropics/sandbox-runtime，这里用最终地址。"
+  },
+  {
+   "id": "L4",
+   "anchor_en": "Linux bubblewrap",
+   "anchors_zh": [
+    "Linux bubblewrap"
+   ],
+   "url": "https://github.com/containers/bubblewrap",
+   "site": "github.com",
+   "title_en": "containers/bubblewrap: Low-level unprivileged sandboxing tool used by Flatpak and similar projects",
+   "title_zh": "bubblewrap：非特权的 Linux 底层沙箱工具",
+   "what_zh": "bubblewrap 仓库：Linux 上的低层、非特权沙箱工具，Flatpak 等项目用它做沙箱。",
+   "why_zh": "原文说 Claude Code 的沙箱建在 OS 级原语上，Linux 侧用的就是 bubblewrap；想了解它怎么在用户态给进程设限，可以读仓库。",
+   "tier": "背景",
+   "order": 5,
+   "access": "ok",
+   "digest_zh": "bubblewrap（bwrap）是 containers 组织维护的低层、非特权 Linux 沙箱工具：利用 Linux 的 namespace、bind mount 等特性，在没有 root 的情况下为进程建立受限的文件系统与网络视图。Flatpak 及类似项目使用它。原文把它与 macOS 的 seatbelt 并列为 Claude Code 沙箱依赖的 OS 级原语——原文强调有了这些限制，被约束的就不仅是 Claude Code 的直接交互，还包括它派生出的脚本与子进程。",
+   "key_points_zh": [
+    "Linux 上的低层非特权沙箱工具，Flatpak 在用。",
+    "原文把它列为 Linux 侧底层原语，macOS 侧对应 seatbelt。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L5",
+   "anchor_en": "Claude Code on the web",
+   "anchors_zh": [
+    "Claude Code on the web"
+   ],
+   "url": "https://code.claude.com/docs/en/claude-code-on-the-web",
+   "site": "code.claude.com",
+   "title_en": "Use Claude Code in the cloud - Claude Code Docs",
+   "title_zh": "在云端用 Claude Code（官方文档）",
+   "what_zh": "Claude Code 云端会话（cloud sessions，前身 Claude Code on the web）的官方文档：云端环境、GitHub 认证、在终端与云之间搬任务、权限模式与安全隔离等。",
+   "why_zh": "原文的 Claude Code on the web 现在叫 cloud sessions；想知道云端会话怎么开、沙箱与 GitHub 认证怎么配，读这份现行文档。",
+   "tier": "必读",
+   "order": 3,
+   "access": "redirect",
+   "digest_zh": "这份文档介绍 Claude Code 的云端会话（文档里把原名 Claude Code on the web 放在 Cloud sessions 之下，并在其它页面注明改名）：在 Anthropic 管理的云端环境里跑 Claude Code，支持从浏览器或终端发起、在本地与云之间搬任务、GitHub 认证选项、以及权限模式与安全隔离。页面有 Cloud environments / GitHub authentication options / Start a cloud session from your terminal / Security and isolation 等章节。原文发布时叫 Claude Code on the web，指向的旧文档链接现在跳到这里。",
+   "key_points_zh": [
+    "云端会话（cloud sessions，前身 Claude Code on the web）的现行文档。",
+    "含云端环境、GitHub 认证、权限模式与安全隔离等章节。"
+   ],
+   "access_note_zh": "原文 docs.claude.com/en/docs/claude-code/claude-code-on-the-web 现在跳到 code.claude.com/docs/en/claude-code-on-the-web（Use Claude Code in the cloud），这里用最终地址。"
+  },
+  {
+   "id": "L6",
+   "anchor_en": "claude.com/code",
+   "anchors_zh": [
+    "claude.com/code"
+   ],
+   "url": "https://claude.ai/code",
+   "site": "claude.ai",
+   "title_en": "Claude Code on the web — 试用入口",
+   "title_zh": "Claude Code on the web 的试用入口",
+   "what_zh": "原文让你去 claude.com/code 试用 Claude Code on the web；这是那个入口。",
+   "why_zh": "原文 Getting started 里叫你「Go to claude.com/code to try out Claude Code on the web」；这张卡是那一步的落地地址。",
+   "tier": "可选",
+   "order": 7,
+   "access": "region_blocked",
+   "digest_zh": "原文发布时给出的试用入口是 claude.com/code（现在会重定向到 claude.ai/code）。本区域直连会被送到 claude.com/app-unavailable-in-region，经本地代理访问又会遇到 Cloudflare 403，所以没有可在本机核对的产品页细节；能读的云端能力说明见 L5（文档）与 L7（发布博客）。",
+   "key_points_zh": [
+    "原文 Getting started 的 claude.com/code 入口。",
+    "本区域打不开；功能细节请看 L5 / L7。"
+   ],
+   "access_note_zh": "本机直连 http://claude.ai/code 会跳到 claude.com/app-unavailable-in-region；经本地代理打开是 Cloudflare 403 人机校验。链接本身有效，但本区域打不开。"
+  },
+  {
+   "id": "L7",
+   "anchor_en": "launch blog post",
+   "anchors_zh": [
+    "发布博客"
+   ],
+   "url": "https://claude.com/resources/articles/claude-code-on-the-web",
+   "site": "claude.com",
+   "title_en": "Claude Code on the web | Claude by Anthropic",
+   "title_zh": "Claude Code on the web：发布博客",
+   "what_zh": "Claude Code on the web 的发布文章（2025-10-20）：在浏览器里把多个编码任务交给 Claude，在云端各自隔离的环境里跑。",
+   "why_zh": "原文结尾让你读 launch blog post 了解更多；这是发布原文，也交代了云端会话的产品背景。",
+   "tier": "背景",
+   "order": 6,
+   "access": "redirect",
+   "digest_zh": "文章宣布 Claude Code on the web（现在页面顶部说「云会话」已 GA）：不用打开终端，连上 GitHub 仓库、描述你要什么，Claude 就在 Anthropic 管理的云基础设施上实现；每个会话在独立环境里运行、有实时进度、可随时纠正方向，还能自动开 PR、并行跑多个任务。文中强调安全优先的云端执行；发布时为 beta 研究预览。",
+   "key_points_zh": [
+    "发布文章：浏览器里发起云端编码任务，各自独立环境。",
+    "页面注明更新：现名 cloud sessions，已一般可用。",
+    "原文说的「launch blog post」就是这篇。"
+   ],
+   "access_note_zh": "原文 www.anthropic.com/news/claude-code-on-the-web 现跳到 claude.com/resources/articles/claude-code-on-the-web，这里用最终地址。"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "team",
+  "num": "03",
+  "level": 2,
+  "head_en": "How the Claude Code team ships",
+  "head_zh": "Claude Code 团队自己怎么用",
+  "gist_zh": "最能说明变化的是「谁能对客户反馈动手」：一个产品经理读完反馈，就能让 Claude Tag 开出 PR 并走完全程。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "We run Claude Ship on many of our own pull requests.",
+          "我们自己的很多拉取请求就跑在 Claude Ship 上。"
+        ],
+        [
+          "One of the biggest changes is who can act on customer feedback.",
+          "最大的变化之一，是「谁能对客户反馈动手」。"
+        ],
+        [
+          "For example, a product manager on the Claude Code team can now read a piece of feedback, talk through ideas and tradeoffs with <a data-link='L5'>Claude Tag</a>, have it open a PR, and move on to the next thing while Claude Ship takes it through review, fixes, and an approval decision.",
+          "举个例子：Claude Code 团队的一位产品经理现在可以读一条反馈，和 <a data-link='L5'>Claude Tag</a> 把思路和取舍聊一遍，让它开出一个 PR，然后转身去忙下一件事——审查、修、批准决定交给 Claude Ship。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Recently, a customer was confused because our Analytics API documentation implied an Admin key could pull Pro and Team usage.",
+          "最近就有个客户搞混了：我们的 Analytics API 文档读起来像是在说，Admin 密钥也能拉 Pro 和 Team 的用量。"
+        ],
+        [
+          "The PM asked Claude Tag whether a fix was in flight, and it opened one.",
+          "那位产品经理问 Claude Tag 有没有人在修，它直接开了一个 PR。"
+        ],
+        [
+          "Code Review found nothing blocking, a docs reviewer signed off, Claude Approvals passed, and the fix merged that same evening.",
+          "Code Review 没发现阻塞问题，文档评审签了字，Claude Approvals 通过，当天晚上就合了。"
+        ]
+      ]
+    }
+  ]
+}

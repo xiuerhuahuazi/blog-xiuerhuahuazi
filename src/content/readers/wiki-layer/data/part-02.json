@@ -1,0 +1,102 @@
+{
+ "id": "structure",
+ "num": "01",
+ "level": 2,
+ "head_en": "The Structure of the Wiki Layer",
+ "head_zh": "Wiki 层的结构",
+ "gist_zh": "三个文件夹就是全部：raw/ 是不可改的原料，wiki/ 是 LLM 自己维护的 Markdown 知识库，第三样是规则——清洗方式、模板、链接、元数据。注意原文的编号从 2 开始（见译注 N3）。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "The entire system is built around three core folders:",
+     "整套系统围绕三个核心文件夹搭建："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "raw/ - immutable source files",
+      "raw/——不可改动的原始文件"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This is where all original materials are stored: HTML pages, PDFs, text notes, screenshots, spreadsheets, and any other raw data",
+     "所有原始材料都放这儿：HTML 页面、PDF、文字笔记、截图、表格，以及任何其他原始数据。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This folder is never edited manually, it remains the single source of truth",
+     "这个文件夹从不手动改动，它始终是唯一的事实来源。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "2. wiki/ - the main knowledge base",
+     "2. wiki/——主知识库<sup class='tn' data-note='N3'>3</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Clean, well-structured Markdown files generated and maintained by the LLM itself",
+     "由 LLM 自己生成并维护的、干净且结构良好的 Markdown 文件。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This becomes the primary workspace the model interacts with going forward",
+     "从此以后，这就是模型主要打交道的工作区。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "3. Instructions and templates",
+     "3. 指令与模板"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Separate files that define all the rules:",
+     "单独的文件，用来定下所有规则："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "How data should be cleaned, which templates to use, how links are created, what metadata should be added, and how the knowledge base should be updated over time",
+     "数据该怎么清洗、用哪些模板、链接怎么建、要加哪些元数据，以及知识库该怎样随时间更新。"
+    ]
+   ]
+  }
+ ]
+}

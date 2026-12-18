@@ -1,0 +1,94 @@
+{
+ "figures": [
+  {
+   "id": "fig1",
+   "alt_en": "Each of the 1,000 agents ran in its own sandbox, connected to the outside only by a pipe to a gateway. The gateway called the Claude API and passed Git and SQL requests to the shared repository and database.",
+   "title_zh": "1,000 个沙箱只留一扇门：网关",
+   "caption_zh": "左边一叠 Agent sandbox ×1,000，每台里跑 Agent loop，配 shell 与 Lean 工具链；中间沙箱外的 Gateway 只转模型请求和 Git、SQL 请求；右边 Team infrastructure 放 Git 仓库与 Postgres 库。",
+   "how_to_read": [
+    "先看左侧 Agent sandbox ×1,000 底下那行 1 lead + 999 helpers：几张卡片就代表 1,000 台虚拟机。",
+    "上格 Model requests 只收 API request 与 API response，也就是全部模型调用。",
+    "下格 Git and SQL requests 收 Git and SQL、回 results，再转到右侧两个存储。",
+    "Agent loop 框标着 Harness code：harness 装在沙箱里，右侧两个存储则在沙箱外。"
+   ],
+   "takeaway_zh": "沙箱里只有工具和文件，跨沙箱的一切都得穿过网关。",
+   "frame_note_zh": "",
+   "video_url": ""
+  },
+  {
+   "id": "fig2",
+   "alt_en": "Three safety layers surrounded the team: sandboxing, real-time monitoring, and offline monitoring. A classifier checked each tool call before it ran, and an offline monitor reviewed the team’s actions.",
+   "title_zh": "三道防线叠在同一张架构图上",
+   "caption_zh": "还是 fig1 那张架构图，安全措施改用灰底标签标出，左上三个编号就是三层：① 沙箱化（蓝框本身算一层）、② 网关上的实时监控（阻断式分类器、fail-closed 设计）、③ 右下角的离线监控，把沙箱外的运行记录读成结论，报给 run owners。",
+   "how_to_read": [
+    "按左上三个编号读：① Sandboxing 在沙箱、② Real-time monitoring 在网关、③ 在右下。",
+    "沙箱上的灰标签：No network access、No API keys or credentials。",
+    "网关那道灰条写 The only link out，底下补 A pipe, not a network：出口是一根管。",
+    "Git 与 Postgres 各贴灰标：Own-branch pushes only 与 Time and size limits。"
+   ],
+   "takeaway_zh": "三道防线叠在同一套架构上，缺一层就漏一层。",
+   "frame_note_zh": "",
+   "video_url": ""
+  },
+  {
+   "id": "fig3",
+   "alt_en": "In the first 10 minutes, the lead set up five shared database tables to coordinate the team. The lead wrote orders and assignments, helpers logged finished work and managed the subtasks table, and both wrote to the notes table.",
+   "title_zh": "五张表：谁读、谁写，看箭头就知道",
+   "caption_zh": "1 lead 在上、999 helpers 在下，中间横着五张表：Announce 是命令，Assign 是谁做什么，Notes 是公开板，Subtasks 是共享待办，Landed 是完工日志。实线箭头是随便读写，虚线写箭头才表示有配额。",
+   "how_to_read": [
+    "先分两种写箭头：实线 Write 随便写，虚线 One write 表示只给这么多条，配额才是这张图的重点。",
+    "Announce 与 Assign 的助手侧只有虚线 One write，Landed 的 lead 侧索性没有写箭头。",
+    "Notes 两侧全是实线 Write 和 Read：它是唯一全队都能写的开放板，也是报判断的地方。",
+    "Subtasks 的 lead 侧是虚线 Two writes、助手侧是实线 Write：待办主要靠助手自己加。"
+   ],
+   "takeaway_zh": "主控与助手的权限差别写在箭头上：谁写哪张表、各能写几条。",
+   "frame_note_zh": "",
+   "video_url": ""
+  },
+  {
+   "id": "fig4",
+   "alt_en": "Timelapse from hour 0 to hour 30 of reads and writes between the 1,000 agents and the shared database tables: announce, assign, notes, subtasks, landed and a group of other tables. Writes run as red lines from a top row of the lead and helpers 1 to 999 down to the tables, and reads as green lines from the tables down to the same agents in a bottom row. The counts climb to 36,612 writes and 311,734 reads by hour 30. Nearly all writes go to the notes table, about 20,600, and the subtasks table, about 14,800, and the lines go quiet near hour 18, when the run was restarted.",
+   "title_zh": "三十小时的读写洪峰：36,612 次写、311,734 次读",
+   "caption_zh": "视频末帧停在 Hour 30.0：红线是写、绿线是读，连着 1,000 个智能体。累计 36,612 次写、311,734 次读，写入几乎都落在 Notes 与 Subtasks。约第 18 小时线突然变淡，那是中断后从上次存档重启，并额外给了 12 小时。",
+   "how_to_read": [
+    "先读左上 Hour 30.0 与 36,612、311,734 两个总数，再看线：读是写的八倍多。",
+    "下面六张小卡是分表账本：Notes 助手侧写 20,553（lead 另 72 次）、Subtasks 助手侧写 14,769，Landed 全是助手写 434。",
+    "顶栏 Writers 与底栏 Readers 是同一批 1,000 个智能体；lead 自己只有 138 writes。",
+    "图例 How to read it 交代规则：红线由上往下是写，绿线由下往上是读，越深越近。"
+   ],
+   "takeaway_zh": "动作几乎都发生在 Notes 与 Subtasks，而且读远多于写。",
+   "frame_note_zh": "视频已内嵌在本页（播放器就在上面，断网可播）。",
+   "video_url": "https://claude.dev/media/b42cac8a99a94d812b18e28797fee788b5e80182dc5b1bc177259205bcf757a2.mp4"
+  },
+  {
+   "id": "fig5",
+   "alt_en": "Timelapse from hour 20.5 to hour 28.9 of the task tree under Langlands–Tunnell, drawn as rings around the statement, with its sub-areas as black dots near the center. Tasks appear as helpers write them and turn from gray to orange and then dark red as they are first marked done, with later hours in darker color. By hour 28.9 the tree holds all 2,418 tasks, 2,364 of them marked done with a known hour, and its deepest branches reach the outer rings.",
+   "title_zh": "Langlands–Tunnell 的任务树：2,418 个任务、10 层深",
+   "caption_zh": "视频末帧停在 Hour 28.9：中心是 Langlands–Tunnell，外圈十个黑点是它拆出的板块（子领域），每往外一环深一层，最远 10 层。2,418 个任务全部写出、2,364 个标了完成。连线大多是事后按助手的任务标签推断的。",
+   "how_to_read": [
+    "从圆心往外读：中心黑点标着 Langlands–Tunnell，周围十个黑点是图里的 A sub-area。",
+    "图例的 Faint rings: levels below the statement 指明环数就是层级深度，最多十环。",
+    "左上 2,418 of 2,418 tasks written、2,364 marked done 是进度，色带的 21 到 27 是小时。",
+    "两条规则别漏：空心是 Written, not marked done，深描边是最近 10 分钟刚写的。"
+   ],
+   "takeaway_zh": "一个大命题被拆成 2,418 个任务、10 层，几百人才能并行。",
+   "frame_note_zh": "视频已内嵌在本页（播放器就在上面，断网可播）。",
+   "video_url": "https://claude.dev/media/89316ee5a577667890c8bb74a7ec2b98893d9dd832986d1604209a880d312754.mp4"
+  },
+  {
+   "id": "fig6",
+   "alt_en": "Timelapse from hour 0 to hour 30 of where each of the 999 helpers worked, sampled every 5 minutes. The 60 statements are dots grouped by how the lead staffed them: landed first, judged doable, set aside but staffed by hour 1.2, set aside and taken up from hour 1.5, modularity lifting, Langlands–Tunnell, and the last links up to Fermat's Last Theorem. Helpers cluster as orange dots around the statements they work on: spread across many statements in the first hours, crowded onto modularity lifting from about hour 8, stopped near hour 18, and gathered on Langlands–Tunnell after the restart. At hour 30, 54 of the 60 statements are proved and filled black.",
+   "title_zh": "999 个助手的去向：最后全聚到 Langlands–Tunnell",
+   "caption_zh": "视频末帧停在 Hour 30.0：每个点是 999 个助手之一，每 5 分钟按自己记录的位置重摆，竖直分组是 lead 当初的派活方式。终点是 54/60 已证：5 个替代路线不再需要、1 条命题被丢弃，所以停在 54 而不是 60。",
+   "how_to_read": [
+    "先看竖排分组：Landed first、Judged doable、Modularity lifting 等七组，就是派活方式。",
+    "再看黑点：填实表示证明已落在 main 分支，空心表示还没证，逐组数下来正好 54 个实心。",
+    "左下 The 999 helpers 是最后一刻的去向：756 个 idle、178 个在等构建、60 个在干活但位置不明、3 个在命题上（另有 1 个在线路上、1 个未运行）。",
+    "右下 Last links 一列只剩零星几点，说明收尾阶段大半助手已经没活干了。"
+   ],
+   "takeaway_zh": "分布就是剧情：先散开、中间挤向 lifting、最后全涌向最后一题。",
+   "frame_note_zh": "视频已内嵌在本页（播放器就在上面，断网可播）。",
+   "video_url": "https://claude.dev/media/0e7a4446a4e8e143c2debc079b773f9ba8d73c2bcd42b9107500dd6e0054b5a7.mp4"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "intro",
+  "num": "00",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "一句话：AI 写代码已经不再是瓶颈，为人类规模设计的那套开发者基础设施（版本控制、构建、CI）成了瓶颈。Anthropic 的回应是自研版本控制系统 Scion，五个月完成内部 monorepo 的迁移。",
+  "blocks": [
+    { "t": "callout", "s": [
+      ["Updated October 15 to include more detail on the projects that pioneered many of the techniques we use in Scion.",
+       "10 月 15 日更新：补充了更多细节，说明我们在 Scion 中沿用的许多技术，最早是由哪些项目开创的。"]
+    ]},
+    { "t": "p", "s": [
+      ["At Anthropic, coding is no longer the bottleneck to building systems or doing research.",
+       "在 Anthropic，写代码已经不再是构建系统或做研究的瓶颈。"],
+      ["Claude is able to autonomously iterate on research loops, micro-optimize complex programs, and build new services from the ground up at a speed and scale we haven’t seen before.",
+       "Claude 能自主地反复迭代研究流程、对复杂程序做微优化，也能从零开始搭建新服务，速度和规模都是我们此前没见过的。"],
+      ["The bottleneck, now, is all of the developer infrastructure built for human scale: source control, builds, and CI.",
+       "现在的瓶颈，变成了那一整套按人的规模设计的开发者基础设施：版本控制、构建和持续集成（CI）。"]
+    ]},
+    { "t": "p", "s": [
+      ["In May 2026, Anthropic averaged around 2,500 code changes merged per day; as of September, we merged over 30,000 per day.",
+       "2026 年 5 月，Anthropic 平均每天合并约 2,500 处代码改动；到 9 月，我们每天合并的改动超过 30,000 处。"],
+      ["We don’t expect this rate of growth to slow down anytime soon; the latent demand for merging code is practically infinite, and every bottleneck we remove immediately leads to a further increase in the amount of code we produce.",
+       "我们预计这个增速短时间内不会放缓；合并代码的潜在需求几乎是无限的，而且我们每拆掉一个瓶颈，代码产出立刻又涨一截。"]
+    ]},
+    { "t": "fig", "fig": "fig1" },
+    { "t": "p", "s": [
+      ["In order to support this growth, we built Scion<sup class='tn' data-note='N1'>1</sup>, an in-house version control system, and fully migrated our monorepo from git in five months.",
+       "为了支撑这样的增长，我们自研了一套版本控制系统 Scion<sup class='tn' data-note='N1'>1</sup>，并在五个月里把我们的单体仓库（monorepo）从 git 完整迁移了过去。"],
+      ["We also built and shipped a code review surface (called Antique), code search, a rich source control IAM system, novel ways of managing and landing large amounts of reviewed code, and more, all in that same time period.",
+       "在同一段时间里，我们还建成并上线了代码评审界面（名为 Antique）、代码搜索、一套细粒度的版本控制身份与访问管理（IAM）系统，以及用来管理和合入大批已评审代码的新办法，等等。"],
+      ["In this post, we’ll focus on how we built Scion specifically.",
+       "本文只聚焦一件事：Scion 具体是怎么建起来的。"],
+      ["It makes for an interesting case study: Claude’s ability to write code was both what put us in this situation in the first place <i>and</i> how we were able to quickly build a high-quality, scalable system to deal with it.",
+       "这是一个很有意思的案例：Claude 写代码的能力，既是一开始把我们推进这个局面的原因，也正是我们能迅速做出一个高质量、可扩展的系统来应对它的原因。"]
+    ]}
+  ]
+}

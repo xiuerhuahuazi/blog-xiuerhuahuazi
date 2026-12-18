@@ -1,0 +1,176 @@
+{
+ "id": "duplex",
+ "num": "04",
+ "level": 2,
+ "head_en": "4. Full-Duplex Multi-Channel Interaction",
+ "head_zh": "4. 全双工的多通道交互",
+ "gist_zh": "光有连续上下文还不够，日常交互还要求「不被后台任务卡住」和「说话方式随通道变」。前者用异步 ReAct 循环解决：start() 立即返回 Started，工具结果以后台事件消息的形式回来；后者靠路由层统一对外、并按 IM 与 GitHub/邮件分别设定详略规范。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "The two-level architecture in Section 2 keeps interaction continuous across channels at the level of context.",
+     "第 2 节的两层架构在上下文层面维持了跨通道的连续交互。"
+    ],
+    [
+     "But to make day-to-day interaction both continuous and productive, two more problems need solving: how the interaction works and where it happens.",
+     "但要让日常交互既连续又高效，还需要解决另外两个问题：交互如何运作，以及它发生在哪里。"
+    ],
+    [
+     "The first is to keep time-consuming background operations from blocking the foreground conversation.",
+     "第一个问题是别让耗时的后台操作阻塞前台对话。"
+    ],
+    [
+     "An <b>asynchronous ReAct loop</b> solves this, so the session can accept new instructions at any time without waiting for a previous command or task to finish (Section 4.1).",
+     "<b>异步 ReAct 循环</b>解决了这一点，会话随时可以接受新指令，不必等上一条命令或任务结束（第 4.1 节）。"
+    ],
+    [
+     "The second is to tailor the content and level of detail of the agent's responses to each communication channel and how people communicate there (Section 4.2).",
+     "第二个问题是，把智能体回复的内容和详细程度，按每条沟通通道以及人们在那里沟通的方式来裁剪（第 4.2 节）。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "4.1 Full-Duplex",
+   "zh": "4.1 全双工"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In a classic ReAct loop, when the model makes a synchronous run() tool call, the loop blocks until the tool finishes and returns its final result.",
+     "在经典的 ReAct 循环里，模型发起一次同步的 run() 工具调用后，循环会一直阻塞，直到工具结束并返回最终结果。"
+    ],
+    [
+     "Until then, the session cannot respond to anything new from the user.",
+     "在那之前，会话无法对用户的任何新输入做出响应。<sup class='tn' data-note='N8'>8</sup>"
+    ],
+    [
+     "To remove this blocking, the conversation has to move from a turn-based, half-duplex mode to a full-duplex one, as shown below:",
+     "要消除这种阻塞，对话就必须从一轮一轮的半双工模式，转向全双工模式，如下图所示："
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig10"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "To do this, we replace time-consuming command and tool calls with asynchronous start() and stop() calls, turning the loop into an <b>asynchronous ReAct loop</b>.",
+     "为此，我们把耗时的命令与工具调用换成异步的 start() 和 stop() 调用，把循环变成<b>异步 ReAct 循环</b>。"
+    ],
+    [
+     "A call to start() returns \"Started\" immediately, and the loop does not wait for the tool.",
+     "调用 start() 会立刻返回「Started」，循环不等工具。"
+    ],
+    [
+     "When the tool finishes in the background, the system delivers its final result to the session as a new event message.",
+     "工具在后台结束时，系统把它的最终结果作为一条新的事件消息投递给会话。"
+    ],
+    [
+     "Based on the context, the model can also call stop() to end a background command that runs too long.",
+     "模型也可以根据上下文调用 stop()，结束一个跑得太久的后台命令。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "With the foreground conversation decoupled from background tasks, the agent can respond to people while time-consuming tasks run in the background.",
+     "前台对话与后台任务解耦之后，智能体就能一边让耗时任务在后台跑，一边回应人。"
+    ],
+    [
+     "New input is handled as soon as the current inference step ends, rather than after background tools finish.",
+     "新输入会在当前推理步骤一结束就被处理，而不是等后台工具跑完。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "DeepSeek Harness already implements this asynchronous task mechanism, but it is not yet enabled by default.",
+     "DeepSeek Harness 已经实现了这套异步任务机制，但它还没有默认开启。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "4.2 Multi-Channel",
+   "zh": "4.2 多通道"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "People communicate differently in group chats, email, and GitHub discussions.",
+     "人们在群聊、邮件和 GitHub 讨论里的沟通方式各不相同。"
+    ],
+    [
+     "The agent needs to adjust both the level of detail and the way it responds to suit each channel.",
+     "智能体需要同时调整详细程度和表达方式，去适配每条通道。"
+    ],
+    [
+     "Detailed reasoning and tool-call logs may suit a single-user terminal, but posting them unchanged in a group chat can overwhelm participants with information.",
+     "详尽的推理过程和工具调用日志也许适合单人终端，但原样贴进群聊，就会用信息把参与者淹没。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In a Super-agent, the two-level architecture already solves part of this problem.",
+     "在超级智能体里，两层架构已经解决了这个问题的一部分。"
+    ],
+    [
+     "Each task's verbose reasoning process and frequent tool calls stay inside its Worker Session and never go straight to an external channel, while the Router layer handles all external interaction.",
+     "每个任务冗长的推理过程和频繁的工具调用都留在它的工作会话内部，从不直接进入外部通道，而所有外部交互都由路由层承接。"
+    ],
+    [
+     "Beyond that, the system needs to connect to the working environments users rely on every day and use prompts to set interaction norms for each channel:",
+     "除此之外，系统还需要接入用户每天依赖的工作环境，并用提示词为每条通道设定交互规范："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "<b>IM and other instant messaging channels:</b> Keep communication light and interrupt people as little as possible.",
+      "<b>IM 及其他即时通讯通道：</b>沟通保持轻量，尽量少打扰人。"
+     ],
+     [
+      "Like a human colleague, notify people only when a decision or sign-off is needed, ask only direct questions, and give short conclusions.",
+      "像人类同事那样，只在需要决策或签字确认时才通知，只问直接的问题，只给简短的结论。"
+     ],
+     [
+      "One simple, effective hard rule we have verified is a cap of 100 words per reply.",
+      "我们验证过一条简单有效的硬规则：每条回复不超过 100 词。"
+     ]
+    ],
+    [
+     [
+      "<b>Asynchronous channels such as GitHub, email, and documents:</b> Deliver structured, information-dense output.",
+      "<b>GitHub、邮件、文档这类异步通道：</b>交付结构化、信息密度高的产出。"
+     ],
+     [
+      "For example, when creating or updating a Pull Request, write out the full problem background, the change description, and the verification results according to the project's conventions.",
+      "例如在创建或更新 Pull Request 时，按项目惯例写清完整的问题背景、改动说明和验证结果。"
+     ],
+     [
+      "In personal agent scenarios, draft structured emails and document summaries directly.",
+      "在个人智能体场景里，直接起草结构化的邮件和文档摘要。"
+     ]
+    ]
+   ]
+  }
+ ]
+}

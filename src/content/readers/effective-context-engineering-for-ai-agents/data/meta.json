@@ -1,0 +1,103 @@
+{
+ "title_en": "Effective context engineering for AI agents",
+ "title_zh": "上下文工程：给智能体恰好够用的信息",
+ "subtitle_zh": "提示词只是上下文的一部分。Anthropic 把「上下文工程」讲成一门关于有限资源的学问：LLM 的注意力预算有限，上下文越长越难准确回忆；所以每一轮都要从不断膨胀的信息里，挑出最小、信号最强的那组 token。系统提示词该放在什么「高度」、工具怎么设计、何时预先载入还是按需去取、长任务怎么压缩和交接——全篇都围绕这条原则展开。",
+ "source_url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+ "published": "2025-09-29",
+ "org_en": "Prithvi Rajasekaran、Ethan Dixon、Carly Ryan、Jeremy Hadfield · Anthropic",
+ "read_min": 13,
+ "overview_title_zh": "60 秒速览：这篇文章在说什么",
+ "overview_zh": [
+  "**一句话结论**：上下文工程不是「把提示词写得更好」，而是每一步都从不断膨胀的信息里，挑出最小的高信号 token 集合。",
+  "**它和提示工程的区别**：提示词只是上下文的一部分。上下文工程还要管系统指令、工具、MCP、外部数据、消息历史——而且每轮都要重新策展。",
+  "**为什么难**：LLM 有有限的「注意力预算」，上下文越长，准确回忆其中信息的能力往往越差（context rot）；Transformer 里 n 个 token 会产生 n² 对关系。",
+  "**几个抓手**：系统提示词要在「恰当高度」（既不写死 if-else，也不含糊）；工具要少而清楚、返回信息 token 高效；示例要选多样、典型的，而不是堆边缘情况。",
+  "**「按需上下文」**：不预先塞入所有资料，而是保留文件路径、查询、链接等轻量标识，用到时再取；Claude Code 用 CLAUDE.md 加 glob/grep 做混合。",
+  "**长时程任务的三种武器**：上下文压缩（compaction）、结构化笔记（agentic memory，含记忆工具）、子智能体架构；按任务特点选。",
+  "**贯穿全文的一条线**：找最小的高信号 token 集合，最大化想要的结果出现的可能性。"
+ ],
+ "overview_foot_zh": "速览与对比卡是译者按正文压缩的，不是原文。正文里带虚线下划线的词可悬停看术语卡，上标数字是译者注。原文 2025-09-29 发布于 Anthropic（Engineering）。",
+ "compare_zh": {
+  "left_title": "常见想当然：上下文工程 = 提示词工程 + 更大窗口",
+  "left_items": [
+   "写一条完美的提示词就够了",
+   "上下文窗口越大越好，能装就装",
+   "系统提示词越细越好：把每种情况都写成 if-else",
+   "工具越多越全越好",
+   "少样本示例就是尽可能多地列边缘情况",
+   "长任务只要等更大的上下文窗口就行"
+  ],
+  "right_title": "本文的做法：把上下文当有限资源来策展",
+  "right_items": [
+   "提示词只是上下文的一部分；还要管工具、外部数据、消息历史，并且每轮重新策展",
+   "窗口越大，注意力越被稀释：找最小的高信号 token 集合，而不是塞满",
+   "提示词要「恰到好处的高度」：够具体能指导，也够灵活留出判断",
+   "工具少而清楚、描述无歧义，返回信息 token 高效",
+   "示例选多样、典型的，而不是堆边缘情况",
+   "长任务用上下文压缩、结构化笔记、子智能体架构；按任务选"
+  ],
+  "foot_zh": "左右两栏是译者按正文归纳，不是原文。"
+ },
+ "typos": [
+  {
+   "quote_en": "what configuration of context is most likely to generate our model’s desired behavior?\"",
+   "body_zh": "原句开引号是弯引号 “，收引号却写成了直引号 \"（原文疑为排版手误）。英文照录；中文按正常的疑问句翻译。"
+  },
+  {
+   "quote_en": "src/core_logic/ Folder hierarchies",
+   "body_zh": "原文在行内代码 src/core_logic/ 之后漏了一个句号，紧接着就是新句子 Folder hierarchies…。英文照录；中文在「Folder」前断句。"
+  }
+ ],
+ "foot_zh": "原文 2025-09-29 发布于 Anthropic（Engineering）；署名 Prithvi Rajasekaran、Ethan Dixon、Carly Ryan、Jeremy Hadfield。本页译文、速览与译注由译者制作。英文列逐字照录原文：按原始 HTML 修复了抓取时丢失的一处空格，并把行内尖括号占位符转成实体（页面仍显示为尖括号）；另两处原文笔误照录、在「原文笔误」栏备案。",
+ "link_stats": {
+  "refs": 19,
+  "images": 2
+ },
+ "notes": [
+  {
+   "id": "N1",
+   "title_zh": "n² 的两两关系从哪来",
+   "body_zh": "这里有 n 个 token，每个 token 都要看其他每一个 token，两两组合起来是 n(n-1)/2 对——原文用 n² 这个量级来写。序列越长，要处理的关系越多，注意力就被摊得越薄；这是「注意力预算」有限的结构性原因。"
+  },
+  {
+   "id": "N2",
+   "title_zh": "位置编码插值（Position Interpolation）",
+   "body_zh": "位置插值出自 Chen 等 2023 年的论文（arXiv:2306.15595）：把超出原训练长度的位置索引线性缩回原窗口内，只需少量微调就能把上下文从 2k 扩到 32k。原文补了代价：对 token 位置的理解会有一定退化。"
+  },
+  {
+   "id": "N3",
+   "title_zh": "「恰当高度」（right altitude）",
+   "body_zh": "原文把写系统提示词比作调高度：太低是一堆写死的 if-else 细枝末节，太高只剩「把事情做好」这类空话。所谓「恰当」是介于两者之间——具体到足以指导行为，又灵活到能留下空间，让模型用启发式自己判断。"
+  },
+  {
+   "id": "N4",
+   "title_zh": "Goldilocks zone：不冷不热刚刚好",
+   "body_zh": "Goldilocks zone 出自童话《金发姑娘和三只熊》：粥不能太烫也不能太凉，椅子不能太大也不能太小，刚好的那一档才合意。原文用它来比喻在两种失败模式之间取平衡。"
+  },
+  {
+   "id": "N5",
+   "title_zh": "laundry list：又长又杂的清单",
+   "body_zh": "laundry list 原指洗衣清单，这里比喻把各种边缘情况一股脑列出来的长清单。原文不推荐把每一条想得到的规则都塞进提示词，而主张挑多样、典型的示例。"
+  },
+  {
+   "id": "N6",
+   "title_zh": "「推理前的嵌入式检索」是什么",
+   "body_zh": "指在模型开始这一步推理之前，先用向量表示（embedding）按相似度取回资料，把相关片段放进上下文。原文说这是今天很多 AI 应用的常见做法；「按需上下文」则是在此之上再加一层——用到时再通过工具去取。"
+  },
+  {
+   "id": "N7",
+   "title_zh": "「先丢进去」与「按需再取」的混合",
+   "body_zh": "CLAUDE.md 是 Claude Code 每次会话开始时读入的持久指令文件（相关链接见延伸阅读 L13）。原文用 Claude Code 说明混合策略：把常用的固定信息先放进上下文，同时用 glob、grep 在需要时去环境里找文件，不必预先为所有内容建索引。"
+  },
+  {
+   "id": "N8",
+   "title_zh": "「低垂的冗余内容」",
+   "body_zh": "low-hanging 来自 low-hanging fruit（低垂的果实，指容易得手的目标）。这里说的是最容易清掉、又明显多余的内容：已经埋在消息历史深处的旧工具调用与结果——原文反问：为什么还要让智能体反复看到原始结果呢？"
+  },
+  {
+   "id": "N9",
+   "title_zh": "lightest touch：改动最轻",
+   "body_zh": "原文说清理工具结果（tool result clearing）是「最安全、改动最轻」的上下文压缩方式。它不是重写整段对话，而只是把旧的工具调用结果拿掉，所以风险最小。"
+  }
+ ]
+}

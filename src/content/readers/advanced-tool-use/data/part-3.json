@@ -1,0 +1,233 @@
+{
+  "id": "tool-use-examples",
+  "num": "03",
+  "level": 2,
+  "head_en": "Tool Use Examples",
+  "head_zh": "工具使用示例",
+  "gist_zh": "JSON Schema 能规定字段类型与枚举，却规定不了格式惯例、ID 约定、嵌套结构和参数之间的关联。Tool Use Examples 让你在工具定义里直接放 1-5 个真实调用样例，原文内部测试称复杂参数处理的准确率从 72% 升到 90%。",
+  "blocks": [
+    {
+      "t": "h3",
+      "en": "The challenge",
+      "zh": "挑战"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "JSON Schema excels at defining structure–types, required fields, allowed enums–but it can't express usage patterns: when to include optional parameters, which combinations make sense, or what conventions your API expects.",
+          "JSON Schema 擅长定义结构——类型、必填字段、允许的枚举值——却表达不了使用模式：何时该带上可选参数、哪些组合才有意义、你的 API 期望什么约定。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Consider a support ticket API:",
+          "设想一个客服工单 API："
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "create_ticket 的 input_schema：结构说清了，用法惯例没说",
+      "text": "{\n  \"name\": \"create_ticket\",\n  \"input_schema\": {\n    \"properties\": {\n      \"title\": {\"type\": \"string\"},\n      \"priority\": {\"enum\": [\"low\", \"medium\", \"high\", \"critical\"]},\n      \"labels\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}},\n      \"reporter\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"id\": {\"type\": \"string\"},\n          \"name\": {\"type\": \"string\"},\n          \"contact\": {\n            \"type\": \"object\",\n            \"properties\": {\n              \"email\": {\"type\": \"string\"},\n              \"phone\": {\"type\": \"string\"}\n            }\n          }\n        }\n      },\n      \"due_date\": {\"type\": \"string\"},\n      \"escalation\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"level\": {\"type\": \"integer\"},\n          \"notify_manager\": {\"type\": \"boolean\"},\n          \"sla_hours\": {\"type\": \"integer\"}\n        }\n      }\n    },\n    \"required\": [\"title\"]\n  }\n}"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The schema defines what's valid, but leaves critical questions unanswered:",
+          "这个 schema 定义了什么叫合法，却留下几个关键问题没有回答："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<b>Format ambiguity:</b> Should <code>due_date</code> use \"2024-11-06\", \"Nov 6, 2024\", or \"2024-11-06T00:00:00Z\"?",
+            "<b>格式歧义：</b><code>due_date</code> 该用 \"2024-11-06\"、\"Nov 6, 2024\"，还是 \"2024-11-06T00:00:00Z\"？"
+          ]
+        ],
+        [
+          [
+            "<b>ID conventions:</b> Is <code>reporter.id</code> a UUID, \"USR-12345\", or just \"12345\"?",
+            "<b>ID 约定：</b><code>reporter.id</code> 是 UUID、是 \"USR-12345\"，还是仅仅 \"12345\"？"
+          ]
+        ],
+        [
+          [
+            "<b>Nested structure usage:</b> When should Claude populate <code>reporter.contact</code>?",
+            "<b>嵌套结构的用法：</b>Claude 什么时候该填 <code>reporter.contact</code>？"
+          ]
+        ],
+        [
+          [
+            "<b>Parameter correlations:</b> How do <code>escalation.level</code> and <code>escalation.sla_hours</code> relate to priority?",
+            "<b>参数之间的关联：</b><code>escalation.level</code> 和 <code>escalation.sla_hours</code> 与优先级是什么关系？"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "These ambiguities can lead to malformed tool calls and inconsistent parameter usage.",
+          "这些歧义会导致格式错误的工具调用和前后不一致的参数用法。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Our solution",
+      "zh": "我们的方案"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Tool Use Examples let you provide sample tool calls directly in your tool definitions.",
+          "工具使用示例让你直接在工具定义里提供示例调用。"
+        ],
+        [
+          "Instead of relying on schema alone, you show Claude concrete usage patterns:",
+          "你不必只依赖 schema，而是给 Claude 看具体的使用模式："
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "给 create_ticket 加上 input_examples：三个详略不同的调用样例",
+      "text": "{\n    \"name\": \"create_ticket\",\n    \"input_schema\": { /* same schema as above */ },\n    \"input_examples\": [\n      {\n        \"title\": \"Login page returns 500 error\",\n        \"priority\": \"critical\",\n        \"labels\": [\"bug\", \"authentication\", \"production\"],\n        \"reporter\": {\n          \"id\": \"USR-12345\",\n          \"name\": \"Jane Smith\",\n          \"contact\": {\n            \"email\": \"jane@acme.com\",\n            \"phone\": \"+1-555-0123\"\n          }\n        },\n        \"due_date\": \"2024-11-06\",\n        \"escalation\": {\n          \"level\": 2,\n          \"notify_manager\": true,\n          \"sla_hours\": 4\n        }\n      },\n      {\n        \"title\": \"Add dark mode support\",\n        \"labels\": [\"feature-request\", \"ui\"],\n        \"reporter\": {\n          \"id\": \"USR-67890\",\n          \"name\": \"Alex Chen\"\n        }\n      },\n      {\n        \"title\": \"Update API documentation\"\n      }\n    ]\n  }"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "From these three examples, Claude learns:",
+          "从这三个示例里，Claude 能学到："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<b>Format conventions</b>: Dates use YYYY-MM-DD, user IDs follow USR-XXXXX, labels use kebab-case",
+            "<b>格式约定</b>：日期用 YYYY-MM-DD，用户 ID 遵循 USR-XXXXX，标签用 kebab-case"
+          ]
+        ],
+        [
+          [
+            "<b>Nested structure patterns</b>: How to construct the reporter object with its nested contact object",
+            "<b>嵌套结构模式</b>：怎样构造 reporter 对象以及它嵌套的 contact 对象"
+          ]
+        ],
+        [
+          [
+            "<b>Optional parameter correlations</b>: Critical bugs have full contact info + escalation with tight SLAs; feature requests have reporter but no contact/escalation; internal tasks have title only<sup class='tn' data-note='N10'>10</sup>",
+            "<b>可选参数的关联规律</b>：严重缺陷要带完整联系信息 + 带很紧 SLA 的上报；功能请求只带 reporter，不带 contact/escalation；内部任务只写 title<sup class='tn' data-note='N10'>10</sup>"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In our own internal testing, tool use examples improved accuracy from 72% to 90% on complex parameter handling.",
+          "在我们自己的内部测试中，工具使用示例把复杂参数处理的准确率从 72% 提升到了 90%。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "When to use Tool Use Examples",
+      "zh": "什么时候该用工具使用示例"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Tool Use Examples add tokens to your tool definitions, so they’re most valuable when accuracy improvements outweigh the additional cost.",
+          "工具使用示例会给你的工具定义增加 token，所以只有当准确率收益超过额外成本时，它才最值得用。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Most beneficial when:</b>",
+          "<b>最有益的情况：</b>"
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Complex nested structures where valid JSON doesn't imply correct usage",
+            "复杂的嵌套结构，JSON 合法并不等于用法正确"
+          ]
+        ],
+        [
+          [
+            "Tools with many optional parameters and inclusion patterns matter",
+            "可选参数很多、是否包含这些参数的取舍很重要的工具"
+          ]
+        ],
+        [
+          [
+            "APIs with domain-specific conventions not captured in schemas",
+            "带有领域特定约定、schema 又表达不出来的 API"
+          ]
+        ],
+        [
+          [
+            "Similar tools where examples clarify which one to use (e.g., <code>create_ticket</code> vs <code>create_incident</code>)",
+            "相似的工具，靠示例说清该用哪一个（例如 <code>create_ticket</code> 与 <code>create_incident</code>）"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Less beneficial when:</b>",
+          "<b>收益较小的情况：</b>"
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Simple single-parameter tools with obvious usage",
+            "用法显而易见的单参数简单工具"
+          ]
+        ],
+        [
+          [
+            "Standard formats like URLs or emails that Claude already understands",
+            "Claude 本来就懂的 URL、电子邮件等标准格式"
+          ]
+        ],
+        [
+          [
+            "Validation concerns better handled by JSON Schema constraints",
+            "校验问题更适合交给 JSON Schema 的约束来处理"
+          ]
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+ "id": "ahead",
+ "num": "04",
+ "level": 2,
+ "head_en": "Looking ahead",
+ "head_zh": "展望：接下来要盯住什么",
+ "gist_zh": "作者列出三类正在浮现的风险：会跨会话重新加载的持久记忆投毒、把子智能体输出当成「自己人」而引入的信任升级，以及跨平台的智能体身份问题——并呼吁行业共同投入基准、披露规范与身份标准。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Models and products are advancing fast.",
+     "模型和产品都在快速前进。"
+    ],
+    [
+     "As they do, risks morph and evolve, and our mitigations must keep pace to meet them.",
+     "它们前进的同时，风险也在变形、演化，我们的缓解措施必须跟上步伐。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Persistent memory poisoning.</b>",
+     "<b>持久记忆投毒。</b>"
+    ],
+    [
+     "The share of agent context that persists across sessions keeps growing—this includes product memory, CLAUDE.md files, mounted workspaces, and the state directories of scheduled and long-running agents.",
+     "智能体上下文中能跨会话留存的部分正在不断增长——这包括产品记忆、CLAUDE.md 文件、挂载的工作区，以及定时任务和长时运行智能体的状态目录。"
+    ],
+    [
+     "An injection that lands in any of these is reloaded each time the agent starts.",
+     "只要注入落进了其中任何一处，智能体每次启动时都会重新加载它。"
+    ],
+    [
+     "As more agent state survives the session, we are threatened by new persistence mechanisms in the classic post-exploitation sense.",
+     "随着越来越多的智能体状态在会话结束后存活，我们开始面临攻击者得手之后（post-exploitation）那类常见持久化手法的新变种威胁。"
+    ],
+    [
+     "Good classifiers on session startup will need to become more commonplace.",
+     "在会话启动时用上靠谱的分类器，将会变得越来越普遍。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Multi-agent trust escalation.</b>",
+     "<b>多智能体信任升级。</b>"
+    ],
+    [
+     "On the one hand, sub-agents can isolate untrusted content, returning structured facts rather than raw text up to the main agent.",
+     "一方面，子智能体可以隔离不可信内容，向主智能体返回结构化的事实，而不是原始文本。"
+    ],
+    [
+     "On the other hand, this can be abused: if a sub-agent's output is treated as higher-trust than raw tool results, because such output came from “us,” a new vector for prompt injection is introduced.<sup class='tn' data-note='N14'>14</sup>",
+     "另一方面，这也可以被滥用：如果把子智能体的输出当作比原始工具结果更可信的东西——因为这类输出来自「我们这边」——那就引入了新的提示注入路径。<sup class='tn' data-note='N14'>14</sup>"
+    ],
+    [
+     "In multi-agent systems, there is a tradeoff between allocating differing trust levels and becoming liable to trust escalation.",
+     "在多智能体系统里，在「分配不同信任等级」与「容易遭到信任升级」之间，存在一种权衡。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Agent identity.</b>",
+     "<b>智能体身份。</b>"
+    ],
+    [
+     "Claude Cowork's answer to agent identity is concrete: credentials stay in the host keychain, the VM gets a per-session scoped-down token, and that token can be revoked independently of the user's.",
+     "Claude Cowork 对智能体身份的回答很具体：凭据留在宿主机的钥匙串里，虚拟机拿到一枚每次会话单独签发、权限收窄的令牌，而且这枚令牌可以被单独撤销，不必连带撤销用户本人的令牌。"
+    ],
+    [
+     "However, we are starting to grapple with the broader question of cross-platform agent identity.",
+     "不过，我们开始着手应对一个更宽的问题：跨平台的智能体身份。"
+    ],
+    [
+     "Should an agent possess its own principal identity, or should it act as an extension of the user and inherit the user’s permissions?",
+     "智能体应当拥有自己的主体身份，还是应当作为用户的延伸、继承用户的权限？"
+    ],
+    [
+     "Ultimately, the answer may be a blend of the two.",
+     "归根结底，答案可能是两者的混合。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "As agents grow more capable, attack surfaces are constantly shifting.",
+     "随着智能体能力增强，攻击面在不断的变动之中。"
+    ],
+    [
+     "The types of failures we’ve seen are likely to be repeated across industries and labs.",
+     "我们看到过的这些失败类型，很可能会在各行各业、各个实验室里重演。"
+    ],
+    [
+     "We need collective investment in agent-specific security posture, from shared benchmarks and disclosure norms to common identity standards and cross-vendor red-teaming.",
+     "我们需要为智能体特有的安全态势做集体投入：从共享的基准测试和披露规范，到通用的身份标准与跨厂商红队演练。"
+    ],
+    [
+     "We focus on containment in this piece, but that's only one part of the security picture for agents.",
+     "本文聚焦于约束与隔离，但这只是智能体安全全景的一部分。"
+    ],
+    [
+     "For governance, observability, and the rest of the stack, see <a data-link='L17'>NIST's project on AI agent identity and authorization</a>, the <a data-link='L18'>six-agency guidance on adopting agentic AI</a> led by Australia's ACSC with CISA and the UK's NCSC, and <a data-link='L19'>ISO/IEC 42001</a>, the AI management standard.<sup class='tn' data-note='N15'>15</sup>",
+     "至于治理、可观测性以及这套技术栈的其余部分，可参看 <a data-link='L17'>NIST 的 AI 智能体身份与授权项目</a>、由澳大利亚 ACSC 联合美国 CISA 和英国 NCSC 发布的<a data-link='L18'>六机构智能体 AI 采用指南</a>，以及 AI 管理标准 <a data-link='L19'>ISO/IEC 42001</a>。<sup class='tn' data-note='N15'>15</sup>"
+    ],
+    [
+     "Our Glasswing initiative is one contribution, but we look forward to working with both partners and competitors on this critical issue.",
+     "我们的 Glasswing 计划是其中一份贡献，但我们期待在这个关键问题上与合作伙伴和竞争对手一起努力。"
+    ]
+   ]
+  }
+ ]
+}

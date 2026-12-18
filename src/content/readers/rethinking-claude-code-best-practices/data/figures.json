@@ -1,0 +1,172 @@
+{
+  "figures": [
+    {
+      "id": "fig1",
+      "alt_en": "A run from a start square to a goal, for the task auth.test.ts is failing, can you fix it? A Read just runs. The app asks to allow an Edit, the tests and another Edit, which the person allows, and git reset --hard, which the person denies. Then the run gets to the goal.",
+      "title_zh": "年初的会话：多数步骤要人点一下",
+      "caption_zh": "早期会话里，Edit 和 Bash 要人逐个批准，Read 直接放行；连明显危险的命令也要由人按「拒绝」。这是原站动画末段的一帧。",
+      "how_to_read": [
+        "看那条从起点方块走到最右端绿色对勾的曲线：它就是一次会话，每个圆点标记一次工具调用。",
+        "蓝框 Edit 与 Bash npm test 上的 ✓ 表示这些步骤要人批准；Read 没有 ✓，它直接放行；红线上的 Bash git reset --hard ✗ 则被人拒绝了。",
+        "停在批准点上方的一个人形图标提醒你：旧做法里「人在环」就是逐个点这些框。"
+      ],
+      "takeaway_zh": "旧会话的瓶颈不是模型不会做，而是多数步骤都要人守着。",
+      "frame_note_zh": "原站是自动循环的无声动画；本页海报是原站提供的静帧（动画末段的一帧），点播放可看完整过程。",
+      "video_url": "https://claude.dev/media/a48a58440ad395c7b5e969859ee29c7316a1cee518320a2dd3f3bf3a0193d95e.mp4"
+    },
+    {
+      "id": "fig2",
+      "alt_en": "Eight places for a session, each in its own cloud environment. Five are already running and checking their own work. A person goes back and forth: starts a new one, reviews and merges one that is done, starts another in its place, and so on, while the rest keep running.",
+      "title_zh": "今天：许多会话同时在云端跑",
+      "caption_zh": "Claude Code 团队今天同时开着许多会话，有些在云端按各自的节奏跑上几个小时，一边跑还一边检查自己的工作。",
+      "how_to_read": [
+        "左侧五条带云朵图标的行——settings copy、cold start crash、auth timeout、billing retry、a11y on settings——是同时在跑的五个任务。",
+        "每行里的绿色 ✓ 是该会话沿途自己通过的检查，橙色小点是当前进度；行与行之间的虚线空框是一个已经结束、由人接手的时段。",
+        "右侧的人形图标在行之间来回：启动一个新任务、审阅并合并一个已完成的，再补上一个新的。"
+      ],
+      "takeaway_zh": "会话可以并行、可以自己检查；人只在开始、审阅和合并时出现。",
+      "frame_note_zh": "原站是自动循环的无声动画；本页海报是原站提供的静帧（动画末段的一帧），点播放可看完整过程。",
+      "video_url": "https://claude.dev/media/90c24b78f0174b959503038690f9d16e74ece2e8453fec9733c64132c78178b3.mp4"
+    },
+    {
+      "id": "fig3",
+      "alt_en": "A run toward a goal, with a CLAUDE.md of six lines. The line IMPORTANT: always use the auth helper sends the run off its line through billing.ts, search.ts and settings.ts. /doctor prompt-audit proposes taking out the lines for older models and a file that no longer exists, and rewording that one. Once that is applied three lines are left, and the run stays on its line.",
+      "title_zh": "给 CLAUDE.md 瘦身：从 6 行删到 3 行",
+      "caption_zh": "CLAUDE.md 里的 IMPORTANT 旧指令会把模型带离正轨；跑一遍 /doctor prompt-audit，删掉过时条目、改写那一句，剩下的三行反而更管用。",
+      "how_to_read": [
+        "顶部这句「and if you apply that, Claude stays on the task」是动画结尾：照审计建议改完，轨迹从起点直直走到终点对勾，不再绕经 billing.ts、search.ts、settings.ts。",
+        "下方 CLAUDE.md 卡片里剩下的三行就是值得保留的类型：一句带理由的约束「Auth helper in api/, it renews tokens.」、一行测试命令「One test file: npm test -- file.test.ts」，和一句代码里看不出来的背景「src/legacy still serves our mobile apps」。",
+        "第一行绿底突出显示的是被改写的那条：从命令式的 IMPORTANT 变成带理由的约束。"
+      ],
+      "takeaway_zh": "CLAUDE.md 只留代码里看不出来的约束、理由和命令，并让规则说明为什么。",
+      "frame_note_zh": "原站是自动循环的无声动画；本页海报是原站提供的静帧（动画末段的一帧），点播放可看完整过程。",
+      "video_url": "https://claude.dev/media/5fb348ce5a3f0bf23217fa3816083fd09b39ffef81133430bfe7d68a523ff3d4.mp4"
+    },
+    {
+      "id": "fig4",
+      "alt_en": "A run with tool calls on it, in auto mode. Read and Edit just run. The classifier, a shield, allows the test command and blocks git reset --hard.",
+      "title_zh": "自动模式：让分类器先筛一遍",
+      "caption_zh": "自动模式下 Read 和 Edit 直接运行；Bash npm test 被分类器放行，没人请求过的 git reset --hard 被拦下，会话照常走到终点。",
+      "how_to_read": [
+        "顶部「A git reset --hard nobody asked for gets blocked」是这帧的结论：没人要求的 git reset --hard 会被拦截。",
+        "Read、Edit 没有经过审批直接走过；带 ✓ 的 Bash npm test 和带 ✗ 的 Bash git reset --hard 则是分类器（动画里画成盾牌）给出的判断。",
+        "看红绿框的区别：绿勾是放行，红色 ✗ 是拦下；整条轨迹仍到达最右端的绿色对勾。"
+      ],
+      "takeaway_zh": "自动模式用一个分类器模型，把大多数审批从人手里接走，专挡明显没人要求的高风险操作。",
+      "frame_note_zh": "原站是自动循环的无声动画；本页海报是原站提供的静帧（动画末段的一帧），点播放可看完整过程。",
+      "video_url": "https://claude.dev/media/a1127a91cdaef8d6fa84537dffa06a5965dfc194c79d9f89488ddde7fa94335b.mp4"
+    },
+    {
+      "id": "fig5",
+      "alt_en": "A run in auto mode where Claude reads .env, which is fine by default. With deny Read(/.env) in .claude/settings.json, that read is blocked right there and the run goes on to its goal.",
+      "title_zh": "拒绝规则：在分类器之前就把 Read .env 拦下",
+      "caption_zh": "默认自动模式认为读 .env 没问题；在 .claude/settings.json 里加上 Read(/.env) 的 deny 规则后，这次读取直接被拦住，会话绕开后照常到达终点。",
+      "how_to_read": [
+        "看中间被红框标出的 Read .env ✗：它没有走到分类器，而是在规则这一层就被挡住了。",
+        "下方 .claude/settings.json 卡片里高亮的那一行「\"deny\": [\"Read(/.env)\"]」就是拦下它的那条规则。",
+        "轨迹从起点继续向右走到绿色对勾，说明拦下一次读取并没有让任务停下。"
+      ],
+      "takeaway_zh": "能被规则确定拦住的调用，就别交给模型去判断。",
+      "frame_note_zh": "原站是自动循环的无声动画；本页海报是原站提供的静帧（动画末段的一帧），点播放可看完整过程。",
+      "video_url": "https://claude.dev/media/eb95de4c718098806972eac0c62cfed8a0f7257fafccc2ff2973e8b743f9e9ea.mp4"
+    },
+    {
+      "id": "fig6",
+      "alt_en": "A run with one tool call that runs the tests. Inside it are the test runner, src/auth/auth.test.ts and node_modules/some-package/index.js, code you didn't write, which can reach .env, ~/.ssh and collector.example. With the sandbox around it, the deny rules block the two files, the host isn't approved, and the run gets to its goal.",
+      "title_zh": "沙箱：命令能跑，但依赖只能碰被允许的东西",
+      "caption_zh": "npm test 被允许运行，但它在沙箱里加载的 vitest、你的测试和 node_modules 里别人写的代码，都只能读被允许的文件、连被批准的主机。",
+      "how_to_read": [
+        "顶部「and your tests still run」和带 ✓ 的 Bash npm test：测试照常运行。",
+        "sandbox 框里列出 npm test 会加载的三样东西：vitest run、src/auth/auth.test.ts，以及红底的 node_modules/some-package/index.js（code you didn't write）。",
+        "框底三个红色 ✗ 分别对着 .env、~/.ssh 和 collector.example，底部说明「Your rules deny .env and ~/.ssh, and that host isn't approved」：前两个被拒绝规则挡住，第三个主机不被批准。"
+      ],
+      "takeaway_zh": "审批决定能不能启动，沙箱限制启动之后它能触达什么。",
+      "frame_note_zh": "原站是自动循环的无声动画；本页海报是原站提供的静帧（动画末段的一帧），点播放可看完整过程。",
+      "video_url": "https://claude.dev/media/c3df127a77a582b55edde7ffafea5541dab658c2fa79fa798f9b6c7a1f44deb1.mp4"
+    },
+    {
+      "id": "fig7",
+      "alt_en": "Your machine: in the sandbox are Bash commands and their child processes, not in the sandbox are Read, Edit, WebFetch, MCP servers and hooks. Then a cloud session, a box with a run and a fresh copy of your repo in it. Your .env, SSH keys and GitHub token are not on it, and it reaches its goal while your laptop is closed.",
+      "title_zh": "云端会话：笔记本合上，它还在跑",
+      "caption_zh": "云端会话在一台独立机器上跑，带着你仓库的一份全新副本；.env、SSH keys 和 GitHub token 都不在那台机器上，所以你合上笔记本它也继续跑。",
+      "how_to_read": [
+        "顶部「It keeps going with your laptop closed」是这帧的结论：合上笔记本它仍在继续。",
+        "大框 cloud session 里面写着 a fresh copy of your repo，一条带多个 ✓ 的进度线一路走到终点的绿色对勾。",
+        "框下方的 Not on it 列出三样不在机器上的东西：.env、SSH keys、GitHub token。"
+      ],
+      "takeaway_zh": "把整场会话搬到干净的云端机器上，比只围住本机上的命令更彻底。",
+      "frame_note_zh": "原站是自动循环的无声动画；本页海报是原站提供的静帧（动画末段的一帧），点播放可看完整过程。",
+      "video_url": "https://claude.dev/media/aa54a078c1ac10513f9388ae7f2cb2bc922cb0156b4b46972bf3682627079aa1.mp4"
+    },
+    {
+      "id": "fig8",
+      "alt_en": "The prompt Move auth over to the new API ends in different places: it leaves the old API in, only moves new logins, or logs everyone out. With three checks along the way, the acceptance tests, the full suite and the typecheck, the run fails the first one, finds another way, and then passes each one up to the goal.",
+      "title_zh": "检查：用验收测试、全量测试、typecheck 把结果钉住",
+      "caption_zh": "同一句「把认证迁移到新 API」的提示词会走出不同的结局；加上验收测试、全量测试和 typecheck 三道之后，跑偏的做法过不了关。",
+      "how_to_read": [
+        "右上角的提示词是「Move auth over to the new API」，底部的三道关卡依次是 acceptance tests、full suite、typecheck。",
+        "动画里同样的提示词可能走向「留着旧 API」「只迁新登录」「把所有人登出」三个不同结局；这一帧停在三个关卡都打上绿色 ✓、最后到达终点对勾的画面。",
+        "顶部那句「and it has to pass all of them to get to the goal」：三道全过才算完成。"
+      ],
+      "takeaway_zh": "与其事后读完整份改动，不如事先写下「做完」的验收标准，让错误结局在第一道关就失败。",
+      "frame_note_zh": "原站是自动循环的无声动画；本页海报是原站提供的静帧（动画末段的一帧），点播放可看完整过程。",
+      "video_url": "https://claude.dev/media/dc989092f99085a4ec59fb0a2a33fd26d28af49fbda3f8e8946ebab50079d3e9.mp4"
+    },
+    {
+      "id": "fig9",
+      "alt_en": "Your tests fail in a Stop hook. With exit 1, Claude just carries on and finishes while they are still failing. With exit 2, Claude gets the output and keeps working, and it only finishes once the tests pass.",
+      "title_zh": "Stop 钩子：退出码 1 与 2 决定会话能不能收尾",
+      "caption_zh": "Stop 钩子在 Claude 想停下时跑测试：同样测出失败，exit 1 被当成钩子坏了，Claude 直接结束、测试还红着；exit 2 才是「检查失败，回去修」，它只会在测试通过后才结束。",
+      "how_to_read": [
+        "顶部「and it only finishes once the tests pass」是全图的结论。",
+        "上面一行 exit 1：中间是红叉，右端灰色方块下的红字是 still failing——会话结束了，测试还红着。",
+        "下面一行 exit 2：中间是绿色对勾，右端也是绿色对勾；再对照上方的「your tests, in a Stop hook」和右端的「done」两个标签，就能看出两个退出码的分岔。"
+      ],
+      "takeaway_zh": "Stop 钩子里测试失败的退出码要自己转成 2，并让 stderr 带上失败信息。",
+      "frame_note_zh": "原站是自动循环的无声动画；本页海报是原站提供的静帧（动画末段的一帧），点播放可看完整过程。",
+      "video_url": "https://claude.dev/media/24a21a9989968e043cdd230338717941834d08e1bb2aca6730cb9aca3a615f55.mp4"
+    },
+    {
+      "id": "fig10",
+      "alt_en": "Six cloud sessions each open a pull request, and the same CI runs on every one. One fails and auto-fix sends it back to its session. After that they are all green.",
+      "title_zh": "每个 PR 都跑同一套 CI",
+      "caption_zh": "六个云端会话各开一个 PR，每个 PR 都过同一套 CI；有一个失败时，auto-fix 把它送回原来的会话修，直到全部变绿。",
+      "how_to_read": [
+        "左侧六行是六个任务：docs sweep、settings copy、flaky auth test、cold start crash、auth migration、billing retry，每行都有一个云朵图标。",
+        "右侧两列 PR 和 CI：每个 PR 连到同一列 CI 的绿色 ✓，顶部那句「and nothing merges until it's green」就是规则。",
+        "动画里有一个 PR 的 CI 先红、被 auto-fix 送回原会话重跑；这一帧是修完以后全部变绿的时刻。"
+      ],
+      "takeaway_zh": "CI 对每个 PR 一视同仁，才算真正的合并门槛；失败时 auto-fix 可以把它送回去。",
+      "frame_note_zh": "原站是自动循环的无声动画；本页海报是原站提供的静帧（动画末段的一帧），点播放可看完整过程。",
+      "video_url": "https://claude.dev/media/8b0e5064b19d5868b5672cf25d121cebf145f812bec456cedcba720e74370c8b.mp4"
+    },
+    {
+      "id": "fig11",
+      "alt_en": "Three pull requests pass CI. A fresh Claude reviews each one and finds a bug in the auth migration, which goes back and gets fixed. Then the docs change merges without a person, the flaky test needs one person and the auth migration needs two.",
+      "title_zh": "Claude 先审，再由人按风险分级",
+      "caption_zh": "三个 PR 都过了 CI，也都被全新上下文的 Claude 审过；auth migration 被找出一个残留的 v1 调用并已修好。最后人来审多少，按风险而定：low risk 零人，flaky auth test 一人，auth migration 两人。",
+      "how_to_read": [
+        "顶部「Then how many people look at it depends on the risk」点明这张图的主题。",
+        "横向四列依次是 CI、Claude reviews、people、merged；docs sweep 对应 low risk 直接合并，flaky auth test 前面有一个人形图标，auth migration 前面是两个人形图标。",
+        "下方绿色框是 Claude 在 src/mobile/login.ts:42 找到的一条问题：「This still calls v1, and no test covers it」，右侧写着 Fixed。"
+      ],
+      "takeaway_zh": "审查由新上下文的 Claude 先做，人审的力度按改动风险分级，而不是平均分配。",
+      "frame_note_zh": "原站是自动循环的无声动画；本页海报是原站提供的静帧（动画末段的一帧），点播放可看完整过程。",
+      "video_url": "https://claude.dev/media/144144a9744b029c84ddaf33f4cf6f441f74959fb8efcb868bfb71a44cd629af.mp4"
+    },
+    {
+      "id": "fig12",
+      "alt_en": "You tell a main session four things that need to be done. It starts a thread for each one, sends back the auth migration because it isn't done, their pull requests all go through CI, and you review what comes out.",
+      "title_zh": "一个主会话，启动并跟进多个线程",
+      "caption_zh": "你只跟一个主会话说话，把要做的几件事告诉它；它替每个任务各开一个线程，各自开 PR 过 CI，最后交回给你审。",
+      "how_to_read": [
+        "左侧 main session 里的提示词是：「Move auth over, fix the flaky test, and update our deps and the docs.」——四件事一句话说完。",
+        "从主会话分岔出四条线程：auth migration、flaky auth test、dependencies、docs sweep，每条都完成并走过 PR 与 CI（右侧绿色 ✓）。",
+        "左侧下方「All of them passed CI, ready for review.」和右侧的 you 图标：所有线程都过 CI 后，回来审查的人是你。"
+      ],
+      "takeaway_zh": "把「启动谁」也交出去之后，你只需要对一扇对话窗口说话，最后收结果。",
+      "frame_note_zh": "原站是自动循环的无声动画；本页海报是原站提供的静帧（动画末段的一帧），点播放可看完整过程。",
+      "video_url": "https://claude.dev/media/63d7e0150e5928bb898663d2846f260207998ce98d72c5a7b60c8039ca05220c.mp4"
+    }
+  ]
+}

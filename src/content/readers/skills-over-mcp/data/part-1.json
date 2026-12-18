@@ -1,0 +1,90 @@
+{
+  "id": "skills",
+  "num": "01",
+  "level": 2,
+  "head_en": "Ship expertise alongside tools with Skills over MCP",
+  "head_zh": "随工具一起交付「怎么做」：Skills over MCP",
+  "gist_zh": "工具的名字和描述只说得清「能做什么」，说不清「该怎么用」。Skills over MCP 让服务器把技能跟工具一起发布：按需加载，随服务器更新，用户没有额外要装的东西。Shopify、HubSpot、Atlassian 已经在用，Carta 即将推出。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Tool names and descriptions tell Claude what a server can do, but don't cover how to handle specific use cases.",
+          "工具的名字和描述告诉 Claude 这个服务器能做什么，但说不清具体场景该怎么处理。"
+        ],
+        [
+          "With <a data-link='L2'>Skills over MCP</a>, servers can publish skills alongside their tools to help Claude take on longer, multi-step work.",
+          "有了 <a data-link='L2'>Skills over MCP</a>，服务器可以把技能跟工具一起发布，帮 Claude 承担更长的多步工作。"
+        ],
+        [
+          "Claude loads a skill only when it's needed, keeping context use low.",
+          "Claude 只在需要时才加载技能，这样占用的上下文很少。"
+        ],
+        [
+          "Skills update with the server, so developers can ship tools and guidance together and users have nothing separate to install.",
+          "技能随服务器一起更新，于是开发者可以把工具和说明一起交付，用户也不用再单独安装什么。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Skills can cover best practices, step-by-step workflows, or even playbooks tailored to a user's account or organization.",
+          "技能可以是最佳实践、分步骤的工作流，甚至可以是针对某个用户账户或某个组织专门定制的操作手册。"
+        ],
+        [
+          "Using Skills over MCP:",
+          "在实际使用中，用上 Skills over MCP 的几家是这样："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<a data-link='L3'>Shopify</a> helps Claude design and update a merchant's online store end to end.",
+            "<a data-link='L3'>Shopify</a> 帮 Claude 端到端地设计和更新商家的线上店铺。"
+          ]
+        ],
+        [
+          [
+            "<a data-link='L4'>HubSpot</a> onboards customers and gets them set up in Claude.",
+            "<a data-link='L4'>HubSpot</a> 帮客户完成上手引导，并在 Claude 里把他们配置好。"
+          ]
+        ],
+        [
+          [
+            "<a data-link='L5'>Atlassian</a> helps Claude draw on deep organizational context for insights and work analysis.",
+            "<a data-link='L5'>Atlassian</a> 让 Claude 能借助对组织内部的深入了解，来做洞察和工作分析。"
+          ]
+        ],
+        [
+          [
+            "<a data-link='L6'>Carta</a> will help Claude draft and issue equity from an uploaded document (coming soon).",
+            "<a data-link='L6'>Carta</a> 将让 Claude 基于上传的文档起草并发放股权（即将推出）。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Skills over MCP is in public beta in Claude and Claude Code, on by default for Pro, Max, and Ultra plans and available to Team plans once an admin enables it.",
+          "Skills over MCP 在 Claude 和 Claude Code 里都是公测状态：Pro、Max、Ultra 套餐默认开启，Team 套餐要管理员打开后才能用<sup class='tn' data-note='N4'>4</sup>。"
+        ],
+        [
+          "Coming soon to Enterprise.",
+          "Enterprise（企业版）即将跟进。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig1"
+    }
+  ]
+}

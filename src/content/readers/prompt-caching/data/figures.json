@@ -1,0 +1,32 @@
+{
+  "figures": [
+    {
+      "id": "fig1",
+      "alt_en": "FIG A Claude Code's system prompt is organized so the stable pieces stay cached and only the conversation itself grows turn by turn.",
+      "title_zh": "系统提示词的四层排布",
+      "caption_zh": "从上到下四层：Static system prompt 与工具（base system instructions and tools，全局缓存）→ CLAUDE.md 与 Memory（按项目缓存）→ Session State（env、MCP、output style，按会话缓存）→ Messages（每轮都在增长）。缓存的边界就画在第三层与第四层之间。",
+      "how_to_read": [
+        "最上面两格标着 globally cached：Base System Instructions 与 Tools（Read、Write、Bash、Grep、Glob）。",
+        "第三格 CLAUDE.md & Memory 标着 cached per project——换个项目就要重建。",
+        "第四格 Session State（env、MCP、output style）标着 cached per session。",
+        "最下面 Messages 标着 grows each turn：只有这一层每轮都在长，所以它必须放在最后。"
+      ],
+      "takeaway_zh": "只有最后那层每轮在长，所以它必须排最后。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig2",
+      "alt_en": "FIG B When the context window fills up, Claude Code forks a cached call to summarize the conversation, then resumes with the summary in place of the original messages.",
+      "title_zh": "压缩怎么不破坏缓存",
+      "caption_zh": "上半 Before：系统提示词与工具，加上许多轮对话，上下文窗口快满了。中间是一次 fork 出来的压缩调用：复用同一段前缀，于是命中缓存、价格只有十分之一；它追加一句 Summarize this conversation，返回约 20k token 的摘要。下半 After：新会话带着摘要继续，原文消息被替换。",
+      "how_to_read": [
+        "上半 Before：系统提示词与工具，加许多轮消息，右侧的上下文窗口条几乎见底。",
+        "中间是一次 fork 出来的压缩调用：复用同一段前缀、命中缓存，价格标着十分之一。",
+        "它追加的指令是 Summarize this conversation，返回约 20k token 的摘要。",
+        "下半 After：新会话带着摘要继续，原来的消息被替换掉，缓存前缀仍然可用。"
+      ],
+      "takeaway_zh": "压缩要复用父前缀，才只付新增的那点 token。",
+      "frame_note_zh": ""
+    }
+  ]
+}

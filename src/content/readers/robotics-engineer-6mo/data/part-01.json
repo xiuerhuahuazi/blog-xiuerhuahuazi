@@ -1,0 +1,263 @@
+{
+ "id": "intro",
+ "num": "00",
+ "level": 0,
+ "head_en": "",
+ "head_zh": "",
+ "gist_zh": "这是全文的开场和用法说明：先说清楚机器人学为什么是当下最不拥挤的高价值技能，再点出大多数人卡在起点的四种方式——啃教材、点个 LED 就停、不会硬件硬上 ROS 2、或者只学机器学习却让不了电机转。作者随后交代这条 6 个月路线图的读法：每一节都有资源、要点清单和动手任务，全文近 12,000 词、100 多个链接、27 个动手项目，建议按月回来看，而不是一口气读完；最后是他自己 YouTube 频道的推广。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Robotics is the least crowded high-value skill in tech right now",
+     "机器人学现在是科技圈里最不拥挤的高价值技能"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The problem is that almost nobody knows where to start, because the field looks like five fields stacked on top of each other",
+     "问题在于几乎没人知道该从哪儿下手，因为这门领域看起来像是五个领域摞在一起"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Some people start with a university robotics textbook and quit at the chapter on rotation matrices",
+     "有些人从大学的机器人学教材开始，然后卡在旋转矩阵那一章就放弃了"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Some buy an Arduino kit, blink an LED, and never build the second thing",
+     "有些人买一套 Arduino 套件，点亮一个 LED，然后再没做出第二个东西"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Some jump straight into ROS 2 tutorials without knowing what a PWM signal is, then wonder why nothing works on real hardware",
+     "有些人连 PWM 信号是什么都不知道就一头扎进 ROS 2 教程，然后纳闷为什么东西在真实硬件上跑不起来"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Others go the opposite way and learn only machine learning, which means they can train a policy but cannot make a motor turn",
+     "另一些人走反方向，只学机器学习，结果是能训练一个策略，却让不了一个电机转起来"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The result is usually the same: months of scattered effort and no working robot to show anyone",
+     "结果通常都一样：几个月的零散努力，最后没有一个能跑、能拿给别人看的机器人"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "If your goal is to become a robotics engineer, you do not need a mechanical engineering degree and you do not need to derive the dynamics of a seven-link arm by hand",
+     "如果你的目标是成为机器人工程师，你不需要机械工程学位，也不需要手推一个七连杆机械臂的动力学"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "You need to be able to make physical things do what you tell them to, reliably, and then prove it",
+     "你需要能让实物按你说的去做，稳定地做到，然后把它证明出来"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "That means learning how to:",
+     "也就是说，你要学会："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "read a schematic, wire a circuit, and debug it with a multimeter",
+      "看懂电路图、把电路接起来，再用万用表调试"
+     ]
+    ],
+    [
+     [
+      "program a microcontroller to drive motors and read sensors in real time",
+      "给微控制器（MCU）编程，实时驱动电机、读取传感器"
+     ]
+    ],
+    [
+     [
+      "design and manufacture your own mechanical parts",
+      "自己设计和加工机械零件"
+     ]
+    ],
+    [
+     [
+      "build robots the way companies build them, in ROS 2, with simulation",
+      "按公司里造机器人的方式造机器人：用 ROS 2，配上仿真"
+     ]
+    ],
+    [
+     [
+      "close a control loop and know why it oscillates when it does",
+      "把控制回路闭上，并且知道它为什么振荡"
+     ]
+    ],
+    [
+     [
+      "teach a robot a task from demonstrations instead of hand-coding it",
+      "用示教的方式让机器人学会一项任务，而不是手写代码"
+     ]
+    ],
+    [
+     [
+      "ship a portfolio that survives three follow-up questions in an interview",
+      "交出一份能扛住面试里三个追问的作品集"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This guide is a practical 6-month roadmap, and it assumes you are starting from zero electronics knowledge",
+     "这份指南是一条实用的 6 个月路线图，它假设你的电子学知识从零开始"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Every single section has resources, a focus list, and a practical task that leaves you with something real, because a robotics portfolio is made of things that moved, not courses you finished",
+     "每一节都有资源、要点清单和一个动手任务，做完你能留下一个真实的东西——因为机器人作品集靠的是动起来过的东西，不是你上完的课"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "It also has hardware costs and where to order from, at three budget tiers, so you can follow this whether you are in San Francisco or somewhere AliExpress takes six weeks to reach",
+     "它还写了硬件成本和在哪儿下单，分成三个预算档，所以不管你在旧金山，还是在速卖通要六周才送到的某个地方，都能照着做"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This one runs to nearly 12,000 words with over 100 linked resources and 27 practical projects, so bookmark it and come back to it month by month rather than trying to read it in one sitting",
+     "这一篇有将近 12,000 词，100 多个外链资源，27 个动手项目，所以收藏起来，按月回来翻，别想一口气读完"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Every price and every link in here was checked against the vendor or the official docs in September 2026, and where the widely-quoted numbers did not survive checking I have said so instead of repeating them<sup class='tn' data-note='N1'>1</sup>",
+     "这里的每一个价格、每一个链接都在 2026 年 9 月对着商家或官方文档核对过；那些被到处引用却没通过核对的数字，我就直说，而不是照抄一遍<sup class='tn' data-note='N1'>1</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Important!!!",
+     "重要！！！"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "While writing this article, I realized the most important skill is being able to explain hard technical things in simple words",
+     "写这篇文章的时候我发现，最重要的能力是用简单的话把难懂的技术讲清楚"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "So I created my personal YouTube channel where I am going to record videos about AI & Robotics engineering<sup class='tn' data-note='N2'>2</sup>",
+     "所以我开了自己的 YouTube 频道，准备在上面录 AI 和机器人工程方面的视频<sup class='tn' data-note='N2'>2</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "If you really love my content on X and want to become Advanced in these two disciplines FOR FREE, then",
+     "如果你真的喜欢我在 X 上的内容，又想免费在这两个领域进阶，那就"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Follow me: <a data-link='L1'>https://www.youtube.com/@deronin_23</a>",
+     "关注我：<a data-link='L1'>https://www.youtube.com/@deronin_23</a>"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "figF"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "It would mean a lot to me.",
+     "这对我来说意义会很大。"
+    ],
+    [
+     "I want this to be genuinely useful, and to keep making more of the content that gets so much positive feedback on X ❤️",
+     "我希望它真的有用，也想继续做更多在 X 上收到这么多好评的内容 ❤️"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Now let's start reading the article ⬇️",
+     "那我们现在开始读正文吧 ⬇️"
+    ]
+   ]
+  }
+ ]
+}

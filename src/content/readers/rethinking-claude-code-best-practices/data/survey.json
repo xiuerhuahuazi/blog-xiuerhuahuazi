@@ -1,0 +1,32 @@
+{
+  "source": "rethinking.html",
+  "generatedAt": "2026-12-18T03:01:13.865Z",
+  "counts": {
+    "figure": 12,
+    "img": 13,
+    "table": 9,
+    "video": 12,
+    "pre": 26,
+    "h2": 11,
+    "h3": 16,
+    "p": 151,
+    "links": {
+      "total": 72,
+      "unique": 62
+    },
+    "article": {
+      "img": 12,
+      "table": 48,
+      "pre": 26,
+      "links": 78
+    }
+  },
+  "notes": [
+    "原始 HTML 的 13 个 <img> 中，12 个是 figure 内的 art-anim-still 海报（与 12 段 <video class=\"art-anim\"> 一一对应，已登记为 fig1–fig12），第 13 个是站点页头的装饰图 clawd-mark.png（/shared/img/clawd-mark.png，59×45），不属于文章配图，未计入 figures.json。",
+    "原始 HTML 有 12 段 <video class=\"art-anim\">（poster 即各 figure 的 still），正文没有 YouTube/iframe；本页把 12 段视频压缩为 assets/slim/figN.mp4 并内嵌点播，cloud 版外置。",
+    "defuddle md 的 2 处 mojibake（Hereâ€™s → Here’s；â‹¯ → ⋯）与重复的伪列表编号属于抽取瑕疵，已以原始 HTML 的 DOM 为准重建 data/article.md 修正；原文里被代码块分段的链式 <ol> 在数据里用 ul.ol:true 还原，不写死编号。",
+    "原始 HTML 的 9 张表均在 data/part-*.json 的 table 块中还原（120 个英文单元）；26 个 pre 全部还原为 code 块（英文原文不译）。",
+    "全页 <a href> 72 个（含导航等）；正文 #body 内 <a href> 共 68 个（其中 4 个在表格内、无 data-link），对应 60 个唯一目的地（含 2 个原文同页锚点）；links.json 收录 60 条，两栏 data-link 共 64 处。",
+    "原文 12 个 art-section = 引子 + 11 个 H2 小节；H3 共 16 个。"
+  ]
+}

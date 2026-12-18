@@ -1,0 +1,147 @@
+{
+ "id": "token-cost",
+ "num": "01",
+ "level": 2,
+ "head_en": "Excessive token consumption from tools makes agents less efficient",
+ "head_zh": "工具消耗的 token 过多，让智能体效率变低",
+ "gist_zh": "两种常见的 token 浪费：一是工具定义预先占满上下文——接入几千个工具，先要读几十万 token；二是中间结果必须原样经过模型，一份两小时会议记录要被来回搬两遍。文档越大，模型在工具调用之间搬运数据也越容易出错。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "As MCP usage scales, there are two common patterns that can increase agent cost and latency:",
+     "随着 MCP 的使用规模扩大，有两种常见模式可能推高智能体的成本和延迟："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "ol": true,
+   "items": [
+    [
+     [
+      "Tool definitions overload the context window;",
+      "工具定义让上下文窗口过载；"
+     ]
+    ],
+    [
+     [
+      "Intermediate tool results consume additional tokens.",
+      "中间工具结果会额外消耗 token。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "1. Tool definitions overload the context window",
+   "zh": "1. 工具定义让上下文窗口过载"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Most MCP clients load all tool definitions upfront directly into context, exposing them to the model using a direct tool-calling syntax.",
+     "大多数 MCP 客户端会把全部工具定义预先直接塞进上下文，用直接的工具调用语法把它们暴露给模型。"
+    ],
+    [
+     "These tool definitions might look like:",
+     "这些工具定义可能长这样："
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "label_zh": "工具定义示例：gdrive.getDocument",
+   "note_zh": "原文代码 · 点开查看",
+   "text": "gdrive.getDocument\n     Description: Retrieves a document from Google Drive\n     Parameters:\n                documentId (required, string): The ID of the document to retrieve\n                fields (optional, string): Specific fields to return\n     Returns: Document object with title, body content, metadata, permissions, etc."
+  },
+  {
+   "t": "code",
+   "label_zh": "工具定义示例：salesforce.updateRecord",
+   "note_zh": "原文代码 · 点开查看",
+   "text": "salesforce.updateRecord\n    Description: Updates a record in Salesforce\n    Parameters:\n               objectType (required, string): Type of Salesforce object (Lead, Contact,      Account, etc.)\n               recordId (required, string): The ID of the record to update\n               data (required, object): Fields to update with their new values\n     Returns: Updated record object with confirmation"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Tool descriptions occupy more context window space, increasing response time and costs.",
+     "工具描述会占用更多上下文窗口空间，进而拉长响应时间、抬高成本。"
+    ],
+    [
+     "In cases where agents are connected to thousands of tools, they’ll need to process hundreds of thousands of tokens before reading a request.",
+     "当智能体接入了数千个工具时，它在读到用户请求之前就得先处理几十万个 token。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "2. Intermediate tool results consume additional tokens",
+   "zh": "2. 中间工具结果额外消耗 token"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Most MCP clients allow models to directly call MCP tools.",
+     "大多数 MCP 客户端允许模型直接调用 MCP 工具。"
+    ],
+    [
+     "For example, you might ask your agent: \"Download my meeting transcript from Google Drive and attach it to the Salesforce lead.\"",
+     "例如，你可能会对智能体说：“把我的会议记录从 Google Drive 下载下来，附到 Salesforce 的那个销售线索上。”"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The model will make calls like:",
+     "模型会做出类似这样的调用："
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "label_zh": "直接调用：整份会议记录两次经过模型",
+   "note_zh": "原文代码 · 点开查看",
+   "text": "TOOL CALL: gdrive.getDocument(documentId: \"abc123\")\n        → returns \"Discussed Q4 goals...\\n[full transcript text]\"\n           (loaded into model context)\n\nTOOL CALL: salesforce.updateRecord(\n\t\t\tobjectType: \"SalesMeeting\",\n\t\t\trecordId: \"00Q5f000001abcXYZ\",\n  \t\t\tdata: { \"Notes\": \"Discussed Q4 goals...\\n[full transcript text written out]\" }\n\t\t)\n\t\t(model needs to write entire transcript into context again)"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Every intermediate result must pass through the model.",
+     "每一个中间结果都必须经过模型。"
+    ],
+    [
+     "In this example, the full call transcript flows through twice.",
+     "在这个例子里，整份会议转录文本要过两遍。"
+    ],
+    [
+     "For a 2-hour sales meeting, that could mean processing an additional 50,000 tokens.",
+     "一场 2 小时的销售会议，可能意味着要多处理 50,000 个 token。<sup class='tn' data-note='N2'>2</sup>"
+    ],
+    [
+     "Even larger documents may exceed context window limits, breaking the workflow.",
+     "再大一些的文档甚至可能超出上下文窗口上限，让整个工作流中断。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "With large documents or complex data structures, models may be more likely to make mistakes when copying data between tool calls.",
+     "面对大文档或复杂数据结构时，模型在工具调用之间搬运数据，也可能更容易出错。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig1"
+  }
+ ]
+}

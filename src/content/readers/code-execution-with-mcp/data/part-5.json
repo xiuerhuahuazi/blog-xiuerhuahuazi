@@ -1,0 +1,40 @@
+{
+ "id": "summary",
+ "num": "04",
+ "level": 2,
+ "head_en": "Summary",
+ "head_zh": "总结",
+ "gist_zh": "MCP 仍是连接工具与系统的基础协议；但接入的服务器太多时，工具定义和结果会吃掉过多 token。上下文管理、工具组合、状态持久化在软件工程里早有解法——用代码执行把这些成熟模式搬到智能体上，并欢迎把经验分享给 MCP 社区。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "MCP provides a foundational protocol for agents to connect to many tools and systems.",
+     "MCP 为智能体连接众多工具和系统提供了一套基础协议。"
+    ],
+    [
+     "However, once too many servers are connected, tool definitions and results can consume excessive tokens, reducing agent efficiency.",
+     "然而，一旦接入的服务器太多，工具定义和结果就可能消耗过多 token，降低智能体效率。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Although many of the problems here feel novel—context management, tool composition, state persistence—they have known solutions from software engineering.",
+     "这里讨论的许多问题——上下文管理、工具组合、状态持久化——听起来很新，但在软件工程里都有成熟的解法。"
+    ],
+    [
+     "Code execution applies these established patterns to agents, letting them use familiar programming constructs to interact with MCP servers more efficiently.",
+     "代码执行把这些成熟的模式用到智能体上，让它们用熟悉的编程结构更高效地与 MCP 服务器交互。"
+    ],
+    [
+     "If you implement this approach, we encourage you to share your findings with the <a data-link='L7'>MCP community</a>.",
+     "如果你实现了这种做法，欢迎把你的经验分享给 <a data-link='L7'>MCP 社区</a>。"
+    ]
+   ]
+  }
+ ]
+}

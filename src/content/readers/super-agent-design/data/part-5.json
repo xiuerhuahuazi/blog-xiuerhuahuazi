@@ -1,0 +1,183 @@
+{
+ "id": "separation",
+ "num": "05",
+ "level": 2,
+ "head_en": "5. Separating Compute, State and Environments",
+ "head_zh": "5. 把计算、状态和环境分开",
+ "gist_zh": "本地智能体把「计算 / 会话状态 / 执行环境」三样绑在一台机器上，于是设备一睡它就停。作者分两步解耦：先让 Agent 循环跑在无状态云容器、状态进数据库；再让执行环境留在原地，只装一个轻量守护进程按需执行命令。这样既能在云端持久在线，又能直接够到带未提交改动和本地凭据的个人机器（BYOM）。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "By default, local agents tie three things to one device: the <b>compute</b> that runs the Agent Loop, the session <b>state</b> that must persist, and the execution <b>environment</b>, such as code repositories and local toolchains.",
+     "默认情况下，本地智能体把三样东西绑在一台设备上：运行 Agent 循环的<b>计算</b>、必须持久化的会话<b>状态</b>，以及执行<b>环境</b>，比如代码仓库和本地工具链。"
+    ],
+    [
+     "The agent stops whenever the device sleeps or goes offline, and it cannot reach environments on other devices.",
+     "设备一休眠或离线，智能体就停摆；它也够不到其他设备上的环境。"
+    ],
+    [
+     "To keep a Super-agent persistently online and connected to the real working environments its tasks need, we borrow <b>compute-storage separation</b> from computer systems and decouple the three in two steps.",
+     "要让超级智能体持久在线、并连上任务所需的真实工作环境，我们借用计算机系统里的<b>算存分离</b>思路，分两步把这三者解耦。"
+    ],
+    [
+     "First, we separate compute from session state, which frees the agent from the lifecycle of any single machine and keeps it persistently online in the cloud (Section 5.1).",
+     "第一步，把计算与会话状态分开，让智能体摆脱任何单台机器的生命周期，持久地在线运行在云端（第 5.1 节）。"
+    ],
+    [
+     "Second, we decouple the cloud-hosted Agent Loop from state-heavy execution environments, which can then stay where they are while the agent reaches them across devices (Section 5.2).",
+     "第二步，把跑在云端的 Agent 循环与「身上带着一堆本地状态的执行环境」解耦——代码、工具链、凭据、未提交改动都在那边；执行环境于是可以待在原地，由智能体跨设备去够它（第 5.2 节）。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "5.1 Separating Compute from State",
+   "zh": "5.1 计算与状态的分离"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The compute that runs the Agent Loop can be stateless, and only the session state has to persist.",
+     "运行 Agent 循环的计算可以无状态，只有会话状态必须持久化。"
+    ],
+    [
+     "So the first level of decoupling runs this compute in stateless, elastic cloud containers and keeps sessions and other persistent state in a database.",
+     "于是第一层解耦把这份计算跑在无状态、可弹性伸缩的云容器里，把会话及其他持久状态放在数据库里。"
+    ],
+    [
+     "The containers can scale out, restart, or be replaced, while persistent storage preserves the continuity of sessions and tasks.",
+     "容器可以横向扩容、重启或被替换，而持久存储保住了会话和任务的连续性。"
+    ],
+    [
+     "A local device that sleeps or goes offline no longer stops the agent, which stays persistently online in the cloud.",
+     "本地设备休眠或离线不再让智能体停摆，它在云端保持持久在线。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "5.2 Separating Compute from Execution Environments",
+   "zh": "5.2 计算与执行环境的分离"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Once the Agent Loop and session state are in the cloud, the next question is how the agent reaches the execution environments its tasks need.",
+     "Agent 循环和会话状态进入云端之后，下一个问题是：智能体怎样够到任务所需的执行环境。"
+    ],
+    [
+     "Much of the context a model works with comes from tool calls against code repositories, local files, dependent services, and other execution environments.",
+     "模型所用的上下文很大一部分来自针对代码仓库、本地文件、依赖服务以及其他执行环境的工具调用。"
+    ],
+    [
+     "Broadly defined, then, context includes the execution environment itself.",
+     "那么宽泛地说，上下文本身就包含执行环境。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "There are two common approaches.",
+     "常见做法有两种。"
+    ],
+    [
+     "The first starts a sandbox in the cloud, pulls the code, and tries to rebuild and sync the environment.",
+     "第一种是在云端起一个沙箱，拉下代码，然后尝试重建并同步环境。"
+    ],
+    [
+     "But real working environments often include uncommitted local changes, private credentials, dependencies on intranet services, and specific hardware or toolchains.",
+     "但真实的工作环境往往包含未提交的本地改动、私有凭据、对内网服务的依赖，以及特定的硬件或工具链。"
+    ],
+    [
+     "Syncing all of that is expensive, and it is easy to miss something.",
+     "把这一切都同步过去代价高昂，而且很容易漏掉点什么。"
+    ],
+    [
+     "The second asks users to give up their local environments and move their work to the cloud, a migration that is too costly for many users.",
+     "第二种做法是请用户放弃本地环境、把工作迁到云端，而这次迁移对许多用户来说成本太高。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Since the hard part to copy and sync is the environment itself, there is no need to move it to the cloud along with the Agent Loop.",
+     "既然难复制、难同步的那部分就是环境本身，那就没必要把它连同 Agent 循环一起搬到云端。"
+    ],
+    [
+     "The second level of decoupling runs the Agent Loop in the cloud and leaves state-heavy execution environments where they are.",
+     "第二层解耦把 Agent 循环放在云端跑，让那些身上带着一堆本地状态的执行环境留在原地。"
+    ],
+    [
+     "Each endpoint needs only a lightweight daemon, which keeps no session state and does nothing but execute commands and return results.",
+     "每个端点只需要一个轻量的守护进程（daemon），它不保存任何会话状态，只负责执行命令、返回结果。"
+    ],
+    [
+     "The execution environment stays outside the cloud, and the agent reads context from it on demand.",
+     "执行环境留在云端之外，智能体按需从中读取上下文。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Anthropic's <a data-link='L1'>\"Decoupling the brain from the hands\"</a> takes the same approach: the harness stays stateless, session logs are stored outside it, and execution environments are connected on demand through a unified interface.",
+     "Anthropic 的<a data-link='L1'>《把大脑和手解耦》</a>走的是同一条路：harness 保持无状态，会话日志存在它之外，执行环境通过统一接口按需接入。"
+    ],
+    [
+     "The difference is the target scenario.",
+     "差别在于目标场景。"
+    ],
+    [
+     "Anthropic's article describes a managed service and mainly discusses sandboxes created on demand and resources inside customer VPCs.",
+     "Anthropic 那篇讲的是一个托管服务，主要讨论按需创建的沙箱和客户 VPC 内的资源。"
+    ],
+    [
+     "We first need to connect the personal machines people use every day, which hold uncommitted changes and local credentials and may be online only intermittently.",
+     "我们首先要接入的是人们日常使用的个人机器，上面有未提交的改动和本地凭据，还可能只是间歇在线。"
+    ],
+    [
+     "Our design therefore supports <b>BYOM (Bring Your Own Machine)</b>, which connects a user's own development machine or personal computer to the cloud agent.",
+     "因此我们的设计支持 <b>BYOM（Bring Your Own Machine，自带机器）</b>，把用户自己的开发机或个人电脑接到云端智能体上。<sup class='tn' data-note='N9'>9</sup>"
+    ],
+    [
+     "It also supports cloud-hosted machines and compute environments created on demand.",
+     "它也支持云端托管的机器和按需创建的计算环境。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "As a result, an agent is no longer tied to one machine.",
+     "这样一来，智能体不再被绑在一台机器上。"
+    ],
+    [
+     "It can switch between execution devices, running commands and reading context in whichever environment a task needs.",
+     "它可以在执行设备之间切换，在任务需要的那个环境里跑命令、读上下文。"
+    ],
+    [
+     "It can even work with devices that are only intermittently online: when a user's personal device reconnects, the cloud agent automatically starts and completes the tasks that need to run on that device.",
+     "它甚至能和只是间歇在线的设备配合：用户的个人设备一重新连上，云端智能体就自动开始并完成那些必须在那台设备上运行的任务。"
+    ],
+    [
+     "The diagram below shows the resulting structure, with compute, persistent state, and execution environments decoupled at two levels:",
+     "下图展示了由此得到的结构：计算、持久状态与执行环境在两个层次上被解耦："
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig11"
+  }
+ ]
+}

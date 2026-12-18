@@ -1,0 +1,160 @@
+{
+  "id": "try",
+  "num": "06",
+  "level": 2,
+  "head_en": "Trying this out",
+  "head_zh": "怎么自己试一次",
+  "gist_zh": "小团队版本估 3,000–10,000 美元。五步：给遥测、写压测脚本故意打坏、选 Claude 好测的技术栈、先写下不变量、把不可撤销的决定留给人。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "This works for much smaller services too, and it should cost a lot less.",
+          "这套做法对规模小得多的服务也成立，而且应该便宜得多。"
+        ],
+        [
+          "To get a rough number, I priced out a classic small team stack: a couple of reasonably sized Kubernetes nodes and a Postgres instance.",
+          "为了得到一个大概的数，我按一个经典的小团队技术栈估了价：两台规格合理的 Kubernetes 节点，加一个 Postgres 实例。"
+        ],
+        [
+          "Then I went through the changes I landed between the end of August and launch day and removed the work that setup wouldn’t need:",
+          "然后我把从 8 月底到发布日落地的那些改动过了一遍，把那个技术栈不需要的工作去掉："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Fitting in with our other internal services",
+            "跟其它内部服务对接"
+          ]
+        ],
+        [
+          [
+            "Client and product work that was intermixed with the scale work",
+            "与规模工作混在一起的客户端和产品工作"
+          ]
+        ],
+        [
+          [
+            "Running across many pods",
+            "跨很多 pod 运行"
+          ]
+        ],
+        [
+          [
+            "Fine-grained rate limiting",
+            "细粒度限流"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "About a third of the changes were left.",
+          "大约三分之一的改动留下了。"
+        ],
+        [
+          "Scaling our spend down to that third and taking out the mistakes I made while I was still figuring out the setup, I’d put a two week push like this one at $3,000 to $10,000 at the same list price (I haven’t actually run this, so it’s only a rough sense).",
+          "把花费按这个三分之一等比缩下去，再扣掉我摸索阶段犯的那些错，我估这样两周的冲刺，按同样的标价大概要 3,000 到 10,000 美元（我并没有真跑过，所以这只是个粗略的感觉）。"
+        ],
+        [
+          "The steps below assume one engineer with Claude Code, a staging environment, and an observability provider.",
+          "下面这些步骤，假设你有一个工程师、一个预发环境和一个可观测性服务商。"
+        ],
+        [
+          "The coordinator and sub-agents helped speed up the process, but if you find they’re burning too many tokens per hour, going back to a single agent should also work quite well.",
+          "调度者和子智能体帮我们加快了流程，但如果你发现它们每小时烧的 token 太多，退回单智能体应该也相当好用。"
+        ],
+        [
+          "If you want to try it:",
+          "如果你想试试："
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "1. Give Claude access to your telemetry.",
+          "1. 把遥测的访问权限交给 Claude。"
+        ],
+        [
+          "Most observability providers have an MCP server that Claude can use.",
+          "大多数可观测性服务商都有 MCP 服务器，Claude 可以直接用。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "2. Have Claude write a load script that throws ten times your real traffic at the staging copy of the service and breaks things on purpose.",
+          "2. 让 Claude 写一个压测脚本，把真实流量的十倍打到服务的预发副本上，并故意弄坏东西。"
+        ],
+        [
+          "Killing an instance, stalling the database, and deploying in the middle of a spike are good places to start.",
+          "杀掉一个实例、让数据库卡住、在流量尖峰中间做部署，都是不错的起点。"
+        ],
+        [
+          "Then let Claude keep fixing whatever falls over.",
+          "然后就让它一直修，直到没什么倒下了。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "3. When you’re picking your stack, lean toward whatever Claude can measure most easily.",
+          "3. 在挑技术栈时，偏向那些 Claude 最容易测量的东西。"
+        ],
+        [
+          "For us that was Rust and as few dependencies as possible.",
+          "对我们来说就是 Rust，以及尽可能少的依赖。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "4. Before you start, write down your most important technical invariants and give them to Claude.",
+          "4. 开始之前，把你最重要的技术不变量写下来，交给 Claude。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "5. For anything that’s hard to undo, have Claude stop and give you a few options with a clear recommendation.",
+          "5. 对任何难以撤销的事，让 Claude 停下来，给你几个选项和一条明确的推荐。"
+        ]
+      ]
+    },
+    {
+      "t": "callout",
+      "s": [
+        [
+          "<i>Huge thanks to the Docs team, who landed thousands of editor fixes in the same three weeks, and to the platform and storage teams who built everything this sits on.</i>",
+          "<i>非常感谢 Docs 团队——同一段三周里，他们落地了上千处编辑器修复；也感谢平台与存储团队，这套东西坐落在他们建的一切之上。</i>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Further reading.</b> <a data-link='L4'>How we made claude.ai 3x faster in two weeks</a> (claude.dev) · <a data-link='L5'>A harness for every task: dynamic workflows in Claude Code</a> (claude.dev), on goal drift.",
+          "<b>延伸阅读。</b><a data-link='L4'>我们如何在两周内把 claude.ai 提速 3 倍</a>（claude.dev）· <a data-link='L5'>给每个任务一个测试载体：Claude Code 里的动态工作流</a>（claude.dev），讲的是目标漂移。"
+        ]
+      ]
+    }
+  ]
+}

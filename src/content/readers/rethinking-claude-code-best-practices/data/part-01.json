@@ -1,0 +1,248 @@
+{
+ "id": "steer",
+ "num": "01",
+ "level": 2,
+ "head_en": "REMOVE UNNECESSARY INSTRUCTIONS",
+ "head_zh": "删掉不必要的指令",
+ "gist_zh": "引导的第一件事是给 CLAUDE.md 瘦身：删掉对代码的描述、空洞的强调语气、步骤说明，以及任何工具能检查的东西。只保留 Claude 从代码里看不出来的约束和命令；一条规则真的不能被打破，就该变成拒绝规则、钩子或 CI 检查，而不是加粗的 never/always。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Part 1 of 4: Steering</b>",
+     "<b>第 1 部分（共 4 部分）：引导</b>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "We used to keep telling Claude what to do, and a lot of that ended up in our CLAUDE.md.",
+     "我们过去总是不断告诉 Claude 该做什么，其中很多内容最后都写进了 CLAUDE.md。"
+    ],
+    [
+     "Older models often needed that, but newer models like Opus 5.5 are a lot better at understanding what you mean.",
+     "较早的模型经常需要这些，但像 Opus 5.5 这样更新的模型，理解你的意思要强得多。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "If you followed our best practices from earlier this year, you may still have things like IMPORTANT or NEVER DO THIS in your CLAUDE.md file.",
+     "如果你照着今年早些时候的最佳实践做过，你的 CLAUDE.md 文件里可能还留着 IMPORTANT 或 NEVER DO THIS 之类的东西。"
+    ],
+    [
+     "<b>If you keep pushing newer models as hard as before, it can even work against you.</b>",
+     "<b>如果你还像以前那样用力地推新模型，它甚至可能反过来对你不利。</b>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "For example, let's say your CLAUDE.md has <code>IMPORTANT: always use the auth helper</code>.",
+     "举个例子，假设你的 CLAUDE.md 里写着 <code>IMPORTANT: always use the auth helper</code>。"
+    ],
+    [
+     "Today's models don't need that anymore, and it can actually make them <a data-link='L7'>go off track</a>.",
+     "今天的模型已经不需要这一句了，它反而真可能让模型<a data-link='L7'>跑偏</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig3"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "So now Claude is using that helper in places where you never wanted it.",
+     "于是现在，Claude 在那些你从未想让它用的地方也用起了这个辅助函数。"
+    ],
+    [
+     "To find outdated instructions like this one, we have a command called <a data-link='L8'><code>/doctor prompt-audit</code></a>.",
+     "要找出这类过时的指令，我们有一个命令叫 <a data-link='L8'><code>/doctor prompt-audit</code></a>。"
+    ],
+    [
+     "It checks your CLAUDE.md and skills against the model you're running it on, to see what that model no longer needs.",
+     "它会拿你的 CLAUDE.md 和 skills 对照你正在跑的模型，看看这个模型已经不需要什么。"
+    ],
+    [
+     "It won't change anything until you tell it to.",
+     "在你发话之前，它不会改动任何东西。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Every setup is different, but this is what you can usually take out:",
+     "每个项目的配置都不一样，但下面这些通常是你可以删掉的："
+    ]
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    [
+     "What to remove",
+     "删掉什么"
+    ],
+    [
+     "Why",
+     "为什么"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "Descriptions of your code, like the folder structure",
+      "对代码的描述，比如文件夹结构"
+     ],
+     [
+      "Claude reads the code anyway, and your description gets out of date",
+      "Claude 反正会自己读代码，而你的描述会过时"
+     ]
+    ],
+    [
+     [
+      "\"Think hard\" or \"be thorough\"",
+      "「Think hard」或「be thorough」"
+     ],
+     [
+      "You set that with the effort level now",
+      "现在通过 effort level 来设定"
+     ]
+    ],
+    [
+     [
+      "IMPORTANT and MUST in all caps",
+      "全大写的 IMPORTANT 和 MUST"
+     ],
+     [
+      "Claude applies those too widely. Keep the rule, just write it as a normal sentence",
+      "Claude 会把它们用得太宽。规则可以留，但写成普通的句子就行"
+     ]
+    ],
+    [
+     [
+      "Step-by-step instructions",
+      "一步一步的操作说明"
+     ],
+     [
+      "Claude can pick the steps if it knows the goal. A real procedure, like a release, fits better in a skill",
+      "只要知道目标，Claude 能自己选步骤。真正的流程（比如发布）更适合放进 skill 里"
+     ]
+    ],
+    [
+     [
+      "Fixes for a mistake from months ago",
+      "几个月前某个错误的修补"
+     ],
+     [
+      "That was probably a different model, so see if it even comes back",
+      "那多半是另一个模型的事，先看看它还会不会出现"
+     ]
+    ],
+    [
+     [
+      "Anything a tool can check, like formatting",
+      "任何工具能检查的东西，比如格式"
+     ],
+     [
+      "With a linter or a hook it happens every time, so set that up first",
+      "用 linter 或钩子每次都会跑，所以先把这种工具配好"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Your CLAUDE.md file should really only include the things that Claude cannot see from your code, like a service that is still using the legacy source somewhere but it's not referenced directly in the code, or the exact command to run your tests.",
+     "你的 CLAUDE.md 文件其实只应该放 Claude 从代码里看不出来的东西，比如某个服务在某个地方还在用旧的数据源、但代码里并没有直接引用到；或者运行测试的确切命令。"
+    ],
+    [
+     "But everything else, like what stack you're using or where to look, can be removed.",
+     "除此以外的东西，比如你用的是什么技术栈、该从哪里开始看，都可以删掉。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Try it:</b> Run <code>/context</code> to see how much space your CLAUDE.md files take up.",
+     "<b>试试看：</b>运行 <code>/context</code>，看看你的 CLAUDE.md 文件占了多少空间。"
+    ],
+    [
+     "And here's <a data-link='L10'>what's worth telling Claude</a>.",
+     "另外，<a data-link='L10'>哪些东西才值得告诉 Claude</a>，看这里。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>What to change</b>",
+     "<b>要改什么</b>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "You can start by running <code>/doctor prompt-audit</code> and going through the edits it proposes.",
+      "你可以先运行 <code>/doctor prompt-audit</code>，把它提议的修改逐条过一遍。"
+     ],
+     [
+      "It's worth doing this again whenever you move to a new model, since that's when your instructions get outdated.",
+      "每次换到新模型时都值得再做一次，因为那正是你的指令变得过时的时候。"
+     ]
+    ],
+    [
+     [
+      "For the rules you do keep, it helps to tell Claude <i>why</i>.",
+      "对于你确实要保留的规则，把<i>为什么</i>告诉 Claude 会有帮助。"
+     ],
+     [
+      "Something like \"use the auth helper in API routes, because it refreshes expired tokens\" also tells it where it doesn't need that helper.",
+      "比如「在 API 路由里使用 auth helper，因为它会刷新过期的 token」这句话，同时也告诉了它哪里不需要用这个 helper。"
+     ]
+    ],
+    [
+     [
+      "A never or always in your CLAUDE.md <b>is still up to the model</b>.",
+      "CLAUDE.md 里的 never 或 always <b>终究还是靠模型自觉</b>。"
+     ],
+     [
+      "So if it really can't be broken, it should be a deny rule, a hook or a CI check.",
+      "所以，如果某条规则真的不能被打破，它就该是一条拒绝规则、一个钩子，或一道 CI 检查。"
+     ],
+     [
+      "We'll get to all three, but you can already let Claude sort them:",
+      "这三种我们后面都会讲到，不过你现在就可以先让 Claude 帮你分拣一下："
+     ]
+    ]
+   ],
+   "ol": true
+  },
+  {
+   "t": "code",
+   "label_zh": "提示词：把硬规则分拣成拒绝规则 / 钩子 / CI 检查",
+   "note_zh": "让 Claude 先只列清单、不动文件",
+   "text": "I want to enforce my hard rules. Go through my CLAUDE.md files, rules, skills and subagents, and list every hard rule, like the lines that say never, always, must or don't.\nFor each one, tell me if it could be a deny rule, a hook or a CI check, or if it needs judgment and should stay. If it only counts for one skill or subagent, say so, because a deny rule counts all the time. Keep one plain sentence in CLAUDE.md too, because auto mode and Project threads read it. Just give me the list for now."
+  }
+ ]
+}

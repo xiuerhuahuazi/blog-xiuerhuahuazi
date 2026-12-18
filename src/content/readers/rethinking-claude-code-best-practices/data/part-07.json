@@ -1,0 +1,325 @@
+{
+ "id": "hook",
+ "num": "07",
+ "level": 2,
+ "head_en": "RUN YOUR CHECKS IN A HOOK",
+ "head_zh": "在钩子里跑你的检查",
+ "gist_zh": "提示词和 /goal 都不能保证检查真会执行；对必须跑的检查，用 Stop 钩子：Claude 想停下时运行脚本，退出码 0 放行，2 让它读 stderr 继续修，1 或其它值会被当成钩子坏了。反复失败要有上限：原文的脚本试三次后放行，所以合并前仍要再跑一次。钩子在沙箱外运行，示例只在云端会话里启用。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "So now we have our tests and a way to try the app, but they only help if Claude actually runs them before it says it's done.",
+     "现在我们有了测试，也有了把应用跑起来的办法；但只要 Claude 在说「做完了」之前没有真的去跑，这些就都白搭。"
+    ],
+    [
+     "The easiest way to ask for that is in your prompt: you say what done looks like, and ask it to show you the actual output, because you weren't there to see it.",
+     "提出这个要求最省事的办法是在提示词里说清楚：你说明做完是什么样子，并让它把实际输出拿给你看，因为你不在现场、没有亲眼见到。"
+    ],
+    [
+     "You can also set a <a data-link='L36'><code>/goal</code></a>, and then a model checks after every turn if Claude got there.",
+     "你也可以设一个 <a data-link='L36'><code>/goal</code></a>，然后每轮结束后会有一个模型去检查 Claude 有没有达成目标。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "But again, prompting is not a guarantee that a model will do it, and in a long session your instructions can get lost after a compaction.",
+     "但话说回来，写进提示词并不能保证模型一定会做；而且在一个长会话里，你的指令可能在一次上下文压缩之后就丢了。"
+    ],
+    [
+     "So for the checks that <i>have</i> to run, you want to use <a data-link='L37'>hooks</a>, which are just scripts that Claude Code runs at a certain point.",
+     "所以对于那些<i>必须</i>跑的检查，你要用的是<a data-link='L37'>钩子</a>——它们不过是在某个时间点由 Claude Code 运行的脚本。"
+    ],
+    [
+     "Those give you a lot of control here, because you decide when they run, and what they check.",
+     "在这方面钩子给了你很大的控制权：什么时候跑、检查什么，都由你定。"
+    ],
+    [
+     "For example, you can set a hook to run your linter every time Claude edits a file, or a hook to run your tests when it wants to stop.",
+     "比如，你可以设一个钩子，在 Claude 每次编辑文件时跑 linter；也可以设一个钩子，在它想停下来时跑你的测试。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "If those tests fail, Claude sees what's still broken and goes back to fix it.",
+     "如果这些测试失败，Claude 会看到哪里还没修好，然后回去修。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Learn more:</b> The docs <a data-link='L38'>compare <code>/goal</code> and a Stop hook</a>, and show how to <a data-link='L39'>write a good condition</a>.",
+     "<b>了解更多：</b>文档里<a data-link='L38'>对比了 <code>/goal</code> 和 Stop 钩子</a>，也讲了怎样<a data-link='L39'>写出一个好的条件</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This one goes in the <code>.claude/settings.json</code> in your repo, and runs a script every time Claude wants to stop:",
+     "这一段配置放进你仓库的 <code>.claude/settings.json</code>，每次 Claude 想停下来时都会运行一个脚本："
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "label_zh": "配置：在 .claude/settings.json 里注册 Stop 钩子",
+   "note_zh": "每次 Claude 想停下时运行 on-stop.sh",
+   "text": "{\n  \"hooks\": {\n    \"Stop\": [{\n      \"hooks\": [{\n        \"type\": \"command\",\n        \"command\": \"bash\",\n        \"args\": [\"${CLAUDE_PROJECT_DIR}/.claude/hooks/on-stop.sh\"]\n      }]\n    }]\n  }\n}"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The exit code of that script decides what happens next:",
+     "那个脚本的退出码决定接下来发生什么："
+    ]
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    [
+     "Exit code",
+     "退出码"
+    ],
+    [
+     "What happens",
+     "会发生什么"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "Your check passed, so Claude gets to stop",
+      "你的检查通过了，Claude 可以停下"
+     ]
+    ],
+    [
+     [
+      "2",
+      "2"
+     ],
+     [
+      "Your check failed. Claude can't stop yet, so it reads what's on stderr and tries again",
+      "你的检查失败了。Claude 还不能停，它会读 stderr 里的内容再试一次"
+     ]
+    ],
+    [
+     [
+      "1 or anything else",
+      "1 或其它任何值"
+     ],
+     [
+      "Claude Code assumes the hook itself broke, not your check. You get an error notice, and Claude just finishes without trying again",
+      "Claude Code 会认为钩子本身坏了，而不是你的检查失败。你会收到一条错误提示，Claude 就直接结束，不再重试"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "When a test fails it's common that it exits with 1, but since Claude Code treats that as a broken hook, Claude would just finish.<sup class='tn' data-note='N8'>8</sup>",
+     "测试失败时，它的退出码通常是 1；但 Claude Code 会把它当成钩子本身坏了，于是 Claude 就直接结束。<sup class='tn' data-note='N8'>8</sup>"
+    ],
+    [
+     "So you have to turn that into an exit 2 yourself, and send the output to stderr so Claude can see what failed:",
+     "所以你得自己把它转成退出码 2，并把输出送到 stderr，好让 Claude 看到是什么失败了："
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "label_zh": "脚本：最简单的 .claude/hooks/on-stop.sh",
+   "note_zh": "测试失败时转成 exit 2 并把输出送到 stderr",
+   "text": "#!/bin/bash\n# .claude/hooks/on-stop.sh\ncd \"$CLAUDE_PROJECT_DIR\" || exit 2\n\n# If the tests fail, show Claude why and send it back\nnpm test >&2 || { echo \"Tests failed\"; exit 2; }"
+  },
+  {
+   "t": "fig",
+   "fig": "fig9"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "For long sessions you probably want to check more than just your tests.",
+     "对于长会话，你多半想检查的不止是测试。"
+    ],
+    [
+     "You can copy this one as is, and put your own test, build or lint commands in <code>scripts/check.sh</code>.",
+     "这一段可以直接复制，把你自己的测试、构建或 lint 命令放进 <code>scripts/check.sh</code>。"
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "label_zh": "脚本：只在云端会话里检查的 on-stop.sh",
+   "note_zh": "调用 scripts/check.sh，失败则 exit 2",
+   "text": "#!/bin/bash\n# .claude/hooks/on-stop.sh\n\n# Only do this in a cloud session\n[ \"$CLAUDE_CODE_REMOTE\" = \"true\" ] || exit 0\ncd \"$CLAUDE_PROJECT_DIR\" || exit 2\n\n# Your checks pass, so Claude can stop\nbash scripts/check.sh >&2 && exit 0\n\n# They don't, so send Claude back\necho \"Checks failed\"\nexit 2"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This only runs the checks in a cloud session, because hooks run outside of the sandbox.",
+     "它只会在云端会话里跑这些检查，因为钩子是在沙箱之外运行的。"
+    ],
+    [
+     "On your own machine your tests could reach everything again.",
+     "在你自己的机器上，你的测试又能触达一切了。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "To make sure that a check that can never pass doesn't keep a session busy for a really long time, you can ask Claude to have the script give up after three tries (<a data-link='L34'>we do the same on our team</a>).<sup class='tn' data-note='N9'>9</sup>",
+     "为了不让一个绝不会通过的检查把会话占住很长时间，你可以让 Claude 给脚本设个「试三次就放弃」的上限（<a data-link='L34'>我们团队也是这么做的</a>）。<sup class='tn' data-note='N9'>9</sup>"
+    ],
+    [
+     "That does mean failing code can still get past this hook, so it's always worth running your checks one more time before you merge.",
+     "这确实意味着有问题的代码仍然可能混过这道钩子，所以在合并之前再跑一遍你的检查总是值得的。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Try it:</b> Run <code>/hooks</code> to see if Claude Code picked it up.",
+     "<b>试试看：</b>运行 <code>/hooks</code>，看看 Claude Code 有没有接管它。"
+    ],
+    [
+     "If it's not doing what you expect, start with <code>claude --debug</code> and <a data-link='L40'>read the log</a>.",
+     "如果它的表现不符合预期，先用 <code>claude --debug</code> 启动，再<a data-link='L40'>读日志</a>。"
+    ],
+    [
+     "Here are some <a data-link='L41'>more examples</a>.",
+     "这里还有<a data-link='L41'>更多例子</a>，不妨看几个。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>What to change</b>",
+     "<b>要改什么</b>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Have Claude write your <code>scripts/check.sh</code>.",
+      "让 Claude 帮你写 <code>scripts/check.sh</code>。"
+     ],
+     [
+      "It runs every time Claude ends its turn, so keep it fast.",
+      "Claude 每结束一轮它就会跑一次，所以要让它快。"
+     ]
+    ]
+   ],
+   "ol": true
+  },
+  {
+   "t": "code",
+   "label_zh": "提示词：写 scripts/check.sh",
+   "note_zh": "必须快；太慢的检查留给 CI",
+   "text": "Write scripts/check.sh with the checks that have to pass before a PR, including the tests in [folder]. Look at our CI and README for the commands.\nIt runs on Ubuntu, in cloud sessions and in CI, from a fresh clone. So install dependencies and start services, but only when that's needed. Run every check, end with a short list of what failed, and exit with an error if anything did.\nIt runs often, so leave out what takes more than [two minutes] and tell me what you left for CI."
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Copy the hook and <code>on-stop.sh</code> into your repo, and add <code>Edit(/.claude/hooks/**)</code>, <code>Edit(/.claude/settings*.json)</code> and <code>Edit(/scripts/check.sh)</code> to your <code>deny</code> list.",
+      "把钩子和 <code>on-stop.sh</code> 复制进你的仓库，再把 <code>Edit(/.claude/hooks/**)</code>、<code>Edit(/.claude/settings*.json)</code> 和 <code>Edit(/scripts/check.sh)</code> 加到你的 <code>deny</code> 列表。"
+     ]
+    ],
+    [
+     [
+      "Write your prompt in <code>prompt.txt</code>, with what done looks like:",
+      "把你的提示词写进 <code>prompt.txt</code>，写清做完是什么样子："
+     ]
+    ]
+   ],
+   "ol": true
+  },
+  {
+   "t": "code",
+   "label_zh": "提示词：prompt.txt 的模板",
+   "note_zh": "写清做完的标准、范围和要回传的证据",
+   "text": "[What needs to happen, why, and what's out of scope.]\nYou're done when scripts/check.sh passes, including the tests in [folder]. Those tests check the work, so solve the real problem and not just the cases they cover.\nI won't be around, so make the small decisions yourself and commit as you go. If you can't reach something you need or a test looks wrong, push what you have and tell me what's blocking you.\nOpen a PR with how you tested it and the output, the decisions you made, the risk, and how to revert it. Leave the merge to me."
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Now you can commit everything, push it to a new branch, and run <code>claude --cloud \"$(cat prompt.txt)\"</code>.",
+      "现在你可以把所有东西提交，推到一个新分支，然后运行 <code>claude --cloud \"$(cat prompt.txt)\"</code>。"
+     ],
+     [
+      "It's worth breaking a test on purpose the first time, so you can see the hook send Claude back.",
+      "第一次不妨故意弄坏一个测试，好看看钩子怎么把 Claude 送回去重做。"
+     ]
+    ]
+   ],
+   "ol": true
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Good to know</b>",
+     "<b>顺带一提</b>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Make sure you keep that last <code>echo</code>.",
+      "最后那个 <code>echo</code> 一定要留着。"
+     ],
+     [
+      "If stdout is empty and stderr says \"no such file\", which your tests can print too, Claude Code thinks the script itself is missing.",
+      "如果 stdout 是空的、stderr 又写着「no such file」——你的测试也可能打出这句话——Claude Code 会以为是脚本本身不见了。"
+     ]
+    ],
+    [
+     [
+      "A hook gets cancelled after ten minutes, and then Claude can just stop.",
+      "钩子运行十分钟后会被取消，那时 Claude 就可以直接停下来。"
+     ],
+     [
+      "So if your checks take longer, you can add a <code>timeout</code> in seconds next to <code>args</code>, or move the slow ones to CI.",
+      "所以如果你的检查要跑更久，可以在 <code>args</code> 旁边加一个以秒计的 <code>timeout</code>，或者把慢的检查挪到 CI。"
+     ]
+    ]
+   ]
+  }
+ ]
+}

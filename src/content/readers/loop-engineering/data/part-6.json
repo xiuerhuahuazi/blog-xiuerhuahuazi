@@ -1,0 +1,149 @@
+{
+ "id": "putting-it-all-together",
+ "num": "06",
+ "level": 2,
+ "head_en": "Putting it all together",
+ "head_zh": "把四层拼起来",
+ "gist_zh": "一张表把四层循环、各自的作用、影响和对应的 LangChain 原语对齐；作者认为价值正在向第三、四层转移。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "In case you’d prefer a more tabular view, here’s how those four loops stack together:",
+     "如果你更喜欢表格，四层循环叠起来是这样："
+    ]
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    [
+     "Loop",
+     "循环"
+    ],
+    [
+     "What it does",
+     "它做什么"
+    ],
+    [
+     "Impact",
+     "影响"
+    ],
+    [
+     "LangChain primitive",
+     "LangChain 原语"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "1. Agent loop",
+      "1. 智能体循环"
+     ],
+     [
+      "Model calls tools repeatedly until a task is complete",
+      "模型反复调用工具，直到任务完成"
+     ],
+     [
+      "Automate work",
+      "自动化工作"
+     ],
+     [
+      "create_agent, any LangChain-supported model",
+      "create_agent，以及任何 LangChain 支持的模型"
+     ]
+    ],
+    [
+     [
+      "2. Verification loop",
+      "2. 验证循环"
+     ],
+     [
+      "Agent runs, output is scored against a rubric, retried with feedback if it fails",
+      "智能体运行，输出按评分量表打分，不合格就带反馈重试"
+     ],
+     [
+      "Ensure work quality and correctness",
+      "保证工作质量与正确性"
+     ],
+     [
+      "RubricMiddleware",
+      "RubricMiddleware"
+     ]
+    ],
+    [
+     [
+      "3. Event driven loop",
+      "3. 事件驱动循环"
+     ],
+     [
+      "Events trigger agent runs that update a real system",
+      "事件触发智能体运行，更新真实系统"
+     ],
+     [
+      "Automated work at scale",
+      "规模化自动工作"
+     ],
+     [
+      "LangSmith Deployment with cron triggers / webhooks or Fleet channels",
+      "LangSmith Deployment 的 cron 触发器 / webhook，或 Fleet channels"
+     ]
+    ],
+    [
+     [
+      "4. Hill climbing loop",
+      "4. 爬坡循环"
+     ],
+     [
+      "Traces from production runs feed an analysis agent that improves the harness config",
+      "生产运行的运行记录喂给分析智能体，改进运行框架配置"
+     ],
+     [
+      "Harness improvements",
+      "运行框架持续改进"
+     ],
+     [
+      "LangSmith Engine",
+      "LangSmith Engine"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This is what loop engineering — or <a data-link='L1'>loopcraft</a>, as swyx puts it — actually looks like in practice.",
+     "这就是循环工程——或者用 swyx 的说法，<a data-link='L1'>loopcraft</a>——在实践里真正长成的样子。"
+    ],
+    [
+     "AI leaders like <a href='https://x.com/steipete/status/2063697162748260627' target='_blank' rel='noopener'>Steipete</a>, <a href='https://x.com/0xwhrrari/status/2064804504608887040' target='_blank' rel='noopener'>Boris</a>, and <a href='https://www.youtube.com/watch?v=kwSVtQ7dziU' target='_blank' rel='noopener'>Andrej</a> have all arrived at the same conclusion: the potential in agents is in the loops you build around them.",
+     "AI 领域的领导者，像 <a href='https://x.com/steipete/status/2063697162748260627' target='_blank' rel='noopener'>Steipete</a>、<a href='https://x.com/0xwhrrari/status/2064804504608887040' target='_blank' rel='noopener'>Boris</a>、<a href='https://www.youtube.com/watch?v=kwSVtQ7dziU' target='_blank' rel='noopener'>Andrej</a>，都得出了同一个结论：智能体的潜力，在于你围绕它搭起来的那些循环。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "We’ve been thinking about loops 1 and 2 for a while.",
+     "我们已经琢磨第一、第二层有一阵子了。"
+    ],
+    [
+     "But focus should pivot to loops 3 and 4 where value compounds by embedding agents into your ecosystem that continuously improve in response to your criteria.",
+     "但重心应该转向第三、第四层：把智能体嵌进你的生态、让它按你的标准持续变好，价值会在那里复利。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Satya <a data-link='L14'>frames the organizational stakes</a>: companies that build learning loops <span class='typo' data-typo='1'>early,where human judgment</span> and token capital compound together, will build an advantage that's hard to replicate.",
+     "Satya <a data-link='L14'>把组织层面的利害关系讲清楚</a><sup class='tn' data-note='N7'>7</sup>：早早建起学习循环的公司，会让人的判断与 token 资本一起复利，从而形成难以复制的优势。"
+    ]
+   ]
+  }
+ ]
+}

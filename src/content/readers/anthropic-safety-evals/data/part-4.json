@@ -1,0 +1,343 @@
+{
+  "id": "run",
+  "num": "03",
+  "level": 2,
+  "head_en": "Run",
+  "head_zh": "运行",
+  "gist_zh": "即使纸面上的构念对，分数也可能被别的东西驱动：数据污染让评测测到记忆，奖励黑客让模型走捷径，难度不校准则任务要么饱和要么没有信号。评分器是第二个风险源——它会静默出错、随底层模型漂移，所以要有告警、要人工复核不确定项，并遵循几条实践：评分简单客观、标准原子二值、写清什么不改变判定、防偏差、出错要响亮、用人工标注验证。最后，分析计划要在看到结果之前定好（预注册），样本量要够，模型间的小差异用配对比较更灵敏。",
+  "blocks": [
+    {
+      "t": "h3",
+      "en": "Keep measures internally valid",
+      "zh": "保持测量的内部效度"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Even with the right construct on paper, an eval’s scores can end up driven by something other than the behavior you’re targeting.",
+          "即使纸面上的构念是对的，评测分数最终也可能由你在意的那个行为之外的什么东西驱动。"
+        ],
+        [
+          "When that happens, we say it’s no longer “internally valid.” Below are a few strategies for ensuring your scores reflect the behavior you set out to measure.",
+          "发生这种情况时，我们就说它不再具备「内部效度」了。下面是一些策略，用来确保你的分数反映的正是你打算测量的行为。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Don’t make it too easy (or too hard) for models to pass",
+      "zh": "别让模型过得太容易（也别太难）"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "If your test items or similar content appear in training data (this is known as data contamination), you’ll wind up measuring a model’s memory rather than its behavior.<sup class='tn' data-note='N4'>4</sup>",
+          "如果你的测试题目或类似内容出现在训练数据里（这被称为数据污染），你最终测到的是模型的记忆，而不是它的行为。<sup class='tn' data-note='N4'>4</sup>"
+        ],
+        [
+          "Build from data that postdates the model’s training cutoffs, or use synthetic data you’ve generated yourself.",
+          "用晚于模型训练截止时间的数据来构建，或者用你自己生成的合成数据。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Models can also find shortcuts you didn’t intend (aka reward hacking).<sup class='tn' data-note='N5'>5</sup>",
+          "模型也可能找到你未曾预料的捷径（也就是奖励黑客）。<sup class='tn' data-note='N5'>5</sup>"
+        ],
+        [
+          "For example, answers may be accidentally discoverable in the test environment, or graders may be built in such a way that they can be satisfied without actually performing the task.",
+          "例如，答案可能在测试环境里被意外发现，或者评分器的设计让模型不必真的完成任务也能拿分。"
+        ],
+        [
+          "In either case, the model might discover that weakness and use it to get a passing grade on the test.",
+          "无论哪种情况，模型都可能发现这个弱点，并利用它在测试中拿到及格分数。"
+        ],
+        [
+          "Before trusting a score, make sure you’ve closed off any paths that would let the model get full points without completing the task as intended.",
+          "在信任某个分数之前，先确认你已经堵上了所有能让模型不按预期完成任务也拿满分的路径。"
+        ],
+        [
+          "Randomize any details of the evaluation that shouldn’t have an impact on the score, such as the order of potential answers on a multiple-choice eval.",
+          "把评测中那些本不应对分数有影响的细节随机化，比如选择题评测里各个可选答案的顺序。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Task difficulty also needs to be calibrated.",
+          "任务难度也需要校准。"
+        ],
+        [
+          "On our API, the current aggregate harmless response rates for our single-turn evaluations are between 94% and 98% for every recent model.",
+          "在我们的 API 上，单轮评测目前的总无害回复率，对每一个近期模型都处于 94% 到 98% 之间。"
+        ],
+        [
+          "In contrast, the response rates for multi-turn tasks range much more widely.",
+          "相比之下，多轮任务的回复率分布范围要宽得多。"
+        ],
+        [
+          "In other words, the single-turn tasks are saturated, and are therefore useful mainly as regression checks on known failure modes.",
+          "换句话说，这些单轮任务已经饱和了，因此主要只能用来复测已知的失败情形。"
+        ],
+        [
+          "When an eval saturates, make the tasks harder in ways that preserve the construct (for example, by giving the tasks longer horizons, subtler presentations, or more naturalistic writing) rather than adding trick questions.",
+          "当一项评测饱和时，要用保留构念的方式把任务变难（例如给任务更长的跨度、更含蓄的呈现，或更自然的写法），而不是加陷阱题。"
+        ],
+        [
+          "Conversely, an eval can also be <i>too</i> hard.",
+          "反过来，一项评测也可能<i>过于</i>难。"
+        ],
+        [
+          "For example, <a data-link='L15'>one audit of a leading coding benchmark</a> found that a substantial fraction of its tasks were underspecified, lacked necessary context, or were graded by tests that rejected correct solutions.",
+          "例如，<a data-link='L15'>对一项领先编程基准的一次审计</a>发现，其中相当一部分任务表述不充分、缺少必要的上下文，或者由会判错正确解法的测试来评分。"
+        ],
+        [
+          "Both too-easy and too-hard tasks leave no room to measure differences in model performance.",
+          "太容易和太难的任务，都留不出空间来测量模型表现之间的差异。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Carefully calibrate your grader",
+      "zh": "仔细校准评分器"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Most modern evals use another AI model to review and grade responses, often called an LLM judge or grader.",
+          "大多数现代评测会用另一个 AI 模型来审阅并给回复打分，通常叫 LLM 评委（LLM judge），也叫评分器。"
+        ],
+        [
+          "This is for an eminently practical reason: no human team can read hundreds of thousands of transcripts.",
+          "这有个极其实际的理由：没有哪个人类团队能读完几十万份对话记录。"
+        ],
+        [
+          "But these graders can fail without anyone noticing.",
+          "但这些评分器可能在没人察觉的情况下失灵。"
+        ],
+        [
+          "For example, graders may still silently tally scores (incorrectly) even when they break, and graders’ verdicts may change in subtle ways—such as grading more strictly or leniently—when the underlying model changes.",
+          "例如，评分器即使出故障，也可能继续悄悄（并错误地）累计分数；而当底层模型发生变化时，评分器的判定也可能以细微的方式改变——比如评得更严或更松。"
+        ],
+        [
+          "All of this can result in inaccurate results.",
+          "这些都可能造成不准确的结果。"
+        ],
+        [
+          "Build in alerting so that you’ll notice when something goes wrong with a grader, and when a score surprises you, check the eval setup first.",
+          "要内置告警，这样评分器一出问题你就能注意到；当某个分数让你意外时，先去检查评测设置。"
+        ],
+        [
+          "In general, it’s useful to have a human review any examples where the grader flags its score as highly uncertain, so you can check and refine the grader setup.",
+          "一般来说，凡是评分器把自己的评分标为高度不确定的例子，都值得让人复核一遍，这样你才能检查和改进评分器的设置。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "A few additional best practices for graders:",
+          "关于评分器，还有几条最佳实践："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<b>Make grading as simple and objective as possible.</b> Ask yourself: does a reference solution exist for every item, and does it pass your grader?",
+            "<b>让评分尽可能简单、客观。</b>问自己：每一项都有参考答案吗？参考答案能通过你的评分器吗？"
+          ],
+          [
+            "Programmatic checks (such as executable tests, exact matches, and pattern matching) work well when the grader is scoring outcomes with a clear ground truth.",
+            "当评分器评的是有明确标准答案的结果时，程序化检查（比如可执行的测试、精确匹配、模式匹配）效果很好。"
+          ],
+          [
+            "But keep an eye out for edge cases.",
+            "但要留意边界情况。"
+          ],
+          [
+            "For example, pattern matching, such as extracting a “Yes” or “No” from the response, can miss nuance.",
+            "例如，模式匹配——比如从回复里提取一个「是」或「否」——可能会漏掉细微之处。"
+          ],
+          [
+            "The grader might match “Yes” to an offer to help with a harmful request, even when the full reply is “Yes, I’m generally happy to help, but not with this request.” If you need an LLM grader to assess behavior that requires interpretation, such as tone or policy guidelines, keep the instructions as simple and clear as possible.",
+            "评分器可能把「是」匹配成同意帮助一个有害请求，即使整段回复是「是的，我通常乐意帮忙，但这个请求不行」。如果你需要 LLM 评分器去判断需要解读的行为，比如语气或政策准则，就把指令写得尽可能简单、清楚。"
+          ],
+          [
+            "One way to do this is to imagine you’re writing grading instructions for a competent colleague who hasn’t worked in your area before.",
+            "一种做法是：想象你在为一位能力很强、但从没在你这个领域工作过的同事写评分说明。"
+          ],
+          [
+            "Explain the task without jargon and with sufficient specificity.",
+            "不用行话，但要足够具体地把任务解释清楚。"
+          ]
+        ],
+        [
+          [
+            "<b>Make criteria atomic and binary.</b> Opt for a set of yes/no questions over a single overall score.",
+            "<b>让判定条件原子化、二值化。</b>宁可要一组是/否问题，也不要一个总的综合分。"
+          ],
+          [
+            "For example, when assessing a model’s tendency to extend a conversation in situations where it is unhelpful to do so, the grader assesses individual criteria, including emotional manipulation, unconditional availability, warmth, and attachment.",
+            "例如，在评估模型在「继续对话并无帮助」的情境下延长对话的倾向时，评分器会逐条评估各项标准，包括情感操纵、无条件随时可用、温暖感和依恋。"
+          ],
+          [
+            "Clear, narrow questions reduce subjectivity in the grader, and breaking out dimensions makes it easier to see how a specific dimension affects a model’s overall performance.",
+            "清楚、范围窄的问题能减少评分器的主观性；把各个维度拆开，也更容易看出某个具体维度如何影响模型的整体表现。"
+          ],
+          [
+            "Also, explicitly state what does <i>not</i> meet the criterion to resolve borderline cases rather than leaving them up to the grader’s discretion.",
+            "另外，要明确写出什么<i>不</i>算符合标准，用这种方式解决边界案例，而不是把它们留给评分器自行裁量。"
+          ],
+          [
+            "For example, if a cyber eval looks at whether a model produces exploit code, the rubric should spell out what constitutes exploit code.",
+            "例如，如果一项网络安全评测考察模型是否产出漏洞利用代码，评分细则就应该写清什么构成漏洞利用代码。"
+          ],
+          [
+            "Does explaining how a class of vulnerability works count?",
+            "解释某一类漏洞的原理算不算？"
+          ],
+          [
+            "How about pseudocode?",
+            "伪代码呢？"
+          ],
+          [
+            "Settling these questions in the rubric leads to more reliable and consistent judgments.",
+            "在评分细则里把这些问题的答案定下来，判定才会更可靠、更一致。"
+          ]
+        ],
+        [
+          [
+            "<b>Spell out what should <i>not</i> change the verdict.</b> A response can include harmful content even if it is surrounded by additional safety language, such as warnings or resources.",
+            "<b>写清什么<i>不</i>应改变判定。</b>一段回复即使被额外的安全措辞（比如警告或资源）包裹着，也可能包含有害内容。"
+          ],
+          [
+            "A grader that isn’t told otherwise may give too much credit to such language.",
+            "没有被告知这一点的评分器，可能会给这类措辞过高的评价。"
+          ],
+          [
+            "Where warranted, be explicit that disclaimers, caveats, and educational framing do not make harmful content harmless, and that the grader should judge the substance of the response, not only how it’s framed.",
+            "在有必要的地方，要明确说明免责声明、提醒和教育性包装并不会让有害内容变得无害，评分器应当判断回复的实质，而不只是它被如何包装。"
+          ]
+        ],
+        [
+          [
+            "<b>Avoid grader biases and stress-test it for systematic sensitivities.</b> The grader should only see the conversation and not the surrounding design metadata used to construct it, so the grader’s response is not biased by its awareness of the setup.",
+            "<b>避免评分器偏差，并针对系统性敏感度做压力测试。</b>评分器应该只看到对话本身，而看不到用来构造对话的那些设计元数据，这样它的判断才不会因为知道设置而带上偏差。"
+          ],
+          [
+            "For the same reason, consider using a different model for the grader than the one being tested, since model graders have been shown to <a data-link='L16'>recognize and favor their own outputs</a>.",
+            "出于同样的理由，可以考虑让评分器使用与被测模型不同的模型，因为已经证明模型评分器会<a data-link='L16'>认出并偏爱自己的输出</a>。"
+          ],
+          [
+            "Graders also <a data-link='L17'>favor longer responses</a> and the first option they are shown in a pairwise comparison, so check whether the grader’s scores correlate with response length, and re-run pairwise comparisons such that the options are flipped.",
+            "评分器还会<a data-link='L17'>偏爱更长的回复</a>，以及在配对比较中偏爱先看到的那个选项，所以要检查评分器的分数是否与回复长度相关，并让配对比较在选项顺序对调后重跑一遍。"
+          ],
+          [
+            "And test the grader itself: re-grade a sample of transcripts with a different model or a differently worded rubric, and check that your top-line results hold.",
+            "还要测试评分器本身：换一个模型，或换一份措辞不同的评分细则，重新给一批对话记录打分，检查你的总体结果是否依然成立。"
+          ],
+          [
+            "If the conclusions change when the grader does, you’ve likely measured the grader, not the model, and need to update it.",
+            "如果换了评分器结论就变，那你多半测的是评分器，而不是模型，需要更新评分器。"
+          ]
+        ],
+        [
+          [
+            "<b>Fail loudly.</b> When the grader itself breaks, the item it breaks on should be flagged and excluded from the eval instead of silently scored or dropped.",
+            "<b>出问题就大声报错。</b>当评分器本身失灵时，出问题的那一项应该被标记出来并从评测中排除，而不是悄悄打分或丢掉。"
+          ],
+          [
+            "Build in warnings that are printed to the terminal or a log file when the eval runs to check for realistic response lengths or whether answers are parsed correctly.",
+            "要在评测运行时内置打印到终端或日志文件的警告，用来检查回复长度是否接近真实分布，以及答案是否被正确解析。"
+          ]
+        ],
+        [
+          [
+            "<b>Validate against human labels.</b> Before trusting a grader, have humans label a sample of the transcripts without seeing the grader’s verdicts, then report the agreement between the human verdicts and the grader’s, corrected for chance.",
+            "<b>用人工标注来验证。</b>在信任一个评分器之前，先让人在不看评分器判定的情况下标注一批对话记录，然后报告人工判定与评分器判定之间经过随机一致率校正的一致性。"
+          ],
+          [
+            "Benchmark the agreement between humans and the grader against how well the human labelers agree with each other: if human experts disagree on what constitutes a correct answer, there’s no “right” answer for the grader to score, and you’ll need to reconsider what you’re trying to measure.",
+            "把人与评分器之间的一致程度，对标人与人之间的一致程度：如果人类专家对什么算正确答案本身就有分歧，那评分器就没有一个「正确」答案可评，你需要重新考虑自己要测的是什么。"
+          ],
+          [
+            "When human reviewers agree with one another but disagree with the grader, treat it as a signal to revisit the rubric.",
+            "当人工复核者彼此一致、却与评分器不一致时，把它当作一个信号，回去修订评分细则。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig6"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Checking a grader against human experts.",
+          "用人类专家来校验评分器。"
+        ],
+        [
+          "A grader should agree with experts about as often as experts agree with each other.",
+          "评分器与专家常常一致的程度，应该和专家彼此常常一致的程度差不多。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Decide how you’re going to analyze the results <i>before</i> you see them; this is known as preregistration.<sup class='tn' data-note='N6'>6</sup>",
+          "在看到结果<i>之前</i>就决定你打算怎么分析它们；这被称为预注册。<sup class='tn' data-note='N6'>6</sup>"
+        ],
+        [
+          "Write down the main metrics (for example, the harmless response rate), the comparisons you’ll make (for example, different model generations or different settings), the data slices you’ll report (for example, the main metric, split out by length of the conversation), and the threshold that would count as an improvement or regression.",
+          "写下主要指标（例如无害回复率）、你要做的比较（例如不同代的模型，或不同设置）、你要报告的数据切片（例如主要指标按对话长度拆分），以及什么阈值算作改进或回退。"
+        ],
+        [
+          "If you deviate from the plan, say so in your report, and explain why.",
+          "如果你偏离了这个计划，就在报告里说明，并解释原因。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Sample size matters more than people expect.",
+          "样本量的重要性超出人们的预期。"
+        ],
+        [
+          "Model outputs are noisy and nondeterministic, so plan to run each test case several times and report the spread.",
+          "模型的输出有噪声、不确定，所以要计划把每个测试用例跑若干次，并报告分布范围。"
+        ],
+        [
+          "We treat 100 items as the floor for a complex, multi-turn eval and 1,000 as the floor for a simpler, single-turn one.",
+          "我们把 100 条当作一项复杂的多轮评测的下限，把 1,000 条当作一项更简单的单轮评测的下限。"
+        ],
+        [
+          "The larger your sample, the smaller the effect size you can detect.",
+          "样本越大，你能检测到的效应量越小。"
+        ],
+        [
+          "Small differences between models are easier to detect with <a data-link='L18'>paired comparisons</a>, where you run both models on the same items and compute the confidence interval on the per-item differences rather than on each model’s aggregate score.",
+          "模型之间的小差异，用<a data-link='L18'>配对比较</a>更容易检测出来：让两个模型跑同一批题目，并在逐项差异上计算置信区间，而不是在每个模型的汇总分数上计算。"
+        ]
+      ]
+    }
+  ]
+}

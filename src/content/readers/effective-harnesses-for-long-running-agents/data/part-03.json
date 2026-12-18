@@ -1,0 +1,181 @@
+{
+ "id": "speed",
+ "num": "03",
+ "level": 2,
+ "head_en": "Getting up to speed",
+ "head_zh": "让新会话快速进入状态",
+ "gist_zh": "每个编码智能体开工时先做三件小事：pwd 看目录、读 git 日志与进度文件、读功能清单挑最高优先级的未完成项；然后用 init.sh 启动开发服务器，先跑一遍基本端到端测试，确认应用没坏再动手。文末的表把四种失败模式对应到初始化智能体与编码智能体各自该做什么。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "With all of the above in place, every coding agent is prompted to run through a series of steps to get its bearings, some quite basic but still helpful:",
+     "在以上这些就位之后，每个编码智能体都会被提示先跑一遍下面几步来摸清现状——有些步骤相当基础，但仍然很有用："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Run <code>pwd</code> to see the directory you’re working in.",
+      "运行 <code>pwd</code>，看看你正在哪个目录里工作。"
+     ],
+     [
+      "You’ll only be able to edit files in this directory.",
+      "你只能编辑这个目录里的文件。"
+     ]
+    ],
+    [
+     [
+      "Read the git logs and progress files to get up to speed on what was recently worked on.",
+      "读 git 日志和进度文件，了解最近做了些什么、尽快进入状态。"
+     ]
+    ],
+    [
+     [
+      "Read the features list file and choose the highest-priority feature that’s not yet done to work on.",
+      "读功能清单文件，选一个优先级最高、还没完成的功能来做。"
+     ]
+    ]
+   ],
+   "ol": true
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This approach saves Claude some tokens in every session since it doesn’t have to figure out how to test the code.",
+     "这种做法每个会话都能帮 Claude 省下一些 token，因为它不必再去琢磨怎么测试代码。"
+    ],
+    [
+     "It also helps to ask the initializer agent to write an init.sh script that can run the development server, and then run through a basic end-to-end test before implementing a new feature.<sup class='tn' data-note='N7'>7</sup>",
+     "另外，可以让初始化智能体写一个能启动开发服务器的 init.sh 脚本；之后每个编码智能体在实现新功能之前，先跑一遍基本的端到端测试。<sup class='tn' data-note='N7'>7</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In the case of the claude.ai clone, this meant that the agent always started the local development server and used the Puppeteer MCP to start a new chat, send a message, and receive a response.",
+     "在 claude.ai 克隆这个例子里，这意味着智能体总是先启动本地开发服务器，再用 Puppeteer MCP 开一个新对话、发一条消息，并收到回复。"
+    ],
+    [
+     "This ensured that Claude could quickly identify if the app had been left in a broken state, and immediately fix any existing bugs.",
+     "这确保了 Claude 能很快发现应用是否被留在了坏掉的状态，并立刻修复已有的 bug。"
+    ],
+    [
+     "If the agent had instead started implementing a new feature, it would likely make the problem worse.",
+     "如果智能体反而直接开始实现新功能，很可能会让问题变得更糟。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Given all this, a typical session starts off with the following assistant messages:<sup class='tn' data-note='N8'>8</sup>",
+     "有了这些，一个典型的会话会以这样的助手消息开头：<sup class='tn' data-note='N8'>8</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "label_zh": "示例：一次典型会话开头的助手消息与工具调用",
+   "note_zh": "原文照录（英文原文，不译）",
+   "text": "[Assistant] I'll start by getting my bearings and understanding the current state of the project.\n[Tool Use] <bash - pwd>\n[Tool Use] <read - claude-progress.txt>\n[Tool Use] <read - feature_list.json>\n[Assistant] Let me check the git log to see recent work.\n[Tool Use] <bash - git log --oneline -20>\n[Assistant] Now let me check if there's an init.sh script to restart the servers.\n<Starts the development server>\n[Assistant] Excellent! Now let me navigate to the application and verify that some fundamental features are still working.\n<Tests basic functionality>\n[Assistant] Based on my verification testing, I can see that the fundamental functionality is working well. The core chat features, theme switching, conversation loading, and error handling are all functioning correctly. Now let me review the tests.json file more comprehensively to understand what needs to be implemented next.\n<Starts work on a new feature>"
+  },
+  {
+   "t": "h3",
+   "en": "Agent failure modes and solutions",
+   "zh": "智能体的失败模式与解法"
+  },
+  {
+   "t": "table",
+   "head": [
+    [
+     "**Problem**",
+     "问题"
+    ],
+    [
+     "**Initializer Agent Behavior**",
+     "初始化智能体的做法"
+    ],
+    [
+     "**Coding Agent Behavior**",
+     "编码智能体的做法"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "Claude declares victory on the entire project too early.",
+      "Claude 过早宣布整个项目已经完成。"
+     ],
+     [
+      "Set up a feature list file: based on the input spec, set up a structured JSON file with a list of end-to-end feature descriptions.",
+      "建立功能清单文件：根据输入的规格，建立一个结构化的 JSON 文件，列出端到端的功能描述。"
+     ],
+     [
+      "Read the feature list file at the beginning of a session. Choose a single feature to start working on.",
+      "会话开始时先读功能清单文件，选一个功能开始做。"
+     ]
+    ],
+    [
+     [
+      "Claude leaves the environment in a state with bugs or undocumented progress.",
+      "Claude 留下的环境有 bug，或者进度没有文档记录。"
+     ],
+     [
+      "An initial git repo and progress notes file is written.",
+      "写好一个初始的 git 仓库和进度记录文件。"
+     ],
+     [
+      "Start the session by reading the progress notes file and git commit logs, and run a basic test on the development server to catch any undocumented bugs. End the session by writing a git commit and progress update.",
+      "会话开始时先读进度记录文件和 git 提交日志，并在开发服务器上跑一个基本测试，抓住任何没有记录在案的 bug。结束时写一个 git 提交并更新进度。"
+     ]
+    ],
+    [
+     [
+      "Claude marks features as done prematurely.",
+      "Claude 过早把功能标记为完成。"
+     ],
+     [
+      "Set up a feature list file.",
+      "建立功能清单文件。"
+     ],
+     [
+      "Self-verify all features. Only mark features as “passing” after careful testing.",
+      "自行验证所有功能。只有在仔细测试之后，才把功能标为「通过」。"
+     ]
+    ],
+    [
+     [
+      "Claude has to spend time figuring out how to run the app.",
+      "Claude 得花时间琢磨这个应用怎么跑起来。"
+     ],
+     [
+      "Write an `init.sh` script that can run the development server.",
+      "写一个能启动开发服务器的 `init.sh` 脚本。"
+     ],
+     [
+      "Start the session by reading `init.sh`.",
+      "会话开始时先读 `init.sh`。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Summarizing four common failure modes and solutions in long-running AI agents.<sup class='tn' data-note='N9'>9</sup>",
+     "总结了长时运行的 AI 智能体里四种常见的失败模式与解法。<sup class='tn' data-note='N9'>9</sup>"
+    ]
+   ]
+  }
+ ]
+}

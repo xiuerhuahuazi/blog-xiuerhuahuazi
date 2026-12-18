@@ -1,0 +1,183 @@
+{
+  "id": "appendix-2",
+  "num": "08",
+  "level": 2,
+  "head_en": "Appendix 2: Prompt engineering your tools",
+  "head_zh": "附录 2：为你的工具做提示词工程",
+  "gist_zh": "把工具定义也当作提示词工程来写：选模型好写、贴近自然文本、没有额外格式负担的输出格式；像对待人机界面（HCI）一样设计智能体—计算机接口（ACI）——设身处地、写清参数描述与边界、多在实际工作台测试，并用防错设计让用错更难。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "No matter which agentic system you’re building, tools will likely be an important part of your agent.",
+          "无论你构建的是哪一种智能体系统，工具都很可能是你的智能体中重要的一部分。"
+        ],
+        [
+          "<a data-link='L12'>Tools</a> enable Claude to interact with external services and APIs by specifying their exact structure and definition in our API.",
+          "<a data-link='L12'>工具</a>通过在 API 中精确指定外部服务和 API 的结构与定义，让 Claude 能与它们交互。"
+        ],
+        [
+          "When Claude responds, it will include a <a data-link='L13'>tool use block</a> in the API response if it plans to invoke a tool.",
+          "当 Claude 回应时，如果它打算调用某个工具，就会在 API 响应里包含一个<a data-link='L13'>工具使用块</a>。"
+        ],
+        [
+          "Tool definitions and specifications should be given just as much prompt engineering attention as your overall prompts.",
+          "工具定义和规格也该同样认真做提示词工程，不能只顾整体提示词。"
+        ],
+        [
+          "In this brief appendix, we describe how to prompt engineer your tools.",
+          "在这篇简短的附录里，我们会讲如何为你的工具做提示词工程。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "There are often several ways to specify the same action.",
+          "同一个动作往往有好几种描述方式。"
+        ],
+        [
+          "For instance, you can specify a file edit by writing a diff, or by rewriting the entire file.",
+          "例如，你可以用写 diff 的方式指定一次文件编辑，也可以重写整个文件。"
+        ],
+        [
+          "For structured output, you can return code inside markdown or inside JSON.",
+          "对于结构化输出，你可以把代码放在 markdown 里返回，也可以放在 JSON 里返回。"
+        ],
+        [
+          "In software engineering, differences like these are cosmetic and can be converted losslessly from one to the other.",
+          "在软件工程里，这类差异只是形式上的，可以无损地从一种转换成另一种。"
+        ],
+        [
+          "However, some formats are much more difficult for an LLM to write than others.",
+          "然而，有些格式对 LLM 来说写起来比其他格式难得多。"
+        ],
+        [
+          "Writing a diff requires knowing how many lines are changing in the chunk header before the new code is written.",
+          "写 diff 时，在写出新代码之前，就要先知道变更块头（chunk header）里标明有多少行发生了变化。"
+        ],
+        [
+          "Writing code inside JSON (compared to markdown) requires extra escaping of newlines and quotes.<sup class='tn' data-note='N9'>9</sup>",
+          "把代码写在 JSON 里（与 markdown 相比）需要额外转义换行符和引号。<sup class='tn' data-note='N9'>9</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Our suggestions for deciding on tool formats are the following:",
+          "对于如何选择工具格式，我们的建议如下："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Give the model enough tokens to “think” before it writes itself into a corner.",
+            "在模型把自己写进死胡同之前，给它足够的 token 去「思考」。"
+          ]
+        ],
+        [
+          [
+            "Keep the format close to what the model has seen naturally occurring in text on the internet.",
+            "让格式尽量接近模型在互联网文本中自然见过的样子。"
+          ]
+        ],
+        [
+          [
+            "Make sure there’s no formatting “overhead” such as having to keep an accurate count of thousands of lines of code, or string-escaping any code it writes.",
+            "确保没有格式上的「额外负担」，例如必须精确计数成千上万行代码，或对它写出的任何代码做字符串转义。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "One rule of thumb is to think about how much effort goes into human-computer interfaces (HCI), and plan to invest just as much effort in creating good agent-computer interfaces (ACI).",
+          "一条经验法则是：别只顾着琢磨人们为人机界面（HCI）花了多少心思，也要花同样多的心思去打造好的智能体—计算机接口（ACI）。"
+        ],
+        [
+          "Here are some thoughts on how to do so:",
+          "以下是一些关于如何做到这一点的想法："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Put yourself in the model’s shoes.",
+            "设身处地，站在模型的角度想一想。"
+          ],
+          [
+            "Is it obvious how to use this tool, based on the description and parameters, or would you need to think carefully about it?",
+            "只看描述和参数，这个工具的用法是否一目了然，还是你需要仔细琢磨？"
+          ],
+          [
+            "If so, then it’s probably also true for the model.",
+            "如果是后者，那么模型很可能也是如此。"
+          ],
+          [
+            "A good tool definition often includes example usage, edge cases, input format requirements, and clear boundaries from other tools.",
+            "好的工具定义通常包含用法示例、边界情况、输入格式要求，以及与其他工具之间的清晰边界。"
+          ]
+        ],
+        [
+          [
+            "How can you change parameter names or descriptions to make things more obvious?",
+            "你可以怎样改动参数名或描述，让用法更显而易见？"
+          ],
+          [
+            "Think of this as writing a great docstring for a junior developer on your team.",
+            "把这想象成在给团队里的初级开发者写一份优秀的文档字符串（docstring）。"
+          ],
+          [
+            "This is especially important when using many similar tools.",
+            "当使用的工具很多且彼此相似时，这一点尤其重要。"
+          ]
+        ],
+        [
+          [
+            "Test how the model uses your tools: Run many example inputs in our <a data-link='L14'>workbench</a> to see what mistakes the model makes, and iterate.",
+            "测试模型如何使用你的工具：在我们的<a data-link='L14'>工作台</a>里运行大量示例输入，看看模型会犯哪些错，然后迭代改进。"
+          ]
+        ],
+        [
+          [
+            "<a data-link='L15'>Poka-yoke</a> your tools.<sup class='tn' data-note='N10'>10</sup>",
+            "为你的工具做<a data-link='L15'>防错设计</a>（Poka-yoke）。<sup class='tn' data-note='N10'>10</sup>"
+          ],
+          [
+            "Change the arguments so that it is harder to make mistakes.",
+            "调整参数，让犯错误变得更难。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "While building our agent for <a data-link='L10'>SWE-bench</a>, we actually spent more time optimizing our tools than the overall prompt.",
+          "在构建用于 <a data-link='L10'>SWE-bench</a> 的智能体时，我们花在优化工具上的时间实际上比花在整体提示词上的还多。"
+        ],
+        [
+          "For example, we found that the model would make mistakes with tools using relative filepaths after the agent had moved out of the root directory.",
+          "例如，我们发现，当智能体已经离开根目录之后，模型在使用基于相对文件路径的工具时会出错。"
+        ],
+        [
+          "To fix this, we changed the tool to always require absolute filepaths—and we found that the model used this method flawlessly.",
+          "为解决这个问题，我们修改了工具，让它始终要求使用绝对文件路径——结果发现模型用这种方式的准确率无可挑剔。"
+        ]
+      ]
+    }
+  ]
+}

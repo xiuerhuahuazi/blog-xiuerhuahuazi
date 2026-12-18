@@ -1,0 +1,31 @@
+{
+  "source": "advanced-tool-use.html",
+  "generatedAt": "2026-12-18T02:59:29.312Z",
+  "counts": {
+    "figure": 3,
+    "img": 3,
+    "table": 0,
+    "video": 0,
+    "pre": 13,
+    "h2": 6,
+    "h3": 27,
+    "p": 75,
+    "links": {
+      "total": 17,
+      "unique": 16
+    },
+    "article": {
+      "img": 3,
+      "table": 0,
+      "pre": 13,
+      "links": 12
+    }
+  },
+  "notes": [
+    "原始 HTML 的 4 个 img 中，1 个是文章页头图 VYxBBq_CoverImage（已作为 meta.cover 题图，不计入正文配图）；正文配图实为 3 张 = 2 张示意图（Tool Search Tool diagram / Programmatic tool calling flow）+ 1 张 YouTube 视频缩略图（Video thumbnail）。已按正文数对齐 counts.img=3。",
+    "原始 HTML 的 3 个 figure 中，1 个是 YouTube 视频封面：页面用 <button aria-label=\"Play video\"> 而非 iframe/video 标签，所以 survey 的 video=0 是计数口径所致。原文视频链接为 embedUrl=https://youtu.be/2MJDdzSXL74；按 08-media-cloud 用「缩略图 + 原站播放入口」的链接卡处理，不内嵌。",
+    "data/article.md 已按原始 HTML 的 data-article-body 重建（python html.parser DOM 逐块），修掉 defuddle 的三处抽取瑕疵：吞掉 4 个标题（h2 Tool Search Tool；h3 How the Tool Search Tool works / When to use the Tool Search Tool / Set up Tool Search Tool for better discovery）；把 <u>D</u>ocumentation 抽成 \"D ocumentation\"（导致「Documentation and cookbook…」的链接少算）；多出一行孤立的 alt 文本 \"Video thumbnail\"。另补齐 defuddle 丢掉的行内格式（bold/code/link）。",
+    "正文无表格（table=0）；pre=13 与 article.md 的 13 个代码块一致；正文 9 个 <a>（含重复目的地）在 article.md 中为 9 处原文链接 + 3 个图片 URL；links.json 收录这 9 个链接（9 个唯一目的地）。",
+    "另加 1 张译者图解 fig3（旧短读附带的原创 SVG，纯中文标签），已明确标注非原文配图；原图照直瘦身。"
+  ]
+}

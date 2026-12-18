@@ -1,0 +1,92 @@
+{
+  "id": "slop",
+  "num": "03",
+  "level": 2,
+  "head_en": "Slop also scales",
+  "head_zh": "垃圾产出也是会放大的",
+  "gist_zh": "让“做对”变便宜的因素，同样让“做错”变便宜，而且降得更狠——因为根本没人验证。印刷机花了两百年才把瓶颈从生产移到验证；这一次，那条曲线被压成了几年。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "This subject is awkwardly symmetric: any factor that reduces the cost of getting things right also reduces the cost of getting things wrong - and, actually, more than reduces it, because no one is validating anything.",
+          "这个话题有一种尴尬的对称性：任何降低“做对”成本的因素，同样降低“做错”的成本——而且降得更多，因为根本没有人在验证。"
+        ],
+        [
+          "There is plenty of evidence that slop is now 1000x cheaper to build than it was two years ago.",
+          "有充分证据表明，垃圾产出今天的建造成本只相当于两年前的 1/1000。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Ambition sets the target you're after and verification helps the agent know how well its reached it.",
+          "野心决定你追的那个目标，验证则让智能体知道自己完成到了什么程度。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In fact, we've seen this before.",
+          "事实上，这一幕我们见过。"
+        ],
+        [
+          "It was some decades after the invention of the printing press that books became cheap, but it took the same amount of time for confident gibberish to also become cheap.",
+          "印刷机发明之后又过了几十年，书才变便宜；而同样用了这么久，自信的胡言乱语也变便宜了。"
+        ],
+        [
+          "And then it took another couple centuries to build the infrastructure for validating good books (editors, trustworthy publishers, eventually peer-reviewed scientific publications) — the bottleneck moved from production to validation.",
+          "然后又花了两个世纪，才建起“确认一本书是好书”的基础设施（编辑、可信任的出版方，最终是同行评议的学术出版）——瓶颈从生产移到了验证。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig3"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "For product teams, validation means more than the tests passing:",
+          "对产品团队来说，验证远不止测试通过："
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig4"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Many of the \"AI just produces slop\" complaints I hear are from orgs who don't have a spec for what \"good\" is, so there's nothing to check the result against and the model guesses.",
+          "我听到的很多“AI 只会产出垃圾”的抱怨，都来自那些从没写清“好”是什么规格的组织：结果没有东西可以对，模型只能猜。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "If an agent wrote fifty reasonable-looking features for you, how many of those would you be able to ship to production this Friday and say \"this is my product, I stand by it\"?",
+          "如果一个智能体给你写了五十个看起来合理的功能，这周五你能把其中几个上线，并且说“这是我的产品，我为它负责”？"
+        ],
+        [
+          "Not fifty.",
+          "不是五十个。"
+        ],
+        [
+          "That's your real velocity.",
+          "那才是你真实的速度。"
+        ]
+      ]
+    }
+  ]
+}

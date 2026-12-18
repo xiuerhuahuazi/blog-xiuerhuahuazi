@@ -1,0 +1,60 @@
+{
+ "id": "conclusion",
+ "num": "06",
+ "level": 2,
+ "head_en": "Conclusion",
+ "head_zh": "结语",
+ "gist_zh": "构建 AI 智能体时，「最后一公里」往往占掉旅程的大半：能在开发者机器上跑的代码库，要变成可靠的生产系统还需要大量工程。多智能体系统对开放式研究已被证明有价值，但要在规模上稳定运行，靠的是细致的工程、全面的测试、精心设计的提示与工具、稳健的运维，以及研究、产品、工程团队之间的紧密协作。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "When building AI agents, the last mile often becomes most of the journey.<sup class='tn' data-note='N13'>13</sup>",
+     "构建 AI 智能体时，「最后一公里」常常会变成整段旅程的大半。<sup class='tn' data-note='N13'>13</sup>"
+    ],
+    [
+     "Codebases that work on developer machines require significant engineering to become reliable production systems.",
+     "在开发者机器上能跑的代码库，要变成可靠的生产系统，需要大量的工程工作。"
+    ],
+    [
+     "The compound nature of errors in agentic systems means that minor issues for traditional software can derail agents entirely.",
+     "智能体系统里错误会复利式累积，这意味着在传统软件看来是小问题的地方，可能让智能体彻底脱轨。"
+    ],
+    [
+     "One step failing can cause agents to explore entirely different trajectories, leading to unpredictable outcomes.",
+     "一个步骤失败，就可能让智能体走上完全不同的探索轨迹，带来难以预测的结果。"
+    ],
+    [
+     "For all the reasons described in this post, the gap between prototype and production is often wider than anticipated.",
+     "出于本文所述的种种原因，原型与生产之间的鸿沟往往比预想的更宽。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Despite these challenges, multi-agent systems have proven valuable for open-ended research tasks.",
+     "尽管有这些挑战，多智能体系统已被证明对开放式研究任务很有价值。"
+    ],
+    [
+     "Users have said that Claude helped them find business opportunities they hadn’t considered, navigate complex healthcare options, resolve thorny technical bugs, and save up to days of work by uncovering research connections they wouldn't have found alone.",
+     "用户说，Claude 帮他们找到了原本没想到的商机、理清了复杂的医疗保健选项、解决了棘手的技术 bug，还通过发掘他们独自一人不会发现的研究关联，省下了多达数天的工作。"
+    ],
+    [
+     "Multi-agent research systems can operate reliably at scale with careful engineering, comprehensive testing, detail-oriented prompt and tool design, robust operational practices, and tight collaboration between research, product, and engineering teams who have a strong understanding of current agent capabilities.",
+     "只要做到细致的工程、全面的测试、注重细节的提示与工具设计、稳健的运维实践，以及研究、产品、工程团队之间紧密协作（这些团队深刻理解当前智能体的能力），多智能体研究系统就能在规模上可靠运行。"
+    ],
+    [
+     "We're already seeing these systems transform how people solve complex problems.",
+     "我们已经看到，这类系统正在改变人们解决复杂问题的方式。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig3"
+  }
+ ]
+}

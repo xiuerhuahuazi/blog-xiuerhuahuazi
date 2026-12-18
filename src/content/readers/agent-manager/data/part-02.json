@@ -1,0 +1,152 @@
+{
+  "id": "check",
+  "num": "01",
+  "level": 2,
+  "head_en": "Give it a way to check its work",
+  "head_zh": "给它一个能验证工作的机制",
+  "gist_zh": "这一节的核心：把「看起来做完了」换成「有证据地做完了」。验证机制只需要能给出 yes/no，而跑验证的那条命令，是你能写进 CLAUDE.md 的最有用的一行。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Best practice:</b> Provide the agent with a mechanism to validate its work, like a test suite, build, or screenshot, and have it show you the results as proof.",
+          "<b>最佳实践：</b>给智能体一个能验证自己工作的机制，比如测试套件、构建，或者截图，并让它把结果拿给你当证据。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Anti-pattern:</b> Taking \"looks done\" as confirmation.",
+          "<b>反模式：</b>把「看起来做完了」当成确认。"
+        ],
+        [
+          "This forces you to do all the validation, becoming the agent's test suite.",
+          "这会逼着你承担全部验证工作，你就变成了智能体的测试套件。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Ask an experienced manager how they can be confident their team is producing good work without reading everything, and they'll talk about guardrails.",
+          "你去问一个有经验的经理：不逐条看，怎么确信团队产出是好的？他会跟你聊护栏。"
+        ],
+        [
+          "CI, code review, dashboards, on-call, etc.",
+          "持续集成（CI）、代码审查、监控仪表盘、值班，诸如此类。"
+        ],
+        [
+          "Inexperienced managers who don't build guardrails end up validating everything themselves, and within a quarter they're the bottleneck.",
+          "没建护栏的新手经理最终什么都要自己验一遍，一个季度之内就成了瓶颈。"
+        ],
+        [
+          "The same is true for agents.",
+          "智能体这边是一样的。"
+        ],
+        [
+          "As the <a data-link='L3'>Claude Code best-practices guide</a> explains, agents stop when the work looks done.",
+          "正如<a data-link='L3'>Claude Code 最佳实践指南</a>所说，智能体在「活看起来干完了」的时候就停下。"
+        ],
+        [
+          "If there's no validation, \"looks done\" is the only validation the agent has.",
+          "如果没有验证机制，「看起来做完了」就是智能体唯一的验证。"
+        ],
+        [
+          "Providing a mechanism to validate the work allows the agent to do the work, run the validator, see the failure, and correct it on its own.",
+          "给它一个验证机制，它就能自己干活、跑验证、看到失败、然后自己改对。"
+        ],
+        [
+          "For a UI change, this can mean actually opening the page in a browser and iterating until it works and looks good.",
+          "如果是 UI 改动，这就意味着真的在浏览器里打开页面，一轮轮调到能用、好看为止。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The validation mechanism can be almost anything, as long as it's something that yields a definitive pass/fail result.",
+          "验证机制几乎可以是任何东西，只要能给出明确的通过/不通过结果。"
+        ],
+        [
+          "Think tests, build exit codes, linters, diff scripts, and screenshots.",
+          "比如测试、构建退出码、linter、diff（差异）脚本、截图。"
+        ],
+        [
+          "The guide notes that the command that runs these validations is the single most useful line you can have in your CLAUDE.md, the instructions file the agent starts each session with.",
+          "指南里提到：跑这些验证的那条命令，是你能在 CLAUDE.md 里写的最有用的一行——CLAUDE.md 就是智能体每次开启会话时会先读的指令文件。"
+        ],
+        [
+          "Once you have the validation mechanism, here are some ways you can bring it into your workflow:",
+          "有了验证机制之后，有几种把它接进工作流的做法："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<b>Ask.</b> \"Run the auth tests after, and continue until they pass.\"",
+            "<b>直接用嘴说。</b>「改完跑一遍 auth 测试，不过就一直改到过。」"
+          ]
+        ],
+        [
+          [
+            "<b>Set a goal.</b> With /goal, a separate model runs a condition check after every turn, which is most useful when doing long background work.<sup class='tn' data-note='N1'>1</sup>",
+            "<b>设一个目标。</b>用 /goal 时，每个回合结束后会有另一个模型来检查条件是否满足——做长时间后台任务时最有用。<sup class='tn' data-note='N1'>1</sup>"
+          ]
+        ],
+        [
+          [
+            "<b>Enforce.</b> A Stop hook can prevent the turn from completing until the typecheck passes.",
+            "<b>强制。</b>Stop 钩子可以让回合在类型检查通过之前一直无法结束。"
+          ]
+        ],
+        [
+          [
+            "<b>Have it reviewed.</b> /code-review sends the diff to a new subagent (which didn't see your conversation) for review, like how authors don't approve their own PRs.",
+            "<b>让它被审一遍。</b>/code-review 会把差异发给一个新的子智能体来做审查（它没见过你的对话），就像作者不给自己批 PR（向代码平台提交一次改动、请人审阅后合并）一样。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "You can even control the scope of the review.",
+          "你甚至可以控制审查的范围。"
+        ],
+        [
+          "If you ask it to find problems, it will always find something.",
+          "如果你让它「找问题」，它总能找出点什么。"
+        ],
+        [
+          "But if you ask it to find correctness issues and ignore style, it will do that.",
+          "但如果你让它只找正确性问题、忽略风格，它也会照做。"
+        ],
+        [
+          "This is how good managers learn to ask for feedback, as well.",
+          "好的经理也是这样学会要反馈的。"
+        ],
+        [
+          "Most of the functionality in the Claude Code toolkit is all about tightening this loop.",
+          "Claude Code 这套工具里的大部分功能，都是在把「干活—验证」这个循环拧得更紧。"
+        ],
+        [
+          "Skills, hooks, subagents, and MCP all exist to bridge the gap between doing the work and validating the work, so your focus is only on the things the agent couldn't validate.",
+          "技能、钩子、子智能体、MCP，都是用来补上「干活」和「验证」之间的那道缝，这样你的注意力只需要放在智能体验不了的那部分。"
+        ],
+        [
+          "This is what experienced engineering managers do.",
+          "有经验的工程经理，干的就是这件事。"
+        ]
+      ]
+    }
+  ]
+}

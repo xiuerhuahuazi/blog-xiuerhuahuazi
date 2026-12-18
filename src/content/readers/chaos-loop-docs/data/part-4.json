@@ -1,0 +1,43 @@
+{
+  "id": "why",
+  "num": "04",
+  "level": 2,
+  "head_en": "Why this works now",
+  "head_zh": "为什么现在才行",
+  "gist_zh": "几个月前做不成，因为旧模型在长循环里会「目标漂移」；新模型能在多次上下文压缩后仍守住不变量。Vercel 也用类似打法把 Turborepo 提速最多 96%。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "A few months ago this probably wouldn’t have worked.",
+          "几个月前，这件事大概做不成。"
+        ],
+        [
+          "Older models were fine at reading telemetry through an MCP server, but ten or twenty iterations into a long loop, they’d start forgetting what we were optimizing for, and I’d end up restating the goal.",
+          "更早的模型读 MCP 服务器给的遥测是没问题的，但在一个长循环跑到第十、二十轮之后，它们就开始忘了我们在优化什么，我得反复重述目标。"
+        ],
+        [
+          "Other Anthropic employees have called this <a data-link='L2'>goal drift</a>.",
+          "Anthropic 的其他同事把这叫作<a data-link='L2'>目标漂移</a>。"
+        ],
+        [
+          "Our newer frontier models are built for long-running work.",
+          "我们更新的前沿模型，是为长时间运行的工作打造的。"
+        ],
+        [
+          "Claude held all of our invariants across many compactions, and I never had to repeat them.",
+          "在很多次上下文压缩（compaction）之后，Claude 仍然守住我们所有的不变量，我从不需要重复。"
+        ],
+        [
+          "We're not the only ones doing this, either.",
+          "做这件事的也不只有我们。"
+        ],
+        [
+          "Vercel <a data-link='L3'>made Turborepo up to 96% faster</a> with a supervised agent loop a lot like ours.",
+          "Vercel 用一套跟我们的很像的、有人监督的智能体循环，<a data-link='L3'>把 Turborepo 提速了最多 96%</a>。"
+        ]
+      ]
+    }
+  ]
+}

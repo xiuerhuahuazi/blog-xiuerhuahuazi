@@ -1,0 +1,868 @@
+{
+ "id": "m6",
+ "num": "08",
+ "level": 2,
+ "head_en": "Month 6: Robot learning, specialisation, and becoming hireable",
+ "head_zh": "第 6 个月：机器人学习、专精方向与变得可被雇佣",
+ "gist_zh": "这一节分两半。前半跟前沿：用 LeRobot 走通遥操作、录制、训练、部署，认识 VLA 模型和强化学习工具链；后半落到找工作和专精：三个方向里选一个，把项目整理成招聘方真正会看的作品集，按面试真实考的东西准备。重点在于拿得出真机数据、报得出成功率，而不是堆证书；常见的坑是只做仿真不上真机、或者简历上的项目经不起三个追问。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Your goal this month: pick one direction, build a portfolio piece in it, and start applying",
+     "这个月的目标：选定一个方向，在里面做出一个作品集作品，然后开始投简历"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "You now have the whole stack: electronics, embedded, mechanical, ROS 2, control and perception",
+     "你现在手里有整套技术栈：电子、嵌入式、机械、ROS 2、控制与感知"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This month has two halves.",
+     "这个月分两半。"
+    ],
+    [
+     "The first is the frontier, which is teaching robots from demonstrations rather than programming them.",
+     "前半是前沿部分：用示教的方式教机器人，而不是给它编程。"
+    ],
+    [
+     "The second is turning everything you have built into something that gets you hired",
+     "后半是把你做出来的所有东西，变成能让你被录用的一份材料"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Part one: modern robot learning",
+     "第一部分：现代机器人学习"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This is the part of robotics that changed completely in the last two years, and it is the reason there is so much capital in the field",
+     "这是机器人学里过去两年被彻底改写的那部分，也是这个领域现在有这么多资金的原因"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "1. LeRobot",
+   "zh": "1. LeRobot"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "LeRobot is Hugging Face's PyTorch library for real-world robotics, and it is the open hub the whole low-cost robot-learning world has converged on",
+     "LeRobot 是 Hugging Face 面向真实机器人开源的 PyTorch 库，也是整个低成本机器人学习圈子都汇拢过去的开放枢纽"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The workflow is: teleoperate, record, train, deploy.",
+     "流程是：遥操作、录制、训练、部署。"
+    ],
+    [
+     "You drive the robot by hand, demonstrations are saved as synchronised video and action data, a policy learns to imitate them, then it runs on its own",
+     "你用手把机器人带着走，示教过程被存成同步的视频和动作数据，一个策略学着模仿它们，然后它自己跑"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Resources:",
+     "资源："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "1. LeRobot documentation (free)",
+     "1. LeRobot 文档（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L105'>https://huggingface.co/docs/lerobot/index</a>",
+     "链接：<a data-link='L105'>https://huggingface.co/docs/lerobot/index</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The main docs, covering the full pipeline and every supported robot",
+     "主文档，覆盖整条流程和所有支持的机器人"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "2. LeRobot repository (free, Apache 2.0)",
+     "2. LeRobot 仓库（免费，Apache 2.0）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L106'>https://github.com/huggingface/lerobot</a>",
+     "链接：<a data-link='L106'>https://github.com/huggingface/lerobot</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Over 26,000 stars, and the place to read how the policies are actually implemented",
+     "26,000 多星，想读这些策略到底怎么实现的，就看这里"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "3. Hugging Face Robotics Course (free, no hardware required)",
+     "3. Hugging Face 机器人课程（免费，不需要硬件）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L107'>https://huggingface.co/learn/robotics-course/unit0/1</a>",
+     "链接：<a data-link='L107'>https://huggingface.co/learn/robotics-course/unit0/1</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Runs entirely on simulated environments and public datasets, so you can do the whole thing before buying anything.",
+     "整门课都跑在仿真环境和公开数据集上，所以你可以在买任何东西之前把整套流程走完。"
+    ],
+    [
+     "Roughly 30 to 45 minutes per unit",
+     "每个单元大约 30 到 45 分钟"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "4. SO-101 setup guide (free)",
+     "4. SO-101 配置指南（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L108'>https://huggingface.co/docs/lerobot/so101</a>",
+     "链接：<a data-link='L108'>https://huggingface.co/docs/lerobot/so101</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The exact port-finding, motor-setup, calibration and recording commands for the arm you built in month three",
+     "你在第三个月做的那条机械臂，找端口、配电机、标定、录数据的每一条命令都在这里"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "What to focus on:",
+     "重点看什么："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "The record-train-deploy loop end to end, on your own arm",
+      "在自己那条机械臂上，把录制-训练-部署这一圈完整跑通"
+     ]
+    ],
+    [
+     [
+      "Dataset quality, because a policy trained on sloppy demonstrations is a sloppy policy",
+      "数据集质量，因为在敷衍的示教上训出来的策略，就是一个敷衍的策略"
+     ]
+    ],
+    [
+     [
+      "ACT, which the docs recommend as the starting policy, and why predicting chunks of future actions works better than predicting single steps",
+      "ACT——文档推荐它作为起步策略——以及为什么一次预测未来一段动作，比一步一步预测更管用"
+     ]
+    ],
+    [
+     [
+      "Diffusion Policy, which represents the policy as a denoising process and reported a 46.9% average improvement over prior methods across twelve tasks",
+      "扩散策略（Diffusion Policy），它把策略表示成一个去噪过程，论文报告在十二个任务上比此前方法平均提升 46.9%"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: record 50 demonstrations of a single simple task on your SO-101, such as picking up a cube and dropping it in a bin, train an ACT policy, and deploy it.",
+     "动手任务：在你的 SO-101 上给一件简单任务录 50 次示教，比如把方块捡起来丢进盒子，训一个 ACT 策略，再部署它。"
+    ],
+    [
+     "It will work maybe half the time.",
+     "它大概有一半的时候能成。"
+    ],
+    [
+     "Then record 50 more demonstrations covering the failure cases and retrain.",
+     "然后针对失败的那些情况再录 50 次示教，重新训练。"
+    ],
+    [
+     "Document the success rate before and after.",
+     "把改之前和改之后的成功率都记下来。"
+    ],
+    [
+     "That number, and the fact that you measured it, is the portfolio piece",
+     "这个数字，以及你确实测了它这件事，就是那个作品集作品"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "2. Vision-language-action models",
+   "zh": "2. 视觉-语言-动作（VLA）模型"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "These are the foundation models of robotics, and knowing which ones you can actually run matters",
+     "这些是机器人领域的基础模型，搞清楚哪些你真的跑得起来，很重要"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "π₀, π₀-FAST and π₀.₅ from Physical Intelligence, Apache 2.0, weights open, pretrained on 10,000+ hours of robot data. The repo warns honestly that these were developed for their own robots and transfer is not guaranteed",
+      "Physical Intelligence 的 π₀、π₀-FAST 和 π₀.₅，Apache 2.0，权重开放，用 10,000 多小时机器人数据预训练。仓库很诚实地提醒：这些是给自家的机器人开发的，不保证能迁移到别处"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L109'>https://github.com/Physical-Intelligence/openpi</a>",
+     "链接：<a data-link='L109'>https://github.com/Physical-Intelligence/openpi</a>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "OpenVLA, 7B parameters, fully open, trained on 970,000 robot episodes from Open X-Embodiment, and the best-documented open VLA to read the code of",
+      "OpenVLA，7B 参数，完全开源，用 Open X-Embodiment 的 970,000 个机器人回合训练，也是文档最全、最适合拿来读代码的开源 VLA"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L110'>https://openvla.github.io/</a>",
+     "链接：<a data-link='L110'>https://openvla.github.io/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "GR00T N1.7 from NVIDIA, code Apache 2.0 with weights under the NVIDIA Open Model License, which is a distinction often reported wrongly. Needs 16GB+ VRAM for inference",
+      "NVIDIA 的 GR00T N1.7，代码是 Apache 2.0，权重则按 NVIDIA Open Model License 发布——这个区别经常被写错。推理需要 16GB 以上显存"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L111'>https://github.com/Nvidia/Isaac-GR00T</a>",
+     "链接：<a data-link='L111'>https://github.com/Nvidia/Isaac-GR00T</a>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "SmolVLA from Hugging Face, compact and designed for affordable hardware, which is the right one to fine-tune on an SO-101 rather than reaching for a 7B model",
+      "Hugging Face 的 SmolVLA，体量小，是为便宜硬件设计的；想在 SO-101 上微调，该用它，而不是去够一个 7B 模型"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L112'>https://huggingface.co/lerobot/smolvla_base</a>",
+     "链接：<a data-link='L112'>https://huggingface.co/lerobot/smolvla_base</a>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "RT-2 from Google DeepMind is historically important and has no public weights, so study the paper and use one of the above for practice",
+      "Google DeepMind 的 RT-2 在历史上很重要，但没有公开权重，所以读论文就行，动手练用上面那些"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "3. Reinforcement learning for robotics",
+   "zh": "3. 机器人学里的强化学习"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Resources:",
+     "资源："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "1. MuJoCo Playground (free, Apache 2.0)",
+     "1. MuJoCo Playground（免费，Apache 2.0）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L113'>https://github.com/google-deepmind/mujoco_playground</a>",
+     "链接：<a data-link='L113'>https://github.com/google-deepmind/mujoco_playground</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "GPU-accelerated environments for locomotion, manipulation and vision tasks with four Colab tutorials, and far easier to get running than the alternatives.",
+     "为足式运动、操作和视觉任务准备的 GPU 加速环境，带四个 Colab 教程，跑起来比别的方案容易得多。"
+    ],
+    [
+     "Start here",
+     "从这里开始"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "2. NVIDIA Isaac Lab (free, BSD-3)",
+     "2. NVIDIA Isaac Lab（免费，BSD-3）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L114'>https://github.com/isaac-sim/IsaacLab</a>",
+     "链接：<a data-link='L114'>https://github.com/isaac-sim/IsaacLab</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Sixteen robot models and thirty-plus pre-built training environments, integrating RSL RL, skrl, RL Games and Stable Baselines.",
+     "十六个机器人模型、三十多个预置训练环境，集成了 RSL RL、skrl、RL Games 和 Stable Baselines。"
+    ],
+    [
+     "The industry standard for legged and humanoid sim-to-real, and it needs the RTX hardware from month four",
+     "足式和人形机器人仿真到现实（sim-to-real）的行业标准，它需要第四个月讲的那块 RTX 硬件"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "3. CS 285, Deep Reinforcement Learning, Sergey Levine, UC Berkeley (free)",
+     "3. CS 285《深度强化学习》，Sergey Levine，UC Berkeley（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L115'>https://rail.eecs.berkeley.edu/deeprlcourse</a>",
+     "链接：<a data-link='L115'>https://rail.eecs.berkeley.edu/deeprlcourse</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The best RL course available, and Levine is a robotics researcher so the framing is robotics-native throughout, covering imitation learning, policy gradients, actor-critic, model-based and offline RL",
+     "目前最好的强化学习课程；Levine 本人就是机器人研究者，所以整门课的框架从头到尾都是机器人视角，覆盖模仿学习、策略梯度、actor-critic、基于模型的和离线强化学习"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: train a quadruped locomotion policy in MuJoCo Playground from one of the Colab tutorials, then change the reward function and observe how the gait changes.",
+     "动手任务：照着一个 Colab 教程，在 MuJoCo Playground 里训一个四足运动策略，然后改奖励函数，看步态怎么变。"
+    ],
+    [
+     "You do not need hardware and you do not need a GPU beyond what Colab gives you free",
+     "你不需要硬件，也不需要 Colab 免费额度之外的 GPU"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Part two: pick a direction",
+     "第二部分：选一个方向"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Three directions genuinely exist.",
+     "真正算得上方向的，只有三个。"
+    ],
+    [
+     "Pick one, and let the other two stay at literacy level",
+     "选一个，另外两个停在知道个大概的水平就行"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Direction 1: Robot learning and embodied AI",
+     "方向 1：机器人学习与具身智能"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Best if you want the frontier companies and the highest ceiling",
+     "如果你想进前沿公司、想要最高的天花板，选这个"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Focus on: LeRobot, VLA fine-tuning, imitation learning, RL, simulation, PyTorch",
+     "重点：LeRobot、VLA 微调、模仿学习、强化学习、仿真、PyTorch"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This is the highest-paid track and also the most competitive, and it is where a real dataset you collected yourself is worth more than any credential",
+     "这是薪资最高的一条路，也是竞争最激烈的；在这条路上，你自己采到的一份真实数据集，比任何证书都值钱"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Direction 2: Autonomy and mobile robotics",
+     "方向 2：自主性与移动机器人"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Best if you want the largest number of available jobs",
+     "如果你想要最多的岗位数量，选这个"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Focus on: ROS 2, Nav2, SLAM, perception, sensor fusion, C++",
+     "重点：ROS 2、Nav2、SLAM、感知、传感器融合、C++"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Controls engineer and field service engineer together are over 20% of all robotics postings, and this direction serves both",
+     "控制工程师和现场服务工程师加起来，占所有机器人岗位的 20% 以上，这个方向两个都能覆盖"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Direction 3: Embedded, mechatronics and integration",
+     "方向 3：嵌入式、机电一体化与集成"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Best if you want to work immediately, including as a contractor",
+     "如果你想马上就能干活，包括以合同工身份接活，选这个"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Focus on: firmware, motor control, real-time systems, PLCs, functional safety, system integration",
+     "重点：固件、电机控制、实时系统、PLC、功能安全、系统集成"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This is the least glamorous and the most consistently employable, and it is where the technician-to-engineer path actually runs.",
+     "这条路最不光鲜，就业却最稳定，从技术员走到工程师的路也真的在这里。"
+    ],
+    [
+     "Note that 66% of robotics projects report delays caused by certification, so functional safety knowledge is a genuine and underserved specialism",
+     "注意：66% 的机器人项目都报告过因认证导致的延期，所以功能安全方面的知识是真正稀缺的专精方向"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "4. Your portfolio",
+   "zh": "4. 你的作品集"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "I looked at what recruiters in this field actually say they screen for, and the pattern is consistent",
+     "我去看了这个领域的招聘方说自己实际上在筛什么，结论相当一致"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "High signal:",
+     "强信号："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "GitHub repos with logged metrics and a commit history that shows iterative debugging, not a finished demo dropped in one commit",
+      "有记录下来的指标、提交历史能看出反复调试过程的 GitHub 仓库，而不是一次提交丢上来的成品 demo"
+     ]
+    ],
+    [
+     [
+      "Evidence of real-robot deployment with reliability data, not simulation only",
+      "真机部署的证据，并且带可靠性数据，而不是只有仿真"
+     ]
+    ],
+    [
+     [
+      "Public datasets on the LeRobot Hub, where there are already tens of thousands of community datasets",
+      "发在 LeRobot Hub 上的公开数据集——那里已经有几万个社区数据集了"
+     ]
+    ],
+    [
+     [
+      "Contributions to the packages employers depend on: ROS 2 core, Nav2, MoveIt, Isaac Lab, LeRobot",
+      "给雇主真正依赖的那些包做贡献：ROS 2 核心、Nav2、MoveIt、Isaac Lab、LeRobot"
+     ]
+    ],
+    [
+     [
+      "Systems integration work joining sensors to actuators to planning to control, with video and clear documentation",
+      "把传感器、执行器、规划、控制串起来的系统集成工作，有视频，有清楚的文档"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Red flags they name explicitly:",
+     "他们明确点出的减分项："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Still on end-of-life ROS 1 with no migration evidence",
+      "还停在已停止维护（end-of-life）的 ROS 1 上，拿不出迁移的证据"
+     ]
+    ],
+    [
+     [
+      "Claimed projects that cannot survive three follow-up questions",
+      "声称做过的项目，三个追问就撑不住"
+     ]
+    ],
+    [
+     [
+      "A pure deep-learning background with no kinematics or embodiment understanding",
+      "纯深度学习背景，对运动学和具身没有一点理解"
+     ]
+    ],
+    [
+     [
+      "Tutorial completion certificates, which are weighted far below real contributions",
+      "教程的完成证书——它在筛选里的权重远低于真实贡献"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: take your three best projects and rewrite their READMEs.",
+     "动手任务：挑出你最好的三个项目，把它们的 README 重写一遍。"
+    ],
+    [
+     "Each one needs a video at the top, a wiring or architecture diagram, the actual numbers you measured, and a section titled \"what broke and how I fixed it\".",
+     "每一个都要在开头放视频，一张接线图或架构图，你实测出来的真实数字，还有一节叫『什么坏了、我怎么修的』。"
+    ],
+    [
+     "That last section is the single highest-value thing in a self-taught portfolio, because it is the part that cannot be faked from a tutorial",
+     "最后那一节是自学作品集里最值钱的东西，因为这部分没法照教程伪造"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "5. Interviews",
+   "zh": "5. 面试"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Robotics interviews are not software interviews, and leetcode is a much weaker predictor here",
+     "机器人面试不是软件面试，LeetCode 在这里的预测力弱得多"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Expect: inverse kinematics questions, PID and feedback loops, sensor fusion and Kalman filters, SLAM concepts, path planning including RRT, and C++ versus Python trade-offs",
+     "会考：逆运动学、PID 和反馈回路、传感器融合与卡尔曼滤波、SLAM 的概念、包含 RRT 的路径规划，以及 C++ 与 Python 的取舍"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Expect also, at good companies: a simulation-based debugging exercise where they hand you a MuJoCo or Isaac scene with a deliberately broken controller, a ROS 2 architecture problem scoped to the real job, and a long conversation about a specific past failure and how you diagnosed it",
+     "好公司还会考：一个基于仿真的调试题，给你一个 MuJoCo 或 Isaac 场景，里面有个故意弄坏的控制器；一个按真实岗位范围出的 ROS 2 架构题；以及一场长谈，聊你过去某个具体的失败，和你是怎么定位它的"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Glassdoor has 1,721 robotics engineer interview questions on file from 877 companies if you want to read real examples",
+     "如果你想看真实例子，Glassdoor 上存着 877 家公司提交的 1,721 道机器人工程师面试题"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L116'>https://www.glassdoor.com/Interview/robotics-engineer-interview-questions-SRCH_KO0,17.htm</a>",
+     "链接：<a data-link='L116'>https://www.glassdoor.com/Interview/robotics-engineer-interview-questions-SRCH_KO0,17.htm</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: have someone interrogate you about your own repo for twenty minutes.",
+     "动手任务：找个人对着你自己的仓库盘问你二十分钟。"
+    ],
+    [
+     "Not the concepts, your specific code.",
+     "不是问概念，是问你的具体代码。"
+    ],
+    [
+     "Why that gain, why that sensor, what happens if the battery sags, what did you try before this worked.",
+     "这个增益为什么取这个值，为什么用这个传感器，电池电压掉下去会怎样，做成之前你试过哪些。"
+    ],
+    [
+     "If you cannot answer three levels deep, the project is not ready to be on your CV",
+     "如果追问到第三层你就答不上来，这个项目还没到能写进简历的程度"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Month 6 Milestone",
+   "zh": "第 6 个月里程碑"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "By the end of this month you should be able to:",
+     "到这个月月底，你应该能做到："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Record a demonstration dataset and train a policy that runs on your own hardware",
+      "录一份示教数据集，训出一个能在你自己硬件上跑的策略"
+     ]
+    ],
+    [
+     [
+      "Explain the difference between behaviour cloning, ACT and diffusion policy",
+      "讲清行为克隆（behaviour cloning）、ACT 和扩散策略之间的区别"
+     ]
+    ],
+    [
+     [
+      "Name which VLA models have open weights and which do not",
+      "说出哪些 VLA 模型开放权重、哪些不开放"
+     ]
+    ],
+    [
+     [
+      "State which of the three directions you are pursuing, and why",
+      "说出你在走三个方向里的哪一个，以及为什么"
+     ]
+    ],
+    [
+     [
+      "Show three portfolio projects with video, metrics and a documented failure analysis",
+      "拿出三个作品集项目，有视频、有指标、有写下来的失败分析"
+     ]
+    ],
+    [
+     [
+      "Answer three levels of follow-up questions about any line of your own code",
+      "对自己代码里的任何一行，都能扛住三层追问"
+     ]
+    ]
+   ]
+  }
+ ]
+}

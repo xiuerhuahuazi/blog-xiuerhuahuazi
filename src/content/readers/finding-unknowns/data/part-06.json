@@ -1,0 +1,219 @@
+{
+  "id": "post",
+  "num": "06",
+  "level": 2,
+  "head_en": "Post implementation",
+  "head_zh": "实现之后",
+  "gist_zh": "东西做完不等于能交出去：要用一份文档替评审者把你早已踩过的未知答一遍；要用小测验把自己真正读懂（作者的标准是满分才合入）；最后用 Fable 宣传片的真实案例把整套方法串一遍。",
+  "blocks": [
+    { "t": "h3", "en": "Pitches and explainers", "zh": "提案与解说材料" },
+    { "t": "fig", "fig": "fig5" },
+    {
+      "t": "p",
+      "s": [
+        [
+          "One of the most important parts of shipping something is getting buy-in and approvals.",
+          "把一样东西真正发出去，最重要的环节之一是拿到别人的认可与批准。"
+        ],
+        [
+          "Building pitch and explainer artifacts in the final document helps:",
+          "在最终文档里做进提案与解说材料，有两个好处："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Accelerate understanding when reviewers start with the same unknowns you did",
+            "当评审者带着和你当初一样的未知开始时，能让他们更快看懂。"
+          ]
+        ],
+        [
+          [
+            "Accelerate approvals when experts want to see you accounted for the unknowns and common failure points they would have anticipated",
+            "当专家想确认「你有没有把那些他们本来就会想到的未知和常见失败点算进去」时，能让他们更快点头。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Example prompts:</b>",
+          "<b>示例提示词：</b>"
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "\"Package the prototype, the spec, and the implementation notes into a single doc I can drop in Slack to get buy-in.",
+            "“把原型、规格、实施笔记打包成一份文档，我要直接丢进 Slack 里拉认可。"
+          ],
+          [
+            "Lead with the demo GIF.\"",
+            "开头就放演示 GIF。”"
+          ]
+        ]
+      ]
+    },
+    { "t": "h3", "en": "Quizzes", "zh": "小测验" },
+    {
+      "t": "p",
+      "s": [
+        [
+          "After a long working session, Claude might have accomplished a lot more than I realized.",
+          "一场长会话下来，Claude 做成的事可能比我以为的多得多。"
+        ],
+        [
+          "Reading the code diffs can only give me a light understanding of what happened, since much of the behavior will depend on existing code paths.",
+          "只看代码 diff，我得到的理解是浅的——因为很多行为其实取决于原有的代码路径。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Asking Claude to quiz me about the change after giving me a bunch of context helps me understand what happens.",
+          "先让我补一堆上下文，再让 Claude 就这次改动考我一顿，能帮我真正搞懂发生了什么。"
+        ],
+        [
+          "I only merge after I pass the quiz perfectly.",
+          "我的规矩是：满分通过这个测验，才合入。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Example prompts:</b>",
+          "<b>示例提示词：</b>"
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "“I want to make sure I understand everything that's happened in this change.",
+            "“我要确保自己真的懂了这次改动里发生的每一件事。"
+          ],
+          [
+            "Give me a HTML report on the changes for me to read and understand with context, intuition, what was done, etc.",
+            "给我一份关于这次改动的 HTML 报告，要有上下文、要有直觉上的解释、要说清做了什么，等等。"
+          ],
+          [
+            "and a quiz at the bottom on the changes that I must pass.”",
+            "报告最底部再放一个小测验，考这次改动，我必须通过。”"
+          ]
+        ]
+      ]
+    },
+    { "t": "h3", "en": "How this comes together: launching Fable", "zh": "这套东西怎么串起来：发 Fable 宣传片" },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The <a data-link='L6'>launch video for Fable</a> was edited entirely by Claude Code.",
+          "<a data-link='L6'>Fable 的宣传片</a>完全是用 Claude Code 剪出来的。"
+        ],
+        [
+          "This was a new domain for me and I’m by no means an expert.",
+          "对我来说这是个全新领域，我绝不是行家。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "So I started with what I did know.",
+          "所以我从自己确实知道的东西开始。"
+        ],
+        [
+          "I knew that Claude could use code to edit videos and transcribe them, but I wasn’t sure if it was accurate enough.",
+          "我知道 Claude 能用代码剪视频、能把语音转录成文字，但我不确定它准不准。"
+        ],
+        [
+          "I then asked Claude to explain to me how transcription like Whisper worked, and whether I would be able to accurately cut out things like ums or large pauses using ffmpeg.",
+          "于是我先让 Claude 给我讲清楚 Whisper 这类转录是怎么工作的，以及我能不能用 ffmpeg 把「呃」「嗯」这类口头语和长停顿准确剪掉。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "I wanted Claude to create a UI that was timed with the words I was saying, but wasn’t sure if it would be able to so I asked Claude to create a prototype video using Remotion and a transcription to see if it would work.",
+          "我想要一个「跟着我说的字走」的界面，但不确信它做得到，所以让 Claude 先用 Remotion 加一份转录，做一段原型视频试试看行不行。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Finally, the video itself looked a bit muted, which I knew was the result of color grading but I didn’t really know what color grading was.",
+          "最后，视频本身看起来有点发闷。我知道这是调色的结果，但我其实不知道调色到底是怎么回事。"
+        ],
+        [
+          "My first pass attempt was to try and get Claude to do a few variations to pick, but I realized that I didn’t know what “good” looked like when it came to color grading.",
+          "我第一反应是让 Claude 做几个版本让我挑，但随即意识到：调色这件事，我根本不知道「好」长什么样。"
+        ],
+        [
+          "So instead, I asked Claude to teach me about color grading to discover my unknowns.",
+          "于是我改成让它教我调色，先把我的未知挖出来。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "You can watch a more in-depth explanation on that <a data-link='L7'>here</a>.",
+          "这一段的更详细讲解，可以<a data-link='L7'>在这里看</a>。"
+        ]
+      ]
+    },
+    { "t": "h3", "en": "Matching the Map and Territory", "zh": "让地图对上实地" },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The better models get, the more you can achieve with the right approach.",
+          "模型越强，你用对方法能做成的事就越多。"
+        ],
+        [
+          "When a long-horizon task comes back wrong, it's likely you need to spend more time defining your unknowns or creating an implementation plan that allows for Claude to improvise through them.",
+          "一个长周期任务如果结果不对，多半是因为你该多花点时间把未知界定清楚，或者该写一份允许 Claude 在未知里临场应变（improvise）的实施计划。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Every explainer, brainstorm, interview, prototype, and reference is a cheap way to find out what you didn't know before it gets expensive to fix.",
+          "每一份解说材料、每一次头脑风暴、每一场采访、每一个原型、每一份参照，都是在「改起来还很便宜」的时候，把你还不知道的东西先挖出来的便宜办法。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "So start your next project by asking Claude to help you find your unknowns.",
+          "所以，下一个项目，就从让 Claude 帮你找出你的未知开始吧。"
+        ]
+      ]
+    }
+  ]
+}

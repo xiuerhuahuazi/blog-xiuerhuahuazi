@@ -1,0 +1,27 @@
+{
+ "id": "future-directions",
+ "num": "03",
+ "level": 2,
+ "head_en": "Future directions",
+ "head_zh": "未来方向",
+ "gist_zh": "作者展望：随着模型能力增强，可能需要在安全加载器这一层加更多保障，例如在保存明文模型权重的服务器上限制出站带宽，或要求必须带有某个安全分类器的签名才能跑推理。他们希望这篇文章或许能引发讨论。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "As frontier models grow more capable, we may find it necessary to incorporate further safeguards at the secure loader layer.",
+     "随着前沿模型能力越来越强，我们可能会发现在安全加载器这一层还需要加入更多保障措施。"
+    ],
+    [
+     "This may include features such as an additional layer of <a data-link='L5'>egress bandwidth limitations</a> on servers that <span class='typo' data-typo='0'>holds</span> cleartext model weights, or requiring a signature from a safety classifier in order to run inference.<sup class='tn' data-note='N5'>5</sup>",
+     "这可能包括这类功能：对保存明文模型权重的服务器再加一层<a data-link='L5'>出站带宽限制</a>，或者要求必须有一个安全分类器的签名才能运行推理。<sup class='tn' data-note='N5'>5</sup>"
+    ],
+    [
+     "We hope that presenting this model of Confidential Inference might inspire discussion about what additional features are worth exploring to ensure the ongoing security of Anthropic's environment and the confidentiality of our users’ data.",
+     "我们希望，介绍这一机密推理模型或许能引发讨论：还有哪些功能值得探索，以确保 Anthropic 环境的持续安全，并保护用户数据的机密性。"
+    ]
+   ]
+  }
+ ]
+}

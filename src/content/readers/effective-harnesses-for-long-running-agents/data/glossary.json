@@ -1,0 +1,113 @@
+{
+  "terms": [
+    {
+      "key": "harness",
+      "en": "harness",
+      "zh": "harness（运行框架）",
+      "def_zh": "把模型、工具、上下文管理和环境连起来的那一层运行框架。本文里，Claude Agent SDK 就是编码智能体的 harness。",
+      "analogy_zh": "像给工位配齐的工具台与流程：同一双手，做出的活好不好，也看台子怎么摆。"
+    },
+    {
+      "key": "initializer agent",
+      "en": "initializer agent",
+      "zh": "初始化智能体",
+      "def_zh": "第一个会话里负责搭环境的智能体：写 init.sh、功能清单和进度记录，并做初始 git 提交。",
+      "analogy_zh": "像开工前先把工地、图纸和验收清单都铺好的人。"
+    },
+    {
+      "key": "coding agent",
+      "en": "coding agent",
+      "zh": "编码智能体",
+      "def_zh": "之后每个会话里的智能体：一次只做一个功能，开工先验基线，收工提交 git 并更新进度。",
+      "analogy_zh": "像接班的那位工程师：先看交接本，再从一个明确的小目标干起。"
+    },
+    {
+      "key": "context window",
+      "en": "context window",
+      "zh": "上下文窗口",
+      "def_zh": "模型单次对话能使用的上下文长度上限；它是有限的，所以长任务必须跨多个窗口工作。",
+      "analogy_zh": "像一次只能摊开这么多页的桌面：用完就得收起来，换一张新的。"
+    },
+    {
+      "key": "compaction",
+      "en": "compaction",
+      "zh": "上下文压缩",
+      "def_zh": "把已有上下文压成更短的摘要以腾出空间；它能让任务继续，却不保证下一段知道哪些真的做完了。"
+    },
+    {
+      "key": "one-shot",
+      "en": "one-shot",
+      "zh": "一次成型",
+      "def_zh": "想在一次操作或一轮里把整个应用做完的倾向；原文里，正是它导致上下文中途耗尽、留下半成品。"
+    },
+    {
+      "key": "feature list",
+      "en": "feature list",
+      "zh": "功能清单",
+      "def_zh": "一份由端到端功能描述组成的 JSON 清单（示例里 200+ 条），每条带 passes 状态；智能体只能改 passes，不能改描述。",
+      "analogy_zh": "像一份逐项验收的检查表：完成一项才勾一项。"
+    },
+    {
+      "key": "incremental progress",
+      "en": "incremental progress",
+      "zh": "增量推进",
+      "def_zh": "每个会话只选一个功能往下做，并在结束时留下提交与进度记录，让下一次会话能接上。",
+      "analogy_zh": "像接力跑：每一棒只跑自己那一段，但交棒时必须把棒子交清楚。"
+    },
+    {
+      "key": "clean state",
+      "en": "clean state",
+      "zh": "干净状态",
+      "def_zh": "像适合合入主分支的代码：没有大 bug、有条理、有文档，接手的人可以直接开始做新功能。"
+    },
+    {
+      "key": "end-to-end",
+      "en": "end-to-end",
+      "zh": "端到端",
+      "def_zh": "从用户入口一路走到最终结果的完整验证，避免只测单个函数或接口。"
+    },
+    {
+      "key": "unit test",
+      "en": "unit test",
+      "zh": "单元测试",
+      "def_zh": "只测一个函数或模块的测试；原文说 Claude 即便跑过单元测试或 curl 检查，也可能没发现功能没有端到端跑通。"
+    },
+    {
+      "key": "browser automation",
+      "en": "browser automation",
+      "zh": "浏览器自动化",
+      "def_zh": "让程序像用户一样打开网页、点击和输入的浏览器工具；原文示例里用的是 Puppeteer MCP。"
+    },
+    {
+      "key": "Puppeteer MCP",
+      "en": "Puppeteer MCP",
+      "zh": "Puppeteer MCP",
+      "def_zh": "MCP（Model Context Protocol）是让 Claude 调用外部工具与服务的协议；Puppeteer 是自动操作浏览器（点页面、截图）的库；Puppeteer MCP 让 Claude 能像用户一样点网页做自测。"
+    },
+    {
+      "key": "progress file",
+      "en": "progress file",
+      "zh": "进度文件",
+      "def_zh": "记录每个会话做过什么的文本文件（示例里叫 claude-progress.txt）；原文让模型把进度摘要写进 progress file，配合 git 历史做交接。"
+    },
+    {
+      "key": "multi-agent architecture",
+      "en": "multi-agent architecture",
+      "zh": "多智能体架构",
+      "def_zh": "把工作拆给多个专职智能体的架构；原文说它是否比一个通用编码智能体更好，仍是开放问题。"
+    },
+    {
+      "key": "full-stack",
+      "en": "full-stack",
+      "zh": "全栈",
+      "def_zh": "从数据库、后端到前端一整套都做；原文的演示就专门针对全栈 Web 应用开发。"
+    },
+    {
+      "key": "artifact",
+      "en": "artifact",
+      "zh": "交接产物",
+      "def_zh": "一个会话留给下一个会话的可见、可核对的成果：git 提交、进度记录、功能清单与脚本等；新会话不必读旧聊天也能接手。",
+      "analogy_zh": "像值夜班时写的交接班记录：不靠口头回忆，看本子就能接上。"
+    }
+  ]
+}

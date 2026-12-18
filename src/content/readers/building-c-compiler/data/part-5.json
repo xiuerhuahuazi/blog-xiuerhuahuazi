@@ -1,0 +1,219 @@
+{
+  "id": "stress-testing-the-limits-of-agent-teams",
+  "num": "04",
+  "level": 2,
+  "head_en": "Stress testing the limits of agent teams",
+  "head_zh": "测一测智能体团队的能力边界",
+  "gist_zh": "这是一次能力基准测试：从作者写下的规格，到 Opus 4.6 的答卷——10 万行、能启动的 Linux 6.9、能编译 QEMU/FFmpeg 等大项目；再接上一长串限制：16 位 x86 启动阶段仍求 GCC、没有自己的汇编器/链接器、生成代码不如关掉全部优化的 GCC、Rust 代码质量也只是「尚可」。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "This project was designed as a capability benchmark.",
+          "这个项目是被当作一个能力基准测试来设计的。"
+        ],
+        [
+          "I am interested in stress-testing the limits of what LLMs can just <em>barely</em> achieve today in order to help us prepare for what models will reliably achieve in the future.",
+          "我想对 LLM 今天仅仅<em>勉强</em>能做到的上限做压力测试，帮助我们为模型未来能稳定做到的事情做好准备。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "I’ve been using the C Compiler project as a benchmark across the entire Claude 4 model series.",
+          "在整个 Claude 4 模型系列上，我一直把 C 编译器项目当作基准测试来用。"
+        ],
+        [
+          "As I did with prior projects, I started by drafting what I wanted: a from-scratch optimizing compiler with no dependencies, GCC-compatible, able to compile the Linux kernel, and designed to support multiple backends.",
+          "和之前做项目一样，我先写下自己想要的东西：一个从零开始、无依赖、兼容 GCC、能编译 Linux 内核、并设计为支持多个后端的优化编译器。"
+        ],
+        [
+          "While I specified some aspects of the design (e.g., that it should have an SSA IR to enable multiple optimization passes) I did not go into any detail on how to do so.<sup class='tn' data-note='N5'>5</sup>",
+          "虽然我规定了设计的某些方面（例如，它应该有一种 SSA 中间表示（IR）来支持多轮优化 pass），但我并没有细说具体该怎么做。<sup class='tn' data-note='N5'>5</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Previous Opus 4 models were barely capable of producing a functional compiler.",
+          "早先的 Opus 4 模型勉强只能产出一个可用的编译器。"
+        ],
+        [
+          "Opus 4.5 was the first to cross a threshold that allowed it to produce a functional compiler which could pass large test suites, but it was still incapable of compiling any real large projects.",
+          "Opus 4.5 是第一个跨过门槛的：它能产出一个功能可用、可以通过大型测试套件的编译器，但仍然无法编译任何真正的大型项目。"
+        ],
+        [
+          "My goal with Opus 4.6 was to again test the limits.",
+          "我在 Opus 4.6 上的目标，是再一次测试它的极限。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Evaluation",
+      "zh": "评测结果"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Over nearly 2,000 Claude Code sessions across two weeks, Opus 4.6 consumed 2 billion input tokens and generated 140 million output tokens, a total cost just under $20,000.",
+          "在两周时间里、近 2,000 次 Claude Code 会话中，Opus 4.6 一共消耗了 20 亿个输入 token，生成了 1.4 亿个输出 token，总花费仅略低于 20,000 美元。"
+        ],
+        [
+          "Compared to even the most expensive Claude Max plans, this was an extremely expensive project.",
+          "哪怕跟最贵的 Claude Max 套餐相比，这个项目也贵得离谱。"
+        ],
+        [
+          "But that total is a fraction of what it would cost me to produce this myself—let alone an entire team.",
+          "但这一总额，只是我自己来做这件事所需成本的一小部分——更不用说雇一整支团队了。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "This was a clean-room implementation (Claude did not have internet access at any point during its development); it depends only on the Rust standard library.<sup class='tn' data-note='N6'>6</sup>",
+          "这是一次净室实现（Claude 在整个开发过程中从未联网）；它只依赖 Rust 标准库。<sup class='tn' data-note='N6'>6</sup>"
+        ],
+        [
+          "The 100,000-line compiler can build a bootable Linux 6.9 on x86, ARM, and RISC-V.",
+          "这个 100,000 行的编译器，能在 x86、ARM 和 RISC-V 上构建可启动的 Linux 6.9。"
+        ],
+        [
+          "It can also compile QEMU, FFmpeg, SQlite, postgres, redis, and has a 99% pass rate on most compiler test suites including the <a data-link='L3'>GCC torture test suite</a>.<sup class='tn' data-note='N7'>7</sup>",
+          "它还能编译 QEMU、FFmpeg、SQlite、postgres、redis，并且在大多数编译器测试套件上的通过率达到 99%，其中包括 <a data-link='L3'>GCC 酷刑测试套件</a>。<sup class='tn' data-note='N7'>7</sup>"
+        ],
+        [
+          "It also passes the developer's ultimate litmus test: it can compile and run Doom.",
+          "它还通过了开发者的终极试金石：它能编译并运行 Doom。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The compiler, however, is not without limitations.",
+          "不过，这个编译器并非没有局限。"
+        ],
+        [
+          "These include:",
+          "包括："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "It lacks the 16-bit x86 compiler that is necessary to boot Linux out of real mode.",
+            "它缺少一个 16 位 x86 编译器，而这是让 Linux 从实模式启动所必需的。"
+          ],
+          [
+            "For this, it calls out to GCC (the x86_32 and x86_64 compilers are its own).",
+            "为此它会调用 GCC（而 x86_32 和 x86_64 的编译器是它自己的）。"
+          ]
+        ],
+        [
+          [
+            "It does not have its own assembler and linker; these are the very last bits that Claude started automating and are still somewhat buggy.",
+            "它没有自己的汇编器和链接器；这是 Claude 最后才开始自动化的一小块，目前仍然有些 bug。"
+          ],
+          [
+            "The demo video was produced with a GCC assembler and linker.",
+            "演示视频就是用 GCC 的汇编器和链接器制作出来的。"
+          ]
+        ],
+        [
+          [
+            "The compiler successfully builds many projects, but not all.",
+            "这个编译器能成功构建许多项目，但不是全部。"
+          ],
+          [
+            "It's not yet a drop-in replacement for a real compiler.",
+            "它还不能作为真正编译器的即插即用替代品。"
+          ]
+        ],
+        [
+          [
+            "The generated code is not very efficient.",
+            "它生成的代码效率不高。"
+          ],
+          [
+            "Even with all optimizations enabled, it outputs less efficient code than GCC with all optimizations <em>disabled</em>.",
+            "即使打开全部优化，它输出的代码也不如 GCC 把所有优化<em>关闭</em>时高效。"
+          ]
+        ],
+        [
+          [
+            "The Rust code quality is reasonable, but is nowhere near the quality of what an expert Rust programmer might produce.",
+            "Rust 代码的质量还算合理，但远达不到一位 Rust 专家可能写出的水平。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The resulting compiler has nearly reached the limits of Opus’s abilities.",
+          "最终得到的编译器，几乎已经触到了 Opus 能力的天花板。"
+        ],
+        [
+          "I tried (hard!) to fix several of the above limitations but wasn’t fully successful.",
+          "我非常努力地试着修复上面的一些局限，但没能完全成功。"
+        ],
+        [
+          "New features and bugfixes frequently broke existing functionality.",
+          "新功能和 bug 修复经常把已有功能弄坏。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "As one particularly challenging example, Opus was unable to implement a 16-bit x86 code generator needed to boot into 16-bit real mode.",
+          "举一个特别棘手的例子：Opus 没能实现启动到 16 位实模式所必需的 16 位 x86 代码生成器。"
+        ],
+        [
+          "While the compiler can output correct 16-bit x86 via the 66/67 opcode prefixes, the resulting compiled output is over 60kb, far exceeding the 32k code limit enforced by Linux.<sup class='tn' data-note='N8'>8</sup>",
+          "虽然这个编译器能借助 66/67 操作码前缀输出正确的 16 位 x86 代码，但生成的输出超过 60 KB，远远超出 Linux 强制执行的 32 KB 代码上限。<sup class='tn' data-note='N8'>8</sup>"
+        ],
+        [
+          "Instead, Claude simply cheats here and calls out to GCC for this phase (This is only the case for x86. For ARM or RISC-V, Claude’s compiler can compile completely by itself.)",
+          "于是，Claude 在这里干脆「作弊」，这一阶段直接调用 GCC（这种情况只出现在 x86 上；在 ARM 或 RISC-V 上，Claude 的编译器可以完全自己完成编译。）"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The <a data-link='L1'>source code for the compiler is available</a>.",
+          "<a data-link='L1'>编译器的源代码已公开</a>。"
+        ],
+        [
+          "Download it, read through the code, and try it on your favorite C projects.",
+          "下载它，读读代码，再拿你最喜欢的 C 项目试试。"
+        ],
+        [
+          "I’ve consistently found the best way to understand what language models can do is to push them to their limits, and then study where they start to break down.",
+          "我一直觉得，理解语言模型能力的最好办法，就是把它们推到极限，然后研究它们在哪里开始崩掉。"
+        ],
+        [
+          "Over the coming days, I’ll continue having Claude push new changes if you want to follow along with Claude’s continued attempts at addressing these limitations.",
+          "接下来几天，如果你愿意继续围观 Claude 尝试解决这些局限，我会让它继续推送新的改动。"
+        ]
+      ]
+    }
+  ]
+}

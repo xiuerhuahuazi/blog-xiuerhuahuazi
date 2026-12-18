@@ -1,8 +1,7 @@
 """精读成品页的注入资源与函数。
 
-注入资源从 src/templates/readers-shell/ 读取，按旧版
-tools/import_readers.py 的拼接顺序原样使用；inject() 与 hero_numbers()
-的行为保持不变，保证重跑导入的 HTML 与现有 src/readers/ 逐字节一致。
+注入资源从 src/templates/readers-shell/ 读取，build 时由 readers_render 调用：
+inject() 向共享 builder 的成品接站点外壳；hero_numbers() 从页面抽 pairs/words/chars。
 """
 import html
 import re

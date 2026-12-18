@@ -1,0 +1,88 @@
+{
+ "id": "appendix",
+ "num": "08",
+ "level": 2,
+ "head_en": "Appendix: Eval frameworks",
+ "head_zh": "附录：评测框架",
+ "gist_zh": "附录列出几个评测框架：Harbor 偏容器化跑基准，Braintrust、LangSmith、Langfuse、Arize 兼顾离线评估与生产可观测性。作者提醒：框架能加速，但价值上限取决于你的任务和评分器。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Several open-source and commercial frameworks can help teams implement agent evaluations without building infrastructure from scratch.",
+     "有一些开源和商业框架，能帮团队实现智能体评测，不必从零搭建基础设施。"
+    ],
+    [
+     "The right choice depends on your agent type, existing stack, and whether you need offline evaluation, production observability, or both.",
+     "怎么选才对，取决于你的智能体类型、现有技术栈，以及你需要离线评测、生产可观测性，还是两者都要。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<a data-link='L25'>Harbor</a> is designed for running agents in containerized environments, with infrastructure for running trials at scale across cloud providers and a standardized format for defining tasks and graders.",
+     "<a data-link='L25'>Harbor</a> 专为在容器化环境中运行智能体而设计，提供跨云厂商大规模运行试跑的基础设施，以及定义任务和评分器的标准格式。"
+    ],
+    [
+     "Popular benchmarks like Terminal-Bench 2.0 ship through the Harbor registry, making it easy to run established benchmarks along with custom eval suites.",
+     "像 Terminal-Bench 2.0 这样的热门基准就通过 Harbor registry 分发，让你能轻松地把成熟基准和自定义评测套件放在一起跑。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<a data-link='L26'>Braintrust</a> is a platform that combines offline evaluation with production observability and experiment tracking—useful for teams that need to both iterate during development and monitor quality in production.",
+     "<a data-link='L26'>Braintrust</a> 是一个把离线评测与生产可观测性、实验追踪结合起来的平台——适合既要在开发期间迭代、又要在生产里监控质量的团队。"
+    ],
+    [
+     "Its <code>autoevals</code> library includes pre-built scorers for factuality, relevance, and other common dimensions.",
+     "它的 <code>autoevals</code> 库内置了事实性、相关性等常见维度的评分器。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<a data-link='L27'>LangSmith</a> offers tracing, offline and online evaluations, and dataset management with tight integration into the LangChain ecosystem.",
+     "<a data-link='L27'>LangSmith</a> 提供追踪、离线和在线评测以及数据集管理，并与 LangChain 生态深度集成。"
+    ],
+    [
+     "<a data-link='L28'>Langfuse</a> provides similar capabilities as a self-hosted open-source alternative for teams with data residency requirements.",
+     "<a data-link='L28'>Langfuse</a> 提供类似的能力，是面向有数据驻留要求团队的自托管开源选择。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<a data-link='L29'>Arize</a> offers Phoenix, an open-source platform for LLM tracing, debugging, and offline or online evaluations, and AX, a SaaS offering that extends Phoenix for scale, optimization and monitoring.",
+     "<a data-link='L29'>Arize</a> 提供 Phoenix——一个用于 LLM 追踪、调试及离线/在线评测的开源平台；以及 AX——把 Phoenix 扩展到规模化、优化与监控的 SaaS 服务。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Many teams combine multiple tools, roll their own eval framework, or just use simple evaluation scripts as a starting point.",
+     "很多团队会组合多种工具，自研评测框架，或者只用简单的评测脚本起步。"
+    ],
+    [
+     "We find that while frameworks can be a valuable way to accelerate progress and standardize, they’re only as good as the eval tasks you run through them.",
+     "我们发现，框架固然是加速进展、统一标准的好帮手，但它们有多好，只取决于你拿它跑的评测任务。"
+    ],
+    [
+     "It’s often best to quickly pick a framework that fits your workflow, then invest your energy in the evals themselves by iterating on high-quality test cases and graders.",
+     "通常最好的做法是：先快速挑一个适合你工作流的框架，然后把精力投到评测本身——不断打磨高质量的测试用例和评分器。"
+    ]
+   ]
+  }
+ ]
+}

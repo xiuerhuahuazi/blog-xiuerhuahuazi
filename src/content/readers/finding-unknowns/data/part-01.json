@@ -1,0 +1,90 @@
+{
+  "id": "intro",
+  "num": "",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "作者的老道理：地图不是实地。你交给 Claude 的提示词、技能、上下文是「地图」；代码库和真实约束是「实地」；两者之间的差距就是「未知」。模型越强，卡住你的往往不是它会不会写，而是你能不能把自己的未知讲清楚。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Working with Claude Fable 5<sup class='tn' data-note='N1'>1</sup> keeps re-teaching me an old lesson: the map is not the territory.",
+          "跟 Claude Fable 5 一起干活，一遍又一遍地把我教回同一个老道理：地图不是实地。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The map, a representation of the work to be done, is my prompts and skills and context, it’s what I give Claude.",
+          "地图，是对要做的工作的一份表征，它就是我写的提示词、技能和上下文，是我交给 Claude 的那部分。"
+        ],
+        [
+          "The territory is where the work needs to happen, the codebase, the real world, its actual constraints.",
+          "实地，则是工作真正要发生的地方：代码库、真实世界，以及它实际存在的约束。"
+        ]
+      ]
+    },
+    { "t": "fig", "fig": "fig1" },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The difference between the map and the territory is what I call <i>unknowns</i>.",
+          "地图与实地之间的差距，就是我所说的<i>未知</i>（unknowns）。"
+        ],
+        [
+          "When Claude runs into an unknown, it needs to make a decision based on its best guess of what I want.",
+          "当 Claude 撞上一个未知，它只能根据「我大概想要什么」的猜测去做决定。"
+        ],
+        [
+          "The more work being done, the more unknowns Claude might run into",
+          "要做的工作越多，Claude 可能撞上的未知就越多。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Fable is the first model where I find the quality of the work is bottlenecked by my ability to clarify its unknowns.",
+          "Fable 是我遇到的第一个模型：作品质量的天花板，卡在我把它的未知讲清楚的能力上。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Importantly, just planning ahead isn’t always enough.",
+          "要紧的是，光靠提前做计划并不总是够用。"
+        ],
+        [
+          "You can find unknowns deep in implementation, or your unknowns may point you to the fact that you should actually be solving the problem in a different way altogether.",
+          "有些未知要钻到实现的很深处才会露出来；还有些未知会反过来告诉你：这个问题本来就该换个方式解。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "I’ve found that working with Fable is an iterative process of discovering my unknowns before, during, and after implementation.",
+          "我的体会是：跟 Fable 合作，就是一个在实现之前、实现之中、实现之后不断发现自身未知的迭代过程。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "I've made some <a data-link='L1'>example artifacts for finding unknowns here,</a> but be sure to come back to build the intuition for when to use them.",
+          "我做了几个<a data-link='L1'>用来找未知的示例产物，放在这里，</a>但记得翻回来——什么时候该用哪一招，靠的是手感，不是清单。"
+        ]
+      ]
+    }
+  ]
+}

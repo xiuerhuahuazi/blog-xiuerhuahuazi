@@ -1,0 +1,117 @@
+{
+ "id": "intro",
+ "num": "",
+ "level": 0,
+ "head_en": "",
+ "head_zh": "",
+ "gist_zh": "这篇短文讲一个很具体的做法：把「每次上传文件」换成「让 LLM 先编译一次」。原料放进 raw/，LLM 清洗、结构化、互链成 wiki/ 里的 Markdown，之后提问就只在这个干净的知识库上取数。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "More specifically, we’re going to discuss how to build a knowledge base system inspired by Andrej Karpathy",
+     "更具体地说，我们要聊的是：怎么搭一套受 Andrej Karpathy 启发的知识库系统。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "One of the biggest problems with large language models is having to repeatedly upload and reprocess the same raw files over and over again",
+     "大语言模型（LLM）最大的问题之一，就是同一批原始文件你得一遍又一遍地上传、重新处理。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "LLMs waste huge amounts of tokens re-reading documents, lose context between files, sometimes miss important relationships, and often produce less accurate answers because of it",
+     "LLM 会浪费大量词元去反复读同样的文档，文件之间还会丢失上下文，有时漏掉重要的关联，常常因此给出不那么准确的答案。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Karpathy’s solution is the Wiki Layer (LLM Wiki)",
+     "Karpathy 给出的答案是「Wiki 层」（Wiki Layer，也叫 LLM Wiki）。<sup class='tn' data-note='N1'>1</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "s": [
+    [
+     "Don’t forget to bookmark this article so you can read it later or come back to it whenever you need it",
+     "别忘了收藏这篇文章：留到以后读，或者需要的时候再回来。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The idea is simple, but incredibly powerful:",
+     "思路很简单，但威力极大："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The LLM cleans, structures, and links all of your data once, then stops working with raw files entirely and instead operates on a clean, organized knowledge base",
+     "LLM 先把你的全部数据一次性清洗、结构化、互链；之后它完全不碰原始文件，只在一个干净、有组织的知识库上工作。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "As a result, you get:",
+     "于是你会得到："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "massive token savings (up to 70-90% on repeated queries)",
+      "大幅节省词元（重复查询时最高省 70–90%）<sup class='tn' data-note='N2'>2</sup>"
+     ]
+    ],
+    [
+     [
+      "significantly better answer quality and relevance",
+      "明显更好的答案质量与相关性"
+     ]
+    ],
+    [
+     [
+      "automatic links between documents",
+      "文档之间自动互链"
+     ]
+    ],
+    [
+     [
+      "a visual knowledge graph",
+      "一张可视化的知识图谱"
+     ]
+    ],
+    [
+     [
+      "a system that continuously grows and updates itself over time",
+      "一套会随时间不断生长、自我更新的系统"
+     ]
+    ]
+   ]
+  }
+ ]
+}

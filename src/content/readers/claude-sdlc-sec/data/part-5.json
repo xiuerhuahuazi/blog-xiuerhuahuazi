@@ -1,0 +1,214 @@
+{
+ "id": "test",
+ "num": "04",
+ "level": 2,
+ "head_en": "Test (CI)",
+ "head_zh": "测试与持续集成（Test / CI）",
+ "gist_zh": "这是最容易变成瓶颈的一环：agent 写代码再快，团队也只能快到人评审的速度。Anthropic 的解法是把「确定性检查 + 多个职责很窄的 agent」叠起来，人工评审留给受监管或真正关键的代码——但问责链没丢：每次批准都带记录，还要做风险加权抽样。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "In my experience, the test or CI stage quickly becomes the most painful bottleneck for engineering teams in the midst of an AI-native transformation.",
+     "以我的经验，在 AI 原生转型进行中的工程团队里，测试/CI 阶段很快就会变成最痛的瓶颈。"
+    ],
+    [
+     "At Anthropic, once most developers were using agentic coding tools and running multiple agents at one time, it quickly became obvious the team could only move as quickly as humans could review code.",
+     "在 Anthropic，当大多数开发者都用上智能体化编码工具、并且同时跑多个 agent 之后，很快就看清一件事：团队能跑多快，取决于人能评审多快。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Let's be clear: human accountability is still central to our process.",
+     "说清楚一点：最终仍然要由人来负责。"
+    ],
+    [
+     "What we did was accelerate the review process by combining automated agentic and deterministic reviews, while reserving human review for regulated or truly critical code.",
+     "我们做的是加速评审：把自动化的智能体评审和确定性检查叠起来用<sup class='tn' data-note='N2'>4</sup>，而把人工评审留给受监管的、或者真正关键的代码。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Historically, human code review has been held as the standard, yet the <a data-link='L9'>empirical evidence</a> has shown it is not perfect.",
+     "历史上，人工代码评审一直被当作标准，但<a data-link='L9'>实证研究</a>显示它并不完美。"
+    ],
+    [
+     "Security bugs regularly ship in software across the world.",
+     "安全 bug 照样会随软件发布到全世界。"
+    ],
+    [
+     "Our review process is able to review more code and catch particularly complex issues, helping to reduce these risks.",
+     "我们的评审流程能覆盖更多代码、也能抓到特别复杂的问题，从而帮着降低这类风险。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The share of PRs that get substantive review comments <a data-link='L10'>has grown from 16 to 54%</a> as we've gained confidence in the findings by requiring the agents to write a proof that their finding is valid.",
+     "自从我们要求 agent 为每条发现写一份「证明它确实成立」的材料（复现步骤、测试或证据），我们对结论的信心就上来了：收到实质性评审意见的 PR 占比，<a data-link='L10'>也从 16% 涨到了 54%</a>。"
+    ],
+    [
+     "We've also determined that approximately <a data-link='L2'>a third of the bugs behind past claude.ai incidents would have been caught</a> by the automated processes we have now implemented.",
+     "我们还估算出：过去 claude.ai 事故背后的 bug 里，大约<a data-link='L2'>三分之一</a>本来会被我们现在上线的这套自动化流程拦下。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "We're not the only organization that has found this to be true.",
+     "发现这一点的组织不止我们一家。"
+    ],
+    [
+     "<a data-link='L11'>Intercom has shared</a> it auto-approves 19% of its PRs.",
+     "<a data-link='L11'>Intercom 分享过</a>：他们自动批准了 19% 的 PR。"
+    ],
+    [
+     "Deployment doubled while downtime from breaking code changes dropped 35%.",
+     "结果部署频率翻倍，而由破坏性代码变更导致的宕机时间下降了 35%。"
+    ],
+    [
+     "CircleCI reached a similar conclusion building Chunk, an autonomous agent on Claude that resolves CI/CD maintenance issues and <a data-link='L12'>validates its own fixes before a human ever sees them. The</a> approach doubled the rate at which agent tasks convert into completed pull requests.",
+     "CircleCI 在构建 Chunk 时得出了类似结论——Chunk 是跑在 Claude 上的自主 agent，负责解决 CI/CD 的维护问题，<a data-link='L12'>并且会在人类看到之前先验证自己的修复</a>。这种做法把「agent 任务转化成完整 PR」的转化率提高了一倍<sup class='tn' data-note='N5'>5</sup>。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "When a PR is opened at Anthropic, multiple agents automatically review it.",
+     "在 Anthropic，一个 PR 开出来之后，多个 agent 会自动评审它。"
+    ],
+    [
+     "Each review agent is designed and scoped to a specific, narrow focus and leverages RAG for additional context and memory surrounding past incidents.",
+     "每个评审 agent 都被设计并限定在一个具体、很窄的关注点上，并用 RAG 去取与过往事故相关的额外上下文和记忆。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This is much more effective than one mega-prompt or super security agent for a few reasons:",
+     "这比「一条巨型提示词」或者「一个无所不能的安全 agent」有效得多，原因有几个："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "They do not share biases and blindspots",
+      "它们不共享同一套偏见和盲区"
+     ]
+    ],
+    [
+     [
+      "If one is compromised or makes a mistake, it can be caught by other reviewers",
+      "其中一个被攻陷、或者犯了错，会被其他评审者抓到"
+     ]
+    ],
+    [
+     [
+      "Effort isn't spread too thinly across multiple focus areas",
+      "精力不会被摊得太薄、铺到多个关注点上"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "To be clear, agents aren't merging code to production unchecked.",
+     "说清楚：agent 并不是不受检查地把代码合入生产。"
+    ],
+    [
+     "We tier our codebase by risk, and make deliberate decisions on what parts to automate.",
+     "我们把代码库按风险分级，并有意决定哪些部分可以自动化。"
+    ],
+    [
+     "Entire codebases have strict human approval processes.",
+     "整个代码库范围内，仍然有严格的人工审批流程。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Human accountability is still central for code that is reviewed and merged by Claude.",
+     "对于由 Claude 评审和合并的代码，人依然要为最终结果负责。"
+    ],
+    [
+     "Every approval is logged with the signals and reasoning behind it, and a risk-weighted sample is reviewed by humans.",
+     "每一次批准都会被记录，连同它依据的信号和理由；同时有人按风险加权抽样复核。"
+    ],
+    [
+     "Another round of testing focuses on invariants like “user A can never read user B's data,” and triggers additional manual reviews.",
+     "另一轮测试则盯住一些不变量，比如「用户 A 永远不能读到用户 B 的数据」，并触发额外的人工评审。"
+    ],
+    [
+     "We combine our agentic scans with SAST tools as well, which post directly on PRs.",
+     "我们也会把智能体化扫描和 SAST 工具叠加使用，后者会直接把结果贴在 PR 上。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Most scanning approaches, whether agentic or deterministic, are consumption based.",
+     "大多数扫描方案——不论智能体化的还是确定性的——都是按用量计费的。"
+    ],
+    [
+     "Costs will increase as code throughput increases, and teams will need to decide what level of coverage is appropriate for them.",
+     "代码吞吐量上去，成本就会上去；各团队需要自己决定，什么程度的覆盖率对他们合适。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "At Anthropic, we accept costs here will grow as our code velocity increases, but anticipate unit cost will fall.",
+     "在 Anthropic，我们接受这块成本会随代码速度一起增长，但预期单位成本会下降。"
+    ],
+    [
+     "Models today are much better at coding than all models from a few years ago, and we anticipate that this pattern will continue.",
+     "今天的模型在编码上远强于几年前的所有模型，我们预期这个趋势会继续。"
+    ]
+   ]
+  },
+  {
+   "t": "principle",
+   "s": [
+    [
+     "<b>Enduring Principle</b>: Automated reviews are a different type of risk that is controlled differently (through multiple gates and agents with separate context windows). Humans stay in the loop, but may be in different places in the lifecycle depending on the nature of the codebase.",
+     "<b>耐久原则</b>：自动评审是一种不同类型的风险，要用不同的方式控制（多道闸门，加上多个各自拥有独立上下文窗口的 agent）。人仍然要介入，但介入的环节可能随代码库性质而不同。"
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "s": [
+    [
+     "“When CI does break, Claude Tag acts as our first responder for CI/CD failures.”",
+     "「当 CI 真的挂了，Claude Tag 就是我们的 CI/CD 故障第一响应者。」"
+    ]
+   ]
+  }
+ ]
+}

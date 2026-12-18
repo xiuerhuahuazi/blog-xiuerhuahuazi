@@ -1,0 +1,56 @@
+{
+  "id": "cost",
+  "num": "05",
+  "level": 2,
+  "head_en": "What it cost",
+  "head_zh": "花了多少钱",
+  "gist_zh": "8 月底到发布日大约 125,000 美元推理费，作者估计换成两年前要一个团队做半年；其中相当一部分花在只有超大发布才需要的基础设施上，以及摸索流程时烧掉的 token。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "At Claude Fable 5.2's API list price (as of November 2026), I used roughly $125,000 of inference from the end of August to launch day.",
+          "按 Claude Fable 5.2 的 API 标价（截至 2026 年 11 月），从 8 月底到发布日，我大约用掉了 125,000 美元的推理费用。"
+        ],
+        [
+          "A couple of years ago, work on this scale I'd guess would have taken a team of engineers about six months.",
+          "搁在两年前，这种规模的工作，我猜得一个工程师团队做上大约六个月。"
+        ],
+        [
+          "Most of that went to reading telemetry, writing proposals, generating fixes, and reviewing code.",
+          "大部分钱花在读遥测、写方案、生成修复和审代码上。"
+        ],
+        [
+          "A couple of things about the cost:",
+          "关于这笔花费，有几点要说："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<b>Our launch was particularly massive.</b> A good chunk of the money went into infrastructure that only makes sense at that scale, and that infrastructure took more inference to reason about.",
+            "<b>我们的发布规模特别大。</b>相当一部分钱花在了只有那个规模才说得通的基础设施上，而这些基础设施本身就需要更多推理去琢磨。"
+          ],
+          [
+            "Claude had to think a lot harder about how a growing set of services fit together and all the ways they could fail.",
+            "Claude 得费更多脑筋去想：一组不断变多的服务怎么拼在一起，以及它们可能以哪些方式失败。"
+          ]
+        ],
+        [
+          [
+            "<b>I also burned a lot of tokens figuring out the process.</b> The loop ran nonstop while I was experimenting with the setup.",
+            "<b>我也烧了很多 token 去摸索流程。</b>在我试验这套搭法的时候，循环是一直不停地跑的。"
+          ],
+          [
+            "Knowing what I know now, I think we could have spent about half as much.",
+            "以我现在知道的，我觉得可以只花大约一半。"
+          ]
+        ]
+      ]
+    }
+  ]
+}

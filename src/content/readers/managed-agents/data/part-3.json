@@ -1,0 +1,135 @@
+{
+  "id": "decouple-the-brain-from-the-hands",
+  "num": "02",
+  "level": 2,
+  "head_en": "Decouple the brain from the hands",
+  "head_zh": "把大脑和手解耦",
+  "gist_zh": "解法是把「大脑」（Claude 和它的运行框架）与「手」（沙箱和工具）以及「会话」解耦。运行框架因此离开容器，容器和框架都变成可随时替换的牲畜；凭据也不再和 Claude 生成的代码待在一起，而是留在沙箱之外的保险库里，由代理按会话 token 代取。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "The solution we arrived at was to decouple what we thought of as the “brain” (Claude and its harness) from both the “hands” (sandboxes and tools that perform actions) and the “session” (the log of session events).",
+          "我们最终得到的方案，是把我们眼中的「大脑」（Claude 和它的运行框架）与「手」（执行动作的沙箱和工具）以及「会话」（会话事件的日志）解耦。"
+        ],
+        [
+          "Each became an interface that made few assumptions about the others, and each could fail or be replaced independently.",
+          "每一部分都变成一个接口，对其它部分几乎没有假设，而且各自都能独立失败或替换。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>The harness leaves the container.</b> Decoupling the brain from the hands meant the harness no longer lived inside the container.",
+          "<b>运行框架离开容器。</b>把大脑和手解耦，意味着运行框架不再住在容器里。"
+        ],
+        [
+          "It called the container the way it called any other tool: `execute(name, input) → string`.<sup class='tn' data-note='N3'>3</sup>",
+          "它调用容器，就像调用任何别的工具：`execute(name, input) → string`。<sup class='tn' data-note='N3'>3</sup>"
+        ],
+        [
+          "The container became cattle.",
+          "容器变成了牲畜。"
+        ],
+        [
+          "If the container died, the harness caught the failure as a tool-call error and passed it back to Claude.",
+          "容器死了，运行框架就把它当作一次工具调用错误接住，再回传给 Claude。"
+        ],
+        [
+          "If Claude decided to retry, a new container could be reinitialized with a standard recipe: `provision({resources})`.",
+          "如果 Claude 决定重试，可以用一套标准配方重新初始化一个新容器：`provision({resources})`。"
+        ],
+        [
+          "We no longer had to nurse failed containers back to health.",
+          "我们再也不必把挂掉的容器救回来了。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Recovering from harness failure.</b> The harness also became cattle.",
+          "<b>从运行框架故障中恢复。</b>运行框架也变成了牲畜。"
+        ],
+        [
+          "Because the session log sits outside the harness, nothing in the harness needs to survive a crash.",
+          "因为会话日志在运行框架之外，运行框架里没有任何东西需要熬过一次崩溃。"
+        ],
+        [
+          "When one fails, a new one can be rebooted with `wake(sessionId)`, use `getSession(id)` to get back the event log, and resume from the last event.",
+          "某一个挂掉时，可以用 `wake(sessionId)` 重启一个新的，用 `getSession(id)` 取回事件日志，再从最后一个事件接着跑。"
+        ],
+        [
+          "During the agent loop, the harness writes to the session with `emitEvent(id, event)` in order to keep a durable record of events.",
+          "在智能体循环期间，运行框架用 `emitEvent(id, event)` 往会话里写入，以便留下持久的事件记录。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig2"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>The security boundary.</b> In the coupled design, any untrusted code that Claude generated was run in the same container as credentials—so a prompt injection only had to convince Claude to read its own environment.<sup class='tn' data-note='N4'>4</sup>",
+          "<b>安全边界。</b>在耦合式设计里，Claude 生成的任何不可信代码，都和凭据跑在同一个容器里——所以一次提示注入只需要说服 Claude 去读它自己的环境就够了。<sup class='tn' data-note='N4'>4</sup>"
+        ],
+        [
+          "Once an attacker has those tokens, they can spawn fresh, unrestricted sessions and delegate work to them.",
+          "攻击者一旦拿到这些访问令牌（token），就能开出一批全新的、不受限制的会话，再把活派给它们。"
+        ],
+        [
+          "Narrow scoping is an obvious mitigation, but this encodes an assumption about what Claude can't do with a limited token—and Claude is getting increasingly smart.",
+          "收窄权限范围是显而易见的缓解办法，但这也固化了「Claude 拿着受限的访问令牌就做不成某些事」的假设——而 Claude 正变得越来越聪明。"
+        ],
+        [
+          "The structural fix was to make sure the tokens are never reachable from the sandbox where Claude’s generated code runs.",
+          "结构性的修法，是让 Claude 生成的代码所在的沙箱绝不会够到这些访问令牌。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We used two patterns to ensure this.",
+          "我们用两种模式来保证这一点。"
+        ],
+        [
+          "Auth can be bundled with a resource or held in a vault outside the sandbox.",
+          "鉴权信息可以跟资源打包在一起，也可以放在沙箱之外的保险库里。"
+        ],
+        [
+          "For Git, we use each repository’s access token to clone the repo during sandbox initialization and wire it into the local git remote.",
+          "对 Git 来说，我们在沙箱初始化时用每个仓库的访问令牌克隆仓库，并把它写进本地仓库的 git remote 配置（远程仓库地址）。"
+        ],
+        [
+          "Git `push` and `pull` work from inside the sandbox without the agent ever handling the token itself.",
+          "Git 的 `push` 和 `pull` 能在沙箱内部直接工作，而智能体全程不碰 token 本身。"
+        ],
+        [
+          "For custom tools, we support MCP and store OAuth tokens in a secure vault.",
+          "对自定义工具，我们支持 MCP，并把 OAuth 令牌存在安全的保险库里。"
+        ],
+        [
+          "Claude calls MCP tools via a dedicated proxy; this proxy takes in a token associated with the session.",
+          "Claude 通过一个专用代理调用 MCP 工具；这个代理接收一个与会话关联的 token。"
+        ],
+        [
+          "The proxy can then fetch the corresponding credentials from the vault and make the call to the external service.",
+          "代理随后可以从保险库取出对应的凭据，再向外部服务发起调用。"
+        ],
+        [
+          "The harness is never made aware of any credentials.",
+          "运行框架从不会接触到任何凭据。"
+        ]
+      ]
+    }
+  ]
+}

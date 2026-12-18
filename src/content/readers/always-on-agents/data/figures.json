@@ -1,0 +1,91 @@
+{
+ "figures": [
+  {
+   "id": "fig1",
+   "alt_en": "Animated diagram of an always-on agent’s timeline: long stretches asleep with no tokens spent, broken by brief runs. Each run has four steps: an event arrives, a session starts, the agent loop runs, and the run writes back to stored state that carries over between runs.",
+   "title_zh": "一次运行的四步，和它周围漫长的休眠",
+   "caption_zh": "时间轴上大部分是「Asleep，不消耗 token」；事件到达时短暂醒来，走完四步：事件到达 → 会话开始 → 智能体循环运行 → 写回状态。",
+   "how_to_read": [
+    "先看灰色长条：Asleep 段才是常驻智能体的大部分时间",
+    "橙色「A webhook arrives」把时间轴切成睡眠与运行两段",
+    "下方 Run 卡片里编号 1–4 是四步；注意 2 的 read 与 4 的 write 都指向 Stored state"
+   ],
+   "takeaway_zh": "常驻不是一直算，而是被事件切成一短短的运行。",
+   "frame_note_zh": "本页展示动画中的一帧（约第 1 秒，停在第一步）；点播放看完整过程。"
+  },
+  {
+   "id": "fig2",
+   "alt_en": "Diagram of the event inbox. A handler (an HTTP endpoint) writes each event to the inbox, a database table that tracks status and drops duplicates, and wakes the worker. The worker reads what’s pending, starts the run, waits for it to finish, and marks the events done.",
+   "title_zh": "事件收件箱：先登记，再干活",
+   "caption_zh": "Handler 把事件写进数据库表；Worker 读 pending、启动 Run、等它结束再标 done；重复事件按 ID 丢弃。",
+   "how_to_read": [
+    "沿橙色编号 1→6 读：写事件、叫醒 worker、读 pending、启动 run、等结束、标 done",
+    "表里两行 pending 的 Session 列都是 Chat ID：同一个会话可以排队多个事件",
+    "虚线那行「Delivered twice, same ID」被标成 dropped，是去重的证据"
+   ],
+   "takeaway_zh": "收件箱把「谁叫醒智能体」变成可去重、可重试的记录。"
+  },
+  {
+   "id": "fig3",
+   "alt_en": "Diagram of timers. A run sets a timer in a database table, either a follow-up set by the agent or a schedule set by the user. A scheduler finds what’s due and adds an event to the event inbox, which starts the next run.",
+   "title_zh": "定时器：两种到点叫醒",
+   "caption_zh": "Run 往表里写一条定时器（智能体设的跟进 / 用户设的日程）；Scheduler 找到到点的记录，往事件收件箱加一个事件，从而启动下一次运行。",
+   "how_to_read": [
+    "左卡 Thu 18:00 Follow-up，Set by the agent；右卡 Fri 09:00 Daily newsletter，Set by the user",
+    "沿 1→4 看闭环：设 timer → scheduler 找到期 → 加事件 → 启动 run",
+    "定时器只保存「未来触发」的记录；真正往收件箱投事件的是调度器 Scheduler"
+   ],
+   "takeaway_zh": "定时器是「未来的一个事件」，不是「一个后台任务」。"
+  },
+  {
+   "id": "fig4",
+   "alt_en": "Diagram of an example memory setup as a directory of files. instructions.md, index.md, and reported.md are loaded at the start of every run, while the notes/ and progress/ folders are read when needed. The agent writes to memory during the run.",
+   "title_zh": "记忆：每次读什么、何时读",
+   "caption_zh": "目录里 instructions.md、index.md、reported.md 每次运行都读；notes/ 与 progress/ 按需读；运行中可以往记忆里写。",
+   "how_to_read": [
+    "看 Read 列：前三行 Every run，后两行 When needed",
+    "notes/ 小而聚焦，记「学到了用户什么」；progress/ 一个任务一个文件",
+    "左侧三条箭头分别对应加载、写入、按需读取"
+   ],
+   "takeaway_zh": "这个示例按读取频率组织记忆文件：常用信息每次加载，详细笔记与任务进度按需读取。"
+  },
+  {
+   "id": "fig5",
+   "alt_en": "Animated chart of context used over time. A fixed band for the system prompt, tools, and memory is present on every run. An existing session brings back its whole transcript and grows until compaction turns the older transcript into a summary.",
+   "title_zh": "上下文随时间增长，直到压缩",
+   "caption_zh": "每次运行都带固定的系统提示/工具/记忆；已有会话整段带回，越滚越大，直到压缩把旧记录变成摘要；之后可以开新会话，只带最近几条。",
+   "how_to_read": [
+    "看底部浅灰带 On every run：它每次都在，不随会话增长",
+    "橙色折线两次上升，中间那次垂直下落就是 Compaction",
+    "图右 New session 的箭头写着 last few messages，和 Existing session 的 whole transcript 对照"
+   ],
+   "takeaway_zh": "压缩与重开会话，是控制上下文的两个阀门。",
+   "frame_note_zh": "本页展示动画末帧（约第 15 秒），保留了压缩与重开会话的完整轨迹；点播放看增长过程。"
+  },
+  {
+   "id": "fig6",
+   "alt_en": "Diagram of the outbox. A run ends with nothing to say, a send tool call, or a deferred tool call that asks the user. Messages go to the outbox, a database table, and a dispatcher delivers them to the user. A deferred request can go through the outbox or be shown in your own interface.",
+   "title_zh": "发件箱：把「说」和「送达」拆开",
+   "caption_zh": "一次运行可能什么都不说、发一条消息、或延后一个要问用户的问题；消息先进 outbox 表，再由 dispatcher 投递。延后的问题可以走 outbox，也可以在自己的界面里展示。",
+   "how_to_read": [
+    "三条出口：Nothing to say / Send tool call / Ask the user（Deferred）",
+    "看 outbox 表的三行 pending 与一行 sent，Status 是投递状态",
+    "最下方虚线 Or in your own interface：延后的问题不必经过 outbox"
+   ],
+   "takeaway_zh": "发件箱把生成消息与投递消息分开，便于控制发送节奏、支持错误恢复。"
+  },
+  {
+   "id": "fig7",
+   "alt_en": "Animated diagram of how the five primitives fit together. Timers and the event inbox start a run, the run works with memory and permissions inside a session, and the outbox delivers messages to the user, whose answer comes back as an event.",
+   "title_zh": "五个原语如何扣在一起",
+   "caption_zh": "左中右三栏：什么启动一次运行（定时器/收件箱）、运行用什么（记忆/权限/会话）、什么离开运行（发件箱→用户）；用户的答复又作为事件回到收件箱。",
+   "how_to_read": [
+    "从左到右读三栏标题：What starts a run / What a run works with / What leaves a run",
+    "沿橙色箭头：Timers 与 Event inbox 启动 run，outbox 把消息送出去",
+    "注意底部细线 The answer, as an event：用户的回答闭环回收件箱"
+   ],
+   "takeaway_zh": "五个原语共同组成一个闭环：事件触发运行，运行产出的消息投递给用户，用户的答复再作为事件回来。",
+   "frame_note_zh": "本页展示动画中的一帧（约第 1 秒）；点播放看箭头依次点亮。"
+  }
+ ]
+}

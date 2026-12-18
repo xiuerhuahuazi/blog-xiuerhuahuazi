@@ -1,0 +1,977 @@
+{
+ "id": "m5",
+ "num": "07",
+ "level": 2,
+ "head_en": "Month 5: The maths that makes robots actually work",
+ "head_zh": "Month 5：让机器人真正动起来的那套数学",
+ "gist_zh": "这一节讲的是机器人底下真正在跑的那套数学：控制（PID、状态空间、LQR、MPC）、运动学与动力学、感知与计算机视觉、操作与 MoveIt 2。重点是每份资源都按它的「要点清单」去抓核心概念，并且把动手任务真做一遍——比如在同一套硬件上分别跑 P、PD、带前馈的 PID，再把三条阶跃响应画在一张图上对比。最常见的坑是把这些数学当成考试科目去背，而不是拿它去解释和修你手里那台机器人为什么抖、为什么一脱限位就猛冲、为什么在奇异点附近突然动不了。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Your goal this month: understand and implement the control and perception underneath everything you have built",
+     "你本月的目标：理解并亲手实现你搭过的所有东西底下的控制和感知"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Up to now you have used libraries that did the hard parts for you",
+     "到现在为止，你用的都是帮你把难的部分做完的库"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This month is where you learn what they were doing, because the difference between someone who can configure Nav2 and someone who can fix Nav2 when it misbehaves is exactly this material",
+     "这个月你要搞清楚它们到底在做什么。会配置 Nav2 的人，和 Nav2 一出错就能修好的人，差距正好就在这部分内容上"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "You do not need all of it at research depth.",
+     "你不需要把这些全都学到研究深度。"
+    ],
+    [
+     "You need working fluency in control, enough kinematics to reason about an arm, and enough vision to get 3D information out of a camera",
+     "你需要的是：控制上能上手干活，运动学到能对一条机械臂做推理，视觉到能从相机里取出 3D 信息"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "What to learn",
+   "zh": "要学什么"
+  },
+  {
+   "t": "h3",
+   "en": "1. Control theory, starting with PID",
+   "zh": "1. 控制理论，从 PID 开始"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "You already tuned a PID controller by feel in month two.",
+     "第二个月你已经凭手感调过一个 PID（比例-积分-微分）控制器了。"
+    ],
+    [
+     "Now learn why it worked",
+     "现在来搞清楚它为什么管用"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Resources:",
+     "资源："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "1. Understanding PID Control, MATLAB Tech Talks with Brian Douglas (free)",
+     "1. Understanding PID Control，MATLAB Tech Talks，Brian Douglas 主讲（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L86'>https://www.mathworks.com/videos/series/understanding-pid-control.html</a>",
+     "链接：<a data-link='L86'>https://www.mathworks.com/videos/series/understanding-pid-control.html</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Seven parts covering what PID is, integrator windup, derivative filtering, tuning, and manual versus automatic tuning.",
+     "共七集，讲 PID 是什么、积分饱和（integrator windup）、微分滤波、调参，以及手动调参和自动调参。"
+    ],
+    [
+     "The fastest route from zero to a controller that works this week",
+     "从零到做出一个本周就能跑的控制器，这是最快的路线"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "2. Brian Douglas, Control System Lectures (free)",
+     "2. Brian Douglas，Control System Lectures（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L87'>https://www.youtube.com/@BrianBDouglas/playlists</a>",
+     "链接：<a data-link='L87'>https://www.youtube.com/@BrianBDouglas/playlists</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Intuition-first explanations across PID, state space, robust control and drone control, and the best fit for someone with no formal controls course behind them",
+     "先讲直觉的解释，覆盖 PID、状态空间、鲁棒控制和无人机控制，最适合没上过正式控制课的人"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "3. The Fundamentals of Control Theory, Brian Douglas (free, Creative Commons)",
+     "3. The Fundamentals of Control Theory，Brian Douglas（免费，知识共享许可）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L88'>https://engineeringmedia.com/books</a>",
+     "链接：<a data-link='L88'>https://engineeringmedia.com/books</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The written companion to the videos, and a coherent narrative rather than scattered lessons",
+     "视频的文字版配套书，是一条连贯的叙事，而不是零散的课程"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "4. Control Bootcamp, Steve Brunton (free)",
+     "4. Control Bootcamp，Steve Brunton（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L89'>https://www.youtube.com/playlist?list=PLMrJAkhIeNNR20Mz-VpzgfQs5zrYi085m</a>",
+     "链接：<a data-link='L89'>https://www.youtube.com/playlist?list=PLMrJAkhIeNNR20Mz-VpzgfQs5zrYi085m</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Thirty-nine videos and the right entry point to state space, controllability, observability, LQR and the Kalman filter",
+     "三十九集视频，是进入状态空间、可控性、可观性、LQR（线性二次型调节器）和卡尔曼滤波的正确入口"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "5. Feedback Systems, Åström and Murray (free PDF)",
+     "5. Feedback Systems，Åström 与 Murray（免费 PDF）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L90'>https://fbswiki.org/wiki/index.php/Feedback_Systems:_An_Introduction_for_Scientists_and_Engineers</a>",
+     "链接：<a data-link='L90'>https://fbswiki.org/wiki/index.php/Feedback_Systems:_An_Introduction_for_Scientists_and_Engineers</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The rigorous textbook, released free by Princeton University Press, for when you want the proper version without paying",
+     "严谨的那本教材，普林斯顿大学出版社免费放出，适合你想要正经版本又不想花钱的时候"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "What to focus on:",
+     "要点清单："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "What each of P, I and D physically does, and the failure mode of each",
+      "P、I、D 各自在物理上做了什么，以及各自会怎么失效"
+     ]
+    ],
+    [
+     [
+      "Integrator windup, and why your arm slams when it comes off a limit",
+      "积分饱和，以及为什么你的机械臂一脱离限位就猛冲一下"
+     ]
+    ],
+    [
+     [
+      "Why the derivative term amplifies sensor noise and needs filtering",
+      "为什么微分项会放大传感器噪声、需要滤波"
+     ]
+    ],
+    [
+     [
+      "Steady-state error, and when an integrator is the fix versus when gravity compensation is the fix",
+      "稳态误差，以及什么时候该用积分器解决、什么时候该用重力补偿解决"
+     ]
+    ],
+    [
+     [
+      "Feedforward, which is the cheapest performance improvement most people never add",
+      "前馈，这是最便宜的性能提升，而大多数人从来不加"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: take the balancing robot from month two and implement three controllers on the same hardware: P only, PD, then PID with feedforward.",
+     "动手任务：把第二个月那台自平衡机器人拿过来，在同一套硬件上实现三个控制器：只用 P、PD，然后带前馈的 PID。"
+    ],
+    [
+     "Log the step response of each to a CSV, plot all three, and write up which one you would ship and why.",
+     "把每个控制器的阶跃响应记录成 CSV，把三条曲线都画出来，然后写清楚你会交付哪一个、为什么。"
+    ],
+    [
+     "That plot is worth more in an interview than any certificate",
+     "面试的时候，那张图比任何证书都值钱"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "2. State space, LQR and MPC",
+   "zh": "2. 状态空间、LQR 和 MPC"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Resources:",
+     "资源："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "1. Understanding Model Predictive Control, MATLAB Tech Talks (free)",
+     "1. Understanding Model Predictive Control，MATLAB Tech Talks（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L91'>https://www.mathworks.com/videos/series/understanding-model-predictive-control.html</a>",
+     "链接：<a data-link='L91'>https://www.mathworks.com/videos/series/understanding-model-predictive-control.html</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Seven parts from why to use MPC through adaptive and nonlinear variants, and how to make it run fast enough to be real",
+     "七集，从为什么要用 MPC（模型预测控制）讲到自适应和非线性变体，以及怎么让它跑得足够快、能真用起来"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "2. Underactuated Robotics, Russ Tedrake, MIT (free)",
+     "2. Underactuated Robotics，Russ Tedrake，MIT（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L92'>https://underactuated.csail.mit.edu/index.html</a>",
+     "链接：<a data-link='L92'>https://underactuated.csail.mit.edu/index.html</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This is where control theory becomes robotics: pendulums, cart-poles, walking, running and humanoids, with dynamic programming, LQR, Lyapunov analysis and trajectory optimisation.",
+     "控制理论在这里变成机器人学：单摆、小车倒立摆、行走、奔跑和人形机器人，配上动态规划、LQR、李雅普诺夫分析和轨迹优化。"
+    ],
+    [
+     "Free notes, free PDF and lecture videos",
+     "免费讲义、免费 PDF 和课程视频"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "What to focus on:",
+     "要点清单："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Representing a system as state, input and output rather than a transfer function",
+      "把系统表示成状态、输入和输出，而不是一个传递函数"
+     ]
+    ],
+    [
+     [
+      "Why LQR is just a principled way of choosing gains",
+      "为什么 LQR 只是一套有原则地选增益的方法"
+     ]
+    ],
+    [
+     [
+      "What MPC buys you, which is constraints, and what it costs, which is compute",
+      "MPC 换来了什么，是约束；付出了什么，是算力"
+     ]
+    ],
+    [
+     [
+      "Underactuation, and why a robot with fewer actuators than degrees of freedom needs completely different thinking",
+      "欠驱动，以及为什么执行器数量少于自由度（DOF）的机器人需要完全不同的思路"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: implement LQR for a simulated cart-pole in Python, then implement the same thing with a hand-tuned PID and compare how each handles a disturbance.",
+     "动手任务：用 Python 给一个仿真小车倒立摆实现 LQR，然后用人工调参的 PID 做同样的事，比较两者各自怎么应对扰动。"
+    ],
+    [
+     "Tedrake's notes give you the model, so you are implementing rather than deriving",
+     "Tedrake 的讲义把模型给你了，所以你是在实现，而不是在推导"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "3. Kinematics and dynamics",
+   "zh": "3. 运动学与动力学"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Resources:",
+     "资源："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "1. Modern Robotics, Kevin Lynch, Northwestern (free book, code and videos)",
+     "1. Modern Robotics，Kevin Lynch，西北大学（免费书、代码和视频）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L93'>http://hades.mech.northwestern.edu/index.php/Modern_Robotics</a>",
+     "链接：<a data-link='L93'>http://hades.mech.northwestern.edu/index.php/Modern_Robotics</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The free preprint of the standard textbook, plus companion libraries in Python, MATLAB and Mathematica and full video lectures.",
+     "标准教材的免费预印本，外加 Python、MATLAB 和 Mathematica 的配套库，以及全套课程视频。"
+    ],
+    [
+     "It uses screw theory and product-of-exponentials rather than DH parameters, which is cleaner and now the industry norm",
+     "它用的是旋量理论和指数积，而不是 DH 参数，这样更干净，现在也成了业界惯例"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "2. Modern Robotics Specialization (Coursera, free audit available)",
+     "2. Modern Robotics Specialization（Coursera，可免费旁听）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L94'>https://www.coursera.org/specializations/modernrobotics</a>",
+     "链接：<a data-link='L94'>https://www.coursera.org/specializations/modernrobotics</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The same material as a structured six-course sequence with assessment, if you need deadlines to finish things",
+     "同样的内容，做成有考核的六门课序列，如果你需要截止日期才能把东西做完"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "3. Robotics Toolbox for Python, Peter Corke (free, MIT)",
+     "3. Robotics Toolbox for Python，Peter Corke（免费，MIT 许可）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L95'>https://github.com/petercorke/robotics-toolbox-python</a>",
+     "链接：<a data-link='L95'>https://github.com/petercorke/robotics-toolbox-python</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Forward kinematics, Jacobians, numerical IK, trajectory generation and fifty-plus real robot models including Franka and UR, so you learn by running code against real arms",
+     "正运动学、雅可比（Jacobian）、数值逆运动学、轨迹生成，还有五十多个真实机器人模型，包括 Franka 和 UR，所以你是对着真机械臂跑代码来学"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "4. QUT Robot Academy, Peter Corke (free)",
+     "4. QUT Robot Academy，Peter Corke（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L96'>https://robotacademy.net.au</a>",
+     "链接：<a data-link='L96'>https://robotacademy.net.au</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Over 200 video lessons of under ten minutes each, labelled by prerequisite level, and the best source of short atomic explanations of DH parameters, Jacobians and pose representation",
+     "200 多节视频课，每节不到十分钟，按先修程度标好，是 DH 参数、雅可比和位姿表示最好、最短的原子化讲解来源"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "What to focus on:",
+     "要点清单："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Homogeneous transforms and composing them, which is the language of everything",
+      "齐次变换以及把它们复合起来，这是所有东西的共同语言"
+     ]
+    ],
+    [
+     [
+      "Forward kinematics, which is easy, and inverse kinematics, which is not",
+      "正运动学，这个简单；逆运动学，这个不简单"
+     ]
+    ],
+    [
+     [
+      "The Jacobian, and what a singularity physically means when your arm suddenly cannot move sideways",
+      "雅可比，以及当你的机械臂突然没法横着动时，奇异点在物理上意味着什么"
+     ]
+    ],
+    [
+     [
+      "Workspace limits, and joint limits versus reachability",
+      "工作空间极限，以及关节限位和可达范围的区别"
+     ]
+    ],
+    [
+     [
+      "Trajectory generation, and why you interpolate in joint space sometimes and Cartesian space other times",
+      "轨迹生成，以及为什么有时在关节空间插值、有时在笛卡尔空间插值"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: compute the forward kinematics of your SO-101 arm by hand from its link lengths, then verify against the Robotics Toolbox.",
+     "动手任务：用连杆长度手算你那台 SO-101 机械臂的正运动学，再拿 Robotics Toolbox 验证。"
+    ],
+    [
+     "Then write a numerical IK solver that moves the end effector to a commanded XYZ, and watch what it does near a singularity.",
+     "然后写一个数值逆运动学求解器，把末端执行器移到指令的 XYZ，再看它在奇异点附近会怎么表现。"
+    ],
+    [
+     "Feeling the arm lose a degree of freedom is what makes the concept stick",
+     "亲手感受到机械臂丢了一个自由度，这个概念才真的记得住"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "4. Perception and computer vision",
+   "zh": "4. 感知与计算机视觉"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Resources:",
+     "资源："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "1. FREE OpenCV Bootcamp (OpenCV.org official, free)",
+     "1. 免费 OpenCV Bootcamp（OpenCV.org 官方，免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L97'>https://courses.opencv.org/courses/course-v1:OpenCV+Bootcamp+CV0/about</a>",
+     "链接：<a data-link='L97'>https://courses.opencv.org/courses/course-v1:OpenCV+Bootcamp+CV0/about</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The official two-to-three hour course from OpenCV themselves, covering image manipulation, filtering, edge detection, tracking and the DNN module.",
+     "OpenCV 官方自己出的两到三小时课程，讲图像操作、滤波、边缘检测、跟踪和 DNN 模块。"
+    ],
+    [
+     "Start here rather than a paid course",
+     "从这里开始，别先去买付费课"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "2. OpenCV Camera Calibration tutorial (official docs, free)",
+     "2. OpenCV 相机标定教程（官方文档，免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L98'>https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html</a>",
+     "链接：<a data-link='L98'>https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The canonical walkthrough with full Python code, from chessboard corners to undistortion to re-projection error.",
+     "标准流程讲解，带完整 Python 代码，从棋盘格角点到去畸变，再到重投影误差。"
+    ],
+    [
+     "Every robotics engineer must be able to do this from memory",
+     "每个机器人工程师都必须能凭记忆做这件事"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "3. Cyrill Stachniss lectures, University of Bonn (free)",
+     "3. Cyrill Stachniss 的课程，波恩大学（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L99'>https://www.ipb.uni-bonn.de/online-training-robotics/</a>",
+     "链接：<a data-link='L99'>https://www.ipb.uni-bonn.de/online-training-robotics/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Full university lecture recordings on mobile sensing, photogrammetry and SLAM, and the best free source on the geometric side: projective geometry, bundle adjustment, EKF and graph SLAM",
+     "完整的大学课程录像，讲移动感知、摄影测量和 SLAM（同步定位与建图），也是几何这一侧最好的免费来源：投影几何、光束法平差、EKF 和图优化 SLAM"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "4. Open3D point cloud tutorials (free)",
+     "4. Open3D 点云教程（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L100'>https://www.open3d.org/docs/release/tutorial/geometry/pointcloud.html</a>",
+     "链接：<a data-link='L100'>https://www.open3d.org/docs/release/tutorial/geometry/pointcloud.html</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Voxel downsampling, normal estimation, ICP registration, plane segmentation and clustering, with far less friction than PCL for anyone already in Python",
+     "体素下采样、法线估计、ICP 配准、平面分割和聚类，对已经会用 Python 的人来说，比 PCL 顺手得多"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "What to focus on:",
+     "要点清单："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Camera intrinsics and distortion, and doing a real calibration with a printed chessboard",
+      "相机内参和畸变，并用打印出来的棋盘格做一次真的标定"
+     ]
+    ],
+    [
+     [
+      "Pinhole projection, and the difference between image coordinates and world coordinates",
+      "针孔投影模型，以及图像坐标和世界坐标的区别"
+     ]
+    ],
+    [
+     [
+      "Depth from stereo versus structured light versus time-of-flight",
+      "双目立体视觉、结构光、飞行时间（ToF）三种深度获取方式的区别"
+     ]
+    ],
+    [
+     [
+      "Point cloud basics: downsampling, plane fitting to find a table, clustering to find objects on it",
+      "点云基础：下采样、拟合平面找出桌子、聚类找出桌上的物体"
+     ]
+    ],
+    [
+     [
+      "Why lighting changes break vision pipelines that worked yesterday",
+      "为什么光照一变，昨天还好好的视觉流水线就崩了"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: calibrate an actual camera with a printed chessboard, save the intrinsics, then write a script that detects a coloured object and estimates its position in 3D relative to the camera.",
+     "动手任务：用打印出来的棋盘格标定一台真实的相机，把内参存下来，然后写一个脚本，检测一个有色物体并估计它相对相机的三维位置。"
+    ],
+    [
+     "Then move the lighting and watch it fail, and fix it.",
+     "然后把灯挪一挪，看着它失效，再修好。"
+    ],
+    [
+     "That failure-and-fix write-up is portfolio material",
+     "这份「先失败再修好」的记录就是作品集素材"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "5. Manipulation and MoveIt 2",
+   "zh": "5. 操作与 MoveIt 2"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Resources:",
+     "资源："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "1. MoveIt 2 Getting Started (free, open source)",
+     "1. MoveIt 2 入门教程（免费，开源）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L101'>https://moveit.picknik.ai/main/doc/tutorials/getting_started/getting_started.html</a>",
+     "链接：<a data-link='L101'>https://moveit.picknik.ai/main/doc/tutorials/getting_started/getting_started.html</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The official entry point, and the docs recommend Jazzy on Ubuntu 24.04 for the smoothest experience",
+     "官方入口，文档推荐在 Ubuntu 24.04 上用 Jazzy，体验最顺"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "2. Pick and Place with MoveIt Task Constructor (free)",
+     "2. 用 MoveIt Task Constructor 做抓取放置（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L102'>https://moveit.picknik.ai/main/doc/tutorials/pick_and_place_with_moveit_task_constructor/pick_and_place_with_moveit_task_constructor.html</a>",
+     "链接：<a data-link='L102'>https://moveit.picknik.ai/main/doc/tutorials/pick_and_place_with_moveit_task_constructor/pick_and_place_with_moveit_task_constructor.html</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The most useful manipulation tutorial in ROS 2, teaching how to decompose a task into stages and implement grasp generation, IK and collision management",
+     "ROS 2 里最有用的操作（manipulation）教程，教你把任务拆成阶段，并实现抓取生成、逆运动学和碰撞管理"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "3. Robotic Manipulation, Russ Tedrake, MIT (free)",
+     "3. Robotic Manipulation，Russ Tedrake，MIT（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L103'>https://manipulation.csail.mit.edu/</a>",
+     "链接：<a data-link='L103'>https://manipulation.csail.mit.edu/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Twelve chapters connecting hardware, kinematics, perception, grasping, planning and control into one coherent stack, and it now teaches model-based and learned approaches together, which is exactly how the industry now works",
+     "十二章，把硬件、运动学、感知、抓取、规划和控制串成一条完整的栈，现在也把基于模型的方法和学习方法放在一起教，业界现在正是这么干活的"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "4. Contact-GraspNet, NVIDIA (free code)",
+     "4. Contact-GraspNet，NVIDIA（免费代码）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L104'>https://github.com/NVlabs/contact_graspnet</a>",
+     "链接：<a data-link='L104'>https://github.com/NVlabs/contact_graspnet</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Six-DOF grasp generation in cluttered scenes from a depth map, and the standard baseline for learned grasping",
+     "从一张深度图在杂乱场景里生成六自由度抓取，是学习式抓取的标准基线"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: get MoveIt 2 planning motions for a simulated arm, add collision objects to the planning scene, and execute a pick and place.",
+     "动手任务：让 MoveIt 2 给一台仿真机械臂规划运动，往规划场景里加碰撞物体，然后执行一次抓取放置。"
+    ],
+    [
+     "Then make it fail by placing an obstacle in the only viable path and observe how the planner behaves.",
+     "然后在那条唯一可行的路径上放一个障碍物，让它失败，观察规划器怎么表现。"
+    ],
+    [
+     "Understanding planner failure is more valuable than watching it succeed",
+     "搞懂规划器为什么会失败，比看它成功一次有价值得多"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Month 5 Milestone",
+   "zh": "第 5 个月里程碑"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "By the end of this month you should be able to:",
+     "到这个月底，你应该能做到："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Implement and tune a PID controller and explain every term from measured data",
+      "实现并调好一个 PID 控制器，并能用实测数据解释每一项"
+     ]
+    ],
+    [
+     [
+      "Describe a system in state space and implement LQR on a simulated plant",
+      "用状态空间描述一个系统，并在一个仿真被控对象上实现 LQR"
+     ]
+    ],
+    [
+     [
+      "Compute forward kinematics by hand and solve IK numerically",
+      "手算正运动学，用数值方法解逆运动学"
+     ]
+    ],
+    [
+     [
+      "Explain what a singularity is by pointing at a robot doing it",
+      "指着正在发生奇异的机器人，解释奇异点是什么"
+     ]
+    ],
+    [
+     [
+      "Calibrate a camera and turn a pixel into a 3D position",
+      "标定一台相机，把一个像素变成三维位置"
+     ]
+    ],
+    [
+     [
+      "Plan and execute a collision-free pick and place in MoveIt 2",
+      "在 MoveIt 2 里规划并执行一次无碰撞的抓取放置"
+     ]
+    ]
+   ]
+  }
+ ]
+}

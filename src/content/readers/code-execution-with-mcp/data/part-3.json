@@ -1,0 +1,106 @@
+{
+ "id": "code-execution",
+ "num": "02",
+ "level": 2,
+ "head_en": "Code execution with MCP improves context efficiency",
+ "head_zh": "用代码执行配合 MCP，提升上下文效率",
+ "gist_zh": "把每个 MCP 工具变成一个 TypeScript 文件，智能体按需浏览文件系统、只读自己需要的定义，再写代码在本地把数据串起来。文中示例的 token 用量从 150,000 降到 2,000；Cloudflare 的 Code Mode 是同一条思路。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "With code execution environments becoming more common for agents, a solution is to present MCP servers as code APIs rather than direct tool calls.",
+     "随着代码执行环境在智能体中越来越常见，一种解法是把 MCP 服务器呈现为代码 API，而不是直接的工具调用。"
+    ],
+    [
+     "The agent can then write code to interact with MCP servers.",
+     "这样，智能体就可以写代码来与 MCP 服务器交互。"
+    ],
+    [
+     "This approach addresses both challenges: agents can load only the tools they need and process data in the execution environment before passing results back to the model.",
+     "这种做法同时应对了两个难题：智能体只加载自己需要的工具，并先在执行环境里处理数据，再把结果传回模型。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "There are a number of ways to do this.",
+     "实现方式有很多种。"
+    ],
+    [
+     "One approach is to generate a file tree of all available tools from connected MCP servers.",
+     "其中一种是为已连接 MCP 服务器的所有可用工具生成一棵文件树。"
+    ],
+    [
+     "Here's an implementation using TypeScript:",
+     "下面是用 TypeScript 写的一个实现："
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "label_zh": "把 MCP 工具生成为文件树（servers/…）",
+   "note_zh": "原文代码 · 点开查看",
+   "text": "servers\n├── google-drive\n│   ├── getDocument.ts\n│   ├── ... (other tools)\n│   └── index.ts\n├── salesforce\n│   ├── updateRecord.ts\n│   ├── ... (other tools)\n│   └── index.ts\n└── ... (other servers)"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Then each tool corresponds to a file, something like:",
+     "这样每个工具就对应一个文件，大致像这样："
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "label_zh": "生成的工具文件：servers/google-drive/getDocument.ts",
+   "note_zh": "原文代码 · 点开查看",
+   "text": "// ./servers/google-drive/getDocument.ts\nimport { callMCPTool } from \"../../../client.js\";\n\ninterface GetDocumentInput {\n  documentId: string;\n}\n\ninterface GetDocumentResponse {\n  content: string;\n}\n\n/* Read a document from Google Drive */\nexport async function getDocument(input: GetDocumentInput): Promise<GetDocumentResponse> {\n  return callMCPTool<GetDocumentResponse>('google_drive__get_document', input);\n}"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Our Google Drive to Salesforce example above becomes the code:",
+     "前面那个从 Google Drive 到 Salesforce 的例子，就变成了这段代码："
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "label_zh": "用代码把会议记录从 Google Drive 写进 Salesforce",
+   "note_zh": "原文代码 · 点开查看",
+   "text": "// Read transcript from Google Docs and add to Salesforce prospect\nimport * as gdrive from './servers/google-drive';\nimport * as salesforce from './servers/salesforce';\n\nconst transcript = (await gdrive.getDocument({ documentId: 'abc123' })).content;\nawait salesforce.updateRecord({\n  objectType: 'SalesMeeting',\n  recordId: '00Q5f000001abcXYZ',\n  data: { Notes: transcript }\n});"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The agent discovers tools by exploring the filesystem: listing the <code>./servers/ </code>directory to find available servers (like <code>google-drive</code> and <code>salesforce</code>), then reading the specific tool files it needs (like <code>getDocument.ts</code> and <code>updateRecord.ts</code>) to understand each tool's interface.",
+     "智能体通过浏览文件系统来发现工具：先列出 <code>./servers/ </code> 目录，找到可用的服务器（比如 <code>google-drive</code> 和 <code>salesforce</code>），再读取自己需要的具体工具文件（比如 <code>getDocument.ts</code> 和 <code>updateRecord.ts</code>），弄清每个工具的接口。"
+    ],
+    [
+     "This lets the agent load only the definitions it needs for the current task.",
+     "这让智能体只加载当前任务需要的定义。"
+    ],
+    [
+     "This reduces the token usage from 150,000 tokens to 2,000 tokens—a time and cost saving of 98.7%<b>.</b>",
+     "这把 token 用量从 150,000 个降到 2,000 个——时间和成本都节省了 98.7%。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Cloudflare <a data-link='L4'>published similar findings</a>, referring to code execution with MCP as <span class='typo' data-typo='0'>“Code Mode.\"</span> The core insight is the same: LLMs are adept at writing code and developers should take advantage of this strength to build agents that interact with MCP servers more efficiently.",
+     "Cloudflare <a data-link='L4'>也发表了类似的发现</a>，把这种用代码执行配合 MCP 的做法称为 “Code Mode”。核心洞见是一样的：LLM 很擅长写代码，开发者应当利用这一长处，去搭建能更高效地和 MCP 服务器交互的智能体。<sup class='tn' data-note='N3'>3</sup>"
+    ]
+   ]
+  }
+ ]
+}

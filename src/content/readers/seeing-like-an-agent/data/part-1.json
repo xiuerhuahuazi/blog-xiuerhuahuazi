@@ -1,0 +1,219 @@
+{
+  "id": "elicit",
+  "num": "01",
+  "level": 2,
+  "head_en": "Improving elicitation with the AskUserQuestion tool",
+  "head_zh": "用 AskUserQuestion 工具改善引导式提问",
+  "gist_zh": "为了让 Claude 问得好，团队试了三种做法：给 ExitPlanTool 加问题参数（把模型搞糊涂了）、要求它输出特定 markdown（格式不稳）、最后做一个随时可调用的工具（对了）。结论是：工具得让模型「愿意用、也会用」。",
+  "blocks": [
+    {
+      "t": "fig",
+      "fig": "fig1"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When building the AskUserQuestion tool, our goal was to improve Claude’s ability to ask questions (often called elicitation).",
+          "做 AskUserQuestion 工具时，我们的目标是提升 Claude 提问的能力（通常叫 elicitation，引导式提问）。"
+        ],
+        [
+          "While Claude could just ask questions in plain text, we found answering those questions felt like they took an unnecessary amount of time.",
+          "虽然 Claude 光靠纯文本也能提问，但我们发现回答这些问题花的时间多得没必要。"
+        ],
+        [
+          "How could we lower this friction and increase the bandwidth of communication between the user and Claude?",
+          "怎么才能降低这种摩擦、提高用户和 Claude 之间的沟通带宽？"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Attempt 1: Editing the ExitPlanTool",
+      "zh": "尝试一：改 ExitPlanTool"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The first approach we tried was adding a parameter to the ExitPlanTool to have an array of questions alongside the plan.",
+          "我们试的第一个办法，是给 ExitPlanTool 加一个参数，让它在给计划的同时带上一组问题。"
+        ],
+        [
+          "This was the easiest fix to implement, but it confused Claude because we were simultaneously asking for a plan and a set of questions about the plan.",
+          "这是最容易实现的改法，但它把 Claude 搞糊涂了：我们同时在要一份计划，又在问一堆关于这份计划的问题。"
+        ],
+        [
+          "What if the user’s answers conflicted with what the plan said?",
+          "要是用户的回答和计划冲突怎么办？"
+        ],
+        [
+          "Would Claude need to call the ExitPlanTool twice?",
+          "Claude 是否得调用两次 ExitPlanTool？"
+        ],
+        [
+          "We knew this tactic wouldn’t work, so we went back to the drawing board. (You can read more about why we made an ExitPlanTool in <a data-link='L6'>our post on prompt caching</a>)",
+          "我们知道这条路不通，于是回到起点重画。（关于我们为什么要做 ExitPlanTool，可以看<a data-link='L6'>我们那篇讲提示缓存（prompt caching）的文章</a>）"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Attempt 2: Changing output format",
+      "zh": "尝试二：改输出格式"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Next, we tried updating Claude’s output instructions to serve a slightly modified markdown format that it could use to ask questions.",
+          "接下来，我们试了改 Claude 的输出指令，让它按一种稍作修改的 markdown 格式来提问。"
+        ],
+        [
+          "For example, we could ask it to output a list of bullet point questions with alternatives in brackets.",
+          "比如，我们可以要求它输出一串带项目符号的问题，选项放在方括号里。"
+        ],
+        [
+          "We could then parse and format that question as UI for the user.",
+          "然后我们就能解析这段文本，把问题渲染成给用户看的界面。"
+        ],
+        [
+          "Claude could usually produce this format, but not reliably.",
+          "Claude 通常能产出这种格式，但不够稳定。"
+        ],
+        [
+          "It would append extra sentences, drop options, or abandon the structure altogether.",
+          "它会多写几句、漏掉选项，或者干脆抛弃整个结构。"
+        ],
+        [
+          "Onto the next approach.",
+          "于是换下一个办法。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Attempt 3: The AskUserQuestion tool",
+      "zh": "尝试三：AskUserQuestion 工具"
+    },
+    {
+      "t": "fig",
+      "fig": "fig2"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Finally, we landed on creating a tool that Claude could call at any point, but it was particularly prompted to do so during plan mode.",
+          "最终我们落在一个方案：做一个 Claude 随时都能调用的工具，但特别提示它在计划模式下要多用。"
+        ],
+        [
+          "When the tool triggered we would show a modal to display the questions and block the agent's loop until the user answered.",
+          "工具触发后，我们弹出一个模态框展示问题，并阻塞智能体的循环，直到用户作答。"
+        ],
+        [
+          "This tool allowed us to prompt Claude for a structured output and it helped us ensure that Claude gave the user multiple options.",
+          "这个工具让我们能要求 Claude 输出结构化内容，也帮我们确保它一次给用户多个选项。"
+        ],
+        [
+          "It also gave users ways to compose this functionality, for example calling it in the <a data-link='L7'>Agent SDK</a> or using referring to it in skills.",
+          "它还给了用户组合这项能力的方式，比如在 <a data-link='L7'>Agent SDK</a> 里调用它，或在技能里引用它。"
+        ],
+        [
+          "Most importantly, Claude seemed to like calling this tool and we found its outputs worked well.",
+          "最重要的是，Claude 似乎很愿意调用这个工具，而且我们看到它的输出效果不错。"
+        ],
+        [
+          "After all, even the best designed tool doesn’t work if Claude doesn’t understand how to call it.",
+          "毕竟，设计得再好的工具，如果 Claude 不知道该怎么调用，也是白搭。"
+        ],
+        [
+          "Is this the final form of elicitation in Claude Code?",
+          "这就是 Claude Code 里引导式提问的最终形态了吗？"
+        ],
+        [
+          "We doubt it.",
+          "我们觉得不是。"
+        ],
+        [
+          "As Claude gets more capable, the tools that serve it have to evolve too.",
+          "随着 Claude 变得更强，服务它的工具也必须跟着演进。"
+        ],
+        [
+          "The next section shows a case where a tool that once helped started getting in the way.",
+          "下一节讲一个反向案例：一个曾经很有帮助的工具，后来开始挡路。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Updating with capabilities: tasks & todos",
+      "zh": "随能力更新：tasks 与 todos"
+    },
+    {
+      "t": "fig",
+      "fig": "fig3"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When we first launched Claude Code, we realized that the model needed a <a data-link='L8'>todo list</a> to keep it on track.",
+          "刚发布 Claude Code 时，我们意识到模型需要一个<a data-link='L8'>待办清单</a>来让自己不跑偏。"
+        ],
+        [
+          "Todos could be written at the start and checked off as the model did work.",
+          "待办可以在开头写下，模型做事时逐条勾掉。"
+        ],
+        [
+          "To do this we gave Claude the TodoWrite tool, which would write or update Todos and display them to the user.",
+          "为此我们给了 Claude TodoWrite 工具：它负责写入或更新待办，并把待办展示给用户。"
+        ],
+        [
+          "But even then, we often saw Claude forgetting what it had to do.",
+          "但即便这样，我们也常看到 Claude 忘了自己要做什么。"
+        ],
+        [
+          "To adapt, we inserted system reminders every 5 turns that reminded Claude of its goal.",
+          "为了适配，我们每 5 轮插入一次系统提醒，重申它的目标。"
+        ],
+        [
+          "As models improved, they found To-do lists limiting.",
+          "随着模型变强，它们开始觉得待办清单是限制。"
+        ],
+        [
+          "Being sent reminders of the todo list made Claude think that it had to stick to the list instead of modifying it when it realized it needed to change course.",
+          "收到待办清单的提醒，反而让 Claude 觉得必须守住这份清单，而不是在发现该改路线时去改它。"
+        ],
+        [
+          "We also saw Opus 4.5 also get much better at using subagents, but how could subagents coordinate on a shared todo list?",
+          "我们还看到 Opus 4.5 在用子智能体上强了很多，但子智能体怎么在共享的待办清单上协作？"
+        ],
+        [
+          "Seeing this, we replaced the TodoWrite feature with <a data-link='L9'>the Task tool</a>.",
+          "看到这些，我们用<a data-link='L9'>任务（Task）工具</a>替换了 TodoWrite。"
+        ],
+        [
+          "Whereas todos are focused on keeping the model on track, tasks help agents communicate with each other.",
+          "待办的重点是让模型不跑偏，任务的重点是让智能体之间能沟通。"
+        ],
+        [
+          "Tasks could include dependencies, share updates across subagents and the model could alter and delete them.",
+          "任务可以带依赖、在子智能体之间共享更新，模型也可以改写和删除它们。"
+        ],
+        [
+          "As model capabilities increase, the tools that your models once needed might now be constraining them.",
+          "随着模型能力提升，它曾经需要的那些工具，现在可能正在限制它。"
+        ],
+        [
+          "It’s important to <a data-link='L10'>constantly revisit previous assumptions</a> on what tools are needed.",
+          "所以要<a data-link='L10'>不断回头审视</a>「需要哪些工具」这个旧假设。"
+        ],
+        [
+          "This is also why it's useful to stick to a small set of models to support that have a fairly similar capabilities profile.",
+          "这也是为什么值得只支持一小组能力画像相当接近的模型。"
+        ]
+      ]
+    }
+  ]
+}

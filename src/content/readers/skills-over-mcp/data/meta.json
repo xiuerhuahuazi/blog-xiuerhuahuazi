@@ -1,0 +1,78 @@
+{
+  "title_en": "MCP servers can now ship skills, run tasks, and more with Claude",
+  "title_zh": "MCP 服务器现在能随工具一起发布技能，还能接下长任务",
+  "subtitle_zh": "Anthropic 2026-11-24 产品更新：Skills over MCP 进入公测，Tasks 与 Elicitation 正式可用，File Uploads 即将推出",
+  "source_url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
+  "published": "2026-11-24",
+  "org_en": "Anthropic",
+  "read_min": 5,
+  "overview_title_zh": "60 秒速览：这篇更新在说什么",
+  "overview_zh": [
+    "**一句话结论**：MCP 不再只是「给智能体挂工具」的接线板。服务器现在能随工具一起发布技能（公测），还能把长任务丢到后台、中途向用户要确认、直接收发文件（文件上传即将推出）。",
+    "**四个变化**：Skills over MCP（公测，Pro / Max / Ultra 默认开启）· Tasks（正式可用）· Elicitation（正式可用）· File Uploads（即将推出）。",
+    "**技术上最关键的一句**：技能按需加载、随服务器一起更新，所以「用户没有额外要装的东西」。",
+    "**规模**：MCP 每月 SDK 下载量超过 7 亿次，Claude 侧已有 10,000 多个 MCP 连接器。",
+    "**怎么读**：第 1 节讲技能，第 2 节讲任务 / 征求确认 / 文件上传，第 3 节是给开发者的落地入口，第 4 节讲这一年 MCP 在 Claude 里怎么变好用。"
+  ],
+  "overview_foot_zh": "速览与对比卡由译者所加，不是原文；正文逐句对照，术语首次出现可悬停看解释。",
+  "compare_zh": {
+    "left_title": "以前：只交工具",
+    "left_items": [
+      "服务器暴露 tools（Claude 能执行的动作）",
+      "工具名 + 描述只说得清「能做什么」",
+      "「该怎么做」只能靠提示词临时补",
+      "调用必须当场跑完，Claude 才能往下走"
+    ],
+    "right_title": "现在：工具 + 技能 + 任务",
+    "right_items": [
+      "skills：把「怎么做」随服务器一起发，按需加载",
+      "Tasks：长活丢到后台，Claude 继续干别的",
+      "Elicitation：花钱、删数据之前先问用户",
+      "File Uploads（即将推出）：文件直达服务器，不占上下文"
+    ],
+    "foot_zh": "左栏是本文所描述的「此前」状态，右栏是 2026-11-24 这批更新之后的样子。"
+  },
+  "notes": [
+    {
+      "id": "N1",
+      "title_zh": "Skills over MCP 是功能名",
+      "body_zh": "这里说的是一个具体功能：一套让 MCP 服务器把「技能」（含 SKILL.md 的说明目录）随工具一起发布的扩展。不是泛指「MCP 有很多技巧」。"
+    },
+    {
+      "id": "N2",
+      "title_zh": "agentic messaging and orchestration",
+      "body_zh": "这两个词还没有稳定的中文定名。这里的含义是：智能体之间互相发消息、以及把多个智能体组织起来干活——MCP 正在成为这类协作的通用接口。"
+    },
+    {
+      "id": "N3",
+      "title_zh": "这句话是全文的框架",
+      "body_zh": "「更像跟另一个智能体协作」是这批更新的主线：服务器不再是一个被动函数库，而是一个能学、能派活、能交换输入和文件的合作方。后面三项能力都在给这句话补细节。"
+    },
+    {
+      "id": "N4",
+      "title_zh": "套餐名保持原文",
+      "body_zh": "套餐名保留英文原名，首次出现时括注中文，以免与实际计费页面对不上。本节说的是 Skills over MCP 的开放范围：Pro、Max、Ultra 默认开启，Team 要管理员打开，Enterprise 尚未开放。"
+    },
+    {
+      "id": "N5",
+      "title_zh": "Tasks 不是待办事项",
+      "body_zh": "MCP 规范里的 Task 是一次异步执行的句柄：服务器先返回 taskId 和状态，客户端轮询，跑完了再取结果。跟产品界面里的「待办任务」不是一回事。"
+    },
+    {
+      "id": "N6",
+      "title_zh": "表单 / 链接对应两种模式",
+      "body_zh": "规范里分 form 模式（服务器给 JSON 表单，客户端渲染）和 URL 模式（跳到外部链接处理，密码、支付凭据这类敏感信息不允许走 form 模式经过客户端）。"
+    },
+    {
+      "id": "N7",
+      "title_zh": "为什么强调「不经过上下文窗口」",
+      "body_zh": "文件按字节直达服务器，模型不必先「读一遍」再复述，因此不占上下文、也不受上下文长度限制；这也是它能传 PDF、表格、图片的前提。"
+    }
+  ],
+  "typos": [],
+  "foot_zh": "原文 © Anthropic（2026-11-24）。本页为学习用途的双语精读，中文译文由译者提供；产品名、套餐名、协议名保留英文原样。两张配图均来自原文。",
+  "link_stats": {
+    "refs": 23,
+    "images": 2
+  }
+}

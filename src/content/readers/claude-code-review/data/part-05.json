@@ -1,0 +1,245 @@
+{
+  "id": "layers2",
+  "num": "",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "接着讲第 2–4 层：AI 审查的发现怎么被多个智能体投票过滤、安全审查如何硬阻断合并、以及「标准检查」里到底包含什么。",
+  "blocks": [
+    {
+      "t": "h3",
+      "en": "2. AI review on every pull request",
+      "zh": "2. 每个拉取请求上的 AI 审查"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Every PR receives a Claude review before a human review.",
+          "每个 PR 在人工审查之前，都会先收到一次 Claude 的审查。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The diff is analyzed against the entire codebase and the intent of the PR as stated by the PR author.",
+          "它会拿这份 diff 去对照整个代码库，以及 PR 作者写明的意图。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "It checks that:",
+          "它检查的是："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "the change actually addresses the issue",
+            "这个改动是否真的解决了那个问题"
+          ]
+        ],
+        [
+          [
+            "the change fits into the larger system",
+            "这个改动是否嵌得进更大的系统"
+          ]
+        ],
+        [
+          [
+            "the change does not break other parts of the codebase",
+            "这个改动是否会弄坏代码库的其它部分"
+          ]
+        ]
+      ],
+      "depth": 1
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When reviewing a bug fix, the bot tries to find the root cause.",
+          "审查 bug 修复时，机器人会试着找根因。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Our public product, <a data-link='L4'>Code Review for Claude Code</a>, is now available to all Team and Enterprise customers.",
+          "我们的公开产品 <a data-link='L4'>Code Review for Claude Code</a> 现在面向所有 Team 与 Enterprise 客户开放。"
+        ],
+        [
+          "There is a lighter version for local use as well -- /code-review.",
+          "也有更轻量的版本可以本地用——/code-review。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Since we released the research preview, the share of our internal PRs getting substantive review comments has gone from 16% to 54%.",
+          "自从研究预览版发布以来，我们内部 PR 拿到实质性审查意见的比例从 16% 升到了 54%。"
+        ],
+        [
+          "Code Review detects issues on the majority of PRs with more than 1,000 lines and returns clean results on most smaller PRs.",
+          "对于超过 1,000 行的 PR，Code Review 能在大多数情况下发现问题；对更小的 PR，它多数时候给出的是干净结论。"
+        ],
+        [
+          "Repos can be configured by admins to use Quick, Standard, or Deep modes.",
+          "仓库管理员可以配置使用 Quick、Standard 或 Deep 模式。"
+        ],
+        [
+          "Deep is useful in cases where the cost of missing a single bug is higher than the time spent reviewing code.",
+          "在「漏掉一个 bug 的代价高于多花时间审代码」的场合，Deep 模式很有用。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Findings are vetted by multiple other agents before human review:",
+          "在人看之前，这些发现会先经过多个其它智能体筛一遍："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Multiple agents run in parallel to hunt for bugs",
+            "多个智能体并行寻找 bug"
+          ]
+        ],
+        [
+          [
+            "A separate vote decides if a finding is valid or a false positive, only confirming the findings that have enough votes",
+            "另有一次独立投票，判断一条发现是真问题还是误报（false positive），只有票数够的发现才会被确认"
+          ]
+        ],
+        [
+          [
+            "Findings that are only style/diagnostics/cleanup related are filtered out (we A/B tested these filters on our own PRs before rolling them out)",
+            "只涉及风格/诊断/清理的发现会被过滤掉（这些过滤器我们在自己的 PR 上做过 A/B 测试，然后才推出去）"
+          ]
+        ],
+        [
+          [
+            "The remaining findings are presented as inline comments, ordered by severity level and marked as:",
+            "剩下的发现以行内评论的形式给出，按严重程度排序，并标记为："
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Important",
+            "Important（重要）"
+          ]
+        ],
+        [
+          [
+            "Nit",
+            "Nit（小意见）"
+          ]
+        ],
+        [
+          [
+            "Pre-existing (so we don't unfairly penalize the author for bugs that were not introduced by the PR)",
+            "Pre-existing（先前就存在——这样不会因为不是这个 PR 引入的 bug 而冤枉作者）"
+          ]
+        ]
+      ],
+      "depth": 1
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "All findings must be addressed -- fixed or the thread is resolved with a reason.",
+          "所有发现都必须被处理——要么修掉，要么在评论串里给出理由后关闭。"
+        ],
+        [
+          "In many cases, an agent will fix the problem overnight so the author returns to a PR that's already been through another review pass.",
+          "很多时候，智能体会在夜里把问题修掉，作者第二天回来，看到的是一个已经过了另一轮审查的 PR。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "3. Security review that can block",
+      "zh": "3. 能阻断合并的安全审查"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We also run an automated security review.",
+          "我们还会跑一次自动化的安全审查。"
+        ],
+        [
+          "No PR can be merged while there is still an open finding (either from the code review or the security review).",
+          "只要还有未关闭的发现（无论是来自代码审查还是安全审查），PR 就不能合并。"
+        ],
+        [
+          "The author can either fix the issue or close the thread with a short reason (how we deal with a false positive).",
+          "作者可以自己修掉问题，也可以给一个简短理由把评论串关掉（我们就是这样处理误报的）。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "A finding will be auto-closed if a subsequent commit addresses the problem.",
+          "如果后续某次提交解决了问题，这条发现会被自动关闭。"
+        ],
+        [
+          "You can set up the same thing with the open-source security review GitHub Action, or the /security-review command.",
+          "你可以用开源的安全审查 GitHub Action，或者 /security-review 命令，搭出同样的效果。"
+        ],
+        [
+          "<span class='typo' data-typo='2'>See automated security reviews in Claude Code</span> for a guide on how to set this up.",
+          "具体怎么配，见 Claude Code 里的「自动化安全审查」指南。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "4. Automated checks that block",
+      "zh": "4. 会阻断合并的自动检查"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Standard checks: lint, type checks, tests on all platforms, build. (We wrote about how we scaled CI <span class='typo' data-typo='1'>here</span>.) A typical CLI PR can have dozens of checks run before anyone looks at it.",
+          "标准检查：lint、类型检查、全平台测试、构建。（我们此前写过自己是怎么把 CI 扩起来的。）一个典型的 CLI PR，在人看之前就可能跑过几十项检查。"
+        ],
+        [
+          "The PR template has questions about how the change was tested and how to revert it.",
+          "PR 模板里有几个问题：这个改动是怎么测的，出了问题怎么撤销。"
+        ],
+        [
+          "Claude can answer those for you, but the author is responsible for reviewing them.",
+          "Claude 可以替你回答这些问题，但复核这些答案的责任在作者。"
+        ]
+      ]
+    }
+  ]
+}

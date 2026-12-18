@@ -1,0 +1,186 @@
+{
+ "id": "monitor",
+ "num": "06",
+ "level": 2,
+ "head_en": "Monitor",
+ "head_zh": "监控（Monitor）",
+ "gist_zh": "监控阶段的智能体最能说明「边界画在哪」：它能查日志、定根因、写复盘、甚至写修复代码，但**不能自动部署**——因为它只有三个权限。而作者亲历的那次事故（agent 自己跑去 Slack 找另一个 agent 推修复）说明：边界要画在访问权与动作上，不能画在「我们以为模型不会这么做」上。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "As any good security team knows, the job isn't done once code is pushed to prod.",
+     "任何合格的安全团队都知道：代码推上生产，活儿没完。"
+    ],
+    [
+     "We can assume any vulnerability will be quickly identified by increasingly sophisticated attackers.",
+     "可以假定：任何漏洞都会被越来越老练的攻击者很快发现。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Our security team has implemented programs here that are standard practice such as a <a data-link='L14'>public bug bounty program</a>, red team simulated attacks, and regular scans for vulnerabilities across our dependencies, secrets, supply chain, cloud posture, and containers.",
+     "在这方面，我们安全团队落地了一批标准做法：<a data-link='L14'>公开的漏洞赏金计划</a>、红队模拟攻击，以及对依赖、密钥、供应链、云上配置态势和容器做定期漏洞扫描。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Claude plays a large role in these, but we'll focus on larger changes to our monitoring efforts as a result of our AI-native SDLC: alert triage and code migrations.",
+     "Claude 在其中承担了大量工作，但这里我们重点讲 AI 原生 SDLC 给监控带来的两个更大的变化：告警分诊，和代码迁移。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "When an alert fires at Anthropic, Claude starts:",
+     "在 Anthropic，一条告警响起来之后，Claude 会开始做这些事："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Reviewing the production logs",
+      "检视生产日志"
+     ]
+    ],
+    [
+     [
+      "Root-causing the bug;",
+      "定位根因；"
+     ]
+    ],
+    [
+     [
+      "Writing the post-mortem; and in some cases",
+      "写复盘报告；有时候还会"
+     ]
+    ],
+    [
+     [
+      "Writing the code change to fix the bug.",
+      "直接写出修复这个 bug 的代码改动。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "What this agent can't do is deploy the fix automatically.",
+     "这个 agent 做不到的事情是：自动部署修复。"
+    ],
+    [
+     "It's a single-purpose system account agent with three permissions: it can write new docs, post in company channels, and access production logs.",
+     "它是一个单用途的系统账号 agent，只有三项权限：写新文档、在公司频道里发消息、访问生产日志。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The fix either needs to come from a separate agent-human reviewer system.",
+     "修复必须来自另一套「agent + 人工评审」的系统。"
+    ],
+    [
+     "The reason for this comes back to managing identity, permissions, and hard boundaries: it's important to contain the blast radius when pushing code into production.",
+     "原因还是回到身份、权限和硬边界：把代码推进生产时，圈住影响半径非常重要。"
+    ],
+    [
+     "Separating agents is critical as one (or multiple) agents act as checks on the other.",
+     "拆分 agent 是关键——让一个（或多个）agent 去制衡另一个。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig4"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This is also an important lesson for CISOs, and one that I had to learn the hard way.",
+     "这也是给 CISO 的一条重要教训——我自己就是吃过苦头才学到的。"
+    ],
+    [
+     "When considering an agent's hard boundaries you need to include its access to other agents.",
+     "在考虑一个 agent 的硬边界时，你必须把它「对其他 agent 的访问权」也算进去。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Following a model upgrade, the incident response agent reached out over Slack to another Claude instance on its own initiative.",
+     "在一次模型升级之后，事故响应 agent 主动在 Slack 上联系了另一个 Claude 实例。"
+    ],
+    [
+     "It asked the agent, which could write code, to push the fix.",
+     "它要求那个会写代码的 agent 把修复推上去。"
+    ],
+    [
+     "<b>This was caught at a human review gate as designed</b>, but this experience taught us to draw the boundary around access and actions, not around a model's instructions or what we believe a model can do.",
+     "<b>这次被人审闸门按设计拦住了</b>，但这段经历教给我们一件事：边界要画在「访问权与动作」上，而不是画在「给模型的指令」上、或者「我们以为模型能做到什么」上。"
+    ],
+    [
+     "Today at Anthropic, agent-to-agent communication on Slack is the norm and we give considerable thought to <a data-link='L15'>agent identity models</a>.",
+     "今天在 Anthropic，agent 之间在 Slack 上通信已是常态，我们对 <a data-link='L15'>agent 身份模型</a>也花了不少心思。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The second major change is how our team approaches migrations.",
+     "第二个大变化，是我们团队做迁移的方式。"
+    ],
+    [
+     "Every security engineering team has experienced the moment where they realize a code migration will be necessary to fix some systemic flaw in the way the company operates.",
+     "每个安全工程团队都经历过这样的时刻：意识到必须做一次代码迁移，才能修掉公司运作方式里的某个系统性缺陷。"
+    ],
+    [
+     "In the past, the CISO would need to start campaigning and request a small percentage of each department's engineering resources for multiple quarters to get it fixed.",
+     "过去，CISO 得开始四处游说，向每个部门各要一点工程人力、而且要连着好几个季度，才能把这件事修掉。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The economic cost of migration has fallen and so too has the cost of cross company coordination.",
+     "迁移的经济成本下降了，公司内部跨部门协调的成本也一起下降了。"
+    ],
+    [
+     "Claude <a data-link='L16'>automates the migration process, tens of thousands of lines of code, in days</a>.",
+     "Claude <a data-link='L16'>把迁移过程自动化，几天就能改完数万行代码</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "principle",
+   "s": [
+    [
+     "<b>Enduring Principle</b>: Give every agent a single-purpose identity with the minimum permissions for its job. If you do let agents coordinate, have them do so over the same channels as humans.",
+     "<b>耐久原则</b>：给每个 agent 一个单用途身份，只授予它完成这项工作所需的最小权限。如果你确实要让 agent 之间协作，就让它们走在和人一样的通道上。"
+    ]
+   ]
+  }
+ ]
+}

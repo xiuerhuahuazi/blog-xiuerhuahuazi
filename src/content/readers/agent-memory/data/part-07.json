@@ -1,0 +1,43 @@
+{
+ "id": "promote",
+ "num": "07",
+ "level": 2,
+ "head_en": "Dreaming can promote notes up the memory hierarchy",
+ "head_zh": "「做梦」可以把笔记提升到层级顶端",
+ "gist_zh": "顶层是每次会话都会被注入的上下文：省掉搜索，也省掉「知道有东西可搜」。代价是 token 与风险——一条错笔记会跟着每一次会话。所以顶层必须小，Claude Code 的自动记忆只装 MEMORY.md 的前 200 行或 25 KB，当索引用。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    ["Dreaming can also float notes to the top of the memory hierarchy, and the agent harness can preemptively load them into Claude’s context at the start of every session (Figure 13).", "「做梦」还能把笔记浮到记忆层级的顶层，而智能体的运行框架可以在每次会话开始时，把它们预先装进 Claude 的上下文（图 13）。"],
+    ["This means Claude doesn’t need to search for them, or even to know there’s something to search for.", "这意味着 Claude 不必去搜，甚至不必知道有东西可搜。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["Promoting memories into a new session (a form of <i>context injection</i>) must be done carefully.", "把记忆提升进新会话（一种<i>上下文注入</i>）必须小心做。"],
+    ["Injected memories use up valuable tokens, and an incorrect note can be carried into every session.", "注入的记忆会占用宝贵的 token，而一条错误的笔记可能被带进每一次会话。"],
+    ["Loading a note also doesn’t guarantee that Claude acts on it: our documentation on <a data-link='L18'>Claude Code</a> warns that longer instruction files reduce adherence.", "加载一条笔记也不保证 Claude 会照它做：我们关于 <a data-link='L18'>Claude Code</a> 的文档就警告过，指令文件越长，遵守度越低。"],
+    ["So the top layer of the memory hierarchy has to stay relatively small, and much of dreaming’s work here is keeping it that way—by moving some details down the hierarchy and leaving links behind.", "所以记忆层级的顶层必须保持相对小；而「做梦」在这里的大量工作，就是维持这一点——把一些细节下移到更低层，只留下链接。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["<a data-link='L18'>Claude Code’s auto memory</a> keeps its injected layer small in the same way, with Claude maintaining it during the session.", "<a data-link='L18'>Claude Code 的自动记忆</a>也用同样的办法让注入层保持小，由 Claude 在会话期间自己维护。"],
+    ["Claude doesn’t load all of its auto memory into every session’s context window.", "Claude 不会把全部自动记忆装进每次会话的上下文窗口。"],
+    ["It loads only the first 200 lines or 25 KB of `MEMORY.md`.<sup class='tn' data-note='N10'>10</sup>", "它只加载 `MEMORY.md` 的前 200 行或 25 KB。<sup class='tn' data-note='N10'>10</sup>"],
+    ["This header serves as an index, which shows Claude what it knows and where to find it.", "这个头部充当索引，告诉 Claude 它知道什么、去哪里找。"]
+   ]
+  },
+  { "t": "fig", "fig": "fig13" },
+  {
+   "t": "p",
+   "s": [
+    ["Dreaming can write to the top of the memory hierarchy.", "「做梦」可以写到记忆层级的顶层。"],
+    ["Injected context is loaded into every session, and the layers below it are read or searched when Claude needs them.", "注入上下文会装进每一次会话；它下面几层则在 Claude 需要时被读取或搜索。"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "id": "intro",
+ "num": "01",
+ "level": 2,
+ "head_en": "Introduction",
+ "head_zh": "引言",
+ "gist_zh": "好的评测把问题和行为变化在上线前就暴露出来：智能体会在多轮中调用工具、修改环境状态，错误会一路传播累积；评测的价值也会随着智能体的整个生命周期不断复利。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Good evaluations help teams ship AI agents more confidently.",
+     "好的评测能帮助团队更有信心地交付 AI 智能体。"
+    ],
+    [
+     "Without them, it’s easy to get stuck in reactive loops—catching issues only in production, where fixing one failure creates others.",
+     "没有评测，团队很容易陷进被动循环——只能在生产环境里发现问题，而在那里修好一个故障，又冒出另一个。"
+    ],
+    [
+     "Evals make problems and behavioral changes visible before they affect users, and their value compounds over the lifecycle of an agent.",
+     "评测让问题和行为变化在影响用户之前就暴露出来；而且随着智能体生命周期的推进，评测的价值会不断累积。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "As we described in <a data-link='L1'>Building effective agents</a>, agents operate over many turns: calling tools, modifying state, and adapting based on intermediate results.",
+     "正如我们在<a data-link='L1'>构建有效智能体</a>一文中所说，智能体会在多轮交互中运转：调用工具、修改状态，并根据中间结果调整策略。"
+    ],
+    [
+     "These same capabilities that make AI agents useful—autonomy, intelligence, and flexibility—also make them harder to evaluate.",
+     "让 AI 智能体有用的那些能力——自主性、智能与灵活性——也恰恰让它们更难被评测。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Through our internal work and with customers at the frontier of agent development, we’ve learned how to design more rigorous and useful evals for agents.",
+     "通过我们的内部实践，以及同站在智能体开发前沿的客户合作，我们学会了如何为智能体设计更严谨、更有用的评测。"
+    ],
+    [
+     "Here's what's worked across a range of agent architectures and use cases in real-world deployment.",
+     "下面就是我们在多种智能体架构和真实部署场景中验证有效的做法。"
+    ]
+   ]
+  }
+ ]
+}

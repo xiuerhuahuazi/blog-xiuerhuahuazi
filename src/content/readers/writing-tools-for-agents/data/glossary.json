@@ -1,0 +1,137 @@
+{
+  "terms": [
+    {
+      "key": "agent",
+      "en": "agent",
+      "zh": "智能体",
+      "def_zh": "能自行调用工具、分多步完成任务的 AI 程序；本文里常指会使用你工具的 LLM。",
+      "analogy_zh": "像会用你工具的实习生。"
+    },
+    {
+      "key": "mcp",
+      "en": "MCP",
+      "zh": "模型上下文协议（MCP）",
+      "def_zh": "Model Context Protocol：让 AI 应用连接外部数据源、工具和服务的开放标准。",
+      "analogy_zh": "AI 应用的 USB-C 接口。"
+    },
+    {
+      "key": "evaluation",
+      "en": "evaluation",
+      "zh": "评测",
+      "def_zh": "给工具或智能体准备的一整套测试：任务、验证方式与可量化的指标。",
+      "analogy_zh": "像给工具办一场有标准答案的考试。"
+    },
+    {
+      "key": "prototype",
+      "en": "prototype",
+      "zh": "原型",
+      "def_zh": "工具的最小可运行版本，用来尽早发现哪里不顺手、哪里会被误用。",
+      "analogy_zh": "先搭个能跑的草稿。"
+    },
+    {
+      "key": "held-out-test-set",
+      "en": "held-out test set",
+      "zh": "留出测试集",
+      "def_zh": "不参与反复调优、只在最后用来检验效果的测试样本，用来发现过拟合。",
+      "analogy_zh": "开发用完的题，留一套期末卷。"
+    },
+    {
+      "key": "namespacing",
+      "en": "namespacing",
+      "zh": "命名空间",
+      "def_zh": "用统一前缀把相关工具归组（如 asana_search、jira_search），以划清职责边界。",
+      "analogy_zh": "给工具按部门分文件夹。"
+    },
+    {
+      "key": "context",
+      "en": "context",
+      "zh": "上下文",
+      "def_zh": "模型一次能看见并处理的全部信息（提示词、工具描述、工具返回等），长度有上限。",
+      "analogy_zh": "有限的工作台面，放多了就挤。"
+    },
+    {
+      "key": "verifier",
+      "en": "verifier",
+      "zh": "验证器",
+      "def_zh": "评测中判定回答正确与否的组件：可以是字符串比对，也可以是请模型评审。",
+      "analogy_zh": "自动阅卷的判分器。"
+    },
+    {
+      "key": "chain-of-thought",
+      "en": "chain-of-thought (CoT)",
+      "zh": "思维链",
+      "def_zh": "模型先写出中间推理步骤再给结论；原文建议把它放进评测智能体的输出里。",
+      "analogy_zh": "把解题过程写出来，而不只写答案。"
+    },
+    {
+      "key": "token",
+      "en": "token",
+      "zh": "token",
+      "def_zh": "模型读写文本的计量单位，可能是整个词或词的一部分；上下文长度与成本都按它计算。",
+      "analogy_zh": "像按字数收费，只是切法不同。"
+    },
+    {
+      "key": "pagination",
+      "en": "pagination",
+      "zh": "分页",
+      "def_zh": "把很长的返回拆成多页、每次只给一段，让调用方按需翻页取用。",
+      "analogy_zh": "先给一页搜索结果，别一次倒完。"
+    },
+    {
+      "key": "affordance",
+      "en": "affordance",
+      "zh": "可供性",
+      "def_zh": "一个东西「允许行动者拿它做什么」的特性；原文用来对比智能体与传统软件感知工具的方式。",
+      "analogy_zh": "把手柄看起来就是可以拧的。"
+    },
+    {
+      "key": "prompt-engineering",
+      "en": "prompt engineering",
+      "zh": "提示工程",
+      "def_zh": "精心选择措辞与示例来引导模型；这里指把工具描述、规范与错误信息也当提示词来写。",
+      "analogy_zh": "给新同事写一份不闹误会的手册。"
+    },
+    {
+      "key": "tool-call",
+      "en": "tool call",
+      "zh": "工具调用",
+      "def_zh": "智能体决定调用某工具并给出参数的一步；一次任务可能包含很多次工具调用。",
+      "analogy_zh": "伸手拿工具的那个动作。"
+    },
+    {
+      "key": "tool-description",
+      "en": "tool description",
+      "zh": "工具描述",
+      "def_zh": "工具定义里说明「它做什么、何时用」的文字，会被载入模型上下文。",
+      "analogy_zh": "工具包装盒上的用法说明。"
+    },
+    {
+      "key": "system-prompt",
+      "en": "system prompt",
+      "zh": "系统提示词",
+      "def_zh": "对话开始前就放在模型上下文最前方的指令，用来设定角色、规则与工具用法。",
+      "analogy_zh": "上岗前先读的员工手册。"
+    },
+    {
+      "key": "tool-annotations",
+      "en": "tool annotations",
+      "zh": "工具注解",
+      "def_zh": "MCP 工具定义里描述行为特征的提示，如是否只读、是否会产生破坏性变更。",
+      "analogy_zh": "工具上的安全警示标签。"
+    },
+    {
+      "key": "contract",
+      "en": "contract",
+      "zh": "契约",
+      "def_zh": "原文的核心比喻：工具是确定性系统与非确定性智能体之间的一份约定，规定参数、返回与可预期的行为。",
+      "analogy_zh": "接口就是双方签的合同。"
+    },
+    {
+      "key": "response-structure",
+      "en": "response structure",
+      "zh": "返回结构",
+      "def_zh": "工具结果的组织形式（XML、JSON、Markdown 或 detailed/concise），会影响模型理解与评测表现。",
+      "analogy_zh": "同样的内容，换个排版就读得快或慢。"
+    }
+  ]
+}

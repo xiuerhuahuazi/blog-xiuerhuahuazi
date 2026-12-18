@@ -1,0 +1,80 @@
+{
+ "figures": [
+  {
+   "id": "fig1",
+   "alt_en": "In a simple eval, an agent processes a prompt, and a grader checks if the output matches expectations. For a more complex multi-turn eval, a coding agent receives tools, a task (building an MCP server in this case), and an environment, executes an \"agent loop\" (tool calls and reasoning), and updates the environment with the implementation. Grading then uses unit tests to verify the working MCP server.",
+   "title_zh": "单轮评测 vs 智能体评测",
+   "caption_zh": "上半条路是单轮评测：Prompt 加 Data 进 LLM，出 Response，评分逻辑只做 response == 18 的比对。下半条路是智能体评测：多出 Tools、Environment、Task 三样输入，智能体读文件、搜 MCP 文档、改代码、跑 pytest，下面还有 Environment update 回到环境；最后的 Grading logic 是「Run a bunch of tests to make sure the MCP server is actually working」——看环境真的被改成什么样，而不是信那句「I did it!」。",
+   "how_to_read": [
+    "上半条路：Prompt「How many toes does a {ANIMAL} have?」加 Data「ANIMAL = Cat」进 LLM，出 Response，Grading logic 只比对 response == 18。",
+    "下半条路左边多出三块：Tools（web_search_tool()、file_edit_tool() 等）、Environment（python installed、sandboxed）和 Task（Write an MCP server to connect to my app）。",
+    "看 Agent 框里的一串动作：read_file('file.py')、web_search(MCP Docs)、edit_file(file2.py)、bash(pytest)；下面 Environment update 的箭头指回环境，说明它真的改了状态。",
+    "最后的 Grading logic 换成「Run a bunch of tests to make sure the MCP server is actually working」——别信那句 I did it!，看测试过不过。"
+   ],
+   "takeaway_zh": "单轮只看一次回答；智能体评测要看它动完一串工具后，环境里真正发生了什么。",
+   "frame_note_zh": "",
+   "video_url": ""
+  },
+  {
+   "id": "fig2",
+   "alt_en": "Components of evaluations for agents.",
+   "title_zh": "智能体评测由哪些部件组成",
+   "caption_zh": "整张图把 Evaluation harness 拆开：它装着 Evaluation suite，suite 里并排放好几条 Task。第一条 Task 有 Graders（deterministic_tests、llm_rubric、state_check、tool_calls）、Tracked metrics（n_turns、n_toolcalls、tokens、latency）和 Trials。一次 Trial 留下 Trajectory；任务跑完产生 Outcome（Final environment state），再由 Grader evaluate 读 Trajectory + outcome 给出 scores。右边是待测的 Agent harness。",
+   "how_to_read": [
+    "先认最外层：Evaluation harness 包着 Evaluation suite，suite 里并排放好几条 Task（第一条展开写，其余只写 Task …）。",
+    "第一条 Task 里，Graders 有四块：deterministic_tests、llm_rubric、state_check、tool_calls；Tracked metrics 有 n_turns、n_toolcalls、tokens、latency。",
+    "Trials 那摞卡片写着 Trial #4 / Trajectory / messages, tool_calls, reasoning...——一次试跑的完整记录就是轨迹。",
+    "底部：Outcome（Final environment state）先被拿出来，再交给 Grader evaluate（Trajectory + outcome → scores）打分；右边双向箭头连着 Agent harness。",
+    "右下角图例：Task = inputs + success criteria + graders + metrics；Trial = one execution；Trajectory = full record；Graders score aspects of performance。"
+   ],
+   "takeaway_zh": "把评测拆成任务、试跑、轨迹、最终状态与评分器，才谈得上逐项设计。",
+   "frame_note_zh": "",
+   "video_url": ""
+  },
+  {
+   "id": "fig3",
+   "alt_en": "pass@k and pass^k diverge as trials increase. At k=1, they're identical (both equal the per-trial success rate). By k=10, they tell opposite stories: pass@k approaches 100% while pass^k falls to 0%.",
+   "title_zh": "pass@k 与 pass^k：同一个智能体，两条相反的曲线",
+   "caption_zh": "横轴 Number of trials (k)，纵轴 Success Rate (%)。绿线 pass@k（≥1 success）随 k 上升，注释说 3 次试跑时 pass@3 达 97%；红线 pass^k（all succeed）随 k 下降，3 次时 pass^3 跌到 39%。两条线在 k=1 从同一点出发——那就是单次试跑的成功率。这是示意数字，与正文 75% 单次率的算例不是同一组设定。",
+   "how_to_read": [
+    "先看 k=1 处两条线的同一起点：此时 pass@k 与 pass^k 相等，都等于这个智能体的单次成功率。",
+    "绿线 pass@k（≥1 success）往上走：注释「At least one of k trials succeeds」说明 k 越大，至少成一次的机会越接近 100%。",
+    "红线 pass^k（all succeed）往下走：注释「All k trials must succeed」说明 k 越大，次次都成的门槛越难，逼近 0%。",
+    "右侧读数是这张图的示意：3 次试跑时 pass@3 为 97%、pass^3 为 39%，别和正文 75% 单次率的例子混在一起。"
+   ],
+   "takeaway_zh": "要一次成功用 pass@k；要次次可靠才用 pass^k——两者会越走越相反。",
+   "frame_note_zh": "",
+   "video_url": ""
+  },
+  {
+   "id": "fig4",
+   "alt_en": "The process of creating an effective evaluation.",
+   "title_zh": "好评测路线图：三列九步",
+   "caption_zh": "Roadmap to Excellent Evals 把建评测分成三列九步：Evaluation suite development 是 0–3（尽早开始、从手工测试起步、写清无歧义任务、覆盖正反例），Harness development 是 4–5（搭稳评测运行框架、用心设计评分器），Eval maintenance 是 6–8（查轨迹、盯饱和、长期维护）。箭头从 0 一路指到 8。",
+   "how_to_read": [
+    "左列 Evaluation suite development：0 Start now, start early → 1 Start with manual tests → 2 Write unambiguous tasks → 3 Cover positive and negative cases。",
+    "中列 Harness development：4 Build robust eval harness → 5 Design graders thoughtfully；箭头从第 3 步折上去。",
+    "右列 Eval maintenance：6 Check the trajectories → 7 Monitor for saturation → 8 Maintain long-term；图里的 trajectories 就是正文说的 transcripts（轨迹）。",
+    "把图上的步骤名和正文标题对一对：图里做了压缩，比如第 2 步没有写 with reference solutions。"
+   ],
+   "takeaway_zh": "先备任务（0–3），再搭框架和评分器（4–5），最后长期维护（6–8）。",
+   "frame_note_zh": "",
+   "video_url": ""
+  },
+  {
+   "id": "fig5",
+   "alt_en": "Swiss Cheese Model diagram: no single evaluation layer catches every issue.",
+   "title_zh": "瑞士奶酪模型：每一层都会漏，叠加才兜得住",
+   "caption_zh": "三片奶酪叠在一起，每片是一层质量防线：Automated evals、Manual transcript review / early access programs、Production monitoring / A/B testing / user feedback。红色箭头代表问题，穿过一片的孔洞后继续往下，被下一片挡住；有的被第一片拦住，有的直到第三片才被抓住——没有哪一层能单独兜住全部。",
+   "how_to_read": [
+    "第一片（最左）Automated evals：Provides consistent measurement, establishes baseline performance benchmarks, and catches regressions before deployment。",
+    "第二片 Manual transcript review, early access programs：Catches nuanced failures and unexpected user or agent behavior——补的是细微、意外的失败。",
+    "第三片 Production monitoring, A/B testing, user feedback：Surfaces rare edge cases and real usage patterns at scale——在真实规模上抓罕见边缘情况。",
+    "顺着红色箭头看：有的问题被第一片拦住，有的钻过孔洞后被第二、第三片接住——每一片都有孔。"
+   ],
+   "takeaway_zh": "没有哪一层评测能独自抓全问题；多层叠起来，漏掉的总会被下一层接住。",
+   "frame_note_zh": "",
+   "video_url": ""
+  }
+ ]
+}

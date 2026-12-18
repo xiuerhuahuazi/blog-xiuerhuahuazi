@@ -1,0 +1,101 @@
+{
+ "id": "governance",
+ "num": "07",
+ "level": 2,
+ "head_en": "Governance",
+ "head_zh": "治理（Governance）",
+ "gist_zh": "前面所有自动化都建立在一个脆弱前提上：规则不会过期、发现的 bug 会回流、agent 的决定有人抽查。这一节讲的就是「怎么让它不烂掉」——代码分级、影子模式、抽样、盯仪表盘、把所有 agent 动作打进 SIEM。作者给的结论很锋利：安全工程师的工作，正从盯 bug 变成盯循环。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "We have automated many of our security processes, but humans are still very much an integral part of ensuring a secure software development lifecycle.",
+     "我们已经自动化了很多安全流程，但在保障软件开发生命周期安全这件事上，人依然是不可分割的一部分。"
+    ],
+    [
+     "But instead of focusing on reviewing code and bug reports, our attention is now focused on Claude Tag, loops, and dashboards.",
+     "只是人的注意力不再放在评审代码和 bug 报告上，而是放在 Claude Tag、智能体一轮轮自动跑的流程（loops）和仪表盘上。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This underscores the importance of strong governance.",
+     "这就凸显了强治理的重要性。"
+    ],
+    [
+     "If a skill goes stale, a discovered bug class never makes it back into CLAUDE.md, or an agent's decisions go unsampled, the whole structure degrades.",
+     "如果某个技能过时了、发现的某类 bug 始终没能回流进 CLAUDE.md、或者 agent 的决策没人抽样——整套结构就会退化。"
+    ],
+    [
+     "We avoid this by:",
+     "我们靠这几件事来避免："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "<b>Tiering our codebase by risk</b> and then automating reviews based on that level.",
+      "<b>按风险给代码库分级</b>，再按级别决定自动化评审做到什么程度。"
+     ]
+    ],
+    [
+     [
+      "<b>Shadow mode</b> for all new AI reviewers. New agents post comments for human approval until trust is earned.",
+      "所有新的 AI 评审者先上<b>影子模式</b>：新 agent 只发评论、由人批准，直到攒够信任。"
+     ],
+     [
+      "Our team also “red teams” them and tries to insert malicious changes.",
+      "我们团队还会去「红队」它们，试着往里面塞恶意改动。"
+     ]
+    ],
+    [
+     [
+      "<b>Sampling</b> a percentage of all automated approvals.",
+      "<b>抽样</b>：对所有自动批准按比例抽一部分出来复核。"
+     ]
+    ],
+    [
+     [
+      "<b>Watching our vitals</b>. We maintain and closely monitor a dashboard that rolls up key metrics across every security process and workstream.",
+      "<b>盯住生命体征</b>：我们维护并密切监控一个仪表盘，把每条安全流程、每条工作流的关键指标汇总在一起。"
+     ]
+    ],
+    [
+     [
+      "<b>Routing every agent action to the SIEM</b>. Every automated approval, tool call, and agent-to-agent message is logged with the signals it used and lands in our SIEM, so any decision is attributable and auditable after the fact.",
+      "<b>把每个 agent 的动作都送进 SIEM</b>：每一次自动批准、每一次工具调用、每一条 agent 之间的消息，都会连同它所依据的信号一起被记录并落到 SIEM 里，于是任何决定事后都可归因、可审计。"
+     ],
+     [
+      "We use this data and treat these agents as a new type of insider threat, and raise alerts when they act out of alignment.",
+      "我们把这些数据用起来，把这些 agent 当成一种新型内部威胁来对待：一旦它们的行为偏离预期，就触发告警。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "principle",
+   "s": [
+    [
+     "<b>Enduring Principle</b>: The security engineer's job evolves from monitoring bugs to monitoring loops.",
+     "<b>耐久原则</b>：安全工程师的工作，正从「盯一个个 bug」变成「盯这些自动流程有没有跑偏」。"
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "s": [
+    [
+     "For the assessment framework behind these controls, see the <a data-link='L17'>CISO's guide to agentic AI</a>.",
+     "这些控制背后的评估框架，见<a data-link='L17'>《CISO 的智能体化 AI 指南》</a>。"
+    ]
+   ]
+  }
+ ]
+}

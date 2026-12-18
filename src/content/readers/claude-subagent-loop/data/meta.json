@@ -1,0 +1,81 @@
+{
+  "title_en": "Building agents: When to fold subagents into your main agent loop",
+  "title_zh": "构建智能体：何时该把子智能体折叠进主智能体循环",
+  "subtitle_zh": "Anthropic 应用 AI 团队 · 2026 年 10 月 22 日 · 原文约 2,750 词",
+  "source_url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+  "published": "2026-10-22",
+  "org_en": "Anthropic · Applied AI",
+  "read_min": 14,
+  "overview_title_zh": "60 秒速览：这篇文章在说什么",
+  "overview_zh": [
+    "**一句话结论**：在企业里，把路由层（router）、规划器、领域子智能体折叠进一个主循环，常常在质量、成本、延迟三方面同时更好——因为子智能体最主要的价值「隔离上下文」，已经被技能（Skills）和工具检索（tool search）这类「渐进披露」手段接管了。",
+    "**为什么会跑偏**：各团队按自己的业务各建一个子智能体，智能体架构就变成了组织架构图的复印件（康威定律）。随之而来的是上下文在来回传递中丢失、几百个重叠的子智能体、每队往系统提示词里加一句的「缝合怪」、以及层层嵌套带来的延迟。",
+    "**什么时候仍该用子智能体**：只有三种情况——单循环因为上下文膨胀已经出现可测量的性能下降；需要并行、且用完即弃的崭新上下文；或者单个智能体已经挑不准工具、指令还互相冲突。",
+    "**怎么迁**：先建一套 10 条黄金样例的端到端评测 → 按「共享上下文」合并同类子智能体 → 把它们当工具调用（主智能体保留对话权）→ 最后逐个拆成「技能 + MCP 工具」，用评测对比「折叠版 vs 保留版」，只留下跑分更好的那个。",
+    "**组织怎么配合**：各团队的所有权从「一个智能体」转成「一些技能和工具」，中央一个小团队守着系统提示词与端到端质量；四个 /claude-api 技能分别负责建评测、清掉写给旧模型的提示、反复迭代提分、降低成本。"
+  ],
+  "overview_foot_zh": "读法建议：只有 10 分钟，先读第一节（失败模式）和第二节（渐进披露为什么成立）；要动手改架构，直接跳到第三节和第五节。页面上所有虚线下划的词都可以悬停看解释，不必点走。",
+  "compare_zh": {
+    "left_title": "常见搭法：5 层结构",
+    "left_items": [
+      "多智能体编排器",
+      "意图分类器",
+      "固定的多步推理流水线",
+      "按用户分群的三个桶",
+      "三条各自独立的推荐分支"
+    ],
+    "right_title": "本文建议：1 个循环",
+    "right_items": [
+      "一份清晰的系统提示词",
+      "4-5 个「瘦」数据工具",
+      "严格约束输出的护栏"
+    ],
+    "foot_zh": "左边那套结构，很多是在替模型做它现在已经会做的事。"
+  },
+  "notes": [
+    {
+      "id": "N1",
+      "title_zh": "「折叠（fold）」是个比喻",
+      "body_zh": "「折叠」不是「合并删除」，而是把原本独立在外面跑的智能体收进主循环内部，变成主循环随时可用的技能和工具——像把折好的纸收进口袋。原文用的是 fold，全篇的迁移路径都围绕这个动作展开：合并同类（merge）、当工具调（call as tools）、拆成技能与工具（fold into skills and tools）。"
+    },
+    {
+      "id": "N2",
+      "title_zh": "「thin（薄）工具」是什么意思",
+      "body_zh": "原文的 thin data tools 指「只做一件事、输入输出都很简单」的数据工具，比如「查订单状态」「查库存」这种单一查询，而不是一个包罗万象的大工具。工具越薄，模型越容易挑对，参数也越不容易填错。"
+    },
+    {
+      "id": "N3",
+      "title_zh": "康威定律（Conway's law）",
+      "body_zh": "1968 年 Melvin Conway 提出的观察：一个组织设计出来的系统，结构上会长得像这个组织自己的沟通结构。作者在这里的意思是——公司有 12 个团队，智能体就会长出 12 个子智能体；不是因为技术上需要 12 个，而是因为组织上有 12 个。"
+    },
+    {
+      "id": "N5",
+      "title_zh": "原文这一句有语法歧义",
+      "body_zh": "原文写作 You cannot turn off thinking on Opus 5.5, and Fable 5.1。这个逗号位置让它可以被读成两种意思。结合上下文（说的是新模型更强、思考不再能关掉），这里按「在 Opus 5.5 与 Fable 5.1 上无法关闭思考功能」来理解。这不是翻译的自由发挥，是原文本身写得含糊，特此标出。"
+    },
+    {
+      "id": "N4",
+      "title_zh": "传话游戏（telephone game）",
+      "body_zh": "一种儿童游戏：一排人依次口耳相传一句话，传到最后往往面目全非。这里指智能体之间反复「转述」信息——每转一手就丢一点上下文，最后接手的那个智能体已经不知道前面为什么这么做了。"
+    }
+  ],
+  "typos": [
+    {
+      "quote_en": "this techniqueallows teams to build single agents",
+      "body_zh": "原文此处漏了一个空格，应为 this technique allows。中文按正常语义翻译，英文照录原文。"
+    },
+    {
+      "quote_en": "one company found the dozen of specialist subagents",
+      "body_zh": "原文此处语法不规范，规范说法应为 a dozen specialist subagents（十几个专家子智能体）。中文按「十几个」处理。"
+    },
+    {
+      "quote_en": "how to migrate the into your main loop",
+      "body_zh": "这句出现在网页的 meta description（摘要元数据）里，the 应为 them。正文没有这句，仅作记录。"
+    },
+    {
+      "quote_en": "they engage in a \"telephone game,\"passing information",
+      "body_zh": "原文此处逗号后漏了一个空格（game,\"passing）。这是全篇唯一一处我在英文列做了改动的地方：中文照常翻译，英文补上空格以便阅读。若你要逐字核对原文，此处即差异点，特此备案。"
+    }
+  ],
+  "foot_zh": "本页为英文原文的中文对照阅读版，正文译文逐句对应原文。导读、本节要点、术语解释、图片解读、延伸阅读地图与译注均为译者所加，用不同底色与原文区分。原文版权归 Anthropic 所有。"
+}

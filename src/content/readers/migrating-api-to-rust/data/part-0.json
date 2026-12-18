@@ -1,0 +1,94 @@
+{
+  "id": "intro",
+  "num": "",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Many problems have a generator–verifier gap: it’s often far easier to verify that a solution is correct than to come up with one.<sup class='tn' data-note='N1'>1</sup>",
+          "许多问题都存在生成器—验证器差距：验证一个解法是否正确，往往要比想出一个解法容易得多。<sup class='tn' data-note='N1'>1</sup>"
+        ],
+        [
+          "Sudoku is a classic example.",
+          "数独就是一个经典的例子。"
+        ],
+        [
+          "It’s simple to check the solution (just count the numbers in each row, column, and box), but finding that solution can take a long time.",
+          "检查答案很简单（只要数一数每一行、每一列和每一个宫格里的数字），但找到这个答案可能要花很长时间。"
+        ],
+        [
+          "Many ambitious Claude projects have relied on this gap: formalizing <a data-link='L1'>proofs</a> in mathematics or <a data-link='L2'>migrating</a> large, well-tested codebases are tasks Claude can take on as long as it has a reliable way to verify its work.",
+          "许多雄心勃勃的 Claude 项目都依赖过这种差距：在数学中形式化<a data-link='L1'>证明</a>，或者<a data-link='L2'>迁移</a>大型且测试充分的代码库——只要 Claude 有可靠的办法验证自己的工作，这类任务它都能承担。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "But as Claude has become more capable, it’s begun to take on projects in live systems, where generating the work is easier than verifying it.",
+          "但随着 Claude 越来越强，它开始接手运行中的真实系统里的项目；在这些系统里，生成改动比验证改动更容易。"
+        ],
+        [
+          "In these systems, users often rely on edge cases and quirks that <a data-link='L3'>fall outside the test suite</a>, and it’s hard to write <a data-link='L4'>a definition of “correct” that covers everything</a>.",
+          "在这些系统里，用户常常依赖<a data-link='L3'>落在测试套件之外</a>的边界情况和怪癖，而且很难写出一个<a data-link='L4'>能覆盖一切的「正确」定义</a>。"
+        ],
+        [
+          "Without a reliable way to check Claude’s work, the migration of a live system is hard to trust—however quickly Claude can generate the code for it.",
+          "如果没有可靠的办法检查 Claude 的工作，那么无论 Claude 能多快地为在线系统迁移生成代码，这样的迁移都很难让人放心。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We ran into this problem when we migrated our <a data-link='L5'>Messages API</a> from Python to Rust.",
+          "我们把 <a data-link='L5'>Messages API</a> 从 Python 迁到 Rust 时，就遇到了这个问题。"
+        ],
+        [
+          "This API is the primary way that customers—as well as our own apps, like Claude Code and Cowork—reach Claude.",
+          "这个 API 是客户——以及我们自己的应用，比如 Claude Code 和 Cowork——触达 Claude 的主要途径。"
+        ],
+        [
+          "From early 2024 to fall 2026, API traffic grew roughly 1,800 times.",
+          "从 2024 年初到 2026 年秋，API 流量约为原来的 1,800 倍。"
+        ],
+        [
+          "Rust would allow us to use far less CPU per request.",
+          "用 Rust 可以让每个请求消耗的 CPU 少得多。"
+        ],
+        [
+          "Claude wrote a first version of the API’s core request path in about a week.",
+          "Claude 用了大约一周时间，写出了这个 API 核心请求路径的第一个版本。"
+        ],
+        [
+          "But building trust in the migration required us to find a way to verify that our Rust API was at parity with our production API.",
+          "但要让人信任这次迁移，我们必须找到一种办法，验证我们的 Rust API 与生产 API 保持了行为一致性。"
+        ],
+        [
+          "This proved hard for several reasons, including that the Python API continued changing throughout the migration, so parity was a moving target; Claude can reply nondeterministically to the same request, so a difference between two outputs didn’t necessarily mean a bug; and we couldn’t read customer requests, so we weren’t able to easily see where the two versions diverged.",
+          "这件事很难，原因有好几个：在整个迁移期间，Python API 一直在变，所以「行为一致」是个不断移动的靶子；Claude 对同一个请求可能给出非确定性的回复，因此两份输出不同并不一定意味着有 bug；而且我们不能读取客户请求，所以没法轻易看出两个版本在哪里分叉。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In this post, we share how we turned the production Messages API itself into a verifier—and how that helped us test the new Rust version on production traffic, find where it differed, and automatically dispatch agents to fix those differences.",
+          "在这篇文章里，我们分享如何把生产环境里的 Messages API 本身变成验证器——以及这如何帮助我们让新的 Rust 版本在生产流量上接受测试、找出它与旧版的差异，并自动派出智能体修复这些差异。"
+        ],
+        [
+          "This allowed us to ship an API on Rust that uses about 70% less CPU per request and cuts median time to first token by about 20% without ever taking the service offline or freezing feature development.<sup class='tn' data-note='N2'>2</sup>",
+          "这让我们得以交付一个用 Rust 写的 API：每个请求消耗的 CPU 减少约 70%，首 token 时间的中位数缩短约 20%，而且全程没有让服务下线，也没有冻结功能开发。<sup class='tn' data-note='N2'>2</sup>"
+        ]
+      ]
+    }
+  ]
+}

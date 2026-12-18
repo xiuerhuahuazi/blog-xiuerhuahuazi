@@ -1,0 +1,45 @@
+{
+  "id": "intro",
+  "num": "",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Skills over MCP is now in public beta in Claude, so MCP servers can ship skills alongside their tools.",
+          "Skills over MCP 现在已在 Claude 里进入公测，也就是说 MCP 服务器可以把技能和工具一起发出来<sup class='tn' data-note='N1'>1</sup>。"
+        ],
+        [
+          "We're also giving servers ways to handle longer, more interactive work with Claude: Tasks and Elicitation are now generally available, and File Uploads is rolling out soon.",
+          "我们同时让服务器能与 Claude 一起处理更耗时、更具交互性的工作：任务（Tasks）和征求确认（Elicitation）现已正式可用，文件上传（File Uploads）也即将推出。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Two years ago, Anthropic <a data-link='L1'>launched the Model Context Protocol (MCP)</a> as a new standard for connecting AI agents to the systems where data lives.",
+          "两年前，Anthropic <a data-link='L1'>发布了模型上下文协议（MCP）</a>，把它作为一项新标准，用来把 AI 智能体连接到数据所在的系统。"
+        ],
+        [
+          "The spec has kept evolving to meet the connectivity needs of agents in production, and is becoming foundational for agentic messaging and orchestration.",
+          "这份规范一直在演进，以满足生产环境中智能体的连接需求，并正在成为智能体之间的消息传递与编排的基础<sup class='tn' data-note='N2'>2</sup>。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "With today's updates, Claude can work with a server more like it works with another agent: learning from it, delegating to it, and exchanging input and files along the way.",
+          "有了今天这些更新，Claude 跟一个服务器协作的方式，会更像它跟另一个智能体协作：向它学习、把任务委派给它，并在过程中互相交换输入和文件<sup class='tn' data-note='N3'>3</sup>。"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "title_en": "How to become a Robotics Engineer in 6 months (RESOURCES)",
+  "title_zh": "6 个月造出会动的机器人：一份零基础可执行的路线 + 100 多个资源清单",
+  "subtitle_zh": "零基础 6 个月可执行路线：每月一个能动的实物、三档预算与 100 多个资源。",
+  "source_url": "https://x.com/DeRonin_/status/2095180126359105955",
+  "published": "2026-09-02",
+  "org_en": "Ronin（@DeRonin_）· X Article",
+  "read_min": 46,
+  "overview_title_zh": "60 秒速览：这篇文章在说什么",
+  "overview_zh": [
+    "**一句话结论**：零基础 6 个月、每月交一个能动的实物，最后把项目做成能被雇佣的作品集——执行清单，不是科普。",
+    "**为什么是机器人**：作者的理由是结构性的——模型已能用，缺的是把模型装进身体的人；物理世界也没法爬取。",
+    "**起点不是教材**：不从旋转矩阵开始，先学读原理图、焊板子、用万用表找断线；第 1 个月练「能修」。",
+    "**六个月怎么切**：电子学 → 微控制器与电机 → CAD 造零件 → ROS 2 与仿真 → 控制与感知 → 机器人学习。",
+    "**每月要交实物**：每节以 Practice task 收尾，全文 27 个练习；产出要能拍成十几秒视频，作品集就由它们组成。",
+    "**钱花在哪**：硬件分三个预算档（另有一个 $0 的免费档），从 45 到 300 美元；ROS 2、Gazebo 与课程免费，没硬件也能走完 ROS 2 链路。",
+    "**怎么变可被雇佣**：最后一个月选一个方向，把三个项目重写成带指标与失败记录的 README，然后开始投递。",
+    "**作者也泼冷水**：6 个月不会让你变 senior；资本涌入但招聘滞后，入门岗对无学历者开放，涨薪靠入行后复利。"
+  ],
+  "overview_foot_zh": "读法建议：速览与对比卡是译者按正文压缩的，不是原文；正文里上标数字是译者注，讲清一条外部背景。原文的价格与链接是 2026 年 9 月的快照，采购前请回商家页面复核。",
+  "compare_zh": {
+    "left_title": "原文点名的四种起步方式：都停在半路",
+    "left_items": [
+      "从大学机器人教材开始，读到旋转矩阵那一章就放弃",
+      "买一套 Arduino 套件，点亮一个 LED，再没做第二个东西",
+      "直接跳进 ROS 2 教程，却不知道 PWM 信号是什么，然后奇怪为什么真机上什么都不工作",
+      "只学机器学习：训得出策略，却让电机转不起来",
+      "结果一样：几个月零散努力，没有一个能拿给人看的机器人"
+    ],
+    "right_title": "本文的走法：每月留下一个动过的东西",
+    "right_items": [
+      "第 1 个月回到电气层：读原理图、焊板子、用万用表找断线与短路",
+      "第 2 个月让机器动起来：电机、编码器、传感器，闭合第一个控制环",
+      "第 3 个月造自己的零件：CAD、3D 打印、减速器，最后装出 SO-101 臂",
+      "第 4 个月按公司的方式造：ROS 2、URDF 与 TF、Gazebo、ros2_control、SLAM 与 Nav2",
+      "第 5–6 个月补底层数学与机器人学习，再把项目写成带指标和失败记录的作品集"
+    ],
+    "foot_zh": "两条路的差别不在难度，而在是否每一步都留下一个能动、能拍、能被追问三层的东西。"
+  },
+  "notes": [
+    {
+      "id": "N1",
+      "title_zh": "「9 月核对过」是快照，不是承诺",
+      "body_zh": "原文说每一个价格、每一个链接都在 2026 年 9 月核对过，这只能保证那个时点的商家页面。套件型号、SKU、运费与促销都会变，AliExpress 尤其如此；作者自己在 ESP32 那节也标了一条 unverified 的街价。采购前请回商家页面复核，并按当地可得性重算预算——原文的默认发货地是美国。"
+    },
+    {
+      "id": "N2",
+      "title_zh": "这段是作者给自己的频道导流",
+      "body_zh": "作者先说「讲清难技术」是最重要的技能，接着请你订阅他新开的 YouTube 频道。它被插在路线图开始之前，属于软性自我推广，不是资源推荐；旁边的配图也是频道页截图（2 个订阅者），不是知识图。跳过这一段不影响阅读，后面的路线与清单与它无关。"
+    },
+    {
+      "id": "N3",
+      "title_zh": "「机器人学不挤」是立场，不是统计",
+      "body_zh": "这句话是作者的判断，这一节没有给出任何岗位数或供需数据来支撑它。有意思的是同一篇的结语自己承认：招聘落后于资本，BLS 对该职业代码的预测只有 1～2% 增长，机器人劳动力市场比软件小得多。读这句时把它当成作者的押注，而不是已经验证的事实。"
+    },
+    {
+      "id": "N4",
+      "title_zh": "四档预算是累加，不是四选一",
+      "body_zh": "档位不是互斥选项，而是在上一档之上继续 Add：第 2 档写的是加上烙铁、焊锡与钳子，第 3 档再加工作台电源、更好的万用表、吸锡泵、收纳抽屉和底盘套件，所以边界本来就会重叠。也正因如此，原文点名的最超值组合（Elegoo UNO R3 套件 42.99 加万用表 17.50）合计 60.49 美元，刚好压在第 1 档上限之外一点。"
+    },
+    {
+      "id": "N5",
+      "title_zh": "这份 BOM 不含打印件与运费",
+      "body_zh": "229.88 与 121.94 美元只含电机与控制板，不含 3D 打印件、耗材和运费：自己打印还要约 1kg PLA+（原文估 20 到 25 美元）加打印时间，买 Seeed 的成品打印件则另计 30.99 美元。仓库名是 SO-ARM100，商用套件多标作 SO-ARM101，指的是同一套开源硬件。"
+    },
+    {
+      "id": "N6",
+      "title_zh": "发行版与 Ubuntu 版本是绑定的",
+      "body_zh": "ROS 2 每个发行版对应一个 Ubuntu LTS：Jazzy 对 24.04，Lyrical 对 26.04；偶数年 5 月发布的是 LTS（五年支持），奇数年版本约十八个月。教程、书与课程通常滞后一两年，所以「从 Jazzy 开始」是 2026 年 9 月的判断，等生态迁到 Lyrical 就该改口。"
+    },
+    {
+      "id": "N7",
+      "title_zh": "薪资数字的口径彼此不同",
+      "body_zh": "O*NET/BLS 的 122,930 美元是官方年薪中位数，口径是 robotics engineers 这一职业分类，官方统计本身通常有一两年时滞；Payscale、Salary.com、Glassdoor 以及招聘广告里的区间，是自报样本或撮合数据，年份也各不相同。跨来源直接比较会失真，看趋势比看单点可靠。"
+    }
+  ],
+  "typos": [
+    {
+      "quote_en": "12,000 words with over 100 linked resources and 27 practical projects",
+      "body_zh": "字数对不上：原文这篇正文句对统计 10,960 词、含标题与链接文本 11,531 词，写成 nearly 12,000 属上取整；同句的 over 100 linked resources 与 27 practical projects 都对得上（正文确有 27 个 Practice task）。中文按语义照译「将近 12,000 词」，不改数字。"
+    },
+    {
+      "quote_en": "Tier 1, roughly $45 to $60",
+      "body_zh": "上限对不上：原文点名最超值的组合是 Elegoo UNO R3 Super Starter Kit 42.99 加 Adafruit 9205B+ 万用表 17.50，合计 60.49 美元，已经超出 60 美元上限；而 SparkFun Inventor's Kit 99.95 也在同一份「kits below」清单里。中文按语义照译「大概 45 到 60 美元」。"
+    },
+    {
+      "quote_en": "a single SO-101 follower arm if you print the parts yourself",
+      "body_zh": "同一篇里两个数并存：前文官方 BOM 写 121.94 美元，这里写 122；若含自己打印所需的约 1kg PLA+（原文估 20 到 25 美元），122 更不足以覆盖「自己打印」的实际成本。中文按语义照译「122 美元」，不改数字。"
+    },
+    {
+      "quote_en": "Reference builds are on Instructables and Hackaday",
+      "body_zh": "承诺多于交付：这句说参数化参考设计在 Instructables 和 Hackaday 上，但紧接着只给了一个 Instructables 链接，全文没有 Hackaday 的地址。中文按语义照译，两处平台名都保留。"
+    },
+    {
+      "quote_en": "What you can expect after these 6 months???",
+      "body_zh": "标点问题：结论小节的小标题连用三个问号。中文照译为「这 6 个月之后你能期待什么？？？」，保留原标点，不改成陈述语气。"
+    },
+    {
+      "quote_en": "the robot itself averages about 25% of the total project cost",
+      "body_zh": "自相矛盾：这里说机器人本体平均约占项目总成本 25%，紧接着的例子里 3.5 万美元的臂变成 8 万美元的系统，本体占比是 43.75%，不是 25%。两个数字互相打架，原文未说明口径差异。中文按原文照译 25%，不改。"
+    },
+    {
+      "quote_en": "Controls engineer and field service engineer together are over 20% of all robotics postings",
+      "body_zh": "无来源的统计：这个「20% 以上」没有给出处，而作者在同篇结语里刚说过「很多广为流传的机器人统计经不起核对」，还给了另一个 20.3%（自动化与机器人技术员占 3,113 条发布的 20.3%），两个比例并存容易让人误读。中文按语义照译。"
+    }
+  ],
+  "foot_zh": "原文：X Article《How to become a Robotics Engineer in 6 months (RESOURCES)》，作者 Ronin（@DeRonin_），2026-09-02 发布，正文约 10,960 词（含标题与链接文本 11,531 词）、845 个句对。本页是学习用双语精读版：英文逐句照录原文（含原文笔误，见文末「原文笔误」），中文译文、速览、对比卡、术语表、译注与图注为译者所加，译文经 AI 辅助完成。原文版权归作者所有，此页仅供学习阅读，不做商业分发。文中链接与价格抓取并核对于 2026 年 9 月，价格与可得性以原文及商家页面为准。",
+  "link_stats": {
+    "refs": 116,
+    "images": 1
+  },
+  "cover": {
+    "asset": "cover.webp",
+    "alt": "Illustration of two hands soldering a header pin onto a small blue circuit board on a green cutting mat, with smoke rising from the iron tip and red, yellow and black jumper wires lying beside it",
+    "caption_zh": "题图是插画，不是路线图：一双手在绿色切割垫上给一块蓝色小板焊排针，烙铁尖冒着烟，旁边躺着红黄黑三色杜邦线——画的正是第 1 个月那件事：先在电气层动手，从一个焊点开始。"
+  }
+}

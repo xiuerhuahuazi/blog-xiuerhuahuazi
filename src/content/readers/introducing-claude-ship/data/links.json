@@ -1,0 +1,196 @@
+{
+  "links": [
+    {
+      "id": "L1",
+      "anchor_en": "Claude writes most of our code",
+      "anchors_zh": [
+        "Claude 写了我们大部分代码",
+        "翻了一倍多"
+      ],
+      "url": "https://claude.dev/blog/solving-code-review-at-anthropic/",
+      "site": "claude.dev",
+      "title_en": "How the Claude Code team does code review",
+      "title_zh": "Claude Code 团队怎么做代码审查",
+      "what_zh": "配套文章：当 Claude 写了团队大部分代码，审查怎么分层、怎么度量、人还剩哪些位置。",
+      "why_zh": "公告里「Claude 写了我们大部分代码」「PR 数量翻了一倍多」「不再需要 reviewer」三处都指向这篇。想知道「团队真的这么干吗」，答案在这篇的细节里。",
+      "tier": "必读",
+      "order": 1,
+      "access": "ok",
+      "digest_zh": "团队把「读代码」这件事拆成六层叠起来：验证前置、每个 PR 的 AI 审查、能阻断合并的安全审查、CI、按风险分级的人审、合并队列加功能开关，回滚托底。衡量好坏看「每个 PR 的人工批准数」和「等人时长」，护栏是撤销率与事故率。人剩下四件事：决定该不该做、审危险代码、定架构、对结果负责。",
+      "key_points_zh": [
+        "从 6 月到 9 月，合并进 Claude Code 的 PR 数量翻了一倍多，需要撤销的比例反而降了 40% 以上。",
+        "多半的「读」发生在 PR 存在之前：先验证，再用全新上下文的子智能体审 diff。",
+        "批准只对那一次提交有效——后续提交需要重新审查。",
+        "度量别只看速度：撤销率和事故率才是护栏。"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L2",
+      "anchor_en": "Claude Ship",
+      "anchors_zh": [
+        "Claude Ship"
+      ],
+      "url": "https://claude.com/product/claude-ship",
+      "site": "claude.com",
+      "title_en": "Claude Ship",
+      "title_zh": "Claude Ship 产品页",
+      "what_zh": "Claude Ship 的官方产品页：三种 agent 各自的说明、常见问题与开通入口。",
+      "why_zh": "公告第一句就点名 Claude Ship。想快速确认「我的套餐能不能用」「三个 agent 能不能只开一个」，这一页比公告更直接。",
+      "tier": "必读",
+      "order": 2,
+      "access": "ok",
+      "digest_zh": "产品页把 Claude Ship 拆成三段讲：Code Review（每个 PR 自动审）、PR Steward（把 PR 养绿）、Claude Approvals（按策略判要不要批）。FAQ 明确每个 agent 可以单独开停；策略里让 Claude 审策略本身，会拉起计费的审查；Code Review 与 PR Steward 可设月度花费上限。",
+      "key_points_zh": [
+        "三个 agent 独立启停，不必整套上。",
+        "审批策略可以按路径分松紧，也可以先只观察。",
+        "让 Claude 审「策略文件本身」也要花一次审查的钱。",
+        "花费上限只对 Code Review 与 PR Steward 写明。"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L3",
+      "anchor_en": "promotional credits",
+      "anchors_zh": [
+        "条款适用"
+      ],
+      "url": "https://support.claude.com/en/articles/17603594-free-code-review-promotional-credits-for-claude-enterprise",
+      "site": "support.claude.com",
+      "title_en": "Free Code Review promotional credits for Claude Enterprise",
+      "title_zh": "Claude Enterprise 的免费 Code Review 促销额度",
+      "what_zh": "促销额度的完整规则：谁有资格、怎么领、怎么算、什么时候失效。",
+      "why_zh": "公告只说「至少 $10,000、30 天、1 月 15 日截止」。金额到底怎么定、领了之后哪些行为算消耗、用完前后怎么计费，都在这篇帮助文档里。",
+      "tier": "背景",
+      "order": 3,
+      "access": "ok",
+      "digest_zh": "只对付费的 Claude Enterprise 组织开放，Team、Pro/Max、试用中、经销商计费、已领过上一轮免费 Code Review 的组织都不行。Owner 在 Code Review 设置页点一次领取，金额当场按活跃 Claude Code 席位定在 $10,000–$50,000 之间；30 天从领取那一刻算，用不完不结转。领取后，这 30 天内的每次审查（含新提交与重新请求）先由额度支付。",
+      "key_points_zh": [
+        "金额不是固定一万，而是 $10,000–$50,000，按席位定。",
+        "先配好仓库再领取——30 天从领取那刻起算，不管有没有在审。",
+        "领取窗口：2026-10-15 至 2027-01-15 23:59 UTC。",
+        "额度用尽后按正常计费，并受组织花费上限约束。"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L4",
+      "anchor_en": "Code Review",
+      "anchors_zh": [
+        "Code Review",
+        "正式可用"
+      ],
+      "url": "https://claude.com/resources/articles/code-review-is-now-generally-available",
+      "site": "claude.com",
+      "title_en": "Code Review is now generally available",
+      "title_zh": "Code Review 正式可用",
+      "what_zh": "Code Review 从研究预览转正式可用的公告（2026-10-15），列了三项改进。",
+      "why_zh": "公告说 Code Review「现在正式可用，快了三倍」，出处就是这篇。想核对 Quick / Standard / Deep 是怎么定义的、三倍到底指什么，读它。",
+      "tier": "必读",
+      "order": 4,
+      "access": "ok",
+      "digest_zh": "正式可用的三项改进：速度——多数审查约快 3 倍（预览期约 20 分钟，现在 6–10 分钟）；质量——发现说明写清问题、触发条件与修法；灵活——管理员按仓库选 Quick、Standard（默认）或 Deep。Code Review 跑在 Anthropic 基础设施上，仓库里不用加 workflow 文件；自动审查会跳过草稿 PR 与来自 fork 的 PR。",
+      "key_points_zh": [
+        "20 分钟 → 6–10 分钟，是「多数审查」而不是全部。",
+        "三个档位按仓库设，组织可设默认、仓库可覆盖。",
+        "草稿 PR 与 fork 来的 PR 不会被自动审。",
+        "开发者不配也能用：打开后新 PR 自动审。"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L5",
+      "anchor_en": "Claude Tag",
+      "anchors_zh": [
+        "Claude Tag"
+      ],
+      "url": "https://claude.com/product/tag",
+      "site": "claude.com",
+      "title_en": "Claude Tag | Add @Claude in any Slack thread",
+      "title_zh": "Claude Tag：在任意 Slack 线程里 @Claude",
+      "what_zh": "Claude Tag 产品页：在 Slack 线程里 @Claude，读上下文、跑数据、从讨论里开出 PR。",
+      "why_zh": "案例里「在跟客户聊天的线程里直接开 PR」的载体就是它。不知道 Claude Tag 是什么，这段案例会读成「产品经理忽然会写代码了」。",
+      "tier": "背景",
+      "order": 5,
+      "access": "ok",
+      "digest_zh": "Claude Tag 把 Claude 放进 Slack：@ 一下就接管整条线程的上下文，可以查数据、发图表、建 ticket、把讨论整理成行动项，也能从线程里的 bug 报告直接开出一个 draft PR。支持设常驻指令（盯频道、每周摘要、紧急时 @ 人）。面向 Enterprise 与 Team 客户，Teams 版即将推出。",
+      "key_points_zh": [
+        "不是「更聪明的聊天机器人」：它能动手——查数据、开 PR、发图表。",
+        "频道级记忆让上下文跨天延续。",
+        "可以设置常驻指令，不必每次 @。",
+        "只在 Slack 里有，Teams 还没上。"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L6",
+      "anchor_en": "code review setup",
+      "anchors_zh": [
+        "Code Review 设置"
+      ],
+      "url": "https://code.claude.com/docs/en/code-review-setup",
+      "site": "code.claude.com",
+      "title_en": "Set up Code Review",
+      "title_zh": "配置 Code Review",
+      "what_zh": "管理员开启 Code Review 的完整步骤：连 GitHub、装 App、选仓库、设审查档次与触发时机。",
+      "why_zh": "「管理员在 Claude 设置里打开 Code Review」这句话背后有一串前置条件（组织 Owner、GitHub App、仓库写权限）。真要开，照这篇一步步走。",
+      "tier": "必读",
+      "order": 6,
+      "access": "ok",
+      "digest_zh": "入口是 claude.ai 的 Admin settings > Claude Code > Code review。需要组织 Owner 角色、一个 GitHub 组织 Owner 装 Claude GitHub App 并绑定、以及你对每个仓库的写权限。每个仓库默认「每次推送都审」，可改成只在建 PR 时审、或手动（评论 @claude review 触发）。改档位、改触发时机、加仓库都在同一张表里点 Edit。",
+      "key_points_zh": [
+        "审查跑在 Anthropic 基础设施上，仓库里不加 workflow 文件。",
+        "自动审查跳过草稿 PR 和 fork 来的 PR。",
+        "手动模式下 @claude review 可触发；@claude review always 可订阅后续推送。",
+        "把整个 GitHub 组织纳入覆盖会显著推高花费，且必须先设月度上限。"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L7",
+      "anchor_en": "Claude Ship docs",
+      "anchors_zh": [
+        "Claude Ship 文档"
+      ],
+      "url": "https://code.claude.com/docs/en/claude-ship",
+      "site": "code.claude.com",
+      "title_en": "Claude Ship",
+      "title_zh": "Claude Ship 文档",
+      "what_zh": "Claude Ship 的官方文档：三个 agent 怎么配、怎么计费、怎么关，含 approvals.yml 字段说明。",
+      "why_zh": "公告末尾指向它。本文提到但没展开的东西——观察模式怎么开、关的顺序为什么是那样、/ship 与 /steward 的关系——都在这里。",
+      "tier": "必读",
+      "order": 7,
+      "access": "ok",
+      "digest_zh": "文档把三段写成可操作的配置：Code Review 按仓库设档位与触发时机；PR Steward 用 /steward 开关（首次运行会写入 pr-steward.yml 与 CLAUDE.md 规则）；Claude Approvals 靠默认分支上的 .claude/approvals.yml 生效，策略按路径匹配，verdict 支持 comments、approve、block，seats 支持从 GitHub 团队或作者群体里数人。关闭时要先关 Approvals，再关 PR Steward，最后关 Code Review，否则可能留下挡合并的必需检查。",
+      "key_points_zh": [
+        "观察模式也会计费：策略点名 Claude 审查就会触发一次 Code Review。",
+        "Approvals 只有在 GitHub 里被设为 required check 才真的挡合并。",
+        "/ship 与 /steward 是客户端命令，不随组织设置关闭而失效。",
+        "PR Steward 在手动模式下没有自己的花费上限，直到你给它设一个。"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L8",
+      "anchor_en": "",
+      "anchors_zh": [],
+      "url": "/blog-xiuerhuahuazi/readers/shipping-with-claude-code/",
+      "site": "本站 · 姊妹篇",
+      "title_en": "A practical guide to shipping with Claude Code",
+      "title_zh": "用 Claude Code 把 PR 一路送到可合并（姊妹篇）",
+      "what_zh": "同一作者隔天发布的实操指南：/ship 与 /steward 怎么敲、仓库里的规则文件怎么写、哪些步骤该留给人。",
+      "why_zh": "本篇回答「是什么、多少钱、谁能用」；那一篇回答「我的仓库具体怎么配」。读完这篇准备动手，直接点这张卡进站内那一页。",
+      "tier": "必读",
+      "order": 8,
+      "access": "ok",
+      "digest_zh": "指南把公告里的三段拆成可执行动作：本地会话里 /ship 起手、/steward 值守（最长 8 小时）；仓库里用权限模式、CLAUDE.md 与审批策略文件把边界写死；并交代「同一项检查连跑三次不过就交回人」这类止损规则。它面向没有管理员权限的开发者，管理员只在团队要自动化时才介入。",
+      "key_points_zh": [
+        "先在本机跑通，再把摸索出来的东西写成仓库里的文件。",
+        "Steward 不批准、不合并，只负责把 PR 养绿。",
+        "规则文件写清「谁能批、批到什么程度」，而不是靠口头约定。",
+        "指南已发布在本站，点开就跳转过去。"
+      ],
+      "access_note_zh": "站内页面，点开直接跳转"
+    }
+  ]
+}

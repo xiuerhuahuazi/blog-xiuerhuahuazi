@@ -1,0 +1,114 @@
+{
+  "id": "implement2",
+  "num": "",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "落地清单的后半：批准规则怎么定、合并与合并之后配什么。和上一节合起来是一份完整清单。",
+  "blocks": [
+    {
+      "t": "h3",
+      "en": "Approval",
+      "zh": "批准"
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Define risk levels, which are set based on the change, not the author.",
+            "定义风险等级，按改动而不是按作者来定。"
+          ],
+          [
+            "Start strict, and progressively relax as you see evidence.",
+            "一开始从严，看到证据再逐步放宽。"
+          ]
+        ],
+        [
+          [
+            "Reserve lenient approval paths for trusted authors.",
+            "对可信作者保留从宽的批准路径。"
+          ]
+        ],
+        [
+          [
+            "Bot approvals cannot be used to satisfy a required approval.",
+            "机器人批准不能用来满足「必须有人批准」的要求。"
+          ],
+          [
+            "Dismiss any approvals when new commits are pushed.",
+            "有新提交推上来时，撤销所有已给的批准。"
+          ]
+        ],
+        [
+          [
+            "Designate humans as the approvers for code and policies controlling auth, billing, CI, and release workflows, as well as installers.",
+            "把掌管认证（auth）、计费、CI、发布流程的代码与策略，以及安装程序，都指定由人来批准。"
+          ],
+          [
+            "Use CODEOWNERS and branch protection for this.",
+            "用 CODEOWNERS 和分支保护来做这件事。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Merging and post-merge",
+      "zh": "合并与合并之后"
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Set up a merge queue",
+            "配上合并队列"
+          ]
+        ],
+        [
+          [
+            "Experiment with feature flags",
+            "试一试功能开关"
+          ]
+        ],
+        [
+          [
+            "Launch to internal users first",
+            "先对内发布"
+          ]
+        ],
+        [
+          [
+            "Roll out in stages",
+            "分阶段发布"
+          ]
+        ],
+        [
+          [
+            "Create a one-step revert mechanism",
+            "做一个一步撤销机制"
+          ]
+        ],
+        [
+          [
+            "Build a set of evals by logging incidents and reverts",
+            "通过记录事故和撤销，攒出一套评测集"
+          ]
+        ],
+        [
+          [
+            "Rescore the reviewer any time you change its prompts, tools or model",
+            "每次改提示词、工具或模型，都重新给审查者打分"
+          ]
+        ],
+        [
+          [
+            "Track human effort, using reverts and incident rates as guardrails",
+            "跟踪人的投入，把撤销率和事故率当作护栏"
+          ]
+        ]
+      ]
+    }
+  ]
+}

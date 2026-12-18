@@ -1,0 +1,107 @@
+{
+  "id": "prompts",
+  "num": "01",
+  "level": 2,
+  "head_en": "Example prompts",
+  "head_zh": "示例提示词",
+  "gist_zh": "先看八条能直接照抄的提示词。它们覆盖了复现偶发失败、翻历史会话找纠正、跨系统挖根因、多视角拆方案、批量排序加复核、以及把草稿逐条核对代码库——共同点是「一个提示词就能让 Claude 自己搭出结构」。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Before diving into the technical details, I’d like to start with several example prompts to get you thinking about the possibilities with workflows:",
+          "进入技术细节之前，先给你几条示例提示词，让你感受一下工作流能做什么："
+        ]
+      ]
+    },
+    {
+      "t": "callout",
+      "s": [
+        [
+          "“This test fails maybe 1 in 50 runs.",
+          "「这个测试大概跑 50 次会失败 1 次。"
+        ],
+        [
+          "Set up a workflow to reproduce it.",
+          "搭一个工作流把它复现出来。"
+        ],
+        [
+          "Form competing theories about the race, and don't stop until one theory survives the evidence.“",
+          "对这场竞态提出几个互相竞争的理论，直到有一个理论扛住了所有证据。」"
+        ]
+      ]
+    },
+    {
+      "t": "callout",
+      "s": [
+        [
+          "“Using a workflow, go through my last 50 sessions and mine them for corrections I keep making and turn the recurring ones into `CLAUDE.md` rules”",
+          "「用工作流翻我最近 50 次会话，挖出我反复在纠正的那些点，把反复出现的部分写成 `CLAUDE.md` 规则」"
+        ]
+      ]
+    },
+    {
+      "t": "callout",
+      "s": [
+        [
+          "“Use a workflow to dig through #incidents in Slack for the past six months and find recurring root causes where nobody has filed a ticket.“",
+          "「用工作流翻 Slack 里 #incidents 频道最近半年的记录，找出反复出现、却没人建单的根因。」"
+        ]
+      ]
+    },
+    {
+      "t": "callout",
+      "s": [
+        [
+          "“Take my business plan and run a workflow where different agents tear it apart from an investor's, a customer's, and a competitor's perspective.”",
+          "「拿我的商业计划书跑一个工作流，让不同智能体分别从投资人、客户、竞争对手的角度把它拆一遍。」"
+        ]
+      ]
+    },
+    {
+      "t": "callout",
+      "s": [
+        [
+          "“Here's a folder of 80 resumes, use a workflow to rank them for the backend role and double-check the top ten.",
+          "「这是一个装了 80 份简历的文件夹，用工作流给后端岗位排序，再把前十名复核一遍。"
+        ],
+        [
+          "Interview me using the AskUserQuestion tool for a rubric.“",
+          "用 AskUserQuestion 工具采访我，得出一套评分标准。」"
+        ]
+      ]
+    },
+    {
+      "t": "callout",
+      "s": [
+        [
+          "“I need a name for this CLI tool.",
+          "「我要给这个命令行工具起个名字。"
+        ],
+        [
+          "Use a workflow to brainstorm a bunch of options and run a tournament to pick the top 3.“",
+          "用工作流先脑暴一堆候选，再跑一场锦标赛选出前三个。」"
+        ]
+      ]
+    },
+    {
+      "t": "callout",
+      "s": [
+        [
+          "“Use a workflow to rename our User model to Account everywhere.”",
+          "「用工作流把我们的 User 模型在所有地方重命名为 Account。」"
+        ]
+      ]
+    },
+    {
+      "t": "callout",
+      "s": [
+        [
+          "“Go through my blog post draft and verify every technical claim against the codebase using a workflow, I don't want to ship anything wrong.“",
+          "「用工作流把我博客草稿里每一条技术论断都对着代码库验证一遍，我不想发布任何错误的东西。」"
+        ]
+      ]
+    }
+  ]
+}

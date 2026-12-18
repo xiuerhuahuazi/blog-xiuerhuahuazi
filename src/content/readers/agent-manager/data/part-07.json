@@ -1,0 +1,78 @@
+{
+  "id": "steer",
+  "num": "06",
+  "level": 2,
+  "head_en": "Steer early, reset fast",
+  "head_zh": "早点纠偏，快速重开",
+  "gist_zh": "两次纠正失败就换新会话、重写 prompt——第三次纠正基本只是往上下文里堆垃圾。而便宜的回退（/rewind）让「先试一个更大胆的方案」变成低风险选择。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Best practice:</b> Watch the first minute and steer the agent.",
+          "<b>最佳实践：</b>头一分钟盯着，及时纠偏。"
+        ],
+        [
+          "As soon as you see it go off course, correct.",
+          "一看到它跑偏，马上纠正。"
+        ],
+        [
+          "If you've already made two failed attempts to correct the agent, start anew with a fresh session and better prompt.",
+          "如果你已经纠正失败两次，就换一个新会话、写一个更好的 prompt，重新开始。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Anti-pattern:</b> Adding a third or fourth attempt to correct the agent, instead of correcting the request.",
+          "<b>反模式：</b>第三次、第四次继续去纠正智能体，而不是回去纠正你提的那个需求。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "An experienced manager knows that if a capable person has a miss multiple times, the problem might be upstream with the instructions, context or scope.",
+          "有经验的经理知道：一个有能力的下属连着搞错几次，问题可能出在上游——指令、上下文或者范围。"
+        ],
+        [
+          "The agent version is explicit: as soon as the agent goes off course, hit Esc.",
+          "放到智能体身上很明确：它一跑偏，就按 Esc。"
+        ],
+        [
+          "If you've already made two failed attempts to correct the agent, clear the session and write a better prompt, incorporating the lessons you learned.",
+          "如果已经纠正失败两次，就清掉会话，把学到的教训写进一个更好的 prompt 再重来。"
+        ],
+        [
+          "A third attempt to correct the agent is mostly just more information that the model has to keep re-reading and re-processing (including failed attempts).",
+          "第三次纠正，基本上只是又往上下文里塞了一堆模型要反复重读、重处理的信息（包括失败的那几次）。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Cheap rollback is also changing the game.",
+          "便宜的回退也在改变玩法。"
+        ],
+        [
+          "/rewind rolls the code and conversation to an earlier point, making it low-risk to try a more ambitious approach first.",
+          "/rewind 能把代码和对话一起退回到之前某个点，所以先试一个更大胆的方案，风险很低。"
+        ],
+        [
+          "Good managers do the same with employees: if undoing a mistake is cheap, let them try an ambitious approach.",
+          "好的经理对下属也是这样：如果撤销错误很便宜，就让他们先试大胆的做法。"
+        ],
+        [
+          "Then run the retro afterwards, and generalize the fix into CLAUDE.md if applicable.",
+          "做完之后再复盘，能通用的修法就写进 CLAUDE.md。"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "source": "building-effective-agents.html",
+  "generatedAt": "2026-12-18T04:26:20.897Z",
+  "counts": {
+    "figure": 8,
+    "img": 8,
+    "table": 0,
+    "video": 0,
+    "pre": 0,
+    "h2": 9,
+    "h3": 21,
+    "p": 53,
+    "links": {
+      "total": 22,
+      "unique": 20
+    },
+    "article": {
+      "img": 8,
+      "table": 0,
+      "pre": 0,
+      "links": 25
+    }
+  },
+  "rawCounts": {
+    "img": 9,
+    "figure": 8,
+    "extraImg": "cover hero image (alt: Building effective agents) — not a content figure; excluded from figures.json"
+  },
+  "notes": [
+    "原始 HTML 共 9 个 img：8 个在 figure 内（正文配图），第 9 个是文章封面头图（class VYxBBq_CoverImage，alt 为 Building effective agents）。按装饰性题图处理，不计入配图，未收入 figures.json，也未设 meta.cover。",
+    "原始 HTML 的 8 个 figure 与 article.md 的 8 张图一一对应（图注为空 alt 的图片，由 defuddle 的下一行 figcaption 文本保留）；table=0、video=0、pre=0 一致。",
+    "article.md 修了 3 处列表缩进（并行化那组嵌套列表的层级）与 1 处 defuddle 抽取空格（*agent* -computer → *agent*-computer）；另外把 3 个有序列表项 `1. / 2. / 3.` 改为 `-` 列表标记（页面用 ol:true 渲染回编号），属抽取/格式修整，不是原文笔误。原文笔误备案为 0。",
+    "原文正文另有 Acknowledgments 区块（Written by Erik S. and Barry Zhang，以及编辑与客户致谢），未收入正文句对；作者与更新/致谢信息留在 meta.org_en / foot_zh / notes N1。",
+    "原文的引号样式有混用（如 see \"gate” 的直引号+弯引号、\"Agent\" 用直引号、其它处用弯引号）；data 里统一为印刷弯引号，属排版统一，不是语义笔误。原文写于 2024-12-19，2026-10-09 更新并增加了顶部 Note（正文已收入，notes N1 说明）。"
+  ]
+}

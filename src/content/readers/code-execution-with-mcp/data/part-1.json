@@ -1,0 +1,58 @@
+{
+ "id": "intro",
+ "num": "00",
+ "level": 0,
+ "head_en": "Introduction",
+ "head_zh": "引言",
+ "gist_zh": "MCP 已成为连接智能体与工具的事实标准，但工具一多，代价就显出来：所有工具定义预先塞进上下文，中间结果又来回穿过模型，拖慢速度、推高成本。这篇文章要讲的是：把 MCP 工具变成代码 API，让智能体写代码来调用。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "<a data-link='L1'>The Model Context Protocol (MCP)</a> is an open standard for connecting AI agents to external systems.",
+     "<a data-link='L1'>模型上下文协议（MCP）</a>是一套开放标准，用来把 AI 智能体连接到外部系统。"
+    ],
+    [
+     "Connecting agents to tools and data traditionally requires a custom integration for each pairing, creating fragmentation and duplicated effort that makes it difficult to scale truly connected systems.",
+     "传统上，要把智能体接到工具和数据，每一对组合都需要定制集成；这带来碎片化和重复劳动，让真正互联的系统难以规模化。"
+    ],
+    [
+     "MCP provides a universal protocol—developers implement MCP once in their agent and it unlocks an entire ecosystem of integrations.",
+     "MCP 提供了一套通用协议——开发者只要在自己的智能体里实现一次 MCP，就能解锁整个集成生态。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Since launching MCP in November 2024, adoption has been rapid: the community has built thousands of <a data-link='L2'>MCP servers</a>, <a data-link='L3'>SDKs</a> are available for all major programming languages, and the industry has adopted MCP as the de-facto standard for connecting agents to tools and data.",
+     "自 2024 年 11 月推出以来，MCP 的采用速度很快：社区构建了数千个 <a data-link='L2'>MCP 服务器</a>，<a data-link='L3'>SDK</a> 覆盖了所有主流编程语言，业界也已把 MCP 当作连接智能体与工具、数据的事实标准。<sup class='tn' data-note='N1'>1</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Today developers routinely build agents with access to hundreds or thousands of tools across dozens of MCP servers.",
+     "今天，开发者搭建的智能体动辄能访问几十个 MCP 服务器上的数百甚至数千个工具。"
+    ],
+    [
+     "However, as the number of connected tools grows, loading all tool definitions upfront and passing intermediate results through the context window slows down agents and increases costs.",
+     "然而，随着接入的工具越来越多，预先加载全部工具定义、并让中间结果穿过上下文窗口，会拖慢智能体并推高成本。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In this blog we'll explore how code execution can enable agents to interact with MCP servers more efficiently, handling more tools while using fewer tokens.",
+     "这篇博客将探讨：代码执行如何让智能体更高效地与 MCP 服务器交互，在接住更多工具的同时用更少的 token。"
+    ]
+   ]
+  }
+ ]
+}

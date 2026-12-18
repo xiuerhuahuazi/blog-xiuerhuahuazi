@@ -1,0 +1,115 @@
+{
+  "id": "rethink",
+  "num": "01",
+  "level": 2,
+  "head_en": "Rethinking the goal of code review",
+  "head_zh": "重想代码审查的目的",
+  "gist_zh": "审查的目的被重新定义了：不是问「有没有人读过」，而是问「这个改动可能出什么问题、该由哪道检查抓住」。同时它从「事后关卡」变成了「写的时候就顺手做」。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "With agents writing code, the volume of changes increases rapidly.",
+          "随着智能体（agent）开始写代码，改动的数量增长得极快。"
+        ],
+        [
+          "In our monorepo, we went from approximately 2,500 changes merging each day in May to over <a data-link='L1'>30,000</a> in September of this year.<sup class='tn' data-note='N1'>1</sup>",
+          "在我们的单仓（monorepo）里，5 月时每天大约有 2,500 个改动合并进来，到今年 9 月已经超过 <a data-link='L1'>30,000</a> 个。<sup class='tn' data-note='N1'>1</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "While Claude Code is not in our monorepo, it has a lot of pressure on it as well.",
+          "Claude Code 本身并不在这个单仓里，但它承受的压力同样很大。"
+        ],
+        [
+          "When you're moving fast like that, it becomes increasingly hard, if not impossible, to do code review manually, line by line.",
+          "当你以这种速度往前推时，逐行人工做代码审查会变得越来越难，甚至根本做不到。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Code review serves two purposes:",
+          "代码审查有两个目的："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Detect and correct bugs before they ship",
+            "在 bug 上线之前发现并纠正它"
+          ]
+        ],
+        [
+          [
+            "Develop a shared understanding of the codebase",
+            "形成对代码库的共同理解"
+          ]
+        ]
+      ],
+      "ol": true
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "While this article focuses primarily on the first goal, we'll discuss the second goal toward the end of the post.",
+          "本文主要谈第一个目的，第二个目的留到文末再说。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We view \"did someone read the code?\" as an imprecise measure of \"what could go wrong with this change, and what check - automated or human - is the right one to catch it?\"",
+          "在我们看来，「有人读过这段代码吗」只是对「这个改动可能出什么问题、该由哪道检查——自动的还是人工的——来抓住它」的一个不精确的衡量标准。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "This question also changed the timing of code review.",
+          "这个问题也改变了代码审查发生的时机。"
+        ],
+        [
+          "Traditionally, code review was a check performed after the fact, when the code was written, the PR was filed, and someone waited for someone else to take a look.",
+          "传统上，代码审查是事后的一道关卡：代码写完了、PR 提交了，然后一个人等着另一个人来看。"
+        ],
+        [
+          "Instead, we've integrated code review into the workflow.",
+          "而我们反过来，把代码审查嵌进了工作流。"
+        ],
+        [
+          "It's more like a spellcheck that you continuously do while writing.",
+          "它更像拼写检查——你在写的过程中就一直顺手在做。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The majority of changes have already been reviewed and corrected by Claude, at least once, before a human is asked to take a look.",
+          "大多数改动在被要求人工过目之前，已经至少被 Claude 审过、改过一次。"
+        ],
+        [
+          "In this way, we catch most of the routine bugs and reserve human attention for more high-level considerations.",
+          "这样一来，我们就把大部分常规 bug 拦了下来，把人的注意力留给更高层面的判断。"
+        ]
+      ]
+    }
+  ]
+}

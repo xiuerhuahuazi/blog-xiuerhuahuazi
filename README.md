@@ -1,6 +1,6 @@
 # blog-xiuerhuahuazi
 
-个人站点：**双语精读** + **技术手记**。纯静态页面，Python 生成，没有 CDN、没有第三方库；统计默认关闭（`src/site.json` 的 `analytics.code`），开启后只加载一份 GoatCounter 脚本。直接托管在 GitHub Pages。
+个人站点：**双语精读** + **技术手记**。纯静态页面：主体 Python 生成，46 篇精读由共享的 Node 构建器 `tools/reader-build/`（只用内置模块）在 build 时用同一套模板 / CSS / JS 渲染。没有 CDN、没有第三方库；统计默认关闭（`src/site.json` 的 `analytics.code`），开启后只加载一份 GoatCounter 脚本。直接托管在 GitHub Pages。
 
 线上地址：<https://xiuerhuahuazi.github.io/blog-xiuerhuahuazi/>
 
@@ -11,9 +11,11 @@ src/
   site.json                 站点配置：站名、导航、关于页文案、站点 URL
   content/
     posts/*.json            技术手记正文（唯一数据源）
-    readers.json            精读索引（由 import_readers.py 生成）
+    readers/<slug>/data/    精读内容数据（从 bilingual-readers 同步；part / meta / glossary / figures / links）
+    readers/<slug>/media/   精读媒体（外置，cloud 版）
     readers_curated.json    精读策展：分类、一句话导读、本期精读（首页主推）
-  readers/<slug>/           精读成品页（导入物，构建时原样复制）
+    reader_descriptions.json 精读 meta description（46 条）
+    reader_notes.json       读后笔记（build 时注入精读页）
   static/                   构建时原样复制到 dist/
     assets/site.css|js      全站样式与交互
     img/                    站点图片
@@ -27,14 +29,15 @@ src/
     about.html              关于
     404.html                404
     partials/               可复用片段（列表行、feature 卡、TOC、上下篇、标签…）
-    readers-shell/          注入精读成品页的顶栏、主题、CSS 与脚本
+    readers-shell/          精读页外壳：顶栏、主题、CSS 与脚本（build 时注入）
 tools/
   build.py                  生成 dist/（清空后全量重建）
   check.py                  链接 / 资源 / 锚点 / canonical 自检
   new_post.py               Markdown → 技术手记
-  import_readers.py         从双语精读项目导入成品
+  sync_readers.py           从 bilingual-readers 同步 data + media
+  reader-build/             vendor 的共享精读渲染器（build.mjs / template / style / app）
   oneoff/import_legacy.py   一次性抽取老文章（历史脚本）
-  blog/                     生成器内核：config / template / pages / markdown ...
+  blog/                     生成器内核：config / template / pages / markdown / readers_render ...
 tests/
   test_sitecheck.py         检查器回归测试（CI 会跑）
 docs/
@@ -65,7 +68,9 @@ python3 tools/check.py          # 检查 dist/ 的链接、目录索引、站内
 python3 -m unittest discover -s tests -v
 ```
 
-`build.py` 会先清空 `dist/`，再复制 `src/static/` 与 `src/readers/`，最后写页面；它不改写 `src/readers/`。
+`build.py` 会先清空 `dist/`，复制 `src/static/`，再用共享构建器把 46 篇精读从 `src/content/readers/<slug>/data` 渲染到 `dist/readers/<slug>/`（媒体从 `media/` 复制），最后写页面。**精读不再是入库的成品 HTML**；catalog 的 pairs/words/chars 在渲染后从页面里算出。
+
+需要 Python 3.12+ 与 Node 22+（仅内置模块，无 npm 依赖）。
 
 ## 新增一篇技术手记
 
@@ -97,20 +102,21 @@ slug: ssh-docker-alias
 
 ## 更新双语精读
 
-精读页由 `bilingual-annotated-reader` 技能在 `bilingual-readers/<slug>/` 里生成。发布到本站：
+精读内容在 `bilingual-readers/<slug>/data` 写作，博客只保存**数据**（`src/content/readers/<slug>/{data,media}`）——不再保存逐页成品 HTML。发布到本站：
 
 ```bash
-python3 tools/import_readers.py --src /path/to/bilingual-readers --force
+python3 tools/sync_readers.py --src ~/Documents/project/bilingual-readers   # 只同步 data + cloud/media；--check 可看差异
+# 新篇还要补 src/content/readers_curated.json 与 src/content/reader_descriptions.json
 python3 tools/build.py
 ```
 
-它会：
+`build.py` 做的事：
 
-1. 复制每个项目的 `cloud/`（HTML + 外置 `media/`，视频按需加载）到 `src/readers/<slug>/`；
-2. 注入站点外壳（品牌 / 全站导航 / 主题顶栏、深色主题、跨页过渡）与分享用的 `og:` 标签；
-3. 从 `data/meta.json`、`glossary.json`、`figures.json` 与页头统计里生成 `src/content/readers.json`。
+1. 用 `tools/reader-build/build.mjs` 对 46 篇数据各渲染一次（模板 / style / app 一份，`dist/assets/reader/` 共享 CSS/JS 外链，不再逐页内联）；
+2. 接站点外壳（顶栏 / 导航 / canonical / og / a11y / analytics / 读后笔记）并写回 `dist`——不改 `src/content`；
+3. 从渲染后的页面算 pairs/words/chars 与书架 catalog（按 published 倒序）。
 
-分类、一句话导读与「本期精读」是人工策展的，位置在 `src/content/readers_curated.json`（`featured` 指定首页大图卡）。注入用的 CSS / JS / 顶栏在 `src/templates/readers-shell/`。
+分类、一句话导读与「本期精读」在 `src/content/readers_curated.json`（`featured` 指定首页大图卡）。`src/templates/readers-shell/` 是外壳的 CSS/JS/HTML（build 时注入；`reader-build/src/` 是精读正文的共享模板）。
 
 ## 设计约定
 

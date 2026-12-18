@@ -1,0 +1,106 @@
+{
+  "id": "two-ways",
+  "num": "02",
+  "level": 2,
+  "head_en": "Two ways to get started",
+  "head_zh": "两条入口：自己敲 /ship，或者让管理员开",
+  "gist_zh": "开发者路径是本地命令，管理员路径是组织设置加策略文件；两条路可以并存，副作用都算在 token 上。",
+  "blocks": [
+    {
+      "t": "h3",
+      "en": "For developers: /ship it from Claude Code",
+      "zh": "开发者：在 Claude Code 里敲 /ship"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Developers can try Claude Ship on their own pull requests with the new <code>/ship</code> command in Claude Code.",
+          "开发者可以用 Claude Code 里新增的 <code>/ship</code> 命令，在自己的拉取请求上试用 Claude Ship。"
+        ],
+        [
+          "When a change is ready, they run <code>/ship</code>.",
+          "改动准备好后，敲一下 <code>/ship</code>。"
+        ],
+        [
+          "Claude pushes it, opens the PR, reviews the change, and works on feedback and failing checks to help get it ready to merge.",
+          "Claude 会把它推上去、开出 PR、审这次改动，再去处理评审意见和失败的检查，把它养到可以合并。"
+        ],
+        [
+          "What can merge depends on the developer’s permissions and the repository’s branch rules.",
+          "最终能不能合，取决于开发者的权限和仓库的分支规则。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig6"
+    },
+    {
+      "t": "h3",
+      "en": "For admins and engineering leaders: set the rules, one repository at a time",
+      "zh": "管理员与工程负责人：一次一个仓库，把规则定好"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Turning Claude Ship on for an entire repository puts it to work across a team’s pull requests automatically, under settings and an approval policy the team controls.",
+          "为整个仓库打开 Claude Ship 后，它就会在团队的所有拉取请求上自动干活，跑在团队自己设定的设置和审批策略之下。"
+        ],
+        [
+          "Developers don’t need to manually invoke the <code>/ship</code> command.",
+          "开发者不必再手动敲 <code>/ship</code>。"
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Admins choose where it runs.",
+            "管理员决定它在哪儿跑。"
+          ],
+          [
+            "An admin turns on Code Review and PR Steward for each repository. Claude Approvals starts when a connected repository has a policy file on its default branch, and an admin can turn it off.",
+            "Code Review 与 PR Steward 由管理员逐仓库打开；已连接的仓库只要默认分支上有策略文件，Claude Approvals 就会启动，管理员也可以把它关掉。<sup class='tn' data-note='N4'>4</sup>"
+          ]
+        ],
+        [
+          [
+            "Each repository gets the settings it needs.",
+            "每个仓库拿到自己需要的设置。"
+          ],
+          [
+            "Admins choose the review level (Quick, Standard, or Deep), choose when reviews run, and configure spend limits.",
+            "管理员可以选审查力度（Quick、Standard、Deep）、选什么时候跑审查，并配置花费上限。"
+          ]
+        ],
+        [
+          [
+            "Teams keep the tools they have.",
+            "团队现有的工具不动。"
+          ],
+          [
+            "Claude Ship works with existing branch protection and required checks.",
+            "Claude Ship 与现有的分支保护、必需检查是配合关系。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Teams set the pace.",
+          "节奏由团队自己定。"
+        ],
+        [
+          "They can start with one repository, choose a review level and when reviews run, set a monthly spend limit, and run their approval policy in observe mode until they trust it.",
+          "可以从一个仓库开始，挑一档审查力度、定什么时候跑，设一个月度花费上限，并让审批策略先在观察模式下跑，直到团队信得过为止。"
+        ]
+      ]
+    }
+  ]
+}

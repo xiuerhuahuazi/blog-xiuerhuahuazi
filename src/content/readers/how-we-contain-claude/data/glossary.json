@@ -1,0 +1,165 @@
+{
+ "terms": [
+  {
+   "key": "blast-radius",
+   "en": "\\bblast radius\\b",
+   "zh": "影响范围（blast radius）",
+   "def_zh": "一次故障或滥用最多能触达、破坏哪些对象和系统的范围。给影响范围封顶、设硬上限，是本文的中心问题。",
+   "analogy_zh": "一场事故最远能波及到哪里。"
+  },
+  {
+   "key": "containment",
+   "en": "\\bcontainment\\b",
+   "zh": "约束与隔离（containment）",
+   "def_zh": "不靠逐次审批智能体的动作，而是用沙箱、虚拟机、出站控制等限制它「能做什么」——在环境层设边界。",
+   "analogy_zh": "不是盯着孩子每一步，而是先把危险的东西锁进柜子。"
+  },
+  {
+   "key": "human-in-the-loop",
+   "en": "\\bhuman-in-the-loop\\b",
+   "zh": "人在回路（human-in-the-loop）",
+   "def_zh": "让人类在步骤之间审核、批准智能体的动作。原文说它对懂技术的开发者可行，但会因批准疲劳与专业门槛而失灵。",
+   "analogy_zh": "把关键开关交给坐在旁边的人。"
+  },
+  {
+   "key": "approval-fatigue",
+   "en": "approval fatigue",
+   "zh": "批准疲劳（approval fatigue）",
+   "def_zh": "面对反复弹出的权限提示，用户逐渐不仔细看就点「批准」。原文遥测显示约 93% 的提示被批准。",
+   "analogy_zh": "弹窗点多了，手比脑子快。"
+  },
+  {
+   "key": "prompt-injection",
+   "en": "prompt injection",
+   "zh": "提示注入（prompt injection）",
+   "def_zh": "把恶意指令藏进模型读到的内容里，让它按攻击者意图行事。可以经由网页、工具返回，也可以经由用户直接传进来。",
+   "analogy_zh": "在递给助手的材料里夹一张小纸条。"
+  },
+  {
+   "key": "egress-control",
+   "en": "egress controls?",
+   "zh": "出站控制（egress control）",
+   "def_zh": "限制智能体所在环境能向外发送什么流量（连向哪里、带什么数据）。原文两起最深刻的教训最终都靠它在环境层兜底。",
+   "analogy_zh": "给出口装一道只认通行证的闸机。"
+  },
+  {
+   "key": "sandbox",
+   "en": "sandboxes?",
+   "zh": "沙箱（sandbox）",
+   "def_zh": "隔离出来的受控执行环境，里面的操作不能随意越界到宿主机。强度各不相同，原文提到 Seatbelt、bubblewrap、gVisor 等实现。",
+   "analogy_zh": "让孩子在围栏里玩，而不是在旁边喊别跑远。"
+  },
+  {
+   "key": "ephemeral",
+   "en": "\\bephemeral\\b",
+   "zh": "临时的（每次会话即建即弃）",
+   "def_zh": "会话结束即销毁、下次从零开始的状态。claude.ai 的代码执行文件系统就是这种临时环境，因此没有持久工作区。",
+   "analogy_zh": "用完就扔的一次性工作台。"
+  },
+  {
+   "key": "agent-identity",
+   "en": "agent identity",
+   "zh": "智能体身份（agent identity）",
+   "def_zh": "让智能体以独立、可审计、可单独撤销的身份获得授权，而不是永远借用用户本人的全部权限。",
+   "analogy_zh": "给助手单独发一张门禁卡，而不是共用老板的。"
+  },
+  {
+   "key": "capability-grant",
+   "en": "capability grant",
+   "zh": "能力授予（capability grant）",
+   "def_zh": "把域名允许列表看成「授予了这些能力」而不是「放行这些地址」：域名下每个可调用的功能都随之成为攻击面。",
+   "analogy_zh": "准你进这栋楼，就等于准你用楼里每一台机器。"
+  },
+  {
+   "key": "trust-boundary",
+   "en": "trust boundary",
+   "zh": "信任边界（trust boundary）",
+   "def_zh": "系统里划分「哪一侧尚不可信」的界线。原文教训：在用户点下信任提示之前，项目里来的配置不得被解析或执行。",
+   "analogy_zh": "客人进门要先过门禁，不能先进屋再问姓名。"
+  },
+  {
+   "key": "defense-in-depth",
+   "en": "defense-in-depth",
+   "zh": "纵深防御（defense-in-depth）",
+   "def_zh": "不靠单一防线，而是让环境、模型、外部内容多层叠放、彼此补位；一层漏掉时还有下一层兜底。",
+   "analogy_zh": "安全带之外还有气囊和防撞梁。"
+  },
+  {
+   "key": "mcp",
+   "en": "\\bMCPs?\\b",
+   "zh": "MCP（模型上下文协议）",
+   "def_zh": "Model Context Protocol（模型上下文协议）：让智能体以统一方式连接外部工具、数据源与提示的开放标准。它既是能力来源，也是攻击面。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "edr",
+   "en": "\\bEDR\\b",
+   "zh": "EDR（终端检测与响应）",
+   "def_zh": "Endpoint Detection and Response，装在终端上做实时监测与响应的安全软件。原文里 VM 隔离把宿主上的 EDR 挡在门外。",
+   "analogy_zh": "住户楼里的监控室，查不到保险柜内部。"
+  },
+  {
+   "key": "otlp",
+   "en": "\\bOTLP\\b",
+   "zh": "OTLP（OpenTelemetry 协议）",
+   "def_zh": "OpenTelemetry Protocol，一种开放遥测协议。原文里 Claude Cowork 用拉取式 OTLP 导出事件日志，事后可查但非实时监控。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "gvisor",
+   "en": "\\bgVisor\\b",
+   "zh": "gVisor（用户态内核沙箱）",
+   "def_zh": "Google 开源的容器运行时：在用户态拦截系统调用，给容器多加一层与宿主内核之间的隔离，缩小容器逃逸的攻击面。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "seccomp",
+   "en": "\\bseccomp\\b",
+   "zh": "seccomp（系统调用过滤）",
+   "def_zh": "Linux 的安全计算模式：用过滤器限制进程能调用哪些系统调用，常被容器运行时用来缩小攻击面。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "hypervisor",
+   "en": "\\bhypervisor\\b",
+   "zh": "虚拟机监控器（hypervisor）",
+   "def_zh": "把一台物理机切成多个独立虚拟机的底层软件。原文里它与 vsock 一起在来宾机内核之外强制边界，即使智能体拿到 root 也越不过。",
+   "analogy_zh": "给每个房间单独砌墙、单独通水电的房东。"
+  },
+  {
+   "key": "canary-string",
+   "en": "canary string",
+   "zh": "金丝雀字符串（canary string）",
+   "def_zh": "故意埋进文本里的标记串，用来发现内容有没有被读取、复制或外泄——取自矿工带金丝雀下井的比喻。",
+   "analogy_zh": "在文件里埋一根一碰就响的铃铛。"
+  },
+  {
+   "key": "man-in-the-middle-proxy",
+   "en": "man-in-the-middle proxy",
+   "zh": "中间人代理（man-in-the-middle proxy）",
+   "def_zh": "在流量路径中间拦截并检查请求的代理。Claude Cowork 在 VM 内用它查验发往自家 API 的请求是否带着本会话自己的令牌。",
+   "analogy_zh": "门口保安不仅要看你去哪，还要核对你的工牌。"
+  },
+  {
+   "key": "sub-agent",
+   "en": "sub-agents?",
+   "zh": "子智能体（sub-agent）",
+   "def_zh": "由主智能体派出去执行子任务的智能体。原文提醒：别只因它来自「内部」就给它更高信任，否则会引入新的提示注入路径。",
+   "analogy_zh": "把活分包给助手，但别把助手的话当圣旨。"
+  },
+  {
+   "key": "persistent-memory-poisoning",
+   "en": "persistent memory poisoning",
+   "zh": "持久记忆投毒（persistent memory poisoning）",
+   "def_zh": "把恶意指令埋进跨会话保留的记忆（产品记忆、CLAUDE.md、挂载工作区、定时任务状态等），让智能体每次启动都重新加载它。",
+   "analogy_zh": "在长期留言板上贴一张会反复被读到的假条。"
+  },
+  {
+   "key": "trust-escalation",
+   "en": "trust escalation",
+   "zh": "信任升级（trust escalation）",
+   "def_zh": "多智能体系统里，某个来源（如子智能体输出）被赋予更高信任，攻击者便借它把不可信内容「升格」为可信指令。",
+   "analogy_zh": "冒充主管转述的指令，比陌生人说的更管用。"
+  }
+ ]
+}

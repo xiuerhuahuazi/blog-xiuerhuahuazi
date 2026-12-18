@@ -1,0 +1,136 @@
+{
+  "id": "intro",
+  "num": "",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "智能体要面对成百上千种工具：如果所有定义都预先塞进上下文，成本高还容易选错。Anthropic 因此发布三项功能——按需发现工具的 Tool Search Tool、用代码编排工具调用的 Programmatic Tool Calling、用示例说明用法的 Tool Use Examples。下面是它们各自要解决的问题与用法。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "The future of AI agents is one where models work seamlessly across hundreds or thousands of tools.",
+          "人工智能体的未来，是模型能在成百上千种工具之间无缝协作。"
+        ],
+        [
+          "An IDE assistant that integrates git operations, file manipulation, package managers, testing frameworks, and deployment pipelines.",
+          "比如一个 IDE 助手，能整合 git 操作、文件操作、包管理器、测试框架和部署流水线。"
+        ],
+        [
+          "An operations coordinator that connects Slack, GitHub, Google Drive, Jira, company databases, and dozens of MCP servers simultaneously.",
+          "又比如一个运营协调者，同时连接 Slack、GitHub、Google Drive、Jira、公司数据库和几十台 MCP 服务器。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "To <a data-link='L1'>build effective agents</a>, they need to work with unlimited tool libraries without stuffing every definition into context upfront.<sup class='tn' data-note='N1'>1</sup>",
+          "要<a data-link='L1'>构建高效的智能体</a>，它们得能使用无限的工具库，又不必一开始就把所有定义塞进上下文。<sup class='tn' data-note='N1'>1</sup>"
+        ],
+        [
+          "Our blog article on using <a data-link='L2'>code execution with MCP</a> discussed how tool results and definitions can sometimes consume 50,000+ tokens before an agent reads a request.",
+          "我们那篇讲<a data-link='L2'>用 MCP 做代码执行</a>的博客文章谈到：在智能体读到一条请求之前，工具结果和工具定义有时就能吃掉 50,000+ 个 token。"
+        ],
+        [
+          "Agents should discover and load tools on-demand, keeping only what's relevant for the current task.",
+          "智能体应当按需发现并加载工具，只保留与当前任务相关的那部分。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Agents also need the ability to call tools from code.",
+          "智能体还需要能够从代码里调用工具。"
+        ],
+        [
+          "When using natural language tool calling, each invocation requires a full inference pass, and intermediate results pile up in context whether they're useful or not.",
+          "用自然语言发起工具调用时，每一次调用都要跑一遍完整的推理，而且中间结果无论有用没用，都会堆在上下文里。"
+        ],
+        [
+          "Code is a natural fit for orchestration logic, such as loops, conditionals, and data transformations.",
+          "而对于循环、条件判断、数据转换这类编排逻辑，代码是天然合适的载体。"
+        ],
+        [
+          "Agents need the flexibility to choose between code execution and inference based on the task at hand.",
+          "智能体需要能根据手头的任务，灵活地在代码执行与推理之间做选择。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Agents also need to learn correct tool usage from examples, not just schema definitions.",
+          "智能体还需要从示例中学会正确使用工具，而不仅仅依赖 schema 定义。"
+        ],
+        [
+          "JSON schemas define what's structurally valid, but can't express usage patterns: when to include optional parameters, which combinations make sense, or what conventions your API expects.<sup class='tn' data-note='N2'>2</sup>",
+          "JSON Schema 能定义什么在结构上合法，却表达不了使用模式：什么时候该带上可选参数、哪些组合才有意义、你的 API 预期什么惯例。<sup class='tn' data-note='N2'>2</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Today, we're releasing three features that make this possible:",
+          "今天，我们发布三项功能，让这些成为可能："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<b>Tool Search Tool,</b> which allows Claude to use search tools to access thousands of tools without consuming its context window",
+            "<b>工具搜索工具</b>（Tool Search Tool），它让 Claude 用搜索工具触及数千种工具，而不占用自己的上下文窗口"
+          ]
+        ],
+        [
+          [
+            "<b>Programmatic Tool Calling</b>, which allows Claude to invoke tools in a code execution environment reducing the impact on the model’s context window",
+            "<b>程序化工具调用</b>（Programmatic Tool Calling），它让 Claude 在代码执行环境里调用工具，从而减轻对模型上下文窗口的占用"
+          ]
+        ],
+        [
+          [
+            "<b>Tool Use Examples</b>, which provides a universal standard for demonstrating how to effectively use a given tool",
+            "<b>工具使用示例</b>（Tool Use Examples），它提供了一套通用标准，用来示范如何有效地使用某个工具"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In internal testing, we’ve found these features have helped us build things that wouldn’t have been possible with conventional tool use patterns.",
+          "在内部测试中，我们发现这些功能帮我们做出了传统工具使用模式做不到的东西。"
+        ],
+        [
+          "For example, <b><a data-link='L3'>Claude for Excel</a></b> uses Programmatic Tool Calling to read and modify spreadsheets with thousands of rows without overloading the model’s context window.",
+          "例如，<b><a data-link='L3'>Claude for Excel</a></b> 借助程序化工具调用，读写拥有数千行的电子表格，而不会让模型的上下文窗口过载。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Based on our experience, we believe these features open up new possibilities for what you can build with Claude.",
+          "根据我们的经验，我们相信这些功能为「用 Claude 能做出什么」打开了新的可能。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "vid1"
+    }
+  ]
+}

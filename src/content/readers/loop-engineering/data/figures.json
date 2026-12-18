@@ -1,0 +1,108 @@
+{
+ "figures": [
+  {
+   "id": "fig1",
+   "alt_en": "Loop 1: Agent loop diagram",
+   "title_zh": "第一层：智能体循环",
+   "caption_zh": "请求进入模型，模型在 Action 与 Observation 之间反复调工具；「Repeat until done」把循环收敛成结果。",
+   "how_to_read": [
+    "看下面的小环：Model 与 Tools 之间有两条箭头，右出的是 Action（模型动手），左回的是 Observation（工具结果回到上下文）。",
+    "看上面的入口：Request 只有一条箭头进 Model，说明这一层只处理「一次请求怎么做完」。",
+    "看横向：循环不结束就不算完，直到模型不再调工具，箭头才指向 Result。"
+   ],
+   "takeaway_zh": "这一层只解决「能不能把活干完」。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig2",
+   "alt_en": "Docs writer agent loop diagram",
+   "title_zh": "文档智能体的第一层",
+   "caption_zh": "同一个循环换上具体角色：文档改进请求进来，模型规划并起草改动，沙箱工具负责克隆、读、写，最后产出带 diff 与描述的 Pull Request。",
+   "how_to_read": [
+    "看 Tools 框：Sandbox tools 下面写着 Clone, read, write——这是文档智能体实际能碰的三类动作。",
+    "看右端：Result 被具体化成 Pull request，括号里是 Diff + description，也就是这次「做完」的交付物。",
+    "对比 fig1：拓扑完全一样，变的只是每个框里的名字。"
+   ],
+   "takeaway_zh": "换任务只换框里的名字，循环结构不变。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig3",
+   "alt_en": "Loop 2: Verification loop diagram",
+   "title_zh": "第二层：验证循环",
+   "caption_zh": "在智能体循环外面再套一层：Result 交给 Grader，按 Rubric / eval 打分；Pass 才进 Done，不合格就沿绿线 Retry with feedback 回到 Model。",
+   "how_to_read": [
+    "看蓝色虚线框：Agent loop 被整体包住，说明验证在「外层」，不是塞进循环内部。",
+    "看绿色 Grader：它是唯一的判断点，输入是 Result，输出只有 Pass 或 Retry。",
+    "看绿色回线：反馈直接回到 Model，而不是回到 Tools——改的是下一次怎么想，不是上一个动作。"
+   ],
+   "takeaway_zh": "验证循环把「交付」变成「打分—重试」。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig4",
+   "alt_en": "Docs writer verification loop diagram",
+   "title_zh": "文档智能体的验证循环",
+   "caption_zh": "文档智能体版：Grader 检查 Links resolve 与 CI passes，不合格就带着反馈重试，合格才 Done。",
+   "how_to_read": [
+    "看 Grader 里的两行：Links resolve、CI passes——这是文档任务最硬的验收条件。",
+    "看 Retry 回线：它回到 Model，而不是回到 Pull request，说明修的是生成过程。",
+    "看右端 Done：从 Grader 出去，不是从智能体出去——通过与否由评分器决定。"
+   ],
+   "takeaway_zh": "验收标准写进评分器，才能无人值守地重试。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig5",
+   "alt_en": "Loop 3: Event loop diagram",
+   "title_zh": "第三层：事件驱动循环",
+   "caption_zh": "事件触发之后，跑的仍是一个完整的验证循环；结果落到 System update（Service improves），再以 New events 回到触发器。",
+   "how_to_read": [
+    "看紫色外圈：Event trigger → … → System update → New events → Event trigger，这是常驻系统的那一层。",
+    "看虚线嵌套：Agent loop 与 Verification loop 都缩在事件循环里面，说明事件层不重写工作逻辑，只负责「什么时候跑」。",
+    "看紫色终点框：System update 写着 Service improves——这一层的产出是系统状态变化，不是一份文档。"
+   ],
+   "takeaway_zh": "事件循环把智能体变成系统里常驻的组件。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig6",
+   "alt_en": "Docs writer event loop diagram",
+   "title_zh": "文档智能体的事件循环",
+   "caption_zh": "Slack 的 #docs-plz 消息就是 Event trigger；跑完验证循环后落到 Docs enhancement（Merged, live, discoverable），新请求再回到起点。",
+   "how_to_read": [
+    "看顶部：Slack message 下面标了 #docs-plz——触发源具体到一个频道。",
+    "看右下：Docs enhancement 下面三个词 Merged, live, discoverable，是「真的上线了」的三个条件。",
+    "看最外圈：New request 绕回 Slack message，说明这是一个持续在线的服务，不是一次性任务。"
+   ],
+   "takeaway_zh": "触发器接进日常工具，智能体才会被真正用起来。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig7",
+   "alt_en": "Loop 4: Hill climbing loop diagram",
+   "title_zh": "第四层：爬坡循环",
+   "caption_zh": "Engine analysis 从 Traces 里找出问题，沿红色 Harness improvements 箭头把改动写回内层；紫色 New events 是事件循环自己的回线，两条线作用不同。",
+   "how_to_read": [
+    "看右侧红色块：Engine analysis 的输入是 Traces，输出是 Harness improvements——这是「分析 → 改配置」的闭环。",
+    "看红色箭头：它从右侧直接指向内层的 Tools，不是绕回顶部；紫色 New events 才是回到 Event trigger 的那条线。",
+    "看三层虚线嵌套：Agent ⊂ Verification ⊂ Event，最外面才是这层爬坡；越外层，改动越「元」。"
+   ],
+   "takeaway_zh": "四层里唯一自动化「改进」的一层，也是复利所在。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig8",
+   "alt_en": "Docs writer hill climbing loop diagram",
+   "title_zh": "文档智能体的爬坡循环",
+   "caption_zh": "Engine analysis 跨 trace 发现问题、提交修改 prompt 或工具的请求；请求落实后，下一轮运行就能用上新配置。",
+   "how_to_read": [
+    "看 Engine analysis 的两行：Detects issues across traces, files prompt or tool change——先发现问题，再落成改动请求。",
+    "看红色 Harness improvements：它指向 Sandbox tools，说明改的是工具与配置层，不是模型权重。",
+    "看两条回线：紫色 New request 回到 Slack message 触发下一轮；红色箭头只负责把改进送进内层，二者不要混。"
+   ],
+   "takeaway_zh": "改进以「请求」的形式落地，不是静默改掉。",
+   "frame_note_zh": ""
+  }
+ ]
+}

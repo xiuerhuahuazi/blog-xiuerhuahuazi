@@ -1,0 +1,57 @@
+{
+ "id": "steering",
+ "num": "04",
+ "level": 2,
+ "head_en": "Steering Claude to write memory",
+ "head_zh": "引导 Claude 写记忆",
+ "gist_zh": "要告诉它记忆是干什么用的，别规定怎么用。给强模型设「只记录失败」这类固定规则，反而吃掉记忆带来的大半增益；而给老模型补「先读记忆、再验证假说」的提示，几乎能让得分翻倍——同一条引导，对不同代际的模型作用完全不同。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    ["We’ve found that it helps to tell Claude what memory is for, but not <i>how</i> to use it.", "我们发现，告诉 Claude 记忆是干什么用的、但不规定<i>怎么</i>用，效果更好。"],
+    ["On CL-Bench, we simply told Claude that a memory folder was available.", "在 CL-Bench 上，我们只是告诉 Claude「有一个记忆文件夹可用」。"],
+    ["That general guidance was enough for Opus 4.7 and Opus 5 to use memory effectively, and it gave both a noticeable boost in performance (Figure 3).", "这条笼统的提示就足以让 Opus 4.7 和 Opus 5 有效地使用记忆，并给两者的表现带来明显提升（图 3）。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["We also tested giving the models specific rules about what they should write to memory, with one rule per test.", "我们也试过给模型规定「该往记忆里写什么」的具体规则，每次测试只给一条规则。"],
+    ["We compared how much each model gained from memory with each rule against how much it gained without it.", "我们比较了每条规则下模型从记忆里得到的增益，和没有这条规则时的增益。"],
+    ["When we set a rule to “record only failures,” both Opus 5 and Opus 4.7 lost much of the performance boost that memory gave them (Figure 5, right).<sup class='tn' data-note='N6'>6</sup>", "当我们把规则设成「只记录失败」时，Opus 5 和 Opus 4.7 都丢掉了记忆带来的一大部分增益（图 5 右）。<sup class='tn' data-note='N6'>6</sup>"],
+    ["For stronger models, giving them freedom to judge salience was more effective than setting fixed rules in advance, and those rules could end up weakening performance.", "对更强的模型来说，让它们自主判断显著性，比事先设定固定规则更有效；那些规则反而可能削弱表现。"]
+   ]
+  },
+  { "t": "fig", "fig": "fig5" },
+  {
+   "t": "p",
+   "s": [
+    ["Left: Sonnet 4.6 on the CL-Bench database task with and without prompting to guide memory usage.", "左：Sonnet 4.6 在 CL-Bench 数据库题上，有无「引导记忆用法」提示的对比。"],
+    ["Right: how much each model’s gain from memory changed when it was told to record only failures.", "右：被告知「只记录失败」后，各模型从记忆中所得的增益变化。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["We also noticed that steering helped older models the most.", "我们还注意到，这类引导对较老的模型帮助最大。"],
+    ["For instance, Sonnet 4.6 often didn’t read files from its memory directory and failed to test its theories about why an answer was wrong.", "例如，Sonnet 4.6 经常不去读记忆目录里的文件，也没有去验证自己关于「答案为何错误」的假说。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["In this case, prompting Claude to read its memory files before answering—and then to explicitly test its theories—nearly doubled its benchmark score (Figure 5, left).", "在这个例子里，提示 Claude 在回答前读记忆文件、然后再明确验证自己的假说，几乎让它的基准得分翻倍（图 5 左）。"],
+    ["Sonnet 5 does this on its own.", "Sonnet 5 自己就会这么做。"],
+    ["Without being prompted to, it read its memory before answering 9 out of 10 times.", "没人提示，它也有十次里有九次在回答前读了记忆。"],
+    ["By comparison, Sonnet 4.6 did this less than half of the time.", "相比之下，Sonnet 4.6 这样做的时候不到一半。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["With frontier Claude models, we typically give simple guidance to create memory notes when a person asks them to or when something is clearly worth remembering, and we leave that judgment up to Claude.", "对前沿的 Claude 模型，我们通常只给简单指引：当用户要求它记、或明显有值得记住的东西时，就写记忆笔记；这个判断交给 Claude 自己做。"]
+   ]
+  }
+ ]
+}

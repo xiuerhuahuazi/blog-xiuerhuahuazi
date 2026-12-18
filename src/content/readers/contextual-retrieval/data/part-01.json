@@ -1,0 +1,114 @@
+{
+  "id": "intro",
+  "num": "",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "模型要回答专业问题，往往得先查资料。RAG 把知识库切成块、做成向量索引，再用 BM25 补上精确的词面匹配；但块一旦被切出来，就可能丢掉「这是谁、什么时候、在说什么」的上下文。作者提出上下文检索：给每块补一段专属说明再建索引。小知识库（不到 200,000 token）也可以直接把全文塞进提示词；提示词缓存让它更快更省。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "For an AI model to be useful in specific contexts, it often needs access to background knowledge.",
+          "AI 模型想在特定场景里派上用场，往往需要访问背景知识。"
+        ],
+        [
+          "For example, customer support chatbots need knowledge about the specific business they're being used for, and legal analyst bots need to know about a vast array of past cases.",
+          "例如，客服聊天机器人需要了解自己正在服务的那家企业的具体业务，法律分析机器人则需要知道大量以往案例。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Developers typically enhance an AI model's knowledge using Retrieval-Augmented Generation (RAG).",
+          "开发者通常用检索增强生成（Retrieval-Augmented Generation，RAG）来增强 AI 模型的知识。"
+        ],
+        [
+          "RAG is a method that retrieves relevant information from a knowledge base and appends it to the user's prompt, significantly enhancing the model's response.",
+          "RAG 是一种方法：它从知识库中检索相关信息，把它追加到用户的提示词后面，从而显著增强模型的回答。"
+        ],
+        [
+          "The problem is that traditional RAG solutions remove context when encoding information, which often results in the system failing to retrieve the relevant information from the knowledge base.",
+          "问题在于，传统的 RAG 方案在编码信息时会剥离上下文，这常常导致系统无法从知识库中检索到相关信息。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In this post, we outline a method that dramatically improves the retrieval step in RAG.",
+          "在这篇文章里，我们介绍一种能大幅改进 RAG 检索环节的方法。"
+        ],
+        [
+          "The method is called \"Contextual Retrieval\" and uses two sub-techniques: Contextual Embeddings and Contextual BM25.",
+          "这个方法叫「上下文检索」（Contextual Retrieval），它用了两个子技术：上下文化向量嵌入（Contextual Embeddings）和上下文化 BM25（Contextual BM25）。"
+        ],
+        [
+          "This method can reduce the number of failed retrievals by 49% and, when combined with reranking, by 67%.",
+          "该方法能把检索失败的数量减少 49%；如果再和重排（reranking）结合，可减少 67%。"
+        ],
+        [
+          "These represent significant improvements in retrieval accuracy, which directly translates to better performance in downstream tasks.",
+          "这些是检索准确率的显著提升，也会直接转化为下游任务中更好的表现。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "You can easily deploy your own Contextual Retrieval solution with Claude with <a data-link='L1'>our cookbook</a>.",
+          "照着<a data-link='L1'>我们的 cookbook</a>，你可以轻松用 Claude 部署自己的上下文检索（Contextual Retrieval）方案。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "A note on simply using a longer prompt",
+      "zh": "关于「干脆用更长的提示词」的一点说明"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Sometimes the simplest solution is the best.",
+          "有时候，最简单的办法就是最好的办法。"
+        ],
+        [
+          "If your knowledge base is smaller than 200,000 tokens (about 500 pages of material), you can just include the entire knowledge base in the prompt that you give the model, with no need for RAG or similar methods.<sup class='tn' data-note='N1'>1</sup>",
+          "如果你的知识库小于 200,000 token（大约 500 页材料），你只需把整个知识库直接放进给模型的提示词里，不需要 RAG 或类似方法。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "A few weeks ago, we released <a data-link='L2'>prompt caching</a> for Claude, which makes this approach significantly faster and more cost-effective.",
+          "几周前，我们为 Claude 发布了<a data-link='L2'>提示词缓存</a>（prompt caching），让这种做法明显更快、也更省钱。"
+        ],
+        [
+          "Developers can now cache frequently used prompts between API calls, reducing latency by > 2x and costs by up to 90% (you can see how it works by reading our <a data-link='L3'>prompt caching cookbook</a>).<sup class='tn' data-note='N2'>2</sup>",
+          "开发者现在可以在 API 调用之间缓存常用的提示词，让延迟降低超过 2 倍、成本最多降低 90%（想了解原理，可以读我们的<a data-link='L3'>提示词缓存 cookbook</a>）。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "However, as your knowledge base grows, you'll need a more scalable solution.",
+          "不过，随着知识库增长，你会需要一个更具扩展性的方案。"
+        ],
+        [
+          "That's where Contextual Retrieval comes in.",
+          "这正是上下文检索（Contextual Retrieval）要登场的地方。"
+        ]
+      ]
+    }
+  ]
+}

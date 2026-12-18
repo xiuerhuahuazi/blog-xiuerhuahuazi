@@ -1,0 +1,99 @@
+{
+  "id": "tools",
+  "num": "04",
+  "level": 2,
+  "head_en": "Never add or remove tools mid-session",
+  "head_zh": "永远不要在会话中途增删工具",
+  "gist_zh": "工具属于被缓存的前缀，增删一次就废掉整段对话的缓存。计划模式的做法是「工具集不变，把 EnterPlanMode / ExitPlanMode 做成工具」；工具太多则用 defer_loading 发轻量桩，让模型按需发现。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Changing the tool set in the middle of a conversation is one of the most common ways people break prompt caching.",
+          "在对话中途更换工具集，是人们最常踩的破坏提示缓存的坑之一。"
+        ],
+        [
+          "It seems intuitive—you should only give the model tools you think it needs right now.",
+          "这看起来理所当然——你只该给模型它当下需要的工具。"
+        ],
+        [
+          "But because tools are part of the cached prefix, adding or removing a tool invalidates the cache for the entire conversation.",
+          "但工具属于被缓存的前缀，增删一个工具会让整段对话的缓存全部失效。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Using Plan Mode to design around the cache",
+      "zh": "用计划模式绕开缓存约束做设计"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<a data-link='L4'>Plan Mode</a> is a great example of designing features around caching constraints.",
+          "<a data-link='L4'>计划模式（Plan Mode）</a>就是围绕缓存约束设计功能的一个好例子。"
+        ],
+        [
+          "The intuitive approach would be: when the user enters plan mode, swap out the tool set to only include read-only tools, but that would break the cache.",
+          "直觉做法是：用户进入计划模式时，把工具集换成只含只读工具，但那样会破坏缓存。"
+        ],
+        [
+          "Instead, we keep <i>all</i> tools in the request at all times and use EnterPlanMode and ExitPlanMode as tools themselves.",
+          "我们的做法是让请求里<i>始终</i>带着全部工具，而把 EnterPlanMode 和 ExitPlanMode 本身做成工具。"
+        ],
+        [
+          "When the user toggles Plan Mode on, the agent gets a system message explaining that it's in Plan Mode and what the instructions are: explore the codebase, don't edit files, and call ExitPlanMode when the plan is complete.",
+          "当用户打开计划模式，智能体会收到一条系统消息，说明它现在处于计划模式以及该做什么：探索代码库、不要改文件、计划完成后调用 ExitPlanMode。"
+        ],
+        [
+          "The tool definitions never change.",
+          "工具定义从不改变。"
+        ],
+        [
+          "This has a bonus benefit: because EnterPlanMode is a tool the model can call itself, it can autonomously enter plan mode when it detects a hard problem, without any cache break.",
+          "这还有个额外好处：因为 EnterPlanMode 是模型自己能调用的工具，它可以在发现难题时自主进入计划模式，而不破坏缓存。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Use tool search to defer instead of remove",
+      "zh": "用工具搜索延迟加载，而不是删除"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The same principle applies to our <a data-link='L5'>tool search tool</a>.",
+          "同样的原则也适用于我们的<a data-link='L5'>工具搜索工具</a>。"
+        ],
+        [
+          "Claude Code can have dozens of MCP tools loaded, and including all of them in every request would be expensive, but removing them mid-conversation would break the cache.",
+          "Claude Code 可能加载了几十个 MCP 工具，把它们全放进每个请求里太贵，而在对话中途删掉它们又会破坏缓存。"
+        ],
+        [
+          "Our solution: `defer_loading`.",
+          "我们的解法是：`defer_loading`。"
+        ],
+        [
+          "Instead of removing tools, we send lightweight stubs ( just the tool name, with `defer_loading: true`) that the model can “discover” via tool search when needed.",
+          "我们不删工具，而是发送轻量的桩（只带工具名，加上 `defer_loading: true`），模型需要时可以通过工具搜索去「发现」它们。"
+        ],
+        [
+          "The full tool schemas are only loaded when the model selects them.",
+          "完整的工具 schema 只在模型选中它们时才加载。"
+        ],
+        [
+          "This keeps the cached prefix stable because the same stubs are always present in the same order.",
+          "这样被缓存的前缀就稳定了：同一批桩，永远以同样的顺序存在。"
+        ],
+        [
+          "You can also use the <a data-link='L5'>tool search tool</a> through our API to simplify this.",
+          "你也可以通过我们的 API 使用<a data-link='L5'>工具搜索工具</a>，省掉这些麻烦。"
+        ]
+      ]
+    }
+  ]
+}

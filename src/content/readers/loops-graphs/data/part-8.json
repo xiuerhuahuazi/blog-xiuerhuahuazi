@@ -1,0 +1,122 @@
+{
+ "id": "open-the-gate-on-blast-radius-not-on-con",
+ "num": "08",
+ "level": 2,
+ "head_en": "Open the gate on blast radius, not on confidence",
+ "head_zh": "闸门按影响半径开，不按置信度开",
+ "gist_zh": "把工作按「出错后多难逆转」分三档；置信度只能放在证据链最后，因为它是模型唯一能影响的输入。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Most write-ups build a confidence score, set a threshold, and let anything above it through.",
+     "大多数文章的做法是构建一个置信度评分，设定一个阈值，然后让所有高于阈值的结果通过。"
+    ],
+    [
+     "That is the wrong variable.",
+     "选错了变量。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Confidence is the weakest input in that decision, for a reason that is easy to miss: it is the only one the model can influence.",
+     "置信度是这项决策中最不可靠的输入，原因很容易被忽略：它是模型唯一能够影响的输入。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The strong variable is what happens if the change is wrong.",
+     "真正有力的变量是：如果改动有误，会发生什么。"
+    ],
+    [
+     "Sort work by how expensive the mistake is to undo:",
+     "按撤销错误的代价对工作进行分类："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Reversible and contained.",
+     "可逆且影响范围有限。"
+    ],
+    [
+     "A copy change, a test, an isolated function with coverage.",
+     "一处文案改动、一个测试、一个有测试覆盖的独立函数。"
+    ],
+    [
+     "One bad merge costs a revert, so this lane can open first.",
+     "一次错误的合并只需回退即可撤销，因此这条通道可以最先开放。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Reversible but wide.",
+     "可逆，但影响范围广。"
+    ],
+    [
+     "A shared utility, a schema addition, anything a dozen callers touch.",
+     "一个共享工具函数、数据模式中的一项新增内容，或任何有十来个调用方会用到的东西。"
+    ],
+    [
+     "Gate on deterministic checks plus a clean trajectory.",
+     "以确定性检查通过且轨迹无异常作为闸门的放行条件。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Hard to reverse.",
+     "难以撤销。"
+    ],
+    [
+     "Migrations, deletions, anything writing to production data or moving money.",
+     "迁移、删除，以及任何写入生产数据或转移资金的操作。"
+    ],
+    [
+     "This lane does not open, regardless of score.",
+     "无论评分多少，这条通道都不开放。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "That third row is not a threshold set very high.",
+     "第三行并不是把阈值设得很高。"
+    ],
+    [
+     "It is a lane that does not open, and the distinction matters because thresholds get adjusted and closed lanes do not.",
+     "它是一条不开放的通道，这个区别很重要，因为阈值会被调整，而关闭的通道不会。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Inside an open lane the gate reads evidence in order: deterministic results, then the trajectory of this run, then how often work from this node has been rolled back before, and the model's own assessment last.",
+     "在开放的通道内，闸门按顺序读取证据：先看确定性结果，再看本次运行的轨迹，接着看这个节点产出的工作过去被回滚的频率，最后才看模型自身的评估。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig4"
+  }
+ ]
+}

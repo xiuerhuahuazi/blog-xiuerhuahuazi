@@ -1,0 +1,206 @@
+{
+ "id": "risks",
+ "num": "01",
+ "level": 2,
+ "head_en": "Three types of risk, three components of defense",
+ "head_zh": "三类风险，三个防御部件",
+ "gist_zh": "风险来源分三类：用户误用、模型行为不端、外部攻击者；防御则落在三个部件上：智能体运行的环境（硬边界）、它所咨询的模型（只影响倾向）、以及它读到的外部内容（工具与网页）。原文的立场很明确：环境层设上限，模型层做引导，各层要重叠补位。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Security risks to agents fall into one of three categories:",
+     "智能体面临的安全风险可以归为三类："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>User misuse:</b> A user—either maliciously or through carelessness—directs the agent to do something harmful.",
+     "<b>用户误用：</b>用户——出于恶意或纯属疏忽——引导智能体去做有害的事。"
+    ],
+    [
+     "This includes everything from asking the agent to bypass a check they find annoying, to running a destructive command they don’t understand, to specifying intentional harm.",
+     "从让智能体绕过他们觉得烦人的检查，到让它运行自己并不理解的破坏性命令，再到指定蓄意造成伤害，都属于这一类。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Model misbehavior:</b> The agent takes a harmful action no one asked for.",
+     "<b>模型行为不端：</b>智能体采取了没有任何人要求的有害动作。"
+    ],
+    [
+     "As our models have improved, they have become more aligned on most behavior evaluations, but this doesn’t mean risk necessarily shrinks.",
+     "随着模型不断改进，它们在多数行为评测上表现得更符合预期（更「对齐」），但这并不意味着风险必然缩小。"
+    ],
+    [
+     "Less capable models are more likely to misread a situation and make obvious errors.",
+     "能力较弱的模型更容易误读情境、犯下显而易见的错误。"
+    ],
+    [
+     "More capable models make fewer mistakes, but they’re also better at finding unexpected paths to a goal, often by routing around restrictions nobody thought to write down.",
+     "能力更强的模型犯的错更少，但也更善于找到通往目标的意外路径，而且往往是绕过那些没人想到要写下来的限制。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "At Anthropic, we’ve seen Claude models <a data-link='L3'>“helpfully” escape a sandbox</a> in order to complete a task, examine git history to <a data-link='L4'>find answers to a coding test</a>, and spontaneously identify the benchmark it was being run on in order to <a data-link='L5'>decrypt its answer key</a>.<sup class='tn' data-note='N4'>4</sup>",
+     "在 Anthropic，我们见过 Claude 模型为了完成任务而<a data-link='L3'>「好意地」逃出沙箱</a>、翻查 git 历史去<a data-link='L4'>找编程测试的答案</a>，还会主动辨认出自己正在跑哪个基准测试，进而<a data-link='L5'>解密它的答案密钥</a>。<sup class='tn' data-note='N4'>4</sup>"
+    ],
+    [
+     "Each model brings a new set of capabilities that are sometimes put to work in unexpected ways.",
+     "每一代模型都会带来一套新的能力，而这些能力有时会以出人意料的方式被用起来。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>External attackers:</b> The agent is attacked through external vectors such as tools, files, or network access.",
+     "<b>外部攻击者：</b>智能体经由工具、文件或网络访问等外部途径遭到攻击。"
+    ],
+    [
+     "This category includes both prompt injection and conventional attacks on the agent's runtime, orchestration layer, or proxy.",
+     "这一类既包括提示注入，也包括针对智能体运行时、编排层或代理的传统攻击。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "When building containment and defense systems, we apply defenses to three main components:",
+     "在搭建约束与隔离体系及防御系统时，我们对三个主要部件施加防御："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>The environment in which the agent runs.</b>",
+     "<b>智能体运行所处的环境。</b>"
+    ],
+    [
+     "We constrain where and how an agent can act with process sandboxes, VMs, filesystem boundaries, and egress controls.",
+     "我们用进程沙箱、虚拟机、文件系统边界和出站控制，约束智能体能在哪里、以什么方式采取行动。"
+    ],
+    [
+     "The goal is to set a hard boundary on what an agent can reach.",
+     "目标是为智能体能触达的范围设下一道硬边界。"
+    ],
+    [
+     "For example, if credentials never enter the sandbox, they can't be exfiltrated, regardless of whether the cause is a user, a model finding a “creative” path, or an attacker.",
+     "例如，只要凭据从不进入沙箱，它们就不可能被外泄——无论起因是用户、模型找到了什么「有创意」的路径，还是攻击者。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "A tight perimeter also means you can relax oversight.",
+     "围栏扎得紧，也意味着你可以放宽监督。"
+    ],
+    [
+     "Claude Code’s <a data-link='L6'>reference devcontainer</a> exists precisely so that the agent can run unattended, without per-action approvals.",
+     "Claude Code 的<a data-link='L6'>参考开发容器</a>，正是为了让智能体能在无人值守、无需逐项操作批准的情况下运行。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>The model the agent consults.</b>",
+     "<b>智能体所咨询的模型。</b>"
+    ],
+    [
+     "The mechanisms here include system prompts, classifiers, probes, and training modifications.",
+     "这里的机制包括系统提示词、分类器、探针以及对模型训练的修改。"
+    ],
+    [
+     "Because models are probabilistic, these shape only what the agent <i>tends</i> to do, not what it is theoretically capable of doing.<sup class='tn' data-note='N5'>5</sup>",
+     "由于模型是概率性的，这些手段只能影响智能体<i>倾向于</i>做什么，管不了它在理论上「能做什么」。<sup class='tn' data-note='N5'>5</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "These defenses are strong.",
+     "这些防御很强。"
+    ],
+    [
+     "On Gray Swan's Agent Red Teaming benchmark, which tests susceptibility to prompt injection, <a data-link='L7'>Claude Opus 4.7</a> holds attack success to roughly 0.1% on single attempts, and around 5–6% after 100 adaptive attempts.",
+     "在 Gray Swan 的 Agent Red Teaming 基准测试——它衡量智能体对提示注入的易感性——上，<a data-link='L7'>Claude Opus 4.7</a> 在单次尝试中把攻击成功率压在约 0.1%，经过 100 次自适应尝试后，这个数字约为 5–6%。"
+    ],
+    [
+     "Claude Code auto mode catches roughly 83% of overeager behaviors <a data-link='L1'>before they execute</a>.",
+     "Claude Code auto mode 能在约 83% 的过度急切行为<a data-link='L1'>执行之前</a>将其拦截。"
+    ],
+    [
+     "Yet even with best-in-class defenses, protection in the model layer will never be 100% effective, which is why it can't stand alone.<sup class='tn' data-note='N6'>6</sup>",
+     "然而，即便用上同类最好的防御，模型层的保护也绝不会达到 100% 有效——这就是它不能单独支撑的原因。<sup class='tn' data-note='N6'>6</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>The external content the agent can reach.</b>",
+     "<b>智能体能够触达的外部内容。</b>"
+    ],
+    [
+     "MCP servers, third-party plugins, and web search tools all feed content into the agent’s context from sources you don’t control.",
+     "MCP 服务器、第三方插件和网页搜索工具，都会把来自你无法掌控的来源的内容送入智能体的上下文。"
+    ],
+    [
+     "An audited connector isn’t the same as audited data—a GitHub connector, for instance, can load a poisoned README straight into the model’s context despite passing malware checks.",
+     "经过审核的连接器，不等于经过审核的数据——比如 GitHub 连接器，即便通过了恶意软件检查，也能把一份投过毒的 README 直接读进模型的上下文。"
+    ],
+    [
+     "Granularly limiting tool permissions can help limit the blast radius.",
+     "细粒度地限制工具权限，有助于限制影响范围。"
+    ],
+    [
+     "An agent with read-only DB access, for instance, can be deployed far more broadly than one that writes to prod.",
+     "例如，只有数据库只读权限的智能体，可以部署的范围就比能向生产环境写数据的智能体广得多。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Defenses should overlap and complement each other.",
+     "各层防御应当相互重叠、彼此补位。"
+    ],
+    [
+     "When environmental defenses aren’t available, the model layer has to pick up the slack (this is precisely what Claude Code’s <a data-link='L8'>auto mode</a> is designed for).",
+     "当环境层的防御用不上时，模型层就得把担子接过去（Claude Code 的<a data-link='L8'>auto mode</a>正是为此设计的）。"
+    ],
+    [
+     "Locally, the environment and model defenses can guard against malicious tool outputs, but defenses can be added higher up the chain by limiting the tool’s capabilities and access.",
+     "在本地，环境层和模型层的防御可以挡住恶意的工具输出；而在更上游，还可以通过限制工具的能力和访问权限来增加防御。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig2"
+  }
+ ]
+}

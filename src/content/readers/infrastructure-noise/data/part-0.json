@@ -1,0 +1,73 @@
+{
+  "id": "intro",
+  "num": "",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "这篇 Anthropic 研究的核心提醒：智能体编程评测跑的是什么，不只取决于模型，也取决于运行时的资源与执行方式。同一模型、同一套任务，仅基础设施配置不同就能让 Terminal-Bench 2.0 的分数相差 6 个百分点。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Agentic coding benchmarks like SWE-bench and Terminal-Bench are commonly used to compare the software engineering capabilities of frontier models—with top spots on leaderboards often separated by just a few percentage points.<sup class='tn' data-note='N1'>1</sup>",
+          "像 SWE-bench 和 Terminal-Bench 这样的智能体编程基准测试，常被用来比较前沿模型的软件工程能力——而排行榜上名列前茅的模型之间，往往只差几个百分点。<sup class='tn' data-note='N1'>1</sup>"
+        ],
+        [
+          "These scores are often treated as precise measurements of relative model capability and increasingly inform decisions about which models to deploy.",
+          "这些分数常被视为模型相对能力的精确度量，也越来越多地影响「该部署哪个模型」的决策。"
+        ],
+        [
+          "However, we’ve found that infrastructure configuration alone can produce differences that exceed those margins.",
+          "然而，我们发现，仅凭基础设施配置，就能制造出超过这些差距的分数差异。"
+        ],
+        [
+          "In internal experiments, the gap between the most- and least-resourced setups on Terminal-Bench 2.0 was 6 percentage points (p < 0.01).<sup class='tn' data-note='N2'>2</sup>",
+          "在内部实验中，Terminal-Bench 2.0 上资源最多与资源最少的配置之间，差距达到 6 个百分点（p < 0.01）。<sup class='tn' data-note='N2'>2</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Static benchmarks score a model's output directly—the runtime environment doesn’t factor into the result.",
+          "静态基准测试直接给模型的输出打分——运行环境不会影响结果。"
+        ],
+        [
+          "Agentic coding evals are different: models are given a full environment where they write programs, run tests, install dependencies, and iterate over multiple turns.",
+          "智能体编程评测则不同：模型会得到一个完整的环境，在其中写程序、跑测试、安装依赖，并经历多轮迭代。"
+        ],
+        [
+          "The runtime is no longer a passive container, but an integral component of the problem-solving process.",
+          "运行时不再只是一个被动的容器，而是解题过程中不可分割的组成部分。"
+        ],
+        [
+          "Two agents with different resource budgets and time limits aren't taking the same test.",
+          "资源预算和时间限制不同的两个智能体，参加的并不是同一场考试。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Eval developers have begun accounting for this.",
+          "评测的开发者已经开始把这一点考虑进去。"
+        ],
+        [
+          "Terminal-Bench 2.0, for instance, specifies recommended CPU and RAM on a per-task basis in their latest 2.0 release.",
+          "例如，Terminal-Bench 2.0 在其最新的 2.0 版本中，按任务给出了推荐的 CPU 与内存（RAM）规格。"
+        ],
+        [
+          "However, specifying resources isn't the same as enforcing them consistently.",
+          "然而，规定资源并不等于一致地执行这些规定。"
+        ],
+        [
+          "Moreover, we discovered that enforcement methodology can change what the benchmark ends up actually measuring.",
+          "更进一步，我们发现，执行方法本身就可能改变这个基准最终实际测到的东西。"
+        ]
+      ]
+    }
+  ]
+}

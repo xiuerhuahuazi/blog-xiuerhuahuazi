@@ -1,0 +1,249 @@
+{
+ "id": "super-agent",
+ "num": "01",
+ "level": 2,
+ "head_en": "1. Super-agent",
+ "head_zh": "1. 超级智能体",
+ "gist_zh": "作者先讲「为什么现在的智能体不够用」：单个会话是工作单位、会话彼此隔离，多任务的上限变成了人的注意力。由此提出超级智能体的四个特征（连续、高效、主动、持久），并指出它们不可能由单个 ReAct 循环提供，只能来自系统架构——这正是后面五节要讲的东西。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Over the past year, coding agents and other single-task agents have shown that models can use tools to solve complex problems while needing less and less continuous monitoring and step-by-step intervention from humans.",
+     "过去一年里，编码智能体（coding agent）和其他单任务智能体已经证明：模型能够使用工具解决复杂问题，而需要人类持续监控、逐步干预的地方越来越少。"
+    ],
+    [
+     "Models have also become better at coordinating multiple agents, which makes it practical to organize and schedule work across sessions.",
+     "模型在协调多个智能体方面也变得更强，这使得跨会话地组织和调度工作变得可行。"
+    ],
+    [
+     "As people take less part in low-level execution, their role is gradually moving up to higher-level decisions and sign-off.",
+     "随着人们越来越少参与底层的执行，人的角色正逐渐上移到更高层的决策和签字确认。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Better models have also enabled new applications.",
+     "更好的模型也带来了新的应用。"
+    ],
+    [
+     "Recently, many personal agents have appeared.",
+     "最近出现了很多个人智能体（personal agent）。"
+    ],
+    [
+     "They connect directly to everyday messaging, calendar, email, and work platforms, monitor the feeds, and help with tasks.",
+     "它们直接接入日常使用的即时通讯、日历、邮件和工作平台，盯着信息流，帮忙处理任务。"
+    ],
+    [
+     "Personal agents are only one application of this always-online, event-driven way of working.",
+     "个人智能体只是「始终在线、事件驱动」这种工作方式的一种应用。"
+    ],
+    [
+     "This way of working is not specific to personal use and is also valuable in commercial work such as software development.",
+     "这种工作方式并不是个人使用所独有的，在软件开发这类商业工作里同样有价值。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "However, today's mainstream agent designs struggle to support this way of working across many tasks or a whole team.",
+     "然而，当今主流的智能体设计难以支撑这种工作方式去覆盖许多任务、乃至整个团队。"
+    ],
+    [
+     "Agents still use a single session as the basic unit of work, and sessions are isolated from one another.",
+     "智能体仍然以单个会话为基本工作单位，而会话与会话之间彼此隔离。"
+    ],
+    [
+     "A user running several tasks in parallel has to switch between sessions by hand and remember what each one contains.",
+     "一个并行跑着几件事的用户，不得不手工在会话之间来回切换，还要记住每个会话里有什么。"
+    ],
+    [
+     "In our experience, a person can usually follow only 3 to 5 active sessions at once.",
+     "按我们的经验，一个人通常只能同时照看 3 到 5 个活跃会话。<sup class='tn' data-note='N2'>2</sup>"
+    ],
+    [
+     "With these designs, a single task is limited by model capability, but multi-tasking is limited by human attention.",
+     "在这些设计下，单个任务的上限是模型能力，但多任务的上限是人的注意力。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Adding CLIs, MCP, or external connectors to an existing local single-session agent lets it receive external messages, but its basic limitations remain.",
+     "给现有的本地单会话智能体加上命令行（CLI）、MCP 或外部连接器，能让它接收外部消息，但它的基本局限还在。"
+    ],
+    [
+     "It still runs in one synchronous session that blocks on long operations, contexts from different tasks get mixed together, and everything stops whenever the local device goes offline.",
+     "它仍然跑在一个同步会话里，遇到长操作就阻塞；不同任务的上下文会混在一起；只要本地设备离线，一切都停下来。"
+    ],
+    [
+     "Keeping such a setup running takes a lot of manual effort.",
+     "维持这样一套东西运转，需要大量手工操作。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Getting past these limits means decoupling the agent from any single, manually driven session.",
+     "要越过这些限制，就得把智能体从「任何一个需要人手动驱动的会话」上解耦出来。"
+    ],
+    [
+     "Instead, the agent should be one continuous entity that keeps its context across sessions and works on several complex tasks at once, without the tasks interfering with each other.",
+     "更合适的做法是，让智能体成为一个连续的实体：它跨会话保留自己的上下文，同时处理几个复杂任务，而任务之间互不干扰。"
+    ],
+    [
+     "We call this kind of agent and its system architecture a <b>Super-agent</b>.",
+     "我们把这种智能体连同它的系统架构称为<b>超级智能体（Super-agent）</b>。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "For example, our internal Super-agent instance, which runs on DeepSeek Harness, can continue the same development task across IM and GitHub.",
+     "举个例子：我们内部那个跑在 DeepSeek Harness 上的超级智能体实例，能让同一个开发任务在 IM 和 GitHub 之间接着做下去。"
+    ],
+    [
+     "It also monitors feedback in public group chats and, even when no one @-mentions it, finds root causes on its own and opens Pull Requests to fix them:",
+     "它还会盯着公开群聊里的反馈，即使没人 @ 它，也会自己找出根因、开 Pull Request 修掉："
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig1"
+  },
+  {
+   "t": "fig",
+   "fig": "fig2"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "We believe a Super-agent has four basic characteristics:",
+     "我们认为超级智能体有四个基本特征："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "<b>Continuous:</b> Users can interact with it directly where they already work, such as IM chats and GitHub comments, and it always feels like one agent.",
+      "<b>连续（Continuous）：</b>用户可以直接在自己本来工作的地方——比如 IM 聊天和 GitHub 评论——与它交互，始终感觉面对的是同一个智能体。"
+     ],
+     [
+      "They never have to wonder whether session X has information Y in its context.",
+      "他们从不需要琢磨「会话 X 的上下文里到底有没有信息 Y」。"
+     ],
+     [
+      "For example, if a user asks for Plan A in IM and later switches to Plan B in a GitHub Pull Request comment, the agent understands the change and adjusts what it is doing.",
+      "例如，用户在 IM 里先要求方案 A，后来在 GitHub 的 Pull Request 评论里改成方案 B，智能体能理解这个变化，并调整自己正在做的事。"
+     ]
+    ],
+    [
+     [
+      "<b>Productive:</b> It responds quickly and completes several complex tasks in parallel, each to a high standard.",
+      "<b>高效（Productive）：</b>它反应快，并且能并行完成几个复杂任务，每一个都做到高标准。"
+     ],
+     [
+      "It can take the next instruction before the previous command or task has finished.",
+      "上一条命令或任务还没结束，它就能接下一条新指令。"
+     ]
+    ],
+    [
+     [
+      "<b>Proactive:</b> It does not wait for step-by-step instructions.",
+      "<b>主动（Proactive）：</b>它不等一步一步的指令。"
+     ],
+     [
+      "It monitors events in its environment, acts on anything worth handling, and stays quiet otherwise.",
+      "它监视环境里的事件，该处理的处理，其余时候保持安静。"
+     ]
+    ],
+    [
+     [
+      "<b>Persistent:</b> It is always online, connects directly to the user's real working environments, and recovers automatically from anomalies during long-running operation.",
+      "<b>持久（Persistent）：</b>它永远在线，直连用户真实的工作环境，并在长时间运行中出现异常时自动恢复。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "No single ReAct loop can provide all four characteristics at once, so they have to come from the system architecture around it.",
+     "没有任何一个 ReAct 循环能同时提供这四种特征，所以它们只能来自它周围的系统架构。"
+    ],
+    [
+     "Similar design constraints tend to produce similar architectures.",
+     "相似的设计约束，往往会导出相似的架构。"
+    ],
+    [
+     "When the goal is an always-online system that responds to environmental events concurrently, we expect personal agents and agents for commercial work such as software development to end up with similar designs.",
+     "当目标是「一个始终在线、并发响应环境事件的系统」时，我们预计个人智能体和软件开发这类商业工作用的智能体，最终会收敛到相似的设计。"
+    ],
+    [
+     "Building such a system also raises many problems much like those long studied in computer systems, so many classic design ideas from that field apply here too.",
+     "构建这样的系统，也会引出许多计算机系统领域早已长期研究过的问题，因此那个领域的许多经典设计思路在这里同样适用。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Implementations will vary, but we think five modules form the basic framework that supports these characteristics.",
+     "具体实现会各不相同，但我们认为有五个模块构成了支撑这些特征的基本框架。"
+    ],
+    [
+     "The two-level architecture (Section 2) provides both continuous interaction and productive concurrency.",
+     "两层架构（第 2 节）同时提供连续的交互和高效的并发。"
+    ],
+    [
+     "The event-driven design (Section 3) makes the agent proactive.",
+     "事件驱动设计（第 3 节）让智能体变得主动。"
+    ],
+    [
+     "Full-duplex multi-channel interaction (Section 4) keeps each exchange with users both continuous and productive.",
+     "全双工多通道交互（第 4 节）让每一次与用户的交流既连续又高效。"
+    ],
+    [
+     "Separating compute, state, and environments (Section 5), together with a Watchdog (Section 6), keeps the agent persistently online across devices and lets it recover from anomalies on its own.",
+     "把计算、状态和环境分开（第 5 节），再加上看门狗（第 6 节），让智能体跨设备持久在线，并能自行从异常中恢复。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The diagram below gives an overview of the Super-agent architecture.",
+     "下图给出超级智能体架构的全貌。"
+    ],
+    [
+     "The modules labeled [2] through [6] are covered in Sections 2 through 6:",
+     "标着 [2] 到 [6] 的模块分别对应第 2 节到第 6 节："
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig3"
+  }
+ ]
+}

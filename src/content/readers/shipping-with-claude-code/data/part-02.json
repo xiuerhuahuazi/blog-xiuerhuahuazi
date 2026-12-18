@@ -1,0 +1,127 @@
+{
+  "id": "ship",
+  "num": "01",
+  "level": 2,
+  "head_en": "THE POST-PR PROCESS",
+  "head_zh": "开完 PR 之后的流程",
+  "gist_zh": "三个智能体 各管一段。先认清「哪一步在哪跑」：前三行用的是你自己的会话，最后一行才是 Anthropic 的云。这张表是全文的坐标系。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "After you've opened a PR, you want to find issues, address issues, and make a final decision on if the change can be merged.",
+          "开完 PR 之后，你要做三件事：找出问题、解决问题，最后判断这次改动能不能合并。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Claude Ship is three agents that tackle this work: Code Review, PR Steward (beta), and Claude Approvals (beta).",
+          "Claude Ship 是接手这段工作的三个智能体：代码审查（Code Review）、PR Steward（公测）和 Claude Approvals（公测）。"
+        ],
+        [
+          "Code Review is generally available, and the other two are in beta.",
+          "代码审查已正式可用，另外两个还在公测。<sup class='tn' data-note='N1'>1</sup>"
+        ],
+        [
+          "/ship is a command you run yourself in Claude Code to try Claude Ship on your own pull requests.",
+          "<code>/ship</code> 是你在 Claude Code 里自己敲的命令，用来在自己的 PR 上试这套 Claude Ship。"
+        ],
+        [
+          "It comes with the latest version of Claude Code, and it works even before an admin has turned on any of the agents.",
+          "它随最新版 Claude Code 一起装上；管理员一个 智能体 都还没开的时候，它也能用。"
+        ],
+        [
+          "You can partially automate the first two steps today.",
+          "前两步今天就可以先部分自动化。"
+        ],
+        [
+          "The last step is a decision that you set in your branch protections and (if your team adopts one) your policy file.",
+          "最后一步是个决定：写进你的分支保护，团队如果采用了策略文件，也写进策略文件。"
+        ],
+        [
+          "Here is how it breaks down using the three agents that are part of Claude Ship:",
+          "按 Claude Ship 这三个 智能体 来拆，就是下面这张表："
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        [
+          "You want Claude to",
+          "你想让 Claude 做的事"
+        ],
+        [
+          "Run",
+          "用哪条"
+        ],
+        [
+          "Where it runs",
+          "在哪里跑"
+        ]
+      ],
+      "rows": [
+        [
+          [
+            "Find bugs before anyone else looks",
+            "在别人看之前先把 bug 找出来"
+          ],
+          [
+            "`/code-review`",
+            "`/code-review`"
+          ],
+          [
+            "Your session",
+            "你自己的会话"
+          ]
+        ],
+        [
+          [
+            "Open a PR, review it and keep working on what comes back",
+            "开一个 PR、审一遍，再继续处理回来的反馈"
+          ],
+          [
+            "`/ship`",
+            "`/ship`"
+          ],
+          [
+            "Your session",
+            "你自己的会话"
+          ]
+        ],
+        [
+          [
+            "Look after a PR you already opened",
+            "照看一个你已经开好的 PR"
+          ],
+          [
+            "`/steward`",
+            "`/steward`"
+          ],
+          [
+            "Your session",
+            "你自己的会话"
+          ]
+        ],
+        [
+          [
+            "Do this across a team's PRs automatically",
+            "在团队的 PR 上自动做这些事"
+          ],
+          [
+            "Claude Ship",
+            "Claude Ship"
+          ],
+          [
+            "Anthropic's cloud by default, set up by your team",
+            "默认跑在 Anthropic 的云上，由你的团队配置"
+          ]
+        ]
+      ]
+    }
+  ]
+}

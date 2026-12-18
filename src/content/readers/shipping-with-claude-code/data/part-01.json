@@ -1,0 +1,125 @@
+{
+  "id": "intro",
+  "num": "",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "这篇要解决的是一个很具体的痛点：PR 一开，你就被各种小活反复打断。作者给的不是口号，而是三层可落地的接手方式——本地命令、仓库里的规则文件、团队策略。",
+  "blocks": [
+    {
+      "t": "callout",
+      "s": [
+        [
+          "After you open a pull request, hand the follow up to Claude Code using /ship. Here's how to dial in your preferences to stay in flow.",
+          "开完一个拉取请求（PR）之后，把后续的收尾工作交给 Claude Code 的 <code>/ship</code>。下面讲怎么把你的偏好调到位，好让自己一直待在心流里。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When you open a pull request, there's usually a bunch of follow-up work to be done:",
+          "每开一个 PR，通常都有一堆后续工作要做："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "CI fails",
+            "持续集成（CI）挂了"
+          ]
+        ],
+        [
+          [
+            "A review comes back with six comments",
+            "一次评审回来，带了六条评论"
+          ]
+        ],
+        [
+          [
+            "A main merge creates a conflict",
+            "主干合并过来，产生了冲突"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "They're all tiny little tasks, but each one takes you off your focus work.",
+          "每一件都是零碎的小活，但每一件都会把你从正在专注的事情上拽走。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "On the Claude Code team, an agent commonly does this follow-up work.",
+          "在 Claude Code 团队，这类收尾工作通常由一个智能体来做。"
+        ],
+        [
+          "For example, it can pick up an issue a reviewer found, so when the author gets back, the PR has already been updated once.",
+          "比如，审查者发现的一个问题它可以接手改掉，等作者回来时，这个 PR 已经被更新过一轮了。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In my experience this is a more productive and enjoyable way to code.",
+          "以我的经验，这样写代码效率更高，也更舒服。"
+        ],
+        [
+          "It minimizes context switching and keeps me in a flow state.",
+          "它把上下文切换压到最低，让我能一直待在心流状态里。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We've talked about the process the Claude Code team uses for code review <a data-link='L1'>here</a>, and about the verification process underneath it <a data-link='L2'>here</a>.",
+          "Claude Code 团队做代码审查的流程，我们<a data-link='L1'>之前写过</a>；它底下那套验证流程，也<a data-link='L2'>之前写过</a>。"
+        ],
+        [
+          "This post is about getting your own repository set up to do this using some of the new functionality we recently added with the <a data-link='L3'>Claude Ship launch</a>.",
+          "<b>本文要讲的是，怎么把你自己的仓库也配成能这么做</b>——用的正是我们最近随<a data-link='L3'>Claude Ship 发布</a>加上的那部分新功能。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "It's for a developer or tech lead whose team works on GitHub and who doesn't have admin privileges.",
+          "它面向的是在 GitHub 上协作、但自己没有管理员权限的开发者或技术负责人。"
+        ],
+        [
+          "You can start on your own right now by running a few commands, and save what you learn to files in your repo for the team to review.",
+          "你现在就可以自己动手，跑几条命令开始，再把摸索出来的东西写进仓库里的文件，交给团队去看。"
+        ],
+        [
+          "Admins only need to get involved if your team wants agents doing this automatically on the team's PRs.",
+          "只有当团队想让智能体在大家的 PR 上自动做这些事时，才需要管理员介入。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "You're still the architect of the process, so you're defining what to build, how to build it, and what the bar for merging is.",
+          "这个流程的设计者仍然是你：做什么、怎么做、合并的门槛定在哪，都由你来定。"
+        ]
+      ]
+    }
+  ]
+}

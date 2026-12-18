@@ -1,0 +1,57 @@
+{
+  "id": "availability",
+  "num": "05",
+  "level": 2,
+  "head_en": "Availability",
+  "head_zh": "可用性：谁能用、怎么计费",
+  "gist_zh": "能用的是 Team / Enterprise 加 GitHub；计费按 token，观察模式也计费；ZDR、HIPAA、CMEK 三类组织用不了。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Claude Ship is available on Claude Team and Enterprise plans for repositories on GitHub.",
+          "Claude Ship 面向 Claude Team 与 Enterprise 套餐、GitHub 上的仓库开放。"
+        ],
+        [
+          "Code Review is <a data-link='L4'>generally available</a>, and PR Steward and Claude Approvals are in beta.",
+          "其中 Code Review <a data-link='L4'>正式可用</a>，PR Steward 与 Claude Approvals 还在公测。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Claude Ship usage is billed on tokens, so turning it on can add to an organization’s costs.",
+          "Claude Ship 按 token 计费，打开它可能会给组织增加成本。"
+        ],
+        [
+          "The amount depends on the number and size of pull requests covered, the review level, how often reviews run, and how much work PR Steward does.",
+          "具体多少，取决于覆盖的 PR 数量与体量、审查力度、跑审查有多频繁，以及 PR Steward 干多少活。"
+        ],
+        [
+          "Admins can set spend limits for Code Review and PR Steward.",
+          "管理员可以给 Code Review 和 PR Steward 设花费上限。<sup class='tn' data-note='N5'>5</sup>"
+        ],
+        [
+          "Claude Approvals has no base charge, but classifiers in a policy are billed on the tokens they use, and a policy that uses Claude’s review triggers a billed Code Review, even in observe mode.",
+          "Claude Approvals 没有基础费用，但策略里的分类器按它用掉的 token 计费；策略只要用到 Claude 的审查，就会触发一次计费的 Code Review——观察模式下也一样。"
+        ],
+        [
+          "Running <code>/ship</code> counts as regular Claude Code usage.",
+          "运行 <code>/ship</code> 算普通 Claude Code 用量。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Claude Ship is not available to organizations with Zero Data Retention, the HIPAA configuration, or customer-managed encryption keys.",
+          "启用零数据保留（ZDR）、套用 HIPAA 配置、或用客户自管密钥的组织，都用不了 Claude Ship。<sup class='tn' data-note='N6'>6</sup>"
+        ]
+      ]
+    }
+  ]
+}

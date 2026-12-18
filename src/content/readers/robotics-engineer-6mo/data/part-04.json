@@ -1,0 +1,968 @@
+{
+ "id": "m1",
+ "num": "03",
+ "level": 2,
+ "head_en": "Month 1: Electronics, the bench, and the tools you build everything with",
+ "head_zh": "第 1 个月：电子学、工作台，以及你搭所有东西要用的工具",
+ "gist_zh": "这一节先补电学底子：欧姆定律、分压器、看电路图，全在免费仿真器里练，一分钱不花；再按 0 到 3 档预算买套件、万用表和烙铁，顺手把焊接、Python、终端和 Git 解决掉。重点是边看边搭、每个例子都亲手做一遍，而不是刷视频。最常见的坑是跳过电学这一层——接线图能照抄，东西一坏就查不出原因。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Your goal this month: be able to read a schematic, build a circuit that works, and find the fault when it does not",
+     "这个月的目标：能看懂电路图、搭出一个能工作的电路，并且在它不工作时找出故障在哪。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Almost every roadmap skips this and starts at Arduino, which is why so many people can copy a wiring diagram but cannot fix anything when it breaks",
+     "几乎每份路线图都跳过这一步，直接从 Arduino 开始，所以很多人能照着一张接线图抄下来，可东西一坏就修不了。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Robotics is the one software field where the bug is sometimes a loose wire, a sagging battery or a motor drawing more current than your regulator can supply, and you will never diagnose those if you do not understand the electrical layer underneath",
+     "在所有软件领域里，只有机器人这一行，bug 有时候是一根松掉的线、一块电压塌下去的电池，或者一个电机吃的电流超过了你稳压器的供给——不懂底下这层电学，这些故障你永远查不出来。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "What to learn",
+   "zh": "学什么"
+  },
+  {
+   "t": "h3",
+   "en": "1. Electronics fundamentals",
+   "zh": "1. 电子学基础"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "You need Ohm's law, voltage dividers, what a capacitor does, how a transistor switches, and how to read a schematic",
+     "你需要欧姆定律、分压器、电容是干什么的、晶体管怎么开关，以及怎么看电路图。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "You do not need to design an op-amp from first principles",
+     "你不需要从第一性原理出发去设计一个运放。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "How to learn it:",
+     "怎么学："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Start in a simulator before you spend a single dollar, because you can wire things wrong at zero cost and actually see why they failed",
+     "在花出第一块钱之前，先在仿真器里开始：接错线不花成本，还能真的看到它为什么失败。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The most common beginner mistake is watching hours of video without ever building the circuit, so build every example as you go, even in the simulator",
+     "新手最常见的错误是看好几个小时视频却一次也没搭过电路，所以边看边把每个例子都搭一遍，哪怕在仿真器里。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Resources:",
+     "资源："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "1. Falstad Circuit Simulator (free, in-browser)",
+     "1. Falstad 电路仿真器（免费，浏览器内跑）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L2'>https://www.falstad.com/circuit/</a>",
+     "链接：<a data-link='L2'>https://www.falstad.com/circuit/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Animated electron flow and live voltage colouring, so you actually watch current move instead of imagining it, which is the fastest way to build intuition",
+     "电子流动有动画、电压实时着色，你是真的在看电流走，而不是在脑子里想象——这是建立直觉最快的方式。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "2. Tinkercad Circuits (Autodesk, free with account)",
+     "2. Tinkercad 电路（Autodesk，注册账号免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L3'>https://www.tinkercad.com/circuits</a>",
+     "链接：<a data-link='L3'>https://www.tinkercad.com/circuits</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The only simulator that gives you a virtual breadboard, a virtual Arduino and a virtual multimeter together, so it catches your wiring mistakes before you own any parts",
+     "唯一一个把虚拟面包板、虚拟 Arduino 和虚拟万用表凑齐的仿真器，所以它能在你还没买任何元件之前就抓出接线错误。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "3. All About Circuits, \"Lessons in Electric Circuits\" (free)",
+     "3. All About Circuits 的《Lessons in Electric Circuits》（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L4'>https://www.allaboutcircuits.com/textbook/</a>",
+     "链接：<a data-link='L4'>https://www.allaboutcircuits.com/textbook/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "A complete open-licensed EE textbook in six volumes, and this is your reference when a video hand-waves something you need to actually understand",
+     "一套六卷、开放授权的完整电子工程教材；当某个视频把你要真正弄懂的东西一笔带过时，这就是你的参考书。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "4. Afrotechmods Tutorials (free)",
+     "4. Afrotechmods 教程（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L5'>https://afrotechmods.com/tutorials/</a>",
+     "链接：<a data-link='L5'>https://afrotechmods.com/tutorials/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Short, fast, funny videos sorted into beginner, intermediate and advanced, and the right choice if you bounce off lecture-format teaching",
+     "短、快、好笑的视频，按入门、中级、高级分了档；如果你一碰上讲课式的教学就听不进去，这个更合适。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "5. Make: Electronics, 3rd edition, Charles Platt ($29.99)",
+     "5. 《Make: Electronics》第 3 版，Charles Platt（29.99 美元）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L6'>https://www.makershed.com/products/make-electronics-3rd-edition-print</a>",
+     "链接：<a data-link='L6'>https://www.makershed.com/products/make-electronics-3rd-edition-print</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The best single paper book for someone who has never held a multimeter, built around deliberately destroying components to learn their limits",
+     "对从没拿过万用表的人来说最好的一本纸质书，整本书的思路是故意把元件弄坏，好让你知道它们的极限在哪。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "What to focus on:",
+     "重点看这些："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Ohm's law and voltage dividers until they are automatic",
+      "欧姆定律和分压器，练到不用想"
+     ]
+    ],
+    [
+     [
+      "Current draw, and why a motor stalling browns out your microcontroller",
+      "电流消耗，以及电机堵转为什么会让你的微控制器欠压复位"
+     ]
+    ],
+    [
+     [
+      "Reading a schematic, including the symbols you will meet constantly: resistor, capacitor, diode, transistor, ground, Vcc",
+      "看电路图，包括你会一直见到的那些符号：电阻、电容、二极管、晶体管、地、Vcc"
+     ]
+    ],
+    [
+     [
+      "Pull-up and pull-down resistors, because you will use them every week",
+      "上拉电阻和下拉电阻，因为你每周都会用到"
+     ]
+    ],
+    [
+     [
+      "What a decoupling capacitor is and why every IC needs one",
+      "去耦电容是什么，以及为什么每颗 IC 都得配一个"
+     ]
+    ],
+    [
+     [
+      "Battery chemistry basics: LiPo cell counts, C ratings, and why you never leave a LiPo charging unattended",
+      "电池化学基础：LiPo 的电芯数、C 倍率，以及为什么绝不能把 LiPo 丢在那儿无人看管地充电"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: build a voltage divider in Falstad, calculate the output voltage by hand, then confirm it in the simulator.",
+     "动手任务：在 Falstad 里搭一个分压器，手算出输出电压，然后到仿真器里验证。"
+    ],
+    [
+     "Then build a transistor switch that turns an LED on from a logic-level input, since that is the exact circuit that will later let a 3.3V microcontroller pin control something that needs more current than the pin can supply",
+     "然后搭一个用逻辑电平输入点亮 LED 的晶体管开关，因为之后正是这个电路，让一个 3.3V 的微控制器引脚去控制需要比引脚能供更大电流的东西。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "2. The bench, the tools, and what everything costs",
+   "zh": "2. 工作台、工具，以及每样东西要花多少钱"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This is the section that decides whether you actually start, so here is the honest budget",
+     "这一节决定你到底会不会真的开始，所以这里给你一份不掺水的预算。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Tier 0, $0.",
+     "第 0 档，0 美元。"
+    ],
+    [
+     "Falstad, Tinkercad and All About Circuits, so that you learn Ohm's law and dividers before spending anything.",
+     "Falstad、Tinkercad 和 All About Circuits，让你在花钱之前先学会欧姆定律和分压器。"
+    ],
+    [
+     "Genuinely do this first",
+     "真的，先做这个。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Tier 1, roughly $45 to $60.<sup class='tn' data-note='N4'>4</sup>",
+     "第 1 档，大概 45 到 60 美元。<sup class='tn' data-note='N4'>4</sup>"
+    ],
+    [
+     "A starter kit and a multimeter.",
+     "一个入门套件加一块万用表。"
+    ],
+    [
+     "Every kit below is solderless, so you need no iron yet",
+     "下面每个套件都是免焊接的，所以你还不用买烙铁。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Tier 2, roughly $110 to $160.",
+     "第 2 档，大概 110 到 160 美元。"
+    ],
+    [
+     "Add a soldering iron, solder, side cutters, wire strippers, helping hands, perfboard and extra passives",
+     "加上烙铁、焊锡、斜口钳、剥线钳、焊接辅助夹（helping hands）、洞洞板和额外的无源元件"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Tier 3, roughly $200 to $300.",
+     "第 3 档，大概 200 到 300 美元。"
+    ],
+    [
+     "Add a bench power supply, better meter, desoldering pump, storage drawers and a robot chassis kit",
+     "加上一台工作台电源、更好的万用表、吸锡泵、元件收纳抽屉和一个机器人底盘套件"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Verified kit prices, September 2026:",
+     "核对过的套件价格，2026 年 9 月："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "1. Elegoo UNO R3 Super Starter Kit ($42.99)",
+     "1. Elegoo UNO R3 超级入门套件（42.99 美元）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L7'>https://www.elegoo.com/products/elegoo-uno-r3-super-starter-kit</a>",
+     "链接：<a data-link='L7'>https://www.elegoo.com/products/elegoo-uno-r3-super-starter-kit</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The best value pick and the kit most beginner courses target, with a pre-soldered LCD, power module and a 22-lesson PDF",
+     "性价比最高的一选，也是大多数入门课程针对的那个套件：带一块预先焊好的 LCD、一个电源模块和一份 22 课的 PDF。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "2. Elegoo UNO Basic Starter Kit ($19.99)",
+     "2. Elegoo UNO 基础入门套件（19.99 美元）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L8'>https://www.elegoo.com/products/elegoo-uno-basic-starter-kit</a>",
+     "链接：<a data-link='L8'>https://www.elegoo.com/products/elegoo-uno-basic-starter-kit</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The cheapest real entry point if money is genuinely tight, with an Uno clone and basic passives",
+     "如果手头确实紧，这是最便宜的真正起点：一块 Uno 克隆板加基础无源元件。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "3. SparkFun Inventor's Kit v4.1.2 ($99.95)",
+     "3. SparkFun Inventor's Kit v4.1.2（99.95 美元）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L9'>https://www.sparkfun.com/sparkfun-inventor-s-kit-v4-1-2.html</a>",
+     "链接：<a data-link='L9'>https://www.sparkfun.com/sparkfun-inventor-s-kit-v4-1-2.html</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The best curriculum of any kit, 16 circuits across 5 projects ending in a working robot, and the free guide is readable even if you buy a cheaper kit",
+     "所有套件里课程设计最好的一套：5 个项目、16 个电路，最后落到一个能工作的机器人；就算你买了更便宜的套件，那份免费指南照样能读。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "4. Adafruit digital multimeter 9205B+ ($17.50)",
+     "4. Adafruit 数字万用表 9205B+（17.50 美元）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L10'>https://www.adafruit.com/product/2034</a>",
+     "链接：<a data-link='L10'>https://www.adafruit.com/product/2034</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Volts, current to 20A, continuity, resistance and capacitance, which is everything you need for years",
+     "电压、最高 20A 的电流、通断、电阻和电容，这些够你用很多年。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "5. Pinecil V2 soldering iron ($25.99 community, $35.99 retail)",
+     "5. Pinecil V2 烙铁（社区价 25.99 美元，零售价 35.99 美元）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L11'>https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/</a>",
+     "链接：<a data-link='L11'>https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "A real temperature-controlled iron for the price of a toy one, USB-C powered, takes standard TS100 and Hakko T12 tips",
+     "玩具烙铁的价钱，买一把真能控温的烙铁：USB-C 供电，能用标准的 TS100 和 Hakko T12 烙铁头。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Where to order, and the honest guidance:",
+     "去哪买，以及实在的建议："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "AliExpress is cheapest by a wide margin, often 3 to 10 times less, but shipping runs 2 to 6 weeks and there is no support when a board arrives dead",
+      "速卖通（AliExpress）便宜得多，价格常常只有别处的三分之一到十分之一，但发货要 2 到 6 周，板子到手就是死的也没人管。"
+     ]
+    ],
+    [
+     [
+      "Amazon is mid-priced and fast, and the right place for your first kit",
+      "亚马逊价格居中、速度快，是你第一个套件该去的地方。"
+     ]
+    ],
+    [
+     [
+      "Elegoo direct ships from regional warehouses in about a week",
+      "Elegoo 官网从各区仓库发货，大约一周到。"
+     ]
+    ],
+    [
+     [
+      "Adafruit and SparkFun cost more and are worth it early, because every product page links a full tutorial and their support is real",
+      "Adafruit 和 SparkFun 更贵，但早期值这个钱：每个产品页都链着完整教程，客服也是真管用的。"
+     ]
+    ],
+    [
+     [
+      "Seeed Studio and DFRobot ship worldwide from China at low-to-mid prices",
+      "Seeed Studio 和 DFRobot 从中国发往全球，价格中低。"
+     ]
+    ],
+    [
+     [
+      "DigiKey and Mouser are for exact parts by specification with genuine datasheets, not for kits",
+      "DigiKey 和 Mouser 是照规格买精确型号的地方，有原厂数据手册，不适合买套件。"
+     ]
+    ],
+    [
+     [
+      "Pololu ships internationally and is the best source for motors and drivers",
+      "Pololu 支持全球发货，是买电机和驱动器最好的来源。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "For your first order, pay the premium and buy from Amazon or Elegoo direct so you are building within days instead of sulking for a month.",
+     "第一单多花点钱，从亚马逊或 Elegoo 官网买，这样你几天内就能动手，而不是在那儿闷一个月。"
+    ],
+    [
+     "Once you know what a 10k resistor is for, order everything from AliExpress",
+     "等你搞清 10k 电阻是干什么用的，就可以全去速卖通下单了。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: buy a kit and a multimeter, then measure things.",
+     "动手任务：买一个套件和一块万用表，然后去量东西。"
+    ],
+    [
+     "Measure the voltage of a battery, the resistance of five random resistors and check them against the colour bands, then use continuity mode to find a deliberately broken wire you make yourself.",
+     "量一节电池的电压；量五个随便挑的电阻的阻值，对着色环核对一遍；然后用通断档去找一根你自己故意剪断的线。"
+    ],
+    [
+     "This sounds trivial and it is the single skill that will save you the most hours over the next six months",
+     "这听着不算什么，但接下来六个月里，能替你省下最多小时的就是这一项技能。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "3. Soldering",
+   "zh": "3. 焊接"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "At some point a jumper wire will not be good enough, and a robot that shakes itself apart mid-demo is not a portfolio piece",
+     "迟早会有一刻杜邦线就不够用了；一个演示到一半把自己震散的机器人，也进不了作品集。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Resources:",
+     "资源："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "1. Adafruit Guide to Excellent Soldering (free)",
+     "1. Adafruit 优秀焊接指南（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L12'>https://learn.adafruit.com/adafruit-guide-excellent-soldering</a>",
+     "链接：<a data-link='L12'>https://learn.adafruit.com/adafruit-guide-excellent-soldering</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Iron selection, joint technique, photographs of every common failure, and safety, and it is the reference everyone in the industry points to",
+     "烙铁怎么选、焊点手法、每种常见失败都有照片，还有安全事项；圈子里所有人指的都是这一份。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "2. SparkFun: How to Use a Multimeter (free)",
+     "2. SparkFun：怎么用万用表（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L13'>https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter</a>",
+     "链接：<a data-link='L13'>https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Voltage, resistance, current and continuity explained properly, including what to do when you blow the fuse, which you will",
+     "把电压、电阻、电流和通断讲清楚了，也包括烧掉保险丝之后怎么办——你早晚会烧的。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "What to focus on:",
+     "重点看这些："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Tinning the tip and keeping it clean",
+      "给烙铁头上锡，并让它一直干净"
+     ]
+    ],
+    [
+     [
+      "Heating the joint, not the solder",
+      "加热焊点，不是加热焊锡"
+     ]
+    ],
+    [
+     [
+      "Recognising a cold joint by sight",
+      "看外观就能认出冷焊点"
+     ]
+    ],
+    [
+     [
+      "Through-hole first, surface-mount much later",
+      "先通孔，贴片元件要晚得多"
+     ]
+    ],
+    [
+     [
+      "Using flux, which fixes most problems beginners blame on the iron",
+      "用助焊剂，新手赖到烙铁头上的问题大多靠它解决"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: solder header pins onto a cheap breakout board, then test every pin with continuity mode, and do the whole thing three times.",
+     "动手任务：往一块便宜的转接板上焊排针，用通断档把每个脚都测一遍，整个流程做三遍。"
+    ],
+    [
+     "Then desolder one and resolder it, because removing components badly is how most beginners destroy boards",
+     "然后把其中一个拆下来再焊回去，因为大多数新手毁板子，就毁在拆元件的手法上。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "4. Python, the terminal and Git",
+   "zh": "4. Python、终端和 Git"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "You will use all three every single week from here to month six, so get them out of the way now",
+     "从这里到第六个月，这三样你每一周都会用到，所以现在就顺手解决掉。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Resources:",
+     "资源："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "1. CS50P: Introduction to Programming with Python (Harvard, free)",
+     "1. CS50P：Python 编程入门（哈佛，免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L14'>https://cs50.harvard.edu/python/</a>",
+     "链接：<a data-link='L14'>https://cs50.harvard.edu/python/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "More rigorous than most beginner courses, with problem sets and a final project, and the structure is what makes people finish it",
+     "比大多数入门课严格，有习题集和期末项目；真正让人读完的是它的结构。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "2. Python for Everybody (Coursera, free to audit)",
+     "2. Python for Everybody（Coursera，可免费旁听）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L15'>https://www.coursera.org/specializations/python</a>",
+     "链接：<a data-link='L15'>https://www.coursera.org/specializations/python</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The gentlest starting point if CS50P feels too steep, taught by one of the most beginner-friendly instructors online",
+     "如果 CS50P 对你太陡，这是最温和的起点；讲课的是网上对新手最友好的讲师之一。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "3. The Missing Semester of Your CS Education (MIT, free)",
+     "3. The Missing Semester of Your CS Education（MIT，免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L16'>https://missing.csail.mit.edu/</a>",
+     "链接：<a data-link='L16'>https://missing.csail.mit.edu/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Shell, scripting, and the command-line fluency that university courses skip, and robotics runs on the command line",
+     "shell、脚本，还有大学课程跳过的那部分命令行熟练度；机器人这套东西就跑在命令行上。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "4. Learn Git Branching (free, interactive)",
+     "4. Learn Git Branching（免费，交互式）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L17'>https://learngitbranching.js.org/</a>",
+     "链接：<a data-link='L17'>https://learngitbranching.js.org/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The best visual tool for understanding branches and merges, which is the part of Git that confuses everyone",
+     "理解分支和合并最好的可视化工具——这也正是 Git 里所有人都犯晕的那部分。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "What to focus on:",
+     "重点看这些："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Python: functions, classes, file I/O, JSON, virtual environments, pip",
+      "Python：函数、类、文件读写、JSON、虚拟环境、pip"
+     ]
+    ],
+    [
+     [
+      "Terminal: cd, ls, grep, running scripts, environment variables, ssh",
+      "终端：cd、ls、grep、跑脚本、环境变量、ssh"
+     ]
+    ],
+    [
+     [
+      "Git: init, add, commit, push, branches, and writing a README someone can follow",
+      "Git：init、add、commit、push、分支，以及写一份别人能照着做的 README"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: from today, every project you build lives in a GitHub repo with a README that has a photo, a wiring description and a one-paragraph explanation of what broke and how you fixed it.",
+     "动手任务：从今天起，你做的每个项目都放在一个 GitHub 仓库里，README 里有一张照片、一段接线说明，还有一段话讲清哪里坏了、你怎么修的。"
+    ],
+    [
+     "That last part is what makes a repo look like engineering instead of a tutorial",
+     "最后那一段，才让一个仓库看起来像工程，而不是像一份教程。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Month 1 Milestone",
+   "zh": "第 1 个月里程碑"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "By the end of this month you should be able to:",
+     "到这个月底，你应该能做到："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Read a schematic and build the circuit it describes on a breadboard",
+      "看懂电路图，并在面包板上把图里描述的电路搭出来"
+     ]
+    ],
+    [
+     [
+      "Calculate whether a resistor value is right before you plug it in",
+      "在通电之前算出某个电阻值对不对"
+     ]
+    ],
+    [
+     [
+      "Find a short, a break or a dead component with a multimeter",
+      "用万用表找出短路、断路，或者坏掉的元件"
+     ]
+    ],
+    [
+     [
+      "Solder a clean through-hole joint and check it electrically",
+      "焊出一个干净的通孔焊点，并用电测确认它"
+     ]
+    ],
+    [
+     [
+      "Write a Python script, run it from the terminal, and push it to GitHub",
+      "写一个 Python 脚本，从终端跑起来，推到 GitHub"
+     ]
+    ],
+    [
+     [
+      "Explain out loud why a motor stalling can reset your microcontroller",
+      "能开口讲清楚为什么电机堵转会让你的微控制器复位"
+     ]
+    ]
+   ]
+  }
+ ]
+}

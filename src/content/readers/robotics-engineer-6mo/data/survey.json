@@ -1,0 +1,28 @@
+{
+  "source": "x.com/DeRonin_/status/2095180126359105955 → X Article 2095038636362248196（api.fxtwitter.com → tweet.article.content.blocks）",
+  "generatedAt": "2026-11-12T17:48:06.322Z",
+  "counts": {
+    "blocks": 783,
+    "p": 518,
+    "li": 215,
+    "h2": 49,
+    "h3": 0,
+    "atomic": 1,
+    "figure": 1,
+    "img": 1,
+    "table": 0,
+    "video": 0,
+    "pre": 0,
+    "links": 116,
+    "cover": 1,
+    "words": 11531,
+    "article": {
+      "img": 1,
+      "table": 0,
+      "pre": 0,
+      "links": 116
+    }
+  },
+  "method": "X 长文没有可取用的 HTML 页面；counts 由 Draft.js blocks 逐块统计（entityMap 为数组，entityRanges[].key 按实体 key 字段映射，未按数组下标——按下标会张冠李戴）。116 条外链全部是裸 URL 实体（LINK 116），另有 17 个 TWEMOJI（emoji，不计外链）、1 个 MEDIA（正文那张推广截图）。",
+  "note": "封面 cover.jpg 单列在 meta.cover，不计入 img；正文 7 处纯装饰分隔线 ⏩---⏪ 不作为句对收录，article.md 中也不保留（分隔线不是原文文本，页面有自己的分节）。两处 <ros2_control> 在 article.md 里写成 HTML 实体 &lt;ros2_control&gt;，因为页面按 HTML 渲染、check-content 会剥标签，直接写尖括号会导致 [A]/[B] 误报。"
+}

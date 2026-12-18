@@ -1,0 +1,143 @@
+{
+ "id": "intro",
+ "num": "00",
+ "level": 0,
+ "head_en": "",
+ "head_zh": "",
+ "gist_zh": "子智能体有它不可替代的位置，但企业里那种「每个团队一个子智能体」的搭法，常常是在替模型做它已经不需要人替它做的事。本文要回答两件事：什么时候该把路由器、规划器、领域子智能体折叠回主循环，以及怎么一步步折过去。",
+ "blocks": [
+  {
+   "t": "callout",
+   "s": [
+    [
+     "If you've built an agent in Claude Platform that includes multiple subagents, see which may make sense to fold into the main agent loop using our <a data-link='L1'>migration kit</a>.",
+     "如果你在 Claude 平台上构建过一个包含多个子智能体的智能体，可以借助我们的<a data-link='L1'>迁移工具包</a>，看看其中哪些子智能体适合折叠进主智能体循环<sup class='tn' data-note='N1'>1</sup>。"
+    ],
+    [
+     "It runs a guided workflow to identify your patterns, evaluate alternatives, and verify the best approach.",
+     "它会跑一套引导式流程：先识别你现有的模式，再评估不同方案，最后验证哪条路最合适。"
+    ],
+    [
+     "It includes a demo that you can try on a mock system before running on your agent.",
+     "工具包里还带一个演示，可以先在一套模拟系统上试，试完再放到你自己的智能体上跑。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Subagents – agents with their own context window, tools, and instructions, <a data-link='L2'>orchestrated by a coordinator</a> – are a core component of agent design.",
+     "子智能体是智能体设计的核心构件之一：它们有各自的上下文窗口、工具和指令，<a data-link='L2'>由一名协调者（coordinator）统一编排</a>。"
+    ],
+    [
+     "They are effective at verification, parallel work, and modular permissioning.",
+     "它们在验证、并行工作、模块化授权这三件事上很有效。"
+    ],
+    [
+     "We use them in many of our own agents that we build using Claude Platform, for example our <a data-link='L3'>multi-agent research system</a>.",
+     "我们自己用 Claude 平台构建的许多智能体都在用它们，比如我们的<a data-link='L3'>多智能体研究系统</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "However, recently the Applied AI team has found a pattern of enterprise agent deployments that have benefited from folding routers, planners, and domain subagents into the main agent loop.",
+     "不过，应用 AI 团队（Applied AI）最近在企业智能体部署中发现了一类常见情况：把路由层（router，先判断这个请求该交给谁）、规划器和领域子智能体折叠进主循环之后，受益了。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In <a data-link='L4'>our comparisons across several enterprise deployments</a>, <a data-link='L5'>a single agent with skills</a> frequently outperformed both the one-prompt-for-everything design and the subagent design on quality, and often at a lower cost and latency per task.",
+     "在<a data-link='L4'>我们对多个企业部署所做的对比</a>中，<a data-link='L5'>一个带技能（skills）的单智能体</a>在质量上经常同时胜过「一个提示词包打天下」的设计和子智能体设计，而且往往每个任务的成本和延迟还更低。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "For example, one company found <span class='typo' data-typo='1'>the dozen of</span> specialist subagents within its customer-facing agent made a consistent on-brand experience difficult to maintain and added latency that hurt the user experience.",
+     "举个例子：一家公司发现，自家面向客户的智能体里那十几个专家子智能体，让「始终保持统一的品牌调性」变得很难维护，同时还额外增加了延迟，损害了用户体验。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "We also often see proposed agent designs that follow a familiar progression: an intent classifier, a fixed multi-step reasoning pipeline, user-segment buckets, separate recommendation branches, and a multi-agent orchestrator on top.",
+     "我们还经常看到一类似曾相识的方案，一层层叠上去：一个意图分类器、一条固定的多步推理流水线、按用户分群的几个桶、几条各自独立的推荐分支，最后在最上面盖一个多智能体编排器。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In these cases feedback is often that most of this structure was doing work the model no longer needed done for it, and that one clear system prompt, 4-5 thin data tools, and firm output guardrails would cover most of the use case.",
+     "这类情况下，我们通常给出的反馈是：这套结构里的大部分，是在替模型做它已经不需要别人替它做的工作；而一份清晰的系统提示词、4-5 个「瘦」数据工具<sup class='tn' data-note='N2'>2</sup>，再加上严格约束输出的护栏，就能覆盖大多数使用场景。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig1"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "To be clear, subagents still have their place, including at the research frontier. Use them when:",
+     "说清楚一点：子智能体仍有它的位置，在探索性研究的前沿尤其如此。下面这些情况就该用它们："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "A single agent loop hits measurable performance degradation from context bloat, or",
+      "单个智能体循环因为上下文膨胀，出现了可以测量到的性能下降；或者"
+     ]
+    ],
+    [
+     [
+      "Multiple tasks need to be tackled in parallel with fresh context windows that can be discarded once the task is done, or",
+      "多个任务需要并行推进，而且每个任务都要用全新的上下文窗口，任务做完整个窗口就能丢掉；或者"
+     ]
+    ],
+    [
+     [
+      "A single agent struggles to select appropriate tools or there are conflicting instructions in the system prompt.",
+      "单个智能体已经挑不准该用哪个工具，或者系统提示词里存在互相冲突的指令。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "But too often we see enterprises give each team or problem type its own subagent, with the agent architecture becoming a copy of their org chart (Conway's law at work).",
+     "但我们见得太多了：企业给每个团队、每种问题类型都配一个自己的子智能体，结果智能体架构变成了组织架构图的复印件——这是康威定律<sup class='tn' data-note='N3'>3</sup>在起作用。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This post explains when to consider folding subagents into your main agent loop with best practices we've learned from building agents in large organizations.",
+     "这篇文章讲的就是：什么时候该考虑把子智能体折叠进主循环，以及我们在大组织里做智能体时总结出的最佳实践。"
+    ]
+   ]
+  }
+ ]
+}

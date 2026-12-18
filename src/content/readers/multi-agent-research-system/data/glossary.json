@@ -1,0 +1,200 @@
+{
+ "terms": [
+  {
+   "key": "multi-agent-system",
+   "en": "multi-agent system",
+   "zh": "多智能体系统",
+   "def_zh": "由多个能自主调用工具的智能体协同工作的系统；这篇特指 Research 使用的那套「主导者 + 并行子智能体」架构。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "subagent",
+   "en": "subagent",
+   "zh": "子智能体",
+   "def_zh": "由主导智能体创建、各自带着任务和上下文窗口独立搜索的智能体；它把要点交回主导者再汇总成答案。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "orchestrator-worker",
+   "en": "orchestrator-worker",
+   "zh": "编排器—工作者",
+   "def_zh": "一种多智能体分工模式：一个「编排器」主导智能体负责规划和汇总，多个「工作者」子智能体负责并行执行子任务。",
+   "analogy_zh": "像项目经理带一队外包调研员。"
+  },
+  {
+   "key": "lead-agent",
+   "en": "lead agent",
+   "zh": "主导智能体",
+   "def_zh": "负责拆解问题、制定策略并把任务分派给子智能体的那个智能体；在 Research 的图里也叫 LeadResearcher。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "context-window",
+   "en": "context window",
+   "zh": "上下文窗口",
+   "def_zh": "模型一次推理能读到的 token 总量。原文说子智能体各带自己的窗口并行探索；窗口超限时内容会被截断。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "token",
+   "en": "token",
+   "zh": "token",
+   "def_zh": "模型处理文本的最小单位（词或词片段）。原文用它来量成本和容量：多智能体比聊天多耗约 15× 的 token。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "rag",
+   "en": "Retrieval Augmented Generation (RAG)",
+   "zh": "检索增强生成（RAG）",
+   "def_zh": "先按相似度取回一批文档片段、再让模型据此作答的检索做法。原文说它用的是「静态检索」，而 Research 是多步动态搜索。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "citation",
+   "en": "citation",
+   "zh": "引用",
+   "def_zh": "把一条论断指回能支持它的来源与位置。原文的系统专门用 CitationAgent 来定位引用，保证每个说法都有出处。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "eval",
+   "en": "eval",
+   "zh": "评测",
+   "def_zh": "对智能体或模型表现做系统测试的一套题与判分办法。原文建议先用约 20 个代表性问题的小样本开评。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "tool-call",
+   "en": "tool call",
+   "zh": "工具调用",
+   "def_zh": "智能体让外部工具（搜索、数据库、计算等）执行一次动作。原文按查询复杂度给工具调用次数定了档：3-10 次、10-15 次等。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "prompt-engineering",
+   "en": "prompt engineering",
+   "zh": "提示工程",
+   "def_zh": "通过写和改提示词来改变模型或智能体行为的做法。原文把它当作改善多智能体行为的主要杠杆。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "separation-of-concerns",
+   "en": "separation of concerns",
+   "zh": "关注点分离",
+   "def_zh": "让不同角色只管不同的事：原文说每个子智能体有各自的工具、提示词和探索轨迹，因此能独立、彻底地调查。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "checkpoint",
+   "en": "checkpoint",
+   "zh": "检查点",
+   "def_zh": "在长任务中间保存下来的一个可恢复状态。原文用定期的检查点配合重试逻辑，让出错的智能体不必从头再来。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "observability",
+   "en": "observability",
+   "zh": "可观测性",
+   "def_zh": "通过日志、追踪和监控看清系统内部发生了什么的能力。原文只监控决策模式和交互结构，不看对话内容。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "end-state-evaluation",
+   "en": "end-state evaluation",
+   "zh": "最终状态评估",
+   "def_zh": "不看智能体走了哪条具体路径，只看任务结束时最终状态对不对的评估方式。原文认为它适合会改动状态的任务。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "rainbow-deployment",
+   "en": "rainbow deployment",
+   "zh": "彩虹部署",
+   "def_zh": "每次部署都新建一个版本（原文用 git 哈希当「颜色」），新旧版本同时在线、流量逐步切换的发布方式，避免打断进行中的任务。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "llm-as-judge",
+   "en": "LLM-as-judge",
+   "zh": "LLM 评委（LLM-as-judge）",
+   "def_zh": "让另一个大语言模型按评分量表给输出打分、判定对错的评测方法。原文发现单次调用、单提示词最稳定。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "extended-thinking",
+   "en": "extended thinking",
+   "zh": "扩展思考",
+   "def_zh": "让 Claude 在正式作答前先输出一段可见的思考过程的模式。原文把这段思考当作主导智能体做规划的可控草稿板。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "interleaved-thinking",
+   "en": "interleaved thinking",
+   "zh": "交错思考",
+   "def_zh": "让模型在工具调用之间继续推理的思考方式：读到工具结果后先评估，再决定下一步。原文的子智能体用它来改进下一次查询。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "emergent-behavior",
+   "en": "emergent behavior",
+   "zh": "涌现行为",
+   "def_zh": "没有经过专门编程、却从多个智能体的互动里长出来的行为。原文举例：主导智能体的小改动会意外改变子智能体的行为。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "agentic-system",
+   "en": "agentic system",
+   "zh": "智能体系统",
+   "def_zh": "由会自主决策、调用工具的智能体构成的系统。原文说它和传统软件不同：小改动会级联成巨大的行为变化。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "synchronous-execution",
+   "en": "synchronous execution",
+   "zh": "同步执行",
+   "def_zh": "主导智能体要等一组子智能体全部跑完，才进入下一步。原文说这简化了协调，却会卡住整个系统的信息流。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "asynchronous-execution",
+   "en": "asynchronous execution",
+   "zh": "异步执行",
+   "def_zh": "智能体同时工作、按需创建新子智能体，不必互相等待。原文说它能增加并行，但要处理结果协调、状态一致与错误传播。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "rubric",
+   "en": "rubric",
+   "zh": "评分量表",
+   "def_zh": "一组写明的打分标准。原文的 LLM 评委按五项评：事实、引用、完整性、来源质量、工具效率。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "guardrail",
+   "en": "guardrail",
+   "zh": "护栏",
+   "def_zh": "给智能体行为设定的明确边界，防止它失控跑偏。原文说他们会主动设护栏，防止智能体「越滚越大」。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "game-of-telephone",
+   "en": "game of telephone",
+   "zh": "传话游戏",
+   "def_zh": "一个接一个转述、信息越传越走样的儿童游戏。原文用它比喻信息经多个环节转手后的失真，主张让子智能体直接交产物。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "effect-size",
+   "en": "effect size",
+   "zh": "效应量",
+   "def_zh": "统计术语：衡量一个改动的影响有多大。原文说效应量大到能让成功率从 30% 跳到 80% 时，几个测试用例就足以看出变化。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "heuristic",
+   "en": "heuristic",
+   "zh": "启发式",
+   "def_zh": "凭经验总结出的判断规则，不是写死的条文。原文主张在提示词里给智能体好的启发式，而不是一堆 rigid rules。",
+   "analogy_zh": ""
+  }
+ ]
+}

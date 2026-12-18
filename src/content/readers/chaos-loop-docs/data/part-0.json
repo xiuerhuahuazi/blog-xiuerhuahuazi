@@ -1,0 +1,106 @@
+{
+  "id": "intro",
+  "num": "",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "发布前三周，Claude Docs 还只是单节点上的概念验证。作者把「扛不扛得住」这件事变成一场可以自己跑的实验：在预发集群上让 Claude 连续两周故意弄坏服务、读遥测、提修复，人只在难以撤销的决定上点头。",
+  "blocks": [
+    {
+      "t": "callout",
+      "s": [
+        [
+          "Claude Docs is a doc editor that you, your teammates, and Claude all work in together.",
+          "Claude Docs 是一个文档编辑器，你、你的同事和 Claude 都在里面一起工作。"
+        ],
+        [
+          "The interesting part is that a Claude session anywhere, from chat to Claude Code, can open the same doc and read, write, and comment in it live, right next to you.",
+          "有意思的地方在于：任何一个 Claude 会话——从聊天到 Claude Code——都能打开同一份文档，就在你旁边实时读取、写入、评论。"
+        ],
+        [
+          "We released Docs on September 16, 2026.",
+          "我们在 2026 年 9 月 16 日发布了 Docs。"
+        ],
+        [
+          "This post is about the service that runs underneath it.",
+          "这篇讲的是它底下跑的那套服务。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Three weeks before Claude Docs opened to the public, it was running as a proof of concept on a single node, used by a few thousand people inside Anthropic.",
+          "在 Claude Docs 对外开放的三周前，它还只是一个跑在单节点上的概念验证，用户是 Anthropic 内部几千人。"
+        ],
+        [
+          "We were racing toward an ambitious launch date, and our own estimate said we'd see millions of docs within the first few days.",
+          "当时我们正冲着一个野心不小的发布日赶工，而我们自己的估算说，头几天就会看到上百万份文档。"
+        ],
+        [
+          "We launched on September 16.",
+          "我们在 9 月 16 日发布。"
+        ],
+        [
+          "By September 22, people had created over 4.6 million docs.",
+          "到 9 月 22 日，人们已经创建了超过 460 万份文档。"
+        ],
+        [
+          "Across 2 billion requests we saw only 60 server errors, and we never had to roll back.",
+          "在 20 亿次请求里，我们只看到 60 次服务器错误，而且从未需要回滚。"
+        ],
+        [
+          "The whole Docs service ran on about 50 memory-optimized pods.",
+          "整个 Docs 服务跑在大约 50 个内存优化型 pod 上。"
+        ],
+        [
+          "Two decisions got us there:",
+          "把这件事做成的，是两个决定："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<b>A chaos loop at launch scale.</b> We set up a test harness on our staging environment where Claude ran constantly for two weeks to try and break the service.",
+            "<b>一场发布规模的混沌循环。</b>我们在预发环境上搭了一个测试载体，让 Claude 连续跑两周，专门去把服务弄坏。"
+          ],
+          [
+            "It load tested every part of our infrastructure and fixed whatever fell over.",
+            "它对我们基础设施的每个部分做负载测试，并把倒下的东西修好。"
+          ]
+        ],
+        [
+          [
+            "<b>Improving legibility to Claude.</b> Claude could only close the loop effectively on fixes if our system produced accurate telemetry every iteration.",
+            "<b>让服务对 Claude 更可读。</b>只有当我们的系统每一轮都产出准确的遥测，Claude 才能有效地把修复这件事闭合成环。"
+          ],
+          [
+            "We made a call early to avoid any runtime that uses memory or CPU in ways our code can't easily control (e.g. runtimes with garbage collection).",
+            "我们很早就做了一个决定：避开那些内存或 CPU 使用方式我们控制不住的运行时（比如带垃圾回收的运行时）。"
+          ],
+          [
+            "When a telemetry signal looked concerning, Claude could easily trace it to a bug or a specific design decision.",
+            "当某个遥测信号看起来不对劲，Claude 就能轻松地把它追溯到某个 bug，或某个具体的设计决定上。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "But honestly, this only worked because our frontier models have gotten much better recently (I used an internal research model roughly comparable to Claude Fable 5.2).",
+          "但说实话，这件事之所以成立，只是因为我们最新的前沿模型最近变强了很多（我用的是一个内部研究模型，大致相当于 Claude Fable 5.2）。"
+        ],
+        [
+          "In our experience, they can now stick with one goal through a run like this for weeks, which is what helped us hit launch scale in a tight timeline.",
+          "按我们的经验，它们现在能在这样一次运行里连着几周咬住同一个目标，这正是我们能在这么紧的时间线里做到发布规模的原因。"
+        ]
+      ]
+    }
+  ]
+}

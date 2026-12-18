@@ -1,0 +1,106 @@
+{
+ "id": "tools",
+ "num": "05",
+ "level": 2,
+ "head_en": "Tools to accelerate this work",
+ "head_zh": "加速这件事的工具",
+ "gist_zh": "四个 /claude-api 技能把上面的活儿拆开：建评测、查旧提示、迭代提分、降本。但文章的落点不是工具，而是原则——模型会继续变，任何一套具体架构都会过时，只有「测量、一次只改一处、留下有效的」不会过时。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "We recently <a data-link='L12'>released</a> a set of Claude API skills that can help with most of the work mentioned above.",
+     "我们最近<a data-link='L12'>发布</a>了一组 Claude API 技能，上面提到的活儿，它们大多能帮上忙。"
+    ],
+    [
+     "Our <a data-link='L1'>migration kit</a> chains these skills together in one guided workflow for assessing and moving multi-agent systems to a single agent loop.",
+     "我们的<a data-link='L1'>迁移工具包</a>把这些技能串成一条引导式工作流，用来评估多智能体系统、并把它迁到单循环。"
+    ],
+    [
+     "It includes a demo you can try before running it on the real thing:",
+     "它还带一个演示，可以先在演示里试跑，再放到真实系统上跑："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "<b>/claude-api build-eval:</b> can help create a first end-to-end set owned by the central team or small evals each team ships with its skill",
+      "<b>/claude-api build-eval</b>：帮你建出第一套端到端评测（由中央团队负责），或者帮各团队建出随技能一起交付的小评测。"
+     ]
+    ],
+    [
+     [
+      "<b>/claude-api prompt-audit:</b> can flag instructions written for older models in your prompts, skills, and tool descriptions and propose fixes as a diff.",
+      "<b>/claude-api prompt-audit</b>：能标出你的提示词、技能和工具描述里那些「写给旧模型」的指令，并以 diff 的形式提出修改建议。"
+     ],
+     [
+      "This can be run on your system prompts to find any rules that were added for an earlier model and are now making the agent slower or more rigid.",
+      "它可以跑在你的系统提示词上，找出当年为旧模型加上的、如今只会让智能体更慢更僵的规则。"
+     ],
+     [
+      "Each team's DRI can also run it on their own skills and tool descriptions.",
+      "每个团队的 DRI 也可以拿它跑自己的技能和工具描述。"
+     ]
+    ],
+    [
+     [
+      "<b>/claude-api hillclimb:</b> can iteratively improve an app against an existing eval.",
+      "<b>/claude-api hillclimb</b>：可以针对一套现成的评测，反复改进一个应用。"
+     ],
+     [
+      "This can be used for the \"folded in vs kept\" comparison (after folding one subagent into a skill plus tools, let it iterate on the skill and tool descriptions and see if the folded version matches or beats the subagent), as well as your system prompt.",
+      "它可以用在「折叠版 vs 保留版」的对比上：把一个子智能体折成「技能 + 工具」之后，让它反复打磨技能和工具的说明，看折叠版能否追平、甚至超过原来的子智能体。它也可以用在系统提示词上。"
+     ]
+    ],
+    [
+     [
+      "<b>/claude-api cost-optimize:</b> profiles where your calls go and proposes savings from options such as prompt caching, trimming unneeded input and output tokens, effort, and model choice, one change at a time.",
+      "<b>/claude-api cost-optimize</b>：分析你的调用都花在了哪里，并从提示缓存、裁掉不需要的输入输出 token、思考强度、模型选择这些选项里提出省钱方案，一次只改一处。"
+     ],
+     [
+      "This can help bring cost and latency down on a given design.",
+      "在给定设计下，它能帮着把成本和延迟压下来。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "As models evolve, our understanding of how to best use them and guidance around best practice evolve as well.",
+     "模型在演进，我们对「怎么用才最好」的理解、对最佳实践的指导，也在演进。"
+    ],
+    [
+     "That makes any one architecture less important than the principle behind it: measure, change one thing at a time, and keep what holds up.",
+     "所以任何一套具体架构，都没有它背后的原则重要：去测量，一次只改一处，留下经得起检验的那些。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This is one of those cases.",
+     "本文说的情况，正是其中一例。"
+    ],
+    [
+     "As models get more capable and agents get longer running, more of your subagents can be skills and tools.",
+     "模型越强、智能体跑得越久，你就能把越多的子智能体变成技能和工具。"
+    ],
+    [
+     "You don't have to make that move in one step, though.",
+     "不过你不必一步到位："
+    ],
+    [
+     "Build a small end-to-end eval, fold in one subagent, and keep it as a subagent only if the folded version scores worse, then rinse and repeat.",
+     "先建一套小的端到端评测，折叠一个子智能体；只有当折叠版得分更差时，才把它留作子智能体；然后重复这一套。"
+    ]
+   ]
+  }
+ ]
+}

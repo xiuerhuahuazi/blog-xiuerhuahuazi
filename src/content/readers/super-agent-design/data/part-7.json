@@ -1,0 +1,301 @@
+{
+ "id": "experiments",
+ "num": "07",
+ "level": 2,
+ "head_en": "7. Preliminary Experiments",
+ "head_zh": "7. 初步实验",
+ "gist_zh": "两个实验：端到端消融（四种设计同时跑，超级智能体 p50 12.4 分钟，单会话中性提示词 p95 高达 29.5 分钟）说明两层架构把「要不要委派」从提示词工程变成了系统约束；路由层压测（触发事件到达率 1→40 每分钟，平均批量 1.0→2.8，单次决策推理时间 6.4s→1.6s）说明单一路由会话的批量合并在当前规模下够用。作者自己强调：合成负载、简化环境，结果仅供参考。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "We ran preliminary experiments on the core scheduling and routing designs at two levels: the whole system, and the Router layer on its own.",
+     "我们在两个层级上对核心的调度与路由设计做了初步实验：整个系统，以及单独的路由层。"
+    ],
+    [
+     "The end-to-end experiment compares the two-level architecture with single-session designs and measures the effect of the subscription and pass-through mechanism (Section 7.1).",
+     "端到端实验比较两层架构与单会话设计，并测量订阅与直通机制的效果（第 7.1 节）。"
+    ],
+    [
+     "The second experiment tests batching in the Router layer (Section 7.2).",
+     "第二个实验测试路由层里的批量合并（第 7.2 节）。"
+    ],
+    [
+     "The experiments use synthetic workloads and simplified environments, and parts of the setup could be more rigorous, so the results below are indicative only.",
+     "实验使用合成负载和简化的环境，部分设置本可以更严谨，所以下面的结果仅供参考。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "7.1 Ablation Study",
+   "zh": "7.1 消融实验"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Four end-to-end designs ran at the same time, driven by a stream of group chat and GitHub CI messages.",
+     "四种端到端设计同时运行，由一串群聊消息和 GitHub CI 消息驱动。"
+    ],
+    [
+     "Each run had about 300 messages, of which about 20 were work requests.",
+     "每次运行约 300 条消息，其中约 20 条是工作请求。"
+    ],
+    [
+     "The rest were casual chat, follow-ups, cancellations, and CI messages.",
+     "其余是闲聊、追问、取消和 CI 消息。"
+    ],
+    [
+     "Coding work was simulated by a tool that simply consumes time, so the experiment measures the system's scheduling and coordination, not its ability to execute individual tasks.",
+     "编码工作由一个只消耗时间的工具来模拟，所以实验测的是系统的调度与协调，而不是它执行单项任务的能力。<sup class='tn' data-note='N10'>10</sup>"
+    ],
+    [
+     "Each design was run 5 times.",
+     "每种设计各跑 5 次。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The four designs are <b>Super-agent</b>, <b>Super-agent without Pass-through</b>, and two versions of <b>Single Session with Subagent tool</b> that use different prompts.",
+     "这四种设计是<b>超级智能体</b>、<b>不带直通的超级智能体</b>，以及<b>单会话 + 子智能体工具</b>的两个版本，这两个版本只有提示词不同。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The <b>neutral prompt</b> reads \"Use a subagent for a piece of work when appropriate...\".",
+     "<b>中性提示词</b>是：「合适的时候，用子智能体来做一块工作……」"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The <b>delegation-first prompt</b> reads \"Every message of the chat reaches you, so work you run yourself keeps stopping for new messages.",
+     "<b>委派优先提示词</b>是：「聊天里的每条消息都会送到你这里，所以你自己跑的工作会不断被新消息打断。"
+    ],
+    [
+     "Prefer handing each piece of work to a subagent of its own, and do only small things yourself...\".",
+     "更倾向于把每块工作都交给它自己的子智能体，你自己只做小事……」"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig12"
+  },
+  {
+   "t": "table",
+   "head": [
+    [
+     "Design",
+     "设计"
+    ],
+    [
+     "Task completion time p50 / p95 (min)",
+     "任务完成时间 p50 / p95（分钟）"
+    ],
+    [
+     "Cache-read tokens per run (all sessions)",
+     "每次运行的缓存读取 token（全部会话）"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "Super-agent",
+      "超级智能体"
+     ],
+     [
+      "12.4/15.7",
+      "12.4/15.7"
+     ],
+     [
+      "23.2M",
+      "23.2M"
+     ]
+    ],
+    [
+     [
+      "Super-agent without Pass-through",
+      "超级智能体（不带直通）"
+     ],
+     [
+      "12.6/15.5",
+      "12.6/15.5"
+     ],
+     [
+      "31.8M",
+      "31.8M"
+     ]
+    ],
+    [
+     [
+      "Single Session with Subagent tool, neutral prompt",
+      "单会话 + 子智能体工具（中性提示词）"
+     ],
+     [
+      "20.4/29.5",
+      "20.4/29.5"
+     ],
+     [
+      "6.1M",
+      "6.1M"
+     ]
+    ],
+    [
+     [
+      "Single Session with Subagent tool, delegation prompt",
+      "单会话 + 子智能体工具（委派提示词）"
+     ],
+     [
+      "13.8/29.0",
+      "13.8/29.0"
+     ],
+     [
+      "10.8M",
+      "10.8M"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Note: each design was run 5 times.",
+     "注：每种设计各跑 5 次。<sup class='tn' data-note='N11'>11</sup>"
+    ],
+    [
+     "Task completion time is measured from a work request to its result message.",
+     "任务完成时间从工作请求发出算到它的结果消息。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Super-agent completes tasks in 12.4 minutes at p50 and 15.7 minutes at p95, markedly faster than Single Session with Subagent tool.",
+     "超级智能体在 p50 上 12.4 分钟、p95 上 15.7 分钟完成任务，明显快于单会话 + 子智能体工具。"
+    ],
+    [
+     "The single-session design is slower because, in this experiment, it depends heavily on its prompt: the main session often decides to do the work itself, which makes completion times long and unstable.",
+     "单会话设计更慢，因为这个实验里它高度依赖提示词：主会话常常决定自己动手做，导致完成时间又长又不稳定。"
+    ],
+    [
+     "With the neutral prompt, the model did not call a subagent in any of the 5 runs.",
+     "用中性提示词时，模型在 5 次运行里一次都没调用子智能体。"
+    ],
+    [
+     "All work ran in the main session, new messages kept interrupting it, and p95 reached 29.5 minutes.",
+     "所有工作都在主会话里跑，新消息不断打断它，p95 达到 29.5 分钟。"
+    ],
+    [
+     "With the delegation-first prompt, the model delegated in 4 of the 5 runs.",
+     "用委派优先提示词时，模型在 5 次运行里有 4 次做了委派。"
+    ],
+    [
+     "Completion times dropped somewhat, but overall they were still longer than Super-agent's.",
+     "完成时间有所下降，但总体仍比超级智能体更长。"
+    ],
+    [
+     "In the remaining run, the model judged the work \"small\" and did it itself, which produced the purple long tail in the figure.",
+     "在剩下的那一次里，模型判断这项工作「很小」，就自己做了，于是产生了图里那条紫色的长尾。"
+    ],
+    [
+     "A single session has to rely on prompt engineering and the model's on-the-spot judgment to decide whether to delegate.",
+     "单会话必须依靠提示词工程和模型的临场判断来决定要不要委派。"
+    ],
+    [
+     "The two-level architecture mitigates this problem at the system level instead: the Router does not execute work itself, and each Worker receives only messages from the Threads it subscribes to.",
+     "两层架构则在系统层面缓解了这个问题：路由层不亲自执行工作，每个工作会话只收到自己所订阅话题串的消息。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Because Super-agent maintains several independent sessions, it uses more cache-read tokens per run than the single-session designs, trading tokens for shorter and more stable completion times.",
+     "由于超级智能体维持着几个独立会话，它每次运行消耗的缓存读取 token 比单会话设计更多，用 token 换来了更短、更稳定的完成时间。"
+    ],
+    [
+     "Super-agent without Pass-through finishes tasks in about the same time as Super-agent, but its Router makes about 30% more decisions per run, and total cache-read tokens rise from 23.2M to 31.8M, about 37% more.",
+     "不带直通的超级智能体完成任务的时间和超级智能体大致相同，但它的路由层每次运行多做约 30% 的决策，缓存读取 token 总量从 23.2M 升到 31.8M，多了约 37%。"
+    ],
+    [
+     "So under this workload, pass-through does not make tasks finish faster or better, but it substantially cuts the Router Session's token use and inference overhead.",
+     "所以在这个负载下，直通并不会让任务完成得更快或更好，但它大幅削减了路由会话的 token 消耗和推理开销。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "7.2 Router Layer Batching",
+   "zh": "7.2 路由层的批量合并"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "To find out how much load a single long-lived Router Session can handle with the batching described in Section 2.1, we stress-tested the Router layer on its own.",
+     "为了弄清一个长期存活的单一路由会话在第 2.1 节所述的批量合并下能承担多大负载，我们单独对路由层做了压力测试。"
+    ],
+    [
+     "The Router called a real model, while the Workers used mock models.",
+     "路由层调用真实模型，工作会话则使用模拟模型。"
+    ],
+    [
+     "Step by step, we raised the arrival rate of Triggers that need a decision from about 1 to about 40 per minute.",
+     "我们逐步把需要决策的触发事件到达率从大约每分钟 1 个提高到大约每分钟 40 个。"
+    ],
+    [
+     "At each rate we measured the average batch size, the time per request, and the amortized inference time per decision.",
+     "在每个速率下，我们测量平均批量大小、单次请求耗时，以及平均到每个决策上的推理时间。"
+    ],
+    [
+     "A decision can span several LLM requests, because the Router may reason over several steps or recall context through tool calls before it dispatches, so the time per decision can exceed the time per request.",
+     "一次决策可能跨越多次大模型请求，因为路由层可能在分派之前要推理好几个步骤，或者通过工具调用召回上下文，所以单次决策的耗时可能超过单次请求的耗时。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig13"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "As the figure above shows, when the arrival rate of Triggers that need a decision rises from about 1 to about 40 per minute, the average batch size increases from 1.0 to 2.8.",
+     "如上图所示，当需要决策的触发事件到达率从大约每分钟 1 个升到大约每分钟 40 个时，平均批量大小从 1.0 升到 2.8。"
+    ],
+    [
+     "The time per request grows only from 2.5 s to 3.9 s, more slowly than the batch size, so the amortized inference time per decision falls from 6.4 s to 1.6 s.",
+     "单次请求耗时只从 2.5 秒涨到 3.9 秒，涨得比批量大小慢，所以平均到每个决策上的推理时间从 6.4 秒降到 1.6 秒。"
+    ],
+    [
+     "In other words, when external events arrive in bursts, the Router layer raises its effective throughput by automatically merging the events that have piled up.",
+     "换句话说，外部事件成串涌入时，路由层通过自动合并已经堆积的事件，提高了有效吞吐量。"
+    ],
+    [
+     "Batching also explains the result in Section 7.1: removing pass-through raised the Router's peak load, yet a single Router still did not reach its throughput limit.",
+     "批量合并也解释了第 7.1 节的结果：去掉直通抬高了路由层的峰值负载，但单一路由层依然没有触及自己的吞吐上限。"
+    ],
+    [
+     "So at our current team size, there is no need to shard the Router layer prematurely at the cost of global context continuity.",
+     "所以在我们当前的团队规模下，没有必要以牺牲全局上下文连续性为代价，过早地对路由层做分片。"
+    ]
+   ]
+  }
+ ]
+}

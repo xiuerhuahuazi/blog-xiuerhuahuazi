@@ -1,0 +1,102 @@
+{
+  "id": "the-session-is-not-claude-s-context-window",
+  "num": "03",
+  "level": 2,
+  "head_en": "The session is not Claude’s context window",
+  "head_zh": "会话不是 Claude 的上下文窗口",
+  "gist_zh": "长周期任务常常超出上下文窗口，而压缩、裁剪这类标准做法都涉及「留下什么」的不可逆决定。托管智能体把完整上下文持久存进会话日志，让 getEvents() 按位置切片取用；怎么组织、怎么转换，则交给运行框架，因为未来模型需要什么样的上下文工程无法预判。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Long-horizon tasks often exceed the length of Claude’s context window, and the standard ways to address this all involve irreversible decisions about what to keep.",
+          "长周期任务常常超出 Claude 上下文窗口的长度，而应对这一点的标准做法，都涉及「留下什么」的不可逆决定。"
+        ],
+        [
+          "We’ve explored these techniques in <a data-link='L8'>prior work</a> on context engineering.",
+          "我们在上下文工程方面的<a data-link='L8'>先前工作</a>里探讨过这些技术。"
+        ],
+        [
+          "For example, compaction lets Claude save a summary of its context window and the memory tool lets Claude write context to files, enabling learning across sessions.",
+          "例如，压缩让 Claude 能保存一份上下文窗口的摘要，记忆工具让 Claude 能把上下文写进文件，从而支持跨会话学习。"
+        ],
+        [
+          "This can be paired with context trimming, which selectively removes tokens such as old tool results or thinking blocks.",
+          "这还可以搭配上下文裁剪：有选择地移除一些 token，比如旧的工具结果或思考块。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "But irreversible decisions to selectively retain or discard context can lead to failures.",
+          "但有选择地保留或丢弃上下文，这些不可逆的决定可能导致失败。"
+        ],
+        [
+          "It is difficult to know which tokens the future turns will need.",
+          "很难知道后面的轮次会需要哪些 token。"
+        ],
+        [
+          "If messages are transformed by a compaction step, the harness removes compacted messages from Claude’s context window, and these are recoverable only if they are stored.",
+          "如果消息经过压缩步骤的转换，运行框架会把被压缩的消息从 Claude 的上下文窗口里移除；只有把它们存下来，这些消息才可恢复。"
+        ],
+        [
+          "Prior work <a data-link='L9'>has explored</a> ways to address this by storing context as an object that lives <i>outside</i> the context window.",
+          "先前的工作<a data-link='L9'>已经探索过</a>一些办法：把上下文存成一个活在上下文窗口<i>之外</i>的对象。"
+        ],
+        [
+          "For example, context can be an object in a REPL that the LLM programmatically accesses by writing code to filter or slice it.",
+          "例如，上下文可以是 REPL（一个能交互执行代码的环境）里的对象；LLM 写代码过滤或切分它，就能以编程方式访问。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig3"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In Managed Agents, the session provides this same benefit, serving as a context object that lives outside Claude’s context window.",
+          "在托管智能体里，会话提供了同样的好处：它充当一个活在 Claude 上下文窗口之外的上下文对象。"
+        ],
+        [
+          "But rather than be stored within the sandbox or REPL, context is durably stored in the session log.",
+          "但上下文并不存放在沙箱或 REPL 里，而是持久地保存在会话日志中。"
+        ],
+        [
+          "The interface, `getEvents(),` allows the brain to interrogate context by selecting positional slices of the event stream.",
+          "`getEvents()` 这个接口让大脑可以通过选取事件流里按位置切出的片段，来查询上下文。"
+        ],
+        [
+          "The interface can be used flexibly, allowing the brain to pick up from wherever it last stopped reading, rewinding a few events before a specific moment to see the lead up, or rereading context before a specific action.",
+          "这个接口的用法很灵活：大脑可以从上次读到的地方接着读，可以倒回某个时刻之前的几个事件看看前因，也可以在某个具体动作之前重读上下文。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Any fetched events can also be transformed in the harness before being passed to Claude’s context window.",
+          "取回的任何事件，也可以先在运行框架里做转换，再送进 Claude 的上下文窗口。"
+        ],
+        [
+          "These transformations can be whatever the harness encodes, including context organization to achieve a high prompt cache hit rate and context engineering.",
+          "这些转换可以是运行框架里写定的任何处理，包括为了拿到高提示缓存命中率而做的上下文组织，以及上下文工程。"
+        ],
+        [
+          "We separated the concerns of recoverable context storage in the session and arbitrary context management in the harness because we can’t predict what specific context engineering will be required in future models.",
+          "我们把「会话里可恢复的上下文存储」和「运行框架里随意的上下文管理」这两件事分开，因为我们无法预测未来的模型会需要什么样的具体上下文工程。"
+        ],
+        [
+          "The interfaces push that context management into the harness, and only guarantee that the session is durable and available for interrogation.",
+          "接口把上下文管理这件事推给运行框架，只保证会话是持久的、可供查询的。"
+        ]
+      ]
+    }
+  ]
+}

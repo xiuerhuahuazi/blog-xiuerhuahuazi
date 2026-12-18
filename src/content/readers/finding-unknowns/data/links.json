@@ -1,0 +1,148 @@
+{
+  "links": [
+    {
+      "id": "L1",
+      "anchor_en": "example artifacts for finding unknowns here,",
+      "anchors_zh": ["用来找未知的示例产物，放在这里，"],
+      "url": "https://thariqs.github.io/html-effectiveness/unknowns/",
+      "site": "thariqs.github.io",
+      "title_en": "Know your unknowns — examples",
+      "title_zh": "认清你的未知 —— 示例集",
+      "what_zh": "作者配套本文做的页面：11 个自我-contained 的 HTML 产物，每个都把「原样提示词」放在顶部、「Claude 生成的东西」放在下面，覆盖实现前 8 个、实现中 1 个、实现后 2 个。",
+      "why_zh": "正文最后一句说「记得回来攒手感」，回的就是这里。想知道「盲区扫描」到底要写什么提示词、产出长什么样，看一遍比读十遍正文快。",
+      "tier": "必读",
+      "order": 1,
+      "access": "ok",
+      "access_note_zh": "直连 200，纯静态 GitHub Pages，无登录墙。",
+      "digest_zh": "页面按三个阶段排：实现前 8 个（盲区扫描：扫一个陌生认证模块并给出七张「盲区卡」，每张附一条可复制的提示词修正；调色教学：词汇阶梯 + 可拖滑块的调色前后对照，把「让视频好看点」变成专业指令；四种设计方向：同一个评审队列渲染成运维台、杂志、看板、终端四种样子，还带「采纳/跳过」按钮帮你写好回复），实现中 1 个（实施笔记），实现后 2 个（提案文档、测验）。每个示例都能直接点开看产物。",
+      "key_points_zh": [
+        "11 个示例 = 提示词 + 产物成对展示，可以直接抄提示词。",
+        "实现前占 8 个，因为那时改起来最便宜。",
+        "调色那个例子就是正文「让 Claude 教我调色」的落地版本。"
+      ]
+    },
+    {
+      "id": "L2",
+      "anchor_en": "Boris",
+      "anchors_zh": ["Boris"],
+      "url": "https://www.linkedin.com/in/bcherny",
+      "site": "linkedin.com",
+      "title_en": "Boris Cherny — LinkedIn",
+      "title_zh": "Boris Cherny 的 LinkedIn 个人页",
+      "what_zh": "作者点名「看人家写提示词就知道他要什么」的第一位工程师的个人主页。",
+      "why_zh": "正文只给了名字和一句评价，点进去能确认这人是谁、在做什么；对理解「跟代码库和模型行为深度同步」这句话有帮助。",
+      "tier": "背景",
+      "order": 5,
+      "access": "ok",
+      "access_note_zh": "LinkedIn 常要求登录后才显示完整档案，未登录可能只看到摘要。",
+      "digest_zh": "页面本身信息量不大，是人物卡：Boris Cherny，工程师，Claude Code 的作者之一。作者举他，是为了说明「好的智能体程序员对代码库和模型行为熟到同步」这件事——不是靠提示词模板，是靠对系统本身的熟悉。",
+      "key_points_zh": [
+        "正文里的 Boris 指向这个 LinkedIn 页。",
+        "这条链接的价值在「是谁」，不在「讲了什么方法」。"
+      ]
+    },
+    {
+      "id": "L3",
+      "anchor_en": "Jarred",
+      "anchors_zh": ["Jarred"],
+      "url": "https://www.linkedin.com/in/jarred-sumner-a8772425",
+      "site": "linkedin.com",
+      "title_en": "Jarred Sumner — LinkedIn",
+      "title_zh": "Jarred Sumner 的 LinkedIn 个人页",
+      "what_zh": "作者并列举出的第二位工程师，同样用来说明「他们清楚自己要什么」。",
+      "why_zh": "与 L2 成对出现。正文没有展开这两人的做法，点开只能补人物背景；真正的方法论在 L1 的示例集里。",
+      "tier": "背景",
+      "order": 6,
+      "access": "ok",
+      "access_note_zh": "同 L2，LinkedIn 未登录时常只显示摘要。",
+      "digest_zh": "人物卡：Jarred Sumner，工程师。作者用他和 Boris 做对照，说明顶尖的智能体使用者有两个共同点——对代码库熟、对模型行为熟，并且预设自己仍有未知。",
+      "key_points_zh": [
+        "这条只是人物背景，不含方法。",
+        "正文提到「他们预设未知」，才是这句的重点。"
+      ]
+    },
+    {
+      "id": "L4",
+      "anchor_en": "HTML with Claude",
+      "anchors_zh": ["怎么用 HTML 跟 Claude 配合"],
+      "url": "https://x.com/trq212/status/2052809885763747935",
+      "site": "x.com",
+      "title_en": "Using Claude Code: The Unreasonable Effectiveness of HTML",
+      "title_zh": "用 Claude Code：HTML 好用到不合理",
+      "what_zh": "作者的前作（2026-05）：为什么给智能体的产出应该用 HTML 而不是 Markdown——可交互、可嵌图、可点、可在浏览器里直接看。",
+      "why_zh": "本文所有「让 Claude 做个产物给你看」的做法（原型、设计方向、实施计划、测验）都建立在这篇的前提上。想知道为什么不是 Markdown、不是截图，看这篇。",
+      "tier": "必读",
+      "order": 2,
+      "access": "ok",
+      "access_note_zh": "X 文章页，未登录可能被限流；同文也发在 Claude 官方博客。",
+      "digest_zh": "核心论点：Markdown 是智能体跟我们沟通的主流格式，但它表达力有限；HTML 能承载排版、图表、交互和可点的演示，让人一眼看懂「它到底做了什么」。作者主张把评审、原型、计划都做成 HTML 产物，因为人读的是页面，不是源码。这篇是本文「用产物来对齐认知」的方法论底座。",
+      "key_points_zh": [
+        "人读页面比读 Markdown 快，也比读 diff 快。",
+        "HTML 产物可以嵌交互，让「看到就知道要不要」成立。",
+        "本文的原型/设计方向/测验，都是这条原则的应用。"
+      ]
+    },
+    {
+      "id": "L5",
+      "anchor_en": "implementation-notes.md",
+      "anchors_zh": ["实施笔记", "实施笔记文件"],
+      "url": "http://implementation-notes.md",
+      "site": "（原文里的占位链接）",
+      "title_en": "implementation-notes.md（placeholder）",
+      "title_zh": "implementation-notes.md（占位式死链）",
+      "what_zh": "原文两处「implementation-notes.md」都指向 http://implementation-notes.md —— 一个不存在的域名，是源文档（Google Docs）导出时留下的占位链接。",
+      "why_zh": "这条没有可读内容，保留它是为了如实交代「原文这里点不开」。作者的本意不是让你访问某个页面，而是让你在自己的项目里建这样一个文件。",
+      "tier": "可选",
+      "order": 7,
+      "access": "redirect",
+      "access_note_zh": "链接有效但目的地不存在（DNS 解析不到主机），点开必然失败；这是原文的链接瑕疵，不是本页的问题。",
+      "digest_zh": "你要的信息不在链接里，而在正文：建一个 implementation-notes.md（或 .html），让 Claude 在必须偏离计划时选保守方案、记进「Deviations」栏、然后继续。这样下一次尝试能知道上次为什么拐弯。",
+      "key_points_zh": [
+        "别点，点不开；这是源文档导出的残留。",
+        "要做的是在项目里建这个文件，不是访问它。"
+      ]
+    },
+    {
+      "id": "L6",
+      "anchor_en": "launch video for Fable",
+      "anchors_zh": ["Fable 的宣传片"],
+      "url": "https://x.com/ClaudeDevs/status/2064399512664526853",
+      "site": "x.com",
+      "title_en": "Claude Fable 5 changed how we work on the Claude Code team",
+      "title_zh": "Claude Fable 5 改变了 Claude Code 团队的日常",
+      "what_zh": "Claude Devs 官方账号发的帖子，附 Fable 5 宣传片（约 3 分钟）：团队从「验证 Claude 有没有把活干对」变成「验证它有没有干对的那件事」。",
+      "why_zh": "正文说这支片子「完全由 Claude Code 剪辑」，这条就是那支片子的出处；先看片子，再读后面三段，才看得懂作者在夸什么。",
+      "tier": "必读",
+      "order": 3,
+      "access": "ok",
+      "access_note_zh": "X 帖子，视频需在 X 站内播放；未登录可能被限流。",
+      "digest_zh": "帖子正文列了三个最大变化，与本文主题呼应：验证对象从「做得对不对」转向「做的是不是对的事」。视频约 180 秒，是本文案例的物质证据——它是 Claude Code 自己剪的，作者没碰过剪辑软件。",
+      "key_points_zh": [
+        "这是正文里「launch video」的原帖。",
+        "团队工作重心：从检查执行，转到检查方向。",
+        "视频长度约 3 分钟。"
+      ]
+    },
+    {
+      "id": "L7",
+      "anchor_en": "here",
+      "anchors_zh": ["在这里看"],
+      "url": "https://x.com/trq212/status/2064826394589442448/video/1",
+      "site": "x.com",
+      "title_en": "How I used Fable to edit its own launch video",
+      "title_zh": "我怎么用 Fable 剪它自己的宣传片",
+      "what_zh": "作者自己录的约 6 分 40 秒的视频：他一句句讲怎么让 Claude 写代码调用转录服务、ffmpeg、调色、Figma MCP、Remotion 界面，最后渲染成片。",
+      "why_zh": "正文最后三段的浓缩版就在这支片子里。文字只说了「我让它教我」，视频里能看到每一轮提示词和它实际跑出来的东西。",
+      "tier": "必读",
+      "order": 4,
+      "access": "ok",
+      "access_note_zh": "X 视频，需站内播放；未登录可能被限流。",
+      "digest_zh": "作者的原话概括：它写了很多代码、调了很多工具——转录服务、ffmpeg、调色、Figma MCP、Remotion 界面，然后渲染。他自己一次剪辑软件都没打开。这与正文的「先学调色再动手」互为表里：不是让模型猜「好看」，而是先把「好看」的定义问出来。",
+      "key_points_zh": [
+        "片长约 6 分 40 秒，是本文的实操复盘。",
+        "工具链：转录 → ffmpeg 剪口误/停顿 → 调色 → Remotion 界面 → 渲染。",
+        "作者全程没开剪辑软件。"
+      ]
+    }
+  ]
+}

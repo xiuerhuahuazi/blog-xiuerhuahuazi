@@ -1,0 +1,61 @@
+{
+  "id": "what-are-agents",
+  "num": "01",
+  "level": 2,
+  "head_en": "What are agents?",
+  "head_zh": "什么是智能体？",
+  "gist_zh": "先厘清定义：本文把所有这类系统叫「智能体系统」，其中路径由代码预先编排的是「工作流」，由 LLM 动态决定流程与工具使用的是「智能体」。后面按复杂度逐个展开。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "“Agent” can be defined in several ways.",
+          "「智能体」可以有好几种定义方式。"
+        ],
+        [
+          "Some customers define agents as fully autonomous systems that operate independently over extended periods, using various tools to accomplish complex tasks.",
+          "有些客户把智能体定义为完全自主的系统：它们用各种工具完成复杂任务，能在较长时间里独立运行。"
+        ],
+        [
+          "Others use the term to describe more prescriptive implementations that follow predefined workflows.",
+          "另一些人则用这个词描述更按部就班的实现：它们遵循预先定义的工作流。"
+        ],
+        [
+          "At Anthropic, we categorize all these variations as agentic systems, but draw an important architectural distinction between workflows and agents:<sup class='tn' data-note='N2'>2</sup>",
+          "在 Anthropic，我们把所有这些变体统称为智能体系统，但在架构上对工作流与智能体作了一个重要的区分：<sup class='tn' data-note='N2'>2</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Workflows are systems where LLMs and tools are orchestrated through predefined code paths.",
+            "工作流是这样一个系统：LLM 与工具通过预先定义好的代码路径被编排起来。"
+          ]
+        ],
+        [
+          [
+            "Agents, on the other hand, are systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks.",
+            "而智能体则是这样一种系统：LLM 动态地指挥自己的流程和工具使用，掌控如何完成任务。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Below, we will explore both types of agentic systems in detail.",
+          "下面我们会详细探讨这两类智能体系统。"
+        ],
+        [
+          "In Appendix 1 (“Agents in Practice”), we describe two domains where customers have found particular value in using these kinds of systems.",
+          "在附录 1（「实践中的智能体」）中，我们描述了客户认为这类系统特别有价值的两个领域。"
+        ]
+      ]
+    }
+  ]
+}

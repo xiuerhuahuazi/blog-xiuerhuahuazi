@@ -1,0 +1,238 @@
+{
+ "terms": [
+  {
+   "key": "sdlc",
+   "en": "SDLC (software development lifecycle)",
+   "zh": "软件开发生命周期",
+   "def_zh": "软件从想法、需求、设计、写码、测试、部署到上线后监控的整条生命周期。本文的 SDLC 被压缩：阶段名还在，节奏和把关方式变了。"
+  },
+  {
+   "key": "psr",
+   "en": "PSR (project security review)",
+   "zh": "项目安全评审",
+   "def_zh": "项目开工前，把设计文档交给安全方审一遍，提前找出漏洞和缓解办法。本文指 Anthropic 用 Claude 自动做这件事的应用。",
+   "analogy_zh": "像装修前先审图纸，别等砌完墙才发现消防通道没了。"
+  },
+  {
+   "key": "sast",
+   "en": "SAST (static application security testing)",
+   "zh": "静态应用安全测试",
+   "def_zh": "不运行程序，直接扫源代码找漏洞。本文里 SAST 工具与智能体扫描并用，结果直接贴在 PR 上。"
+  },
+  {
+   "key": "dast",
+   "en": "DAST (dynamic application security testing)",
+   "zh": "动态应用安全测试",
+   "def_zh": "把程序跑起来、从外部发请求试探漏洞，能发现静态扫描看不到的逻辑问题。本文要求它跟着部署节奏持续跑。",
+   "analogy_zh": "像不拆零件，把车开上路实测各种路况。"
+  },
+  {
+   "key": "siem",
+   "en": "SIEM (security information and event management)",
+   "zh": "安全信息与事件管理",
+   "def_zh": "把各系统日志汇总、关联、告警的安全平台。本文要求智能体的每次动作都写进 SIEM，任何决定事后都可追责。",
+   "analogy_zh": "像把全公司的摄像头汇进一间监控室，出事能倒查。"
+  },
+  {
+   "key": "rag",
+   "en": "RAG (retrieval-augmented generation)",
+   "zh": "检索增强生成",
+   "def_zh": "让模型先检索资料、再基于检索结果作答。本文的评审智能体用它调取过去事故的上下文和记忆。",
+   "analogy_zh": "像答题前先翻资料柜，照着资料答而不是凭印象。"
+  },
+  {
+   "key": "blast-radius",
+   "en": "blast radius",
+   "zh": "影响半径",
+   "def_zh": "一个智能体被攻破或被提示注入后，实际能影响到、破坏到的范围。本文用身份和权限的硬边界把它压到最小。",
+   "analogy_zh": "像爆炸半径：围墙画得越小，炸开时波及越少。"
+  },
+  {
+   "key": "egress-allowlist",
+   "en": "egress allowlist",
+   "zh": "出站白名单",
+   "def_zh": "只允许程序连向名单内的外部服务，其他地址一律拒绝。本文开发机上的智能体流量走白名单，注入指令传不出数据。",
+   "analogy_zh": "像手机只准拨通讯录里的号码，陌生号码打不通。"
+  },
+  {
+   "key": "prompt-injection",
+   "en": "prompt injection",
+   "zh": "提示注入",
+   "def_zh": "把恶意指令伪装成文档、网页等正常内容，骗模型照做。本文最担心的攻击：智能体读不可信输入时被劫持。",
+   "analogy_zh": "像把「去转钱」写在便签上，夹进你正读的文件里。"
+  },
+  {
+   "key": "supply-chain",
+   "en": "supply chain (poisoning)",
+   "zh": "供应链投毒",
+   "def_zh": "不正面攻系统，而是污染它依赖的第三方包、构建工具等。本文指智能体会把被投毒的依赖当成可信输入吃进去。",
+   "analogy_zh": "像食材供应商被下毒，厨房再干净也白搭。"
+  },
+  {
+   "key": "shadow-it",
+   "en": "shadow IT",
+   "zh": "影子 IT",
+   "def_zh": "员工绕过 IT 部门自己搭的应用和服务，安全团队既不知道也管不到。本文用内部低代码托管平台把它们收编。"
+  },
+  {
+   "key": "zero-trust",
+   "en": "Zero Trust",
+   "zh": "零信任",
+   "def_zh": "不默认「进了内网就可信」，每个请求都重新验证身份和权限。本文沿用 Zero Trust for Agents 框架。",
+   "analogy_zh": "像在自家公司走动也要刷卡，不因为在楼里就免检。"
+  },
+  {
+   "key": "least-agency",
+   "en": "Principle of Least Agency",
+   "zh": "最小自主权",
+   "def_zh": "只给智能体完成当前任务所需的最小权限和自主度。本文用它约束每个智能体，对应「单用途身份、最低权限」。",
+   "analogy_zh": "像给新人只开必要的门禁，而不是整栋楼的钥匙。"
+  },
+  {
+   "key": "claude-md",
+   "en": "CLAUDE.md",
+   "zh": "项目级指令文件",
+   "def_zh": "放在代码仓库里、给 Claude 读的说明文件，写着本项目的规范与禁区。本文把安全编码规范写进去，代码一生成就照做。",
+   "analogy_zh": "像贴在工位上的项目规约，Claude 动手前先看。"
+  },
+  {
+   "key": "claude-tag",
+   "en": "Claude Tag",
+   "zh": "Anthropic 内部 Claude 集成",
+   "def_zh": "Anthropic 内部的 Claude Tag，能直接接手开发任务并合并代码。本文中它合并了过半代码，也是 CI/CD 故障的首个响应者。"
+  },
+  {
+   "key": "mitre-attack",
+   "en": "MITRE ATT&CK",
+   "zh": "攻击战术与技术知识库",
+   "def_zh": "一份公开的攻击者战术与技术清单，安全团队拿它当检查表。本文的 PSR 把设计文档逐条对照它，找出潜在风险。",
+   "analogy_zh": "像一份「小偷常见手法清单」，拿它逐条自查。"
+  },
+  {
+   "key": "amdahls-law",
+   "en": "Amdahl's Law",
+   "zh": "阿姆达尔定律",
+   "def_zh": "整体提速受最慢那一环限制，只优化一部分，收益就有上限。本文用它说明安全评审跟不上，开发再快也会被堵住。",
+   "analogy_zh": "像一队人过安检，再多人也快不过最慢那台机器。"
+  },
+  {
+   "key": "red-team",
+   "en": "red team",
+   "zh": "红队",
+   "def_zh": "扮演攻击者主动攻击自家系统，提前找出漏洞。本文团队还对新评审智能体做红队，试着让它放过恶意改动。",
+   "analogy_zh": "像请人扮演小偷，来试你家的门锁。"
+  },
+  {
+   "key": "bug-bounty",
+   "en": "bug bounty",
+   "zh": "漏洞赏金",
+   "def_zh": "公开悬赏：外部研究者找到并报告漏洞就能领奖金。本文把它列为 Monitor 阶段的常规安全项目之一。"
+  },
+  {
+   "key": "staging",
+   "en": "staging environment",
+   "zh": "预发布环境",
+   "def_zh": "和线上几乎一样、但不对真实用户开放的测试环境。本文在这里做外部渗透测试，并正在铺开持续的 DAST 扫描。",
+   "analogy_zh": "像正式演出前的彩排场地，出事也不伤真观众。"
+  },
+  {
+   "key": "invariant",
+   "en": "invariant",
+   "zh": "不变量",
+   "def_zh": "无论系统怎么操作都必须成立的性质，比如「用户 A 永远读不到用户 B 的数据」。本文用这类检查触发额外人工评审。"
+  },
+  {
+   "key": "ciso",
+   "en": "CISO (Chief Information Security Officer)",
+   "zh": "首席信息安全官",
+   "def_zh": "公司里对信息安全负总责的高管。本文作者是 Anthropic 的副 CISO，文中专门写了一段给 CISO 的教训。"
+  },
+  {
+   "key": "human-in-the-loop",
+   "en": "human in the loop",
+   "zh": "人工介入",
+   "def_zh": "在自动化流程里保留人来做最终判断或审批。本文强调人的责任仍在中心，只是介入的位置会随代码库性质变化。"
+  },
+  {
+   "key": "attack-surface",
+   "en": "attack surface",
+   "zh": "攻击面",
+   "def_zh": "系统里所有可能被攻击者利用的入口和暴露点。本文说智能体让攻击面迅速变大，安全团队要守的地方更多了。",
+   "analogy_zh": "像房子的门窗、阳台、通风口，能进人的地方都算。"
+  },
+  {
+   "key": "exfiltration",
+   "en": "exfiltration",
+   "zh": "数据外泄",
+   "def_zh": "把数据悄悄传到外部去。本文里，出站白名单把外泄路径压缩到少数几个受监控的服务上。",
+   "analogy_zh": "像把文件塞进快递寄走；白名单只准寄几个地址。"
+  },
+  {
+   "key": "shadow-mode",
+   "en": "shadow mode",
+   "zh": "影子模式",
+   "def_zh": "新智能体先不真正生效，只输出意见供人审批，攒够信任再放开。本文要求所有新评审智能体先跑影子模式。",
+   "analogy_zh": "像实习生先跟着看、不签字，转正后才独立签字。"
+  },
+  {
+   "key": "root-cause",
+   "en": "root-causing",
+   "zh": "根因定位",
+   "def_zh": "顺着现象往下查，找到问题真正的起因，而不是只处理表面症状。本文里告警一响，Claude 就开始查根因、写复盘。",
+   "analogy_zh": "像修漏水先找裂管，而不是一直擦地板。"
+  },
+  {
+   "key": "post-mortem",
+   "en": "post-mortem",
+   "zh": "复盘报告",
+   "def_zh": "事故处理完后写的复盘文档：发生了什么、为什么、怎么防再犯。本文里由告警智能体起草。"
+  },
+  {
+   "key": "pentest",
+   "en": "pentest",
+   "zh": "渗透测试",
+   "def_zh": "由安全专家模拟真实攻击，试探系统能不能被攻破。本文在 staging 环境对重大发布做外部渗透测试。",
+   "analogy_zh": "像请开锁师傅来试你家的锁，只是他有授权。"
+  },
+  {
+   "key": "skill",
+   "en": "skill (Claude Code skill)",
+   "zh": "技能（可复用指令包）",
+   "def_zh": "打包好的一套可复用指令和做法，Claude 需要时调用。本文用它让 PSR 扩展去抓更多上下文，也让规范全组织复用。"
+  },
+  {
+   "key": "hook",
+   "en": "hook (PreToolUse hook)",
+   "zh": "钩子",
+   "def_zh": "在动作前后自动触发一段程序，用来卡住或放行该步。有客户用 PreToolUse hook 把 /security-review 变成硬闸门。",
+   "analogy_zh": "像地铁闸机：票不对就不开，绕不过去。"
+  },
+  {
+   "key": "agentic",
+   "en": "agentic",
+   "zh": "智能体化（由智能体自主驱动）",
+   "def_zh": "由能自主多步行动的智能体来完成任务，而不是按固定规则执行。本文把它与 deterministic 对照，要求两类评审都要有。"
+  },
+  {
+   "key": "agent",
+   "en": "agent",
+   "zh": "智能体（agent）",
+   "def_zh": "能自己规划步骤、调用工具、把一件事连续做完的 AI 程序。本文里的 agent 各自只有很窄的职责和很小的权限。",
+   "analogy_zh": "像一个只会做一件事的实习生：给它目标，它自己找资料动手，做完汇报。"
+  },
+  {
+   "key": "pr",
+   "en": "PR (pull request)",
+   "zh": "PR（合并请求）",
+   "def_zh": "把一批代码改动提交出来、请别人审查、通过后合进主干的动作。本文所有评审闸门都发生在这一步。",
+   "analogy_zh": "像把改好的稿子交上去等签发，而不是直接印出去。"
+  },
+  {
+   "key": "loop",
+   "en": "loop",
+   "zh": "循环（loop）",
+   "def_zh": "智能体「看结果 → 决定下一步 → 再动手」一轮轮跑下去的运行方式。本文说安全工作的重心从盯 bug 变成盯这些循环。",
+   "analogy_zh": "像洗衣机的一整套流程：进水、洗、排水，跑完一轮再跑下一轮。"
+  }
+ ]
+}

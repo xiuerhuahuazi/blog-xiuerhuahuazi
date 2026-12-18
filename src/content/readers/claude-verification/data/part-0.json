@@ -1,0 +1,84 @@
+{
+  "id": "intro",
+  "num": "",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "核心论断：能不能让智能体自己拿出证据，决定了你同时能跑几个 Claude。验证的成本已经从「每次人工检查」变成「写一次、跑很多次的软件」；再把验证结果回灌成规则，才算把循环闭上。",
+  "blocks": [
+    {
+      "t": "callout",
+      "s": [
+        [
+          "How end-to-end, property and differential tests let coding agents verify their work with evidence, and what the Claude Code team does to keep its verifiers honest.",
+          "端到端测试、属性测试与差分测试，如何让编码智能体用证据验证自己的工作；以及 Claude Code 团队做了哪些事，让自家的验证器保持诚实。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "On the Claude Code team, the vast majority of our code (~90%) is written and <a data-link='L1'>reviewed by Claude</a>.",
+          "在 Claude Code 团队，我们绝大部分的代码（约 90%）由 Claude 编写，也由 Claude <a data-link='L1'>审查</a>。"
+        ],
+        [
+          "At this scale, how we equip our agents to verify their work with evidence becomes extremely important.",
+          "在这样的规模下，怎么让智能体拿得出证据来验证自己的工作，就变得极其重要。"
+        ],
+        [
+          "Verification loops are the building block that lets you delegate more work to Claude.",
+          "验证循环是让你能把更多工作委派给 Claude 的那块基石。"
+        ],
+        [
+          "Without them, you can really only run one or two Claudes at a time, because you have to check everything yourself.",
+          "没有它们，你实际上只能同时跑一两个 Claude，因为每一件事都得你自己检查。"
+        ],
+        [
+          "With them, you can run dozens or hundreds in parallel.",
+          "有了它们，你可以并行跑几十个甚至几百个。"
+        ],
+        [
+          "That’s because giving agents a <a data-link='L2'>way to verify their output</a> is an effective way to improve quality.",
+          "原因在于，给智能体一条<a data-link='L2'>验证自己输出的途径</a>，是提升质量的有效办法。"
+        ],
+        [
+          "In internal testing around structured file generation, having a separate grader check Claude’s work against a rubric <a data-link='L3'>improved task success by up to 10 points</a> over a standard prompting loop, with the largest gains on the hardest problems.",
+          "在围绕结构化文件生成的内部测试里，让一个独立的评分者对照评分标准来检查 Claude 的工作，比标准的提示循环<a data-link='L3'>把任务成功率最多提升了 10 个百分点</a>，而越难的问题收益越大。"
+        ],
+        [
+          "What was once expensive to verify (tests, benchmarks, specs, real end-to-end runs) is now cheap to request from an agent.",
+          "过去验证起来很贵的东西（测试、基准、规格、真实的端到端运行），现在请智能体去做并不贵。"
+        ],
+        [
+          "Like code, agents can quickly generate tests, benchmarks, and specs.",
+          "和写代码一样，智能体可以很快生成测试、基准和规格。"
+        ],
+        [
+          "And once generated, these tests and benchmarks run as software so they can be run frequently without using many additional tokens.",
+          "而且一旦生成，这些测试和基准就以软件的形式运行，因此可以频繁地跑，而不必消耗太多额外的 token。"
+        ],
+        [
+          "You can also close the verification loop by using the results to improve the agent’s performance on that task.",
+          "你还可以把验证循环闭上：用结果去改善智能体在那项任务上的表现。"
+        ],
+        [
+          "For example, if an agent repeatedly fails a test that checks logs for user data, you can create a hook or a more explicit rule in your CLAUDE.md to avoid future issues.",
+          "举个例子，如果有个智能体反复通不过一项检查日志里是否出现用户数据的测试，你可以在 CLAUDE.md 里加一个钩子、或者写一条更明确的规则，来避免以后再出问题。"
+        ],
+        [
+          "This (mostly) stops issues from happening again.",
+          "这（大体上）能让同类问题不再发生。"
+        ],
+        [
+          "So if verification is critical to producing quality code at a high velocity, what types of tests should you use and how should you apply them across your pipeline?",
+          "那么，如果验证对高速产出高质量代码如此关键，你该用哪几类测试，又该怎样把它们贯穿到整条流水线？"
+        ],
+        [
+          "This article answers those questions and also shares the process used by the Claude Code team.",
+          "本文回答这些问题，同时分享 Claude Code 团队自己用的流程。"
+        ]
+      ]
+    }
+  ]
+}

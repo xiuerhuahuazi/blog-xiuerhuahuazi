@@ -1,0 +1,21 @@
+{
+ "figures": [
+  {
+   "id": "vid1",
+   "alt_en": "Video thumbnail",
+   "title_zh": "演示视频缩略图：终端里的 Linux 内核启动日志",
+   "caption_zh": "原文的视频缩略图（YouTube：《Asynchronous software development with a team of Claudes》）：一个终端窗口里滚动着 Linux 内核启动日志——从 SuperH (H)SCI(F) driver initialized 到 riscv-pmu-sbi、Registered PF_INET6 protocol family，再到 Run /init as init process。视频未内嵌，点「看演示视频」会跳到 YouTube（需联网）。",
+   "how_to_read": [
+    "先看顶部标题栏 appuser@6a2fdd602d4b: /workspace/code：这是一段在内核或工作区目录里录下的终端画面。",
+    "前几行是设备初始化：SuperH (H)SCI(F) driver initialized、loop: module loaded、e1000e: Intel(R) PRO/1000 Network Driver。",
+    "中段能看到 riscv-pmu-sbi: SBI PMU extension is available 与 sdhci: Secure Digital Host Controller Interface driver，说明启动日志牵涉 RISC-V。",
+    "末尾是交接给 init：Run /init as init process、with arguments: /init、with environment: HOME=/、TERM=linux。",
+    "这是 YouTube 视频的缩略图（封面），不是从视频里抽的一帧；点图下的「看演示视频」会跳到原站。"
+   ],
+   "takeaway_zh": "视频封面是一屏 Linux 内核启动日志，呼应正文「能构建可启动的 Linux 6.9」。",
+   "frame_note_zh": "本页展示的是 YouTube 视频的缩略图（封面），不是视频中的某一帧；视频未内嵌，点「看演示视频」会跳到 YouTube（需联网）。",
+   "video_url": "https://www.youtube.com/watch?v=vNeIQS9GsZ8",
+   "alt_label": "原图 alt（原文无图注）"
+  }
+ ]
+}

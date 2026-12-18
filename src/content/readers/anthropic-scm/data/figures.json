@@ -1,0 +1,94 @@
+{
+  "figures": [
+    {
+      "id": "fig1",
+      "alt_en": "Changes merged to our monorepo per day, from January to September 2026.",
+      "title_zh": "单日合并量九个月增长曲线",
+      "caption_zh": "对应正文「5 月日均约 2,500 次、9 月已超 3 万次」：蓝条 Pull requests 与橙条 Antique change requests 此消彼长，黑线 7-day average 爬升到约一万八千，峰值 30,401。",
+      "how_to_read": [
+        "纵轴 0 到 35,000，刻度每格 5,000，横轴从 Jan 走到 Sep，读的是每日合并量而非月总量。",
+        "蓝条 Pull requests 前五个月占绝对多数，6 月起橙色 Antique 变更条接管，颜色交替就是迁移节点。",
+        "黑线是 7-day average，7 月底 Quiet week 处跌到谷底，9 月底回到约 18,000。",
+        "右上气泡只标峰值：30,401 merged on Sep 9，对应正文「9 月已超 3 万」的说法。",
+        "口径提醒：30,401 是 9 月 9 日的单日峰值，黑色 7 日均线到月底约 1.8 万；正文那句「每天超过 3 万」应按单日口径读。"
+      ],
+      "takeaway_zh": "单日合并量九个月涨近一个数量级，人类规模的 git 工具链开始失效。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig2",
+      "alt_en": "The typical setup for scaling git checkouts.",
+      "title_zh": "git 检出扩容的典型架构",
+      "caption_zh": "正文讲内部 git 镜像与 blob 种子快照时，给出这套扩容架构：作业先经 Packfile cache 进 Per cluster，再到 Mirror replicas 与 Upstream，快照则写进 Blob storage。",
+      "how_to_read": [
+        "左侧 Jobs 框列着 CI jobs、Agent sandboxes、Research jobs。",
+        "虚线框 Per cluster 内先到 Packfile cache，下一跳是 Mirror replicas。",
+        "Mirror primaries 之后才是 Upstream，镜像链到此为止。",
+        "Mirror replicas 把快照写进 Blob storage，再由 Node seed 分发到节点。"
+      ],
+      "takeaway_zh": "镜像、缓存与种子快照层层叠加，复杂度和成本正是 Scion 要替换的。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig3",
+      "alt_en": "The shape of a changeset in Scion.",
+      "title_zh": "Scion 变更集的字段结构",
+      "caption_zh": "对应正文「changeset 存的是相对第一父提交的改动文件列表」：Spanner 存元数据，Cloud Storage 存按哈希寻址的文件内容，虚线框里的 Root tree 与派生数据由服务器计算、不写进 changeset。",
+      "how_to_read": [
+        "Changeset 表头 id 是 9f2c…7ab0，下面是 author、parents、message 等字段。",
+        "committer、committer_date 与 signature 三行都标 Optional，表示这三个字段可以填、也可以不填。",
+        "文件行分三种标记：Regular file、Deleted、Executable，Deleted 那行不带哈希。",
+        "虚线框是不入库的派生数据：Root tree 5c0e…d1a9、Tree src/ 77f0…e9b4。",
+        "Cloud Storage 里内容 immutable、按哈希去重，地址如 9b07…5d18。"
+      ],
+      "takeaway_zh": "changeset 只记改动，树结构与派生数据由服务器算，写入才能高吞吐。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig4",
+      "alt_en": "Scion’s checkout architecture.",
+      "title_zh": "Scion 三级检出架构",
+      "caption_zh": "正文说客户端经 socket 连 scion-daemon，未命中再问区域 scion-cache：图上 Clients 含 Antique、开发者机器与 CI 作业，控制面直连 scion-server，两处 Misses 逐级回源。",
+      "how_to_read": [
+        "Clients 框含 Antique、Developer machines、CI and cluster jobs。",
+        "控制面标 Branches, history, diffs，客户端直达 scion-server 入 Spanner。",
+        "对象面标 Trees and file contents：开发者机器直连区域 scion-cache。",
+        "CI 作业先经 Per node 的 scion-daemon；两处 Misses 箭头逐级回源。",
+        "Periodic snapshot 通过 Seeds new nodes 给新节点做种子。"
+      ],
+      "takeaway_zh": "客户端只就近取对象，未命中才逐级回源，这是 Scion 水平扩展的关键。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig5",
+      "alt_en": "Merged changes to the Scion and Antique codebases per week, from January to September 2026.",
+      "title_zh": "两个代码库的周变更量",
+      "caption_zh": "对应正文小团队五个月重建 Scion 的进度：Scion（scm/）与 Antique（antique/）的周变更量，前五个月几乎全是蓝色 Pull requests，6 月后橙色 Antique 变更条成为主力，末周逼近 1,600。",
+      "how_to_read": [
+        "纵轴 0 到 1,600，单位是每周变更次数；蓝条与橙条上下堆叠，不是两条独立曲线。",
+        "1 到 5 月柱子几乎贴零，6 月起橙色快速抬升，7 月底和 8 月中各回落一次。",
+        "左上气泡 12,257 changes since January 是累计值，不等于任何一根柱子的高度。",
+        "最后一周接近 1,600，橙色完全取代蓝色，说明两个代码库都改走 Antique 流程。"
+      ],
+      "takeaway_zh": "两个新代码库的周变更量在迁移后陡增，印证了小团队五个月重建的节奏。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig6",
+      "alt_en": "Observed performance improvements on native Scion repos.",
+      "title_zh": "git 与 scn 日常命令耗时",
+      "caption_zh": "正文说 CI 和研究作业的检出是瓶颈，这里按场景拆开对比：开发者环境、智能体环境、每次 change request 总耗时、CI 计算作业四组条形，灰条 git、橙条 scn，右侧 Faster 列给倍数。",
+      "how_to_read": [
+        "四组图的横轴单位不同：s、min、min、s，读之前先看每组自己的 0 刻度。",
+        "开发者环境 Status 从 3.9 s 降到 19 ms，倍数 ×207；Pull latest 是 ×25。",
+        "智能体环境 New worktree 7.1 min 对 5.1 s，倍数是 ×84。",
+        "总耗时 34 min 对 3.7 min（×9.2），折合约 11,000 agent hours a day。",
+        "CI Checkout 175 s 对 22 s（×8.0），CI 作业内 31 s 对 3.5 s（×8.8）。",
+        "口径提醒：正文说 CI 与研究作业检出「快两个数量级、从分钟到秒」；按图上的倍数，两个数量级更接近 New worktree 的 ×84，CI Checkout 是 ×8.0——两者说的不是同一项操作。",
+        "图注与图上标题的措辞不同：图注写 native Scion repos，图上标题是 on the monorepo，指的都是同一批原生 Scion 仓库。"
+      ],
+      "takeaway_zh": "多数日常命令 scn 的耗时是 git 的 1/1.3 到 1/207，智能体与 CI 场景的节省最可观。",
+      "frame_note_zh": ""
+    }
+  ]
+}

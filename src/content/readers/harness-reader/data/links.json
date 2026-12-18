@@ -1,0 +1,194 @@
+{
+  "links": [
+    {
+      "id": "L1",
+      "anchor_en": "frontend design skill",
+      "anchors_zh": [
+        "前端设计技能（frontend design skill）",
+        "前端设计技能"
+      ],
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md",
+      "site": "github.com",
+      "title_en": "Frontend Design — Claude Code skill (SKILL.md)",
+      "title_zh": "前端设计技能（Claude Code 技能文件）",
+      "what_zh": "这是 Claude Code 的「前端设计」技能文件：指导模型做出有主见的配色与版式，并点名 AI 生成页面最常见的套路以便避开。",
+      "why_zh": "原文开篇即称这项研究源自这个技能；第 02 节又把「避免 AI 套路化产物」写进评分标准，想知道设计品味如何变成可执行的提示词，就该读原文。",
+      "tier": "必读",
+      "order": 1,
+      "access": "redirect",
+      "digest_zh": "技能把模型设定为一家以独特视觉识别著称的设计工作室的主理人，客户已拒绝过套路化方案，要求做出有主见的选择。第一步是确认产品或主题到底是什么、给谁看，再到主题的行业、材料、语汇里找视觉线索，而不是套默认模板。文中列出 AI 生成设计的五类典型特征：暖米色底加高对比衬线标题、黑底加单一荧光强调色、报纸式细线分栏、满屏同款圆角卡片阴影、每个标题上都挂一个全大写小标签等。规则上还要求字体家族不超两种、行宽小于 80 字符、结构元素必须承载信息，动效要克制。",
+      "key_points_zh": [
+        "角色设定：像设计工作室主理人一样，先问清主题与受众，再做有主见的选择。",
+        "点名 AI 套路：暖米色底、单一荧光强调色、满屏圆角卡片、每节都淡入上滑，这些都是「机器味」信号。",
+        "排版与动效规则：行宽小于 80 字符、字体家族尽量少、结构元素必须承载信息；动效只在需要吸引注意时用一次。"
+      ],
+      "access_note_zh": "原文所给地址已失效（404，插件已迁移到 claude-plugins-official 仓库）；这里改用当前可用的官方地址，锚文本与页面内容的对应关系不变。"
+    },
+    {
+      "id": "L2",
+      "anchor_en": "long-running coding agent harness",
+      "anchors_zh": [
+        "长程编程智能体的 harness",
+        "实验",
+        "长程 harness"
+      ],
+      "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+      "site": "anthropic.com",
+      "title_en": "Effective harnesses for long-running agents",
+      "title_zh": "为长时间运行的智能体设计有效的 harness",
+      "what_zh": "Anthropic 前作：讲如何让编码智能体跨多个上下文窗口持续工作——初始化智能体先搭好环境，后续每个会话只推进一个功能并留下进度记录。",
+      "why_zh": "原文三次引用它，并把本文的生成器—评估器架构称为在早前 harness 上继续迭代。要理解「跨会话做长任务」这套思路从哪来、哪些问题被解决了、哪些还悬着，先读这篇。",
+      "tier": "必读",
+      "order": 2,
+      "access": "redirect",
+      "digest_zh": "长任务的卡点是「每个新会话都失忆」：像工程师轮班，接班的人不知道上一班做了什么，而压缩上下文并不能可靠传递指令。方案分两半：初始化智能体在第一次会话里写好 init.sh、进度日志和 git 初始提交，并把用户需求展开成两百多条、全部标记为「未通过」的功能清单；之后每个编码会话只挑一个功能做，自测通过才改状态。会话结束要求把代码留在「可合并到主干」的干净状态并提交说明。测试必须像真人一样用浏览器自动化走完整流程，否则模型会过早宣布功能完成。文末坦言多智能体架构与跨领域泛化仍是开放问题。",
+      "key_points_zh": [
+        "失败模式一：想一次做完整个应用，结果上下文耗尽、留下半成品；失败模式二：后来者看到有进展就宣布项目完成。",
+        "解法是「初始化智能体 + 增量编码智能体」，并用 JSON 功能清单（含 steps 与 passes 字段）防止模型偷改验收标准。",
+        "每个会话开头先跑 pwd、读进度文件、读 git log、读功能清单，再跑一次端到端基本测试确认没有遗留 bug。",
+        "未解问题：单智能体与测试/质检/清理等多智能体架构孰优，以及这套经验能否推广到全栈 web 之外的领域。"
+      ],
+      "access_note_zh": "原文链接现 308 重定向到 /research/ 路径，这里直接采用最终地址。"
+    },
+    {
+      "id": "L5",
+      "anchor_en": "Ralph Wiggum",
+      "anchors_zh": [
+        "Ralph Wiggum"
+      ],
+      "url": "https://ghuntley.com/ralph/",
+      "site": "ghuntley.com",
+      "title_en": "Ralph Wiggum as a “software engineer”",
+      "title_zh": "把 Ralph Wiggum 当成「软件工程师」",
+      "what_zh": "Geoffrey Huntley 介绍 Ralph 技巧的原始文章：把智能体放进一个 while 循环里，反复喂同一份 PROMPT.md，让它每轮只做一件事，靠迭代把项目磨出来。",
+      "why_zh": "原文把 Ralph 列为社区里与本文思路汇流的做法。它代表另一条路线：不设计复杂 harness，而靠极简单循环、规格文件与反馈信号。两相对照，才看得懂本文为什么仍要保留规划器与评估器。",
+      "tier": "必读",
+      "order": 3,
+      "access": "ok",
+      "digest_zh": "Ralph 最纯粹的形态是一行 Bash 循环：不停地 cat PROMPT.md 喂给 claude-code。作者把它的气质总结为「在不确定的世界里确定性地差」，缺陷可识别，也能靠改提示词逐项修掉。核心纪律是每轮只做一件事，并让规格与计划文件每轮固定压进上下文；上下文窗口只有约 170k，用得越少结果越好，所以主进程只当调度器，检索、摘要等重活交给子智能体。第二阶段靠「反馈信号」把关：类型系统、测试、构建都能充当拒绝坏代码的关卡，用于构建和测试的子智能体只开一个，避免惊群式拥堵。他还报告了用 Ralph 开发新编程语言 CURSED 的实践。",
+      "key_points_zh": [
+        "本质是一行 while 循环加一份 PROMPT.md，任何不限制调用次数的工具都能实现，不是某个具体产品。",
+        "每轮只做一件事，并让智能体自己判断「什么最重要」；规格要在项目开始前通过长对话写进规格文件。",
+        "上下文要省着用：主窗口当调度器，把检索与验证外包给子智能体；搜索代码库时要明确「不要假设功能没实现」。",
+        "需要工程化的反馈信号（强类型语言、测试、构建）来淘汰坏产出；作者称有 5 万美元的合同被压到 297 美元的案例。"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L4",
+      "anchor_en": "context engineering",
+      "anchors_zh": [
+        "上下文工程（context engineering）"
+      ],
+      "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "site": "anthropic.com",
+      "title_en": "Effective context engineering for AI agents",
+      "title_zh": "为 AI 智能体做有效的上下文工程",
+      "what_zh": "Anthropic 讲「上下文工程」的专文：不只看提示词怎么写，而是管理进入上下文窗口的全部 token，在有限注意力预算下只放信噪比最高的信息。",
+      "why_zh": "原文只用一句「上下文填满后模型会失去连贯性」带过的问题，这篇给出了完整解释：上下文腐化、注意力预算、token 两两注意力的平方级增长。想弄清本文为何要做上下文重置，读它。",
+      "tier": "背景",
+      "order": 4,
+      "access": "redirect",
+      "digest_zh": "上下文指采样时送入模型的全部 token；上下文工程就是这场「curate」工作，而且每轮推理都要重做一次，不同于一次性的提示词写作。文章引用「上下文腐化」研究：token 越多，模型准确回忆其中信息的能力越差，因此上下文是边际收益递减的有限资源，应找「最小的高信号 token 集合」。系统提示要落在「正确的高度」：既不能写死复杂脆弱的逻辑，也不能空泛到没有具体信号。工具、示例、检索内容都按同一原则精简，能按需加载就不要一次性全塞进去。",
+      "key_points_zh": [
+        "提示词工程是写指令，上下文工程是持续策展整个状态（系统指令、工具、MCP、外部数据、历史消息）。",
+        "性能是渐变而非悬崖：上下文变长时，检索精度与长程推理会先变差，所以别把窗口当免费仓库。",
+        "系统提示追求「最小但完整」并分区组织；工具与示例同样要少而精，术语要贴合具体用例。"
+      ],
+      "access_note_zh": "原文链接现 308 重定向到 /research/ 路径，这里直接采用最终地址。"
+    },
+    {
+      "id": "L6",
+      "anchor_en": "Claude Agent SDK",
+      "anchors_zh": [
+        "Claude Agent SDK"
+      ],
+      "url": "https://code.claude.com/docs/en/agent-sdk/overview",
+      "site": "code.claude.com",
+      "title_en": "Agent SDK overview - Claude Code Docs",
+      "title_zh": "Agent SDK 概览（Claude Code 文档）",
+      "what_zh": "Claude Agent SDK 官方文档首页：把 Claude Code 的工具、agent loop 与上下文管理打包成 Python/TypeScript 库，让开发者在自己进程里跑同一个智能体。",
+      "why_zh": "本文的生成器—评估器循环就搭在这个 SDK 上。想知道「harness」在工程上到底指什么、会话、子智能体与自动压缩由谁提供，看这份能力清单最快。",
+      "tier": "背景",
+      "order": 5,
+      "access": "redirect",
+      "digest_zh": "SDK 本质是一个库，替你运行 Claude Code 二进制，并暴露其内置工具、hooks、子智能体、MCP、权限、会话、技能与插件等能力，用 Python 或 TypeScript 编程。文档用一张表把 Agent SDK、Claude Code CLI、Client SDK 与托管版 Managed Agents 区分开：区别在于谁运行智能体、内置了什么、怎么接入；其他语言可用 CLI 子进程加 JSON 输出驱动同一个循环。文档还写明第三方产品不得提供 claude.ai 登录或速率，需用 API key 认证；品牌上可用 Claude Agent 等表述，但不得自称 Claude Code。",
+      "key_points_zh": [
+        "SDK 提供的能力清单：内置工具、hooks、子智能体、MCP、权限、会话恢复/分叉、技能与插件。",
+        "四选一对照表：自己进程里嵌 SDK、终端用 CLI、直接调 Client SDK、或用 Anthropic 托管的 Managed Agents。",
+        "许可证与品牌有明确限制：受商业条款约束，第三方不得提供 claude.ai 登录，也不得把自己包装成 Claude Code。"
+      ],
+      "access_note_zh": "原文链接现 307 重定向到 code.claude.com，这里直接采用最终地址。"
+    },
+    {
+      "id": "L7",
+      "anchor_en": "Building Effective Agents",
+      "anchors_zh": [
+        "《Building Effective Agents》"
+      ],
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "site": "anthropic.com",
+      "title_en": "Building effective AI agents",
+      "title_zh": "构建有效的 AI 智能体",
+      "what_zh": "Anthropic 关于智能体设计的基础文章：先分清「工作流」与「智能体」，再从增强 LLM 这块积木出发，逐级介绍提示链、路由、并行等可组合模式。",
+      "why_zh": "原文最后用它收束论证：harness 的每个部件都隐含「模型自己做不到什么」的假设，而假设会随模型变强而过期。要理解本文为何不断删减脚手架，这是直接依据。",
+      "tier": "背景",
+      "order": 6,
+      "access": "ok",
+      "digest_zh": "调研数十个团队后的结论：最成功的实现往往不用复杂框架，而是把简单、可组合的模式用好；能用一次 LLM 调用加检索解决，就不该上 agent。文章区分「工作流」（由预定义代码路径编排 LLM 与工具）与「智能体」（由 LLM 动态决定流程与工具使用），建议按任务需要增加复杂度。模式清单包括提示链、路由、并行化（分片与投票）、编排者—工作者、评估者—优化者，最后才讨论自主智能体。文中还提醒框架会遮蔽底层提示与响应、增加调试难度，建议先直接调 API。",
+      "key_points_zh": [
+        "先问最简方案是什么：优化单次 LLM 调用加检索与示例，往往已经够用。",
+        "工作流换来可预测性，智能体换来灵活性；只在任务确实需要动态决策时才上智能体。",
+        "五种可组合模式：提示链、路由、并行化（分片/投票）、编排者—工作者、评估者—优化者。",
+        "页面顶部现有一行更新提示：所述工具生态已变化，最新做法见 Managed Agents 文档。"
+      ],
+      "access_note_zh": "页面 <title> 现在是 Building effective AI agents，与正文锚文本 Building Effective Agents 略有出入（同一篇文章，slug 未变）；正文顶部新增了指向 Managed Agents 的更新提示。"
+    },
+    {
+      "id": "L3",
+      "anchor_en": "Generative Adversarial Networks",
+      "anchors_zh": [
+        "生成对抗网络（GAN）"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Generative_adversarial_network",
+      "site": "en.wikipedia.org",
+      "title_en": "Generative adversarial network",
+      "title_zh": "生成对抗网络（GAN）",
+      "what_zh": "维基百科的 GAN 条目：用两个神经网络互相对抗来学习数据分布的框架，2014 年由 Ian Goodfellow 等人提出，是生成式 AI 的代表性方法之一。",
+      "why_zh": "原文明说整套 harness 的生成器—评估器循环灵感来自 GAN：一个负责生成，一个负责挑错。读懂 GAN 的对抗训练与极小极大博弈，才能判断这个类比在本文里成不成立。",
+      "tier": "可选",
+      "order": 7,
+      "access": "region_blocked",
+      "digest_zh": "GAN 由生成器与判别器两部分组成：生成器尽量造出以假乱真的样本，判别器则判断一个样本来自真实数据还是生成器。训练是一个极小极大两人博弈——生成器最大化判别器犯错的概率，判别器最小化它；理论最优时生成器复现训练数据分布，判别器只能给出 1/2 的概率。2014 年的原始论文证明，若两者都是多层感知机，整个系统可用反向传播端到端训练，无需马尔可夫链或近似推断网络。此后 GAN 成为图像生成等领域的主流框架，并衍生出 DCGAN、条件 GAN、CycleGAN 等变体。",
+      "key_points_zh": [
+        "两大部件：生成器负责造假，判别器负责鉴别，两者在训练中一起变强。",
+        "损失对应两人零和博弈，理论均衡点是判别器无法区分真假（输出 1/2）。",
+        "2014 年 Ian Goodfellow 等提出，可用反向传播直接训练，是生成式 AI 的奠基工作之一。"
+      ],
+      "access_note_zh": "本机网络无法连通 en.wikipedia.org（DNS 解析异常/连接超时，疑似大陆网络区域受限，需代理）。digest 依据该条目的 DBpedia 摘要与 2014 年原始论文 https://arxiv.org/abs/1406.2661 核对。"
+    },
+    {
+      "id": "L8",
+      "anchor_en": "launch blog:",
+      "anchors_zh": [
+        "发布博客"
+      ],
+      "url": "https://www.anthropic.com/news/claude-opus-4-6",
+      "site": "anthropic.com",
+      "title_en": "Claude Opus 4.6",
+      "title_zh": "Claude Opus 4.6 发布",
+      "what_zh": "Claude Opus 4.6 发布博客：主打更强的规划与长程智能体任务能力，Opus 级首次提供 100 万 token 上下文（beta），并公布多项评测成绩与新功能。",
+      "why_zh": "原文说 4.6 的发布进一步促使作者削减 harness 复杂度。读发布说明里的自动压缩、自适应思考与 effort 控制，就能对上本文后来删掉了哪些承重部件、为什么敢删。",
+      "tier": "可选",
+      "order": 8,
+      "access": "ok",
+      "digest_zh": "Opus 4.6 是 Opus 系列的升级版：更能规划、能更久地维持智能体任务、在大型代码库里更可靠，也更能自查代码；Opus 级首次提供 100 万 token 上下文（beta）。评测上拿下终端智能体基准 Terminal-Bench 2.0 最高分、Humanity’s Last Exam 领先，并在 GDPval-AA 上比 GPT-5.2 高约 144 Elo。同时上线 Claude Code 的 agent teams、API 的自动压缩、自适应思考与 effort 参数。价格为每百万 token 输入 5 美元、输出 25 美元，保持不变。",
+      "key_points_zh": [
+        "能力卖点：更长程的自主工作、更强规划与代码审查，以及 Opus 级首个 1M token 上下文（beta）。",
+        "配套功能：Claude Code 的 agent teams、API 的 compaction、adaptive thinking、effort 控制。",
+        "定价不变（5/25 美元每百万 token）；若觉得简单任务上想太多，可把 effort 从默认 high 调低。"
+      ],
+      "access_note_zh": ""
+    }
+  ]
+}

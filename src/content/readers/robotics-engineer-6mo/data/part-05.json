@@ -1,0 +1,1047 @@
+{
+ "id": "m2",
+ "num": "04",
+ "level": 2,
+ "head_en": "Month 2: Microcontrollers, motors and sensors, and your first moving robot",
+ "head_zh": "第 2 个月：微控制器、电机与传感器，以及你的第一台会动的机器人",
+ "gist_zh": "这一节是第 2 个月：从 Arduino 和 ESP32 两块板子入手，把电机、驱动器和传感器接起来，最后做出循迹小车和自平衡车两台会动的机器人。重点在三件事——用 millis() 而不是 delay() 做非阻塞计时、给电机加编码器闭合第一个位置环、以及用互补滤波把加速度计和陀螺仪合成一个稳定的角度。最常见的坑是照着教程继续用 L298N（压降约 2V、会发烫），以及平衡车在滤波和回路时序都对之前根本站不住。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Your goal this month: build a robot that moves, senses its environment, and corrects itself",
+     "这个月的目标：做出一个会动、能感知环境、还能自己纠错的机器人"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This is the month robotics stops being theory, and it is also the month where most of the fundamental skills of the whole field first appear in miniature",
+     "这个月，机器人学不再只是理论；也是在这个月，整个领域大部分基本技能第一次以微缩的形式出现"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "A line-following robot is a closed control loop with sensor input, actuator output and a tuning problem, which is exactly what a humanoid is, only smaller and cheaper to break",
+     "循迹机器人就是一个闭环控制：有传感器输入、执行器输出，还有一个调参问题——这跟人形机器人是同一回事，只是更小，弄坏了也更便宜"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "What to learn",
+   "zh": "要学什么"
+  },
+  {
+   "t": "h3",
+   "en": "1. Arduino",
+   "zh": "1. Arduino"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Start on Arduino rather than ESP32, because the ecosystem is enormous and every tutorial in existence targets it",
+     "从 Arduino 起步，而不是 ESP32，因为它的生态极其庞大，现存的每一份教程都是冲着它写的"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "You will move to ESP32 within weeks, and nothing you learn here is wasted",
+     "几周之内你就会转向 ESP32，而在这里学到的东西一点都不会浪费"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Resources:",
+     "资源："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "1. Paul McWhorter, Arduino Lessons (free)",
+     "1. Paul McWhorter 的 Arduino 课程（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L18'>https://toptechboy.com/arduino-lessons/</a>",
+     "链接：<a data-link='L18'>https://toptechboy.com/arduino-lessons/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Over 100 lessons taught slowly with homework at the end of each one, and the single best fit for a true beginner who has failed at Arduino before",
+     "100 多节课，讲得很慢，每节课末尾都有作业；如果你是完全的新手、以前学 Arduino 失败过，这是最合适的一份"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "2. Arduino Built-in Examples (official, free)",
+     "2. Arduino 内置示例（官方，免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L19'>https://docs.arduino.cc/built-in-examples/</a>",
+     "链接：<a data-link='L19'>https://docs.arduino.cc/built-in-examples/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Runnable sketches already inside your IDE, which is the fastest route from \"installed\" to \"something moved\"",
+     "已经放在 IDE 里、能直接跑的示例程序，是从「装好了」走到「有东西动起来了」最快的一条路"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "3. Arduino Official Docs, Learn section (official, free)",
+     "3. Arduino 官方文档的 Learn 部分（官方，免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L20'>https://docs.arduino.cc/learn/</a>",
+     "链接：<a data-link='L20'>https://docs.arduino.cc/learn/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The authoritative reference for digital and analog IO, PWM, I2C, SPI and UART, best used as lookup rather than as a course",
+     "数字与模拟 IO、PWM、I2C、SPI 和 UART 的权威参考，最好当查询手册用，而不是当课程从头看"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "4. Arduino Project Hub (free)",
+     "4. Arduino Project Hub（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L21'>https://projecthub.arduino.cc/</a>",
+     "链接：<a data-link='L21'>https://projecthub.arduino.cc/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Over 6,000 projects with wiring and code, and this is where you go when tutorials end and you need something to build",
+     "6,000 多个项目，带接线和代码；教程看完了、需要找点东西来做的时候，就来这里"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "What to focus on:",
+     "要重点盯住什么："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "digitalWrite, digitalRead, analogRead and analogWrite, and what PWM actually is",
+      "digitalWrite、digitalRead、analogRead 和 analogWrite，以及 PWM（脉宽调制）到底是什么"
+     ]
+    ],
+    [
+     [
+      "Interrupts, and why polling a button in a loop eventually fails you",
+      "中断，以及在循环里轮询按键为什么迟早会坑你"
+     ]
+    ],
+    [
+     [
+      "I2C and SPI: how to wire them and how to read a sensor datasheet to find the address",
+      "I2C 和 SPI：怎么接线，以及怎么读传感器的数据手册来找到地址"
+     ]
+    ],
+    [
+     [
+      "Serial debugging, which will be your primary tool for months",
+      "串口调试——接下来几个月这会是你的主力工具"
+     ]
+    ],
+    [
+     [
+      "Non-blocking timing with millis() instead of delay(), because delay() will ruin every robot you build",
+      "用 millis() 做非阻塞计时，而不是用 delay()，因为 delay() 会毁掉你做的每一个机器人"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: build a reaction-timer game.",
+     "动手任务：做一个反应速度计时游戏。"
+    ],
+    [
+     "An LED fires after a random delay, a button stops the clock, and the time in milliseconds prints to serial.",
+     "LED 随机延时后亮起，按一下按钮停表，毫秒数打印到串口。"
+    ],
+    [
+     "It uses interrupts, debouncing and non-blocking timing, and it has a score, which makes it demonstrable in fifteen seconds of video",
+     "它用到了中断、消抖和非阻塞计时，而且有分数——这样十五秒的视频就能把它演示清楚"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "2. ESP32",
+   "zh": "2. ESP32"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The ESP32 is where you go the moment you want WiFi, Bluetooth, more processing power or two cores, and it is cheaper than an Arduino Uno",
+     "一旦你想要 WiFi、蓝牙、更强的算力或者两个核心，就该去用 ESP32，而且它比 Arduino Uno 还便宜"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Buy an ESP32-S3 as your main board, which is the most capable current variant, and one classic ESP32 so that older tutorial code runs unmodified",
+     "主板买一块 ESP32-S3，它是目前能力最强的版本；再买一块经典 ESP32，这样老教程里的代码能原样跑"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Resources:",
+     "资源："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "1. Random Nerd Tutorials, Getting Started with ESP32 (free)",
+     "1. Random Nerd Tutorials 的 ESP32 入门（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L22'>https://randomnerdtutorials.com/getting-started-with-esp32/</a>",
+     "链接：<a data-link='L22'>https://randomnerdtutorials.com/getting-started-with-esp32/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The highest-signal free tutorial library anywhere for this chip, with a specific fix for nearly every beginner failure mode, and a 250+ project index alongside it",
+     "就这块芯片而言，全世界信息密度最高的免费教程库，几乎每一种新手翻车方式都有对应的修法，旁边还有一个 250 多个项目的索引"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "2. ESP-IDF Programming Guide (Espressif official, free)",
+     "2. ESP-IDF 编程指南（乐鑫官方，免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L23'>https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html</a>",
+     "链接：<a data-link='L23'>https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The only source of truth once you outgrow the Arduino layer, covering the real toolchain, menuconfig and the build system",
+     "一旦你超出了 Arduino 这一层，这就是唯一可信的出处：真正的工具链、menuconfig 和构建系统都在这儿"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "3. Arduino ESP32 Core documentation (Espressif official, free)",
+     "3. Arduino ESP32 Core 文档（乐鑫官方，免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L24'>https://docs.espressif.com/projects/arduino-esp32/en/latest/</a>",
+     "链接：<a data-link='L24'>https://docs.espressif.com/projects/arduino-esp32/en/latest/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Espressif's own docs for the Arduino layer, and the bridge that makes \"Arduino versus ESP-IDF\" a spectrum rather than a fork in the road",
+     "乐鑫自己为 Arduino 这一层写的文档；也正是它让「Arduino 还是 ESP-IDF」成了一道光谱，而不是一个必须二选一的路口"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "4. DroneBot Workshop ESP32 hub (free)",
+     "4. DroneBot Workshop 的 ESP32 专区（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L25'>https://dronebotworkshop.com/esp32-2/</a>",
+     "链接：<a data-link='L25'>https://dronebotworkshop.com/esp32-2/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Long-form, wiring-diagram-heavy tutorials with written articles mirroring every video, covering ESP-NOW, OTA updates and low-power modes",
+     "长篇教程，接线图特别多，每期视频都配一篇内容相同的文字文章，覆盖 ESP-NOW、OTA 升级和低功耗模式"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Board prices, verified:",
+     "开发板价格，已核实："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "ESP32-S3-DevKitC-1, 8MB flash, $15.95 at Adafruit Link: <a data-link='L26'>https://www.adafruit.com/product/5312</a>",
+      "ESP32-S3-DevKitC-1，8MB flash，Adafruit 卖 15.95 美元 链接：<a data-link='L26'>https://www.adafruit.com/product/5312</a>"
+     ]
+    ],
+    [
+     [
+      "Classic ESP32 Dev Board, $15.00 at Adafruit Link: <a data-link='L27'>https://www.adafruit.com/product/3269</a>",
+      "经典 ESP32 开发板，Adafruit 卖 15.00 美元 链接：<a data-link='L27'>https://www.adafruit.com/product/3269</a>"
+     ]
+    ],
+    [
+     [
+      "Seeed XIAO ESP32-C3, $4.99, for when you need something tiny Link: <a data-link='L28'>https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html</a>",
+      "Seeed XIAO ESP32-C3，4.99 美元，需要极小体积时就用它 链接：<a data-link='L28'>https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html</a>"
+     ]
+    ],
+    [
+     [
+      "Generic ESP32 clones on AliExpress run roughly $4 to $9, which is unverified but is the well-known street range",
+      "速卖通上的通用 ESP32 山寨板大概 4 到 9 美元，这个价没核实过，但属于大家都知道的行价"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Decision framework:",
+     "怎么选："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Arduino framework for speed to a working robot, with the largest library ecosystem",
+      "要最快做出能跑的机器人，就用 Arduino 框架，它的库生态最大"
+     ]
+    ],
+    [
+     [
+      "ESP-IDF when you need real control over tasks, cores, power and timing",
+      "需要对任务、核心、功耗和时序有真正的控制权时，用 ESP-IDF"
+     ]
+    ],
+    [
+     [
+      "MicroPython for fast sensor experimentation, but not for a balancing loop, since garbage collection pauses will wreck your timing",
+      "做传感器的快速试验用 MicroPython，但别用在平衡回路上——垃圾回收的停顿会毁掉你的时序"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: build something that could not exist on an Arduino Uno.",
+     "动手任务：做一个在 Arduino Uno 上根本做不出来的东西。"
+    ],
+    [
+     "Serve a web page from the ESP32 that shows live sensor readings and has buttons that drive a servo, then access it from your phone on the same network.",
+     "让 ESP32 提供一个网页，页面上显示实时传感器读数，还有能驱动舵机的按钮，然后用同一个网络里的手机打开它。"
+    ],
+    [
+     "This teaches WiFi, HTTP handling and asynchronous work at the same time",
+     "这一下同时教会你 WiFi、HTTP 处理和异步"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "3. Motors, drivers and actuation",
+   "zh": "3. 电机、驱动器与驱动方式"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This is where electronics stops being abstract, because motors draw real current and behave badly",
+     "到这里电子学就不再抽象了，因为电机会真的吃电流，而且行为很不听话"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Four types matter, and you should understand all four by the end of the month",
+     "有四类电机值得搞懂，这个月结束前这四类你都得明白"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Brushed DC gearmotor: cheap, needs an H-bridge, and has no position feedback unless you add an encoder.",
+     "有刷直流减速电机：便宜，需要 H 桥驱动，除非加编码器，否则没有位置反馈。"
+    ],
+    [
+     "The default for a first rover",
+     "第一台小车的默认选择"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Hobby servo: an internal closed loop with roughly 180 degrees of travel and no feedback out",
+     "航模舵机：内部自带闭环，行程大约 180 度，但不往外给反馈"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Smart serial bus servo: daisy-chained, with position, velocity and current feedback and a 12-bit magnetic encoder.",
+     "智能串行总线舵机：可以菊花链串接，能回传位置、速度和电流，内部是 12 位磁编码器。"
+    ],
+    [
+     "This is what modern low-cost arms use",
+     "现在低成本机械臂用的就是这种"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Stepper: open-loop absolute positioning with high holding torque",
+     "步进电机：开环绝对定位，保持力矩大"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Resources:",
+     "资源："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "1. DroneBot Workshop, Controlling DC Motors with the L298N (free)",
+     "1. DroneBot Workshop：用 L298N 控制直流电机（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L29'>https://dronebotworkshop.com/dc-motors-l298n-h-bridge/</a>",
+     "链接：<a data-link='L29'>https://dronebotworkshop.com/dc-motors-l298n-h-bridge/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "DC motor theory, PWM, H-bridge internals and three complete sketches, ending in a joystick-driven robot car",
+     "直流电机原理、PWM、H 桥内部结构，外加三个完整示例程序，最后做出一个摇杆操控的机器人小车"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "2. SparkFun TB6612FNG Hookup Guide (free)",
+     "2. SparkFun TB6612FNG 接线指南（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L30'>https://learn.sparkfun.com/tutorials/tb6612fng-hookup-guide/all</a>",
+     "链接：<a data-link='L30'>https://learn.sparkfun.com/tutorials/tb6612fng-hookup-guide/all</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Pinout, wiring and library for the driver you should actually use, with the reasoning for why",
+     "你真正该用的那颗驱动器的引脚、接线和库，还讲了为什么该用它的理由"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "3. DroneBot Workshop, Stepper Motors with Arduino (free)",
+     "3. DroneBot Workshop：用 Arduino 驱动步进电机（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L31'>https://dronebotworkshop.com/stepper-motors-with-arduino/</a>",
+     "链接：<a data-link='L31'>https://dronebotworkshop.com/stepper-motors-with-arduino/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Unipolar versus bipolar, microstepping, NEMA sizing, and four demos across three different drivers",
+     "单极和双极的区别、细分驱动、NEMA 尺寸，以及跨三种驱动器的四个演示"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "4. SimpleFOC documentation (open source, free)",
+     "4. SimpleFOC 文档（开源，免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L32'>https://docs.simplefoc.com/</a>",
+     "链接：<a data-link='L32'>https://docs.simplefoc.com/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The clearest free explanation of field-oriented control anywhere, and the affordable on-ramp to brushless motors when you get there",
+     "免费资料里把磁场定向控制讲得最清楚的一份，也是你以后上无刷电机时那个不贵的入口"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Hardware, verified prices:",
+     "硬件，价格已核实："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Adafruit DRV8833 motor driver, $5.95, the cheapest good driver on the list Link: <a data-link='L33'>https://www.adafruit.com/product/3297</a>",
+      "Adafruit DRV8833 电机驱动器，5.95 美元，清单里最便宜的靠谱驱动器 链接：<a data-link='L33'>https://www.adafruit.com/product/3297</a>"
+     ]
+    ],
+    [
+     [
+      "SparkFun TB6612FNG breakout, $14.77, the correct default replacement for the L298N Link: <a data-link='L34'>https://www.sparkfun.com/sparkfun-motor-driver-dual-tb6612fng-1a.html</a>",
+      "SparkFun TB6612FNG 转接板，14.77 美元，替代 L298N 的正确默认选择 链接：<a data-link='L34'>https://www.sparkfun.com/sparkfun-motor-driver-dual-tb6612fng-1a.html</a>"
+     ]
+    ],
+    [
+     [
+      "Pololu gearmotor with encoder assembly, $19.95 each, with the encoder wiring already solved Link: <a data-link='L35'>https://www.pololu.com/product/3675</a>",
+      "Pololu 带编码器的减速电机总成，每个 19.95 美元，编码器接线已经帮你解决 链接：<a data-link='L35'>https://www.pololu.com/product/3675</a>"
+     ]
+    ],
+    [
+     [
+      "Pololu A4988 stepper driver carrier, $8.95Link: <a data-link='L36'>https://www.pololu.com/product/1182</a>",
+      "Pololu A4988 步进电机驱动板，8.95 美元 链接：<a data-link='L36'>https://www.pololu.com/product/1182</a>"
+     ]
+    ],
+    [
+     [
+      "FeeTech STS3215 smart servo, 12V, 30 kg·cm, $31.71 at RobotShop, which is the servo used in the open-source SO-101 arm Link: <a data-link='L37'>https://www.robotshop.com/products/feetech-12v-30kgcm-magnetic-encoding-servo-sts3215</a>",
+      "FeeTech STS3215 智能舵机，12V、30 kg·cm，RobotShop 卖 31.71 美元，开源 SO-101 机械臂用的就是这款舵机 链接：<a data-link='L37'>https://www.robotshop.com/products/feetech-12v-30kgcm-magnetic-encoding-servo-sts3215</a>"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "What to memorize: the L298N is in every tutorial and you should not use it.",
+     "要背下来的一条：每份教程里都有 L298N，但你不该用它。"
+    ],
+    [
+     "It is an obsolete bipolar-transistor H-bridge that drops about 2V across its output stage, gets hot and wastes your battery.",
+     "它是一颗过时的双极晶体管 H 桥，输出级上大约会掉 2V，会发烫，还浪费你的电池。"
+    ],
+    [
+     "Learn it because the tutorials use it, then switch to the TB6612FNG or DRV8833",
+     "学它是因为教程在用它；学会之后就换 TB6612FNG 或 DRV8833"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: drive one DC motor forward and backward at five different speeds using PWM, then add an encoder and write a function that turns the wheel exactly one full revolution regardless of battery voltage.",
+     "动手任务：用 PWM 让一个直流电机以五种不同速度正转和反转，然后加一个编码器，写一个函数，让轮子不管电池电压多少都正好转一整圈。"
+    ],
+    [
+     "The second half is your first real closed loop, and it is much harder than it sounds",
+     "后半段是你第一个真正的闭环，它比听起来难得多"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "4. Sensors and reading the physical world",
+   "zh": "4. 传感器与读懂物理世界"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Resources:",
+     "资源："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "1. Adafruit BNO085 9-DoF IMU guide (free)",
+     "1. Adafruit BNO085 九自由度惯性测量单元（IMU）指南（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L38'>https://learn.adafruit.com/adafruit-9-dof-orientation-imu-fusion-breakout-bno085/overview</a>",
+     "链接：<a data-link='L38'>https://learn.adafruit.com/adafruit-9-dof-orientation-imu-fusion-breakout-bno085/overview</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Covers an IMU that does sensor fusion on-chip and hands you a quaternion, which is the \"buy your way out of the maths\" option",
+     "讲的是能在芯片内做传感器融合、直接给你一个四元数的 IMU——这就是「花钱绕过数学」的那个选项"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "2. Kalman and Bayesian Filters in Python, Roger Labbe (free, CC-BY)",
+     "2. Roger Labbe 的《Python 中的卡尔曼与贝叶斯滤波》（免费，CC-BY）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L39'>https://rlabbe.github.io/Kalman-and-Bayesian-Filters-in-Python/</a>",
+     "链接：<a data-link='L39'>https://rlabbe.github.io/Kalman-and-Bayesian-Filters-in-Python/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Jupyter notebooks with runnable code and solved exercises covering g-h, discrete Bayes, KF, EKF, UKF and particle filters, and it is the best free filtering education that exists",
+     "Jupyter notebook 形式，代码能直接跑，习题都给了答案，覆盖 g-h 滤波、离散贝叶斯、KF、EKF、UKF 和粒子滤波；现存免费的滤波教学里最好的一份"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "3. MathWorks, Understanding Sensor Fusion and Tracking (free)",
+     "3. MathWorks 的《理解传感器融合与跟踪》（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L40'>https://www.mathworks.com/videos/series/understanding-sensor-fusion-and-tracking.html</a>",
+     "链接：<a data-link='L40'>https://www.mathworks.com/videos/series/understanding-sensor-fusion-and-tracking.html</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Six short parts from \"what is sensor fusion\" to fusing IMU and GPS for pose, and the right conceptual overview before you touch code",
+     "六小段，从「什么是传感器融合」讲到把 IMU 和 GPS 融合出位姿；在动手写代码之前，这是最合适的概念总览"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Sensor prices, verified:",
+     "传感器价格，已核实："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "HC-SR04 ultrasonic, $3.95, cheap obstacle detection with a wide cone and poor performance on soft surfaces",
+      "HC-SR04 超声波，3.95 美元，便宜的避障方案，波束角宽，在软表面上表现差"
+     ]
+    ],
+    [
+     [
+      "VL53L0X time-of-flight laser, $14.95, a much narrower 35-degree cone and no double-imaging problems",
+      "VL53L0X 飞行时间激光测距，14.95 美元，波束窄得多，只有 35 度，也没有重影问题"
+     ]
+    ],
+    [
+     [
+      "MPU-6050 6-DoF IMU, $12.95, the cheap classic where you do the fusion yourself, which is the point",
+      "MPU-6050 六自由度 IMU，12.95 美元，便宜的经典款，融合要你自己做——而这正是重点"
+     ]
+    ],
+    [
+     [
+      "BNO085 9-DoF IMU, $29.50, fusion on-chip with a UART mode built for robotics",
+      "BNO085 九自由度 IMU，29.50 美元，片上做融合，还带一个为机器人准备的 UART 模式"
+     ]
+    ],
+    [
+     [
+      "Pololu magnetic encoder pair, $8.95, for adding odometry to motors that lack it",
+      "Pololu 磁性编码器一对，8.95 美元，给本来没有里程计的电机补上里程计"
+     ]
+    ],
+    [
+     [
+      "RPLIDAR C1 360-degree lidar, $69.00 at DFRobot, newer and cheaper than the classic A1",
+      "RPLIDAR C1 360 度激光雷达，DFRobot 卖 69.00 美元，比经典的 A1 更新、更便宜"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Beginner tip: for a balancing robot, write a complementary filter before you write a Kalman filter.",
+     "新手提示：做平衡机器人时，先写互补滤波，再写卡尔曼滤波。"
+    ],
+    [
+     "It is four lines, angle = a * (angle + gyro * dt) + (1 - a) * accelAngle with a around 0.98, and it works.",
+     "它只有四行，angle = a * (angle + gyro * dt) + (1 - a) * accelAngle，a 取 0.98 左右，就能用。"
+    ],
+    [
+     "Graduate to Kalman when you understand why the complementary filter fails",
+     "等你搞明白互补滤波为什么会失效，再升级到卡尔曼"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: mount an IMU on a board, print the pitch angle to serial, hold the board perfectly still and watch the number drift anyway.",
+     "动手任务：把 IMU 装在一块板上，把俯仰角打印到串口，把板子完全拿稳不动，然后看着数字照样漂。"
+    ],
+    [
+     "Now add a complementary filter and watch that drift disappear, which is the single most important lesson in state estimation and it took you twenty minutes",
+     "现在加上互补滤波，看着那个漂移消失——这是状态估计里最重要的一个知识点，而你只花了二十分钟"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "5. Your first two robots",
+   "zh": "5. 你的前两台机器人"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "These two projects together teach more than any course will",
+     "这两个项目加在一起，教给你的东西比任何一门课都多"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Line-following robot.",
+     "循迹机器人。"
+    ],
+    [
+     "Quality build roughly $105, budget build roughly $38",
+     "高配版大约 105 美元，省钱版大约 38 美元"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Bill of materials, quality: ESP32-S3 $15.95, Pololu Romi chassis kit $39.95, TB6612FNG driver $14.77, QTR-8RC reflectance array $12.95, batteries and holder about $12, wiring and headers about $10",
+     "高配版物料清单：ESP32-S3 15.95 美元，Pololu Romi 底盘套件 39.95 美元，TB6612FNG 驱动器 14.77 美元，QTR-8RC 反射式传感器阵列 12.95 美元，电池和电池盒约 12 美元，线材和排针约 10 美元"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Budget version: generic ESP32 about $6, 2WD acrylic chassis about $12, DRV8833 $5.95, five TCRT5000 sensors about $3, batteries about $6, wiring about $5",
+     "省钱版：通用 ESP32 约 6 美元，两驱亚克力底盘约 12 美元，DRV8833 5.95 美元，五个 TCRT5000 传感器约 3 美元，电池约 6 美元，线材约 5 美元"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Self-balancing robot.",
+     "自平衡机器人。"
+    ],
+    [
+     "Quality build roughly $134, budget build roughly $62",
+     "高配版大约 134 美元，省钱版大约 62 美元"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Bill of materials, quality: ESP32 $15.95, two gearmotor-with-encoder assemblies $39.90, TB6612FNG $14.77, MPU-6050 $12.95, printed or laser-cut chassis about $10, LiPo and charger and wheels about $30, misc about $10",
+     "高配版物料清单：ESP32 15.95 美元，两套带编码器的减速电机总成 39.90 美元，TB6612FNG 14.77 美元，MPU-6050 12.95 美元，打印或激光切割的底盘约 10 美元，锂电池、充电器和轮子约 30 美元，杂项约 10 美元"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task for the month: build the line follower first, tune it with a P controller, then add the D term and watch the oscillation disappear, filming both versions.",
+     "这个月的动手任务：先做循迹小车，用 P 控制器调它，然后加上 D 项，看着振荡消失，两个版本都拍下来。"
+    ],
+    [
+     "The video of a badly tuned robot next to the same robot tuned properly is one of the most persuasive things a beginner can put in a portfolio, because it proves you understand the loop rather than having copied a gain",
+     "把调得很烂的机器人跟同一个机器人调好后的样子并排放进视频，是新手能放进作品集里最有说服力的东西之一，因为它证明你理解这个回路，而不是抄了一组增益"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Then build the balancer, which will not work at all until your filter and your loop timing are both correct, and that frustration is the point",
+     "然后做平衡车：在你的滤波和回路时序都正确之前，它根本不会工作——而那份挫败感正是重点"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Month 2 Milestone",
+   "zh": "第 2 个月里程碑"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "By the end of this month you should be able to:",
+     "这个月结束的时候，你应该能做到："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Drive a motor at a controlled speed and know the difference between PWM duty and actual RPM",
+      "以受控的速度驱动一个电机，并且知道 PWM 占空比和实际转速之间的区别"
+     ]
+    ],
+    [
+     [
+      "Read an encoder and close a position loop around it",
+      "读一个编码器，并围绕它闭合一个位置回路"
+     ]
+    ],
+    [
+     [
+      "Wire and read an I2C sensor from its datasheet without a tutorial",
+      "不看教程，照着数据手册接线并读出一个 I2C 传感器"
+     ]
+    ],
+    [
+     [
+      "Fuse accelerometer and gyroscope data into a stable angle estimate",
+      "把加速度计和陀螺仪的数据融合成一个稳定的角度估计"
+     ]
+    ],
+    [
+     [
+      "Explain what P, I and D each do by describing what your robot did when you changed them",
+      "用你改参数时机器人的实际表现，讲清楚 P、I、D 各自在做什么"
+     ]
+    ],
+    [
+     [
+      "Show two working robots on GitHub with wiring, code and a written account of what broke",
+      "在 GitHub 上拿出两个能跑的机器人，带接线、代码，还有一份写下来的翻车记录"
+     ]
+    ]
+   ]
+  }
+ ]
+}

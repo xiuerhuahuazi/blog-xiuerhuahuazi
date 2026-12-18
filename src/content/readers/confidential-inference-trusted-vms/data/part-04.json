@@ -1,0 +1,97 @@
+{
+ "id": "conclusions",
+ "num": "04",
+ "level": 2,
+ "head_en": "Conclusions",
+ "head_zh": "结语",
+ "gist_zh": "结论把用户请求的加密路径串了一遍：请求到达 Anthropic 前加密，在 API 服务器解密处理后再加密，推理服务器全程处理密文，只在送进可信加载器时解密，结果又在离开加载器前加密。模型权重路径更简单：加密存储、在加载器解密、永不外泄。作者呼吁硬件厂商把机密计算做进芯片，并再次说明这是研究，而非现有产品保证。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "This research will advance our ongoing efforts to secure our model weights and protect user data.<sup class='tn' data-note='N6'>6</sup>",
+     "这项研究将推进我们为保护模型权重和用户数据所做的持续努力。<sup class='tn' data-note='N6'>6</sup>"
+    ],
+    [
+     "Using this model to protect a user request is designed to ensure that customer data is only ever decrypted in contexts with enhanced hardware-based security controls: <span class='typo' data-typo='1'>:</span>",
+     "用这一模型来保护用户请求，旨在确保客户数据只会在受强化硬件安全控制的环境中解密："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "The request is encrypted at a point before it arrives at Anthropic servers;",
+      "请求在到达 Anthropic 服务器之前的某个点就已经加密；"
+     ]
+    ],
+    [
+     [
+      "When the request arrives at the API server, it is decrypted, processed, and re-encrypted before it is passed onward;",
+      "请求到达 API 服务器时，会被解密、处理，并在继续传递之前重新加密；"
+     ]
+    ],
+    [
+     [
+      "The Inference Server handles the request in encrypted form, and the request is decrypted only when it's sent to the trusted loader;",
+      "推理服务器以加密形式处理请求，只有当请求被发送给可信加载器时才解密；"
+     ]
+    ],
+    [
+     [
+      "Completions are encrypted before they leave the loader, and passed back through the API server to the caller.",
+      "补全结果在离开加载器之前先被加密，再经由 API 服务器传回调用方。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Model weights are a simpler story: they can be stored encrypted, decrypted at the loader, and never released from there.",
+     "模型权重的故事更简单：它们可以被加密存储，在加载器处解密，然后绝不会从那里被释放出去。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Hardware designers (who have not <a data-link='L6'>already done so</a>) should consider incorporating confidential computing into their chips.",
+     "那些尚未<a data-link='L6'>这么做</a>的硬件设计者，应当考虑把机密计算纳入自己的芯片。"
+    ],
+    [
+     "If there is a hardware root of trust attached to the accelerator, then the trust boundary of this kind of system can be significantly reduced.<sup class='tn' data-note='N7'>7</sup>",
+     "如果加速器上附有一个硬件信任根，那么这类系统的信任边界就可以大幅缩小。<sup class='tn' data-note='N7'>7</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Read <a data-link='L2'>the full report</a>.",
+     "阅读<a data-link='L2'>完整报告</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Work with us",
+   "zh": "加入我们"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "If this discussion of Confidential Inference has inspired you to want to work with us on these questions, please consider applying for one of the open roles listed in the “Security” and “AI Research and Engineering” sections on the <a data-link='L7'>jobs page on our website</a>.",
+     "如果这场关于机密推理的讨论让你想和我们一起研究这些问题，欢迎申请我们网站<a data-link='L7'>招聘页面</a>上「Security」和「AI Research and Engineering」两个板块中的开放职位。"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "id": "holistic",
+ "num": "06",
+ "level": 2,
+ "head_en": "How evals fit with other methods for a holistic understanding of agents",
+ "head_zh": "评测如何与其他方法配合，全面理解智能体",
+ "gist_zh": "自动评测只是整体图景中的一层：生产监控、A/B 测试、用户反馈、人工回看轨迹、系统性人工研究，各有各的适用阶段。像瑞士奶酪模型一样，没有哪一层能独自拦住所有问题。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Automated evaluations can be run against an agent in thousands of tasks without deploying to production or affecting real users.",
+     "自动化评测可以让智能体跑上千条任务，既不用部署到生产，也不影响真实用户。"
+    ],
+    [
+     "But this is just one of many ways to understand agent performance.",
+     "但这只是理解智能体表现的众多方式之一。"
+    ],
+    [
+     "A complete picture includes production monitoring, user feedback, A/B testing, manual transcript review, and systematic human evaluation.",
+     "一幅完整的图景还包括生产环境监控、用户反馈、A/B 测试、人工回看轨迹，以及系统性的人工评估。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "An overview of approaches for understanding AI agent performance",
+   "zh": "理解 AI 智能体表现的方法总览"
+  },
+  {
+   "t": "table",
+   "head": [
+    [
+     "Method",
+     "方法"
+    ],
+    [
+     "Pros",
+     "优点"
+    ],
+    [
+     "Cons",
+     "缺点"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Automated evals** — Running tests programmatically without real users",
+      "**自动化评测** —— 不接触真实用户，用程序跑测试"
+     ],
+     [
+      "• Faster iteration • Fully reproducible • No user impact • Can run on every commit • Tests scenarios at scale without requiring a prod deployment",
+      "• 迭代更快 • 完全可复现 • 不影响用户 • 每次提交都能跑 • 无需部署到生产，就能大规模测试各种场景"
+     ],
+     [
+      "• Requires more up-front investment to build • Requires ongoing maintenance as product and model evolves to avoid drift • Can create false confidence if it doesn’t match real usage patterns",
+      "• 前期搭建投入更大 • 产品和模型演进时需要持续维护，否则会漂移 • 如果与真实使用模式不符，会制造虚假的信心"
+     ]
+    ],
+    [
+     [
+      "**Production monitoring** — Tracking metrics and errors in live systems",
+      "**生产环境监控** —— 在线上系统里跟踪指标与错误"
+     ],
+     [
+      "• Reveals real user behavior at scale • Catches issues that synthetic evals miss • Provides ground truth on how agents actually perform",
+      "• 能在大规模下揭示真实用户行为 • 能抓住合成评测漏掉的问题 • 提供智能体实际表现的真相基准"
+     ],
+     [
+      "• Reactive; problems reach users before you know about them • Signals can be noisy • Requires investment in instrumentation • Lacks ground truth for grading",
+      "• 被动；问题先传到用户那里，你才得知 • 信号可能充满噪声 • 需要在埋点与监控设施上投入 • 缺少可供评分的真相基准"
+     ]
+    ],
+    [
+     [
+      "**A/B testing** — Comparing variants with real user traffic",
+      "**A/B 测试** —— 用真实用户流量比较不同变体"
+     ],
+     [
+      "• Measures actual user outcomes (retention, task completion) • Controls for confounds • Scalable and systematic",
+      "• 衡量真实的用户结果（留存、任务完成） • 能控制混杂因素 • 可扩展、系统化"
+     ],
+     [
+      "• Slow; days or weeks to reach significance and requires sufficient traffic • Only tests changes you deploy • Less signal on the underlying “why” for changes in metrics without being able to thoroughly review the transcripts",
+      "• 慢；要几天或几周才达到统计显著性，而且需要足够的流量 • 只能测试你真正上线的改动 • 若无法充分回看轨迹，对指标变化背后「为什么」的信号较弱"
+     ]
+    ],
+    [
+     [
+      "**User feedback** — Explicit signals like thumbs-down or bug reports",
+      "**用户反馈** —— 点踩、bug 报告这类显式信号"
+     ],
+     [
+      "• Surfaces problems you didn't anticipate • Comes with real examples from actual human users • The feedback often correlates with product goals",
+      "• 能暴露你没想到的问题 • 附带来自真实用户的实例 • 反馈往往与产品目标相关"
+     ],
+     [
+      "• Sparse and self-selected • Skews toward severe issues • Users rarely explain why something failed • Not automated • Relying primarily on users to catch issues can have negative user impact",
+      "• 稀疏且自选择 • 偏向严重问题 • 用户很少解释问题为什么失败 • 非自动化 • 主要靠用户发现问题，可能给用户带来负面体验"
+     ]
+    ],
+    [
+     [
+      "**Manual transcript review** — Humans reading through agent conversations",
+      "**人工回看轨迹** —— 由人来通读智能体的对话记录"
+     ],
+     [
+      "• Builds intuition for failure modes • Catches subtle quality issues automated checks miss • Helps calibrate what \"good\" looks like and grasp details",
+      "• 建立对失败模式的直觉 • 能抓住自动检查漏掉的细微质量问题 • 帮助校准「好」长什么样、掌握细节"
+     ],
+     [
+      "• Time-intensive • Doesn't scale • Coverage is inconsistent • Reviewer fatigue or different reviewers can affect the signal quality • Typically only gives qualitative signal rather than clear quantitative grading",
+      "• 费时 • 无法规模化 • 覆盖范围不一致 • 评审者疲劳或换人会影响信号质量 • 通常只给出定性信号，而非清晰的定量评分"
+     ]
+    ],
+    [
+     [
+      "**Systematic human studies** — Structured grading of agent outputs by trained raters",
+      "**系统性人工研究** —— 由训练有素的评分者按结构化标准给智能体输出打分"
+     ],
+     [
+      "• Gold-standard quality judgements from multiple human raters • Handles subjective or ambiguous tasks • Provides signal for improving model-based graders",
+      "• 来自多位人工评分者的黄金标准质量判断 • 能处理主观或含糊的任务 • 为改进基于模型的评分器提供信号"
+     ],
+     [
+      "• Relatively expensive and slow turnaround • Hard to run frequently • Inter-rater disagreement requires reconciliation • Complex domains (legal, finance, healthcare) require human experts to conduct studies",
+      "• 相对昂贵、周转慢 • 很难频繁跑 • 评分者之间的分歧需要协调 • 复杂领域（法律、金融、医疗）需要人类专家来做研究"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "These methods map to different stages of agent development.",
+     "这些方法对应智能体开发的不同阶段。"
+    ],
+    [
+     "Automated evals are especially useful pre-launch and in CI/CD, running on each agent change and model upgrade as the first line of defense against quality problems.",
+     "自动化评测在发布前和 CI/CD 中特别有用：每一次智能体改动、每一次模型升级都跑一遍，作为质量问题的第一道防线。"
+    ],
+    [
+     "Production monitoring kicks in post-launch to detect distribution drift and unanticipated real-world failures.",
+     "生产环境监控在发布之后介入，用来发现分布漂移和意料之外的真实世界故障。"
+    ],
+    [
+     "A/B testing validates significant changes once you have sufficient traffic.",
+     "有足够流量之后，A/B 测试用来验证重大改动。"
+    ],
+    [
+     "User feedback and transcript review are ongoing practices to fill the gaps: triage feedback constantly, sample transcripts to read weekly, and dig deeper as needed.",
+     "用户反馈和轨迹回看是持续进行的实践，用来补上缺口：持续给反馈分级，每周抽样读轨迹，需要时再深入挖掘。"
+    ],
+    [
+     "Reserve systematic human studies for calibrating LLM graders or evaluating subjective outputs where human consensus serves as the reference standard.",
+     "系统性的人工研究则留给校准 LLM 评分器，或评估那些需要以人类共识作为参照标准的主观输出。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig5"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Like the <a data-link='L24'>Swiss Cheese Model</a> from safety engineering, no single evaluation layer catches every issue.",
+     "就像安全工程里的<a data-link='L24'>瑞士奶酪模型</a>：没有哪一层评测能兜住所有问题。"
+    ],
+    [
+     "With multiple methods combined, failures that slip through one layer are caught by another.",
+     "多种方法叠加起来，从一层漏掉的失败会被另一层接住。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The most effective teams combine these methods: automated evals for fast iteration, production monitoring for ground truth, and periodic human review for calibration.",
+     "最有效的团队会组合使用这些方法：自动化评测负责快速迭代，生产环境监控提供真相基准，定期人工复核负责校准。"
+    ]
+   ]
+  }
+ ]
+}

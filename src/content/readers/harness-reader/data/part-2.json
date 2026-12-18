@@ -1,0 +1,259 @@
+{
+  "id": "frontend",
+  "num": "02",
+  "level": 2,
+  "head_en": "Frontend design: making subjective quality gradable",
+  "head_zh": "前端设计：让主观质量变得可评分",
+  "gist_zh": "前端设计最能暴露「自我评估偏袒」。作者的做法：先把主观质量拆成四条可评分标准（设计质量、原创性、工艺、功能性）并给权重，再让评估器带着 Playwright MCP 真的打开页面研究后再批评，形成「生成 → 评分 → 批评 → 再生成」的循环。分数会提升但不总线性，措辞本身也塑造风格；最典型的是荷兰美术馆案例——第十轮突然把落地页改成了 3D 空间体验。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "I started by experimenting on frontend design, where the self-evaluation issue was most visible.",
+          "我先从前端设计入手做实验，因为自我评估问题在这里最明显。"
+        ],
+        [
+          "Absent any intervention, Claude normally gravitates toward safe, predictable layouts that are technically functional but visually unremarkable.",
+          "如果没有任何干预，Claude 通常会被安全、可预测的布局吸引：技术上能用，但视觉上平平无奇。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Two insights shaped the harness I built for frontend design.",
+          "有两项洞见塑造了我为前端设计搭的这套 harness。"
+        ],
+        [
+          "First, while aesthetics can’t be fully reduced to a score—and individual tastes will always vary—they can be improved with grading criteria that encode design principles and preferences.",
+          "第一，审美虽然没法完全折算成一个分数——而且个人口味总会不同——但可以用编码了设计原则与偏好的评分标准（grading criteria）来改善。"
+        ],
+        [
+          "\"Is this design beautiful?\" is hard to answer consistently, but \"does this follow our principles for good design?\" gives Claude something concrete to grade against.",
+          "「这个设计美不美？」很难有一致的答案；但「它符不符合我们这套好设计的原则？」给了 Claude 一个具体的可评分对象。"
+        ],
+        [
+          "Second, by separating frontend generation from frontend grading, we can create a feedback loop that drives the generator toward stronger outputs.",
+          "第二，把前端生成与前端评分拆开，就能造出一个反馈回路，把生成器推向更强的产出。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "With this in mind, I wrote four grading criteria that I gave to both the generator and evaluator agents in their prompts:",
+          "基于这个思路，我写了四条评分标准，并把它们同时写进生成器和评估器的提示词里："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "depth": 0,
+      "items": [
+        [
+          [
+            "<b>Design quality:</b> Does the design feel like a coherent whole rather than a collection of parts?",
+            "<b>设计质量（Design quality）：</b>整个设计读起来是一个连贯的整体，还是东拼西凑的一堆零件？"
+          ],
+          [
+            "Strong work here means the colors, typography, layout, imagery, and other details combine to create a distinct mood and identity.",
+            "这一项做得好，意味着颜色、字体、布局、图像等细节组合起来，能营造出独特的气氛和识别度。"
+          ]
+        ],
+        [
+          [
+            "<b>Originality:</b> Is there evidence of custom decisions, or is this template layouts, library defaults, and AI-generated patterns?",
+            "<b>原创性（Originality）：</b>能看出有定制的决策吗，还是模板布局、库默认样式和 AI 生成套路？"
+          ],
+          [
+            "A human designer should recognize deliberate creative choices.",
+            "人类设计师应该能辨认出有意的创作选择。"
+          ],
+          [
+            "Unmodified stock components—or telltale signs of AI generation like purple gradients over white cards—fail here.",
+            "未经修改的现成组件——或者「白卡片上叠紫色渐变」这类一眼能看出 AI 生成的标志——这一项就不及格。"
+          ]
+        ],
+        [
+          [
+            "<b>Craft:</b> Technical execution: typography hierarchy, spacing consistency, color harmony, contrast ratios.",
+            "<b>工艺（Craft）：</b>技术执行：字体层级、间距一致性、色彩和谐、对比度。"
+          ],
+          [
+            "This is a competence check rather than a creativity check.",
+            "这是能力检查，不是创造力检查。"
+          ],
+          [
+            "Most reasonable implementations do fine here by default; failing means broken fundamentals.",
+            "大多数像样的实现默认就能过；过不了说明基本功有问题。"
+          ]
+        ],
+        [
+          [
+            "<b>Functionality:</b> Usability independent of aesthetics.",
+            "<b>功能性（Functionality）：</b>与美观无关的可用性。"
+          ],
+          [
+            "Can users understand what the interface does, find primary actions, and complete tasks without guessing?",
+            "用户能看懂界面是干什么的吗？能找到主要操作吗？能不用猜就完成任务吗？"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "I emphasized design quality and originality over craft and functionality.",
+          "我把设计质量和原创性的权重放在了工艺和功能性之上。"
+        ],
+        [
+          "Claude already scored well on craft and functionality by default, as the required technical competence tended to come naturally to the model.",
+          "Claude 默认在工艺和功能性上得分已经不错，因为这类技术能力模型往往天生就有。"
+        ],
+        [
+          "But on design and originality, Claude often produced outputs that were bland at best.",
+          "但在设计和原创性上，Claude 经常产出顶多算平庸的结果。"
+        ],
+        [
+          "The criteria explicitly penalized highly generic \"AI slop\" patterns, and by weighting design and originality more heavily it pushed the model toward more aesthetic risk-taking.",
+          "这套标准会明确惩罚高度模板化的「AI 套路化产物（AI slop）」；把设计和原创性的权重调高之后，模型被推向更愿意在审美上冒险。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "I calibrated the evaluator using few-shot examples with detailed score breakdowns.",
+          "我用带详细分数拆解的少样本示例（few-shot）来校准评估器。"
+        ],
+        [
+          "This ensured the evaluator’s judgment aligned with my preferences, and reduced score drift across iterations.",
+          "这确保了评估器的判断和我的偏好对齐，也减少了多轮迭代之间的分数漂移。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "I built the loop on the <a data-link='L6'>Claude Agent SDK</a>, which kept the orchestration straightforward.",
+          "这个循环我搭在<a data-link='L6'>Claude Agent SDK</a>上，编排逻辑因此保持得很直接。"
+        ],
+        [
+          "A generator agent first created an HTML/CSS/JS frontend based on a user prompt.",
+          "生成器智能体先根据用户提示词做出一个 HTML/CSS/JS 前端。"
+        ],
+        [
+          "I gave the evaluator the Playwright MCP, which let it interact with the live page directly before scoring each criterion and writing a detailed critique.<sup class='tn' data-note='N5'>5</sup>",
+          "我给评估器配上了 Playwright MCP（浏览器自动化工具），让它能直接和运行中的页面交互，然后再给每条标准打分、写详细批评。<sup class='tn' data-note='N5'>5</sup>"
+        ],
+        [
+          "In practice, the evaluator would navigate the page on its own, screenshotting and carefully studying the implementation before producing its assessment.",
+          "实际运行时，评估器会自己浏览页面、截图、仔细研究实现，最后给出评估。"
+        ],
+        [
+          "That feedback flowed back to the generator as input for the next iteration.",
+          "这些反馈再流回生成器，作为下一轮迭代的输入。"
+        ],
+        [
+          "I ran 5 to 15 iterations per generation, with each iteration typically pushing the generator in a more distinctive direction as it responded to the evaluator's critique.",
+          "每次生成我跑 5 到 15 轮迭代；随着生成器不断回应评估器的批评，每一轮通常都会把它推向更有辨识度的方向。"
+        ],
+        [
+          "Because the evaluator was actively navigating the page rather than scoring a static screenshot, each cycle took real wall-clock time.",
+          "因为评估器是主动在页面上操作，而不是给一张静态截图打分，所以每个循环都实打实消耗真实时间。"
+        ],
+        [
+          "Full runs stretched up to four hours.",
+          "完整跑一轮最长能拉到四小时。"
+        ],
+        [
+          "I also instructed the generator to make a strategic decision after each evaluation: refine the current direction if scores were trending well, or pivot to an entirely different aesthetic if the approach wasn't working.",
+          "我还要求生成器在每次评估后做一个策略决定：分数趋势好就打磨当前方向；如果这个方向不奏效，就彻底换一种审美。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Across runs, the evaluator's assessments improved over iterations before plateauing, with headroom still remaining.",
+          "从多次运行看，评估器的评分会随着迭代提升，然后进入平台期，但仍有提升空间。"
+        ],
+        [
+          "Some generations refined incrementally.",
+          "有些生成是一点点精修出来的。"
+        ],
+        [
+          "Others took sharp aesthetic turns between iterations.",
+          "另一些则在迭代之间发生剧烈的审美转向。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The wording of the criteria steered the generator in ways I didn't fully anticipate.",
+          "这些标准的措辞会以我没完全预料到的方式影响生成器。"
+        ],
+        [
+          "Including phrases like \"the best designs are museum quality\" pushed designs toward a particular visual convergence, suggesting that the prompting associated with the criteria directly shaped the character of the output.",
+          "比如写进「最好的设计要有博物馆级水准」这类说法，会把设计推向某种特定的视觉趋同——这说明和标准绑在一起的提示词，直接塑造了产出的性格。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "While scores generally improved over iterations, the pattern was not always cleanly linear.",
+          "虽然分数总体上随迭代提升，但这条曲线并不总是干净的线性关系。"
+        ],
+        [
+          "Later implementations tended to be better as a whole, but I regularly saw cases where I preferred a middle iteration over the last one.",
+          "后面的实现整体上往往更好，但我也经常遇到更喜欢中间某一轮、而不是最后一轮的情况。"
+        ],
+        [
+          "Implementation complexity also tended to increase across rounds, with the generator reaching for more ambitious solutions in response to the evaluator’s feedback.",
+          "实现复杂度也往往一轮比一轮高，生成器会为了回应评估器反馈去尝试更激进的方案。"
+        ],
+        [
+          "Even on the first iteration, outputs were noticeably better than a baseline with no prompting at all, suggesting the criteria and associated language themselves steered the model away from generic defaults before any evaluator feedback led to further refinement.",
+          "甚至第一轮迭代的产出，就明显好过没有任何提示工程和评分标准加持的基线——这说明在评估器反馈带来进一步改进之前，评分标准和相关措辞本身就已经把模型从通用默认样式上引开了。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In one notable example, I prompted the model to create a website for a Dutch art museum.",
+          "有个很典型的例子：我让模型给一家荷兰美术馆做网站。"
+        ],
+        [
+          "By the ninth iteration, it had produced a clean, dark-themed landing page for a fictional museum.",
+          "到第九轮迭代，它已经做出了一个干净、深色主题的虚构美术馆落地页。"
+        ],
+        [
+          "The page was visually polished but largely in line with my expectations.",
+          "页面视觉上挺精致，但基本在我预期之内。"
+        ],
+        [
+          "Then, on the tenth cycle, it scrapped the approach entirely and reimagined the site as a spatial experience: a 3D room with a checkered floor rendered in CSS perspective, artwork hung on the walls in free-form positions, and doorway-based navigation between gallery rooms instead of scroll or click.",
+          "然后在第十轮，它把整个方案推倒重来，把网站重新构想成一种空间体验：一个 3D 房间，棋盘格地板用 CSS 透视渲染出来，画作随意挂在墙上，房间之间靠门洞穿行，而不是滚动或点击。"
+        ],
+        [
+          "It was the kind of creative leap that I hadn't seen before from a single-pass generation.",
+          "这样的创意跳跃，我在单次生成里从没见过。"
+        ]
+      ]
+    },
+    { "t": "fig", "fig": "vid1" }
+  ]
+}

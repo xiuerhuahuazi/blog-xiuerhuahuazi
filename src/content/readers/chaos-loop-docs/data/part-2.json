@@ -1,0 +1,194 @@
+{
+  "id": "legible",
+  "num": "02",
+  "level": 2,
+  "head_en": "Making the service legible to Claude",
+  "head_zh": "让服务对 Claude 可读",
+  "gist_zh": "两个手段：一是诊断循环，让 Claude 边跑边补遥测；二是技术选型只挑「它量得到的数字都能追回我们写的代码」的那类——Rust、无垃圾回收、依赖压到最少。内存从 3 GB 修到 180 MB 就是这条路的产物。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "My colleague Felix Rieseberg recently wrote <a data-link='L1'>a tutorial on being more ambitious with models</a>.",
+          "我的同事 Felix Rieseberg 最近写了一篇<a data-link='L1'>关于「对模型更野心一点」的教程</a>。"
+        ],
+        [
+          "His main idea is to raise the “altitude” you prompt Claude at: ask for the <i>outcome</i> you want, not the individual task.",
+          "他的核心想法是抬高你给 Claude 下指令的「高度」：要那个你想要的<i>结果</i>，而不是一个个具体任务。"
+        ],
+        [
+          "So instead of asking Claude to fix individual crashes, you ask it to make your app crash-free. (Our own apps aren't all the way there yet, but this is how we're making real progress.) To work at that altitude, though, you have to set up your code so Claude can pull crash reports on its own and run a harness that reproduces each crash and checks the fix.",
+          "所以，与其让 Claude 去修一个个具体的崩溃，不如让它把你的应用做成「不崩溃」。（我们自己的应用也还没完全做到，但这正是我们取得实质进展的方式。）"
+        ],
+        [
+          "For us, the outcome was a service that could handle launch.",
+          "对我们来说，那个结果就是一套能扛住发布的服务。"
+        ],
+        [
+          "To get there, we did two things to make the service as legible to Claude as we could:",
+          "为了做到，我们做了两件事，让服务尽可能地对 Claude「可读」："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<b>A diagnostic loop.</b> Claude read the telemetry on every iteration and added whatever it thought was missing.",
+            "<b>一个诊断循环。</b>Claude 每一轮都读遥测，并把任何它觉得缺的东西加上。"
+          ]
+        ],
+        [
+          [
+            "<b>Legible technology choices.</b> We picked a runtime and dependencies so any number Claude measured traced back to code we wrote.",
+            "<b>可读的技术选型。</b>我们这样挑运行时和依赖：Claude 量到的任何数字，都能追溯回我们写的代码。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "A diagnostic loop",
+      "zh": "诊断循环"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Every iteration, Claude read the telemetry and added whatever it thought was missing.",
+          "每一轮，Claude 读遥测，并把任何它觉得缺的加上。"
+        ],
+        [
+          "Writing telemetry by hand is tedious, so in practice most telemetry would go in after something broke.",
+          "手写遥测很枯燥，所以实际上大部分遥测都是出了问题之后才补上的。"
+        ],
+        [
+          "Now Claude just writes it as it goes.",
+          "现在 Claude 只是随跑随写。"
+        ],
+        [
+          "Memory is the best example.",
+          "内存是最好的例子。"
+        ],
+        [
+          "Early in the harness run, one large doc was using about 3 GB on its pod (not a fun number to see).",
+          "在测试载体跑起来的早期，有一份大文档在它的 pod 上占了约 3 GB（这不是一个让人开心的数字）。"
+        ],
+        [
+          "Claude’s first stab at fixing it was to shrink one of our caches so our server would evict docs sooner.",
+          "Claude 第一次动手修，是缩小我们其中一个缓存，好让服务器更早地把文档淘汰掉。"
+        ],
+        [
+          "The next harness run showed the memory was actually in a <i>separate</i> cache inside one of our dependencies, so Claude dropped the change.",
+          "下一轮测试显示，内存其实落在某个依赖里<i>另一个</i>缓存里，于是 Claude 撤掉了这个改动。"
+        ],
+        [
+          "From there Claude kept narrowing it down with finer-grained memory profiling.",
+          "从那儿开始，Claude 用越来越细的内存剖析，一层层收窄范围。"
+        ],
+        [
+          "Eventually it found that every keystroke was copying the doc into several different data structures, adding a few MB each time.",
+          "最后它发现，每一次按键都把文档复制进好几个不同的数据结构里，每次多出几 MB。"
+        ],
+        [
+          "Claude switched those structures to copy-on-write, so they now share one reference instead of each holding its own copy.",
+          "Claude 把这些结构改成写时复制（copy-on-write），于是它们共享同一份引用，而不是各持一份拷贝。"
+        ],
+        [
+          "After about three days of iterating, that doc topped out around 180 MB, and our estimate of what we’d need for launch dropped from more than 500 memory-optimized pods to about 50.",
+          "迭代了大约三天后，那份文档的峰值降到 180 MB 左右，而我们对发布所需资源的估算，从 500 多个内存优化型 pod 降到约 50 个。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig2"
+    },
+    {
+      "t": "h3",
+      "en": "Legible technology choices",
+      "zh": "让技术选型「可读」"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We were picky about the service’s runtime and dependencies.",
+          "我们对这套服务的运行时和依赖很挑剔。"
+        ],
+        [
+          "We wanted any number Claude measured to trace back to code we wrote.",
+          "我们希望 Claude 量到的任何数字，都能追溯回我们写的代码。"
+        ],
+        [
+          "This is because our models hill climb best with a clean signal.",
+          "这是因为我们的模型在信号干净时爬山爬得最好。"
+        ],
+        [
+          "We expected a garbage collector to add noise, because memory and latency shift on the collector’s schedule.",
+          "我们预计垃圾回收会制造噪声，因为内存与延迟会按回收器自己的节奏变化。"
+        ],
+        [
+          "Two choices helped the most.",
+          "有两个选择帮助最大。"
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<b>We wrote the service in Rust</b>.",
+            "<b>我们用 Rust 写了这套服务</b>。"
+          ],
+          [
+            "With no garbage collector, all of a doc’s memory sits in structures we defined, so when it grew, Claude could point to the one responsible, change it, and see whether memory came down on the next iteration.",
+            "没有垃圾回收，一份文档的全部内存都躺在我们自己定义的结构里；所以当它涨起来时，Claude 能指出是哪一处结构负责，改掉它，再看下一轮内存有没有降下来。"
+          ],
+          [
+            "We have great Go tooling at Anthropic too, and we didn’t bake off the two languages, so this is our experience with Rust.",
+            "在 Anthropic，我们也有很好的 Go 工具链，而且我们并没有让这两种语言正式比过，所以这只是我们在 Rust 上的经验。"
+          ],
+          [
+            "What I did appreciate, coming from past work in Go, was how little I had to think about memory sticking around after my code was done with it.",
+            "从过去用 Go 的经验出发，我真正欣赏的是：代码用完某块内存之后，我不太需要去想它还会不会赖着不走。"
+          ]
+        ],
+        [
+          [
+            "<b>We also kept dependencies to a minimum</b>.",
+            "<b>我们还把依赖压到最少</b>。"
+          ],
+          [
+            "Every library brings data structures we didn’t write and can’t easily account for.",
+            "每个库都会带来我们没写、也不容易解释清楚的数据结构。"
+          ],
+          [
+            "For the few we really needed, we vendored the code so we could read and measure it ourselves.",
+            "对少数真正需要的库，我们把代码 vendor 进来，好自己读、自己测。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Rust is hard for people to write, and a few years ago that would have weighed heavily on the choice.",
+          "Rust 对人来说不好写，几年前这会严重拖累这个选择。"
+        ],
+        [
+          "Claude writes it and most other languages fine, so that matters a lot less now.",
+          "Claude 写它、也写大多数其它语言都没问题，所以这一点现在没那么重要了。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig3"
+    }
+  ]
+}

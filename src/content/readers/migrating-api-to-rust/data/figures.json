@@ -1,0 +1,228 @@
+{
+  "figures": [
+    {
+      "id": "fig1",
+      "alt_en": "The monthly average of API requests per day on our own platform, including our own use.",
+      "title_zh": "API 请求量：从 2024 年初到 2026 年秋",
+      "caption_zh": "我们自己平台上 API 每日请求量的月平均值（含我们自己的使用）。柱子从 2024 年几乎贴地，到 2025 年缓慢抬头，2026 年陡峭攀升，10 月达到最高。",
+      "how_to_read": [
+        "纵轴标着 Requests per day；横轴从 Jan 2024 到 Oct，跨 2024、2025、2026 三年。",
+        "2024 年的柱子几乎贴着横轴；2025 年只是缓慢抬高，真正陡起来的是 2026 年，尤其是 Jul 之后。",
+        "最右边 Oct 的柱子最高——对应正文那句：从 2024 年初到 2026 年秋，API 流量约为原来的 1,800 倍。",
+        "正文说图里是月度平均，含 Anthropic 自己的使用，不只是客户流量。"
+      ],
+      "takeaway_zh": "流量增长远超最初那个 Python 服务的设计承载。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig2",
+      "alt_en": "After the incremental rewrite, each token of a reply crossed between Python and Rust three times.",
+      "title_zh": "局部重写 vs 全量重写：每个 token 的跨语言次数",
+      "caption_zh": "增量重写之后，一条回复的每个 token 都要在 Python 和 Rust 之间跨界三次。上图是 2026 年 3 月的局部版本，下图是 2026 年 9 月的全量版本。",
+      "how_to_read": [
+        "上半标着 Partial · March 2026：只有 Receive tokens 和 Parse 两个蓝框是 Rust，其余步骤仍是 Python。",
+        "上半的虚线刻度 1、2、3 对应上方说明 Three crossings for each token——Receive tokens（Rust）→ Safety, rate limits（Python）→ Parse（Rust）→ Send（Python），每个 token 来回三次。",
+        "下半标着 Full · September 2026：虚线框 Hand over request 是 Python 唯一还在做的交接，之后从 Check request 到 Send 全是蓝框 Rust。",
+        "两版中间都只有一个 Model 节点：模型本身没有迁移，比较的是模型前后的处理链。"
+      ],
+      "takeaway_zh": "局部替换把跨语言交接变成新开销；全量重写后 Python 只负责交出请求。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig3",
+      "alt_en": "Three common sources of “correctness.”",
+      "title_zh": "三种「正确性」来源：规则、例子、现有系统",
+      "caption_zh": "三种常见的「正确性」来源。每条路径都把检验结果交给一个 Claude 智能体：规则会指出不符合的步骤，例子会指出失败的测试，现有系统则要你自建检查器指出两者的差异。",
+      "how_to_read": [
+        "第一行 A rule（Lean, for proofs）：灰段全部实心，标注 All written down. The checker already exists.，箭头文字是 A step that doesn't follow。",
+        "第二行 Examples（Bun's test suite）：灰块与虚线空块交错，标注 Some written down. You add the missing cases.，箭头是 A failing test。",
+        "第三行 An existing system（Our Python service）：全是虚线空块，标注 No answers written down. You build the checker.，箭头是 Where the two differ。",
+        "三行箭头都指向右侧同一个紫色 Claude agent 框：无论来源是什么，都要把信号交给智能体去行动。"
+      ],
+      "takeaway_zh": "规则最完备，例子有缺口，现有系统则要自己造检查器。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig4",
+      "alt_en": "A ported test may check less than the original (dashed), and tests cover only the combinations someone thought of.",
+      "title_zh": "测试的两个盲区：与旧实现耦合、覆盖不完整",
+      "caption_zh": "移植后的测试可能比原测试检查得更少（左图虚线框内 Rust 只保留了更小一块检查区域，并且出现红色 missed difference 圆点），而测试只覆盖了有人想到的组合（右图大网格中只有零星几簇 green checked，其他红圈是 missed difference）。",
+      "how_to_read": [
+        "左栏标题 Coupled to the legacy implementation，副标题 Most tests looked inside the Python process.：Python test 经 ported 箭头变成 Rust test，上方标着 Claude wrote both（指两个测试都是 Claude 写的）。",
+        "左下 Python 的大方框里有许多绿点；右下 Rust 只保留了虚线框内更小一块绿点，还出现两个红色空心圈（missed difference）。",
+        "右栏标题 Incomplete，副标题 20 options make over a million combinations.：灰底大网格里只有四小簇 green checked，其余红圈 missed difference 散落。",
+        "右栏底部箭头写着 simple requests → production combines features：真实生产会组合功能，测试样例却只盖住边角。"
+      ],
+      "takeaway_zh": "移植会削弱断言，测试样例也盖不住组合爆炸。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig5",
+      "alt_en": "The Messages API’s input and output paths. Filled dots are examples of differences we found between Python and Rust. The hollow dot is a risk we had to prevent.",
+      "title_zh": "Messages API 的输入与输出路径：差异在哪，风险在哪",
+      "caption_zh": "Messages API 的输入与输出路径。实心红点是我们发现 Python 与 Rust 存在差异的地方；空心红点是我们要预防的风险（一次请求被计费两次）。中间 Claude 只运行一次，且不在本次迁移范围内。",
+      "how_to_read": [
+        "左侧灰色区 Input path before the model 有三个蓝框——Accept or reject、Resolve its settings、Build the prompt；中间灰框 Claude runs once，下标 Not migrated。",
+        "右侧 Output path after the model 也有三个蓝框——Sort the reply、Stream the reply、Count usage；顶部红色横幅 About a quarter of inputs matched at first 点出输入匹配率的起点。",
+        "五个实心红点各举一个差异例：Rust rejects a field that Python accepts；A 1M limit read as 200K；Most of a tool's description is missing；Newlines that Python strips；Two usage fields missing。",
+        "最右 Count usage 下方是空心红圈，文字 Designed against: a copy counted twice——这是要防的风险，不是已发现的差异。"
+      ],
+      "takeaway_zh": "差异既有显式拒绝，也有静默的细节丢失；计费副作用必须只发生一次。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig6",
+      "alt_en": "How often Rust’s input matched Python’s on the requests we compared. Replies were compared separately. Each dot is a day, and the line is a seven-day median. What we compared changed over time, and six misleading days are left out.",
+      "title_zh": "输入匹配率：从 24% 到 99.6%",
+      "caption_zh": "在所比较的请求中，Rust 的输入与 Python 输入匹配的比例。回复另行比较。每个点代表一天，折线是七日中位数；比较的对象随时间变化，图中略去了六个有误导性的日子。",
+      "how_to_read": [
+        "顶部流程图把比较范围钉死：Input: compared here 绿框圈住 Checks → Settings → Prompt；Model 之后的虚线框写 Output: compared separately。",
+        "纵轴是 Inputs that matched（0% 到 100%）；曲线从四月末的 24% 开始，五月初跌到 6.5%，Fixes roll out 后陡升。",
+        "六月附近有一处标着 Two falls from changes on the Rust side 的下跌——Rust 一侧的改动也能让匹配率暂时回落。",
+        "最右端点写着 99.6%；图例区分 7-day median（实线）和 One day（圆点），底部横条注明先比 Our traffic，再换 Then a wider sample。"
+      ],
+      "takeaway_zh": "修 bug 能让匹配率从 24% 升到 99.6%，Rust 侧改动也会带来回落。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig7",
+      "alt_en": "Diff tools often run the old code twice to learn what varies on its own, then ignore it. Claude's replies vary, so those tools would ignore them, along with any bugs in them.",
+      "title_zh": "为什么 diff 工具会放过推理 API 的 bug",
+      "caption_zh": "diff 工具常把旧代码跑两遍以弄清哪些变化是它自己的噪声，然后忽略这些噪声。但 Claude 的回复本身就会变化，这类工具会把回复连同其中的 bug 一起当作噪声忽略掉。",
+      "how_to_read": [
+        "左图 A typical service：同一个 GET /orders/42 跑 Old copy 1、Old copy 2 和 New；id 都是 42，time 各不相同被归为 Noise（old copies differ: ignored）。",
+        "左图 total 一栏，Old 两份都是 19.90，New 是 19.9（红下划线）——只有新实现不同，所以标为 Bug。这是 diff 工具能工作的场景。",
+        "右图 An inference API：同一个问题 Is 91 prime? 交给 Python copy 1、Python copy 2 和 Rust，右侧 reply 框给出三种措辞不同的回答。",
+        "右下方图例写 Noise: two copies of Python differ too, so the reply goes unchecked——旧实现自己就不一致，于是整个回复被当作噪声跳过。"
+      ],
+      "takeaway_zh": "确定性服务能靠重复旧实现找 bug；生成式回复不行。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig8",
+      "alt_en": "Comparing at checkpoints, simplified, with made-up values. The first step to differ shows where to look. The record gives the piece, the lengths, and where they first differ, but not the text.",
+      "title_zh": "检查点比对：定位首个分歧，却不记录文本",
+      "caption_zh": "简化的检查点比较（数值为编造）。第一个不同的步骤告诉你该往哪里看；记录给出提示词片段、两侧长度和首次不同处的字节位置，但不包含文本。",
+      "how_to_read": [
+        "顶部两条流水线：Python 与 Rust 都是 Parse → Validate → Build prompt，之后 Model called once，Output replayed 把同一模型输出交给 Rust 的 Process output。",
+        "比对标记里前两步是绿色 Same，第三步 Build prompt 标红 First to differ，重放模型输出后的 Process output 又是 Same。",
+        "中间虚线框 The two prompts 里，两边 Piece 2 长度相同，只是 JSON 里 reasoning 与 answer 两把键的顺序不同；红色 Byte 17 是首个不同字节，右上写着 Compared, but the text is not in the record。",
+        "底部记录条只有 Step=Build prompt、Piece=2 of 3、Lengths, bytes=190 and 190、First difference=Byte 17、Text=None，再交给 Claude agent 从记录反推代码。"
+      ],
+      "takeaway_zh": "检查点把差异缩小到某一步、某一段、某个字节，同时守住文本隐私。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig9",
+      "alt_en": "Fingerprints from one kind of request. A, at the start of the prompt, hid older differences. Once it was fixed, they appeared as B and C. Dots are illustrative.",
+      "title_zh": "按差异指纹分组：修掉最大的一类，才露出藏起来的 B 和 C",
+      "caption_zh": "来自同一种请求的差异指纹。位于提示词开头的 A 掩盖了更早的差异；修掉 A 之后，B 和 C 才显露出来。图中圆点仅为示意。",
+      "how_to_read": [
+        "第 1 步 Count the mismatches：一屏灰点 They all look alike，单看差异数量分不出谁是谁。",
+        "第 2 步 Group by fingerprint：画面几乎被红色 A 点占满（Nearly all are A: one bug），说明多数不匹配其实是同一个 bug。",
+        "第 3 步 Split by build：新构建 New build: 100% differ，旧构建 Old build: about 6%；这个对比用来确认修复确实生效。",
+        "第 4 步 Fix the biggest, then regroup：A 修掉后（A gone）剩下橙色和黄色的点（B、C 两组），两类才显出来，Fixed build: about 7%；底部表格按 Piece and position in the prompt、Length gap、Hash 区分 A、B、C（A：First piece, byte 0 / Rust 53 bytes longer / Identical；B：Long piece, fixed byte / Python a few bytes longer / Varies）。"
+      ],
+      "takeaway_zh": "指纹把海量不匹配压成少数几个 bug，按组逐个修。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig10",
+      "alt_en": "Verification loops. An edit is checked in a sandbox, and then on shadowed live traffic. People’s corrections become rules. Each loop can catch what the one inside it misses.",
+      "title_zh": "三层验证循环：内层、外层、记忆循环",
+      "caption_zh": "验证循环。一次编辑先在沙盒里检查，再到影子的线上流量里检查；人的纠正变成规则。每一层都能补上它里面那层漏掉的东西。",
+      "how_to_read": [
+        "最里层的 Inner loop 问 Does this edit fix it?：Edit the Rust → Check → Local checks（a request or reply the agent wrote, run both ways），仍不同（Still differs）就回去改。",
+        "中间层 Outer loop 问 Is it gone in production?：Review and deploy 之后看 Live traffic（shadowed through both versions），Still differs 就退回内层。",
+        "最外层 Memory loop 问 Why does it keep happening?：A mistake repeats → People's corrections（from their reviews）→ New rules，再往回影响内层。",
+        "底部时间轴依次标 Under a second to compare、Hours or days、As corrections come in；最底一句话是 Each loop can catch what the one inside it misses。"
+      ],
+      "takeaway_zh": "三层循环各管一个时间尺度：秒级试错、小时或天验证、持续沉淀规则。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig11",
+      "alt_en": "Inner loop. From a fingerprint, an agent guesses the cause and writes a request or reply that should trigger it. Local checks run it through both versions until an edit makes them match.",
+      "title_zh": "内层循环：从指纹到带测试的修复",
+      "caption_zh": "内层循环。智能体从一个指纹猜测原因，写一个应该能触发它的请求或回复；本地检查让它在两个版本上跑，直到一次编辑让两边匹配。",
+      "how_to_read": [
+        "起点是左上 A fingerprint from the record，走到 Guess the cause（write a request or reply that triggers it）。",
+        "中间 Local checks 分两格：Input check（builds both prompts, no model call）与 Output check（a scripted reply through both）。",
+        "底部红点 They differ as the record did → Edit the Rust → Check again；如果 They match，箭头回到 Guess the cause 并标着 guess again（猜错了再试）。",
+        "绿点 They match after the edit → A fix and a test（fails before, passes after）→ PR；右侧 Outer loop 与 Memory loop 被压成灰色，突出内层。"
+      ],
+      "takeaway_zh": "本地检查不调模型，几秒一轮把差异收敛到匹配，并留下回归测试。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig12",
+      "alt_en": "Agents trace a mismatch to the web search tool across four Slack threads and propose a fix, which an engineer rejects as throwaway code. We shortened and reworded the messages and added the thread names and agent labels.",
+      "title_zh": "Slack 里的真实否决：验证器过了，工程师说扔掉",
+      "caption_zh": "智能体把一次不匹配追溯到网页搜索工具，跨四个 Slack 讨论串提出修复，但被一位工程师当作一次性代码否决。为便于阅读，原文缩短并改写了消息，并加上了讨论串名称和智能体标签。",
+      "how_to_read": [
+        "左上 Engineer 1 在 Thread: What still differs? 里问 I don't understand your next target. Explain more.；协调智能体解释首个差异在 Rust 的片段还没结束前就出现了。",
+        "中段 coordinating agent 说 Nearly all of these requests use web search. Rust's description of that tool is likely a stub.，随后 web search agent 开出修复：Rust now loads the web search description from text files.",
+        "左下出现另一条工程判断——Engineer 2 在 Thread: Daily report 里说：We know we have to fetch that text before we ship, so this seems like throwaway code. Abandon that PR.",
+        "这说明局部验证器只看到提示词临时匹配了，却看不出这个「抄文件」的修法上线前就得扔掉。"
+      ],
+      "takeaway_zh": "输出匹配不等于方案可上线，人工审查是必要闸门。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig13",
+      "alt_en": "Outer loop. An engineer reviews the fix, it deploys, and shadowed traffic shows whether its fingerprint is gone. If not, the task returns to the inner loop.",
+      "title_zh": "外层循环：在真实流量里确认指纹消失",
+      "caption_zh": "外层循环。工程师审查修复，修复被部署，影子流量显示它的指纹是否消失。如果还在，任务回到内层循环。",
+      "how_to_read": [
+        "主路径：An engineer reviews the PR → Merge and deploy →（小字 Test environment, then production）→ Live traffic（shadowed on builds with the fix, watched for the fingerprint）。",
+        "红点分支 Fingerprint remains → back to the inner loop：如果差异指纹还在，就把任务退回内层循环。",
+        "绿点条件 Checks in a row find it gone while such requests keep arriving → Task closes：连续检查确认消失且同类请求仍在到达，任务才关闭。",
+        "虚线 It returns later → the thread reopens：以后若又出现，讨论串可重开；底部时间轴把 Hours or days 加粗，标出外层的时间尺度。"
+      ],
+      "takeaway_zh": "修复是否生效，由带修复构建在同类生产流量上的指纹表现来判。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig14",
+      "alt_en": "Memory loop. An engineer’s correction becomes three things: a rule that each new agent reads, a search for the same mistake, and a test.",
+      "title_zh": "记忆循环：一次纠正变成规则、搜索和测试",
+      "caption_zh": "记忆循环。工程师的一次纠正会变成三样东西：每个新智能体都会先读的规则、一次对同样错误的搜索，以及一个测试。",
+      "how_to_read": [
+        "右侧主链：A mistake repeats → Engineer's correction（引号里是一句真实的质问 Did you make that up yourself?）。",
+        "纠正变成中间 One list of rules or CLAUDE.md，标着 Each new agent reads it first；同时变成下方 A test（fails if the versions drift）。",
+        "另一条分支是 Another agent searches all the Rust，找到 Same mistake, seven places——把同一类错误一次扫清。",
+        "最下方紫色框 Each day（read merged changes）用虚线指向 What Rust might need to mirror——每天读已合并改动，提醒 Rust 对齐；时间轴只有 As corrections come in 被加粗。"
+      ],
+      "takeaway_zh": "把人的纠正沉淀成规则、搜索与测试，同样的错不必纠两次。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig15",
+      "alt_en": "CPU and memory used per request, and median time to first token, as requests moved from Python (gray) to Rust (blue). Lines are seven-day averages, 100 is about the level just before the move, and each arrow shows the change from the first dot to the second. CPU is one region, memory is all of production, and time to first token is customers' Claude Code requests over a shorter period. In the third panel, the fall before the first dot came while almost all of those requests were still on Python.",
+      "title_zh": "迁移收益：CPU 约降 70%，内存降逾 80%，首 token 约降 20%",
+      "caption_zh": "随着请求从 Python（灰色）转向 Rust（蓝色），每个请求的 CPU 与内存用量以及首 token 时间中位数的变化。曲线是七日平均，100 约为迁移前水平，箭头表示从第一点到第二点的变化。CPU 数据来自一个 region，内存数据覆盖全部生产环境，首 token 时间只取客户 Claude Code 请求中较短的一段时间；第三幅图里第一个点之前的下降，发生在几乎所有这类请求仍在 Python 上的时候。",
+      "how_to_read": [
+        "三块面板顶部各有一行结论：CPU used per request 是 about 70% less，Memory used per request 是 more than 80% less，Median time to first token 是 about 20% less。",
+        "前两幅横轴是 Aug、Sep、Oct：灰区 Python 往下走，蓝区 Rust 升起来，100 的水平虚线是迁移前基准；第三幅横轴是 Aug 24、Sep 7、Sep 21。",
+        "图注提醒三块数据的统计范围不同：CPU 只是一个 region，内存是全部生产环境，首 token 时间来自 Claude Code 客户请求的较短时段，别把三个百分比当成同一实验口径。",
+        "第三幅要特别留意：第一个黑点之前那段下跌发生在几乎所有请求还在 Python 时，不能也算成 Rust 的功劳。"
+      ],
+      "takeaway_zh": "收益是真实的，但三条曲线量的是不同范围、不同窗口，不能混着比。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig16",
+      "alt_en": "Changes merged to our API's Rust code in each two-week period, from April until public traffic moved to Rust in September 2026. Not all of them are migration work.",
+      "title_zh": "Rust 代码每两周合入的改动数：从不到 100 到 3,000 以上",
+      "caption_zh": "从 4 月到 2026 年 9 月公共流量迁往 Rust 为止，每两周合入我们 API 的 Rust 代码的改动数。这些改动并不全是迁移工作。",
+      "how_to_read": [
+        "纵轴是 Changes merged per two-week period，横轴是 Start of each two-week period，从 Apr 6 排到 Sep 7，共 12 个双周区间。",
+        "四月到六月，柱子从不到 100 一路爬升到 Jun 29 附近约 1,000；七月的几根基本持平在 1,000 以下。",
+        "Aug 10 那根突然跳到 3,000 以上，随后的 Aug 24 与 Sep 7 也都高于 2,500——这是图注说的跃升。",
+        "图注最后一句提醒：Not all of them are migration work.——这些改动不全是迁移工作，别把它当纯迁移产出。"
+      ],
+      "takeaway_zh": "图能说明合入节奏在加快，但合入量包含非迁移改动。",
+      "frame_note_zh": ""
+    }
+  ]
+}

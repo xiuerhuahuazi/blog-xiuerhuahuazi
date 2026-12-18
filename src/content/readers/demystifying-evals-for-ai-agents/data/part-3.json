@@ -1,0 +1,162 @@
+{
+ "id": "why",
+ "num": "03",
+ "level": 2,
+ "head_en": "Why build evaluations?",
+ "head_zh": "为什么要做评测？",
+ "gist_zh": "没有评测，调试只能等投诉、手工复现、修完祈祷；评测让团队能自动跑数百个场景，并分辨噪声与真正的回归。它既在早期逼产品写清成功标准，也决定着换模型、发布和产品—研究协作的速度。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "When teams first start building agents, they can get surprisingly far through a combination of manual testing, <a data-link='L7'>dogfooding</a>, and intuition.",
+     "团队刚开始做智能体时，靠手工测试、<a data-link='L7'>内部试用（dogfooding）</a>加直觉的组合，往往就能走得意外地远。"
+    ],
+    [
+     "More rigorous evaluation may even seem like overhead that slows down shipping.",
+     "更严谨的评测甚至看起来像是一种拖慢交付的额外开销。"
+    ],
+    [
+     "But after the early prototyping stages, once an agent is in production and has started scaling, building without evals starts to break down.",
+     "但走过早期原型阶段、智能体上线并开始扩大规模之后，没有评测的开发方式就会开始崩。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The breaking point often comes when users report the agent feels worse after changes, and the team is “flying blind” with no way to verify except to guess and check.",
+     "崩溃点常常出现在这里：用户反馈改动之后智能体“变差了”，而团队只能“盲飞”，除了猜了再试，没有办法验证。"
+    ],
+    [
+     "Absent evals, debugging is reactive: wait for complaints, reproduce manually, fix the bug, and hope nothing else regressed.",
+     "没有评测，调试就是被动的：等投诉、手工复现、修 bug，然后祈祷别的功能没有退化。"
+    ],
+    [
+     "Teams can't distinguish real regressions from noise, automatically test changes against hundreds of scenarios before shipping, or measure improvements.",
+     "团队无法区分真正的退化和噪声，无法在交付前用数百个场景自动测试改动，也无法衡量改进。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "We’ve seen this progression play out many times.",
+     "这样的过程我们见过很多次。"
+    ],
+    [
+     "For instance, Claude Code started with fast iteration based on feedback from Anthropic employees and external users.",
+     "例如，Claude Code 最初靠 Anthropic 内部员工和外部用户的反馈快速迭代。"
+    ],
+    [
+     "Later, we added evals—first for narrow areas like concision and file edits, and then for more complex behaviors like over-engineering.",
+     "后来我们加入了评测——先是简洁度、文件编辑这类窄领域，再是过度设计（over-engineering）这类更复杂的行为。"
+    ],
+    [
+     "These evals helped identify issues, guide improvements, and focus research-product collaborations.",
+     "这些评测帮我们识别问题、指导改进，并让研究团队与产品团队的协作更聚焦。"
+    ],
+    [
+     "Combined with production monitoring, A/B tests, user research, and more, evals provide signals to continue improving Claude Code as it scales.",
+     "再结合生产环境监控、A/B 测试、用户研究等手段，评测为 Claude Code 在规模扩大时持续改进提供了信号。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Writing evals is useful at any stage in the agent lifecycle.",
+     "在智能体生命周期的任何阶段，编写评测都有用。"
+    ],
+    [
+     "Early on, evals force product teams to specify what success means for the agent, while later they help uphold a consistent quality bar.",
+     "早期，评测逼着产品团队明确什么叫智能体“成功了”；后期，评测帮助维持一条一致的质量线。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<a data-link='L8'>Descript</a>’s agent helps users edit videos, so they built evals around three dimensions of a successful editing workflow: don’t break things, do what I asked, and do it well.",
+     "<a data-link='L8'>Descript</a> 的智能体帮用户剪辑视频，所以他们围绕一次成功剪辑流程的三个维度来建评测：别弄坏东西、照我说的做、把它做好。"
+    ],
+    [
+     "They evolved from manual grading to LLM graders with criteria defined by the product team and periodic human calibration, and now regularly run two separate suites for quality benchmarking and regression testing.",
+     "他们从人工评分，演进到由产品团队定义标准、定期用人工校准的 LLM 评分器；如今定期运行两套独立的评测套件，分别用于质量基准测试和回归测试。"
+    ],
+    [
+     "The <a data-link='L9'>Bolt</a> AI team started building evals later, after they already had a widely used agent.",
+     "<a data-link='L9'>Bolt</a> 的 AI 团队起步更晚：他们是在智能体已经被广泛使用之后，才开始建评测。"
+    ],
+    [
+     "In 3 months, they built an eval system that runs their agent and grades outputs with static analysis, uses browser agents to test apps, and employs LLM judges for behaviors like instruction following.",
+     "3 个月里，他们建成了一套评测系统：运行自己的智能体并用静态分析给输出打分，用浏览器智能体测试应用，还用 LLM 评委评估指令遵循这类行为。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Some teams create evals at the start of development; others add them once at scale when evals become a bottleneck for improving the agent.",
+     "有些团队在开发之初就建评测；另一些团队等到规模上来、评测成为改进智能体的瓶颈时才补。"
+    ],
+    [
+     "Evals are especially useful at the start of agent development to explicitly encode expected behavior.",
+     "在智能体开发初期，评测尤其有用：它把预期行为明确地写下来。"
+    ],
+    [
+     "Two engineers reading the same initial spec could come away with different interpretations on how the AI should handle edge cases.",
+     "两位工程师读同一份初始规格，可能对 AI 应该如何应对边缘情况得出不同的理解。"
+    ],
+    [
+     "An eval suite resolves this ambiguity.",
+     "一套评测套件能消除这种含糊。"
+    ],
+    [
+     "Regardless of when they’re created, evals help accelerate development.",
+     "无论什么时候创建，评测都有助于加快开发。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Evals also shape how quickly you can adopt new models.",
+     "评测还决定了你采用新模型的速度。"
+    ],
+    [
+     "When more powerful models come out, teams without evals face weeks of testing while competitors with evals can quickly determine the model’s strengths, tune their prompts, and upgrade in days.",
+     "更强的模型发布时，没有评测的团队要面对数周的测试；有评测的竞争者对模型的长短板能迅速判断，调好提示词，几天内就完成升级。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Once evals exist, you get baselines and regression tests for free: latency, token usage, cost per task, and error rates can be tracked on a static bank of tasks.",
+     "评测一旦建立，基线和回归测试就顺带有了：延迟、token 用量、每个任务的成本和错误率，都能在一批固定任务上持续跟踪。"
+    ],
+    [
+     "Evals can also become the highest-bandwidth communication channel between product and research teams, defining metrics researchers can optimize against.",
+     "评测还能成为产品团队与研究团队之间带宽最高的沟通渠道——它定义了研究者可以针对性优化的指标。"
+    ],
+    [
+     "Clearly, evals have wide-ranging benefits beyond tracking regressions and improvements.",
+     "显然，除了跟踪退步与改进，评测还有广泛的好处。"
+    ],
+    [
+     "Their compounding value is easy to miss given that costs are visible upfront while benefits accumulate later.",
+     "成本是当下就看得见的，收益却是后来才逐渐累积的，所以人们很容易忽视评测的复利价值。"
+    ]
+   ]
+  }
+ ]
+}

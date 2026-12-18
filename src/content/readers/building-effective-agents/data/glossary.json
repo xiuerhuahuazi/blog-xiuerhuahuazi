@@ -1,0 +1,123 @@
+{
+  "terms": [
+    {
+      "key": "agentic_systems",
+      "en": "agentic systems",
+      "zh": "智能体系统",
+      "def_zh": "本文对所有以 LLM 为核心、会调用工具或流程的系统的统称，下分工作流与智能体两类。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "workflows",
+      "en": "workflow",
+      "zh": "工作流",
+      "def_zh": "LLM 与工具按预先写好的代码路径被编排起来的一类智能体系统；可预测、一致，但不会自己临场改路线。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "agent",
+      "en": "agent",
+      "zh": "智能体",
+      "def_zh": "LLM 动态决定自己的流程与工具使用、掌控如何完成任务的系统；比工作流更灵活，也更贵、更容易累积错误。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "augmented_llm",
+      "en": "augmented LLM",
+      "zh": "增强型 LLM",
+      "def_zh": "在普通 LLM 之外加上检索、工具、记忆等增强能力的基础构件；本文假设每次 LLM 调用都能使用这些能力。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "autonomous_agent",
+      "en": "autonomous agent",
+      "zh": "自主智能体",
+      "def_zh": "能根据环境反馈自主规划并连续行动的智能体，常用在步骤没法预先写死的开放问题上。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "prompt_chaining",
+      "en": "prompt chaining",
+      "zh": "提示词链",
+      "def_zh": "把任务拆成一串步骤，每一步的 LLM 调用处理上一步的输出；可以在中间加程序化 Gate 检查。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "routing",
+      "en": "routing",
+      "zh": "路由",
+      "def_zh": "先对输入分类，再把它交给对应类别的专门提示词、模型或下游流程。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "parallelization",
+      "en": "parallelization",
+      "zh": "并行化",
+      "def_zh": "让多个 LLM 调用同时工作并由程序汇总结果；分为分工（Sectioning）与投票（Voting）两种。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "sectioning",
+      "en": "sectioning",
+      "zh": "分工",
+      "def_zh": "并行化的一种：把任务拆成彼此独立、能同时执行的子任务。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "voting",
+      "en": "voting",
+      "zh": "投票",
+      "def_zh": "并行化的一种：把同一个任务运行多次，以获得不同视角或更可信的多数判断。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "orchestrator_workers",
+      "en": "orchestrator-workers",
+      "zh": "编排者—工作者",
+      "def_zh": "由一个中心 LLM 动态拆解任务、把子任务分派给工作者 LLM，再综合它们的结果；子任务不是预先固定的。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "evaluator_optimizer",
+      "en": "evaluator-optimizer",
+      "zh": "评估者—优化者",
+      "def_zh": "一个 LLM 调用负责生成，另一个负责评估并给出反馈，如此循环迭代直到达到标准。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "guardrails",
+      "en": "guardrails",
+      "zh": "护栏",
+      "def_zh": "在模型处理用户输入或输出时加的一层防护，例如另一个模型实例先做内容筛查。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "evals",
+      "en": "evals",
+      "zh": "评测",
+      "def_zh": "评测（evaluations）的简称：用一套考题与评分方式衡量 LLM 或智能体的表现。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "prompt_engineering",
+      "en": "prompt engineering",
+      "zh": "提示词工程",
+      "def_zh": "设计、组织和测试提示词以获得更好表现的工作；这里强调工具描述与规格也需要同样用心。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "agent_computer_interface",
+      "en": "agent-computer interface (ACI)",
+      "zh": "智能体—计算机接口",
+      "def_zh": "智能体—计算机接口（Agent-Computer Interface，ACI）：模型与工具、环境交互的边界，包括工具描述、参数与输出格式。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "poka_yoke",
+      "en": "Poka-yoke",
+      "zh": "防错设计",
+      "def_zh": "源自日语「防错」的设计思路：改参数或流程，让操作者更难犯错（原文说「Poka-yoke your tools」）。",
+      "analogy_zh": ""
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "why-migrate",
+  "num": "01",
+  "level": 2,
+  "head_en": "Why migrate?",
+  "head_zh": "为什么要迁移？",
+  "gist_zh": "为什么从 Python 迁到 Rust：到 2025 年底，每个请求都要校验、构建提示词、分词并过安全分类器，Python 的逐步开销拖住了扩缩。局部用 Rust 重写只省约 8%–10% CPU，却让每个 token 在两种语言间往返三次、增加复杂度——团队于是转向全量重写。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "We built the Messages API in 2023 and wrote it in Python, which was widely used internally for much of our research code.",
+          "我们在 2023 年构建了 Messages API，并选择用 Python 来写它；当时在我们内部，大部分研究代码都广泛使用 Python。"
+        ],
+        [
+          "At first, it was simple.",
+          "起初，它很简单。"
+        ],
+        [
+          "The Messages API passed requests to the model and sent back what the model wrote.",
+          "Messages API 把请求转给模型，再把模型写出的内容发回去。"
+        ],
+        [
+          "(One engineer at the time called it “basically a request forwarder.”)",
+          "（当时有位工程师称它「基本上就是个请求转发器」。）"
+        ],
+        [
+          "But as the Messages API became more capable and deeply integrated with our codebases, it also developed shared dependencies with Python libraries that were owned by our research and inference teams, which made it hard to move.",
+          "但随着 Messages API 功能越来越强、与我们的代码库深度集成，它也和由研究团队、推理团队维护的 Python 库形成了共享依赖，这让它很难被搬走。"
+        ],
+        [
+          "If we ever wanted to move to another language, it would mean building logging, metrics, and tools all over again.",
+          "如果我们想要改用另一种语言，就意味着要把日志、指标和工具全部重新造一遍。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "This calculus gradually began to change.",
+          "这笔账开始慢慢发生变化。"
+        ],
+        [
+          "By late 2025, every Messages API request had to be validated, converted into the prompt, tokenized, and screened by our safety classifiers.",
+          "到 2025 年底，每一个 Messages API 请求都必须经过校验、转换为提示词、分词，并接受我们安全分类器的筛选。"
+        ],
+        [
+          "As each reply arrived, the stream of tokens had to be sorted into text, thinking, and tool calls, and Python added overhead to every one of those steps each time it created an object, freed memory, or handed its work to the next task.",
+          "每当一个回复到达，token 流还要被整理成文本、思考内容和工具调用；而 Python 每次创建对象、释放内存或把工作交给下一个任务时，都会给这些步骤中的每一步增加开销。"
+        ],
+        [
+          "Traffic eventually grew far beyond what the initial Python service was built for (Figure 1), and we quickly needed to find a way to make the service much more efficient.",
+          "最终，流量远远超出了最初那个 Python 服务的设计承载能力（图 1），我们很快就必须找到办法，让服务高效得多。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig1"
+    },
+    {
+      "t": "h3",
+      "en": "Incremental or all at once?",
+      "zh": "增量重写，还是一次全换？"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Full rewrites of large production systems are often approached cautiously, for at least two reasons.",
+          "对大型生产系统做彻底重写时，人们往往很谨慎，原因至少有两点。"
+        ],
+        [
+          "First, there is no guarantee that test suites cover 100% of production code behavior, and rewriting it is risky.",
+          "第一，无法保证测试套件覆盖了 100% 的生产代码行为，而重写它是有风险的。"
+        ],
+        [
+          "Second, the sheer effort required often makes such work intractable.",
+          "第二，光是所需的巨大工作量，就往往让这类事情难以推进。"
+        ],
+        [
+          "(In 2024, after one of our engineers suggested migrating to Go or Rust, another temporarily settled the question: “We are not rewriting the API in go or rust!”)",
+          "（2024 年，一位工程师提议把 API 迁到 Go 或 Rust，另一位工程师曾这样暂时平息争论：「我们不会用 Go 或 Rust 重写这个 API！」）"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The standard advice if you’re looking for performance gains is thus to rewrite only the parts that are slowing the system down, so that’s where we started.",
+          "因此，如果你想获得性能提升，标准的建议是只重写那些拖慢系统的部分；我们就是从那里开始的。"
+        ],
+        [
+          "In Rust, we rewrote the code that parses a model’s output and called it from Python.",
+          "我们用 Rust 重写了负责解析模型输出的代码，并从 Python 中调用它。"
+        ],
+        [
+          "This reduced the API’s CPU usage by about 8% to 10%.",
+          "这让 API 的 CPU 用量降低了约 8% 到 10%。"
+        ],
+        [
+          "However, incremental solutions often incur added complexity, and it’s important to make sure that incremental improvements justify those costs.",
+          "然而，增量式方案往往会带来额外的复杂度，所以重要的是确认这些增量改进是否配得上多出来的成本。"
+        ],
+        [
+          "In our case, the gains didn’t justify the added complexity.",
+          "在我们的例子里，收益不足以抵消新增的复杂度。"
+        ],
+        [
+          "Each token now crossed between Python and Rust three times (Figure 2), creating new sources of overhead.",
+          "现在，每个 token 都要在 Python 和 Rust 之间来回穿梭三次（图 2），这又带来了新的开销来源。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig2"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "As Claude became increasingly capable, we began to question whether the usual reasons to avoid a full migration still held.",
+          "随着 Claude 的能力越来越强，我们开始怀疑：那些通常让人避免彻底迁移的理由，是否依然成立。"
+        ],
+        [
+          "The effort required to undertake the project was dropping fast: by May 2026, Claude was writing <a data-link='L6'>more than 80% of the code Anthropic merged</a>.",
+          "完成这个项目所需的工作量正在快速下降：到了 2026 年 5 月，<a data-link='L6'>Anthropic 合并的代码中超过 80%</a>都是 Claude 写的。"
+        ],
+        [
+          "We wondered if Claude could now help us write code that would empirically capture every behavior and fix in the production system.",
+          "我们想知道，Claude 现在能否帮我们写出这样的代码：用实证的方式捕捉生产系统里的每一种行为和每一处修复。"
+        ],
+        [
+          "But the question became: how could we verify that the behavior of our migration was correct?",
+          "但问题变成了：我们怎样才能验证迁移后的行为是正确的？"
+        ],
+        [
+          "Verification, not generation, had become the bottleneck.",
+          "瓶颈已经变成了验证，而不是生成。"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "terms": [
+    {
+      "key": "agent-skills",
+      "en": "Agent Skills",
+      "zh": "Agent Skills",
+      "def_zh": "Anthropic 提出的技能格式与概念：把指令、脚本和资源放进一个文件夹，让 AI 智能体按需发现和加载，扩展它在特定任务上的能力。",
+      "analogy_zh": "给新员工的入职手册加工具箱。"
+    },
+    {
+      "key": "progressive-disclosure",
+      "en": "progressive disclosure",
+      "zh": "渐进式披露",
+      "def_zh": "先只给足以判断相关性的少量信息（名字与描述），命中任务后再读正文，最后按需读附属文件——层层深入，不必一次全读。",
+      "analogy_zh": "先翻目录，再读章节，最后查附录。"
+    },
+    {
+      "key": "yaml-frontmatter",
+      "en": "YAML frontmatter",
+      "zh": "YAML frontmatter",
+      "def_zh": "放在 SKILL.md 最前面、用两条 --- 包起来的元数据块，至少有 name 与 description；agent 启动时会预加载这两项。",
+      "analogy_zh": "文件封面上的姓名与适用场景标签。"
+    },
+    {
+      "key": "metadata",
+      "en": "metadata",
+      "zh": "元数据",
+      "def_zh": "描述文件本身的数据。本文里指 SKILL.md 的 name 与 description，它们让 Claude 判断一个技能何时该被触发。",
+      "analogy_zh": "书脊上的书名与目录标签。"
+    },
+    {
+      "key": "system-prompt",
+      "en": "system prompt",
+      "zh": "系统提示词",
+      "def_zh": "在对话开始前就交给模型的总说明，规定身份、规则和可用能力；启动时，每个已安装技能的 name 与 description 会被预加载进它（系统提示词）。",
+      "analogy_zh": "开场就把总规矩贴在桌上。"
+    },
+    {
+      "key": "context-window",
+      "en": "context window",
+      "zh": "上下文窗口",
+      "def_zh": "模型一次请求里能读到的全部内容（系统提示、对话、工具定义与结果等）的上限；通过按需读取，技能能超出窗口体量。",
+      "analogy_zh": "一张固定大小的书桌。"
+    },
+    {
+      "key": "token",
+      "en": "token",
+      "zh": "token",
+      "def_zh": "模型处理文本的计量单位，也用于计费与限制上下文长度；原文说用 token 逐个生成来排序，比运行排序算法贵得多。",
+      "analogy_zh": "按格子计费的稿纸。"
+    },
+    {
+      "key": "deterministic",
+      "en": "deterministic",
+      "zh": "确定性",
+      "def_zh": "同样的输入与依赖下每次给出同样结果的性质。原文强调排序、解析这类操作用确定性代码做，更一致、可重复。",
+      "analogy_zh": "同一条流水线，每次产出一样。"
+    },
+    {
+      "key": "mcp",
+      "en": "Model Context Protocol",
+      "zh": "模型上下文协议（MCP）",
+      "def_zh": "一个开放标准，把 AI 应用连到外部数据源、工具与工作流。原文说技能可以教智能体用更复杂的方式组合 MCP 工具。",
+      "analogy_zh": "AI 应用接外部工具的通用 USB-C 口。"
+    },
+    {
+      "key": "trigger",
+      "en": "trigger",
+      "zh": "触发",
+      "def_zh": "宿主根据当前任务决定是否加载某项技能的过程；本文说 Claude 看 name 与 description 决定是否触发。",
+      "analogy_zh": "对上了信号，才翻开那本手册。"
+    },
+    {
+      "key": "code-execution",
+      "en": "code execution",
+      "zh": "代码执行",
+      "def_zh": "让模型写代码并在环境中运行。本文里技能可用预写脚本做确定性操作，代码由 Claude 按需运行，不必读进上下文。",
+      "analogy_zh": "把活儿交给可重复运行的机器。"
+    },
+    {
+      "key": "filesystem",
+      "en": "filesystem",
+      "zh": "文件系统",
+      "def_zh": "计算机按目录和文件组织内容的方式；智能体有文件系统访问权和执行工具，才能按路径读取 SKILL.md 与附件。",
+      "analogy_zh": "有目录结构的档案柜。"
+    }
+  ]
+}

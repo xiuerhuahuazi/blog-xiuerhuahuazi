@@ -1,0 +1,62 @@
+{
+  "id": "headed",
+  "num": "10",
+  "level": 2,
+  "head_en": "Where this is headed",
+  "head_zh": "接下来往哪走",
+  "gist_zh": "收尾给出边界：产品本身只贴出发现、不替人做批准决定；而在他们自己的仓库里，低风险改动已经可以在自动检查通过后自动合并，这条边界还会继续移动。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Code Review was announced with the intention that the final approval decision would still be made by a human.",
+          "Code Review 发布时的设想是：最终的批准决定仍然由人来做。"
+        ],
+        [
+          "All the product does is post its findings.",
+          "这个产品做的事，只是把它的发现贴出来。"
+        ],
+        [
+          "But in our own repos, we are going further: Owners are deciding which low-risk changes can be merged automatically when the automated checks pass.",
+          "但在我们自己的仓库里，我们走得更远：所有者正在决定哪些低风险改动可以在自动检查通过后自动合并。"
+        ],
+        [
+          "And this boundary will continue to evolve.",
+          "而且这条边界还会继续变。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "So whenever our reviewers miss something, we ask ourselves what wasn't in the model's context, and turn that into a CLAUDE.md file, a skill or a new check.",
+          "所以每当审查者漏了什么，我们就会问自己：模型的上下文里缺了什么？然后把它变成一份 CLAUDE.md、一个技能或一道新检查。"
+        ],
+        [
+          "And we haven't changed our goal: To reduce the amount of human effort per change while keeping our revert rate no higher than it is now.",
+          "我们的目标一直没变：减少每个改动所需的人力，同时让撤销率不高于现在。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "So if you also allow agents to create pull requests, please let us know what checks you've automated, what requires a human, and what we're getting wrong.",
+          "所以如果你也让智能体创建拉取请求，欢迎告诉我们：你自动化了哪些检查、哪些还需要人、我们哪里做错了。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "A rewrite of our original <a data-link='L5'>article</a> and checked with Pangram.<sup class='tn' data-note='N5'>5</sup>",
+          "本文是对我们那篇<a data-link='L5'>原文</a>的改写，并用 Pangram 做了检查。<sup class='tn' data-note='N5'>5</sup>"
+        ]
+      ]
+    }
+  ]
+}

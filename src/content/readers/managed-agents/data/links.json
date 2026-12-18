@@ -1,0 +1,220 @@
+{
+ "links": [
+  {
+   "id": "L1",
+   "anchor_en": "docs",
+   "anchors_zh": [
+    "文档"
+   ],
+   "url": "https://platform.claude.com/docs/en/managed-agents/overview",
+   "site": "Claude Platform Docs",
+   "title_en": "Managed Agents overview",
+   "title_zh": "《Managed Agents 概览》",
+   "what_zh": "Claude 平台里 Managed Agents 的官方文档入口，讲怎么创建会话、接工具、跑长任务——本机被区域限制挡下。",
+   "why_zh": "原文第一句就把读者送到这里；要真正上手托管智能体，需要这份文档里的接口与配额细节。",
+   "tier": "必读",
+   "order": 6,
+   "access": "region_blocked",
+   "digest_zh": "本机网络无法访问：platform.claude.com 返回 307，跳到 anthropic.com/app-unavailable-in-region，看到的是一张「该地区不可用」页。因此这条只能确认它是 Managed Agents 的文档入口，具体章节、接口与配额细节未能核实，本文不做转述。",
+   "key_points_zh": [
+    "链接 307 跳转到「该地区不可用」页面",
+    "正文无法读取，接口细节未核实",
+    "原文首句指向这里作为上手入口"
+   ],
+   "access_note_zh": "本机访问时 307 跳 https://www.anthropic.com/app-unavailable-in-region?utm_source=country，落地页标题为 App unavailable in region | Claude by Anthropic。属于地区限制而非链接失效，换到可用地区的网络应能打开。"
+  },
+  {
+   "id": "L2",
+   "anchor_en": "build effective agents",
+   "anchors_zh": [
+    "构建高效的智能体"
+   ],
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "site": "Anthropic Research",
+   "title_en": "Building effective agents",
+   "title_zh": "《构建有效的智能体》",
+   "what_zh": "Anthropic 的经典长文，区分 workflow 与 agent 两类智能体系统，并给出五种常见编排模式。",
+   "why_zh": "原文开头「一直在讲怎么构建有效智能体」指的就是这篇；它提供后文「harness 编码了假设」的词汇基础。",
+   "tier": "必读",
+   "order": 1,
+   "access": "redirect",
+   "digest_zh": "文章先把 agentic system 分成两类：按预定义代码路径编排的 workflow，和由模型自己决定流程的 agent，主张先用最简单的方案、只在必要时加复杂度。随后逐一介绍 prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer 五种模式，并强调给模型设计好工具接口。",
+   "key_points_zh": [
+    "workflow 走固定代码路径，agent 自己决定流程",
+    "能用一次调用解决就别上 agent",
+    "五种模式：链式、路由、并行、编排者-工作者、评估者-优化者",
+    "工具接口（ACI）的投入要和 prompt 一样多"
+   ],
+   "access_note_zh": "链接返回 308，跳到 /research/building-effective-agents；同一篇换了栏目路径，正文完整可读。"
+  },
+  {
+   "id": "L3",
+   "anchor_en": "design harnesses",
+   "anchors_zh": [
+    "设计运行框架"
+   ],
+   "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+   "site": "Anthropic Research",
+   "title_en": "Effective harnesses for long-running agents",
+   "title_zh": "《为长时间运行的智能体设计有效的运行框架》",
+   "what_zh": "2025 年 11 月的工程文，讲怎么让编码智能体跨多个上下文窗口持续推进同一个项目。",
+   "why_zh": "原文「为长时任务设计 harness」的出处之一；initializer 加 coding agent 的分工，正是「会话之间靠产物交接」的原型。",
+   "tier": "必读",
+   "order": 2,
+   "access": "redirect",
+   "digest_zh": "文章把长任务失败归成两类：一次想做太多留下半成品，以及后来者看到有进展就宣布完工。解法是首轮用 initializer agent 建好环境（init.sh、claude-progress.txt、初始 git commit），之后每个会话的 coding agent 只做增量并留下结构化交接，让新会话靠进度文件与 git 历史快速接上。",
+   "key_points_zh": [
+    "两类失败：一口吃成胖子、误判已完成",
+    "initializer agent 建环境：init.sh、进度文件、首个 commit",
+    "coding agent 每轮只做增量并留下记录",
+    "靠 claude-progress.txt 与 git 历史跨会话交接"
+   ],
+   "access_note_zh": "链接返回 308，跳到 /research/effective-harnesses-for-long-running-agents；同一篇换了路径，正文完整。"
+  },
+  {
+   "id": "L4",
+   "anchor_en": "long-running work",
+   "anchors_zh": [
+    "长时间运行的工作",
+    "我们发现"
+   ],
+   "url": "https://www.anthropic.com/engineering/harness-design-long-running-apps",
+   "site": "Anthropic Research",
+   "title_en": "Harness design for long-running apps",
+   "title_zh": "《长时间运行应用的运行框架设计》",
+   "what_zh": "2026 年 3 月的实战文，用 planner、generator、evaluator 三个智能体跑多小时的全栈开发。",
+   "why_zh": "原文两次引用它：一次说「我们此前发现」，一次讲 Sonnet 4.5 的 context anxiety 与 context reset 正是从这里来的。",
+   "tier": "必读",
+   "order": 3,
+   "access": "redirect",
+   "digest_zh": "作者借鉴 GAN 的生成器-判别器结构，搭了 planner、generator、evaluator 三个智能体，把「设计好不好」这种主观判断拆成可打分的标准。文章记录了两个失败模式——上下文填满后失去连贯性，以及 context anxiety 让模型提前收尾——并说明 context reset（清空窗口加结构化交接）为何比 compaction 更有效。",
+   "key_points_zh": [
+    "三智能体：planner / generator / evaluator",
+    "借鉴 GAN，把主观设计质量拆成可评分标准",
+    "context reset 清空窗口，compaction 只压缩历史",
+    "Sonnet 4.5 上 compaction 不够，reset 成为必需"
+   ],
+   "access_note_zh": "链接返回 308，跳到 /research/harness-design-long-running-apps；同一篇换了路径，正文完整。"
+  },
+  {
+   "id": "L5",
+   "anchor_en": "go stale",
+   "anchors_zh": [
+    "过时"
+   ],
+   "url": "http://www.incompleteideas.net/IncIdeas/BitterLesson.html",
+   "site": "incompleteideas.net",
+   "title_en": "The Bitter Lesson",
+   "title_zh": "《苦涩的教训》",
+   "what_zh": "Rich Sutton 2019 年的短文：七十年 AI 研究最大的教训，是利用算力的通用方法最终胜出。",
+   "why_zh": "原文说 harness 里的假设会「过时」，理论依据就是这条：算力持续变便宜，靠人类知识做的精巧设计终会被通用方法超越。",
+   "tier": "背景",
+   "order": 7,
+   "access": "ok",
+   "digest_zh": "Sutton 认为 AI 研究长期假设算力不变，于是把精力花在注入人类知识上；但算力持续指数级变便宜，长期看只有利用算力的通用方法才有效。他用国际象棋、围棋、语音识别、计算机视觉的例子说明：人类知识短期好用，长期反而成为拖累。",
+   "key_points_zh": [
+    "作者 Rich Sutton，2019 年 3 月 13 日",
+    "核心论点：利用算力的通用方法最终最有效",
+    "人类知识短期提升、长期成为瓶颈",
+    "例证覆盖象棋、围棋、语音、视觉"
+   ],
+   "access_note_zh": "本机解析 www 子域失败（DNS SERVFAIL），去掉 www 的 http://incompleteideas.net/IncIdeas/BitterLesson.html 返回 200，正文完整；页面本身没有重定向。"
+  },
+  {
+   "id": "L6",
+   "anchor_en": "programs as yet unthought of",
+   "anchors_zh": [
+    "尚未被想到的程序"
+   ],
+   "url": "http://www.catb.org/esr/writings/taoup/html/ch03s01.html",
+   "site": "catb.org",
+   "title_en": "The Elements of Operating-System Style",
+   "title_zh": "《操作系统风格的要件》",
+   "what_zh": "ESR《Unix 编程艺术》第 3 章第 1 节，用统一理念、多任务、通信方式等维度对比不同操作系统的风格。",
+   "why_zh": "原文引的「为尚未想到的程序而设计」就出自这节里 Doug McIlroy 的话，是「接口要比实现活得久」的原始表述。",
+   "tier": "背景",
+   "order": 9,
+   "access": "ok",
+   "digest_zh": "这一节讨论操作系统设计如何塑造编程风格，Unix 的统一理念是「一切皆文件」加管道。文中引用 Doug McIlroy：Unix 的程序不是为彼此而写，而是为「尚未想到的程序」而写——接口要通用到能承接未来的用法，而不是绑定当下的实现。",
+   "key_points_zh": [
+    "ESR《Unix 编程艺术》第 3 章第 1 节",
+    "Unix 的统一理念：一切皆文件加管道",
+    "McIlroy：程序应为「尚未想到的程序」而设计",
+    "接口通用性优先于针对具体搭档优化"
+   ],
+   "access_note_zh": "页面是 http 明文、latin-1 编码；本机 node fetch 直接失败，改用 curl 带浏览器 UA 取到 200，正文可读。"
+  },
+  {
+   "id": "L7",
+   "anchor_en": "*pet*",
+   "anchors_zh": [
+    "宠物"
+   ],
+   "url": "https://cloudscaling.com/blog/cloud-computing/the-history-of-pets-vs-cattle/",
+   "site": "Cloudscaling",
+   "title_en": "The History of Pets vs Cattle and How to Use the Analogy Properly",
+   "title_zh": "《宠物与牲畜比喻的来历，以及如何正确使用它》",
+   "what_zh": "Randy Bias 2016 年追溯「宠物与牛」比喻的来历：pet 是取名、手工照料、丢了不行的服务器。",
+   "why_zh": "原文说「我们把服务器养成了宠物」；这篇给出比喻的准确定义与出处，避免把它误用成扩容方式的对比。",
+   "tier": "背景",
+   "order": 8,
+   "access": "ok",
+   "digest_zh": "作者回忆这个比喻源自 Bill Baker 讲 SQL Server 扩容的演讲，他把它搬进云计算语境，强调关键不是 scale-up 还是 scale-out，而是你把服务器看成独一无二的宠物，还是可替换的牛。宠物要命名、要护理、坏了要救；牛是编号的、可批量替换的。",
+   "key_points_zh": [
+    "作者 Randy Bias，2016 年 9 月 29 日",
+    "比喻源自 Bill Baker 的 SQL Server 扩容演讲",
+    "pet：有名字、手工照料、不可丢失",
+    "cattle：可替换、批量管理、坏了就换"
+   ],
+   "access_note_zh": "直接打开，HTTP 200，正文完整可读。"
+  },
+  {
+   "id": "L8",
+   "anchor_en": "prior work",
+   "anchors_zh": [
+    "先前工作"
+   ],
+   "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+   "site": "Anthropic Research",
+   "title_en": "Effective context engineering for AI agents",
+   "title_zh": "《为 AI 智能体做有效的上下文工程》",
+   "what_zh": "2025 年 9 月的文章，把上下文工程定义为推理时维护最优 token 集合，并给出长任务三件套。",
+   "why_zh": "原文说压缩、记忆工具这些手段是「在先前工作中探索过」的；这篇解释它们各自解决什么问题、代价是什么。",
+   "tier": "背景",
+   "order": 4,
+   "access": "redirect",
+   "digest_zh": "文章区分 prompt engineering（写好指令）与 context engineering（维护整个上下文状态），认为后者才是构建可控智能体的核心。针对长任务给出三种手段：compaction（摘要后重开窗口）、structured note-taking（写到文件里跨会话记忆）、子智能体架构（只回传结论），并主张按需检索而不是预先塞满上下文。",
+   "key_points_zh": [
+    "上下文工程 = 维护推理时的最优 token 集合",
+    "compaction 摘要后重开窗口，保留架构决策与未解 bug",
+    "structured note-taking 让记忆跨会话",
+    "子智能体隔离细节，只回传摘要"
+   ],
+   "access_note_zh": "链接返回 308，跳到 /research/effective-context-engineering-for-ai-agents；同一篇换了路径，正文完整。"
+  },
+  {
+   "id": "L9",
+   "anchor_en": "has explored",
+   "anchors_zh": [
+    "已经探索过"
+   ],
+   "url": "https://arxiv.org/pdf/2512.24601",
+   "site": "arXiv",
+   "title_en": "Recursive Language Models",
+   "title_zh": "《递归语言模型》",
+   "what_zh": "MIT 的论文，提出把超长 prompt 放到模型外部环境，让模型写代码检查、切分并递归调用自己。",
+   "why_zh": "原文说先前工作探索过「把上下文存成窗口外的对象」；RLM 正是那条路线：上下文变成 REPL 里的对象，而不是被压缩掉。",
+   "tier": "背景",
+   "order": 5,
+   "access": "ok",
+   "digest_zh": "RLM 把长 prompt 当作外部环境的一部分，模型通过写代码来查看、分解它，并在片段上递归调用自己，因此能处理比上下文窗口大一个数量级的输入。在四个长上下文任务上，它优于 GPT-5 原生、compaction、CodeAct 等基线且成本相当；作者还后训练了 RLM-Qwen3-8B，中位数比基座高 28%。",
+   "key_points_zh": [
+    "RLM = 把长 prompt 放进外部环境，用代码访问",
+    "可处理超出窗口一个数量级的输入",
+    "在 GPT-5 上比 compaction 高 26%、比 CodeAct 高 130%",
+    "RLM-Qwen3-8B 比 Qwen3-8B 中位数高 28%"
+   ],
+   "access_note_zh": "直接下载 arXiv PDF（43 页），摘要与引言可读；代码仓库见论文中的 github.com/alexzhang13/rlm。"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+  "source": "equipping-agents-for-the-real-world-with-agent-skills.html",
+  "generatedAt": "2026-12-18T05:27:57.613Z",
+  "counts": {
+    "figure": 6,
+    "img": 6,
+    "table": 0,
+    "video": 0,
+    "pre": 0,
+    "h2": 4,
+    "h3": 16,
+    "p": 28,
+    "links": {
+      "total": 15,
+      "unique": 14
+    },
+    "article": {
+      "img": 6,
+      "table": 0,
+      "pre": 0,
+      "links": 16
+    }
+  },
+  "notes": [
+    "原始 HTML 的计数包含站点页脚/相关推荐：h2=4 中 1 个是 Acknowledgments（位置在 data-article-body 之后；已按审校意见补入 article.md 末尾的 ### Acknowledgments + 两句致谢，并在 part-3 末尾作 h3 + callout 句对 75–76）。data-article-body 内只有 3 个 h2：The anatomy of a skill / Developing and evaluating skills / The future of Skills；h3=16 多为页脚导航，正文内 h3 是 Skills and the context window、Skills and code execution、Security considerations when using Skills（另有 Update 的 h3 已并入顶部 callout，不单列标题）。",
+    "原始 HTML 的 6 个 <figure>/<img> 全部是正文配图，与 article.md 的 6 张图片一一对应（无站点 logo / 头像 / 题图）；article.md 的 links=16 = 10 个正文锚点 + 6 个图片 URL（survey 的 links 只数 <a href>，不数图片）。10 个锚点指向 9 个唯一 URL：anthropic.com/news/skills 出现两次（Agent Skills / supported today），其余各一次。",
+    "data/article.md 按原始 HTML 的 data-article-body 重建（python html.parser DOM 逐块）。修掉的 defuddle 抽取瑕疵：① Update 块丢了日期 2025-12-18 且被抽成引用+标题的混排，重建为顶部 callout 的一句 + View more 链接（part-0 第 1–2 句对）；② 吞掉 tasks. 与 Skills 之间的空格（原文中间有 <strong> </strong>，重建补回）；③ 第 4 张图没有 figcaption，defuddle 把 alt 复制成一行正文（重复句），已按原始 HTML 删除；alt 保留在 figures.json.alt_en；④ 原文有序列表（ol）在数据里以 t=ul + ol:true 呈现；⑤ 原文 http://claude.ai 不带尾斜杠，按原 HTML。",
+    "无表格、无代码块、无视频。原文 5 个 figcaption（fig1/2/3/5/6，对应句子 11/21/27/33/46）已作为普通句对译出并放在对应图后；fig4 没有 figcaption，只有 alt。",
+    "原文没有可确认的拼写/语法笔误（meta.typos=[]）。两处原文措辞注意点已写进译注/SPEC：句 15 的 code span `SKILL.md file` 把 file 包进了代码（照录，译文补中文说明）；图注 a file name and description 按上下文理解为 name 与 description 字段（译注 N3）。"
+  ]
+}

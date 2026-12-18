@@ -1,0 +1,85 @@
+{
+  "id": "compact",
+  "num": "05",
+  "level": 2,
+  "head_en": "Compacting without breaking the cache",
+  "head_zh": "压缩而不破坏缓存",
+  "gist_zh": "朴素做法是另发一个不带工具的摘要调用——那会让前缀从第一个 token 就分叉，整段对话按未缓存价格计费。正确做法是沿用父对话完全相同的系统提示词与工具，把压缩提示追加为一条新的用户消息。",
+  "blocks": [
+    {
+      "t": "fig",
+      "fig": "fig2"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<a data-link='L6'>Compaction</a> is what happens when you run out of the context window.",
+          "<a data-link='L6'>压缩（compaction）</a>发生在上下文窗口用满的时候。"
+        ],
+        [
+          "We summarize the conversation so far and continue a new session with that summary.",
+          "我们把到目前为止的对话摘要出来，用这份摘要开一段新会话继续。"
+        ],
+        [
+          "Compaction interacts with prompt caching in ways that are easy to get wrong.",
+          "压缩与提示缓存之间的互动，很容易做错。"
+        ],
+        [
+          "To compact a conversation, you have to send the full conversation to the model so it can write a summary.",
+          "要压缩一段对话，你得把整段对话发给模型，它才能写摘要。"
+        ],
+        [
+          "The simplest way to do that is a separate API call with its own system prompt (something like “summarize this”) and no tools attached, but that's exactly where the cost trap is.",
+          "最简单的做法是另发一个 API 调用，用自己的一套系统提示词（类似「把这段总结一下」），不挂任何工具——而成本陷阱正出在这里。"
+        ],
+        [
+          "Prompt caching only applies when a request's prefix matches what's already cached, byte for byte, from the start.",
+          "提示缓存只在请求的前缀与已缓存内容从头逐字节一致时才生效。"
+        ],
+        [
+          "Your main conversation is cached under one system prompt and tool set; the summarization call uses a different system prompt and no tools, so the prefixes diverge at the very first token and none of the cache applies.",
+          "你的主对话是在一套系统提示词和工具集下被缓存的；摘要调用用的是另一套系统提示词、没有工具，于是前缀从第一个 token 就分叉，缓存一点儿也用不上。"
+        ],
+        [
+          "You end up paying the full, uncached input rate for the entire conversation you're sending in — and the longer the conversation (i.e., the more you need compaction in the first place), the more expensive that one call becomes.",
+          "结果就是：你发进去的整段对话，全按未缓存的完整输入价格计费——对话越长（也就是你越需要压缩），那一次调用就越贵。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "The solution: cache-safe forking",
+      "zh": "解法：对缓存安全的分叉"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When we run compaction, we use the <i>exact same</i> system prompt, user context, system context, and tool definitions as the parent conversation.",
+          "我们做压缩时，用的是与父对话<i>完全相同</i>的系统提示词、用户上下文、系统上下文和工具定义。"
+        ],
+        [
+          "We prepend the parent's conversation messages, then append the compaction prompt as a new user message at the end.",
+          "我们把父对话的消息放在前面，再把压缩提示作为一条新的用户消息追加到末尾。"
+        ],
+        [
+          "From the API's perspective, this request looks nearly identical to the parent's last request—same prefix, same tools, same history—so the cached prefix is reused.",
+          "从 API 的角度看，这个请求和父对话的最后一个请求几乎一模一样——同样的前缀、同样的工具、同样的历史——所以被缓存的前缀能复用。"
+        ],
+        [
+          "The only new tokens are the compaction prompt itself.",
+          "唯一的新 token 就是压缩提示本身。"
+        ],
+        [
+          "This does mean however that we need to save a “compaction buffer” so that we have enough room in the context window to include the compact message and the summary output tokens.",
+          "不过这也意味着我们得留出一块「压缩缓冲」，让上下文窗口里有足够空间容纳压缩消息和摘要输出的 token。"
+        ],
+        [
+          "Compaction is tricky but luckily, you don't need to learn these lessons yourself—based on our learnings from Claude Code we built <a data-link='L7'>compaction</a> directly into the API, so you can apply these patterns in your own applications.",
+          "压缩很微妙，但好在你不必自己踩这些坑——基于在 Claude Code 上学到的经验，我们直接把<a data-link='L7'>压缩</a>做进了 API，你可以把这些模式用到自己的应用里。"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "id": "running-claude-in-parallel",
+  "num": "02",
+  "level": 2,
+  "head_en": "Running Claude in parallel",
+  "head_zh": "让 Claude 并行工作",
+  "gist_zh": "并行补两个短板：单个会话一次只能做一件事，也不能分角色。作者用 Docker 容器 + 共享裸 Git 仓库 + current_tasks/ 锁文件，让 16 个 Claude 自己认领任务、合并代码；没有总调度，谁抢到锁谁干。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Running multiple instances in parallel can address two weaknesses of a single-agent harness:",
+          "并行运行多个实例，可以解决单个智能体运行框架的两个弱点："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "One Claude Code session can only do one thing at a time.",
+            "一个 Claude Code 会话一次只能做一件事。"
+          ],
+          [
+            "Especially as the scope of a project expands, debugging multiple issues in parallel is far more efficient.",
+            "尤其是在项目范围扩大之后，同时并行调试多个问题要高效得多。"
+          ]
+        ],
+        [
+          [
+            "Running multiple Claude agents allows for specialization.",
+            "运行多个 Claude 智能体，还可以实现专业化分工。"
+          ],
+          [
+            "While a few agents are tasked to solve the actual problem at hand, other specialized agents can be invoked to (for example) maintain documentation, keep an eye on code quality, or solve specialized sub-tasks.",
+            "可以让少数智能体负责解决手头真正的问题，同时调用其他专门化的智能体——比如维护文档、盯着代码质量，或者处理专门的子任务。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "My implementation of parallel Claude is bare-bones.",
+          "我实现并行 Claude 的方式非常简陋。"
+        ],
+        [
+          "A new bare git repo is created, and for each agent, a Docker container is spun up with the repo mounted to <code>/upstream</code>.<sup class='tn' data-note='N2'>2</sup>",
+          "先创建一个新的裸 Git 仓库，然后为每个智能体启动一个 Docker 容器，把仓库挂载到 <code>/upstream</code>。<sup class='tn' data-note='N2'>2</sup>"
+        ],
+        [
+          "Each agent clones a local copy to <code>/workspace</code>, and when it's done, pushes from its own local container to upstream.",
+          "每个智能体把仓库克隆一份到 <code>/workspace</code> 当作自己的工作副本，干完活之后，再从自己本地的容器把改动推送到上游。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "To prevent two agents from trying to solve the same problem at the same time, the harness uses a simple synchronization algorithm:",
+          "为了防止两个智能体同时去解同一个问题，这个运行框架用了一个简单的同步算法："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "ol": true,
+      "items": [
+        [
+          [
+            "Claude takes a \"lock\" on a task by writing a text file to current_tasks/ (e.g., one agent might lock current_tasks/parse_if_statement.txt, while another locks current_tasks/codegen_function_definition.txt).",
+            "Claude 通过在 current_tasks/ 里写一个文本文件，来给某个任务上“锁”（例如，一个智能体可能锁住 current_tasks/parse_if_statement.txt，另一个则锁住 current_tasks/codegen_function_definition.txt）。"
+          ],
+          [
+            "If two agents try to claim the same task, git's synchronization forces the second agent to pick a different one.",
+            "如果两个智能体试图认领同一个任务，Git 的同步机制会迫使第二个智能体改选另一个。"
+          ]
+        ],
+        [
+          [
+            "Claude works on the task, then pulls from upstream, merges changes from other agents, pushes its changes, and removes the lock.",
+            "Claude 完成任务，然后从上游拉取更新，合并其他智能体的改动，推送自己的改动，最后移除锁。"
+          ],
+          [
+            "Merge conflicts are frequent, but Claude is smart enough to figure that out.",
+            "合并冲突很常见，但 Claude 足够聪明，能自己搞定。"
+          ]
+        ],
+        [
+          [
+            "The infinite agent-generation-loop spawns a new Claude Code session in a fresh container, and the cycle repeats.",
+            "那个无限运行的「智能体生成循环」会在一个全新容器里启动新的 Claude Code 会话，如此周而复始。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "This is a very early research prototype.",
+          "这是一个非常早期的研究原型。"
+        ],
+        [
+          "I haven’t yet implemented any other method for communication between agents, nor do I enforce any process for managing high-level goals.",
+          "我还没有实现任何其他让智能体彼此通信的方法，也没有强制规定任何管理高层目标的流程。"
+        ],
+        [
+          "I don’t use an orchestration agent.",
+          "我没有使用编排型智能体。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Instead, I leave it up to each Claude agent to decide how to act.",
+          "相反，我把「该怎么做」交给每个 Claude 智能体自己决定。"
+        ],
+        [
+          "In most cases, Claude picks up the “next most obvious” problem.",
+          "大多数情况下，Claude 会挑起那个“下一个最显眼”的问题。"
+        ],
+        [
+          "When stuck on a bug, Claude will often maintain a running doc of failed approaches and remaining tasks.",
+          "当被某个 bug 卡住时，Claude 往往会维护一份持续更新的文档，记下失败的尝试和剩下的任务。"
+        ],
+        [
+          "In the <a data-link='L1'>git repository</a> of the project, you can read through the history and watch it take out locks on various tasks.",
+          "在项目的 <a data-link='L1'>Git 仓库</a>里，你可以翻看提交历史，看它如何给各种任务上锁。"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+ "id": "intro",
+ "num": "00",
+ "level": 0,
+ "gist_zh": "Anthropic 每天要经手大量敏感信息，所以它和 Pattern Labs 合作研究「机密推理」：让数据除了被处理的那一刻之外始终加密。采用它的理由有两条——保护模型权重不被偷，以及证明用户数据被保密。这篇文章只是研究草图，还不是某个已上线功能的承诺。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Every day, millions of users <a data-link='L1'>entrust</a> Claude with sensitive information—from proprietary code to confidential business strategies.",
+     "每天，数百万用户把敏感信息<a data-link='L1'>托付</a>给 Claude——从专有代码到机密的商业策略。"
+    ],
+    [
+     "At Anthropic, we’re researching and building new technology to ensure that our users’ trust is warranted—and in fact, to ensure that their trust is cryptographically guaranteed.",
+     "在 Anthropic，我们正在研究并构建新技术，确保用户的信任是有根据的——而且事实上，要确保这份信任得到密码学意义上的保证。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "What do we mean by “cryptographically guaranteed”?<sup class='tn' data-note='N1'>1</sup>",
+     "我们说的「密码学意义上的保证」是什么意思？<sup class='tn' data-note='N1'>1</sup>"
+    ],
+    [
+     "In a <a data-link='L2'>new report</a> published in collaboration with <a data-link='L3'>Pattern Labs</a>, we describe the mechanics of Confidential Inference.",
+     "在与 <a data-link='L3'>Pattern Labs</a> 合作发表的一份<a data-link='L2'>新报告</a>里，我们描述了机密推理（Confidential Inference）的运作机制。"
+    ],
+    [
+     "Confidential Inference is a set of tools we can use to process encrypted data and to show that such data is only readable within servers that can prove themselves trustworthy.",
+     "机密推理是一套工具：我们可以用它处理加密数据，并证明这些数据只能在能够证明自身可信的服务器内被读取。"
+    ],
+    [
+     "There are two main reasons to adopt these tools:",
+     "采用这些工具主要有两个理由："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Model Weight Security: We can use Confidential Inference as one component of our broader effort to secure frontier models like Claude against increasingly capable threat actors, such as those described in the recent report from RAND on <a data-link='L4'>Securing AI Model Weights</a>;",
+      "模型权重安全：我们可以把机密推理当作更广泛努力的一环，保护 Claude 这类前沿模型不被能力日益增强的威胁者侵害；RAND 近期关于<a data-link='L4'>《保护 AI 模型权重》</a>的报告就描述了这类威胁者；"
+     ]
+    ],
+    [
+     [
+      "User Security: We can use Confidential Inference to prove that sensitive user data is kept private.",
+      "用户安全：我们可以用机密推理来证明敏感的用户数据得到了保密。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "We're sharing this post, and the accompanying <a data-link='L2'>report</a>, to explain what Confidential Inference is and the benefits it could offer our users.",
+     "我们分享这篇文章和随附的<a data-link='L2'>报告</a>，是为了说明机密推理是什么，以及它可能为用户带来哪些好处。"
+    ],
+    [
+     "We also want to share how we're thinking about the security of the systems involved.",
+     "我们也想分享我们对相关系统安全性的思考。"
+    ],
+    [
+     "This is just a sketch of our research to start a conversation; we’re still early in this work and it is too soon to forecast how it will evolve into specific designs or features we might offer in the future.",
+     "这只是我们研究的一个草图，用来开启一场对话；我们仍处在这项工作的早期，还远不能预测它会如何演变成未来可能提供的具体设计或功能。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The following sections provide some of the technical details for the implementation of Confidential Inference.",
+     "接下来的几节会给出机密推理实现的一些技术细节。"
+    ],
+    [
+     "The key takeaway is that we're building systems designed to help ensure your sensitive data remains encrypted everywhere except for the exact moment it needs to be processed—and even then, only within a highly restricted, verifiable environment.",
+     "关键要点是：我们正在构建的系统，旨在帮助确保你的敏感数据在所有地方都保持加密，只有在需要被处理的那一刻才解密——而且即便在那时，也只在高度受限、可验证的环境里。"
+    ]
+   ]
+  }
+ ]
+}

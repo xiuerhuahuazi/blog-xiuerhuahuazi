@@ -1,0 +1,127 @@
+{
+  "id": "many-brains-many-hands",
+  "num": "04",
+  "level": 2,
+  "head_en": "Many brains, many hands",
+  "head_zh": "多个大脑，多只手",
+  "gist_zh": "大脑离开容器后，接入客户自己的 VPC 不再被「资源必须在容器旁边」这个假设锁死，容器也只在真正需要时才创建，p50 TTFT 因此大约降了 60%、p95 降了 90% 以上。另一头，每个大脑都能接多只手：手统一成同一个工具调用接口——传入名字和输入，返回一个字符串，容器、手机、模拟器都行，大脑之间还能互相传递手。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Many brains.</b> Decoupling the brain from the hands solved one of our earliest customer complaints.",
+          "<b>多个大脑。</b>把大脑和手解耦，解决了我们最早一批客户投诉里的一个。"
+        ],
+        [
+          "When teams wanted Claude to work against resources in their own VPC, the only path was to peer their network with ours, because the container holding the harness assumed every resource sat next to it.",
+          "当团队想让 Claude 在他们自己的虚拟私有云（VPC）里对着资源干活时，唯一的路径是把他们的网络和我们的做对等互联，因为装着运行框架的容器默认所有资源都在它旁边。"
+        ],
+        [
+          "Once the harness was no longer in the container, that assumption went away.",
+          "运行框架一旦不再待在容器里，这个假设就消失了。"
+        ],
+        [
+          "The same change had a performance payoff.",
+          "同一个改动还带来了性能上的回报。"
+        ],
+        [
+          "When we initially put the brain in a container, it meant that many brains required as many containers.",
+          "我们最初把大脑放进容器时，意味着有多少个大脑就要有多少个容器。"
+        ],
+        [
+          "For each brain, no inference could happen until that container was provisioned; every session paid the full container setup cost up front.",
+          "对每个大脑来说，容器没准备好之前就无法进行推理；每个会话都要预先付出完整的容器启动成本。"
+        ],
+        [
+          "Every session, even ones that would never touch the sandbox, had to clone the repo, boot the process, fetch pending events from our servers.",
+          "每个会话，哪怕从不会碰沙箱，也得克隆仓库、启动进程、从我们的服务器拉取待处理事件。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "That dead time is expressed in time-to-first-token (TTFT), which measures how long a session waits between accepting work and producing its first response token.<sup class='tn' data-note='N5'>5</sup>",
+          "这段空转时间体现在首 token 延迟（TTFT）上，它衡量的是一个会话从接下任务到产出第一个响应 token 之间等了多久。<sup class='tn' data-note='N5'>5</sup>"
+        ],
+        [
+          "TTFT is the latency the user most acutely <i>feels</i>.",
+          "首 token 延迟是用户感受最<i>强烈</i>的那种延迟。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Decoupling the brain from the hands means that containers are provisioned by the brain via a tool call `(execute(name, input) → string)` only if they are needed.",
+          "把大脑和手解耦，意味着只有在需要时，容器才会由大脑通过一次工具调用 `(execute(name, input) → string)` 创建出来。"
+        ],
+        [
+          "So a session that didn't need a container right away didn't wait for one.",
+          "所以，一个暂时不需要容器的会话，就不用等容器。"
+        ],
+        [
+          "Inference could start as soon as the orchestration layer pulled pending events from the session log.",
+          "负责调度会话的编排层一旦从会话日志里取出待处理事件，推理就可以开始。"
+        ],
+        [
+          "Using this architecture, our p50 TTFT dropped roughly 60% and p95 dropped over 90%.<sup class='tn' data-note='N6'>6</sup>",
+          "采用这套架构后，我们的 p50 TTFT（首 token 延迟）大约下降了 60%，p95 下降了 90% 以上。<sup class='tn' data-note='N6'>6</sup>"
+        ],
+        [
+          "Scaling to many brains just meant starting many stateless harnesses, and connecting them to hands only if needed.",
+          "扩展到多个大脑，只是启动多个无状态运行框架，并且只在需要时才把它们接到手上。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Many hands.</b> We also wanted the ability to connect each brain to many hands.",
+          "<b>多只手。</b>我们还希望能把每个大脑接到多只手上。"
+        ],
+        [
+          "In practice, this means Claude must reason about many execution environments and decide where to send work—a harder cognitive task than operating in a single shell.",
+          "在实践中，这意味着 Claude 必须对多个执行环境做推理，并决定把活派到哪里——这比在单一 shell 里操作更难，是更重的认知负担。"
+        ],
+        [
+          "We started with the brain in a single container because earlier models weren't capable of this.",
+          "我们一开始把大脑放在单个容器里，是因为更早的模型做不到这件事。"
+        ],
+        [
+          "As intelligence scaled, the single container became the limitation instead: when that container failed, we lost state for every hand that the brain was reaching into.",
+          "随着智能水平提升，单个容器反而成了限制：那个容器一挂，大脑伸向的每一只手的状态都丢了。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Decoupling the brain from the hands makes each hand a tool, `execute(name, input) → string`: a name and input go in, and a string is returned.",
+          "把大脑和手解耦，让每一只手都变成一个工具，`execute(name, input) → string`：传入一个名字和输入，返回一个字符串。"
+        ],
+        [
+          "That interface supports any custom tool, any MCP server, and our own tools.",
+          "这个接口支持任何自定义工具、任何 MCP 服务器，以及我们自己的工具。"
+        ],
+        [
+          "The harness doesn’t know whether the sandbox is a container, a phone, or a Pokémon emulator.<sup class='tn' data-note='N7'>7</sup>",
+          "运行框架并不知道沙箱是一个容器、一部手机，还是一个宝可梦模拟器。<sup class='tn' data-note='N7'>7</sup>"
+        ],
+        [
+          "And because no hand is coupled to any brain, brains can pass hands to one another.",
+          "而且因为没有哪只手和某个大脑绑死，大脑之间可以互相传递手。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig4"
+    }
+  ]
+}

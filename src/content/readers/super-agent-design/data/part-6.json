@@ -1,0 +1,78 @@
+{
+ "id": "watchdog",
+ "num": "06",
+ "level": 2,
+ "head_en": "6. Watchdog",
+ "head_zh": "6. 看门狗",
+ "gist_zh": "持久在线不能只靠内部逻辑，还要一个主系统之外的独立控制回路。看门狗会话由定时消息驱动，既处理 API 报错这类基础设施故障，也用模型判断工作会话是在取得实质进展还是偏离目标——因为很多异常并非崩溃，而是进程活着、事情没在推进。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Staying persistently online takes more than the compute-storage separation in Section 5: the system must also recover from anomalies automatically during long-running operation.",
+     "要做到持久在线，光靠第 5 节的算存分离还不够：系统还必须能在长时间运行中自动从异常中恢复。"
+    ],
+    [
+     "A persistently online distributed system rarely stays reliable for long if it relies only on its internal logic.",
+     "一个持久在线的分布式系统，如果只依赖内部逻辑，极少能长时间保持可靠。"
+    ],
+    [
+     "It needs an independent <b>Control Loop</b> outside the main system.",
+     "它需要在主系统之外有一个独立的<b>控制回路（Control Loop）</b>。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Agent systems also need more than traditional process liveness probes or monitoring scripts.",
+     "智能体系统需要的也不只是传统的进程存活探针或监控脚本。"
+    ],
+    [
+     "Many anomalies are not crashes: the process is still running, but the model is stuck in an unproductive loop or has drifted from its goal.",
+     "许多异常并不是崩溃：进程还在跑，但模型卡在没有产出的循环里，或者偏离了目标。"
+    ],
+    [
+     "A long-running agent system therefore has to monitor task progress as well as infrastructure liveness.",
+     "所以长时间运行的智能体系统，除了监控基础设施的存活，还必须监控任务进度。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Our external Control Loop is an independent <b>Watchdog Session</b> that runs outside the main system and is driven by scheduled messages.",
+     "我们的控制回路放在主系统之外，本身就是一个独立的<b>看门狗会话（Watchdog Session）</b>，由定时消息驱动。"
+    ],
+    [
+     "The Watchdog handles infrastructure failures such as API errors and failed state recovery.",
+     "看门狗处理 API 报错、状态恢复失败这类基础设施故障。"
+    ],
+    [
+     "It also uses the model to judge whether each Worker is making substantive progress or drifting from the overall goal.",
+     "它还用模型来判断每个工作会话是在取得实质性进展，还是偏离了总体目标。"
+    ],
+    [
+     "It fixes anomalies promptly and keeps rechecking transient external failures until they are resolved.",
+     "它及时修复异常，并对暂时性的外部故障反复复查，直到问题解决。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Because the Watchdog is itself an agent session with a full set of tools, maintainers can ask it in natural language why something failed.",
+     "因为看门狗本身就是一个带全套工具的智能体会话，维护者可以用自然语言问它某次失败的原因。"
+    ],
+    [
+     "They can also have it correct the main system's behavior while the system runs, for example by adding or removing prompts or adjusting trigger rules.",
+     "还可以让它在系统运行过程中修正主系统的行为，比如增删提示词或调整触发规则。"
+    ]
+   ]
+  }
+ ]
+}

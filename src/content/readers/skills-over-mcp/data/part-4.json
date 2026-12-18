@@ -1,0 +1,65 @@
+{
+  "id": "foundations",
+  "num": "04",
+  "level": 2,
+  "head_en": "Built on stronger foundations for connecting agents in production",
+  "head_zh": "为生产环境的智能体连接，打更结实的地基",
+  "gist_zh": "过去一年 MCP 在 Claude 里变好用的四件事：工具定义按需加载（多服务器场景能省 85% 以上的上下文）、规范改成无状态、企业托管授权、MCP Apps 带来完整界面。规模上，每月 SDK 下载量已超 7 亿次、连接器过万。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Thanks to contributions from across the AI ecosystem, MCP now sees over 700 million monthly SDK downloads, and there are over 10,000 MCP connectors for Claude.",
+          "靠着整个 AI 生态的贡献，MCP 现在每月的 SDK 下载量超过 7 亿次，Claude 这边也已经有 10,000 多个 MCP 连接器。"
+        ],
+        [
+          "We've worked with the MCP community to improve how MCP works in Claude.",
+          "我们跟 MCP 社区一起，改进了 MCP 在 Claude 里的工作方式。"
+        ],
+        [
+          "Over the past year, it has become:",
+          "过去一年里，它变成了这样："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<b>More token efficient:</b> <a data-link='L18'>Tool search</a> loads tool definitions only when needed, which can cut the context they use by over 85% in multi-server setups.",
+            "<b>更省 token：</b><a data-link='L18'>工具检索（tool search）</a>只在需要时才加载工具定义；在多服务器配置下，这能把工具定义占用的上下文削减 85% 以上。"
+          ]
+        ],
+        [
+          [
+            "<b>Easier to scale:</b> The <a data-link='L19'>latest MCP spec</a> is stateless and supported across Claude products, making it easier to build servers and maintain their reliability as they grow.",
+            "<b>更容易扩展：</b><a data-link='L19'>最新的 MCP 规范</a>是无状态的，并且在 Claude 各产品上都得到支持，这让构建服务器、以及随规模增长维持其可靠性都更容易。"
+          ]
+        ],
+        [
+          [
+            "<b>Simpler to authorize:</b> The <a data-link='L20'>Enterprise Managed Auth</a> extension lets admins authorize supported servers once, so users connect automatically.",
+            "<b>授权更简单：</b><a data-link='L20'>企业托管授权（Enterprise Managed Auth）</a>这个扩展让管理员一次性授权支持的服务器，用户端就能自动连上。"
+          ]
+        ],
+        [
+          [
+            "<b>More interactive:</b> The <a data-link='L21'>MCP Apps</a> extension brings full interfaces into Claude, beside the conversation or full screen.",
+            "<b>更有交互：</b><a data-link='L21'>MCP Apps</a> 扩展能把完整界面搬进 Claude——可以贴在对话旁边，也可以全屏打开。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Together, these improvements make MCP easier to build on and adopt, and give the standard a strong base to continue evolving for the needs of agents in production.",
+          "合在一起，这些改进让 MCP 更容易在其上搭建、也更容易被采用，也让这个标准有了一个结实的地基，可以继续朝着生产环境中智能体的需求演进。"
+        ]
+      ]
+    }
+  ]
+}

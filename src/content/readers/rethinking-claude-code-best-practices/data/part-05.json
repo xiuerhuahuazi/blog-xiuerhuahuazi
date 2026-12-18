@@ -1,0 +1,482 @@
+{
+ "id": "cloud",
+ "num": "05",
+ "level": 2,
+ "head_en": "RUN LONG SESSIONS IN THE CLOUD",
+ "head_zh": "在云端跑长会话",
+ "gist_zh": "沙箱只包住 shell 命令及其子进程，Claude 的文件工具、MCP 服务器和钩子都在外面；云端会话把整套东西搬到一台独立、全新克隆的机器上，而且合上笔记本它还在跑。要配好四项：网络访问、安装脚本、环境变量、网络密钥；还要限制离开机器的东西——密钥的最小权限、默认分支保护和允许的域名。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "The sandbox only covers the shell commands that Claude runs, and whatever those start.",
+     "沙箱只覆盖 Claude 运行的 shell 命令，以及这些命令启动的东西。"
+    ],
+    [
+     "Claude's own file tools, your MCP servers and your hooks all run outside of it, so the rest of your session still runs on your own machine, with everything that's on there.",
+     "Claude 自己的文件工具、你的 MCP 服务器和你的钩子都在它外面运行，所以会话的其余部分仍然跑在你自己的机器上，带着那上面的一切。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Ideally, you want the whole thing to run somewhere where none of that is there in the first place.",
+     "理想情况下，你希望整件事都跑在一个原本就不存在这些东西的地方。"
+    ],
+    [
+     "That's a <a data-link='L24'>cloud session</a>, which lets you run Claude on its own machine with a fresh copy of your repo.",
+     "那就是<a data-link='L24'>云端会话</a>：它让 Claude 在属于它自己的一台机器上运行，带着你仓库的一份全新副本。"
+    ],
+    [
+     "It also keeps running when you close your laptop, which is definitely something you want with these sessions running for hours.",
+     "你合上笔记本之后它还会继续跑——对于这种一跑就是几个小时的会话，这绝对是你想要的效果。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig7"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "That automatically gets rid of the env file issue since it's not in git (as long as you never committed it!), and neither are your SSH keys.",
+     "这样就自动消除了 env 文件的问题，因为它不在 git 里（前提是你从未把它提交上去过！），你的 SSH 密钥也一样。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Claude can still push your code, but by default your GitHub token isn't on there either.",
+     "Claude 仍然可以推送你的代码，但默认情况下你的 GitHub token 也不在那台机器上。"
+    ],
+    [
+     "It only gets added after the request leaves the machine.",
+     "它只在请求离开这台机器之后才会被加上。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "If it needs an API key (other than one for the Claude API), you can add that as a network secret, so Claude can use it without seeing the key.",
+     "如果它需要某个 API key（Claude API 的除外），你可以把它作为网络密钥加上，这样 Claude 用得上它，却看不到这把 key。"
+    ],
+    [
+     "And by default, network access is limited to things like package registries and GitHub, so you have to explicitly add domains to your environment for Claude to reach other hosts.",
+     "而且默认情况下，网络访问只限于包注册表、GitHub 之类的地方，所以要想让 Claude 访问别的主机，你得显式地把域名加进你的环境。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Learn more:</b> You can read more about <a data-link='L25'>how a cloud session is isolated</a>.",
+     "<b>了解更多：</b>关于<a data-link='L25'>云端会话是如何隔离的</a>，你可以读更多内容。"
+    ],
+    [
+     "And if you'd rather use a container or your own VM, you can <a data-link='L26'>compare the options</a> too.",
+     "如果你更想用容器或自己的虚拟机，也可以<a data-link='L26'>比较这几条路线的差别</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Set up your environment",
+   "zh": "搭好你的云端环境"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "What's on that machine, and what it can reach, is up to your <a data-link='L27'>cloud environment</a>.",
+     "那台机器上有什么、能访问什么，取决于你的<a data-link='L27'>云端环境</a>。"
+    ],
+    [
+     "You start with a default one, but it's good to make one per project.",
+     "一开始你会有一个默认环境，但最好为每个项目单独建一个。"
+    ],
+    [
+     "You can usually just ask Claude to set it up (there's a prompt for that at the end of this section).",
+     "通常你只要让 Claude 帮你建就行（本节末尾有一段专门做这件事的提示词）。"
+    ],
+    [
+     "But you're the one approving it, so it's good to know the four settings that matter:",
+     "但最终批准的人是你，所以最好弄明白真正重要的四项设置："
+    ]
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    [
+     "Setting",
+     "设置项"
+    ],
+    [
+     "What goes in there",
+     "里面放什么"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "Network access",
+      "网络访问"
+     ],
+     [
+      "The hosts it can reach: **None**, **Limited** or **Full**. Limited is the default. It allows a built-in list (from package registries and GitHub to AWS) as long as **Allow package managers** is checked, plus whatever you add under **Allowed domains**",
+      "它能触达的主机：**None**、**Limited** 或 **Full**。默认是 Limited。只要勾选了 **Allow package managers**，它会放行一份内置列表（从包注册表、GitHub 到 AWS），再加上你在 **Allowed domains** 下面添加的域名"
+     ]
+    ],
+    [
+     [
+      "Setup script",
+      "安装脚本"
+     ],
+     [
+      "Tools that aren't on the machine yet. It runs before Claude starts, and the result gets cached",
+      "机器上还没有的工具。它在 Claude 启动之前运行，结果会被缓存"
+     ]
+    ],
+    [
+     [
+      "Environment variables",
+      "环境变量"
+     ],
+     [
+      "Config and test values. Claude can read these, so no real secrets",
+      "配置值和测试值。Claude 能读到这些，所以不要放真正的密钥"
+     ]
+    ],
+    [
+     [
+      "Network secrets",
+      "网络密钥"
+     ],
+     [
+      "API keys. The key gets added after the request leaves the machine, so Claude can use it without seeing the key",
+      "API key。密钥在请求离开这台机器之后才被加上，所以 Claude 用得上它，却看不到它"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Keep in mind:</b> Claude can set up the environment for you.",
+     "<b>请记住：</b>Claude 可以帮你搭好环境。"
+    ],
+    [
+     "If you'd rather do it yourself, go to <a data-link='L28'>claude.ai/code</a>, click the first button under the message box and pick <b>New environment</b>.",
+     "如果你更想自己来，去 <a data-link='L28'>claude.ai/code</a>，点击消息框下方的第一个按钮，然后选 <b>New environment</b>。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The machine always runs Ubuntu (unless you self-host), and already has the common languages, Docker, Postgres, Redis and Chrome, so you often don't need a lot.",
+     "这台机器永远跑 Ubuntu（除非你自托管），并且已经装好了常用语言、Docker、Postgres、Redis 和 Chrome，所以通常你不需要装太多东西。"
+    ],
+    [
+     "But your environment could look like this if you have an app with a database and a staging API:",
+     "不过，如果你的应用带一个数据库和一个 staging API，你的环境可能长这样："
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "label_zh": "示例：一个带数据库和 staging API 的云端环境",
+   "note_zh": "网络访问、安装脚本、环境变量、网络密钥",
+   "text": "# Network access: Limited, with Allow package managers checked\n# Allowed domains\n*.staging.example.com\n\n# Setup script\napt-get update && apt-get install -y ffmpeg\nservice postgresql start\nsu postgres -c \"psql -c \\\"CREATE USER test WITH PASSWORD 'test'\\\"\"\nsu postgres -c \"createdb -O test app\"\n\n# Environment variables\nDATABASE_URL=postgres://test:test@localhost:5432/app\nAPI_URL=https://api.staging.example.com\n\n# Network secret\nSecret type       Bearer\nAllowed websites  api.staging.example.com\nValue             your staging key"
+  },
+  {
+   "t": "h3",
+   "en": "Start a session",
+   "zh": "启动一个会话"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In the browser, you pick your environment, repo and branch under the message box, set the mode to <b>Auto</b>, and send your prompt.",
+     "在浏览器里，你在消息框下方选好环境、仓库和分支，把模式设为 <b>Auto</b>，然后发送你的提示词。"
+    ],
+    [
+     "From the terminal, you run <code>/remote-env</code> once to pick the environment, and after that it's one command:",
+     "在终端里，你先运行一次 <code>/remote-env</code> 选好环境，之后一条命令就够了："
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "label_zh": "命令：用一条命令启动云端会话",
+   "note_zh": "先运行 /remote-env 选好环境",
+   "text": "claude --cloud \"Fix the failing test in src/auth/auth.test.ts\""
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This clones the branch you're on from GitHub, so push first.",
+     "它从 GitHub 克隆你当前所在的分支，所以要先 push。"
+    ],
+    [
+     "If that branch isn't on GitHub, the session still starts, just not from your branch, so your hook and rules may be missing.",
+     "如果那个分支不在 GitHub 上，会话照样会启动，只是不是从你的分支开始，所以你的钩子和规则可能都会缺失。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Check that the mode says Auto, and then you can close your laptop!",
+     "确认模式显示的是 Auto，然后你就可以合上笔记本了！"
+    ],
+    [
+     "You can follow along at claude.ai/code or in the mobile app.",
+     "你可以在 claude.ai/code 或手机应用上跟进进度。"
+    ],
+    [
+     "When it's done, you open the diff there, leave comments, and click <b>Create PR</b>.",
+     "做完之后，你在那里打开 diff，留下评论，然后点 <b>Create PR</b>。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Try it:</b> If you're missing something from your laptop, here's <a data-link='L29'>what actually carries over</a>.",
+     "<b>试试看：</b>如果你发现少了笔记本上的某些东西，这里讲<a data-link='L29'>实际上哪些会带过去</a>。"
+    ],
+    [
+     "You can also ask Claude to run <code>check-tools</code> to see what's installed.",
+     "你也可以让 Claude 跑一下 <code>check-tools</code>，看看装了什么。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Limit what can leave the machine",
+   "zh": "限制什么能离开这台机器"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "So with a cloud session, we can run these long-running sessions even with our laptop closed.",
+     "所以有了云端会话，即使笔记本合上，我们也能让这些长时运行的会话继续跑。"
+    ],
+    [
+     "The machine is disposable, but the things that leave it aren't, like a commit it pushed, or a message it sent through a connector.",
+     "机器是一次性的，但离开它的东西不是，比如它推上去的一个 commit，或者它通过某个连接器发出去的一条消息。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Auto mode still blocks things like a force push or a secret in a commit, and our deny rules come along with the repo, but there are three more things you want to limit:",
+     "自动模式仍然会拦下强制推送或 commit 里带密钥之类的事，而我们的拒绝规则也会随仓库一起过去；但还有三件事是你想限制的："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Give your keys the smallest scope you can, because Claude can use a key for anything that key allows.",
+      "给你手上的密钥尽可能小的权限范围，因为 Claude 可以用一把 key 做这把 key 允许做的任何事。"
+     ]
+    ],
+    [
+     [
+      "<a data-link='L30'>Protect your default branch</a> before you start a real task, because to GitHub it's still you who's pushing.<sup class='tn' data-note='N6'>6</sup>",
+      "在开始一个真正的任务之前，先<a data-link='L30'>保护你的默认分支</a>，因为对 GitHub 来说，推送的人仍然是你。<sup class='tn' data-note='N6'>6</sup>"
+     ]
+    ],
+    [
+     [
+      "For private code, uncheck <b>Allow package managers</b> and only list the domains you need (your package registry too), because anyone can upload to some of the hosts on the <a data-link='L31'>default list</a>.",
+      "对于私有代码，取消勾选 <b>Allow package managers</b>，只列出你需要的域名（包括你的包注册表），因为<a data-link='L31'>默认列表</a>里有些主机是任何人都能上传内容的。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Keep in mind:</b> Your <code>~/.claude/settings.json</code> stays on your laptop, so a cloud session doesn't know what you told auto mode to trust.",
+     "<b>请记住：</b>你的 <code>~/.claude/settings.json</code> 留在笔记本上，所以云端会话并不知道你告诉过自动模式要信任什么。"
+    ],
+    [
+     "If Claude needs something outside of the repo, just say so in your prompt, like \"push this to acme/deploy\".",
+     "如果 Claude 需要仓库之外的东西，就在提示词里直接说，比如「把它推到 acme/deploy」。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>What to change</b>",
+     "<b>要改什么</b>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Go to <a data-link='L28'>claude.ai/code</a>, connect GitHub, and install the Claude GitHub App on your repo.",
+      "去 <a data-link='L28'>claude.ai/code</a>，连上 GitHub，并在你的仓库上安装 Claude GitHub App。"
+     ]
+    ],
+    [
+     [
+      "Before you give it a real task, start a session that only sets up the environment.",
+      "在交给它一个真正的任务之前，先开一个只用来搭环境的会话。"
+     ],
+     [
+      "Claude shows you what to approve, and your keys go in a form so it doesn't see them.",
+      "Claude 会告诉你它要你批准什么，而你的密钥通过一个表单填入，它看不到内容。"
+     ]
+    ]
+   ],
+   "ol": true
+  },
+  {
+   "t": "code",
+   "label_zh": "提示词：搭好这个仓库的云端环境",
+   "note_zh": "先原样跑测试，缺什么补什么",
+   "text": "Set up a cloud environment for this repo. Install the dependencies and run the tests as they are, without changing, mocking or skipping anything, because a failure tells us what's missing.\nThen add what's needed: only the hosts we really use, commands for the setup script, environment variables with test values, and a network secret for every API that needs a real key. Include anything you had to install or start yourself. If you can't change the environment from here, give me the list instead."
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Read what you approve, especially the hosts.",
+      "仔细读你批准的东西，尤其是主机列表。"
+     ],
+     [
+      "If Claude gives you a list instead, create an environment and add it yourself.",
+      "如果 Claude 给你的是份清单而不是直接建好了环境，你就自己建一个环境并把它加上。"
+     ]
+    ],
+    [
+     [
+      "Run the tests again in a new session, until you get the same results as on your laptop.",
+      "在一个新会话里再跑一遍测试，直到结果跟你笔记本上的一致。"
+     ],
+     [
+      "And turn off the connectors it doesn't need.",
+      "再把它不需要的连接器关掉。"
+     ]
+    ]
+   ],
+   "ol": true
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Good to know</b>",
+     "<b>顺带一提</b>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "You need a Pro, Max, Ultra, Team or Enterprise plan for this (on Enterprise it depends on your seat).",
+      "这需要一个 Pro、Max、Ultra、Team 或 Enterprise 套餐（Enterprise 上还要看你的席位）。"
+     ],
+     [
+      "It doesn't work with an API key, a cloud provider, Zero Data Retention or customer-managed encryption keys, and with HIPAA your organization has to set it up first.",
+      "它不能配合 API key、云服务商、Zero Data Retention 或客户自管加密密钥使用；涉及 HIPAA 时，你的组织还得先完成相关配置。"
+     ],
+     [
+      "<a data-link='L32'>Self-hosted environments</a> (in beta) work a bit differently.",
+      "<a data-link='L32'>自托管环境</a>（beta）的工作方式略有不同。"
+     ]
+    ],
+    [
+     [
+      "GitHub, your connectors (in your own environments), the Anthropic API (for Claude Code's own requests) and the hosts on your <a data-link='L33'>network secrets</a> are always reachable, even on None.",
+      "GitHub、你的连接器（在你自己的环境里）、Anthropic API（供 Claude Code 自身请求使用）以及你的<a data-link='L33'>网络密钥</a>对应的主机，始终可达——哪怕网络访问设为 None。"
+     ]
+    ],
+    [
+     [
+      "If the setup script fails, a session from the web, desktop or mobile app starts anyway without whatever failed to install, so check the output the first time.",
+      "如果安装脚本失败，从网页、桌面或手机应用启动的会话还是会照常开始，只是缺了没装上的东西，所以第一次要检查输出。"
+     ],
+     [
+      "From the CLI or Slack it can fail to start.",
+      "从 CLI 或 Slack 启动的话，则可能直接启动失败。"
+     ],
+     [
+      "It also only gets cached if it takes less than about five minutes.",
+      "而且只有耗时低于大约五分钟，安装脚本的结果才会被缓存。"
+     ]
+    ],
+    [
+     [
+      "On every plan you can add secrets to your own environments.",
+      "在所有套餐上，你都可以往自己的环境里添加密钥。"
+     ],
+     [
+      "On Team and Enterprise you get a shorter form if you're not an Owner (one host, no wildcards).",
+      "在 Team 和 Enterprise 上，如果你不是 Owner，你看到的表单会更短（一个主机，不支持通配符）。"
+     ],
+     [
+      "Only an Owner can add them to a shared environment.",
+      "只有 Owner 才能把密钥加到共享环境里。"
+     ]
+    ],
+    [
+     [
+      "Services like Postgres aren't running yet when a session starts, so we'll start those in <code>scripts/check.sh</code> later.",
+      "像 Postgres 这样的服务在会话启动时还没在运行，所以我们后面会在 <code>scripts/check.sh</code> 里启动它们。"
+     ]
+    ],
+    [
+     [
+      "Without the GitHub App on your repo, <code>claude --cloud</code> uploads your local repo instead, uncommitted changes to tracked files included.",
+      "如果你的仓库上没有安装 GitHub App，<code>claude --cloud</code> 会改为上传你的本地仓库，连已跟踪文件里未提交的改动也一并带上。"
+     ]
+    ],
+    [
+     [
+      "Your deny rules and hooks only come along when the session has one repo.",
+      "你的拒绝规则和钩子只有在会话只有单个仓库时才会随行。"
+     ],
+     [
+      "They also don't cover the built-in GitHub tools, so it's your branch rules that really stop a merge.",
+      "它们也不覆盖内置的 GitHub 工具，所以真正拦住合并的是你的分支规则。"
+     ]
+    ]
+   ]
+  }
+ ]
+}

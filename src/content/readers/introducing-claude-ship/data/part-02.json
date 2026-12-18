@@ -1,0 +1,110 @@
+{
+  "id": "how-it-works",
+  "num": "01",
+  "level": 2,
+  "head_en": "How Claude Ship works: review, fix, and approve",
+  "head_zh": "Claude Ship 怎么工作：审、修、批",
+  "gist_zh": "三个 agent 各管一段：Code Review 找问题、PR Steward 修、Claude Approvals 判。三者可以只开其中一个，边界写在产品里。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Claude Ship is made up of <a data-link='L4'>Code Review</a>, which is already generally available, and two new agents in beta: PR Steward and Claude Approvals.",
+          "Claude Ship 由三部分组成：<a data-link='L4'>Code Review</a>（代码审查，已正式可用），以及两个处于公测的新智能体：PR Steward 与 Claude Approvals。"
+        ],
+        [
+          "Together, they take a pull request through review, fixes, and an approval decision so teams don’t have to manage each step manually.",
+          "三者合起来，把一个拉取请求走过审查、修复和批准决定这三段，团队不必再逐步手动管。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig1"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Code Review performs an in-depth review of pull requests against the codebase through multiple lenses.",
+          "Code Review 从多个视角、对着整个代码库深审每个拉取请求。"
+        ],
+        [
+          "It collects findings, adversarially verifies them, categorizes them, and posts them to a PR.",
+          "它先把问题收集起来，用对抗的方式逐条验证、归类，再贴到 PR 上。"
+        ],
+        [
+          "On the Claude Code team, where Claude’s review is one layer of a broader process, merged PRs <a data-link='L1'>more than doubled</a> from June to September while the share reverted fell by more than 40%.",
+          "在 Claude Code 团队，Claude 的审查只是更大流程中的一层：从 6 月到 9 月，合并进主干的 PR <a data-link='L1'>翻了一倍多</a>，而需要撤销的比例下降了 40% 以上。"
+        ],
+        [
+          "Code Review gives teams fast reviews, clear findings, and a choice of Quick, Standard, or Deep review levels for each repository.",
+          "Code Review 给团队的是快审查、清楚的问题单，以及按仓库选 Quick、Standard 或 Deep 的审查力度。<sup class='tn' data-note='N2'>2</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig2"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "PR Steward works to keep a PR green, but is designed not to approve or merge pull requests.",
+          "PR Steward 的活是把 PR 养到全绿，但它在设计上不批准、也不合并拉取请求。"
+        ],
+        [
+          "It jumps in on failing CI checks, merge conflicts, and review feedback from Code Review, other review tools, or team members.",
+          "它接手的场景有：CI 检查失败、合并冲突，以及来自 Code Review、其他审查工具或团队成员的意见。"
+        ],
+        [
+          "After every push, it comments with what it changed and how to undo it.",
+          "每推一次，它都会留一条评论，写明改了什么、怎么退回。"
+        ],
+        [
+          "Developers can comment <code>@claude</code> with an instruction to steer the work, or <code>@claude stop</code> to have it step back.",
+          "开发者可以评论 <code>@claude</code> 给指令来带方向，或者评论 <code>@claude stop</code> 让它退回去。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig3"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "From there, Claude Approvals applies an approval policy that the team writes as a file in the repository.",
+          "接下来由 Claude Approvals 执行一套审批策略——这套策略由团队写成文件、放进仓库里。"
+        ],
+        [
+          "Claude can approve routine changes on its own if the policy allows it, or can require deeper human sign-off for certain scenarios.",
+          "策略允许时，它可以自己批常规改动；遇到特定场景，也可以要求人来签得更深一层。"
+        ],
+        [
+          "It works like a smarter CODEOWNERS file.",
+          "它用起来像一个更聪明的 CODEOWNERS 文件。"
+        ],
+        [
+          "Teams can have Claude Approvals consider a variety of signals in its decision-making process, including Code Review findings or their own classifiers using natural language.",
+          "团队可以让它在判断时参考多种信号：Code Review 的问题单，或者自己写的、用自然语言描述的分类器。"
+        ],
+        [
+          "For most customers, we recommend enabling this first in observe-only mode to build confidence before configuring branch protection to require Claude Approvals’ green light.",
+          "对多数客户，我们建议先只用观察模式跑一阵，把信心建立起来，再去配置分支保护，把 Claude Approvals 的放行设成合并的前提。<sup class='tn' data-note='N3'>3</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig4"
+    },
+    {
+      "t": "fig",
+      "fig": "fig5"
+    }
+  ]
+}

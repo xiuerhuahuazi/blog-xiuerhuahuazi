@@ -1,0 +1,112 @@
+{
+  "id": "intro",
+  "num": "00",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "运行框架里固化着「Claude 自己做不到什么」的假设，而模型变强会让这些假设过时。托管智能体想做的，是把智能体拆成语义稳定的接口，让任何具体实现——包括今天的——都能被替换，就像操作系统用进程和文件这类抽象撑过了硬件的更迭。",
+  "blocks": [
+    {
+      "t": "callout",
+      "s": [
+        [
+          "Get started with Claude Managed Agents by following our <a data-link='L1'>docs</a>.",
+          "想开始用 Claude 托管智能体，跟着我们的<a data-link='L1'>文档</a>走就行。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "A running topic on the Engineering Blog is how to <a data-link='L2'>build effective agents</a> and <a data-link='L3'>design harnesses</a> for <a data-link='L4'>long-running work</a>.",
+          "工程博客上有一个持续讨论的主题：如何<a data-link='L2'>构建高效的智能体</a>，以及如何<a data-link='L3'>设计运行框架</a>来应对<a data-link='L4'>长时间运行的工作</a>。"
+        ],
+        [
+          "A common thread across this work is that harnesses encode assumptions about what Claude can’t do on its own.",
+          "这些工作有一条共同的线索：运行框架会把「Claude 自己做不到什么」这类假设编进去。"
+        ],
+        [
+          "However, those assumptions need to be frequently questioned because they can <a data-link='L5'>go stale</a> as models improve.",
+          "但这些假设需要被经常质疑，因为随着模型变强，它们可能<a data-link='L5'>过时</a>。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "As just one example, in prior work <a data-link='L4'>we found</a> that Claude Sonnet 4.5 would wrap up tasks prematurely as it sensed its context limit approaching—a behavior sometimes called “context anxiety.” We addressed this by adding context resets to the harness.",
+          "只举一个例子：在之前的工作里，<a data-link='L4'>我们发现</a> Claude Sonnet 4.5 在感觉到上下文快到上限时，会过早地把任务收尾——这种行为有时被叫作「上下文焦虑」。我们的应对办法，是在运行框架里加上上下文重置。"
+        ],
+        [
+          "But when we used the same harness on Claude Opus 4.5, we found that the behavior was gone.",
+          "但当我们把同一套运行框架用在 Claude Opus 4.5 上时，发现这种行为消失了。"
+        ],
+        [
+          "The resets had become dead weight.",
+          "那些重置已经成了累赘。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We expect harnesses to continue evolving.",
+          "我们预计运行框架会继续演进。"
+        ],
+        [
+          "So we built Managed Agents: a hosted service in the Claude Platform that runs long-horizon agents on your behalf through a small set of interfaces meant to outlast any particular implementation—including the ones we run today.",
+          "于是我们做了托管智能体（Managed Agents）：Claude 平台上的一个托管服务，通过一小套接口替你运行长周期智能体；这套接口要活得比任何具体实现都久——包括我们今天在跑的那些实现。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Building Managed Agents meant solving an old problem in computing: how to design a system for “ <a data-link='L6'>programs as yet unthought of</a>.” Decades ago, operating systems solved this problem by virtualizing hardware into abstractions— <i>process, file</i> —general enough for programs that didn't exist yet.<sup class='tn' data-note='N1'>1</sup>",
+          "构建托管智能体，意味着要解决计算领域一个老问题：如何为「<a data-link='L6'>尚未被想到的程序</a>」设计系统。几十年前，操作系统解决这个问题的方式，是把硬件虚拟化成抽象——<i>进程、文件</i>——抽象得足够通用，能容纳当时还不存在的程序。<sup class='tn' data-note='N1'>1</sup>"
+        ],
+        [
+          "The abstractions outlasted the hardware.",
+          "这些抽象比硬件活得更久。"
+        ],
+        [
+          "The `read()` command is agnostic as to whether it’s accessing a disk pack from the 1970s or a modern SSD.",
+          "`read()` 命令并不关心自己访问的是 1970 年代的磁盘组，还是现代的固态硬盘。"
+        ],
+        [
+          "The abstractions on top stayed stable while the implementations underneath changed freely.",
+          "上层的抽象保持稳定，底层的实现则自由更换。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Managed Agents follow the same pattern.",
+          "托管智能体遵循同样的模式。"
+        ],
+        [
+          "We virtualized the components of an agent: a session (the append-only log of everything that happened), a harness (the loop that calls Claude and routes Claude’s tool calls to the relevant infrastructure), and a sandbox (an execution environment where Claude can run code and edit files).",
+          "我们把智能体的各个组件虚拟化了：会话是一份只追加的日志，记录发生过的一切；运行框架是一个循环，负责调用 Claude，并把 Claude 的工具调用转给对应的基础设施；沙箱则是一个执行环境，Claude 可以在里面运行代码、编辑文件。"
+        ],
+        [
+          "This allows the implementation of each to be swapped without disturbing the others.",
+          "这样一来，每一部分的实现都能替换，而不打扰其它部分。"
+        ],
+        [
+          "We're opinionated about the shape of these interfaces, not about what runs behind them.",
+          "我们对这些接口的形状有明确主张，但对它们背后跑什么没有。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig1"
+    }
+  ]
+}

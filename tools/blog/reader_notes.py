@@ -51,7 +51,7 @@ def load_notes(reader_slugs):
     for slug, note in data["notes"].items():
         where = f"{label}：笔记 {slug}"
         if slug not in reader_slugs:
-            raise SystemExit(f"{where} 的 slug 不在 readers.json 里")
+            raise SystemExit(f"{where} 的 slug 不在 readers_curated.json 里")
         if not isinstance(note, dict):
             raise SystemExit(f"{where} 必须是对象")
 

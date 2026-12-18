@@ -1,0 +1,468 @@
+{
+  "id": "scaling",
+  "num": "03",
+  "level": 2,
+  "head_en": "Scaling to full-stack coding",
+  "head_zh": "扩展到全栈编程",
+  "gist_zh": "把 GAN 式循环搬到全栈开发：规划器把一句话扩成完整产品规格，生成器按冲刺逐个特性实现，评估器用 Playwright 真点真用、按硬阈值判分。三个角色靠「写文件」沟通，每个冲刺前先谈冲刺契约。Opus 4.5 跑完整版（v1）harness 6 小时、200 美元，产出质量肉眼可见地好过 20 分钟、9 美元的 solo 版。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "With these findings in hand, I applied this GAN-inspired pattern to full-stack development.",
+          "有了这些发现，我把这个受 GAN 启发的模式用到全栈开发上。"
+        ],
+        [
+          "The generator-evaluator loop maps naturally onto the software development lifecycle, where code review and QA serve the same structural role as the design evaluator.",
+          "生成器-评估器循环很自然地对应到软件开发生命周期：代码评审和质检（QA）在其中扮演的结构性角色，正对应设计评估器。"
+        ]
+      ]
+    },
+    { "t": "h3", "en": "The architecture", "zh": "架构" },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In our earlier <a data-link='L2'>long-running harness</a>, we had solved for coherent multi-session coding with an initializer agent, a coding agent that worked one feature at a time, and context resets between sessions.",
+          "在早先的<a data-link='L2'>长程 harness</a>里，我们用初始化智能体、一次只做一个特性的编码智能体，以及会话之间的上下文重置，解决了跨多个会话的一致编程问题。"
+        ],
+        [
+          "Context resets were a key unlock: the harness used Sonnet 4.5, which exhibited the “context anxiety” tendency mentioned earlier.",
+          "上下文重置是一个关键突破：那套 harness 用的是 Sonnet 4.5，它表现出了前面提到的「上下文焦虑」倾向。"
+        ],
+        [
+          "Creating a harness that worked well across context resets was key to keeping the model on task.",
+          "打造一套能在上下文重置之间运转良好的 harness，是让模型不偏离任务的关键。"
+        ],
+        [
+          "Opus 4.5 largely removed that behavior on its own, so I was able to drop context resets from this harness entirely.",
+          "Opus 4.5 基本靠自己就去掉了这种行为，所以我能把这套 harness 里的上下文重置整个删掉。"
+        ],
+        [
+          "The agents were run as one continuous session across the whole build, with the <a data-link='L6'>Claude Agent SDK</a>’s automatic compaction handling context growth along the way.",
+          "整个构建过程中，各个智能体被当作一个连续会话运行，由 <a data-link='L6'>Claude Agent SDK</a> 的自动压缩顺带处理上下文增长。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "For this work I built on the foundation from the original harness with a three-agent system, with each agent addressing a specific gap I'd observed in prior runs.",
+          "在这项工作里，我在前作 harness 的基础上搭了一个三智能体系统，每个智能体针对我在先前运行中观察到的一个具体缺口。"
+        ],
+        [
+          "The system contained the following agent personas:",
+          "系统包含以下三个智能体角色："
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Planner:</b> Our previous long-running harness required the user to provide a detailed spec upfront.",
+          "<b>规划器（Planner）：</b>我们之前的长程 harness 要求用户预先提供一份详细的产品规格。"
+        ],
+        [
+          "I wanted to automate that step, so I created a planner agent that took a simple 1-4 sentence prompt and expanded it into a full product spec.",
+          "我想把这一步自动化，于是做了一个规划器智能体：它接收一句到四句的简单提示，把它扩写成完整的产品规格。"
+        ],
+        [
+          "I prompted it to be ambitious about scope and to stay focused on product context and high level technical design rather than detailed technical implementation.",
+          "我在提示词里要求它在范围上大胆一些，同时聚焦产品背景和高层技术设计，而不是细颗粒度的技术实现。"
+        ],
+        [
+          "This emphasis was due to the concern that if the planner tried to specify granular technical details upfront and got something wrong, the errors in the spec would cascade into the downstream implementation.",
+          "之所以这样强调，是担心规划器如果提前把技术细节规定得太细、又出了错，规格里的错误会一路级联到下游实现里。"
+        ],
+        [
+          "It seemed smarter to constrain the agents on the deliverables to be produced and let them figure out the path as they worked.",
+          "更聪明的做法似乎是：只约束智能体要交付什么，让它们在干活过程中自己摸索路径。"
+        ],
+        [
+          "I also asked the planner to find opportunities to weave AI features into the product specs. (See example in the Appendix at the bottom.)",
+          "我还要求规划器寻找机会，把 AI 功能织进产品规格里。（示例见文末附录。）"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Generator:</b> The one-feature-at-a-time approach from the earlier harness worked well for scope management.",
+          "<b>生成器（Generator）：</b>早先 harness 里「一次一个特性」的做法，在范围管理上效果很好。"
+        ],
+        [
+          "I applied a similar model here, instructing the generator to work in sprints, picking up one feature at a time from the spec.",
+          "我在这里套用了类似的模式：让生成器按冲刺（sprint）推进，每次从规格里拿一个特性来做。"
+        ],
+        [
+          "Each sprint implemented the app with a React, Vite, FastAPI, and SQLite (later PostgreSQL) stack, and the generator was instructed to self-evaluate its work at the end of each sprint before handing off to QA.",
+          "每个冲刺用 React、Vite、FastAPI 和 SQLite（后来换成 PostgreSQL）的技术栈来实现应用；生成器被要求在每次冲刺结束、交给质检之前先自我评估。"
+        ],
+        [
+          "It also had git for version control.",
+          "它还有 git 做版本控制。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Evaluator:</b> Applications from earlier harnesses often looked impressive but still had real bugs when you actually tried to use them.",
+          "<b>评估器（Evaluator）：</b>早先 harness 做出来的应用常常看着很唬人，但真上手用的时候还是有实实在在的 bug。"
+        ],
+        [
+          "To catch these, the evaluator used the Playwright MCP to click through the running application the way a user would, testing UI features, API endpoints, and database states.",
+          "为了抓住这些问题，评估器用 Playwright MCP 像用户一样把运行中的应用点一遍，测试 UI 功能、API 端点和数据库状态。"
+        ],
+        [
+          "It then graded each sprint against both the bugs it had found and a set of criteria modeled on the frontend experiment, adapted here to cover product depth, functionality, visual design, and code quality.",
+          "然后它同时对照两类东西给每个冲刺打分：自己发现的 bug，以及一套参照前端实验改造的评分标准——这套标准覆盖产品深度、功能、视觉设计和代码质量。"
+        ],
+        [
+          "Each criterion had a hard threshold, and if any one fell below it, the sprint failed and the generator got detailed feedback on what went wrong.",
+          "每条标准都有硬性阈值；只要有一项低于阈值，这个冲刺就判失败，生成器会收到详细的反馈，说明哪里出了问题。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Before each sprint, the generator and evaluator negotiated a sprint contract: agreeing on what \"done\" looked like for that chunk of work before any code was written.<sup class='tn' data-note='N6'>6</sup>",
+          "每个冲刺开始前，生成器和评估器会先谈一份冲刺契约（sprint contract）：在写任何代码之前，就「这一块工作做成什么样算完成」达成一致。<sup class='tn' data-note='N6'>6</sup>"
+        ],
+        [
+          "This existed because the product spec was intentionally high-level, and I wanted a step to bridge the gap between user stories and testable implementation.",
+          "之所以有这一步，是因为产品规格是刻意写在高层的，我需要一个环节来弥合「用户故事」与「可测试的实现」之间的落差。"
+        ],
+        [
+          "The generator proposed what it would build and how success would be verified, and the evaluator reviewed that proposal to make sure the generator was building the right thing.",
+          "生成器提出自己打算做什么、以及怎么验证成功；评估器审核这份提案，确保生成器在做对的东西。"
+        ],
+        [
+          "The two iterated until they agreed.",
+          "双方反复来回，直到谈拢为止。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Communication was handled via files: one agent would write a file, another agent would read it and respond either within that file or with a new file that the previous agent would read in turn.",
+          "沟通通过文件完成：一个智能体写文件，另一个智能体读文件，然后或者在同一个文件里回复，或者新建一个文件、让前一个智能体接着读。"
+        ],
+        [
+          "The generator then built against the agreed-upon contract before handing the work off to QA.",
+          "然后生成器按谈好的契约开始构建，做完再交给质检。"
+        ],
+        [
+          "This kept the work faithful to the spec without over-specifying implementation too early.",
+          "这样既保证工作不偏离规格，又不会过早把实现细节规定死。"
+        ]
+      ]
+    },
+    { "t": "h3", "en": "Running the harness", "zh": "运行这套 harness" },
+    {
+      "t": "p",
+      "s": [
+        [
+          "For the first version of this harness, I used Claude Opus 4.5, running user prompts against both the full harness and a single-agent system for comparison.",
+          "这套 harness 的第一个版本，我用了 Claude Opus 4.5；同一个用户提示词，分别跑「完整版（v1）harness」和「单智能体系统」，以便对比。"
+        ],
+        [
+          "I used Opus 4.5 since this was our best coding model when I began these experiments.",
+          "之所以用 Opus 4.5，是因为我开始做这些实验时，它是我们最强的编程模型。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "I wrote the following prompt to generate a retro video game maker:",
+          "我写了下面这段提示词，让模型生成一个复古游戏制作器："
+        ]
+      ]
+    },
+    {
+      "t": "callout",
+      "s": [
+        [
+          "Create a 2D retro game maker with features including a level editor, sprite editor, entity behaviors, and a playable test mode.",
+          "做一个 2D 复古游戏制作器，功能包括关卡编辑器、精灵编辑器、实体行为，以及可玩的测试模式。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The table below shows the harness type, length it ran for, and the total cost.",
+          "下表展示了 harness 类型、运行时长和总成本。"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [["Harness", "harness 方式"], ["Duration", "时长"], ["Cost", "成本"]],
+      "rows": [
+        [["Solo", "单智能体（solo）"], ["20 min", "20 分钟"], ["$9", "9 美元"]],
+        [["Full harness", "完整版（v1）harness"], ["6 hr", "6 小时"], ["$200", "200 美元"]]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The harness was over 20x more expensive, but the difference in output quality was immediately apparent.<sup class='tn' data-note='N7'>7</sup>",
+          "完整 harness 贵了 20 倍以上，但产出质量的差距一眼就能看出来。<sup class='tn' data-note='N7'>7</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "I was expecting an interface where I could construct a level and its component parts (sprites, entities, tile layout) then hit play to actually play the level.",
+          "我期待的界面是：能搭出一个关卡和它的组成部分（精灵、实体、瓦片布局），然后按下播放，真的把这一关玩起来。"
+        ],
+        [
+          "I started by opening the solo run’s output, and the initial application seemed in line with those expectations.",
+          "我先打开 solo 那版的产出，初看之下应用似乎符合这些预期。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "As I clicked through, however, issues started to emerge.",
+          "但当我一路点下去，问题开始冒出来。"
+        ],
+        [
+          "The layout wasted space, with fixed-height panels leaving most of the viewport empty.",
+          "布局浪费空间：固定高度的面板让大部分视口空着。"
+        ],
+        [
+          "The workflow was rigid.",
+          "工作流很死板。"
+        ],
+        [
+          "Trying to populate a level prompted me to create sprites and entities first, but nothing in the UI guided me toward that sequence.",
+          "我想往关卡里放东西时，它要求我先创建精灵和实体，但界面里没有任何地方引导我按这个顺序走。"
+        ],
+        [
+          "More to the point, the actual game was broken.",
+          "更关键的是，游戏本身是坏的。"
+        ],
+        [
+          "My entities appeared on screen but nothing responded to input.",
+          "我的实体出现在屏幕上，但任何输入都没有反应。"
+        ],
+        [
+          "Digging into the code revealed that the wiring between entity definitions and the game runtime was broken, with no surface indication of where.",
+          "翻代码才发现：实体定义和游戏运行时之间的连接是断的，而表面上看不出断在哪。"
+        ]
+      ]
+    },
+    { "t": "fig", "fig": "fig1" },
+    { "t": "fig", "fig": "fig2" },
+    { "t": "fig", "fig": "fig3" },
+    {
+      "t": "p",
+      "s": [
+        [
+          "After evaluating the solo run, I turned my attention to the harness run.",
+          "评估完 solo 版之后，我把注意力转向 harness 版。"
+        ],
+        [
+          "This run started from the same one-sentence prompt, but the planner step expanded that prompt into a 16-feature spec spread across ten sprints.",
+          "这一版从同一句提示词出发，但规划器那一步把它扩成了一份包含 16 个特性、铺在十个冲刺里的产品规格。"
+        ],
+        [
+          "It went well beyond what the solo run attempted.",
+          "这远远超出了 solo 版尝试的范围。"
+        ],
+        [
+          "In addition to the core editors and play mode, the spec called for a sprite animation system, behavior templates, sound effects and music, an AI-assisted sprite generator and level designer, and game export with shareable links.",
+          "除了核心编辑器和播放模式，规格还要求有精灵动画系统、行为模板、音效与音乐、AI 辅助的精灵生成器和关卡设计器，以及带分享链接的游戏导出。"
+        ],
+        [
+          "I gave the planner access to our <a data-link='L1'>frontend design skill</a>, which it read and used to create a visual design language for the app as part of the spec.",
+          "我让规划器读到了我们的<a data-link='L1'>前端设计技能</a>，它读完并用它为应用设计了一套视觉设计语言，作为规格的一部分。"
+        ],
+        [
+          "For each sprint, the generator and evaluator negotiated a contract defining the specific implementation details for the sprint, and the testable behaviors that would be tested to verify completion.",
+          "每个冲刺前，生成器和评估器都会谈一份契约，明确这个冲刺的具体实现细节，以及用来验证完成的、可测试的行为。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The app immediately showed more polish and smoothness than the solo run.",
+          "这个应用一上来就比 solo 版更精致、更流畅。"
+        ],
+        [
+          "The canvas used the full viewport, the panels were sized sensibly, and the interface had a consistent visual identity that tracked the design direction from the spec.",
+          "画布用满了整个视口，面板尺寸合理，界面也有一套统一的视觉风格，和规格里的设计方向保持一致。"
+        ],
+        [
+          "Some of the clunkiness I'd seen in the solo run did remain—the workflow still didn't make it clear that you should build sprites and entities before trying to populate a level, and I had to figure that out by poking around.",
+          "不过 solo 版里那种笨重感有一部分还在——工作流仍然没讲清楚：应该先建精灵和实体，再去填充关卡；这一点我是自己到处点才弄明白的。"
+        ],
+        [
+          "This read as a gap in the base model’s product intuition rather than something the harness was designed to address, though it did suggest a place where targeted iteration inside the harness could help to further improve output quality.",
+          "这更像是基础模型产品直觉上的缺口，而不是这套 harness 被设计来解决的事；不过它确实提示了一个方向：在 harness 内部做有针对性的迭代，也许能进一步提升产出质量。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Working through the editors, the new run's advantages over solo became more apparent.",
+          "挨个用过编辑器之后，新版相对 solo 的优势更明显了。"
+        ],
+        [
+          "The sprite editor was richer and more fully featured, with cleaner tool palettes, a better color picker, and more usable zoom controls.",
+          "精灵编辑器更丰富、功能更齐全：工具面板更干净，取色器更好用，缩放控件也更顺手。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Because I'd asked the planner to weave AI features into its specs, the app also came with a built-in Claude integration that let me generate different parts of the game through prompting.",
+          "因为我要求规划器把 AI 功能织进规格，这个应用还自带 Claude 集成，让我可以通过提示词生成游戏的不同部分。"
+        ],
+        [
+          "This significantly sped up the workflow.",
+          "这显著加快了工作流。"
+        ]
+      ]
+    },
+    { "t": "fig", "fig": "fig4" },
+    { "t": "fig", "fig": "fig5" },
+    { "t": "fig", "fig": "fig6" },
+    { "t": "fig", "fig": "fig7" },
+    { "t": "fig", "fig": "fig8" },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The biggest difference was in play mode.",
+          "最大的差别在播放模式。"
+        ],
+        [
+          "I was actually able to move my entity and play the game.",
+          "我真的能移动实体、把游戏玩起来了。"
+        ],
+        [
+          "The physics had some rough edges—my character jumped onto a platform but ended up overlapping with it, which felt intuitively wrong—but the core thing worked, which the solo run did not manage.",
+          "物理有些粗糙——我的角色跳到平台上，最后却和平台重叠在一起，直觉上就不对——但核心功能是通的，而 solo 版连这都没做到。"
+        ],
+        [
+          "After moving around a bit, I did hit some limitations with the AI’s game level construction.",
+          "走动了一会儿之后，我确实撞上了 AI 关卡构筑的一些局限。"
+        ],
+        [
+          "There was a large wall that I wasn’t able to jump past, so I was stuck.",
+          "有一堵很大的墙我跳不过去，于是卡住了。"
+        ],
+        [
+          "This suggested there were some common sense improvements and edge cases that the harness could handle to further refine the app.",
+          "这说明还有一些常识性的改进和边界情况，harness 可以处理，从而进一步打磨这个应用。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Reading through the logs, it was clear that the evaluator kept the implementation in line with the spec.",
+          "翻日志可以清楚看到，评估器一直让实现贴着规格走。"
+        ],
+        [
+          "Each sprint, it walked through the sprint contract's test criteria and exercised the running application through Playwright, filing bugs against anything that diverged from expected behavior.",
+          "每个冲刺，它都会过一遍冲刺契约里的测试标准，通过 Playwright 把运行中的应用实际操作一遍，凡是偏离预期行为的地方都登记为 bug。"
+        ],
+        [
+          "The contracts were granular—Sprint 3 alone had 27 criteria covering the level editor—and the evaluator's findings were specific enough to act on without extra investigation.",
+          "这些契约非常细——光是冲刺 3 就有 27 条覆盖关卡编辑器的标准——而且评估器的发现足够具体，不用再额外调查就能直接动手修。"
+        ],
+        [
+          "The table below shows several examples of issues our evaluator identified:",
+          "下表列出几个评估器发现的问题示例："
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [["Contract criterion", "契约标准"], ["Evaluator finding", "评估器的发现"]],
+      "rows": [
+        [
+          ["Rectangle fill tool allows click-drag to fill a rectangular area with selected tile", "矩形填充工具允许通过点击拖拽，用选中的瓦片填满一块矩形区域"],
+          ["**FAIL** — Tool only places tiles at drag start/end points instead of filling the region. `fillRectangle` function exists but isn't triggered properly on mouseUp.", "**失败** —— 工具只在拖拽的起点和终点放瓦片，而不是填满整个区域。`fillRectangle` 函数是存在的，但没有在 mouseUp 时被正确触发。"]
+        ],
+        [
+          ["User can select and delete placed entity spawn points", "用户可以选择并删除已放置的实体生成点"],
+          ["**FAIL** — Delete key handler at `LevelEditor.tsx:892` requires both `selection` and `selectedEntityId `to be set, but clicking an entity only sets `selectedEntityId`. Condition should be `selection || (selectedEntityId && activeLayer === 'entity')`.", "**失败** —— `LevelEditor.tsx:892` 处的 Delete 键处理逻辑要求 `selection` 和 `selectedEntityId ` 同时被设置，但点击实体只会设置 `selectedEntityId`。条件应该是 `selection || (selectedEntityId && activeLayer === 'entity')`。"]
+        ],
+        [
+          ["User can reorder animation frames via API", "用户可以通过 API 重排序动画帧"],
+          ["**FAIL** — `PUT /frames/reorder` route defined after `/{frame_id}` routes. FastAPI matches 'reorder' as a frame_id integer and returns 422: \"unable to parse string as an integer.\"", "**失败** —— `PUT /frames/reorder` 路由定义在 `/{frame_id}` 这类路由之后。FastAPI 会把 'reorder' 当作 frame_id 的整数来匹配，于是返回 422：「无法把字符串解析为整数」。"]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Getting the evaluator to perform at this level took work.",
+          "让评估器达到这个水平是花了功夫的。"
+        ],
+        [
+          "Out of the box, Claude is a poor QA agent.",
+          "开箱即用的 Claude 是个糟糕的质检（QA）智能体。"
+        ],
+        [
+          "In early runs, I watched it identify legitimate issues, then talk itself into deciding they weren't a big deal and approve the work anyway.",
+          "在早期运行里，我看着它先识别出真问题，然后自己把自己说服：这些不算大事，于是照样批准通过。"
+        ],
+        [
+          "It also tended to test superficially, rather than probing edge cases, so more subtle bugs often slipped through.",
+          "它还倾向于浅层测试，而不是去探边界情况，所以更隐蔽的 bug 经常漏过去。"
+        ],
+        [
+          "The tuning loop was to read the evaluator's logs, find examples where its judgment diverged from mine, and update <span class='typo' data-typo='0'>the QAs prompt</span> to solve for those issues.",
+          "调优循环是这样的：读评估器的日志，找出它判断和我分歧的例子，然后改质检的提示词来解决这类问题。"
+        ],
+        [
+          "It took several rounds of this development loop before the evaluator was grading in a way that I found reasonable.",
+          "这样迭代了好几轮，评估器的打分方式才变得让我觉得合理。"
+        ],
+        [
+          "Even then, the harness output showed the limits of the model’s QAing capabilities: small layout issues, interactions that felt unintuitive in places, and undiscovered bugs in more deeply nested features that the evaluator hadn't exercised thoroughly.",
+          "即便如此，harness 的产出还是暴露了模型质检能力的上限：小的布局问题、有些地方操作起来不直观，以及更深的嵌套功能里那些评估器没有充分演练到、因而没被发现的 bug。"
+        ],
+        [
+          "There was clearly more verification headroom to capture with further tuning.",
+          "显然还有更多验证空间，等着通过进一步调优去拿到。"
+        ],
+        [
+          "But compared to the solo run, where the central feature of the application simply didn't work, the lift was obvious.",
+          "但和 solo 版——应用的核心功能干脆就是坏的——相比，提升是显而易见的。"
+        ]
+      ]
+    }
+  ]
+}

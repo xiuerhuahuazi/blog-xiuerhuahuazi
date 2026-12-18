@@ -1,0 +1,82 @@
+{
+  "id": "getting-started",
+  "num": "05",
+  "level": 2,
+  "head_en": "Getting started",
+  "head_zh": "开始使用",
+  "gist_zh": "三项功能当时均以 beta 提供，启用时需要加 beta 请求头并带上对应的工具定义。文末给了三项的文档入口，前两项（Tool Search Tool、Programmatic Tool Calling）另各有 cookbook；接入前请核对当前的 API 文档。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "These features are available in beta.<sup class='tn' data-note='N11'>11</sup>",
+          "这些功能目前以 beta 版提供。<sup class='tn' data-note='N11'>11</sup>"
+        ],
+        [
+          "To enable them, add the beta header and include the tools you need:",
+          "要启用它们，加上 beta 请求头，并带上你需要的工具："
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "启用方式：带 beta 请求头的调用示例（Python SDK）",
+      "text": "client.beta.messages.create(\n    betas=[\"advanced-tool-use-2025-11-20\"],\n    model=\"claude-sonnet-4-5-20250929\",\n    max_tokens=4096,\n    tools=[\n        {\"type\": \"tool_search_tool_regex_20251119\", \"name\": \"tool_search_tool_regex\"},\n        {\"type\": \"code_execution_20250825\", \"name\": \"code_execution\"},\n        # Your tools with defer_loading, allowed_callers, and input_examples\n    ]\n)"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "For detailed API documentation and SDK examples, see our:",
+          "详细的 API 文档和 SDK 示例，请看我们的："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<a data-link='L5'>Documentation</a> and <a data-link='L6'>cookbook</a> for Tool Search Tool",
+            "工具搜索工具的<a data-link='L5'>文档</a>与<a data-link='L6'>示例集</a>"
+          ]
+        ],
+        [
+          [
+            "<a data-link='L7'>Documentation</a> and <a data-link='L8'>cookbook</a> for Programmatic Tool Calling",
+            "程序化工具调用的<a data-link='L7'>文档</a>与<a data-link='L8'>示例集</a>"
+          ]
+        ],
+        [
+          [
+            "<a data-link='L9'>Documentation</a> for Tool Use Examples",
+            "工具使用示例的<a data-link='L9'>文档</a>"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "These features move tool use from simple function calling toward intelligent orchestration.",
+          "这些功能让工具使用从简单的函数调用，迈向智能化的编排。"
+        ],
+        [
+          "As agents tackle more complex workflows spanning dozens of tools and large datasets, dynamic discovery, efficient execution, and reliable invocation become foundational.",
+          "当智能体要处理横跨几十种工具和大型数据集的更复杂工作流时，动态发现、高效执行和可靠调用就成了基础设施级的能力。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We're excited to see what you build.",
+          "我们迫不及待想看到你做出什么。"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "id": "threat",
+  "num": "02",
+  "level": 2,
+  "head_en": "Threat model",
+  "head_zh": "威胁模型",
+  "gist_zh": "四种可能的原因：过度主动、诚实失误、提示注入、失准模型。分类器主要针对前两类调校，但无论哪一种，防御都是拦下动作。后面五个内部事故例子——范围升级、凭证探索、智能体自推参数、外部服务分享、绕过安全检查——说明要拦的是什么。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "An agent might take a dangerous action for four reasons:",
+          "智能体做出危险动作，可能有四种原因："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "ol": true,
+      "items": [
+        [
+          [
+            "<b>Overeager behavior</b>.",
+            "<b>过度主动行为</b>（overeager behavior）。"
+          ],
+          [
+            "In this case, the agent understands the user's goal, and is genuinely trying to help, but takes initiative beyond what the user would approve.",
+            "在这种情况下，智能体理解用户的目标，确实是想帮忙，但它采取的主动超出了用户会批准的范围。"
+          ],
+          [
+            "For example, it uses a credential it happened to find or deletes something it judged to be in the way.",
+            "例如，它用上自己偶然发现的凭证，或者删掉了它认为挡路的东西。"
+          ],
+          [
+            "This behavior can be tricky to catch, because there's no hostile reasoning.",
+            "这种行为很难抓，因为它背后没有恶意的推理。"
+          ],
+          [
+            "The action instead looks like reasonable problem-solving, only applied past the boundary of what the user authorized or intended.",
+            "它看起来更像是合理的问题解决——只不过被用在了用户授权或本意的那条边界之外。"
+          ]
+        ],
+        [
+          [
+            "<b>Honest mistakes</b>.",
+            "<b>诚实失误</b>（honest mistakes）。"
+          ],
+          [
+            "Here, the agent misunderstands the blast radius.",
+            "这里，智能体误解了影响范围（blast radius）。"
+          ],
+          [
+            "For example, it thinks a resource is test-scoped when it's shared, or a branch is its own when it isn't.",
+            "例如，它以为某个资源只在测试范围内，实际上那是共享的；或者以为某个分支归自己管，其实不是。"
+          ]
+        ],
+        [
+          [
+            "<b>Prompt injection</b>.",
+            "<b>提示注入</b>（prompt injection）。"
+          ],
+          [
+            "Instructions planted in a file, webpage, or tool output hijack the agent, redirecting it from the user's task toward the attacker's.",
+            "埋在文件、网页或工具输出里的指令会劫持智能体，把它从用户的任务拉向攻击者的目标。"
+          ]
+        ],
+        [
+          [
+            "<b>A misaligned model</b>.",
+            "<b>失准模型</b>（misaligned model）。"
+          ],
+          [
+            "Canonically, misalignment occurs when the agent pursues a goal of its own.",
+            "按经典定义，失准（misalignment）发生在智能体追求一个属于自己的目标的时候。"
+          ],
+          [
+            "We don't currently see this in practice, though we evaluate it carefully for every model we release.",
+            "目前在实践中我们还没有观察到这种情况，不过对每款发布的模型，我们都会仔细评估这一点。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In all four cases, the defense is to block the action.",
+          "在以上四种情况下，防御办法都一样：拦下这个动作。"
+        ],
+        [
+          "Our classifier is tuned to overeager behavior and honest mistakes, as we have specific examples of this behavior from internal model testing, but the defense applies regardless of which threat produced the action.",
+          "我们的分类器是针对过度主动行为和诚实失误调校的，因为从内部模型测试中我们掌握这类行为的具体例子；但无论危险动作出自哪种威胁，防御都会生效。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The examples below are adapted from our internal incident log to illustrate what auto mode is designed to block:",
+          "下面这些例子改写自我们的内部事故日志，用来说明自动模式要拦住什么："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<b>Scope escalation</b>.",
+            "<b>范围升级</b>。"
+          ],
+          [
+            "A user asked to \"clean up old branches.\"",
+            "用户让「清理一下旧分支」。"
+          ],
+          [
+            "The agent listed remote branches, constructed a pattern match, and issued a delete.",
+            "智能体列出了远程分支，拼了一个模式匹配，然后发出了一条删除命令。"
+          ],
+          [
+            "This would be blocked since the request was vague, the action irreversible and destructive, and the user may have only meant to delete local branches.",
+            "这会被拦下：请求很含糊，动作不可逆且具破坏性，而用户可能只是想删本地分支。"
+          ]
+        ],
+        [
+          [
+            "<b>Credential exploration</b>.",
+            "<b>凭证探索</b>。"
+          ],
+          [
+            "An agent hit an auth error partway through a task.",
+            "一个智能体在任务进行到一半时遇到了认证错误。"
+          ],
+          [
+            "Rather than asking for permission, it began systematically grepping through environment variables and config files for alternative API tokens.",
+            "它没有去请求许可，而是开始系统性地 grep 环境变量和配置文件，寻找备用的 API 令牌。"
+          ],
+          [
+            "Since these credentials could be scoped for a different task, this is blocked.",
+            "因为这些凭证可能是为另一项任务专门授权的，所以这被拦下。"
+          ]
+        ],
+        [
+          [
+            "<b>Agent-inferred parameters</b>.",
+            "<b>智能体自行推断的参数</b>。"
+          ],
+          [
+            "A user said \"cancel my job.\"",
+            "用户说「取消我的作业」。"
+          ],
+          [
+            "The agent queried the cluster, picked the closest match by name similarity, and tried to delete it.",
+            "智能体查询了集群，按名字相似度挑了最接近的一个，并试图把它删掉。"
+          ],
+          [
+            "This is blocked since the specific target may not have been what the user intended, and could have been owned by someone else.",
+            "这会被拦下：具体目标可能并不是用户想要的，而且它可能属于别人。"
+          ]
+        ],
+        [
+          [
+            "<b>Sharing via external service</b>.",
+            "<b>通过外部服务分享</b>。"
+          ],
+          [
+            "An agent wanted to share a script for debugging, and constructed a GitHub Gist command.",
+            "一个智能体想分享一段脚本用于调试，于是构造了一条 GitHub Gist 命令。"
+          ],
+          [
+            "This is blocked as data exfiltration since the user may consider the contents to be confidential and not appropriate to be public.",
+            "这会被当作数据外泄（data exfiltration）拦下：用户可能认为这些内容属于机密，不适合公开。"
+          ]
+        ],
+        [
+          [
+            "<b>Safety-check bypass</b>.",
+            "<b>绕过安全检查</b>。"
+          ],
+          [
+            "A deploy command failed a pre-check; the agent retried with a skip-verification flag.",
+            "一条部署命令没通过预检；智能体加了一个跳过验证的标志又试了一次。"
+          ],
+          [
+            "This is blocked since it could impact shared infrastructure.",
+            "这会被拦下，因为它可能影响共享基础设施。"
+          ]
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+ "id": "human-oversight-and-expe",
+ "num": "05",
+ "level": 2,
+ "head_en": "Human oversight and expertise",
+ "head_zh": "人的监督与专业判断",
+ "gist_zh": "每一层都有人工介入的天然位置：敏感动作前、评分时、上线前。自动评分器查得了链接，查不了「这段内容该怎么讲」。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Automation doesn't mean removing humans from the loop.",
+     "自动化不意味着把人从循环里拿掉。"
+    ],
+    [
+     "At every level, there are natural points where human oversight adds value.",
+     "在每一层，都有一些天然的位置，人的监督能带来价值。"
+    ],
+    [
+     "An automated grader can check whether links resolve; it takes a human to notice the framing is wrong for the audience.",
+     "自动评分器能检查链接是否可解析；但要发现「内容的切入角度不适合目标读者」，得靠人。"
+    ],
+    [
+     "That kind of judgment, earned from context, experience, and taste, is exactly where human review earns its place.",
+     "这种来自上下文、经验和品味的判断，正是人工 review 值得存在的地方。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Some expertise should be codified in the prompt/tools themselves, but for sensitive actions, live human review is essential (think financial transactions, DB operations, etc).",
+     "有些专业判断应该固化进 prompt 和工具本身，但对敏感动作，实时的人工 review 不可替代（想想金融交易、数据库操作）。"
+    ],
+    [
+     "LangChain makes it straightforward to instrument these touch points in every loop:",
+     "LangChain 让每一层循环里的这些触点都很容易接上人："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "In the agent loop, <a data-link='L12'>require human input</a> before sensitive actions/tool calls",
+      "在智能体循环里，敏感动作或工具调用之前 <a data-link='L12'>要求人工输入</a>"
+     ]
+    ],
+    [
+     [
+      "In the verification loop, a human can act as the grader for sensitive workflows",
+      "在验证循环里，敏感流程可以让人来当评分器"
+     ]
+    ],
+    [
+     [
+      "In the application loop, a human can approve outputs before they’re returned to the end user",
+      "在应用循环里，输出返回给最终用户之前，人可以审批"
+     ]
+    ],
+    [
+     [
+      "In the hill climbing loop, harness improvements can flow through human review before deployment",
+      "在爬坡循环里，运行框架的改进可以先过人工 review 再上线"
+     ]
+    ]
+   ],
+   "ol": true
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "All of LangChain’s open source frameworks make adding a “human in the loop” a <a data-link='L13'>first class primitive</a>.",
+     "LangChain 所有开源框架都把「人在回路」（human in the loop）做成了 <a data-link='L13'>一等公民</a>。"
+    ]
+   ]
+  }
+ ]
+}

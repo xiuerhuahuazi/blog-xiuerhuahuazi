@@ -1,0 +1,123 @@
+{
+  "terms": [
+    {
+      "key": "generator_verifier_gap",
+      "en": "generator–verifier gap",
+      "zh": "生成器—验证器差距",
+      "def_zh": "一类问题里，想出候选解法比检查解法是否正确难得多；文章用它说明：当生成不再稀缺，验证就成了新瓶颈。",
+      "analogy_zh": "像出数独题难，验数独题只要逐行逐列数数字。"
+    },
+    {
+      "key": "parity",
+      "en": "parity",
+      "zh": "行为一致性",
+      "def_zh": "指新旧实现在相同输入下的行为一致：输入处理、输出处理、副作用都要对得上，而不是代码写得一样。",
+      "analogy_zh": "不是两段代码长得一样，而是同一道题给同样答案、留同样痕迹。"
+    },
+    {
+      "key": "verifier",
+      "en": "verifier",
+      "zh": "验证器",
+      "def_zh": "能判断产出是否正确的机制。本文里它可以是测试、证明助手、生产系统，最后干脆是现有的 Messages API 本身。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "proof_assistant",
+      "en": "proof assistant",
+      "zh": "证明助手",
+      "def_zh": "检查数学证明每一步是否合规的软件，例如 Lean：证明必须逐步通过一套固定规则的检查。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "oracle",
+      "en": "oracle",
+      "zh": "判定基准",
+      "def_zh": "测试里给出期望答案或判断依据的参照物。本文把仍在运行的生产系统当作判定基准。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "shadowing",
+      "en": "shadowing",
+      "zh": "影子验证",
+      "def_zh": "把请求送进新旧两套代码并比较结果，只让旧代码对用户生效。这里模型只调用一次，再把同一份输出交给 Rust。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "nondeterministic",
+      "en": "nondeterministic",
+      "zh": "非确定性",
+      "def_zh": "同一个输入可能产生不同输出。Claude 的回复具有这种性质，所以两份输出不同不一定是 bug。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "replay",
+      "en": "replay",
+      "zh": "重放",
+      "def_zh": "把同一份模型输出原样交给另一个实现处理。本文用它避免重复调用模型，让 Python 与 Rust 比的是同一份输入。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "checkpointing",
+      "en": "checkpointing",
+      "zh": "检查点",
+      "def_zh": "在请求处理链的每个阶段截取可比较的中间结果，逐步对齐新旧实现；第一处分歧就提示该往哪查代码。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "fingerprint",
+      "en": "fingerprint",
+      "zh": "指纹",
+      "def_zh": "由差异所在片段、位置、长度差和首异字节等特征拼成的摘要，用来把同类 bug 的大量错误记录归成一组。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "inner_loop",
+      "en": "inner loop",
+      "zh": "内层循环",
+      "def_zh": "最快的一层验证循环：智能体在云沙盒里用自己写的请求或假模型输出，在秒级检查一次编辑是否消除了差异。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "outer_loop",
+      "en": "outer loop",
+      "zh": "外层循环",
+      "def_zh": "较慢的一层验证循环：在影子的生产流量上按请求类型比较带与不带修复的构建，确认 bug 的指纹是否消失。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "memory_loop",
+      "en": "memory loop",
+      "zh": "记忆循环",
+      "def_zh": "把人工纠正和反复出错的经验保存为规则、测试或合并检查，供后续每个智能体阅读，避免重犯同样的错。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "assertion",
+      "en": "assertion",
+      "zh": "断言",
+      "def_zh": "测试里对结果作出的判断条件。移植时测试若被弱化，错误代码也可能「通过」。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "verification_signal",
+      "en": "verification signal",
+      "zh": "验证信号",
+      "def_zh": "验证结果里能告诉 Claude 哪里错了的反馈。本文花了很多工夫，把生产系统的差异做成这种可行动的密集信号。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "lint",
+      "en": "lint",
+      "zh": "静态检查规则",
+      "def_zh": "代码的静态检查工具或规则，用来在测试之外自动抓出有问题的写法。本文里团队把评审反复指出的模式做成 lint，禁止它们再出现。",
+      "analogy_zh": ""
+    },
+    {
+      "key": "extended_thinking",
+      "en": "extended thinking",
+      "zh": "扩展思考",
+      "def_zh": "Claude 在正式回答前先做一段内部推理再作答的模式（API 的 extended thinking 功能）。本文把它列为比较请求时要记录的 API 功能之一。",
+      "analogy_zh": ""
+    }
+  ]
+}

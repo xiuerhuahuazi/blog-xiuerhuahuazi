@@ -1,0 +1,78 @@
+{
+  "id": "why-we-care",
+  "num": "05",
+  "level": 2,
+  "head_en": "Why we care",
+  "head_zh": "为什么这很重要",
+  "gist_zh": "榜单上的小分差可能来自真实能力差，也可能来自更强硬件、更走运的时段，或二者兼有。作者呼吁把资源配置当作一等实验变量来记录和控制；在方法论标准化前，对本篇数据而言，排行榜上低于 3 个百分点的差距值得保持怀疑——这是基于实测的警示，不是通用阈值。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "These findings have practical consequences beyond eval infrastructure.",
+          "这些发现的实际影响不限于评测基础设施。"
+        ],
+        [
+          "Benchmark scores are increasingly used as decision-making inputs, but this increased attention (and reliance) hasn’t always come with corresponding rigor in how they’re run or reported.",
+          "基准分数越来越多地被用作决策输入，但这种与日俱增的关注（以及依赖）并不总是伴随着在运行方式或报告方式上的同等严谨。"
+        ],
+        [
+          "As things stand today, a 2-point lead on a leaderboard might reflect a genuine capability difference, or it might reflect that one eval ran on beefier hardware, or even at a luckier time of day, or both.",
+          "就现状而言，排行榜上 2 个百分点的领先，可能反映真实的能力差异，也可能反映其中一次评测跑在更强劲的硬件上，甚至只是碰上了更走运的时段，或两者兼有。"
+        ],
+        [
+          "Without published (or standardized) setup configurations, it’s hard to tell from the outside unless interested parties go the extra mile to reproduce objective results under identical conditions.",
+          "如果没有公开（或标准化）的环境配置，外部人士就很难分辨，除非有关各方愿意多花力气，在完全相同的条件下复现客观结果。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "For labs like Anthropic, the implication is that resource configuration for agentic evals should be treated as a first-class experimental variable, documented and controlled with the same rigor as prompt format or sampling temperature.",
+          "对 Anthropic 这样的实验室来说，这意味着智能体评测的资源配置应当被当作一等实验变量：像提示词格式或采样温度那样被记录和控制，并保持同样的严谨。"
+        ],
+        [
+          "For benchmark maintainers, publishing recommended resource specs (as Terminal-Bench 2.0 does) can go a long way, while specifying enforcement methodology would close the gap we identified.",
+          "对基准维护者来说，公布推荐的资源规格（Terminal-Bench 2.0 就是这样做的）大有帮助；如果能进一步说明执行方式，就能补上我们发现的缺口。"
+        ],
+        [
+          "And for anyone consuming benchmark results, the core takeaway is that small score differences on agentic evals carry more uncertainty than the precision of the reported numbers suggests—especially as some confounders are simply too hard to control for.",
+          "而对于任何使用基准结果的人，核心结论是：智能体评测上的小分差所携带的不确定性，比所报告数字的精确程度所暗示的更大——尤其因为某些混杂因素实在太难控制。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Until resource methodology is standardized, our data suggests that leaderboard differences below 3 percentage points deserve skepticism until the eval configuration is documented and matched.<sup class='tn' data-note='N10'>10</sup>",
+          "在资源方法论标准化之前，我们的数据表明：在评测配置被记录且对齐之前，排行榜上低于 3 个百分点的差距都值得存疑。<sup class='tn' data-note='N10'>10</sup>"
+        ],
+        [
+          "The observed spread across the moderate range of resource configurations in Terminal-Bench is just below 2 percentage points.",
+          "在 Terminal-Bench 的中等资源配置区间内，我们观察到的分数跨度仅略低于 2 个百分点。"
+        ],
+        [
+          "Naive binomial confidence intervals already span 1-2 percentage points; the infrastructure confounders we document here stack on top of that, not within it.<sup class='tn' data-note='N11'>11</sup>",
+          "即使是最朴素的二项分布置信区间，跨度也已有 1–2 个百分点；我们在此记录的基建混杂因素是叠加在它之上，而不是包含在其中。<sup class='tn' data-note='N11'>11</sup>"
+        ],
+        [
+          "At the extremes of the allocation range, the spread reaches 6.",
+          "在分配区间的两个极端，跨度达到 6 个百分点。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "A few-point lead might signal a real capability gap—or it might just be a bigger VM.",
+          "几个百分点的领先，可能意味着真实的能力差距——也可能只是多用了一台更大的虚拟机。"
+        ]
+      ]
+    }
+  ]
+}

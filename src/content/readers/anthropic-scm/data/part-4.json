@@ -1,0 +1,126 @@
+{
+  "id": "how",
+  "num": "03",
+  "level": 2,
+  "head_en": "How Scion works",
+  "head_zh": "Scion 是怎么工作的",
+  "gist_zh": "本节要点（译者所加）：先讲数据模型（changeset 加派生数据），再讲扩展方式（服务端只是一层可缓存的计算，客户端按需递归取树）。两条都围绕「任何地方都没有一份完整副本」这个前提。",
+  "blocks": [
+    { "t": "p", "s": [
+      ["It’s helpful to understand how these principles came together in practice when building Scion.",
+       "看看这些原则在构建 Scion 时是怎么落到实处的，会很有帮助。"],
+      ["These insights can apply to other source control systems or, more broadly, to other stages of the software development lifecycle.",
+       "这些经验也适用于其他版本控制系统，或者更广泛地说，适用于软件开发生命周期的其他阶段。"]
+    ]},
+    { "t": "h3", "en": "Data structures", "zh": "数据结构" },
+    { "t": "p", "s": [
+      ["In Scion, the unit of work is a “changeset,” an entry in a write-ahead log.",
+       "在 Scion 里，工作单元是「变更集（changeset）」，也就是预写日志（write-ahead log）里的一条记录。"],
+      ["A changeset stores most of what you’d expect from a commit in git.",
+       "变更集存了你在 git 的提交里预期会有的大部分内容。"],
+      ["But where a git commit stores a pointer to the tree, a changeset stores a list of the files that changed relative to its first parent<sup class='fn'>1</sup>, along with content-addressed pointers to the compressed file contents in blob storage.",
+       "但 git 提交存的是指向目录树（tree）的指针，变更集存的是「相对第一个父提交发生了改动的文件列表」<sup class='fn'>1</sup>，外加指向数据块（blob）存储中压缩文件内容的内容寻址指针。"],
+      ["Changesets are created server-side and are available everywhere, instantly.",
+       "变更集在服务端创建，随即在任何地方都能拿到。"]
+    ]},
+    { "t": "fig", "fig": "fig3" },
+    { "t": "p", "s": [
+      ["This structure lets us accept changesets with very high throughput because there are no packfiles to accept, no locking or cross-server coordination, and no refs to move around.",
+       "这个结构让我们能以极高吞吐接收变更集：没有打包文件（packfile）要接收，没有加锁或跨服务器协调，也没有 ref 要挪动。"],
+      ["Scion does technically support refs, but since neither creating nor fetching commits involves them, moving one is a compare-and-swap on a single Spanner row that happens separately from creating changesets.",
+       "Scion 在技术上确实支持 ref，但由于创建和拉取提交都不涉及它们，移动一个 ref 只是对 Spanner 中单行做一次比较并交换（compare-and-swap），与创建变更集分开进行。"]
+    ]},
+    { "t": "p", "s": [
+      ["A changeset records only what’s changed, so on its own, it can’t quickly answer questions like who last edited a line or which commits affected a file.",
+       "变更集只记录「变了什么」，所以单靠它，没法快速回答「某一行最后是谁改的」「哪些提交影响过某个文件」这类问题。"],
+      ["To answer those, Scion builds additional data structures from the changesets, including dedicated structures for file blame and path history and skip lists for the commit graph.",
+       "为了回答这些问题，Scion 会从变更集再构建一些附加的数据结构，包括专门用于文件 blame 与路径历史的结构，以及用于提交图的跳表（skip list）。"],
+      ["We call everything that isn’t directly part of the changeset “derived data,” and we compute it all through one generic mechanism.",
+       "所有不属于变更集本身的东西，我们统称为「派生数据」，并且全部通过同一套通用机制算出。"],
+      ["Each type of derived data is defined recursively, so its value for a changeset is computed from its values for that changeset’s parents.",
+       "每一类派生数据都用递归方式定义：某个变更集上的取值，由它各个父提交上的取值算出来。"]
+    ]},
+    { "t": "p", "s": [
+      ["This mechanism has three benefits.",
+       "这套机制有三个好处。"],
+      ["First, we can easily add a new type of derived data when a new data structure would make some operation faster.",
+       "第一，当某种新数据结构能让某个操作更快时，我们可以很容易地新增一类派生数据。"],
+      ["Second, for each type, we can choose whether to compute it eagerly or defer the work, so we avoid materializing data we don’t need.",
+       "第二，对每一类数据，我们可以选择是立即算还是推迟算，从而避免物化那些并不需要的数据。"],
+      ["And third, because the client never sees the internals of these data structures, we can optimize them without changing the client.",
+       "第三，因为客户端从来看不到这些数据结构的内部，我们可以优化它们而不必改动客户端。"],
+      ["We’ve added new types of derived data many times as the system has grown, such as new indices for performing copy detection or path-based file search.",
+       "随着系统成长，我们已多次新增派生数据类型，比如用于做复制检测、或基于路径的文件搜索的新索引。"]
+    ]},
+    { "t": "h3", "en": "Scaling Scion", "zh": "扩展 Scion" },
+    { "t": "p", "s": [
+      ["A small fleet of Scion servers provides source control APIs for any operation a client needs, such as getting changesets, computing diffs, finding merge bases, and fetching blobs.",
+       "一小群 Scion 服务器为客户端需要的任何操作提供版本控制 API，比如取变更集、算差异、找合并基线、拉取数据块。"],
+      ["All source control data is content-addressed, so a piece of data never changes once it’s stored, and any server can cache it without checking with the others.",
+       "所有版本控制数据都是内容寻址的，所以一份数据一旦存下就永不改变，任何服务器都可以缓存它，不需要和其他服务器核对。"],
+      ["As a result, the servers are horizontally scalable and require little coordination.",
+       "因此，这些服务器可以水平扩展，且几乎不需要协调。"],
+      ["They are essentially large caches that can also compute derived data on the fly and write the results back to Spanner.",
+       "它们本质上就是一批大缓存，同时还能即时计算派生数据，并把结果写回 Spanner。"]
+    ]},
+    { "t": "p", "s": [
+      ["Scion’s many consumers no longer need to maintain local repositories of their own.",
+       "Scion 的众多使用方不再需要各自维护本地仓库。"],
+      ["Fetching and maintaining the repository used to be a significant maintenance burden for CI jobs or tools that needed to ask source control questions, particularly about commit ancestry and blame.",
+       "过去，对那些需要向版本控制提问（尤其是问提交祖先关系和 blame）的 CI 作业或工具来说，拉取并维护仓库是一大块维护负担。"],
+      ["Early in the migration, before we had our own client, repo format, or protocols, Scion only answered these “metadata” queries.",
+       "迁移早期，在我们还没有自己的客户端、仓库格式和协议之前，Scion 只回答这些「元数据」查询。"],
+      ["Fetching file contents and materializing working copies are far more data-intensive operations, and they needed a design of their own.",
+       "而拉取文件内容、物化工作副本是数据密集得多的操作，需要单独设计。"]
+    ]},
+    { "t": "p", "s": [
+      ["Scion’s scn client<sup class='tn' data-note='N5'>5</sup> deviates from git’s fetch protocols in several important ways and, as a result, lends itself to a highly scalable architecture that requires significantly less CPU than git servers.",
+       "Scion 的 scn 客户端<sup class='tn' data-note='N5'>5</sup>在几个重要方面偏离了 git 的 fetch 协议，因此很适合一种高度可扩展的架构，所需的 CPU 也明显少于 git 服务器。"],
+      ["Scion’s negotiation doesn’t tell the server what the client already has; instead, it operates exclusively on trees and blobs the client wants.",
+       "Scion 的协商过程不告诉服务器「客户端已经有什么」；它只围绕客户端想要的那些目录树和数据块进行操作。"],
+      ["Starting from a root tree, the client checks its local store for missing trees and requests them recursively, then repeats the process for blobs.",
+       "客户端从根目录树开始，检查本地存储里缺哪些树，再递归地请求它们，然后对数据块重复同样的过程。"],
+      ["Every request is for a specific object that never changes, so any cache can answer it, and the architecture closely resembles traditional tiered caches.",
+       "每个请求都是针对一个永不改变的具体对象，所以任何缓存都能应答，整体架构非常像传统的分层缓存。"],
+      ["The process is also efficient and resumable, because there is no single multi-gigabyte packfile response.",
+       "这个过程还高效、可断点续传，因为它没有一个几 GB 的打包文件响应要一口气传完。"],
+      ["Sparse and even virtualized checkouts don’t need special support, because the client simply doesn’t ask for trees it doesn’t want.",
+       "稀疏检出、乃至虚拟化检出都不需要特殊支持，因为客户端压根不会去要它不想要的树。"]
+    ]},
+    { "t": "p", "s": [
+      ["In the fleet, the client talks over a socket to a daemon, scion-daemon, that stores objects for the whole node.",
+       "在这个服务器集群里，客户端通过 socket 与一个守护进程（daemon）对话，它叫 scion-daemon，为整个节点存储对象。"],
+      ["Most of our nodes need access to the monorepo, and jobs on the same node reuse most of the same objects.",
+       "我们大多数节点都需要访问这个单体仓库，而同一节点上的作业复用的是同一批对象中的大部分。"],
+      ["Each daemon starts from a periodically refreshed snapshot, then talks only to the tree and blob cache servers in its region, called scion-cache.",
+       "每个守护进程都从一个定期刷新的快照起步，之后只和本区域的树与数据块缓存服务器通信，这些服务器叫 scion-cache。"],
+      ["These cache servers stream objects directly from memory, in the disk format that the daemon will consume, so they don’t need to spend time computing the client’s missing objects or performing delta compression.",
+       "这些缓存服务器直接从内存里把对象流式发出，用的就是守护进程将要读取的磁盘格式，因此它们不必花时间去算客户端缺哪些对象、也不必做增量压缩。"],
+      ["When a cache is missing an object, it asks the authoritative scion-servers, which read from Spanner or cloud storage as needed.",
+       "当某个缓存缺少对象时，它会去问权威的 scion-servers，后者按需从 Spanner 或云存储读取。"]
+    ]},
+    { "t": "p", "s": [
+      ["The scion-daemon, scion-cache, and scion-server all respond to identical RPCs for this protocol, so the client doesn’t need to know the cache topology.",
+       "scion-daemon、scion-cache 和 scion-server 对这个协议都能应答同一套远程过程调用（RPC），所以客户端不需要知道缓存拓扑。"],
+      ["Any tier could theoretically talk to any other, but we strictly enforce the tiering to isolate failure domains.",
+       "理论上任何一层都可以和任何其他层通信，但我们严格强制分层，以隔离故障域。"],
+      ["We want to avoid a situation where a failure in a regional scion-cache overwhelms the upstream scion-servers and brings down the entire system.",
+       "我们要避免的正是这种情况：某个区域的 scion-cache 出故障，把上游的 scion-servers 压垮，进而拖垮整个系统。"]
+    ]},
+    { "t": "fig", "fig": "fig4" },
+    { "t": "p", "s": [
+      ["Each tier of this system maintains a cache hit rate of over 99% and does not require long-lived state, so it’s easy to scale up if needed.",
+       "这套系统的每一层缓存命中率都在 99% 以上，也不需要长期存活的状态，所以需要时很容易扩容。"],
+      ["Our Scion infrastructure footprint is now 200x smaller than our previous git mirroring infrastructure in terms of CPU and memory requirements.",
+       "就 CPU 和内存需求而言，我们现在的 Scion 基础设施规模只有之前 git 镜像基础设施的 1/200。"],
+      ["CI and research jobs check out code two orders of magnitude faster<sup class='tn' data-note='N6'>6</sup> (in seconds rather than minutes), which frees up a sizable amount of capacity across the fleet; CI alone realized a 25% CPU capacity win.",
+       "CI 与研究作业检出代码的速度快了两个数量级<sup class='tn' data-note='N6'>6</sup>（从分钟级变成秒级），这在整个集群里释放出相当可观的容量；仅 CI 一项就省出了 25% 的 CPU。"],
+      ["Neither clients nor caches need to perform repository maintenance, which simplifies the lifecycle management of our jobs.",
+       "客户端和缓存都不需要做仓库维护，这让我们作业的生命周期管理简单了很多。"]
+    ]},
+    { "t": "foot", "n": 1, "s": [
+      ["Storing changed files relative to the first parent of a merge is a stylistic choice; in practice, we’ve found that people only care about history or blame for commits on the main line in trunk-based development in a monorepo.",
+       "把改动文件按「相对合并的第一个父提交」来存，是一种风格上的选择；实践中我们发现，在单体仓库的主干开发（trunk-based development）下，人们只关心主线上提交的历史和 blame。"]
+    ]}
+  ]
+}

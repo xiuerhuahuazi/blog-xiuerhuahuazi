@@ -1,0 +1,60 @@
+{
+  "id": "intro",
+  "num": "",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "",
+  "blocks": [
+    {
+      "t": "callout",
+      "s": [
+        [
+          "Claude Code can now write and orchestrate its own multi-agent harness on the fly.",
+          "Claude Code 现在可以临场写出并调度自己的多智能体运行框架。"
+        ],
+        [
+          "Here's how dynamic workflows work, and the patterns that get the most out of them.",
+          "下面讲动态工作流怎么运作，以及最能发挥它的几种模式。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Last week, we released <a data-link='L1'>dynamic workflows</a> in Claude Code.",
+          "上周我们在 Claude Code 里发布了<a data-link='L1'>动态工作流（dynamic workflows）</a>。"
+        ],
+        [
+          "Claude can now write its own <a data-link='L2'>harness</a> on the fly, custom-built for the task at hand.",
+          "Claude 现在能按眼前的任务，临场写一套专属的<a data-link='L2'>运行框架（harness）</a>。"
+        ],
+        [
+          "While the default <a data-link='L3'>Claude Code</a> harness is built for coding, it is also useful for many other types of tasks because, as it turns out, many tasks resemble coding tasks.",
+          "默认的 <a data-link='L3'>Claude Code</a> 运行框架是为写代码打造的，但它对很多其他类型的任务同样好用——因为事实证明，很多任务本来就长得像编码任务。"
+        ],
+        [
+          "But there are certain classes of tasks where we have had to build custom harnesses on top of Claude Code to achieve peak performance such as <a data-link='L4'>Research</a>, <a data-link='L5'>security analysis</a>, <a data-link='L6'>agent teams</a>, or <a data-link='L7'>Code Review</a>.",
+          "但有几类任务，我们必须在 Claude Code 之上自建运行框架才能达到最佳效果，比如<a data-link='L4'>研究</a>、<a data-link='L5'>安全分析</a>、<a data-link='L6'>智能体团队</a>，或<a data-link='L7'>代码审查</a>。"
+        ],
+        [
+          "Workflows allow you to dynamically create harnesses built on top of Claude Code that enable Claude to solve all of those problems more natively.",
+          "工作流让你能在 Claude Code 之上动态创建运行框架，让 Claude 更原生地解决这些问题。"
+        ],
+        [
+          "You can also share and reuse these workflows with others.",
+          "你还可以把这些工作流分享给别人、重复使用。"
+        ],
+        [
+          "In this article, I’ll cover my initial workflows experiences and learnings so you can best take full advantage.",
+          "本文会讲我最初使用工作流的经验和心得，帮你把它用到最充分。"
+        ],
+        [
+          "Keep in mind, best practices are still developing: dynamic workflows often use more tokens and are best suited for complex, high value tasks.",
+          "先提醒一句：最佳实践还在形成中——动态工作流往往更费 token，最适合复杂、高价值的任务。"
+        ]
+      ]
+    }
+  ]
+}

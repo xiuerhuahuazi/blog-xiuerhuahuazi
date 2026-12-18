@@ -1,0 +1,49 @@
+{
+  "id": "earning",
+  "num": "11",
+  "level": 2,
+  "head_en": "Earning each zero",
+  "head_zh": "把每一个零挣到手",
+  "gist_zh": "每加一个零都要有凭证：先看回滚率，再看决策耗时，最后看你是否真的按时砍掉该砍的东西。检查跟不上，就别加零。",
+  "blocks": [
+    {
+      "t": "fig",
+      "fig": "fig15"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Track one signal for each constraint: revert rate for verification, time from evidence to decision for deciding, and the share of missed-threshold experiments you actually kill on time for killing.",
+          "每个约束各追一个信号：验证看回滚率，决策看从拿到证据到拍板的时间，砍掉看「没达阈值、又真按时砍掉」的实验占比。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Revert rate is your slop meter, so watch it first.",
+          "回滚率是你的垃圾产出计量表，先盯它。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig16"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "If you're adding a zero and the revert rate is climbing, go back a level and build the checks you skipped.",
+          "如果你正在加一个零、而回滚率在爬升，就退回去一级，把跳过的检查补上。"
+        ],
+        [
+          "Only add zeros as fast as your checks can keep up.",
+          "加零的速度，只能和检查跟得上的速度一样快。"
+        ]
+      ]
+    }
+  ]
+}

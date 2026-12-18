@@ -1,0 +1,130 @@
+{
+  "figures": [
+    {
+      "id": "fig1",
+      "alt_en": "FIG A The three building blocks of a workflow script: agent() spawns one subagent; parallel() and pipeline() compose many.",
+      "title_zh": "三块积木：agent / parallel / pipeline",
+      "caption_zh": "工作流脚本只有三块基本积木：agent() 派生一个子智能体，parallel() 与 pipeline() 把多个调用组合起来。上半部分写的是 agent(prompt, opts) 的选项：prompt 是唯一必填输入，schema 让它返回校验过的 JSON，model 在 opus / sonnet / haiku 之间选，isolation 决定跑在 worktree 还是 remote，agentType 用来选某个子智能体。下半部分才是组合：parallel() 扇出并等全部结束，pipeline() 逐项往下走。",
+      "how_to_read": [
+        "上半部分是 `agent(prompt, opts)`：`prompt` 是唯一必填项，`schema` 让返回值必须是校验过的 JSON，`model` 在 opus / sonnet / haiku 之间挑，`isolation` 决定跑在 worktree 还是 remote。",
+        "`agentType` 那一栏指的是可以指定某个已定义的子智能体，而不是临时起一个通用智能体。",
+        "下半部分才是组合：`parallel()` 把多个调用扇出并等全部结束，`pipeline()` 让每一项流式走完同一条链。",
+        "读这张图只需要记住一句话：一个工作流脚本只有三块积木，复杂结构都是它们的组合。"
+      ],
+      "takeaway_zh": "工作流脚本只有三块积木：一个派生、一个并行、一个串流。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig2",
+      "alt_en": "FIG B A static harness runs the same steps for every question; a dynamic workflow is shaped to the one in front of it.",
+      "title_zh": "静态运行框架 vs 动态工作流",
+      "caption_zh": "同一个问题「我们的结账服务要不要换供应商？」，两种处理方式。左边 STATIC HARNESS：跑五次网络搜索、抓结果、验证、汇总，产出一份通用的研究报告（generic research report）。右边 DYNAMIC WORKFLOW：先去读账单代码，再把每个功能对着新供应商的文档逐条查，最后给出一份具体建议（a specific recommendation）。",
+      "how_to_read": [
+        "左边标题是 STATIC HARNESS：五个方框依次是 web search → fetch → verify → summarize，箭头一路向下，终点写着 generic research report。",
+        "右边标题是 DYNAMIC WORKFLOW：第一格换成「读账单代码」，第二格是「逐条对着新供应商文档核对」，终点写着 a specific recommendation。",
+        "同一句问题（顶部那句 Should we migrate…）在两侧被处理成两种产物，这就是「通用 vs 专用」的差别。",
+        "注意两边的分支数量：静态是固定五步，动态多出一路并行核对——成本差异就在这里。"
+      ],
+      "takeaway_zh": "同一句问题，静态框架给通用报告，动态工作流给具体建议。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig3",
+      "alt_en": "FIG C Six workflow patterns Claude composes from.",
+      "title_zh": "六种可组合的工作流模式",
+      "caption_zh": "六宫格，每格一个模式：Classify-And-Act（先分类再行动）、Fanout-And-Synthesize（扇出再汇总）、Adversarial Verification（对抗性验证）、Generate-And-Filter（生成再筛选）、Tournament（锦标赛）、Loop Until Done（循环到完成为止）。标题就是模式名，格子里是极简示意。",
+      "how_to_read": [
+        "六个格子的标题分别是 Classify-And-Act、Fanout-And-Synthesize、Adversarial Verification、Generate-And-Filter、Tournament、Loop Until Done。",
+        "前两个是「分工」类：先分类再路由，或先扇出再汇总；第三、四个是「互相审查」类：一个挑错，一个筛优。",
+        "Tournament 那格画的是两两比较的淘汰结构；Loop Until Done 那格画的是带回环的箭头，直到满足停止条件。",
+        "六格之间没有箭头，说明它们可以自由组合——真实工作流常常是「先分类，再扇出，最后对抗性验证」。"
+      ],
+      "takeaway_zh": "六种模式可以单独用，更常被组合起来用。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig4",
+      "alt_en": "FIG D Deep verification: one checker agent per factual claim, with an optional source auditor behind each.",
+      "title_zh": "深度验证：每条论断一个检查者",
+      "caption_zh": "一份报告（Report）先进 Claim extractor，被拆成若干条论断，再扇出到 Claim checker 1..N；每个检查者后面可选挂一个 Source auditor 核实来源，最后汇成 Verified report。",
+      "how_to_read": [
+        "最左边是 Report（一份待核对的报告），第一个处理节点是 Claim extractor。",
+        "从 extractor 向右扇出到 Claim checker 1 到 N，每个检查者只负责一条论断。",
+        "每个 checker 后面挂着一个可选的 Source auditor，用来核实这条论断的来源质量。",
+        "所有分支最后汇成一个 Verified report——这就是「一条论断一个智能体」的物理形态。"
+      ],
+      "takeaway_zh": "一条论断一个检查者，来源质量再单独审。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig5",
+      "alt_en": "FIG E A tournament sort: every comparison gets a fresh agent, so no single context has to hold all 1,000 items.",
+      "title_zh": "锦标赛排序：1,000 条怎么排",
+      "caption_zh": "1,000 条条目进入对阵图：第一轮两两配对，每次比较都用一个全新的智能体；胜者进第二轮、再比、最后一决胜负，输出是排好序的列表（Sorted）。关键是没有任何一个上下文需要装下全部 1,000 条。",
+      "how_to_read": [
+        "最左边是 1,000 items 进入对阵图，第一轮把它们两两配对。",
+        "每一场比较旁边都标着 fresh agent：比较双方不共享上下文，避免被上一场的印象污染。",
+        "胜者向上进入第二轮、半决赛、决赛，路径是一条收窄的漏斗。",
+        "最右边输出 Sorted：全程没有任何一个上下文需要装下全部 1,000 条。"
+      ],
+      "takeaway_zh": "比较次数变多，但没有任何一个上下文被撑爆。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig6",
+      "alt_en": "FIG F Rule-by-rule review: one verifier per rule in a clean context, then a skeptic filters the flags.",
+      "title_zh": "按规则逐条审查，再由怀疑者复核",
+      "caption_zh": "左边是一份 diff：+142 行、−87 行。中间是五条规则，一条规则一个验证智能体；其中两条在 line 42 和 line 90 上标了红，其余回来说干净。右边是一个 skeptic（怀疑者）智能体，逐条重读这些标记，把真违规和误报分开，最后只剩 Confirmed violations。",
+      "how_to_read": [
+        "左边是 diff：+142 行新增、−87 行删除，中间五条规则各配一个 verifier 智能体。",
+        "被标红的两处落在 line 42 与 line 90，其余三条回来说「干净」。",
+        "右边的 skeptic 智能体逐条重读这些标记，判「真违规」还是「误报」。",
+        "终点写着 Confirmed violations only——留下来的才是要改的。"
+      ],
+      "takeaway_zh": "先逐条查，再让怀疑者过滤误报。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig7",
+      "alt_en": "FIG G Quarantine, then act: reader agents touch untrusted content with no privileges; the actor agent only ever sees their summaries.",
+      "title_zh": "先隔离，再行动",
+      "caption_zh": "左边 Quarantine zone（隔离区）：不可信的支持工单、bug 报告、用户反馈进来，里面只有只读工具；reader agents 负责分类、跟已跟踪项去重、只输出结构化摘要。右边 Trusted zone（可信区）：持有高权限工具的 actor agent 只看到这些摘要，据此采取动作。",
+      "how_to_read": [
+        "左边 Quarantine zone：不可信的工单、bug 报告、用户反馈进来，框内工具标着 read-only。",
+        "中间的 reader agents 负责分类、去重，只输出结构化摘要——它们没有任何写权限。",
+        "右边 Trusted zone 里是 actor agent，工具是高权限的，但它只看到左边递过来的摘要。",
+        "两个区域之间是一堵明确的墙：读不可信内容的人，不能同时拥有动手的权限。"
+      ],
+      "takeaway_zh": "读不可信内容的人不许动手，动手的人只读摘要。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig8",
+      "alt_en": "FIG H The dynamic workflows panel — press s to save a run as a reusable workflow.",
+      "title_zh": "Dynamic workflows 面板",
+      "caption_zh": "Claude Code 里的 Dynamic workflows 面板列出三次运行：review-changes（14 个智能体、482k token、6m 12s）、find-flaky-tests（6 个智能体，仍在运行）、deep-research（22 个智能体、1.1M token、11m 3s）。底部是按键提示：select、enter view、s save、esc 退回。",
+      "how_to_read": [
+        "三行分别是 review-changes（14 agents、482k tokens、6m 12s）、find-flaky-tests（6 agents，仍在跑）、deep-research（22 agents、1.1M、11m 3s）。",
+        "每行都给出智能体数量与 token 总量，这是判断「这个工作流值不值」最直接的两个数。",
+        "底部按键提示：select 选择、enter view 进入查看、s save 存成可复用工作流、esc 退回。",
+        "「s save」就是正文那句「按 s 保存」的出处。"
+      ],
+      "takeaway_zh": "面板上两个数最有用：几个智能体、花了多少 token。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig9",
+      "alt_en": "A skill folder at ~/.claude/skills/deep-verify/ containing SKILL.md, verify-claims.workflow.js and rubric.md, beside the SKILL.md contents, which reference./verify-claims.workflow.js to check each claim with its own subagent.",
+      "title_zh": "用技能分发工作流",
+      "caption_zh": "一个技能文件夹 ~/.claude/skills/deep-verify/，里面三样东西：SKILL.md、verify-claims.workflow.js、rubric.md；右边是 SKILL.md 的内容，它引用 ./verify-claims.workflow.js，让每一条 claim 各自用一个子智能体去查。",
+      "how_to_read": [
+        "左边是 ~/.claude/skills/deep-verify/ 目录：SKILL.md、verify-claims.workflow.js、rubric.md 三个文件。",
+        "右边是 SKILL.md 的内容，其中一行写着 ./verify-claims.workflow.js。",
+        "这条相对路径让技能指向同目录下的工作流脚本——分发靠的就是这个引用。",
+        "rubric.md 是给每条 claim 打分的判据，说明技能可以把「脚本 + 标准」一起打包。"
+      ],
+      "takeaway_zh": "技能把脚本与判据打包，靠一条相对路径接通。",
+      "frame_note_zh": ""
+    }
+  ]
+}

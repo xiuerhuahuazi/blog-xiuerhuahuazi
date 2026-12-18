@@ -1,0 +1,215 @@
+{
+  "id": "looking-ahead",
+  "num": "04",
+  "level": 2,
+  "head_en": "Looking ahead",
+  "head_zh": "展望未来",
+  "gist_zh": "迁移像同时造一艘与旧船同步航行、同步换木板的「忒修斯之船」：旧服务继续演进，新服务保持功能一致，乘客分批转移。作者总结：验证是新的瓶颈；要精心设计验证信号，搭建可让 Claude 自主行动的简单循环，并让人逐步退到边缘，只保留关键判断与规则制定。最终单请求 CPU 约降 70%、首 token 中位数约降 20%。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "It’s increasingly feasible to migrate production systems with Claude, either for better performance or security, without taking an API offline or slowing feature development.",
+          "如今，用 Claude 迁移生产系统正变得越来越可行——无论动机是更好的性能还是安全性，都可以不让 API 下线，也不拖慢功能开发。"
+        ],
+        [
+          "Now that the hard part is no longer writing new code, we need to build sufficient confidence that the new system behaves like the old one.",
+          "既然难的不再是写新代码，我们就需要建立足够的信心，确信新系统的行为与旧系统一致。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The usual approach to migration is a bit like rebuilding the Ship of Theseus, in which the old ship was replaced plank by plank.<sup class='tn' data-note='N10'>10</sup>",
+          "通常的迁移方式有点像重建「忒修斯之船」：旧船被一块木板一块木板地替换掉。<sup class='tn' data-note='N10'>10</sup>"
+        ],
+        [
+          "Generally it’s been possible to replace planks while the ship still sails, but changing too many planks at once requires coming into dock.",
+          "一般来说，船还在航行时换几块木板是可行的，但一次换太多木板就必须进船坞。"
+        ],
+        [
+          "To fully stretch the metaphor, Claude now makes it possible to build an identically functioning ship alongside the first—even as the first keeps sailing and having its planks replaced.",
+          "把这个比喻用到底：Claude 现在能让我们在第一艘船旁边再造一艘功能完全相同的船——即使第一艘船仍在航行、仍在换木板。"
+        ],
+        [
+          "Agents kept the new ship in step as the old one changed, and we kept checking that the two behaved the same.",
+          "旧船变化时，智能体让新船保持同步；我们则持续检查两艘船的行为是否相同。"
+        ],
+        [
+          "Once we trusted that they did, we moved the passengers over a few at a time.",
+          "一旦我们相信两艘船的行为确实相同，就开始一次把几位乘客挪到新船上。"
+        ],
+        [
+          "The new ship sails faster and more efficiently than the old one.",
+          "新船比旧船航行得更快、更高效。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Lessons learned",
+      "zh": "经验教训"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Verification is the new bottleneck.</b>",
+          "<b>验证是新的瓶颈。</b>"
+        ],
+        [
+          "Previously, large software projects like migrations were hard to justify because they took too much effort and carried too much risk.",
+          "过去，像迁移这样的大型软件项目很难被论证为值得做，因为它们要花太多精力、承担太多风险。"
+        ],
+        [
+          "But if writing code is no longer the bottleneck, the main constraint becomes how quickly you can verify results.",
+          "但如果写代码不再是瓶颈，主要的约束就变成了你能多快验证结果。"
+        ],
+        [
+          "In general, ambition can be increased as long as there’s a way for Claude to verify correctness.",
+          "总的来说，只要存在让 Claude 验证正确性的办法，目标就可以定得更大。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Verification is how you earn confidence.</b>",
+          "<b>验证是你赢得信心的方式。</b>"
+        ],
+        [
+          "In math, we use a proof assistant to verify that each step of a proof Claude wrote is valid.",
+          "在数学里，我们用证明助手来验证 Claude 写出的证明的每一步都有效。"
+        ],
+        [
+          "For software, tests or <a data-link='L4'>formal verification</a> can help us gain similar confidence.<sup class='tn' data-note='N11'>11</sup>",
+          "对于软件，测试或<a data-link='L4'>形式化验证</a>可以帮助我们获得类似的信心。<sup class='tn' data-note='N11'>11</sup>"
+        ],
+        [
+          "But when these checks aren’t enough, a production system itself can also be a verifier.",
+          "但当这些检查还不够时，生产系统本身也可以充当验证器。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Carefully design the verification signal.</b>",
+          "<b>仔细设计验证信号。</b>"
+        ],
+        [
+          "A verifier provides a signal that Claude can act on.",
+          "验证器提供一种 Claude 可以据以行动的信号。"
+        ],
+        [
+          "We can calibrate this signal to show Claude where things went wrong.",
+          "我们可以校准这个信号，向 Claude 指出事情在哪里出了错。"
+        ],
+        [
+          "Where a proof assistant points to the failing step or a test names the failing case, a production system often offers no such signal by default.",
+          "证明助手会指出失败的步骤，测试会点名失败的用例；相比之下，生产系统默认往往不提供这样的信号。"
+        ],
+        [
+          "Much of our effort for this project went to building such a signal.",
+          "这个项目的大部分精力，都花在构建这样一种信号上。"
+        ],
+        [
+          "In this case, checkpoints located each difference in the code and fingerprints helped tell one bug from another.",
+          "在这个项目里，检查点定位了代码中每一处差异的位置，而指纹帮助区分不同的 bug。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Build loops that let Claude autonomously act on the signal.</b>",
+          "<b>建立循环，让 Claude 能自主地根据信号行动。</b>"
+        ],
+        [
+          "Our inner loop was fast and ran locally in a sandbox.",
+          "我们的内层循环很快，在本地沙盒中运行。"
+        ],
+        [
+          "Agents tested hypotheses in seconds using requests they wrote themselves.",
+          "智能体用自己写的请求，几秒钟就能测试一个假设。"
+        ],
+        [
+          "The outer loop was slower and checked fixes on shadowed production traffic.",
+          "外层循环较慢，在影子生产流量上检查修复的效果。"
+        ],
+        [
+          "The outermost loop was just prose, with corrections saved as rules in memory that could be read by every agent later in the process.<sup class='tn' data-note='N12'>12</sup>",
+          "最外层的循环只是一些文字：纠正被保存为记忆里的规则，供流程后续的每个智能体阅读。<sup class='tn' data-note='N12'>12</sup>"
+        ],
+        [
+          "Together, these loops allowed us to migrate the Messages API to Rust, which uses about 70% less CPU per request and reduces median time to first token by about 20% (Figure 15).",
+          "这些循环共同让我们把 Messages API 迁到了 Rust：每个请求消耗的 CPU 减少约 70%，首 token 时间中位数缩短约 20%（图 15）。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig15"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Keep the loops simple, so they scale with Claude’s capability.</b>",
+          "<b>让循环保持简单，这样它们才能随着 Claude 能力的提升而扩展。</b>"
+        ],
+        [
+          "We tried to put human judgment only into what counted as correct; otherwise we left it up to Claude how to get there.",
+          "我们尽量只把人的判断放进「什么算正确」里；至于怎么达到正确，则交给 Claude 自己决定。"
+        ],
+        [
+          "Agents chose which hypotheses to test, how to reproduce each bug, and how to fix it.",
+          "智能体自己选择要测试哪些假设、如何复现每个 bug、以及如何修复。"
+        ],
+        [
+          "The verifiers judged the result.",
+          "验证器负责评判结果。"
+        ],
+        [
+          "Simple loops around strong verifiers allowed us to move productively over time (Figure 16).",
+          "围绕强大的验证器搭建简单循环，让我们能随着时间推移高效地推进（图 16）。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig16"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Move toward outer loops.</b>",
+          "<b>往更外层走：把判断留在外围。</b>"
+        ],
+        [
+          "At first, we had our engineers working inside the inner loop, running Claude and chasing differences themselves.",
+          "起初，我们让工程师待在内层循环里，亲自运行 Claude、追查差异。"
+        ],
+        [
+          "Later, they moved to the seam between loops, helping to steer agents and reviewing fixes in Slack.",
+          "后来，他们移到各层循环之间的接缝，帮助给智能体指方向，并在 Slack 里审查修复。"
+        ],
+        [
+          "But as the system matured, they increasingly moved to the edge, where they could provide the highest leverage, writing the rules and checks that agents worked within.",
+          "但随着系统成熟，他们越来越多地移到边缘位置——那里他们最能放大影响力：编写智能体工作所遵循的规则和检查。"
+        ],
+        [
+          "As Claude grew more intelligent (and as we grew more intelligent at working with it), we evolved from directing Claude to Claude directing itself, relying on humans mainly for important judgment calls.",
+          "随着 Claude 变得更聪明（我们与它协作的本事也在变强），我们从「指挥 Claude」演进到「Claude 指挥自己」，人类主要负责重要的判断。"
+        ]
+      ]
+    }
+  ]
+}

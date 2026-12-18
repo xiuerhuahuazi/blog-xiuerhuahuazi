@@ -1,0 +1,151 @@
+{
+ "id": "reliability",
+ "num": "05",
+ "level": 2,
+ "head_en": "Production reliability and engineering challenges",
+ "head_zh": "生产环境的可靠性与工程挑战",
+ "gist_zh": "上了生产才是真功夫：智能体有状态、错误会复合，所以要从出错处恢复、用重试和检查点兜底；调试靠完整的生产追踪和高层可观测性（只看结构，不看对话内容）；发布用彩虹部署，让新旧版本同时运行、流量逐步切换。目前的同步执行简化了协调，却造成瓶颈；异步能加并行，但要一并处理状态一致性和错误传播。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "In traditional software, a bug might break a feature, degrade performance, or cause outages.",
+     "在传统软件里，一个 bug 可能弄坏某个功能、拖慢性能，或者造成宕机。"
+    ],
+    [
+     "In agentic systems, minor changes cascade into large behavioral changes, which makes it remarkably difficult to write code for complex agents that must maintain state in a long-running process.",
+     "在智能体系统里，小改动会级联成巨大的行为变化；这会让为复杂智能体编写代码变得格外困难——这些智能体必须在长时间运行的进程中维持状态。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Agents are stateful and errors compound.</b> Agents can run for long periods of time, maintaining state across many tool calls.",
+     "<b>智能体是有状态的，错误会累积放大。</b> 智能体可能连续运行很长时间，在多次工具调用之间维持状态。"
+    ],
+    [
+     "This means we need to durably execute code and handle errors along the way.",
+     "这意味着我们需要持久地执行代码，并在一路上处理各种错误。"
+    ],
+    [
+     "Without effective mitigations, minor system failures can be catastrophic for agents.",
+     "没有有效的缓解措施，微小的系统故障对智能体来说都可能是灾难性的。"
+    ],
+    [
+     "When errors occur, we can't just restart from the beginning: restarts are expensive and frustrating for users.",
+     "当错误发生时，我们不能只是从头重启：重启代价高昂，也会让用户感到沮丧。"
+    ],
+    [
+     "Instead, we built systems that can resume from where the agent was when the errors occurred.",
+     "我们的做法是构建能从出错时智能体所在位置继续运行的系统。"
+    ],
+    [
+     "We also use the model’s intelligence to handle issues gracefully: for instance, letting the agent know when a tool is failing and letting it adapt works surprisingly well.",
+     "我们还会利用模型的智能来优雅地处理问题：比如，在某个工具出故障时告知智能体、让它自行调整——效果出奇地好。"
+    ],
+    [
+     "We combine the adaptability of AI agents built on Claude with deterministic safeguards like retry logic and regular checkpoints.",
+     "我们把基于 Claude 的 AI 智能体的适应能力，与确定性的保障措施结合起来，比如重试逻辑和定期的检查点。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Debugging benefits from new approaches.</b> Agents make dynamic decisions and are non-deterministic between runs, even with identical prompts.",
+     "<b>调试需要新方法。</b> 智能体会做动态决策，即使提示词完全相同，不同运行之间也是非确定性的。"
+    ],
+    [
+     "This makes debugging harder.",
+     "这让调试变得更难。"
+    ],
+    [
+     "For instance, users would report agents “not finding obvious information,” but we couldn't see why.",
+     "比如，用户会反馈智能体「找不到显而易见的信息」，但我们看不出原因。"
+    ],
+    [
+     "Were the agents using bad search queries?",
+     "是智能体的搜索查询写得不好？"
+    ],
+    [
+     "Choosing poor sources?",
+     "是选了糟糕的来源？"
+    ],
+    [
+     "Hitting tool failures?",
+     "还是撞上了工具故障？"
+    ],
+    [
+     "Adding full production tracing let us diagnose why agents failed and fix issues systematically.",
+     "加入完整的生产链路追踪后，我们才能诊断智能体为何失败，并系统地修复问题。"
+    ],
+    [
+     "Beyond standard observability, we monitor agent decision patterns and interaction structures—all without monitoring the contents of individual conversations, to maintain user privacy.",
+     "除了标准的可观测性，我们还监控智能体的决策模式和交互结构——这一切都不监控单次对话的内容，以维护用户隐私。"
+    ],
+    [
+     "This high-level observability helped us diagnose root causes, discover unexpected behaviors, and fix common failures.",
+     "这种高层的可观测性帮助我们诊断根因、发现意料之外的行为，并修复常见故障。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Deployment needs careful coordination.</b> Agent systems are highly stateful webs of prompts, tools, and execution logic that run almost continuously.",
+     "<b>部署需要仔细协调。</b> 智能体系统是由提示词、工具和执行逻辑织成的高度有状态的网，几乎一直在运行。"
+    ],
+    [
+     "This means that whenever we deploy updates, agents might be anywhere in their process.",
+     "这意味着每当我们部署更新时，智能体可能正处在流程中的任意位置。"
+    ],
+    [
+     "We therefore need to prevent our well-meaning code changes from breaking existing agents.",
+     "因此我们需要防止出于好意的代码改动破坏正在运行的智能体。"
+    ],
+    [
+     "We can’t update every agent to the new version at the same time.",
+     "我们没法让每个智能体同一时间都更新到新版本。"
+    ],
+    [
+     "Instead, we use <a data-link='L8'>rainbow deployments</a> to avoid disrupting running agents, by gradually shifting traffic from old to new versions while keeping both running simultaneously.<sup class='tn' data-note='N11'>11</sup>",
+     "于是我们用<a data-link='L8'>彩虹部署</a>来避免打断正在运行的智能体：让新旧两个版本同时运行，把流量从旧版本逐步切到新版本。<sup class='tn' data-note='N11'>11</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Synchronous execution creates bottlenecks.</b> Currently, our lead agents execute subagents synchronously, waiting for each set of subagents to complete before proceeding.<sup class='tn' data-note='N12'>12</sup>",
+     "<b>同步执行会造成瓶颈。</b> 目前，我们的主导智能体是同步执行子智能体的：要等这一组子智能体全部完成，才继续往下走。<sup class='tn' data-note='N12'>12</sup>"
+    ],
+    [
+     "This simplifies coordination, but creates bottlenecks in the information flow between agents.",
+     "这简化了协调，却在智能体之间的信息流里造成了瓶颈。"
+    ],
+    [
+     "For instance, the lead agent can’t steer subagents, subagents can’t coordinate, and the entire system can be blocked while waiting for a single subagent to finish searching.",
+     "比如，主导智能体没法给子智能体中途调整方向，子智能体之间也没法协调，而只要等某一个子智能体搜完，整个系统都可能被堵住。"
+    ],
+    [
+     "Asynchronous execution would enable additional parallelism: agents working concurrently and creating new subagents when needed.",
+     "异步执行可以带来额外的并行性：智能体们同时工作，并在需要时创建新的子智能体。"
+    ],
+    [
+     "But this asynchronicity adds challenges in result coordination, state consistency, and error propagation across the subagents.",
+     "但这种异步性也带来了新挑战：结果的协调、状态的一致性，以及错误在各个子智能体之间的传播。"
+    ],
+    [
+     "As models can handle longer and more complex research tasks, we expect the performance gains will justify the complexity.",
+     "随着模型能处理更长、更复杂的研究任务，我们预计性能上的收益会让这份复杂度变得值得。"
+    ]
+   ]
+  }
+ ]
+}

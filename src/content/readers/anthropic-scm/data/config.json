@@ -1,0 +1,258 @@
+{
+  "termPatterns": [
+    {
+      "key": "sparse-checkout",
+      "en": "sparse checkouts?",
+      "enFlags": "i",
+      "zh": "稀疏检出"
+    },
+    {
+      "key": "virtualized-checkout",
+      "en": "virtualized checkouts?",
+      "enFlags": "i",
+      "zh": "虚拟化检出"
+    },
+    {
+      "key": "shallow-clone",
+      "en": "shallow clones?",
+      "enFlags": "i",
+      "zh": "浅克隆"
+    },
+    {
+      "key": "promisor-remote",
+      "en": "promisor remotes?",
+      "enFlags": "i",
+      "zh": "承诺式远程"
+    },
+    {
+      "key": "merge-base",
+      "en": "merge bases?",
+      "enFlags": "i",
+      "zh": "合并基线"
+    },
+    {
+      "key": "merge-queue",
+      "en": "merge queue",
+      "enFlags": "i",
+      "zh": "合并队列"
+    },
+    {
+      "key": "write-ahead-log",
+      "en": "write-ahead log",
+      "enFlags": "i",
+      "zh": "预写日志"
+    },
+    {
+      "key": "content-addressed",
+      "en": "content-addressed",
+      "enFlags": "",
+      "zh": "内容寻址"
+    },
+    {
+      "key": "compare-and-swap",
+      "en": "compare-and-swap",
+      "enFlags": "",
+      "zh": "比较并交换"
+    },
+    {
+      "key": "derived-data",
+      "en": "derived data",
+      "enFlags": "i",
+      "zh": "派生数据"
+    },
+    {
+      "key": "skip-list",
+      "en": "skip lists?",
+      "enFlags": "i",
+      "zh": "跳表"
+    },
+    {
+      "key": "hermetic-simulation",
+      "en": "hermetic simulations?",
+      "enFlags": "i",
+      "zh": "封闭式仿真"
+    },
+    {
+      "key": "ingestion-pipeline",
+      "en": "ingestion pipeline",
+      "enFlags": "i",
+      "zh": "摄入流水线"
+    },
+    {
+      "key": "trunk-based-development",
+      "en": "trunk-based development",
+      "enFlags": "",
+      "zh": "主干开发"
+    },
+    {
+      "key": "version-control",
+      "en": "version control",
+      "enFlags": "i",
+      "zh": "版本控制系统"
+    },
+    {
+      "key": "working-copy",
+      "en": "working cop(?:y|ies)",
+      "enFlags": "i",
+      "zh": "工作副本"
+    },
+    {
+      "key": "monorepo",
+      "en": "monorepos?",
+      "enFlags": "i",
+      "zh": "单体仓库"
+    },
+    {
+      "key": "git",
+      "en": "\\bgit\\b",
+      "enFlags": "i",
+      "zh": "git"
+    },
+    {
+      "key": "commit",
+      "en": "\\bcommits?\\b",
+      "enFlags": "i",
+      "zh": "提交"
+    },
+    {
+      "key": "changeset",
+      "en": "\\bchangesets?\\b",
+      "enFlags": "i",
+      "zh": "变更集"
+    },
+    {
+      "key": "tree",
+      "en": "\\btrees?\\b",
+      "enFlags": "i",
+      "zh": "目录树"
+    },
+    {
+      "key": "blob",
+      "en": "\\bblobs?\\b",
+      "enFlags": "i",
+      "zh": "数据块"
+    },
+    {
+      "key": "ref",
+      "en": "\\brefs?\\b",
+      "enFlags": "i",
+      "zh": "引用"
+    },
+    {
+      "key": "packfile",
+      "en": "\\bpackfiles?\\b",
+      "enFlags": "i",
+      "zh": "打包文件"
+    },
+    {
+      "key": "blame",
+      "en": "\\bblame\\b",
+      "enFlags": "i",
+      "zh": "blame"
+    },
+    {
+      "key": "checkout",
+      "en": "\\bcheckouts?\\b",
+      "enFlags": "i",
+      "zh": "检出"
+    },
+    {
+      "key": "rebase",
+      "en": "\\brebas(?:e|es|ing|ed)\\b",
+      "enFlags": "i",
+      "zh": "变基"
+    },
+    {
+      "key": "ci",
+      "en": "\\bCI\\b",
+      "enFlags": "",
+      "zh": "持续集成"
+    },
+    {
+      "key": "code-review",
+      "en": "code review",
+      "enFlags": "i",
+      "zh": "代码评审"
+    },
+    {
+      "key": "iam",
+      "en": "\\bIAM\\b",
+      "enFlags": "",
+      "zh": "身份与访问管理"
+    },
+    {
+      "key": "bisect",
+      "en": "\\bbisect\\b",
+      "enFlags": "i",
+      "zh": "bisect"
+    },
+    {
+      "key": "fuzzing",
+      "en": "\\bfuzzing\\b",
+      "enFlags": "i",
+      "zh": "模糊测试"
+    },
+    {
+      "key": "daemon",
+      "en": "\\bdaemons?\\b",
+      "enFlags": "i",
+      "zh": "守护进程"
+    },
+    {
+      "key": "rpc",
+      "en": "\\bRPCs?\\b",
+      "enFlags": "",
+      "zh": "远程过程调用"
+    },
+    {
+      "key": "rate-limiting",
+      "en": "rate limiting",
+      "enFlags": "i",
+      "zh": "限流"
+    },
+    {
+      "key": "mirror",
+      "en": "\\bgit mirrors?\\b|\\bmirrors?\\b",
+      "enFlags": "i",
+      "zh": "镜像"
+    },
+    {
+      "key": "spanner",
+      "en": "\\bSpanner\\b",
+      "enFlags": "",
+      "zh": "Spanner"
+    },
+    {
+      "key": "agent",
+      "en": "\\bagents?\\b",
+      "enFlags": "i",
+      "zh": "智能体"
+    }
+  ],
+  "figureAssets": {
+    "fig1": {
+      "still": "fig1.webp",
+      "anim": null
+    },
+    "fig2": {
+      "still": "fig2.webp",
+      "anim": null
+    },
+    "fig3": {
+      "still": "fig3.webp",
+      "anim": null
+    },
+    "fig4": {
+      "still": "fig4.webp",
+      "anim": null
+    },
+    "fig5": {
+      "still": "fig5.webp",
+      "anim": null
+    },
+    "fig6": {
+      "still": "fig6.webp",
+      "anim": null
+    }
+  }
+}

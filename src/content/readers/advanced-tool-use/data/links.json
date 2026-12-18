@@ -1,0 +1,220 @@
+{
+  "links": [
+    {
+      "id": "L1",
+      "anchor_en": "build effective agents",
+      "anchors_zh": [
+        "构建高效的智能体"
+      ],
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "site": "anthropic.com",
+      "title_en": "Building effective agents",
+      "title_zh": "构建高效的智能体",
+      "what_zh": "Anthropic 关于怎么搭建 LLM 智能体的方法论文：从最简单的方案出发，区分工作流与智能体，并介绍几种可组合的模式。",
+      "why_zh": "本文开头把它当作「构建有效智能体」的出发点。先弄懂智能体和工具调用的基本模式，再理解工具多了以后为什么要按需发现、把调用交给代码。",
+      "tier": "必读",
+      "order": 1,
+      "access": "ok",
+      "digest_zh": "核心建议是「从最简单的方案开始，只在必要处增加复杂度」：先用单次 LLM 调用加检索与上下文示例；需要可预测的固定步骤就用工作流（提示链、路由、并行化、编排者-工作者、评估-优化）；需要模型自己决定步骤和用哪些工具时才用自主智能体。架构上建议采用简单、可组合的模式，而不是重型框架；工具的接口与文档要设计得清楚、可调试。",
+      "key_points_zh": [
+        "工作流是预定义的代码路径；智能体自己决定流程与工具，两者区别是架构性的",
+        "五种常见工作流模式：提示链、路由、并行化、编排者-工作者、评估-优化",
+        "优先找最简单的方案，复杂度要有收益才加",
+        "工具接口和描述对效果影响很大（附录 2 专讲工具的提示工程）"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L2",
+      "anchor_en": "code execution with MCP",
+      "anchors_zh": [
+        "用 MCP 做代码执行"
+      ],
+      "url": "https://www.anthropic.com/engineering/code-execution-with-mcp",
+      "site": "anthropic.com",
+      "title_en": "Code execution with MCP: Building more efficient agents",
+      "title_zh": "用 MCP 做代码执行：构建更高效的智能体",
+      "what_zh": "Anthropic 的前一篇工程文章：把 MCP 工具呈现为代码 API，让智能体写代码调用工具，只加载需要的定义，中间结果留在代码里处理。",
+      "why_zh": "本文开头直接点了它的结论（工具结果与定义有时能先吃掉 50,000+ token）。要理解 Tool Search Tool 与 Programmatic Tool Calling 的来路，先读这篇。",
+      "tier": "必读",
+      "order": 2,
+      "access": "redirect",
+      "digest_zh": "把 MCP 服务器提供的工具「文件化」成一个代码 API：智能体写代码来发现和调用工具，只加载当前要用的工具定义，中间结果留在代码执行环境里、不回到模型上下文。文章举的例子把 token 用量从 150,000 降到 2,000，节省 98.7%；Cloudflare 把这种做法称为 Code Mode。",
+      "key_points_zh": [
+        "两个主要开销：工具定义占满上下文、中间工具结果继续消耗 token",
+        "让模型写代码调用 MCP 工具，而不是逐次直接发起工具调用",
+        "只加载需要的工具定义，中间结果不进模型上下文",
+        "示例中 token 从 150,000 降到 2,000（−98.7%）"
+      ],
+      "access_note_zh": "原链接会 308 跳转到 https://www.anthropic.com/research/code-execution-with-mcp（路径从 /engineering 改为 /research），最终 200。"
+    },
+    {
+      "id": "L3",
+      "anchor_en": "Claude for Excel",
+      "anchors_zh": [
+        "Claude for Excel"
+      ],
+      "url": "https://www.claude.com/claude-for-excel",
+      "site": "claude.com",
+      "title_en": "Claude for Microsoft 365",
+      "title_zh": "Claude for Microsoft 365（原 Claude for Excel 链接）",
+      "what_zh": "Claude 在 Excel、PowerPoint、Word 和 Outlook 里的办公套件产品页，原链接现重定向到这个页面。",
+      "why_zh": "原文用它举例说明 Programmatic Tool Calling 在真实产品里的用法：读写有数千行的电子表格而不压垮上下文。",
+      "tier": "可选",
+      "order": 9,
+      "access": "redirect",
+      "digest_zh": "Claude for Microsoft 365 把 Claude 接进 Excel、PowerPoint、Word 与 Outlook：在 Excel 里可以问任意单元格、改假设而不弄坏公式、从零搭模型；在 PowerPoint 里按模板生成幻灯片和原生图表；Word 支持修订与批注；Outlook 可处理收件箱。原文引用的 Claude for Excel 是其中的 Excel 部分。",
+      "key_points_zh": [
+        "Claude 可在 Excel、PowerPoint、Word、Outlook 中工作",
+        "Excel：问任意单元格、改假设不破坏公式、从零建模",
+        "PowerPoint：按模板生成、原生图表",
+        "Word：修订与批注；Outlook：收件箱与回复草稿"
+      ],
+      "access_note_zh": "原链接现经两次跳转到 https://claude.com/claude-for-microsoft-365，落地页标题为 Claude for Microsoft 365，页内仍包含 Claude for Excel 一节。"
+    },
+    {
+      "id": "L4",
+      "anchor_en": "GIA benchmarks",
+      "anchors_zh": [
+        "GIA 基准测试"
+      ],
+      "url": "https://arxiv.org/abs/2311.12983",
+      "site": "arxiv.org",
+      "title_en": "GAIA: a benchmark for General AI Assistants",
+      "title_zh": "GAIA：通用 AI 助手基准",
+      "what_zh": "2023 年的 arXiv 论文，提出 GAIA 基准：给通用 AI 助手的真实世界问题，需要推理、多模态、网页浏览和工具使用等能力。",
+      "why_zh": "原文用它报告 Programmatic Tool Calling 的准确率提升（46.5% → 51.2%）。知道 GAIA 测的是什么，才能判断这个数字的分量。",
+      "tier": "背景",
+      "order": 5,
+      "access": "ok",
+      "digest_zh": "GAIA 的题目对人类概念上简单、对当时的先进 AI 却很难：论文报告人类答题正确率 92%，带插件的 GPT-4 只有 15%。作者共设计 466 道题，保留 300 题的答案用于排行榜，强调通用助手需要推理、多模态、浏览与工具使用等基础能力。",
+      "key_points_zh": [
+        "真实世界问题：对人类简单、对 AI 难",
+        "人类 92% vs 带插件的 GPT-4 15%",
+        "466 道题，300 题答案保密供榜单使用",
+        "考查推理、多模态、网页浏览与工具使用"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L5",
+      "anchor_en": "Documentation",
+      "anchors_zh": [
+        "文档"
+      ],
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+      "site": "platform.claude.com",
+      "title_en": "Tool search tool",
+      "title_zh": "工具搜索工具（Claude 平台文档）",
+      "what_zh": "Claude 平台文档里工具搜索工具的参考页：两种搜索变体（regex 与 BM25）、defer_loading、自定义搜索等。",
+      "why_zh": "原文第一节的实现细节（启用方式、字段）以这篇文档为准；要动手接入时从这里查当前版本号和参数。",
+      "tier": "背景",
+      "order": 3,
+      "access": "region_blocked",
+      "digest_zh": "文档说明工具搜索的工作方式：在 tools 数组里放一个工具搜索工具（如 tool_search_tool_regex_20251119 或 tool_search_tool_bm25_20251119），给需要按需加载的工具设 defer_loading: true，并至少保留一个非延迟工具（通常是搜索工具本身）。Claude 先搜索，命中的工具才进入上下文；文档特别指出 defer_loading 控制的是「什么进入上下文窗口」，而不是「请求里发不发这个定义」。",
+      "key_points_zh": [
+        "两种变体：regex 与 BM25",
+        "用 defer_loading: true 标记按需加载",
+        "至少保留一个非延迟工具",
+        "defer_loading 只控制进不进上下文，不是不发定义"
+      ],
+      "access_note_zh": "链接本身有效；本机（当前网络）访问时被 307 重定向到 anthropic.com/app-unavailable-in-region，属区域限制，换到支持地区或环境即可打开。"
+    },
+    {
+      "id": "L6",
+      "anchor_en": "cookbook",
+      "anchors_zh": [
+        "示例集"
+      ],
+      "url": "https://github.com/anthropics/claude-cookbooks/blob/main/tool_use/tool_search_with_embeddings.ipynb",
+      "site": "github.com",
+      "title_en": "Tool Search with Embeddings: Scaling Claude to Thousands of Tools",
+      "title_zh": "用嵌入做工具搜索：让 Claude 扩展到成千上万种工具",
+      "what_zh": "Anthropic Cookbook 的 Jupyter notebook：用语义嵌入实现客户端工具搜索，带完整代码示例。",
+      "why_zh": "想自己实现基于嵌入的自定义搜索（原文提到除了内置 regex/BM25 还可以这么做），这是现成的起点。",
+      "tier": "可选",
+      "order": 7,
+      "access": "ok",
+      "digest_zh": "cookbook 讲：工具超过约 100 个后，把定义全部前置给上下文就不现实。做法是把工具当成可发现的资源，给 Claude 一个 tool_search 工具，按查询用嵌入找相关工具，只返回需要的定义。开头说这样能把上下文占用降低 90%+，并扩展到成千上万种工具；notebook 含构造嵌入、搜索工具、调用 Claude 的代码。",
+      "key_points_zh": [
+        "工具超过约 100 个，全量前置开始不现实",
+        "用一个 tool_search 工具按需返回相关能力",
+        "用语义嵌入按任务上下文找工具",
+        "宣称可把上下文占用降低 90%+，支撑到成千上万种工具"
+      ],
+      "access_note_zh": "github.com 在本机 curl 超时（网络问题）；raw.githubusercontent.com 与 GitHub API 均返回 200，notebook 内容已读取核对。"
+    },
+    {
+      "id": "L7",
+      "anchor_en": "Documentation",
+      "anchors_zh": [
+        "文档"
+      ],
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling",
+      "site": "platform.claude.com",
+      "title_en": "Programmatic tool calling",
+      "title_zh": "程序化工具调用（Claude 平台文档）",
+      "what_zh": "Claude 平台文档里程序化工具调用的参考页：allowed_callers 字段、代码执行环境、工具结果怎么回传。",
+      "why_zh": "原文第二节的 4 步流程对应这篇文档；要接入 PTC 时查 allowed_callers 的取值和当前代码执行工具的版本。",
+      "tier": "背景",
+      "order": 4,
+      "access": "region_blocked",
+      "digest_zh": "文档说明：给工具加 allowed_callers（如 [\"code_execution_20260120\"]）后，Claude 可以在代码执行里调用它；allowed_callers 的取值还区分「只从代码执行调用」与「可直接调用」（如 [\"direct\"]，默认）。当前文档示例使用的代码执行工具版本号比本文写作时的 code_execution_20250825 新，接入选当前文档写的版本。",
+      "key_points_zh": [
+        "工具用 allowed_callers 声明谁能调用它",
+        "allowed_callers 里 [\"direct\"] 是默认值",
+        "当前文档示例使用 code_execution_20260120，比本文的 20250825 新",
+        "结果在代码执行环境中处理，不必每次回到模型"
+      ],
+      "access_note_zh": "链接本身有效；本机（当前网络）访问时被 307 重定向到 anthropic.com/app-unavailable-in-region，属区域限制，换到支持地区或环境即可打开。"
+    },
+    {
+      "id": "L8",
+      "anchor_en": "cookbook",
+      "anchors_zh": [
+        "示例集"
+      ],
+      "url": "https://github.com/anthropics/claude-cookbooks/blob/main/tool_use/programmatic_tool_calling_ptc.ipynb",
+      "site": "github.com",
+      "title_en": "Programmatic Tool Calling (PTC) with the Claude API",
+      "title_zh": "用 Claude API 做程序化工具调用（PTC）",
+      "what_zh": "Anthropic Cookbook 的 Jupyter notebook：用一个模拟的团队报销 API 演示 PTC，从普通工具调用走到用代码编排。",
+      "why_zh": "原文预算合规的例子讲原理，这份 notebook 给出可运行的完整示例：怎么声明工具、怎么处理 caller 字段、怎么拿回结果。",
+      "tier": "可选",
+      "order": 8,
+      "access": "ok",
+      "digest_zh": "notebook 用一个刻意要求多次调用、且返回大结果的模拟团队报销 API 演示 PTC：Claude 写代码在代码执行环境里调用工具，而不是每次工具调用都往返模型。开头说这样能显著降低多工具调用的端到端延迟，并通过让模型写代码先去掉无关上下文来大幅减少 token 消耗。适合先跑通再改造成自己的工具。",
+      "key_points_zh": [
+        "用一个模拟的团队报销 API 演示完整 PTC 流程",
+        "说明普通工具调用与 PTC 的区别",
+        "Claude 写代码编排，无关上下文不进模型",
+        "需要 Anthropic API key 与 Anthropic Python SDK ≥ 0.72"
+      ],
+      "access_note_zh": "github.com 在本机 curl 超时/429（网络与限流）；raw.githubusercontent.com 与 GitHub API 均返回 200，notebook 内容已读取核对。"
+    },
+    {
+      "id": "L9",
+      "anchor_en": "Documentation",
+      "anchors_zh": [
+        "文档"
+      ],
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use#providing-tool-use-examples",
+      "site": "platform.claude.com",
+      "title_en": "Define tools: Providing tool use examples",
+      "title_zh": "定义工具：提供工具使用示例（Claude 平台文档）",
+      "what_zh": "Claude 平台文档「Define tools」一节的锚点，讲怎样在工具定义里写 input_examples。",
+      "why_zh": "原文第三节讲 Tool Use Examples 为什么有用；要真正写自己的 input_examples，看这份文档的格式与示例。",
+      "tier": "背景",
+      "order": 6,
+      "access": "region_blocked",
+      "digest_zh": "文档的「Providing tool use examples」一节说明：每个示例都必须符合该工具的 input_schema；用一组 location/unit 示例示范不同完整程度的参数写法（如省略可选字段）。该节建议先写好工具描述，复杂工具再考虑加 input_examples。",
+      "key_points_zh": [
+        "每个 input_examples 示例都要符合 input_schema",
+        "示例可展示省略可选字段等不同写法",
+        "先靠描述，复杂工具再加示例",
+        "原锚点已随页面迁移到 define-tools#providing-tool-use-examples"
+      ],
+      "access_note_zh": "原锚点路径 /implement-tool-use 先 307 跳到 /define-tools，随后同样被区域重定向到 anthropic.com/app-unavailable-in-region；属区域限制，文档路径也改了。"
+    }
+  ]
+}

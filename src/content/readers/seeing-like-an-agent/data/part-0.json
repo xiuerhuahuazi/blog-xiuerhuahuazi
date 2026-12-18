@@ -1,0 +1,96 @@
+{
+  "id": "intro",
+  "num": "",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "",
+  "blocks": [
+    {
+      "t": "callout",
+      "s": [
+        [
+          "Learn how the Claude Code team designs, tests, and evolves tools by thinking from the model's point of view.",
+          "看 Claude Code 团队如何站在模型的角度，设计、测试并演进它的工具。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "One of the hardest parts about building an agent harness is constructing its tools.",
+          "做一个智能体运行框架（agent harness），最难的部分之一是构造它的工具。"
+        ],
+        [
+          "Claude acts completely through <a data-link='L1'>tool calling</a>, but there are a number of ways tools can be constructed in the Claude API with primitives like <a data-link='L2'>bash</a>, <a data-link='L3'>skills</a> and <a data-link='L4'>code execution</a>. (You can read more about programmatic tool calling on the Claude API in <a data-link='L5'>@RLanceMartin's new article</a>).",
+          "Claude 完全通过<a data-link='L1'>工具调用</a>行动，而在 Claude API 里，工具可以用多种原语来构造，比如 <a data-link='L2'>bash</a>、<a data-link='L3'>技能</a> 和 <a data-link='L4'>代码执行</a>。（关于 Claude API 上的程序化工具调用，可以看 <a data-link='L5'>@RLanceMartin 的新文章</a>。）"
+        ],
+        [
+          "So how do you design your agents' tools?",
+          "那么，你该怎么设计智能体的工具？"
+        ],
+        [
+          "Do you give it one general-purpose tool like bash or code execution?",
+          "是给它一个像 bash 或代码执行这样的通用工具？"
+        ],
+        [
+          "Or fifty specialized tools, one for each use case?",
+          "还是五十个专用工具，一个场景一个？"
+        ],
+        [
+          "To put yourself in the mind of the model, imagine being given a difficult math problem.",
+          "要站在模型的角度想，先想象自己被给了一道很难的数学题。"
+        ],
+        [
+          "What tools would you want in order to solve it?",
+          "为了解它，你想手边有什么工具？"
+        ],
+        [
+          "It would depend on your own skill set!",
+          "这取决于你自己的本事！"
+        ],
+        [
+          "Paper would be the minimum, but you’d be limited by manual calculations.",
+          "纸是最低配置，但你会被手算限制住。"
+        ],
+        [
+          "A calculator would be better, but you would need to know how to operate the more advanced options.",
+          "有计算器会更好，但你得会用那些更高级的按键。"
+        ],
+        [
+          "The fastest and most powerful option would be a computer, but you would have to know how to use it to write and execute code.",
+          "最快最强的选择是电脑，但前提是你得会用它来写代码、跑代码。"
+        ],
+        [
+          "This is a useful framework for designing your agent.",
+          "这套思路用来设计智能体很好用。"
+        ],
+        [
+          "You want to give it tools that are shaped to its own abilities.",
+          "你要给它能力匹配的工具。"
+        ],
+        [
+          "But how do you know what those abilities are?",
+          "但你怎么知道它的能力是什么？"
+        ],
+        [
+          "You pay attention, read its outputs, experiment.",
+          "你观察它、读它的输出、做实验。"
+        ],
+        [
+          "You learn to see like an agent.",
+          "你学会像智能体一样看世界（see like an agent）。"
+        ],
+        [
+          "If you're building an agent, you'll face the same questions we did: when to add a tool, when to remove one, and how to tell the difference.",
+          "如果你在造智能体，你也会碰到我们碰到的同样问题：什么时候加一个工具，什么时候删掉一个，以及怎么分辨这两者。"
+        ],
+        [
+          "Here's how we've answered them while building Claude Code, including where we got it wrong first.",
+          "下面是我们造 Claude Code 时给出的答案，包括一开始错在哪。"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "safety-first",
+  "num": "01",
+  "level": 2,
+  "head_en": "Safety first",
+  "head_zh": "安全优先",
+  "gist_zh": "搭一项安全评测要先配齐两种视角：方法专家负责采样、评分与分析，领域专家负责界定什么算伤害、哪些是边界案例、以及何为好回复，缺哪一边质量都会受损。其次，评测常在关闭标准防护的情况下运行，所以必须在无网络的沙箱里跑、并实时监控，一旦出现可能造成现实伤害的行为就立刻中止；Anthropic 也据此加固了评测环境、暂停了许多联网评测。",
+  "blocks": [
+    {
+      "t": "h3",
+      "en": "Build a team with the right skills",
+      "zh": "组建技能互补的团队"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Building a strong safety eval requires multiple perspectives, including from subject-matter and technical experts.",
+          "构建一个强的安全评测需要多方视角，包括领域专家与技术专家。"
+        ],
+        [
+          "Methods experts, for example, help decide how to sample, grade, and analyze the model’s responses.",
+          "例如，方法专家会帮助决定如何采样、如何评分、如何分析模型的回复。"
+        ],
+        [
+          "Domain experts such as psychologists, biologists, or political scientists help ensure evals cover realistic and diverse test cases.",
+          "心理学、生物学或政治学等领域的专家，会帮助确保评测覆盖真实且多样的测试用例。"
+        ],
+        [
+          "They will also decide what counts as harm, which cases are borderline, and what a good response looks like.",
+          "他们还会决定什么算伤害、哪些案例处于边界地带，以及一个好的回复长什么样。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When one of these perspectives is missing, eval quality can suffer.",
+          "一旦缺少其中某种视角，评测质量就可能受损。"
+        ],
+        [
+          "Failure modes include evals that are technically rigorous but don’t capture the most relevant factors in a specific harm area or, conversely, evals that reflect deep expertise in a subject area but test only a subset of behaviors, making it difficult to draw valid conclusions about the domain as a whole.",
+          "常见的出错方式有两种：一是技术上很严谨，却没抓住这个伤害领域里最要紧的因素；二是反过来，专业上很懂，却只测了一小部分行为，于是没法对该领域整体下结论。"
+        ],
+        [
+          "Having domain and methods experts involved from the beginning of the process can mitigate against both.",
+          "让领域专家与方法专家从流程一开始就参与进来，可以同时缓解这两种问题。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Run evals safely",
+      "zh": "安全地跑评测"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Safety evals often run with standard safeguards disabled so we can understand a model’s baseline performance.",
+          "安全评测经常在关闭标准防护措施的情况下运行，这样我们才能了解模型的基线表现。"
+        ],
+        [
+          "In cyber evals, in particular, models may probe the boundaries of their testing environments and could take <a data-link='L9'>unintended actions</a> if they escape.",
+          "尤其是在网络安全评测中，模型可能会试探其测试环境的边界，一旦逃逸，就可能做出<a data-link='L9'>非预期的行为</a>。"
+        ],
+        [
+          "For this reason, evals should be run in a sandbox with no internet access, and monitored in real time so you can stop a run immediately if a model is acting in ways that could result in real-world harm.",
+          "因此，评测应该在没有联网的沙箱（sandbox）里运行，并实时监控，这样一旦模型的行为可能造成现实世界的伤害，你就能立刻中止这次运行。"
+        ],
+        [
+          "In recent months, in response to <a data-link='L10'>our own incidents</a>, we have <a data-link='L11'>hardened our evaluation environments</a>, temporarily stopped running many evaluations that give models internet access, and implemented real-time monitoring for web search evaluations that require giving models internet access.",
+          "近几个月，针对<a data-link='L10'>我们自己的事故</a>，我们<a data-link='L11'>加固了评测环境</a>，暂时停止了许多给模型联网权限的评测，并对那些必须让模型联网的网页搜索评测实施了实时监控。"
+        ],
+        [
+          "We continue to work to make these environments both realistic and safe.",
+          "我们会继续努力，让这些环境既真实又安全。"
+        ]
+      ]
+    }
+  ]
+}

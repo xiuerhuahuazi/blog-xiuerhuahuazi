@@ -1,0 +1,39 @@
+{
+ "id": "memory-notes",
+ "num": "01",
+ "level": 2,
+ "head_en": "Memory notes",
+ "head_zh": "记忆笔记",
+ "gist_zh": "先把「智能体记忆」划清边界：它只指跨会话保留下来、能读到的知识，不含改权重、上下文学习和压缩。人类靠化学信号给记忆打标记、再在离线时重放，Claude 对应的是写记忆笔记——难点在于当场怎么判断「什么算显著」。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    ["By “agent memory,” we mean knowledge that Claude gains from experience—including interactions with users and tasks it’s been assigned—and that it retains between sessions, saved as context it can read later.", "所谓「智能体记忆」，指的是 Claude 从经历中获得的、并在会话之间保留下来的知识——包括与用户的交互，以及它接到的任务——存成日后能读到的上下文。"],
+    ["It excludes other ways models can learn or manage context, such as changes to their <i>weights</i> (the internal parameters set during training), <a data-link='L8'><i>in-context learning</i></a> (knowledge gained within a single conversation), and <a data-link='L9'><i>compaction</i></a> (summaries written by Claude that replace its older turns so it can continue working in a new context window).<sup class='tn' data-note='N3'>3</sup>", "它不包括模型学习或管理上下文的其他方式，比如改动<i>权重</i>（训练时设定的内部参数）、<a data-link='L8'><i>上下文学习</i></a>（在单次对话内获得的知识），以及<a data-link='L9'><i>压缩</i></a>（由 Claude 写摘要、替换掉较早的轮次，好让它在新的上下文窗口里接着干活）。<sup class='tn' data-note='N3'>3</sup>"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["In the human brain, chemical signals released before, during, or after an experience can <a data-link='L10'>mark a memory</a> as important.", "在人的大脑里，一段经历之前、之中或之后释放的化学信号，可以把<a data-link='L10'>一段记忆</a>标记为重要。"],
+    ["Marked memories tend to be replayed more often than unmarked ones during offline periods.", "被标记过的记忆，在离线时段被重放的次数往往多于没被标记的。"],
+    ["This process, called <i>replay</i>, helps stabilize and integrate them into long-term memory.", "这个过程叫<i>重放</i>，它帮助这些记忆稳定下来、并整合进长期记忆。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["Similarly, Claude can tag salient events in a session log as they happen, so they’re easier to find later, or it can <a data-link='L11'>write</a> them to a memory store, such as a folder of memory notes (Figure 2).", "类似地，Claude 可以在事件发生时，判断会话日志里事件的显著性高低并打上标签，方便日后查找；也可以把它们<a data-link='L11'>写</a>进记忆存储——比如一个放记忆笔记的文件夹（图 2）。"],
+    ["But how can Claude tell what’s salient in the moment, before it knows what’s coming next?", "可是，在还不知道接下来会发生什么的时候，Claude 怎么判断此刻什么算显著？"]
+   ]
+  },
+  { "t": "fig", "fig": "fig2" },
+  {
+   "t": "p",
+   "s": [
+    ["Claude can write notes to memory.", "Claude 可以往记忆里写笔记。"]
+   ]
+  }
+ ]
+}

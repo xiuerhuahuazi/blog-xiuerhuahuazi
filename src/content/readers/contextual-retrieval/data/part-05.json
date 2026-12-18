@@ -1,0 +1,74 @@
+{
+  "id": "conclusion",
+  "num": "04",
+  "level": 2,
+  "head_en": "Conclusion",
+  "head_zh": "结论",
+  "gist_zh": "六条结论：混合 BM25 比单用嵌入好；Voyage 与 Gemini 的嵌入表现最好；前 20 比前 10／前 5 更有效；给切片补上下文提升很大；重排更好；而且这些收益可以叠加——把上下文化嵌入、上下文化 BM25、重排和前 20 个切片一起用。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "We ran a large number of tests, comparing different combinations of all the techniques described above (embedding model, use of BM25, use of contextual retrieval, use of a reranker, and total # of top-K results retrieved), all across a variety of different dataset types.",
+          "我们跑了大量测试，比较上面讲到的各项技术的不同组合（嵌入模型、是否用 BM25、是否用上下文检索、是否加重排器，以及检索的 top-K 结果总数），覆盖了多种不同的数据集类型。"
+        ],
+        [
+          "Here's a summary of what we found:",
+          "下面是我们发现的要点总结："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "ol": true,
+      "items": [
+        [
+          [
+            "Embeddings+BM25 is better than embeddings on their own;",
+            "向量嵌入 + BM25 比只用向量嵌入更好；"
+          ]
+        ],
+        [
+          [
+            "Voyage and Gemini have the best embeddings of the ones we tested;",
+            "在我们测试过的嵌入中，Voyage 和 Gemini 的表现最好；"
+          ]
+        ],
+        [
+          [
+            "Passing the top-20 chunks to the model is more effective than just the top-10 or top-5;",
+            "把前 20 个切片传给模型，比只传前 10 个或前 5 个更有效；"
+          ]
+        ],
+        [
+          [
+            "Adding context to chunks improves retrieval accuracy a lot;",
+            "给切片补上上下文，能大幅提升检索准确率；"
+          ]
+        ],
+        [
+          [
+            "Reranking is better than no reranking;",
+            "加重排比不加重排更好；"
+          ]
+        ],
+        [
+          [
+            "<b>All these benefits stack</b>: to maximize performance improvements, we can combine contextual embeddings (from Voyage or Gemini) with contextual BM25, plus a reranking step, and adding the 20 chunks to the prompt.",
+            "<b>这些好处可以叠加：</b>为了最大化地提升表现，我们可以把上下文化向量嵌入（来自 Voyage 或 Gemini）与上下文化 BM25 结合，再加一道重排，并把 20 个切片加进提示词。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We encourage all developers working with knowledge bases to use <a data-link='L1'>our cookbook</a> to experiment with these approaches to unlock new levels of performance.",
+          "我们鼓励所有和知识库打交道的开发者，都用<a data-link='L1'>我们的 cookbook</a> 试试这些方法，解锁新一层的表现。"
+        ]
+      ]
+    }
+  ]
+}

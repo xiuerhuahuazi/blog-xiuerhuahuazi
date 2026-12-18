@@ -1,0 +1,71 @@
+{
+ "id": "the-ceiling-nobody-warns-you-about",
+ "num": "02",
+ "level": 2,
+ "head_en": "The ceiling nobody warns you about",
+ "head_zh": "没人提醒你的天花板",
+ "gist_zh": "循环能让一个单元变好，但决定不了有哪些单元、它们的顺序与依赖；单元全对，整体组织方式仍可能出错，结果依然缓慢。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "A loop makes one unit of work better.",
+     "循环让一个工作单元做得更好。"
+    ],
+    [
+     "That is its entire job, and it is very good at it.",
+     "这就是它的全部职责，而它非常擅长这一点。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "It cannot decide which units exist, or their order, or notice that two of the five steps never needed to wait for each other.",
+     "它无法决定要有哪些工作单元、这些工作单元的执行顺序，也无法发现五个步骤中有两个根本不需要互相等待。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "So you get a very good agent running the wrong three steps, in the wrong order, one at a time.",
+     "于是，你得到了一个非常出色的智能体，却按错误的顺序，一次一步地执行着三个不该执行的步骤。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Every step is correct.",
+     "每一步都是正确的。"
+    ],
+    [
+     "The result is still slow and still wrong-shaped, and tuning the loop will not fix it, because the fault is not inside any unit.",
+     "结果依然缓慢，工作的组织方式也依然不对，而调优循环无法解决这个问题，因为问题不在任何一个工作单元内部。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "That is the moment people blame the model.",
+     "这时，人们就会怪罪模型。"
+    ],
+    [
+     "It is also the moment the next layer starts paying for itself.",
+     "也正是在这时，下一层开始体现出自身的价值。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig1"
+  }
+ ]
+}

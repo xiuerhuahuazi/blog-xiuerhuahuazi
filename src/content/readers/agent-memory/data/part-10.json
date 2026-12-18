@@ -1,0 +1,53 @@
+{
+ "id": "outlook",
+ "num": "10",
+ "level": 2,
+ "head_en": "Thinking backward, looking forward",
+ "head_zh": "向后理解，向前看",
+ "gist_zh": "三个还没答案的问题：记忆该在什么时候写（当场记会分心，后台做梦又不即时）、怎么保新（全量核查不现实，不如聚焦易变信息与节奏）、以及要不要把会话记录搜索当地基。收尾回到开头那句话：只有回头看的时候，才算真正理解。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    ["There are many open questions about how to design memory systems for agents.", "如何为智能体设计记忆系统，还有很多未解的问题。"],
+    ["One is when Claude should create memory.", "其一是 Claude 应该在什么时候创建记忆。"],
+    ["When Claude works on a task, it can write to a memory store (e.g., a folder, file, or database), capturing salience at the source and making important details immediately available for future turns or sessions.", "Claude 干活时，可以往记忆存储里写（比如文件夹、文件或数据库），在源头捕捉显著性，让重要细节立刻可供之后的轮次或会话使用。"],
+    ["But logging notes in the moment inevitably draws Claude’s attention away from its main task.", "但当场记录笔记，难免会把 Claude 的注意力从主任务上拉走。"],
+    ["In contrast, dreaming can push memory creation to the background, but any outputs from dreaming may not be immediately accessible to Claude.", "相反，「做梦」可以把记忆创建推到后台，但「做梦」的产出未必能立刻被 Claude 用到。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["Another question is how to keep memory reliably up to date.", "另一个问题是如何让记忆可靠地保持最新。"],
+    ["Claude can make incorrect predictions or write rules to memory that are wrong from the start.", "Claude 可能做出错误的预测，也可能把一开始就错的规则写进记忆。"],
+    ["Memory can also drift and become irrelevant as the environment changes.", "记忆也可能随环境变化而漂移、变得不相关。"],
+    ["Dreaming is one way to fix these mistakes (Figure 8), but it requires compute.<sup class='tn' data-note='N12'>12</sup>", "「做梦」是修正这类错误的一种办法（图 8），但它需要算力。<sup class='tn' data-note='N12'>12</sup>"],
+    ["Directing Claude to continuously check <i>all</i> its memories might not be practical.", "让 Claude 持续检查<i>全部</i>记忆未必可行。"],
+    ["It may be important instead to focus dreaming on information that’s likely to change or to carefully tune the cadence of dreaming (e.g., based on how often memories are accessed).", "更重要的也许是把「做梦」集中在可能变化的信息上，或者仔细调整「做梦」的节奏（比如按记忆被访问的频繁程度）。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["It’s also reasonable to consider transcript search as the foundation of Claude’s memory.", "把会话记录搜索当作 Claude 记忆的基础，也是合理的。"],
+    ["Combining representations (e.g., wikis) with search (Figure 10) can sometimes be effective.", "把记忆表示（比如维基）和搜索结合起来（图 10），有时确实有效。"],
+    ["But Claude needs to use compute to maintain memory representations and make sure they don’t accumulate errors or hallucinations.", "但 Claude 需要花算力去维护这些记忆表示，确保它们不会积累错误或幻觉。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["Even though Claude’s judgment about salience has improved, no model can really know what will happen in future turns.", "尽管 Claude 对显著性的判断已经进步，但没有模型能真正知道未来的轮次会发生什么。"],
+    ["Dreaming gives Claude an opportunity to look <i>backward</i> and use compute to organize its memory, correct mistakes, and maintain representations that allow future sessions to access memory more readily.", "「做梦」给了 Claude 一个<i>回头看</i>的机会，用算力整理记忆、修正错误、维护记忆表示，让未来的会话更容易取用记忆。"],
+    ["Memory systems will evolve as Claude gets more capable, and we still have a lot to learn about designing Claude’s memory systems.", "随着 Claude 能力变强，记忆系统也会演进；关于如何设计 Claude 的记忆系统，我们还有很多要学。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["See our cookbooks for <a data-link='L20'>getting started with dreaming</a> and <a data-link='L21'>knowledge wikis</a>.", "想上手，可以看我们的 cookbook：<a data-link='L20'>做梦入门</a>与<a data-link='L21'>知识维基</a>。"]
+   ]
+  }
+ ]
+}

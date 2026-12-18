@@ -1,0 +1,20 @@
+{
+  "figures": [
+    {
+      "id": "fig1",
+      "alt_en": "Success rate vs infra error rate",
+      "title_zh": "资源余量 vs 成功率与基础设施错误率",
+      "caption_zh": "柱状图：横轴是资源余量约束（Resource headroom constraint）的六档，从 1x 到 Uncapped；蓝柱对应左轴 Mean reward (%)，红柱对应右轴 Infra error (%)。整体看，资源配置越宽松，成功率越高、基础设施错误率越低。",
+      "how_to_read": [
+        "图题是 Success rate vs infra error rate；蓝柱读左侧纵轴 Mean reward (%)，红柱读右侧纵轴 Infra error (%)——两个纵轴刻度不同，不能直接比柱高。",
+        "横轴 Resource headroom constraint 从左到右是 1x、1.5x、2x、3x、4x、Uncapped 六档。",
+        "蓝柱（Mean reward）在 1x 约 64%，到 Uncapped 接近 70%；整体抬升平缓，正对应正文 1x→uncapped 的成功率总提升 +6 个百分点。",
+        "红柱（Infra error）在 1x 最高：右侧读数约 5.8%；3x 约 2.1%，Uncapped 约 0.5%——正文给的就是 5.8%→2.1% 与 5.8%→0.5%。",
+        "左轴刻度 20–80，右轴 0–7；2x 之后蓝柱仍在升、红柱持续下降，说明「成功率」与「基础设施错误率」要分开读。"
+      ],
+      "takeaway_zh": "资源越宽松，基础设施错误率降得明显，成功率则缓慢抬升；两条曲线要分轴读。",
+      "frame_note_zh": "",
+      "alt_label": "图内标题（原文无图注）"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "terms": [
+    {
+      "key": "agent",
+      "en": "Agent",
+      "zh": "智能体",
+      "def_zh": "能自己规划、调用工具、反复迭代直到完成任务的 AI 执行体；和「聊天机器人」的区别是它会动手。",
+      "analogy_zh": "像一个能自己找工具、自己验收的实习生。"
+    },
+    {
+      "key": "ambition",
+      "en": "Ambition",
+      "zh": "野心",
+      "def_zh": "这里指「给智能体开多大的目标」，而不是情绪上的上进心。"
+    },
+    {
+      "key": "validation",
+      "en": "Validation",
+      "zh": "验证",
+      "def_zh": "确认产物是对的三件事：工作本身正确、值得上线、不值得时能砍掉。"
+    },
+    {
+      "key": "slop",
+      "en": "Slop",
+      "zh": "垃圾产出",
+      "def_zh": "AI 批量生成、看起来合理、经不起检查的内容或功能。",
+      "analogy_zh": "像流水线灌出来的注水肉：量大、看着像、嚼不动。"
+    },
+    {
+      "key": "bottleneck",
+      "en": "Bottleneck",
+      "zh": "瓶颈",
+      "def_zh": "当前真正限制产出的那一环；每加一个零，它就换一个位置。"
+    },
+    {
+      "key": "backlog",
+      "en": "Backlog",
+      "zh": "待办清单",
+      "def_zh": "已经写清规格、估过工时、达成共识，然后一直没做的功能清单。"
+    },
+    {
+      "key": "dogfooding",
+      "en": "Dogfooding",
+      "zh": "内部试用",
+      "def_zh": "团队自己先用自己做的功能，比交给用户更快暴露问题。",
+      "analogy_zh": "自家狗粮自家先吃。"
+    },
+    {
+      "key": "prototype",
+      "en": "Prototype",
+      "zh": "原型",
+      "def_zh": "能跑的真代码版本（不是线框图），用来替代争论。"
+    },
+    {
+      "key": "abtest",
+      "en": "A/B test",
+      "zh": "A/B 测试",
+      "def_zh": "把两个版本同时给不同用户，用数据判断哪个更好。"
+    },
+    {
+      "key": "fakedoor",
+      "en": "Fake-door test",
+      "zh": "假门测试",
+      "def_zh": "先放一个能点的入口但不真的实现，看有多少人愿意点。",
+      "analogy_zh": "先挂个门牌，看有没有人敲门。"
+    },
+    {
+      "key": "guardrails",
+      "en": "Guardrails",
+      "zh": "护栏",
+      "def_zh": "给智能体划的边界：能改哪里、不能碰什么、什么算越界。"
+    },
+    {
+      "key": "revert",
+      "en": "Revert rate",
+      "zh": "回滚率",
+      "def_zh": "上线后被撤掉的改动占比；用来看产出里有多少是垃圾。"
+    },
+    {
+      "key": "moonshot",
+      "en": "Moonshot",
+      "zh": "登月",
+      "def_zh": "目标大到必须换一套做法才可能实现的项目。"
+    },
+    {
+      "key": "estimate",
+      "en": "Estimate",
+      "zh": "估算",
+      "def_zh": "对「这活要多久」的判断；多数是从过去人手打字的经验里继承来的。"
+    },
+    {
+      "key": "dod",
+      "en": "Definition of done",
+      "zh": "完成定义",
+      "def_zh": "事先写清「怎样才算做完」，否则智能体只能猜。"
+    }
+  ]
+}

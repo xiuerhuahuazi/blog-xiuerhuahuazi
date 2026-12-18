@@ -1,0 +1,97 @@
+{
+  "id": "guide",
+  "num": "03",
+  "level": 2,
+  "head_en": "Progressive disclosure: the Claude Code Guide agent",
+  "head_zh": "渐进披露：Claude Code Guide 智能体",
+  "gist_zh": "工具不是唯一的加法。想知道「Claude Code 本身怎么用」的用户很少，把文档全塞进系统提示词只会带来上下文腐烂；于是团队做了个专门搜文档的子智能体，主智能体的上下文保持干净。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Claude Code currently has ~20 tools, and our team frequently revisits if we need all of them for Claude to be most effective.",
+          "Claude Code 目前大约有 20 个工具，我们团队经常回头审视：要让 Claude 最有效，这些是不是都需要。"
+        ],
+        [
+          "The bar to add a new tool is high, because this gives the model one more option to think about.",
+          "新增一个工具的门槛很高，因为每多一个，模型就多一个要考虑的选项。"
+        ],
+        [
+          "For example, we noticed that Claude did not know enough about how to use Claude Code.",
+          "比如，我们注意到 Claude 对「怎么用 Claude Code」知道得不够。"
+        ],
+        [
+          "If you asked it how to add a MCP or what a slash command did, it would not be able to reply.",
+          "你问它怎么加一个 MCP、某个斜杠命令是干什么的，它答不上来。"
+        ],
+        [
+          "We could have put all of this information in the system prompt, but given that users rarely asked about this, it would have added context rot and interfered with Claude Code’s main job: writing code.",
+          "我们本可以把这些信息全塞进系统提示词，但既然用户很少问，那只会带来上下文腐烂，并干扰 Claude Code 的主业：写代码。"
+        ],
+        [
+          "Instead, we tried progressive disclosure: we gave Claude a link to its docs that it could load and search when needed.",
+          "于是我们试了渐进披露：给 Claude 一个指向它自己文档的链接，需要时自己去加载、去搜。"
+        ],
+        [
+          "This worked, but Claude would pull large chunks of documentation into context to find an answer the user could have gotten in one sentence.",
+          "这招管用，但 Claude 会把大段文档拉进上下文，只为找一个用户本来一句话就能得到的答案。"
+        ],
+        [
+          "So we built the Claude Code Guide — a subagent Claude calls whenever a user asks about Claude Code itself.",
+          "所以我们做了 Claude Code Guide——一个子智能体，用户一问 Claude Code 本身的事，Claude 就调用它。"
+        ],
+        [
+          "The subagent does the doc-searching in its own context, follows detailed instructions on how to search and what to extract, and hands back only the answer.",
+          "这个子智能体在自己的上下文里搜文档，遵循详细的指令（怎么搜、该提取什么），只把答案交回来。"
+        ],
+        [
+          "The main agent's context stays clean.",
+          "主智能体的上下文保持干净。"
+        ],
+        [
+          "While this isn’t a perfect solution (Claude can still get confused when you ask it about how to set itself up), we were able to add things to Claude's action space without adding a new tool.",
+          "这不算完美（你问它怎么配置它自己时，Claude 还是可能糊涂），但我们在没新增工具的前提下，给 Claude 的行动空间加了东西。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Seeing like an agent is an art, not a science",
+      "zh": "像智能体一样看世界：是艺术，不是科学"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Designing the tools for your models is as much an art as it is a science.",
+          "为模型设计工具，既是科学，也是艺术。"
+        ],
+        [
+          "It depends heavily on the model you're using, the goal of the agent and the environment it’s operating in.",
+          "它在很大程度上取决于你用的是什么模型、智能体的目标是什么、它在什么环境里运行。"
+        ],
+        [
+          "Our best advice?",
+          "我们最好的建议？"
+        ],
+        [
+          "Experiment often, read your outputs, try new things.",
+          "经常做实验，读它的输出，试新东西。"
+        ],
+        [
+          "And most importantly, try to see like an agent.",
+          "最重要的是，试着像智能体一样看世界。"
+        ],
+        [
+          "<i>Get started with <a data-link='L12'>Claude Code</a> today.</i>",
+          "今天就来上手 <a data-link='L12'>Claude Code</a>。"
+        ],
+        [
+          "<b><i>About the author:</b></i> <i>Thariq Shihipar is a member of technical staff at Anthropic, working on Claude Code.</i>",
+          "<b>关于作者：</b>Thariq Shihipar 是 Anthropic 技术团队成员，工作于 Claude Code。"
+        ]
+      ]
+    }
+  ]
+}

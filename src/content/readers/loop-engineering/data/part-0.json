@@ -1,0 +1,49 @@
+{
+ "id": "intro",
+ "num": "",
+ "level": 0,
+ "head_en": "",
+ "head_zh": "",
+ "gist_zh": "",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Agents are useful because they help us automate work by taking actions in the real world.",
+     "智能体之所以有用，是因为它能在真实世界里替我们采取行动、把工作自动化。"
+    ],
+    [
+     "But getting agents to do valuable work reliably takes more than just a good model: it requires a carefully designed harness that's fit to a set of tasks.",
+     "但要让智能体稳定地把活干出价值，光有好模型远远不够：它需要一个为具体任务量身设计的运行框架（harness）<sup class='tn' data-note='N1'>1</sup>。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The core agent algorithm is simple: give the LLM context and let it call tools in a loop until it's done.",
+     "智能体的核心算法很简单：把上下文交给 LLM，让它在一个循环里反复调用工具，直到完成。"
+    ],
+    [
+     "This is the most fundamental loop.",
+     "这是最基础的一层循环。"
+    ],
+    [
+     "But it’s far from the only loop that powers agents. <a href='https://x.com/swyx' target='_blank' rel='noopener'>Swyx</a> recently wrote a great piece on <a data-link='L1'>\"loopcraft: the art of stacking loops\"</a>, the idea that you can stack and extend loops to build more effective agents.",
+     "但它远不是驱动智能体的唯一一层循环。<a href='https://x.com/swyx' target='_blank' rel='noopener'>Swyx</a> 最近写了一篇很好的文章 <a data-link='L1'>「loopcraft：堆叠循环的艺术」</a><sup class='tn' data-note='N2'>2</sup>，讲的正是可以叠加、扩展循环来构建更有效的智能体。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Here's how we think about that stack, and how to instrument each level with LangChain primitives.",
+     "下面是我们如何看待这摞循环，以及如何用 LangChain 的原语（primitives）把每一层实现出来。"
+    ]
+   ]
+  }
+ ]
+}

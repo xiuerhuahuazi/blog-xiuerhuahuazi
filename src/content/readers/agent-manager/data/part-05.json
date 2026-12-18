@@ -1,0 +1,108 @@
+{
+  "id": "enforce",
+  "num": "04",
+  "level": 2,
+  "head_en": "Let it decide, and enforce only what can't bend",
+  "head_zh": "让它自己决定，只强制那些不能弯的事",
+  "gist_zh": "这一节给了一条特别清楚的界线：prompt、CLAUDE.md、技能是「请求」，模型可以权衡；钩子、拒绝规则、托管设置是「要求」，永远执行。判断标准只有一条——这件事是不是「必须永远做或永远不做」。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Best practice:</b> Let the agent decide by default and only use hard enforcement (e.g. hooks, deny rules) for the few things that must always or never happen.",
+          "<b>最佳实践：</b>默认让智能体自己决定，只对极少数「必须永远做／永远不做」的事才用硬性约束（比如钩子、拒绝规则）。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Anti-pattern:</b> You write rules in ALL CAPS, define hooks for optional preferences, or keep habits from older models long after newer models outgrew them.",
+          "<b>反模式：</b>用全大写字母写规则、为可有可无的偏好定义钩子，或者在新模型早就不需要之后还留着旧模型的习惯。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Andy Grove's <i>High Output Management</i> describes this as task-relevant maturity: the level of supervision should depend on a person's history of performance in that specific task, not their overall capability.<sup class='tn' data-note='N2'>2</sup>",
+          "Andy Grove 在《高产出管理》里把这叫「任务相关成熟度」：监督的力度应该取决于这个人在「这件具体任务」上的历史表现，而不是他的总体能力。<sup class='tn' data-note='N2'>2</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "An old piece of advice for new managers says the same thing: give people a little more latitude than you're comfortable with while backing them up and holding them accountable.",
+          "给新经理的一条老建议说的是同一件事：给别人比你舒服的程度再多一点自由，同时给他支持、也让他担责。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Claude Code takes this and makes it explicit: prompts, CLAUDE.md, and skills are requests that the model can consider and choose to act on; hooks, deny rules, and managed settings are requirements that are always enforced.",
+          "Claude Code 把这一点显式化了：prompt、CLAUDE.md 和技能是「请求」，模型可以自己权衡要不要照做；钩子、拒绝规则和托管设置是「要求」，永远强制执行。"
+        ],
+        [
+          "In most cases, you want the agent to make the call.",
+          "大多数情况下，你希望智能体自己来判断。"
+        ],
+        [
+          "There are often cases where the model, looking at real code, is better placed to judge if a guideline applies than a rule you set ahead of time.",
+          "常常是这样：模型看着真实代码，比你事先定的一条规则更能判断这条准则适不适用。"
+        ],
+        [
+          "Use enforcement to set hard requirements such as \"never edit the generated client\" or \"always run the license-header script.\"",
+          "硬性要求才用强制，比如「永远不要手改生成的 client」「永远先跑 license-header 脚本」。"
+        ],
+        [
+          "In particular, new terminal and VS Code sessions start in auto mode, with a classifier that will filter out unsafe behaviors like deploying to production or force pushing over someone's work.",
+          "另外，新的终端会话和 VS Code 会话默认从 auto 模式开始，里面有个分类器会拦掉不安全的行为，比如往生产环境部署、或者强推覆盖别人的工作。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The guide's advice has two sides.",
+          "指南的建议有两个方向。"
+        ],
+        [
+          "If you're putting more emphasis on a CLAUDE.md line and the agent still isn't picking it up, it should be a hook.",
+          "如果某条 CLAUDE.md 你已经反复强调、智能体还是不听，那它就该变成钩子。"
+        ],
+        [
+          "If a hook is expressing a preference instead of a requirement, it should be removed in favor of letting the agent call the shots.",
+          "反过来，如果一个钩子表达的只是偏好而不是要求，就该删掉它，让智能体自己拍板。"
+        ],
+        [
+          "It's like your team deciding to retire a process that is no longer useful.",
+          "这就像团队决定退役一个不再有用的流程。"
+        ],
+        [
+          "This also means adjusting when you have a new model.",
+          "这也意味着换新模型时要重新调。"
+        ],
+        [
+          "The guide keeps a list of habits you can stop: ALL CAPS directions, \"think harder\" (effort is a setting now), and \"don't be lazy.\"",
+          "指南里列了一份可以停掉的习惯清单：全大写的指令、「想得更深一点」（现在努力程度是个设置项）、以及「别偷懒」。"
+        ],
+        [
+          "With current models, these tend to lead to over-enforced rules and overwork.",
+          "对现在的模型，这些东西往往会变成过度强制的规则和过度劳作。"
+        ],
+        [
+          "With agents, over-process is the new micromanagement.",
+          "在智能体这儿，过度流程就是微管理的新版本。"
+        ]
+      ]
+    }
+  ]
+}

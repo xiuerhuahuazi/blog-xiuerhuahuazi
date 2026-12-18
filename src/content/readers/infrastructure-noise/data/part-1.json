@@ -1,0 +1,138 @@
+{
+  "id": "how-we-got-here",
+  "num": "01",
+  "level": 2,
+  "head_en": "How we got here",
+  "head_zh": "我们是怎么发现这件事的",
+  "gist_zh": "Anthropic 在 Kubernetes 上跑 Terminal-Bench 2.0 时发现分数与官方榜不符：把每任务资源规格同时当保底和硬上限，会让容器被瞬时内存峰值杀掉。他们用六档资源配置做对照：从 1x 到 3x 主要减少基础设施错误，3x 之后额外资源才让成功率加速上升，1x→uncapped 成功率高 6 个百分点。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "We run Terminal-Bench 2.0 on a Google Kubernetes Engine cluster.",
+          "我们在 Google Kubernetes Engine 集群上运行 Terminal-Bench 2.0。"
+        ],
+        [
+          "While calibrating the setup, we noticed our scores didn't match the benchmark’s official leaderboard, and infra error rates were surprisingly high: as many as 6% of tasks were failing because of pod errors, most of which were unrelated to the model’s ability to solve the tasks.<sup class='tn' data-note='N3'>3</sup>",
+          "在校准这套环境时，我们注意到自己的分数与这项基准的官方排行榜对不上，而且基础设施错误率高得惊人：多达 6% 的任务因 pod 错误而失败，其中大多数与模型有没有能力解出任务无关。<sup class='tn' data-note='N3'>3</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The discrepancy in scores came down to enforcement.",
+          "分数的出入要归因于执行方式。"
+        ],
+        [
+          "Our Kubernetes implementation treated the per-task resource specs as both a floor and a hard ceiling: each container was guaranteed the specified resources but killed the moment it exceeded them.",
+          "我们的 Kubernetes 实现把每任务的资源规格同时当作下限和硬上限：每个容器都得到规格所保证的资源，但一旦超过就会被立刻杀掉。"
+        ],
+        [
+          "Container runtimes enforce resources via two separate parameters: a guaranteed allocation—the resources reserved up front—and a hard limit at which the container is killed.",
+          "容器运行时通过两个独立参数来执行资源约束：一个是保证分配量——事先预留的资源；另一个是硬性上限，达到它容器就会被杀掉。"
+        ],
+        [
+          "When these are set to the same value, there's zero headroom for transient spikes: a momentary memory fluctuation can OOM-kill a container that would otherwise have succeeded.<sup class='tn' data-note='N4'>4</sup>",
+          "当这两个参数被设为同一个值时，就没有任何余量来吸收瞬时尖峰：一次短暂的内存波动，就可能 OOM 终止一个本来会成功的容器。<sup class='tn' data-note='N4'>4</sup>"
+        ],
+        [
+          "To account for this, Terminal-Bench’s leaderboard uses a different sandboxing provider, whose implementation is more lenient, allowing temporary overallocation without terminating the container in order to favor infrastructural stability.",
+          "为了解决这个问题，Terminal-Bench 的排行榜改用了另一家沙箱提供商；它的实现更宽松，允许临时超额分配而不终止容器，以优先保证基础设施层的稳定。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "This finding raised a larger question: how much does resource configuration impact evaluation scores?",
+          "这一发现引出了一个更大的问题：资源配置对评测分数的影响到底有多大？"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "To quantify the effect of the scaffold, we ran Terminal-Bench 2.0 across six resource configurations, from strict enforcement of the per-task specs (1x), having them act as both floor and ceiling, to completely uncapped.<sup class='tn' data-note='N5'>5</sup>",
+          "为了量化评测脚手架（scaffold）的影响，我们在六种资源配置下运行了 Terminal-Bench 2.0：从严格执行每任务规格（1x，把规格同时当作下限与上限）到完全不设上限。<sup class='tn' data-note='N5'>5</sup>"
+        ],
+        [
+          "Everything else stayed constant: same Claude model, same harness, same task set.",
+          "其他一切保持不变：同一个 Claude 模型、同一个运行框架（harness）、同一套任务。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In our experiments, success rates increased with resource headroom.",
+          "在我们的实验中，成功率随资源余量（headroom）的增加而提高。"
+        ],
+        [
+          "This was primarily driven by infra error rates dropping monotonically at each step, going from 5.8% at strict enforcement to 0.5% when uncapped.",
+          "这主要归功于每一步中基础设施错误率的单调下降：从严格执行时的 5.8%，降到完全不设上限时的 0.5%。"
+        ],
+        [
+          "The drop between strict enforcement to 3x headroom (5.8% to 2.1%) was significant at p < 0.001.",
+          "从严格执行到 3x 余量这一段的降幅（5.8% 到 2.1%），在 p < 0.001 水平上显著。"
+        ],
+        [
+          "With more headroom, fewer containers get killed for exceeding their allocation.",
+          "余量越多，因超出分配量而被杀掉的容器就越少。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "From 1x through 3x, success scores fluctuate within the margins of noise (p=0.40).<sup class='tn' data-note='N6'>6</sup>",
+          "从 1x 到 3x，成功率分数在噪声范围内波动（p=0.40）。<sup class='tn' data-note='N6'>6</sup>"
+        ],
+        [
+          "Most of the tasks that were crashing at 1x would have failed regardless—which is something that we observed in the data.",
+          "在 1x 下崩溃的任务，大多数无论如何都会失败——这一点我们从数据中观察到了。"
+        ],
+        [
+          "The agent explores, hits a resource wall, and gets preempted, but it was never on a path to a correct solution.",
+          "智能体探索、撞上资源墙、被系统中途打断，但它从未走在通往正确答案的路上。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Starting around 3x, however, this trend changes: success rates climb faster than infra errors decline.",
+          "然而，从 3x 左右开始，趋势发生了变化：成功率的攀升速度超过了基础设施错误率的下降速度。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Between 3x to uncapped, infra errors drop an additional 1.6 percentage points, while success jumps almost 4 percentage points.",
+          "从 3x 到完全不设上限，基础设施错误率再降 1.6 个百分点，而成功率跃升近 4 个百分点。"
+        ],
+        [
+          "The extra resources enable the agent to try approaches that only work with generous allocations, such as pulling in large dependencies, spawning expensive subprocesses, and running memory-intensive test suites.",
+          "额外的资源让智能体能够尝试那些只有分配足够宽裕时才可行的做法，例如拉取大型依赖、启动开销高昂的子进程，以及运行吃内存的测试套件。"
+        ],
+        [
+          "At uncapped resources, the total lift over 1x is +6 percentage points (p < 0.01).",
+          "在完全不设上限时，相对 1x 的总提升为 +6 个百分点（p < 0.01）。"
+        ],
+        [
+          "At the margins, tasks like `rstan-to-pystan` and `compile-compcert` significantly improve their success rates when getting memory headroom.",
+          "在临界情形下（靠近边界时），像 `rstan-to-pystan` 和 `compile-compcert` 这样的任务，在获得内存余量后成功率显著提升。"
+        ]
+      ]
+    }
+  ]
+}

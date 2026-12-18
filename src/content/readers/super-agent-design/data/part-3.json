@@ -1,0 +1,452 @@
+{
+ "id": "triggers",
+ "num": "03",
+ "level": 2,
+ "head_en": "3. Event-Driven Triggers",
+ "head_zh": "3. 事件驱动的触发机制",
+ "gist_zh": "主动性的来源是换掉驱动方式：输入从人敲的提示词变成环境事件（触发事件）。这一节按「一个事件从到达到处理」的四步走完：两段式过滤（快路径代码 + 慢路径大模型）、订阅与直通路由、内联与外溢加回忆链的上下文组织，以及推测执行。每一步都在回答同一个问题——哪里该用便宜的确定性代码，哪里才值得动用大模型。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "To make a Super-agent proactive, we first need to change what drives the system.",
+     "要让超级智能体变得主动，我们首先要换掉驱动系统的东西。"
+    ],
+    [
+     "The agent's main input is no longer prompts that a human types into a session one at a time, but semi-structured events from the environment.",
+     "智能体的主要输入，不再是人类一条条敲进会话里的提示词，而是来自环境的半结构化事件。"
+    ],
+    [
+     "In a Super-agent, these environmental events, such as group chat messages, emails, calendar reminders, code review comments, and CI results, are called <b>Triggers</b>.",
+     "在超级智能体里，这些环境事件——比如群聊消息、邮件、日历提醒、代码评审评论和 CI 结果——被称为<b>触发事件（Triggers）</b>。"
+    ],
+    [
+     "Because the agent listens for and responds to Triggers, it no longer has to wait for a human command before each run, as a single-session agent must.",
+     "因为智能体在监听并响应触发事件，它就不必像单会话智能体那样，每次运行前都等人类下命令。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The subsections below follow an environmental event from arrival to processing, in four steps that build on each other.",
+     "下面几小节沿着一个环境事件从到达到处理的过程展开，分四步，后一步建立在前一步之上。"
+    ],
+    [
+     "First, <b>two-stage policies</b> that combine code and models filter out the large volume of noise (Section 3.1).",
+     "第一步，把代码和模型结合起来的<b>两段式策略</b>先滤掉海量噪声（第 3.1 节）。"
+    ],
+    [
+     "Next, the <b>subscription and pass-through</b> mechanism routes events to Workers (Section 3.2).",
+     "接着，<b>订阅与直通</b>机制把事件路由到工作会话（第 3.2 节）。"
+    ],
+    [
+     "<b>Inline & Spill and Chain of Recall</b> then inject dense context into the model and recall more of it on demand (Section 3.3).",
+     "<b>内联与外溢、回忆链</b>随后把密集的上下文注入模型，并在需要时按需召回更多（第 3.3 节）。"
+    ],
+    [
+     "Finally, <b>speculative execution</b> lets the agent act ahead in the background based on environmental signals (Section 3.4).",
+     "最后，<b>推测执行</b>让智能体根据环境信号提前在后台动手（第 3.4 节）。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "3.1 Event Filtering",
+   "zh": "3.1 事件过滤"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Once connected to real group chats and code platforms, the system sees a noisy event stream with a low trigger rate: the vast majority of everyday messages need no action from the agent.",
+     "一旦接入真实的群聊和代码平台，系统看到的就是一条噪声很大、触发率很低的事件流：绝大多数日常消息都不需要智能体做任何事。"
+    ],
+    [
+     "Having a large model judge every event from scratch would add too much latency and use too much compute.",
+     "让一个大模型对每个事件都从头判断，会带来太多延迟、消耗太多算力。"
+    ],
+    [
+     "Borrowing the <b>Fast Path / Slow Path</b> idea from computer systems, we treat large-model reasoning as a flexible but expensive Slow Path.",
+     "借用计算机系统里的<b>快路径 / 慢路径</b>思路，我们把大模型推理当作灵活但昂贵的慢路径。<sup class='tn' data-note='N5'>5</sup>"
+    ],
+    [
+     "Frequent, well-defined, stable judgments can instead become deterministic code, which serves as a low-latency, low-cost Fast Path.",
+     "频繁、定义清晰且稳定的判断，则可以固化成确定性代码，充当低延迟、低成本的快路径。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "So the system filters every incoming event first.",
+     "所以系统对每个进入的事件先做过滤。"
+    ],
+    [
+     "Deterministic policies remove noise before any large model is called, and only candidate events that need semantic understanding go to the model.",
+     "确定性策略在任何大模型被调用之前就把噪声筛掉，只有需要语义理解的候选事件才会送到模型面前。"
+    ],
+    [
+     "We use <b>two-stage filtering</b> that combines programmatic policies with a large model:",
+     "我们采用<b>两段式过滤</b>，把程序化策略与大模型结合起来："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "<b>Programmatic policies (Fast Path):</b> Code runs fast admission checks on deterministic conditions such as the event source, the group, and user or bot allowlists.",
+      "<b>程序化策略（快路径）：</b>代码对确定性条件做快速的准入检查，比如事件来源、所属群组、用户或机器人白名单。"
+     ],
+     [
+      "For example, each source can be set to \"respond only to explicit requests\", \"treat as candidate events\", or \"ignore\".",
+      "例如，每个来源都可以设成「只响应明确请求」「视为候选事件」或「忽略」。"
+     ],
+     [
+      "These checks drop most irrelevant messages before any model is called.",
+      "这些检查在任何模型被调用之前就丢掉了大部分无关消息。"
+     ]
+    ],
+    [
+     [
+      "<b>Semantic policies (Slow Path):</b> Candidate events that pass the programmatic checks go to the LLM, which decides whether to act based on the context and on policies written as prompts.",
+      "<b>语义策略（慢路径）：</b>通过程序化检查的候选事件交给大模型，由它依据上下文和以提示词形式写成的策略来判断要不要行动。"
+     ],
+     [
+      "The semantic stage also serves as a natural-language extension point, so humans can turn policies on or off, or add new ones, through prompts at any time, as shown below:",
+      "语义阶段同时也是一个自然语言扩展点，所以人类随时可以通过提示词开启、关闭或新增策略，如下图所示："
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig5"
+  },
+  {
+   "t": "h3",
+   "en": "3.2 Event Routing",
+   "zh": "3.2 事件路由"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The global Router layer from Section 2 keeps interaction continuous across channels.",
+     "第 2 节的全局路由层维持了跨通道的连续交互。"
+    ],
+    [
+     "But if every follow-up event for an assigned task still had to pass through the Router layer, this single global node would carry a heavy load and slow down responses.",
+     "但如果已经指派出去的某个任务，它后续的每个事件都还得穿一遍路由层，这个唯一的全局节点就会背上沉重负载、拖慢响应。"
+    ],
+    [
+     "So the Fast / Slow Path split also applies to routing filtered events.",
+     "所以快路径 / 慢路径的划分同样适用于已过滤事件的路由。"
+    ],
+    [
+     "The Router layer handles only cold starts of new tasks and cross-task coordination, while code sends follow-up events directly to the Worker Session that owns them.",
+     "路由层只处理新任务的冷启动和跨任务协调，而后续事件由代码直接送往拥有它们的工作会话。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In a real workflow, consecutive events on the same GitHub Pull Request, IM topic, or email chain form an event stream, which we call a <b>Thread</b>:",
+     "在真实的工作流里，同一个 GitHub Pull Request、IM 话题或邮件链上接连发生的事件构成一条事件流，我们称之为<b>话题串（Thread）</b>："
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig6"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "When the Router layer creates a Worker Session for the first event in a Thread, that Worker subscribes to the Thread directly.",
+     "当路由层为一个话题串里的第一个事件创建了工作会话，那个工作会话就直接订阅这条话题串。"
+    ],
+    [
+     "From then on, event routing follows one of the two paths shown below:",
+     "从那以后，事件路由走下图所示两条路径之一："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "<b>Subscribed (Fast Path):</b> Code passes follow-up events in the Thread straight through to the subscribed Worker, so the Router layer does not need another tool call to forward them.",
+      "<b>已订阅（快路径）：</b>代码把话题串里的后续事件直接透传给已订阅的工作会话，路由层不需要再发起一次工具调用来转发。"
+     ],
+     [
+      "If a new event falls outside the current task, the Worker can unsubscribe or hand the event back to the Router layer to be dispatched again.",
+      "如果新事件落在了当前任务之外，工作会话可以退订，或者把事件交回路由层重新分派。"
+     ]
+    ],
+    [
+     [
+      "<b>Unsubscribed (Slow Path):</b> The Router layer can still see every event, which lets it track global state, but it only evaluates and dispatches new events that have no subscriber yet.",
+      "<b>未订阅（慢路径）：</b>路由层仍然能看到每一个事件，从而跟踪全局状态，但它只评估和分派那些还没有订阅者的新事件。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig7"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Subscriptions between Threads and Workers are many-to-many.",
+     "话题串与工作会话之间的订阅是多对多的。<sup class='tn' data-note='N6'>6</sup>"
+    ],
+    [
+     "A Worker can subscribe to several related Threads, and a Thread can have several subscribed Workers.",
+     "一个工作会话可以订阅多条相关的话题串，一条话题串也可以有多个已订阅的工作会话。"
+    ],
+    [
+     "When Workers overlap in the same working environment or discussion, each new event in the shared Thread passes straight through to all of its subscribers at once.",
+     "当几个工作会话重叠在同一个工作环境或讨论里时，共享话题串上的每个新事件都会一次性直通给它的全部订阅者。"
+    ],
+    [
+     "The Workers then have a chance to learn what the others are doing and resolve conflicts themselves, without point-to-point communication.",
+     "工作会话因此有机会知道别人在做什么，并自行解决冲突，而不需要点对点通信。"
+    ],
+    [
+     "On the output side, Workers still report key conclusions to the Router layer, which handles all replies to the user and keeps global memory in sync.",
+     "在输出这一侧，工作会话仍然把关键结论汇报给路由层，由路由层统一回复用户、保持全局记忆同步。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "3.3 Context Organization",
+   "zh": "3.3 上下文的组织"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "After an event has been filtered and routed to its target session, the next question is how much information to put into the model's context window.",
+     "一个事件经过过滤、被路由到目标会话之后，接下来的问题是：该往模型的上下文窗口里放多少信息。"
+    ],
+    [
+     "The input is no longer a limited number of human prompts but semi-structured events that the environment produces continuously, so the design of tool calls and event injection matters more.",
+     "输入不再是数量有限的人类提示词，而是环境持续产出的半结构化事件，于是工具调用和事件注入的设计变得更重要。"
+    ],
+    [
+     "Inject too much, and the window fills up, diluting the model's attention.",
+     "注入太多，窗口被塞满，模型的注意力被稀释。"
+    ],
+    [
+     "Inject too little, and the model has to call tools again and again to read context, which adds execution steps.",
+     "注入太少，模型只能反复调用工具去读上下文，又增加了执行步骤。"
+    ],
+    [
+     "Wasting the context window is wasting the model's intelligence.",
+     "浪费上下文窗口，就是浪费模型的智能。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "We can therefore treat the limited context window as a cache.",
+     "因此我们可以把有限的上下文窗口当作缓存来对待。"
+    ],
+    [
+     "In terms borrowed from compiler optimization and computer systems, context injection comes down to two basic operations.",
+     "借用编译器优化和计算机系统里的说法，上下文注入归结为两个基本操作。"
+    ],
+    [
+     "<b>Inline</b> puts information likely to be needed soon directly into the current context window, saving extra tool-call round trips.",
+     "<b>内联（Inline）</b>把很快可能用到的信息直接放进当前上下文窗口，省掉额外的工具调用往返。<sup class='tn' data-note='N7'>7</sup>"
+    ],
+    [
+     "<b>Spill</b> keeps full information outside the window when it exceeds the budget or is rarely used, and leaves only a reference or summary in the window, through which the model can read the full information on demand.",
+     "<b>外溢（Spill）</b>则在完整信息超出预算或很少被用到时，把它留在窗口之外，只在窗口里留一个引用或摘要，模型通过它按需读到完整信息。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Combined with <b>locality</b>, a classic idea in computer systems design, <b>Inline & Spill</b> can improve event injection and tool calls step by step:",
+     "再结合计算机系统设计里的经典思路<b>局部性（locality）</b>，<b>内联与外溢</b>可以一步步改进事件注入和工具调用："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "<b>Start with minimal information:</b> At first, give the model only the current object's ID and a summary of its content.",
+      "<b>从最少的信息开始：</b>一开始只给模型当前对象的 ID 和它内容的摘要。"
+     ]
+    ],
+    [
+     [
+      "<b>Progressively Inline related information via locality:</b> Inline what the model is likely to need soon.",
+      "<b>靠局部性逐步内联相关信息：</b>把模型很快可能用到的内容内联进来。"
+     ],
+     [
+      "Start with the IDs of closely related objects, then add content that is adjacent in space or time.",
+      "先从紧密相关对象的 ID 开始，再补上与它在空间或时间上相邻的内容。"
+     ],
+     [
+      "Examples are the first 50 characters of the content, the IM messages around a message and the one it replies to, and neighboring comments in the same code review discussion.",
+      "例如内容的前 50 个字符、一条消息及其所回复消息前后的 IM 消息，以及同一次代码评审讨论里相邻的评论。"
+     ]
+    ],
+    [
+     [
+      "<b>Spill content over the limit:</b> Set a small length cap for long content that cannot be inlined in full, and Spill the excess outside the window.",
+      "<b>超出长度上限的内容就外溢：</b>给无法完整内联的长内容设一个较小的长度上限，超出的部分外溢到窗口之外。"
+     ],
+     [
+      "A simple way to do this is to truncate the content and leave a pointer to where it continues, so the model can call a tool to read the rest when it needs to.",
+      "一个简单做法是截断内容并留下一个指向续接位置的指针，模型需要时再调用工具读取剩下的部分。"
+     ]
+    ]
+   ],
+   "ol": true
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The Router layer has a context problem of its own.",
+     "路由层有它自己的上下文问题。"
+    ],
+    [
+     "Many follow-up events pass straight through to Workers, and past tasks build up over long-running operation, so the Router layer cannot keep every task's full history in its context window.",
+     "许多后续事件直通给工作会话，而长时间运行下来旧任务会不断累积，所以路由层不可能把每个任务的完整历史都留在自己的上下文窗口里。"
+    ],
+    [
+     "Yet when a user brings up an old task in another channel, the Router layer still has to recover that task's context.",
+     "但当用户换个通道提起一个旧任务时，路由层仍然得恢复那个任务的上下文。"
+    ],
+    [
+     "Applying Inline & Spill consistently to every kind of object in the system gives an on-demand, multi-hop retrieval mechanism: <b>Chain of Recall</b>.",
+     "把内联与外溢一致地应用到系统里每一类对象上，就得到一个按需、多跳的检索机制：<b>回忆链（Chain of Recall）</b>。"
+    ],
+    [
+     "It reduces how much earlier information the Router layer loses over long runs, as shown below:",
+     "它减少了路由层在长时间运行中丢失的早期信息，如下图所示："
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig8"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The system gives objects such as Triggers, Threads, and Worker Sessions unique IDs, and inlines the IDs of closely related objects when it injects one.",
+     "系统给触发事件、话题串、工作会话这类对象分配唯一 ID，并在注入某个对象时内联其紧密相关对象的 ID。"
+    ],
+    [
+     "These IDs link the objects into a reference graph.",
+     "这些 ID 把对象连成一张引用图。"
+    ],
+    [
+     "Each object recalled through a tool call also follows Inline & Spill, so the returned result inlines the summaries and IDs of the next-hop objects.",
+     "每个通过工具调用被召回的对象同样遵循内联与外溢，所以返回结果里会内联下一跳对象的摘要和 ID。"
+    ],
+    [
+     "Starting from the current event, the model can then follow these references and recall context hop by hop, as far as it needs.",
+     "从当前事件出发，模型就能顺着这些引用一跳一跳地召回上下文，需要多深就走多深。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "For example, the model can start from the current message's Thread, follow an inlined ID to a related Worker Session, and then find another code review Thread linked to that Worker.",
+     "例如，模型可以从当前消息所属的话题串出发，顺着一个内联的 ID 找到相关工作会话，再从那个工作会话找到另一条关联的代码评审话题串。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "3.4 Acting Ahead",
+   "zh": "3.4 提前行动"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "We also borrow <b>speculative execution</b> from computer systems.",
+     "我们还借用了计算机系统里的<b>推测执行（speculative execution）</b>。"
+    ],
+    [
+     "Based on environmental signals, the agent starts work in the background before it knows whether the result will be used.",
+     "智能体根据环境信号，在还不知道结果会不会被用到之前，就先在后台开工。"
+    ],
+    [
+     "It uses extra background compute so that people wait less and need to step in less often.",
+     "它用额外的后台算力，换人们少等一会儿、也少被频繁打断去亲自介入。"
+    ],
+    [
+     "Results that turn out to be useful are delivered, and the rest are discarded.",
+     "事后被证明有用的结果就交付出去，其余的丢掉。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In personal agent scenarios, when a meeting invitation email or a to-do message arrives, the agent can check for calendar conflicts, gather background information, and draft a reply in the background.",
+     "在个人智能体场景里，当一封会议邀请邮件或一条待办消息到达时，智能体可以在后台检查日历冲突、收集背景信息、起草回复。"
+    ],
+    [
+     "The user then only needs to look over the draft and send it.",
+     "用户于是只需要看一眼草稿、发出去。"
+    ],
+    [
+     "The same approach works for R&D collaboration.",
+     "同样的做法也适用于研发协作。"
+    ],
+    [
+     "In our internal DeepSeek Harness user group, for example, we configured a \"silently reproduce and fix\" policy.",
+     "比如在我们内部的 DeepSeek Harness 用户群里，我们配置了一条「静默复现并修复」策略。"
+    ],
+    [
+     "When someone reports an issue or discusses a proposed change, the agent first tries to reproduce the issue and find a fix in the background.",
+     "有人报告问题或讨论一项拟议的改动时，智能体先在后台尝试复现问题、找出修法。"
+    ],
+    [
+     "It delivers a result only after it has confirmed the issue and found a simple fix.",
+     "只有在确认了问题、并且找到了简单修法之后，它才交付结果。"
+    ],
+    [
+     "Otherwise, it stays quiet the whole time.",
+     "否则它全程保持安静。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig9"
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+  "id": "appendix-1",
+  "num": "07",
+  "level": 2,
+  "head_en": "Appendix 1: Agents in practice",
+  "head_zh": "附录 1：实践中的智能体",
+  "gist_zh": "两个特别适合智能体的应用：客服与编程。它们都同时需要对话和行动、有清晰的成功标准、能形成反馈循环、并需要有意义的人类监督。注意自动化测试能验证功能，但人工审查对更宽的系统要求仍不可或缺。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Our work with customers has revealed two particularly promising applications for AI agents that demonstrate the practical value of the patterns discussed above.",
+          "通过与客户合作，我们发现 AI 智能体有两个特别有前景的应用，它们体现了上文所讨论模式的实际价值。"
+        ],
+        [
+          "Both applications illustrate how agents add the most value for tasks that require both conversation and action, have clear success criteria, enable feedback loops, and integrate meaningful human oversight.",
+          "这两个应用都说明，智能体在这样一类任务上价值最大：既需要对话又需要行动、有明确的成功标准、能形成反馈循环，并且融入了有意义的人类监督。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "A. Customer support",
+      "zh": "A. 客户支持"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Customer support combines familiar chatbot interfaces with enhanced capabilities through tool integration.",
+          "客户支持把熟悉的聊天机器人界面与通过工具集成获得的增强能力结合起来。"
+        ],
+        [
+          "This is a natural fit for more open-ended agents because:",
+          "它与更开放式的智能体天然契合，因为："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Support interactions naturally follow a conversation flow while requiring access to external information and actions;",
+            "客服互动天然遵循对话流程，同时又需要访问外部信息和执行操作；"
+          ]
+        ],
+        [
+          [
+            "Tools can be integrated to pull customer data, order history, and knowledge base articles;",
+            "可以集成工具来获取客户数据、订单历史和知识库文章；"
+          ]
+        ],
+        [
+          [
+            "Actions such as issuing refunds or updating tickets can be handled programmatically; and",
+            "退款、更新工单等操作可以通过程序来执行；并且"
+          ]
+        ],
+        [
+          [
+            "Success can be clearly measured through user-defined resolutions.",
+            "成功与否可以通过用户定义的解决结果清晰地衡量。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Several companies have demonstrated the viability of this approach through usage-based pricing models that charge only for successful resolutions, showing confidence in their agents’ effectiveness.",
+          "有几家公司已经用按使用量计费的定价模式证明了这条路可行——只为成功解决的结果收费，显示出它们对自己智能体有效性的信心。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "B. Coding agents",
+      "zh": "B. 编程智能体"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The software development space has shown remarkable potential for LLM features, with capabilities evolving from code completion to autonomous problem-solving.",
+          "软件开发领域已经展现出 LLM 功能的惊人潜力，其能力正从代码补全演进为自主解决问题。"
+        ],
+        [
+          "Agents are particularly effective because:",
+          "智能体尤其有效，因为："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Code solutions are verifiable through automated tests;",
+            "代码解决方案可以通过自动化测试来验证；"
+          ]
+        ],
+        [
+          [
+            "Agents can iterate on solutions using test results as feedback;",
+            "智能体可以利用测试结果作为反馈，不断迭代解决方案；"
+          ]
+        ],
+        [
+          [
+            "The problem space is well-defined and structured; and",
+            "问题空间定义明确、结构清晰；并且"
+          ]
+        ],
+        [
+          [
+            "Output quality can be measured objectively.",
+            "输出质量可以客观地衡量。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In our own implementation, agents can now solve real GitHub issues in the <a data-link='L10'>SWE-bench Verified</a> benchmark based on the pull request description alone.",
+          "在我们自己的实现中，智能体现在可以只根据拉取请求的描述，就解决 <a data-link='L10'>SWE-bench Verified</a> 基准测试中的真实 GitHub issue。"
+        ],
+        [
+          "However, whereas automated testing helps verify functionality, human review remains crucial for ensuring solutions align with broader system requirements.",
+          "不过，尽管自动化测试有助于验证功能，人工审查对于确保解决方案符合更广泛的系统要求仍然至关重要。"
+        ]
+      ]
+    }
+  ]
+}

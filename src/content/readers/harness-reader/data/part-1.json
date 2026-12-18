@@ -1,0 +1,128 @@
+{
+  "id": "naive",
+  "num": "01",
+  "level": 2,
+  "head_en": "Why naive implementations fall short",
+  "head_zh": "为什么简单直接的做法不够用",
+  "gist_zh": "过去两代 harness 已经证明：harness 设计能大幅提升长程编程的表现，但仍有两个顽固问题——上下文越写越满导致模型跑偏，以及自己评自己时往往稳定偏向正面。作者把这两点分开处理：前者在早先的 harness 里靠「重置上下文 + 结构化交接」，后者靠「独立的评估器」。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "We've previously shown that harness design has a substantial impact on the effectiveness of long running agentic coding.",
+          "我们之前已经展示过：harness 设计会显著影响长程 agentic 编程的效果。"
+        ],
+        [
+          "In an earlier <a data-link='L2'>experiment</a>, we used an initializer agent to decompose a product spec into a task list, and a coding agent that implemented the tasks one feature at a time before handing off artifacts to carry context across sessions.",
+          "在早先的一次<a data-link='L2'>实验</a>里，我们用一个初始化智能体（initializer agent）把产品规格（spec）拆成任务清单，再让一个编程智能体一次实现一个特性，并在会话结束时交出结构化产物来跨会话传递上下文。"
+        ],
+        [
+          "The broader developer community has converged on similar insights, with approaches like the \"<a data-link='L5'>Ralph Wiggum</a>\" method using hooks or scripts to keep agents in continuous iteration cycles.<sup class='tn' data-note='N2'>2</sup>",
+          "开发者社区也收敛到了类似的洞见：比如「<a data-link='L5'>Ralph Wiggum</a>」方法，用钩子或脚本让智能体一直处在连续迭代的循环里。<sup class='tn' data-note='N2'>2</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "But some problems remained persistent.",
+          "但有些问题一直顽固地存在。"
+        ],
+        [
+          "For more complex tasks, the agent still tends to go off the rails over time.",
+          "任务越复杂，智能体跑着跑着就越容易脱轨。"
+        ],
+        [
+          "While decomposing this issue, we observed two common failure modes with agents executing these sorts of tasks.",
+          "在拆解这个问题时，我们观察到智能体执行这类任务时常见的两种失败模式。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "First is that models tend to lose coherence on lengthy tasks as the context window fills (see our post on <a data-link='L4'>context engineering</a>).",
+          "第一，任务一长、上下文窗口（context window）被填满时，模型往往会失去连贯性（参见我们关于<a data-link='L4'>上下文工程（context engineering）</a>的文章）。"
+        ],
+        [
+          "Some models also exhibit \"context anxiety,\" in which they begin wrapping up work prematurely as they approach what they believe is their context limit.<sup class='tn' data-note='N3'>3</sup>",
+          "有些模型还会表现出「上下文焦虑（context anxiety）」：当它们觉得自己快到上下文上限时，就会提前开始收尾。<sup class='tn' data-note='N3'>3</sup>"
+        ],
+        [
+          "Context resets—clearing the context window entirely and starting a fresh agent, combined with a structured handoff that carries the previous agent's state and the next steps—addresses both these issues.",
+          "上下文重置（context reset）——把上下文整个清空、启用一个全新的智能体，再配上一份结构化交接产物，带着前一个智能体的状态和下一步计划——能同时解决这两个问题。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "This differs from compaction, where earlier parts of the conversation are summarized in place so the same agent can keep going on a shortened history.<sup class='tn' data-note='N4'>4</sup>",
+          "这和上下文压缩（compaction）不同：压缩是把对话的早期部分就地摘要，让同一个智能体带着缩短的历史继续干。<sup class='tn' data-note='N4'>4</sup>"
+        ],
+        [
+          "While compaction preserves continuity, it doesn't give the agent a clean slate, which means context anxiety can still persist.",
+          "压缩保住了连续性，却没给智能体一个干净的开局，所以上下文焦虑依然可能存在。"
+        ],
+        [
+          "A reset provides a clean slate, at the cost of the handoff artifact having enough state for the next agent to pick up the work cleanly.",
+          "重置给了一个干净的开局，代价是交接产物里必须有足够的状态，让下一个智能体能把工作干净利落地接过去。"
+        ],
+        [
+          "In our earlier testing, we found Claude Sonnet 4.5 exhibited context anxiety strongly enough that compaction alone wasn't sufficient to enable strong long task performance, so context resets became essential to the harness design.",
+          "在早先的测试中，我们发现 Claude Sonnet 4.5 的上下文焦虑已经强到单靠压缩不足以支撑出色的长任务表现，于是上下文重置成了这套 harness 设计中不可缺少的一环。"
+        ],
+        [
+          "This solves the core issue, but adds orchestration complexity, token overhead, and latency to each harness run.",
+          "这解决了核心问题，但也给每次 harness 运行增加了编排复杂度、token 开销和延迟。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "A second issue, which we haven’t previously addressed, is self-evaluation.",
+          "第二个问题我们之前没有处理过：自我评估。"
+        ],
+        [
+          "When asked to evaluate work they've produced, agents tend to respond by confidently praising the work—even when, to a human observer, the quality is obviously mediocre.",
+          "当被要求评价自己产出的工作时，智能体往往会自信地把作品夸一顿——即便在人类观察者看来，质量明显平庸。"
+        ],
+        [
+          "This problem is particularly pronounced for subjective tasks like design, where there is no binary check equivalent to a verifiable software test.",
+          "这个问题在「设计」这类主观任务上尤其突出，因为这里没有类似可验证软件测试那样的二元检查。"
+        ],
+        [
+          "Whether a layout feels polished or generic is a judgment call, and agents reliably skew positive when grading their own work.",
+          "一个布局是精致还是平庸，本身就是主观判断；而智能体在给自己的作品打分时，总是稳定地偏向正面。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "However, even on tasks that do have verifiable outcomes, agents still sometimes exhibit poor judgment that impedes their performance while completing the task.",
+          "不过，就算任务有可验证的结果，智能体有时仍会判断失准，拖累自己完成任务时的表现。"
+        ],
+        [
+          "Separating the agent doing the work from the agent judging it proves to be a strong lever to address this issue.",
+          "事实证明，把「干活的智能体」和「评判的智能体」分开，是解决这个问题的强有力杠杆。"
+        ],
+        [
+          "The separation doesn't immediately eliminate that leniency on its own; the evaluator is still an LLM that is inclined to be generous towards LLM-generated outputs.",
+          "这种分离本身并不能立刻消除偏袒：评估器仍然是一个 LLM，天然倾向于对 LLM 生成的产出手下留情。"
+        ],
+        [
+          "But tuning a standalone evaluator to be skeptical turns out to be far more tractable than making a generator critical of its own work, and once that external feedback exists, the generator has something concrete to iterate against.",
+          "但把独立的评估器调教成一个爱挑刺的角色，远比让生成器对自己的作品吹毛求疵容易得多；而一旦有了外部反馈，生成器就有了具体的靶子可以反复迭代。"
+        ]
+      ]
+    }
+  ]
+}

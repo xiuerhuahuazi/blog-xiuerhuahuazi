@@ -1,0 +1,109 @@
+{
+ "terms": [
+  {
+   "key": "agent_loop",
+   "en": "agent loop",
+   "zh": "智能体循环",
+   "def_zh": "最基础的一层：模型在循环里反复调用工具，直到任务完成。",
+   "analogy_zh": "对着工具箱反复试，直到把活干完。"
+  },
+  {
+   "key": "verification_loop",
+   "en": "verification loop",
+   "zh": "验证循环",
+   "def_zh": "在智能体循环外面再套一层：评分器按量表检查输出，不合格就带反馈退回重试。",
+   "analogy_zh": "交卷前先按评分标准自己批一遍。"
+  },
+  {
+   "key": "event_loop",
+   "en": "event loop",
+   "zh": "事件驱动循环",
+   "def_zh": "由外部事件（定时、webhook、消息）触发智能体运行，让它常驻系统而不是被人手动调用。",
+   "analogy_zh": "门铃响了才去开门，而不是一直站在门口。"
+  },
+  {
+   "key": "hill_climbing",
+   "en": "hill climbing loop",
+   "zh": "爬坡循环",
+   "def_zh": "用生产运行记录驱动的改进循环：分析智能体找出问题，直接改写运行框架的配置。",
+   "analogy_zh": "每次只往上走一小步，走对了就保留。"
+  },
+  {
+   "key": "harness",
+   "en": "harness",
+   "zh": "运行框架",
+   "def_zh": "围绕模型的整套运行配置：prompt、工具、评分器、循环结构。",
+   "analogy_zh": "不是发动机本身，而是把发动机装进车里跑起来的底盘。"
+  },
+  {
+   "key": "grader",
+   "en": "grader",
+   "zh": "评分器",
+   "def_zh": "按评分量表给智能体输出打分的组件，可以是确定性测试，也可以是 LLM 裁判。",
+   "analogy_zh": "阅卷老师，按评分细则给分。"
+  },
+  {
+   "key": "rubric",
+   "en": "rubric",
+   "zh": "评分量表",
+   "def_zh": "把「什么叫做好」拆成可以逐条检查的标准，供评分器使用。",
+   "analogy_zh": "作文的评分细则。"
+  },
+  {
+   "key": "trace",
+   "en": "trace",
+   "zh": "运行记录",
+   "def_zh": "一次智能体运行的完整记录：模型做了什么、调了哪些工具、评分器给了什么反馈。",
+   "analogy_zh": "行车记录仪。"
+  },
+  {
+   "key": "human_in_the_loop",
+   "en": "human in the loop",
+   "zh": "人在回路",
+   "def_zh": "在关键步骤让人审批或判断，而不是全自动跑完。",
+   "analogy_zh": "自动驾驶里随时准备接管。"
+  },
+  {
+   "key": "cron",
+   "en": "cron",
+   "zh": "定时任务",
+   "def_zh": "按固定时间表触发任务的机制。",
+   "analogy_zh": "闹钟。"
+  },
+  {
+   "key": "webhook",
+   "en": "webhook",
+   "zh": "webhook",
+   "def_zh": "外部系统发生事件时，主动回调你的服务。",
+   "analogy_zh": "快递到了给你发一条通知。"
+  },
+  {
+   "key": "fine_tuning",
+   "en": "fine-tuning",
+   "zh": "微调",
+   "def_zh": "用任务数据继续训练模型，让它更适配特定任务。",
+   "analogy_zh": "科班毕业后再做上岗培训。"
+  },
+  {
+   "key": "open_weight",
+   "en": "open-weight",
+   "zh": "开放权重",
+   "def_zh": "权重可以下载、自行部署和训练的模型。",
+   "analogy_zh": "买回家自己改的车。"
+  },
+  {
+   "key": "eval",
+   "en": "eval",
+   "zh": "评测",
+   "def_zh": "用一组任务和标准衡量智能体的表现。",
+   "analogy_zh": "模拟考。"
+  },
+  {
+   "key": "primitive",
+   "en": "primitive",
+   "zh": "原语",
+   "def_zh": "框架提供的最小可组合构件。",
+   "analogy_zh": "乐高积木。"
+  }
+ ]
+}

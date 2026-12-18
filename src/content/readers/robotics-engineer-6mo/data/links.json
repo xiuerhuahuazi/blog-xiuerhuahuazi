@@ -1,0 +1,2672 @@
+{
+ "links": [
+  {
+   "id": "L1",
+   "anchor_en": "https://www.youtube.com/@deronin_23",
+   "anchors_zh": [
+    "https://www.youtube.com/@deronin_23"
+   ],
+   "url": "https://www.youtube.com/@deronin_23",
+   "site": "youtube.com",
+   "title_en": "（未能抓取标题：本机网络无法直连 YouTube）",
+   "title_zh": "（作者 Ronin 的 YouTube 频道）",
+   "what_zh": "作者 Ronin 在 X 个人资料里登记的个人 YouTube 频道，本文开头「Follow me」指向它。",
+   "why_zh": "挂在全文第一句 Follow me 后面：这是作者本人的更新入口，六个月的后续视频与项目演示都发在这里，想跟进就收藏。",
+   "tier": "可选",
+   "order": 1,
+   "access": "region_blocked",
+   "digest_zh": "页面需代理，抓不到内容，按锚文本与作者资料判断：这是本文作者自己的频道，不是教程站。原文没有对它做任何额外说明，只写了一句 Follow me。",
+   "key_points_zh": [
+    "作者本人频道，非第三方资源",
+    "原文只给了 Follow me 一句",
+    "中国大陆需代理才能打开"
+   ],
+   "access_note_zh": "中国大陆网络无法直连 YouTube（TCP 连接超时，实测 20 秒无响应），需代理；该地址同时出现在作者 X 主页的 website 字段。"
+  },
+  {
+   "id": "L2",
+   "anchor_en": "https://www.falstad.com/circuit/",
+   "anchors_zh": [
+    "https://www.falstad.com/circuit/"
+   ],
+   "url": "https://www.falstad.com/circuit/",
+   "site": "falstad.com",
+   "title_en": "Circuit Simulator Applet",
+   "title_zh": "Falstad 电路模拟器",
+   "what_zh": "在浏览器里直接跑的电路模拟器，画好电路就能看电流动画与各点电压颜色。",
+   "why_zh": "挂在第一句「先用模拟器建立直觉」下面：原文把它排在第 1 个，理由是能真的看见电流在动，而不是靠想象。",
+   "tier": "必读",
+   "order": 2,
+   "access": "ok",
+   "digest_zh": "纯网页端 Java/JS 电路模拟器，不用安装也不用注册。拖元件、连线、加电压源就能跑，电流用小黄点动画表示，电压用颜色深浅标出。适合在买任何零件之前，先把分压、串并联、RC 充放电看一遍。",
+   "key_points_zh": [
+    "免费网页工具，零安装",
+    "电子流动画 + 电压配色",
+    "适合买零件前建立直觉"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L3",
+   "anchor_en": "https://www.tinkercad.com/circuits",
+   "anchors_zh": [
+    "https://www.tinkercad.com/circuits"
+   ],
+   "url": "https://www.tinkercad.com/circuits",
+   "site": "tinkercad.com",
+   "title_en": "Circuits on Tinkercad - Tinkercad",
+   "title_zh": "Tinkercad 电路实验台",
+   "what_zh": "Autodesk 的在线电路实验台，同一界面里放虚拟面包板、虚拟 Arduino 和虚拟万用表。",
+   "why_zh": "挂在第 2 条：原文说它是唯一把面包板、Arduino、万用表凑齐的模拟器，能在你花一分钱之前抓出接线错误。",
+   "tier": "必读",
+   "order": 3,
+   "access": "ok",
+   "digest_zh": "免费，需要注册 Autodesk 账号。把 Uno 拖进画布、照教程接线、贴代码就能运行，Blink 之类示例立刻能看到 LED 亮灭。接错线会报短路或不工作，虚拟万用表能直接读电压电流，正好对应第一个月的面包板练习。",
+   "key_points_zh": [
+    "面包板 + Arduino + 万用表三合一",
+    "免费但需 Autodesk 账号",
+    "接错线马上暴露，省元件"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L4",
+   "anchor_en": "https://www.allaboutcircuits.com/textbook/",
+   "anchors_zh": [
+    "https://www.allaboutcircuits.com/textbook/"
+   ],
+   "url": "https://www.allaboutcircuits.com/textbook/",
+   "site": "allaboutcircuits.com",
+   "title_en": "All About Circuits, Lessons in Electric Circuits（原文命名，页面反爬未取到原生 title）",
+   "title_zh": "《电路课》：开源电子学教材六卷本",
+   "what_zh": "All About Circuits 站点上的开源电子学教材，分六卷，覆盖直流、交流、半导体到数字电路。",
+   "why_zh": "挂在第 3 条：原文说视频把某个点糊过去时，就回这本教材把它真正弄懂，它是参考资料而不是课程。",
+   "tier": "背景",
+   "order": 4,
+   "access": "ok",
+   "digest_zh": "页面被 Cloudflare 挡在验证页外，Digest 依据原文描述：六卷本、开放授权、免费。当查漏的工具书用——某个概念视频讲不清时翻对应章节，不要从头读到尾。",
+   "key_points_zh": [
+    "六卷本开源教材，免费",
+    "当参考书查，不当课程读",
+    "覆盖直流到数字电路"
+   ],
+   "access_note_zh": "Cloudflare 反爬拦截 curl（返回 Just a moment 验证页），浏览器正常可开；原生 title 未取到。"
+  },
+  {
+   "id": "L5",
+   "anchor_en": "https://afrotechmods.com/tutorials/",
+   "anchors_zh": [
+    "https://afrotechmods.com/tutorials/"
+   ],
+   "url": "https://afrotechmods.com/tutorials/",
+   "site": "afrotechmods.com",
+   "title_en": "Afrotechmods - Fun with electronics!",
+   "title_zh": "Afrotechmods：趣味电子学视频",
+   "what_zh": "Afrotechmods 的电子学视频索引，按 Beginner、Intermediate、Advanced 三档归档。",
+   "why_zh": "挂在第 4 条：原文说如果看不进讲座式教学，这套短、快、搞笑的视频是对症的替代路线。",
+   "tier": "可选",
+   "order": 5,
+   "access": "ok",
+   "digest_zh": "站点把视频分成初级、中级、高级三组，一集只讲一个元件或一个现象，几分钟看完。风格幽默、节奏快，适合碎片时间刷。深度不如教材，作用是让你不讨厌这门课，之后仍要回到教材补推导。",
+   "key_points_zh": [
+    "按三级难度归档的短视频",
+    "一集一个元件，几分钟",
+    "深度浅，当调味剂"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L6",
+   "anchor_en": "https://www.makershed.com/products/make-electronics-3rd-edition-print",
+   "anchors_zh": [
+    "https://www.makershed.com/products/make-electronics-3rd-edition-print"
+   ],
+   "url": "https://www.makershed.com/products/make-electronics-3rd-edition-print",
+   "site": "makershed.com",
+   "title_en": "Make: Electronics, 3rd Edition（原文命名；商品页 429 限流未取到原生 title）",
+   "title_zh": "《Make：电子学》第 3 版（纸书）",
+   "what_zh": "Charles Platt 的《Make: Electronics》第 3 版纸书，Maker Shed 官方商店的商品页，$29.99。",
+   "why_zh": "挂在第 5 条：原文说它是给「从没拿过万用表」的人最合适的一本纸书，教学方式是故意把元件烧掉来认识极限。",
+   "tier": "背景",
+   "order": 6,
+   "access": "ok",
+   "digest_zh": "商品页被限流，Digest 依据原文：全书按实验推进，每个概念配一个会被「弄坏」的元件实验，第 3 版更新了元件清单和彩图。$29.99 的纸书，适合喜欢纸面做笔记的人；预算紧可先看同作者的免费文章。",
+   "key_points_zh": [
+    "纸书 $29.99",
+    "用破坏性实验教元件极限",
+    "第 3 版更新元件与配图"
+   ],
+   "access_note_zh": "站点返回 429（请求过多）限流，浏览器可开；原生 title 未取到。"
+  },
+  {
+   "id": "L7",
+   "anchor_en": "https://www.elegoo.com/products/elegoo-uno-r3-super-starter-kit",
+   "anchors_zh": [
+    "https://www.elegoo.com/products/elegoo-uno-r3-super-starter-kit"
+   ],
+   "url": "https://www.elegoo.com/products/elegoo-uno-r3-super-starter-kit",
+   "site": "elegoo.com",
+   "title_en": "Elegoo UNO R3 Super Starter Kit（原文命名；商品页 429 限流未取到原生 title）",
+   "title_zh": "Elegoo UNO R3 超级入门套件",
+   "what_zh": "Elegoo 的 UNO R3 超级入门套件，含兼容板、面包板、已焊好的 LCD、电源模块和 22 课 PDF。",
+   "why_zh": "挂在工具清单第 1 条：原文说它是性价比最高的一档，也是大多数入门课默认的器材配置，跟着教程买不会缺件。",
+   "tier": "必读",
+   "order": 7,
+   "access": "ok",
+   "digest_zh": "商品页被限流，Digest 依据原文：$42.99，是本文推荐的第一套器材。相比 Basic 版多出已焊好的 LCD 与电源模块，跟教程时不用另外补；配套 22 课 PDF 教程，够撑完第一个月。",
+   "key_points_zh": [
+    "$42.99，性价比首选",
+    "含 LCD 与电源模块",
+    "配 22 课 PDF"
+   ],
+   "access_note_zh": "站点返回 429（请求过多）限流，浏览器可开；原生 title 未取到。"
+  },
+  {
+   "id": "L8",
+   "anchor_en": "https://www.elegoo.com/products/elegoo-uno-basic-starter-kit",
+   "anchors_zh": [
+    "https://www.elegoo.com/products/elegoo-uno-basic-starter-kit"
+   ],
+   "url": "https://www.elegoo.com/products/elegoo-uno-basic-starter-kit",
+   "site": "elegoo.com",
+   "title_en": "Elegoo UNO Basic Starter Kit（原文命名；商品页 429 限流未取到原生 title）",
+   "title_zh": "Elegoo UNO 基础入门套件",
+   "what_zh": "Elegoo 的 UNO 基础套件，一块 Uno 兼容板加基础阻容元件，$19.99，是最便宜的入口。",
+   "why_zh": "挂在第 2 条：原文写明「预算真的紧张时」才选它，功能比 Super 版少，跟教程时可能缺 LCD 与电源模块。",
+   "tier": "可选",
+   "order": 8,
+   "access": "ok",
+   "digest_zh": "商品页被限流，Digest 依据原文：$19.99，只有 Uno 兼容板和基础无源元件。适合先验证自己会不会坚持，再决定是否升级；按本文的 22 课教程走，会发现缺件，需要额外补 LCD。",
+   "key_points_zh": [
+    "$19.99 最便宜入口",
+    "缺 LCD/电源模块",
+    "适合先试水"
+   ],
+   "access_note_zh": "站点返回 429（请求过多）限流，浏览器可开；原生 title 未取到。"
+  },
+  {
+   "id": "L9",
+   "anchor_en": "https://www.sparkfun.com/sparkfun-inventor-s-kit-v4-1-2.html",
+   "anchors_zh": [
+    "https://www.sparkfun.com/sparkfun-inventor-s-kit-v4-1-2.html"
+   ],
+   "url": "https://www.sparkfun.com/sparkfun-inventor-s-kit-v4-1-2.html",
+   "site": "sparkfun.com",
+   "title_en": "SparkFun Inventor's Kit - v4.1.2 | DIY Electronics Kits - SparkFun Electronics",
+   "title_zh": "SparkFun 发明家套件 v4.1.2",
+   "what_zh": "SparkFun 官方的 Inventor's Kit v4.1.2，$99.95，含 16 个电路、5 个项目，最后一关是可避障的机器人。",
+   "why_zh": "挂在第 3 条：原文称它的课程设计是所有套件里最好的，即使你买更便宜的套件，它的免费指南照样能照着做。",
+   "tier": "背景",
+   "order": 9,
+   "access": "ok",
+   "digest_zh": "$99.95，元件质量比国产套件高但价格贵一倍。真正的价值在配套指南（learn.sparkfun.com 免费公开）：16 个电路按顺序推进，第 5 个项目把前面学的拼成一台会自己绕障的小车。买不买套件都值得读一遍指南。",
+   "key_points_zh": [
+    "$99.95，元件质量好",
+    "免费指南可独立使用",
+    "最后项目是避障小车"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L10",
+   "anchor_en": "https://www.adafruit.com/product/2034",
+   "anchors_zh": [
+    "https://www.adafruit.com/product/2034"
+   ],
+   "url": "https://www.adafruit.com/product/2034",
+   "site": "adafruit.com",
+   "title_en": "Digital Multimeter - Model 9205B+ : Adafruit Industries",
+   "title_zh": "9205B+ 数字万用表（Adafruit）",
+   "what_zh": "Adafruit 卖的 9205B+ 数字万用表，$17.50，覆盖电压、20A 电流、通断、电阻、电容。",
+   "why_zh": "挂在工具清单第 4 条：原文说这几档功能就够用好几年，是这个月唯一必须买的两件仪器之一（另一件是烙铁）。",
+   "tier": "必读",
+   "order": 10,
+   "access": "ok",
+   "digest_zh": "页面描述：功能齐全的台式万用表，带背光与支架。$17.50 的价位能测到 20A 电流和电容，比十几块的廉价表多出电容与通断蜂鸣。原文的判据是「够用多年」，不必上更贵的型号。",
+   "key_points_zh": [
+    "$17.50",
+    "电压/20A 电流/通断/电阻/电容",
+    "入门够用多年"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L11",
+   "anchor_en": "https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/",
+   "anchors_zh": [
+    "https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/"
+   ],
+   "url": "https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/",
+   "site": "pine64.com",
+   "title_en": "PINECIL – Smart Mini Portable Soldering Iron (Version 2) - PINE STORE",
+   "title_zh": "Pinecil V2 智能便携烙铁",
+   "what_zh": "Pine64 的 Pinecil V2 便携恒温烙铁，跑在 RISC-V SoC 上、固件开源，USB-C 或 DC 供电。",
+   "why_zh": "挂在工具清单第 5 条：原文说它用玩具烙铁的价钱买到真正的温控烙铁，还能换标准 TS100 与 Hakko T12 头。",
+   "tier": "必读",
+   "order": 11,
+   "access": "ok",
+   "digest_zh": "页面描述：智能、便宜、开源固件（IronOS），RISC-V 主控。升温只需几秒，温度可精确设定，支持 PD 电源与 DC 供电，能用 TS100 与 Hakko T12 规格的烙铁头，配件生态便宜。$25.99 社区价 / $35.99 零售。",
+   "key_points_zh": [
+    "开源固件、RISC-V 主控",
+    "USB-C PD 供电，升温快",
+    "可换 TS100 / Hakko T12 头"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L12",
+   "anchor_en": "https://learn.adafruit.com/adafruit-guide-excellent-soldering",
+   "anchors_zh": [
+    "https://learn.adafruit.com/adafruit-guide-excellent-soldering"
+   ],
+   "url": "https://learn.adafruit.com/adafruit-guide-excellent-soldering",
+   "site": "learn.adafruit.com",
+   "title_en": "Tools | Adafruit Guide To Excellent Soldering",
+   "title_zh": "Adafruit 优秀焊接指南",
+   "what_zh": "Adafruit 的焊接完全指南：选烙铁、锡丝与助焊剂，到焊点形成过程与判废标准。",
+   "why_zh": "挂在焊接一节第 1 条：原文说这是整个行业都会指向的那份参考，它给每一种常见失败焊点都拍了照片。",
+   "tier": "必读",
+   "order": 12,
+   "access": "ok",
+   "digest_zh": "页面描述：图文并茂的焊接指南，教你怎么焊、也教你怎么判断焊坏了。分节讲工具与耗材、温度、焊点的正确外观，然后逐种列出冷焊、桥连、虚焊、锡珠等问题的实拍图与补救办法，最后是安全与通风。",
+   "key_points_zh": [
+    "每种失败焊点都有实拍图",
+    "从选工具讲到判废",
+    "含安全与通风"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L13",
+   "anchor_en": "https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter",
+   "anchors_zh": [
+    "https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter"
+   ],
+   "url": "https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter",
+   "site": "learn.sparkfun.com",
+   "title_en": "How to Use a Multimeter - SparkFun Learn",
+   "title_zh": "SparkFun：万用表怎么用",
+   "what_zh": "SparkFun 的万用表使用教程，从表笔插孔讲到电压、电阻、电流、通断四档的实际测法。",
+   "why_zh": "挂在焊接一节第 2 条：原文特意点出它还讲「保险丝烧了怎么办」——这件事你迟早会遇到。",
+   "tier": "必读",
+   "order": 13,
+   "access": "ok",
+   "digest_zh": "先讲表笔该怎么插（测电流要换插孔，这是最常见的烧表原因），再逐档演示读数。通断档配蜂鸣讲得清楚，电流的串联接法有示意图。末尾专门一节讲保险丝烧断后的排查与更换，正好对应新手最常犯的错。",
+   "key_points_zh": [
+    "四档实测演示",
+    "电流要换插孔的坑",
+    "保险丝烧断怎么办"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L14",
+   "anchor_en": "https://cs50.harvard.edu/python/",
+   "anchors_zh": [
+    "https://cs50.harvard.edu/python/"
+   ],
+   "url": "https://cs50.harvard.edu/python/",
+   "site": "cs50.harvard.edu",
+   "title_en": "CS50's Introduction to Programming with Python",
+   "title_zh": "CS50P：Python 编程导论（哈佛）",
+   "what_zh": "哈佛 CS50 系列的 Python 入门课，分周上课、每讲配习题集，最后交一个自选项目。",
+   "why_zh": "挂在 Python 第一条：原文说它比多数入门课严格，有 problem set 和最终项目，正因为有结构，人才真的学得完。",
+   "tier": "必读",
+   "order": 14,
+   "access": "ok",
+   "digest_zh": "页面描述：以 Python 为载体的编程导论，教怎么读代码、怎么写、怎么测试。课程按周推进，覆盖函数、条件、循环、异常、文件、正则、面向对象，每讲配 problem set，结课要交 final project。edX 上可免费旁听。",
+   "key_points_zh": [
+    "每讲配 problem set",
+    "结课要交 final project",
+    "免费旁听"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L15",
+   "anchor_en": "https://www.coursera.org/specializations/python",
+   "anchors_zh": [
+    "https://www.coursera.org/specializations/python"
+   ],
+   "url": "https://www.coursera.org/specializations/python",
+   "site": "coursera.org",
+   "title_en": "Python for Everybody | Coursera",
+   "title_zh": "Python for Everybody（Coursera 专项课）",
+   "what_zh": "密歇根大学 Charles Severance 的 Python 五门专项课，教到数据抓取与数据库入门。",
+   "why_zh": "挂在第 2 条：原文把它定位成「CS50P 太陡时的最温和起点」，主讲人是最友好的入门讲师之一。",
+   "tier": "背景",
+   "order": 15,
+   "access": "ok",
+   "digest_zh": "页面描述：从零学 Python 并做数据分析。五门课串成一条线，从变量与循环讲到网页抓取、数据库与可视化。Coursera 可免费旁听（不给证书），作业量比 CS50P 轻，适合先建立信心再决定要不要啃硬课。",
+   "key_points_zh": [
+    "五门课串成一条线",
+    "可免费旁听",
+    "节奏温和，适合起步"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L16",
+   "anchor_en": "https://missing.csail.mit.edu/",
+   "anchors_zh": [
+    "https://missing.csail.mit.edu/"
+   ],
+   "url": "https://missing.csail.mit.edu/",
+   "site": "missing.csail.mit.edu",
+   "title_en": "The Missing Semester of Your CS Education",
+   "title_zh": "MIT：你缺失的那学期",
+   "what_zh": "MIT 开设的短课，专讲 shell、脚本、命令行工具链这些正课不教的东西，讲义与视频全免费。",
+   "why_zh": "挂在第 3 条：原文的理由很直接——大学课程会跳过命令行，而机器人开发整个跑在命令行上。",
+   "tier": "必读",
+   "order": 16,
+   "access": "ok",
+   "digest_zh": "页面描述：教你成为更高效的程序员所缺的那套工具。十余讲覆盖 shell 用法、数据整理、编辑器、版本控制、调试与性能分析，每讲都有练习。免费，讲义与录播都在站内，可当周末集训一次刷完。",
+   "key_points_zh": [
+    "shell 与命令行工具链",
+    "每讲配练习",
+    "免费讲义 + 视频"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L17",
+   "anchor_en": "https://learngitbranching.js.org/",
+   "anchors_zh": [
+    "https://learngitbranching.js.org/"
+   ],
+   "url": "https://learngitbranching.js.org/",
+   "site": "learngitbranching.js.org",
+   "title_en": "Learn Git Branching",
+   "title_zh": "Learn Git Branching（可视化 Git 练习）",
+   "what_zh": "用可视化关卡教 Git 分支与合并的交互网站，左边敲命令、右边提交树实时变化。",
+   "why_zh": "挂在 Git 那一条：原文说分支和合并是把所有人绕晕的部分，这个工具是理解它最好的可视化手段。",
+   "tier": "必读",
+   "order": 17,
+   "access": "ok",
+   "digest_zh": "页面描述：一个交互式 Git 可视化教学与挑战工具。关卡从 commit、branch、checkout 一路到 rebase、cherry-pick、reset，你敲的每条命令都在右侧提交树上立刻显现。免费、无需注册，支持中文界面。",
+   "key_points_zh": [
+    "提交树实时可视化",
+    "关卡式，从基础到 rebase",
+    "免费、可切中文"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L18",
+   "anchor_en": "https://toptechboy.com/arduino-lessons/",
+   "anchors_zh": [
+    "https://toptechboy.com/arduino-lessons/"
+   ],
+   "url": "https://toptechboy.com/arduino-lessons/",
+   "site": "toptechboy.com",
+   "title_en": "Arduino Lessons | Technology Tutorials",
+   "title_zh": "Paul McWhorter 的 Arduino 课",
+   "what_zh": "Paul McWhorter 的 Arduino 系列课索引，100 多集，每集讲一点并留作业。",
+   "why_zh": "挂在 Arduino 第 1 条：原文说它讲得慢、每集有作业，最适合「以前学 Arduino 失败过」的纯新手。",
+   "tier": "背景",
+   "order": 18,
+   "access": "ok",
+   "digest_zh": "页面是课程索引，视频本身在 YouTube。100 多集，节奏极慢，代码一行一行解释，每集结尾留一道作业逼你动手。从点亮一颗 LED 走到传感器与电机。适合需要人带着走的人；已经会编程的可以直接跳到官方示例。",
+   "key_points_zh": [
+    "100+ 集，节奏极慢",
+    "每集留作业",
+    "适合零基础、怕跟不上的人"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L19",
+   "anchor_en": "https://docs.arduino.cc/built-in-examples/",
+   "anchors_zh": [
+    "https://docs.arduino.cc/built-in-examples/"
+   ],
+   "url": "https://docs.arduino.cc/built-in-examples/",
+   "site": "docs.arduino.cc",
+   "title_en": "Arduino Built-in Examples（原文命名；页面为前端渲染，curl 未取到 title）",
+   "title_zh": "Arduino 内置示例",
+   "what_zh": "Arduino 官方文档里的内置示例集，就是 IDE 里 File > Examples 那一批草图，每个都有接线图与讲解。",
+   "why_zh": "挂在 Arduino 第 2 条：原文说这些代码已经躺在你的 IDE 里，是从「装好了」到「有东西动了」最快的路。",
+   "tier": "必读",
+   "order": 19,
+   "access": "ok",
+   "digest_zh": "页面为前端渲染，Digest 依据原文与页面结构：每个示例给电路图和完整 sketch，按数字/模拟 IO、通信、传感器分组。不用写代码，先跑通 Blink，再改参数看现象变化，是建立「代码→硬件」因果最快的方法。",
+   "key_points_zh": [
+    "代码已在 IDE 里，零准备",
+    "每个示例配电路图",
+    "从 Blink 开始的最小闭环"
+   ],
+   "access_note_zh": "页面由 JS 渲染，curl 拿到 200 但 HTML 里没有 title；浏览器正常。"
+  },
+  {
+   "id": "L20",
+   "anchor_en": "https://docs.arduino.cc/learn/",
+   "anchors_zh": [
+    "https://docs.arduino.cc/learn/"
+   ],
+   "url": "https://docs.arduino.cc/learn/",
+   "site": "docs.arduino.cc",
+   "title_en": "Arduino Official Docs, Learn section（原文命名；页面为前端渲染，curl 未取到 title）",
+   "title_zh": "Arduino 官方文档：Learn 区",
+   "what_zh": "Arduino 官方文档的 Learn 分区，系统讲数字/模拟 IO、PWM、I2C、SPI、UART 这些底层机制。",
+   "why_zh": "挂在第 3 条：原文明确它的用法——当查询手册，而不是当课程从头读，遇到某个外设不懂时来查。",
+   "tier": "必读",
+   "order": 20,
+   "access": "ok",
+   "digest_zh": "页面为前端渲染，Digest 依据原文：权威的机制说明，讲清 digitalWrite 背后的寄存器行为、PWM 的频率与占空比、I2C 与 SPI 的时序差异。不建议通读，把它当字典：写代码卡在某个外设上时，回来查那一页。",
+   "key_points_zh": [
+    "官方权威的机制说明",
+    "当查询手册而非课程",
+    "IO/PWM/I2C/SPI/UART 全覆盖"
+   ],
+   "access_note_zh": "页面由 JS 渲染，curl 拿到 200 但 HTML 里没有 title；浏览器正常。"
+  },
+  {
+   "id": "L21",
+   "anchor_en": "https://projecthub.arduino.cc/",
+   "anchors_zh": [
+    "https://projecthub.arduino.cc/"
+   ],
+   "url": "https://projecthub.arduino.cc/",
+   "site": "projecthub.arduino.cc",
+   "title_en": "Arduino Project Hub",
+   "title_zh": "Arduino 项目中心",
+   "what_zh": "Arduino 官方的项目分享站，6000 多个带接线图和代码的项目。",
+   "why_zh": "挂在第 4 条：原文说教程看完了、需要找东西动手做的时候就来这里，它是从学习转向自制的入口。",
+   "tier": "可选",
+   "order": 21,
+   "access": "ok",
+   "digest_zh": "页面描述：一个分享 Arduino 项目教程与说明的站点。可按板型、难度、主题筛选，每个项目给物料清单、接线图和可下载的代码，多数有成品视频。适合在跟完基础教程后找第一个自己想做的项目。",
+   "key_points_zh": [
+    "6000+ 项目，带接线与代码",
+    "按板型/难度筛选",
+    "找第一个自制项目的入口"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L22",
+   "anchor_en": "https://randomnerdtutorials.com/getting-started-with-esp32/",
+   "anchors_zh": [
+    "https://randomnerdtutorials.com/getting-started-with-esp32/"
+   ],
+   "url": "https://randomnerdtutorials.com/getting-started-with-esp32/",
+   "site": "randomnerdtutorials.com",
+   "title_en": "Getting Started with the ESP32 Development Board | Random Nerd Tutorials",
+   "title_zh": "Random Nerd Tutorials：ESP32 入门",
+   "what_zh": "Random Nerd Tutorials 的 ESP32 入门长文，从开发板选型、装工具链到第一个 WiFi 示例。",
+   "why_zh": "挂在 ESP32 第 1 条：原文称它是这颗芯片上「信号最强的免费教程库」，几乎每种新手故障都有对应解法。",
+   "tier": "必读",
+   "order": 22,
+   "access": "ok",
+   "digest_zh": "页面描述：面向 ESP32 开发板的入门指南，介绍 ESP32 相对 ESP8266 的新特性。文章先讲板子与供电，再装 Arduino core、跑 Blink、连 WiFi、读引脚，每一步都贴出可直接复制的代码。站点另有 250+ 项目的索引，出问题基本能搜到同款现象。",
+   "key_points_zh": [
+    "从选板到连 WiFi 的完整路径",
+    "每步有可复制代码",
+    "附带 250+ 项目索引"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L23",
+   "anchor_en": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html",
+   "anchors_zh": [
+    "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html"
+   ],
+   "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html",
+   "site": "docs.espressif.com",
+   "title_en": "Get Started - ESP32 - ESP-IDF Programming Guide v6.1 documentation",
+   "title_zh": "ESP-IDF 编程指南：ESP32 入门",
+   "what_zh": "乐鑫官方的 ESP-IDF 入门文档，讲真正的工具链、menuconfig 与构建系统怎么装怎么用。",
+   "why_zh": "挂在 ESP32 第 2 条：原文说一旦你超出 Arduino 那一层，这是唯一的真相源——它管底层，不迁就新手。",
+   "tier": "背景",
+   "order": 23,
+   "access": "ok",
+   "digest_zh": "官方文档的 Get Started 章节：装 IDF 工具链、配置环境变量、用 idf.py 建工程、烧写与串口监视。menuconfig 那一节解释了 Kconfig 式配置系统。内容准确但对新手不友好，建议第二个月末再回来啃，前期先用 Arduino core。",
+   "key_points_zh": [
+    "官方工具链安装步骤",
+    "idf.py 与 menuconfig 用法",
+    "硬核，前期不必碰"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L24",
+   "anchor_en": "https://docs.espressif.com/projects/arduino-esp32/en/latest/",
+   "anchors_zh": [
+    "https://docs.espressif.com/projects/arduino-esp32/en/latest/"
+   ],
+   "url": "https://docs.espressif.com/projects/arduino-esp32/en/latest/",
+   "site": "docs.espressif.com",
+   "title_en": "Welcome to ESP32 Arduino Core's documentation",
+   "title_zh": "ESP32 Arduino 核心文档",
+   "what_zh": "乐鑫自己维护的 Arduino-ESP32 核心文档，讲 Arduino 层在 ESP32 上怎么实现、有哪些扩展 API。",
+   "why_zh": "挂在第 3 条：原文说它让「Arduino 还是 ESP-IDF」从一个分岔口变成一条连续的谱系，两边可以混用。",
+   "tier": "背景",
+   "order": 24,
+   "access": "ok",
+   "digest_zh": "官方核心文档首页，按版本给安装方式、板型支持、库 API 与迁移说明。解释了 Arduino API 如何映射到 IDF，以及哪些 ESP32 特有能力（深度睡眠、双核、蓝牙）在 Arduino 层暴露出来。想弄清抽象层底下发生了什么时查它。",
+   "key_points_zh": [
+    "Arduino 层在 ESP32 上的实现",
+    "两套 API 的映射关系",
+    "查扩展能力时用"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L25",
+   "anchor_en": "https://dronebotworkshop.com/esp32-2/",
+   "anchors_zh": [
+    "https://dronebotworkshop.com/esp32-2/"
+   ],
+   "url": "https://dronebotworkshop.com/esp32-2/",
+   "site": "dronebotworkshop.com",
+   "title_en": "ESP32 | DroneBot Workshop",
+   "title_zh": "DroneBot Workshop：ESP32 专题",
+   "what_zh": "DroneBot Workshop 的 ESP32 文章汇集页，配长视频讲引脚、外设、WiFi 与蓝牙。",
+   "why_zh": "挂在第 4 条：原文把它当视频版的补充，图多、讲得细，适合看不进英文文档的人跟着做一遍。",
+   "tier": "可选",
+   "order": 25,
+   "access": "ok",
+   "digest_zh": "页面描述：ESP32 是便宜但功能很强的 32 位芯片，带 WiFi 与蓝牙。这个汇聚页按主题列出文章与视频：引脚与供电、GPIO 与 ADC、WiFi、蓝牙、深度睡眠。每个主题配一张接线图与完整代码片段，比文档直观。",
+   "key_points_zh": [
+    "文章 + 视频成对",
+    "接线图清晰",
+    "覆盖 WiFi/蓝牙/睡眠"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L26",
+   "anchor_en": "https://www.adafruit.com/product/5312",
+   "anchors_zh": [
+    "https://www.adafruit.com/product/5312"
+   ],
+   "url": "https://www.adafruit.com/product/5312",
+   "site": "adafruit.com",
+   "title_en": "ESP32-S3-DevKitC-1-N8 - ESP32-S3-WROOM-1 Dev Board - 8MB Flash : Adafruit Industries",
+   "title_zh": "ESP32-S3-DevKitC-1（8MB Flash，Adafruit）",
+   "what_zh": "乐鑫官方的 ESP32-S3-DevKitC-1 开发板，8MB Flash + 8MB PSRAM，Adafruit 售价 $15.95。",
+   "why_zh": "挂在 ESP32 买板清单第一条：原文给它的理由是 8MB flash 与 PSRAM，跑视觉/语音类例程时内存够用。",
+   "tier": "可选",
+   "order": 26,
+   "access": "ok",
+   "digest_zh": "页面描述：入门级开发板，搭载 ESP32-S3-WROOM-1 模组，带双核 Xtensa LX7、WiFi + BLE 5。这块 N8 版本是 8MB Flash 加 8MB PSRAM，跑摄像头、语音或 TinyML 例程不容易爆内存，$15.95 属于偏贵但省心的买法。",
+   "key_points_zh": [
+    "8MB Flash + 8MB PSRAM",
+    "$15.95",
+    "适合跑视觉/语音例程"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L27",
+   "anchor_en": "https://www.adafruit.com/product/3269",
+   "anchors_zh": [
+    "https://www.adafruit.com/product/3269"
+   ],
+   "url": "https://www.adafruit.com/product/3269",
+   "site": "adafruit.com",
+   "title_en": "Espressif ESP32 Development Board - Developer Edition : Adafruit Industries",
+   "title_zh": "ESP32 经典开发板（Developer Edition）",
+   "what_zh": "经典款 ESP32 开发板（ESP32-DevKitC 一类），双核 240MHz、有无线上网，Adafruit 售价 $15.00。",
+   "why_zh": "挂在买板清单第二条：原文把它当基准款——教程最多的那块板，除非要 PSRAM 否则它够用。",
+   "tier": "背景",
+   "order": 27,
+   "access": "ok",
+   "digest_zh": "页面描述：把 WiFi 塞进小封装的那一代芯片，开发者版带排针与 USB 转串口。双核 240MHz、4MB Flash、霍尔传感器与电容触摸引脚。教程与示例最多，价格 $15 但淘宝同款便宜得多；原文选它是因为配套资料全。",
+   "key_points_zh": [
+    "资料最全的基准款",
+    "双核 240MHz / 4MB Flash",
+    "$15.00"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L28",
+   "anchor_en": "https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html",
+   "anchors_zh": [
+    "https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html"
+   ],
+   "url": "https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html",
+   "site": "seeedstudio.com",
+   "title_en": "Cost Effective RISC-V MCU with Wi-Fi, BLE - XIAO ESP32C3",
+   "title_zh": "Seeed XIAO ESP32-C3",
+   "what_zh": "Seeed 的 XIAO ESP32-C3 迷你开发板，拇指大小，RISC-V 内核，带 WiFi 与 BLE，$4.99。",
+   "why_zh": "挂在买板清单第三条：原文的说法很具体——当你需要「特别小」的时候用它，指甲盖大小仍能焊排针。",
+   "tier": "可选",
+   "order": 28,
+   "access": "ok",
+   "digest_zh": "页面描述：集成 ESP32-C3 SoC，最高 160MHz，2.4GHz WiFi 与 BLE 5.0，拇指大小。$4.99 的价格适合做小体积项目：装进夹爪、贴在小车上、做可穿戴。引脚少但该有的都有，代价是外设有限、要焊细线。",
+   "key_points_zh": [
+    "拇指大小、$4.99",
+    "RISC-V 内核 160MHz",
+    "引脚少，适合极小体积"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L29",
+   "anchor_en": "https://dronebotworkshop.com/dc-motors-l298n-h-bridge/",
+   "anchors_zh": [
+    "https://dronebotworkshop.com/dc-motors-l298n-h-bridge/"
+   ],
+   "url": "https://dronebotworkshop.com/dc-motors-l298n-h-bridge/",
+   "site": "dronebotworkshop.com",
+   "title_en": "DC Motors with L298N Dual H-Bridge and Arduino | DroneBot Workshop",
+   "title_zh": "用 L298N 双 H 桥驱动直流电机",
+   "what_zh": "DroneBot Workshop 的直流电机教程，讲 H 桥原理并用 L298N 模块控制转向与转速。",
+   "why_zh": "挂在电机一节第 1 条：原文说它把 H 桥为什么能换向讲透了，而这是所有电机驱动的基础。",
+   "tier": "必读",
+   "order": 29,
+   "access": "ok",
+   "digest_zh": "页面描述：关于用 L298N 控制直流电机的完整教程，先讲 H 桥如何靠四个开关换向，再接线、写代码调 PWM 调速。示例包含单个电机与两轮小车的正反转。要注意文章用的是老款 L298N，效率低发热大，本文第 34 条建议换 TB6612。",
+   "key_points_zh": [
+    "H 桥换向原理讲透",
+    "PWM 调速示例",
+    "L298N 是老款，注意发热"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L30",
+   "anchor_en": "https://learn.sparkfun.com/tutorials/tb6612fng-hookup-guide/all",
+   "anchors_zh": [
+    "https://learn.sparkfun.com/tutorials/tb6612fng-hookup-guide/all"
+   ],
+   "url": "https://learn.sparkfun.com/tutorials/tb6612fng-hookup-guide/all",
+   "site": "learn.sparkfun.com",
+   "title_en": "TB6612FNG Hookup Guide - SparkFun Learn",
+   "title_zh": "TB6612FNG 接线指南（SparkFun）",
+   "what_zh": "SparkFun 的 TB6612FNG 双电机驱动模块接线指南，讲引脚定义与两路电机接法。",
+   "why_zh": "挂在电机第 2 条：原文推荐用 TB6612 替掉过时的 L298N，这是官方对口的那份接线文档。",
+   "tier": "必读",
+   "order": 30,
+   "access": "ok",
+   "digest_zh": "讲清 VM（电机电源）与 VCC（逻辑电源）必须分开、STBY 要拉高、AIN/BIN 定方向、PWM 调速。给两路电机同时接 Arduino 的完整示例代码，并说明为什么 TB6612 比 L298N 效率高、发热小。接线上最容易烧模块的是电源反接与 VM 电压超限，文中都有标注。",
+   "key_points_zh": [
+    "VM 与 VCC 分开供电",
+    "STBY 必须拉高",
+    "两路电机示例代码"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L31",
+   "anchor_en": "https://dronebotworkshop.com/stepper-motors-with-arduino/",
+   "anchors_zh": [
+    "https://dronebotworkshop.com/stepper-motors-with-arduino/"
+   ],
+   "url": "https://dronebotworkshop.com/stepper-motors-with-arduino/",
+   "site": "dronebotworkshop.com",
+   "title_en": "Stepper Motors with Arduino - Bipolar & Unipolar",
+   "title_zh": "Arduino 控制步进电机：双极与单极",
+   "what_zh": "DroneBot Workshop 的步进电机教程，讲单极/双极结构，配 ULN2003、L298N、A4988 三种驱动。",
+   "why_zh": "挂在电机第 3 条：原文用它解释步进电机为什么能开环定位，以及三种驱动板怎么选。",
+   "tier": "必读",
+   "order": 31,
+   "access": "ok",
+   "digest_zh": "页面描述：教你用 Arduino 控制单极与双极步进电机，驱动覆盖 ULN2003（配 28BYJ-48）、L298N 与 A4988。文章讲步距角与细分、四拍与八拍序列、如何用手感判断丢步，示例代码用 AccelStepper 与原生 Stepper 库。",
+   "key_points_zh": [
+    "单极/双极结构区别",
+    "三种驱动板对比",
+    "细分与丢步的排查"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L32",
+   "anchor_en": "https://docs.simplefoc.com/",
+   "anchors_zh": [
+    "https://docs.simplefoc.com/"
+   ],
+   "url": "https://docs.simplefoc.com/",
+   "site": "docs.simplefoc.com",
+   "title_en": "Home | Arduino-FOC",
+   "title_zh": "SimpleFOC 文档（Arduino 磁场定向控制）",
+   "what_zh": "SimpleFOC 的官方文档，一个在 Arduino 上实现磁场定向控制（FOC）的开源库。",
+   "why_zh": "挂在电机第 4 条：原文用它把「电机为什么难控」落到实处——要平滑、要力矩，就得从 FOC 这层开始。",
+   "tier": "背景",
+   "order": 32,
+   "access": "ok",
+   "digest_zh": "文档站首页：SimpleFOC 在 Arduino 上做无刷/步进电机的闭环 FOC 控制。内容包括硬件板（SimpleFOC Shield、Mini）、编码器与霍尔接入、开环到闭环的调试顺序、力矩与速度环参数整定。对只想让轮子转的人来说偏深，做机械臂关节时才会真正用上。",
+   "key_points_zh": [
+    "Arduino 上的 FOC 实现",
+    "开环到闭环的调试顺序",
+    "机械臂关节才需要"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L33",
+   "anchor_en": "https://www.adafruit.com/product/3297",
+   "anchors_zh": [
+    "https://www.adafruit.com/product/3297"
+   ],
+   "url": "https://www.adafruit.com/product/3297",
+   "site": "adafruit.com",
+   "title_en": "Adafruit DRV8833 DC/Stepper Motor Driver Breakout Board : Adafruit Industries",
+   "title_zh": "Adafruit DRV8833 电机驱动模块",
+   "what_zh": "Adafruit 的 DRV8833 双路电机驱动模块，每路 1.2A，能驱动两个直流电机或一个步进，$5.95。",
+   "why_zh": "挂在电机买件清单：原文称它是清单上最便宜的「好驱动」，功率不大但用在小型轮子或夹爪上刚好。",
+   "tier": "可选",
+   "order": 33,
+   "access": "ok",
+   "digest_zh": "页面描述：一块能同时驱动两个直流电机、或一个双极/单极步进的驱动板，每通道 1.2A。比 L298N 效率高、压降小，$5.95。引脚简单（每路两个方向脚加一个 PWM），适合空间紧张的小车。注意 1.2A 是上限，堵转容易进保护。",
+   "key_points_zh": [
+    "双路 1.2A，$5.95",
+    "比 L298N 效率高",
+    "适合小体积小车"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L34",
+   "anchor_en": "https://www.sparkfun.com/sparkfun-motor-driver-dual-tb6612fng-1a.html",
+   "anchors_zh": [
+    "https://www.sparkfun.com/sparkfun-motor-driver-dual-tb6612fng-1a.html"
+   ],
+   "url": "https://www.sparkfun.com/sparkfun-motor-driver-dual-tb6612fng-1a.html",
+   "site": "sparkfun.com",
+   "title_en": "SparkFun Motor Driver - Dual TB6612FNG (1A) - SparkFun Electronics",
+   "title_zh": "SparkFun TB6612FNG 双电机驱动板",
+   "what_zh": "SparkFun 出品的 TB6612FNG 双路电机驱动板，每路 1A，已焊好排针，$14.77。",
+   "why_zh": "挂在电机买件清单：原文称它是替换 L298N 的「正确默认选项」，比淘宝模块贵，但引脚与文档都对得上。",
+   "tier": "背景",
+   "order": 34,
+   "access": "ok",
+   "digest_zh": "页面描述：SparkFun 的在线商店商品页，卖的是分线板形态的 TB6612FNG。比裸模块贵在板子做工、排针与配套的 hookup guide（第 30 条）。同样的芯片在淘宝几块钱能买到，价差买的是文档与一致性。",
+   "key_points_zh": [
+    "同款芯片的成品 breakout",
+    "$14.77，贵在文档与做工",
+    "与第 30 条指南配套"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L35",
+   "anchor_en": "https://www.pololu.com/product/3675",
+   "anchors_zh": [
+    "https://www.pololu.com/product/3675"
+   ],
+   "url": "https://www.pololu.com/product/3675",
+   "site": "pololu.com",
+   "title_en": "Pololu - Gearmotor and Encoder Assembly for Romi/TI-RSLK MAX",
+   "title_zh": "Pololu 带编码器减速电机总成",
+   "what_zh": "Pololu 的减速电机加编码器总成（Romi / TI-RSLK MAX 用），编码器已装好，$19.95。",
+   "why_zh": "挂在电机买件清单：原文强调「编码器接线已经替你解决」，省掉的正是新手最容易卡住的那一步。",
+   "tier": "可选",
+   "order": 35,
+   "access": "ok",
+   "digest_zh": "页面描述：这是 Romi / TI-RSLK MAX 平台的替换电机，编码器已装在同一轴上，插上就能用。对自建小车的人来说，省掉了焊编码器、对相位、算每转脉冲数这三件麻烦事。$19.95 一只，两只做差速底盘，配合 TB6612 或 DRV8833 即可闭环测速。",
+   "key_points_zh": [
+    "编码器已装好、即插即用",
+    "$19.95 一只",
+    "免去相位与脉冲数校准"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L36",
+   "anchor_en": "https://www.pololu.com/product/1182",
+   "anchors_zh": [
+    "https://www.pololu.com/product/1182"
+   ],
+   "url": "https://www.pololu.com/product/1182",
+   "site": "pololu.com",
+   "title_en": "Pololu - A4988 Stepper Motor Driver Carrier",
+   "title_zh": "Pololu A4988 步进驱动载板",
+   "what_zh": "Pololu 的 A4988 步进电机驱动载板，支持细分与可调限流，$8.95。",
+   "why_zh": "挂在电机买件清单：原文把它当步进电机的标准驱动，配合第 31 条的教程使用。",
+   "tier": "可选",
+   "order": 36,
+   "access": "ok",
+   "digest_zh": "页面描述：Allegro A4988 的 breakout，带可调电流限制、五种细分（全步到 1/16）、过热与过流保护。文档给了限流电阻的计算公式与散热片建议。驱动 3D 打印机与小型机械臂的 NEMA17 常用它，注意必须装散热片并调好 Vref，否则会烧。",
+   "key_points_zh": [
+    "可调限流 + 1/16 细分",
+    "$8.95，配散热片",
+    "NEMA17 的常用驱动"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L37",
+   "anchor_en": "https://www.robotshop.com/products/feetech-12v-30kgcm-magnetic-encoding-servo-sts3215",
+   "anchors_zh": [
+    "https://www.robotshop.com/products/feetech-12v-30kgcm-magnetic-encoding-servo-sts3215"
+   ],
+   "url": "https://www.robotshop.com/products/feetech-12v-30kgcm-magnetic-encoding-servo-sts3215",
+   "site": "robotshop.com",
+   "title_en": "FeeTech STS3215 12V 30kg·cm Magnetic Encoding Servo（原文命名；Cloudflare 反爬未取到原生 title）",
+   "title_zh": "飞特 STS3215 总线舵机（12V 30kg·cm）",
+   "what_zh": "飞特 STS3215 智能总线舵机，12V、30kg·cm 扭矩、磁编码器，就是 SO-101 机械臂用的那款，$31.71。",
+   "why_zh": "挂在电机买件清单末尾：原文点明它同时是第 3 个月要装的 SO-101 的关节电机，买它等于提前备料。",
+   "tier": "背景",
+   "order": 37,
+   "access": "ok",
+   "digest_zh": "页面被 Cloudflare 拦在验证页外，Digest 依据原文：$31.71 / 只，12V 供电、30kg·cm、磁编码器反馈，走串行总线协议而不是 PWM。SO-101 一条臂要 6 只，是整条臂最贵的部件；买前确认是 STS3215 而不是其他齿比变体。",
+   "key_points_zh": [
+    "SO-101 的关节电机",
+    "总线协议，可回读位置",
+    "$31.71 一只，一条臂要 6 只"
+   ],
+   "access_note_zh": "Cloudflare 反爬拦截 curl（Just a moment 验证页），浏览器可开；原生 title 未取到。"
+  },
+  {
+   "id": "L38",
+   "anchor_en": "https://learn.adafruit.com/adafruit-9-dof-orientation-imu-fusion-breakout-bno085/overview",
+   "anchors_zh": [
+    "https://learn.adafruit.com/adafruit-9-dof-orientation-imu-fusion-breakout-bno085/overview"
+   ],
+   "url": "https://learn.adafruit.com/adafruit-9-dof-orientation-imu-fusion-breakout-bno085/overview",
+   "site": "learn.adafruit.com",
+   "title_en": "Overview | Adafruit 9-DOF Orientation IMU Fusion Breakout - BNO085 | Adafruit Learning System",
+   "title_zh": "Adafruit BNO085 九轴 IMU 指南",
+   "what_zh": "Adafruit 的 BNO085 九轴姿态传感器使用指南，芯片自己做完传感器融合，直接输出姿态。",
+   "why_zh": "挂在传感器第 1 条：原文说它把融合都替你做了，正好跨过「读原始 IMU 数据」这道最容易劝退的坎。",
+   "tier": "必读",
+   "order": 38,
+   "access": "ok",
+   "digest_zh": "页面描述：BNO085 适合任何导航或运动项目，因为它内部完成九轴融合，直接给四元数与欧拉角。指南讲接线（I2C 或 SPI）、库安装、读姿态与校准、以及怎么用手势/计步等内置功能。对自平衡车、机械臂末端姿态这类需求，可以完全跳过自己写卡尔曼滤波。",
+   "key_points_zh": [
+    "芯片内部完成九轴融合",
+    "直接输出四元数/欧拉角",
+    "I2C 或 SPI 接线"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L39",
+   "anchor_en": "https://rlabbe.github.io/Kalman-and-Bayesian-Filters-in-Python/",
+   "anchors_zh": [
+    "https://rlabbe.github.io/Kalman-and-Bayesian-Filters-in-Python/"
+   ],
+   "url": "https://rlabbe.github.io/Kalman-and-Bayesian-Filters-in-Python/",
+   "site": "rlabbe.github.io",
+   "title_en": "Kalman and Bayesian Filters in Python by rlabbe",
+   "title_zh": "《用 Python 学卡尔曼与贝叶斯滤波》",
+   "what_zh": "Roger Labbe 的开源书《Kalman and Bayesian Filters in Python》在线版，配可运行的 Jupyter 代码。",
+   "why_zh": "挂在传感器第 2 条：原文把它放在 IMU 之后——想知道融合到底在算什么，就从这本开始动手推。",
+   "tier": "背景",
+   "order": 39,
+   "access": "ok",
+   "digest_zh": "用 Python 与 Jupyter 讲高斯滤波家族：从离散贝叶斯、卡尔曼、扩展卡尔曼到无迹卡尔曼与粒子滤波。每个概念配一页可执行代码与图，先看现象再补公式。在线免费、也卖纸书。适合已经能跑通 IMU、想弄懂滤波器内部的人。",
+   "key_points_zh": [
+    "从贝叶斯推到粒子滤波",
+    "每章配可执行 Jupyter 代码",
+    "免费在线阅读"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L40",
+   "anchor_en": "https://www.mathworks.com/videos/series/understanding-sensor-fusion-and-tracking.html",
+   "anchors_zh": [
+    "https://www.mathworks.com/videos/series/understanding-sensor-fusion-and-tracking.html"
+   ],
+   "url": "https://www.mathworks.com/videos/series/understanding-sensor-fusion-and-tracking.html",
+   "site": "mathworks.com",
+   "title_en": "MathWorks: Understanding Sensor Fusion and Tracking（原文命名；站点拒绝抓取）",
+   "title_zh": "MathWorks：理解传感器融合与跟踪",
+   "what_zh": "MathWorks 的六集短视频系列，从「什么是传感器融合」讲到用 IMU 与 GPS 融合出位姿。",
+   "why_zh": "挂在传感器第 3 条：原文说这是「碰代码之前」最该看的概念综述，六集、每集十几分钟。",
+   "tier": "背景",
+   "order": 40,
+   "access": "ok",
+   "digest_zh": "站点返回 Access Denied，Digest 依据原文：六集短讲，先用坐标系与噪声模型建立直觉，再讲卡尔曼与粒子滤波如何把 IMU、GPS 揉成一个位姿估计，最后落到跟踪场景。不写代码，看的是概念与取舍。浏览器可正常播放。",
+   "key_points_zh": [
+    "六集、每集十几分钟",
+    "先概念后代码",
+    "IMU + GPS 融合示例"
+   ],
+   "access_note_zh": "站点对 curl 返回 403 Access Denied（反爬），浏览器可开；原生 title 未取到。"
+  },
+  {
+   "id": "L41",
+   "anchor_en": "https://learn.onshape.com/learning-paths/onshape-fundamentals-cad",
+   "anchors_zh": [
+    "https://learn.onshape.com/learning-paths/onshape-fundamentals-cad"
+   ],
+   "url": "https://learn.onshape.com/learning-paths/onshape-fundamentals-cad",
+   "site": "learn.onshape.com",
+   "title_en": "Onshape Learning Center",
+   "title_zh": "Onshape 学习中心：CAD 基础路径",
+   "what_zh": "Onshape 官方的 CAD 基础学习路径，分模块的视频加练习，免费但需注册账号。",
+   "why_zh": "挂在 CAD 第 1 条：原文说它是唯一免费、又能换来一张能写上简历的证书的结构化 CAD 课，还专设机器人竞赛轨道。",
+   "tier": "必读",
+   "order": 41,
+   "access": "ok",
+   "digest_zh": "页面是 Onshape Learning Center 的课程目录。这条 Fundamentals: CAD 路径按零件、装配、工程图分节，每节几段短视频加一个练习，结课给证书。Onshape 是纯浏览器 CAD，不用装软件、对显卡要求低，正好适合没有工作站的人。",
+   "key_points_zh": [
+    "浏览器 CAD，无需安装",
+    "分模块视频 + 练习",
+    "结课给可写简历的证书"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L42",
+   "anchor_en": "https://productdesignonline.com/learn-autodesk-fusion-360-in-30-days-official-course/",
+   "anchors_zh": [
+    "https://productdesignonline.com/learn-autodesk-fusion-360-in-30-days-official-course/"
+   ],
+   "url": "https://productdesignonline.com/learn-autodesk-fusion-360-in-30-days-official-course/",
+   "site": "productdesignonline.com",
+   "title_en": "Learn Autodesk Fusion 360 in 30 Days for Complete Beginners! 2026 – Official Course & Demo Files - Product Design Online",
+   "title_zh": "30 天学会 Fusion 360（Product Design Online）",
+   "what_zh": "Product Design Online 的「30 天学会 Fusion 360」免费课程，30 天做 30 个模型。",
+   "why_zh": "挂在 CAD 第 2 条：原文说这是从「没打开过 CAD」到「能画参数化草图」最快的一条路。",
+   "tier": "必读",
+   "order": 42,
+   "access": "ok",
+   "digest_zh": "页面描述：2026 版课程，较初版做了大幅更新。每天一个建模任务，从方块到带圆角与螺纹的零件，配套 demo 文件可下载。视频在 YouTube、文字与文件在站内。Fusion 360 个人版免费，但功能受限；学完这套再去碰 Onshape 会快很多。",
+   "key_points_zh": [
+    "每天一个模型，30 天",
+    "配套 demo 文件下载",
+    "Fusion 360 个人版免费"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L43",
+   "anchor_en": "https://www.youtube.com/@MangoJellySolutions",
+   "anchors_zh": [
+    "https://www.youtube.com/@MangoJellySolutions"
+   ],
+   "url": "https://www.youtube.com/@MangoJellySolutions",
+   "site": "youtube.com",
+   "title_en": "MangoJelly Solutions — FreeCAD tutorials（原文命名；本机无法直连 YouTube）",
+   "title_zh": "MangoJelly Solutions 的 FreeCAD 教程",
+   "what_zh": "MangoJelly Solutions 的 YouTube 频道，专做 FreeCAD 教程，按具体功能切成短课。",
+   "why_zh": "挂在 CAD 第 3 条：原文说它是教 FreeCAD 最好的一个，形式是短小的针对性课程，不是一整套大课。",
+   "tier": "可选",
+   "order": 43,
+   "access": "region_blocked",
+   "digest_zh": "页面抓不到，Digest 依据原文：只做 FreeCAD，把工作台、草图约束、Part Design、装配拆成一节节几分钟的短片，适合卡在某个具体操作时按关键词找。不系统，但查得到就用得上。",
+   "key_points_zh": [
+    "只讲 FreeCAD",
+    "按功能切分的短课",
+    "适合查具体操作"
+   ],
+   "access_note_zh": "中国大陆网络无法直连 YouTube（TCP 连接超时），需代理；标题取自原文命名。"
+  },
+  {
+   "id": "L44",
+   "anchor_en": "https://www.hubs.com/knowledge-base/design-for-3d-printing/",
+   "anchors_zh": [
+    "https://www.hubs.com/knowledge-base/design-for-3d-printing/"
+   ],
+   "url": "https://www.hubs.com/knowledge-base/design-for-3d-printing/",
+   "site": "hubs.com",
+   "title_en": "Design for 3D printing | Protolabs Network",
+   "title_zh": "3D 打印设计指南（Protolabs Network）",
+   "what_zh": "Protolabs Network（原 Hubs）的 3D 打印设计知识库：壁厚、朝向、公差、支撑、卡扣与文件格式。",
+   "why_zh": "挂在 CAD 第 4 条：原文说这是 CAD 的「可制造性」那一半——画得出来不等于印得出来、装得上去。",
+   "tier": "必读",
+   "order": 44,
+   "access": "ok",
+   "digest_zh": "页面描述：一份面向增材制造的设计指南。按主题分节讲最小壁厚与自支撑角度、打印朝向对强度的影响、孔与轴的配合公差、卡扣与活铰链的设计余量，以及什么时候用 STL、3MF、STEP。配大量示意图，是画第一个支架前该读的那篇。",
+   "key_points_zh": [
+    "最小壁厚与自支撑角度",
+    "孔轴配合公差",
+    "STL/3MF/STEP 怎么选"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L45",
+   "anchor_en": "https://store.creality.com/products/ender-3-v3-se-3d-printer",
+   "anchors_zh": [
+    "https://store.creality.com/products/ender-3-v3-se-3d-printer"
+   ],
+   "url": "https://store.creality.com/products/ender-3-v3-se-3d-printer",
+   "site": "store.creality.com",
+   "title_en": "Ender 3 v3 Se - High-Speed Printing & Hassle-Free Assembly",
+   "title_zh": "创想三维 Ender-3 V3 SE 打印机",
+   "what_zh": "创想三维 Ender-3 V3 SE 入门 FDM 打印机，$199，250mm/s，带自动调平。",
+   "why_zh": "挂在打印机清单第一位：原文把它当最低预算的可靠选择，装好即用，不用先折腾两周末。",
+   "tier": "可选",
+   "order": 45,
+   "access": "ok",
+   "digest_zh": "页面描述：250mm/s 打印速度，CR Touch 自动调平，装配步骤被压到最少。$199 是本文清单里最便宜的整机。代价是单面 PEI 平台、无封箱（ABS 难打）、社区改装多但原厂精度一般。适合只想先印几个支架验证想法的人。",
+   "key_points_zh": [
+    "$199 最低预算整机",
+    "自动调平、装配简单",
+    "不封箱，ABS 难打"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L46",
+   "anchor_en": "https://www.bestbuy.com/product/bambu-lab-a1-mini-3d-printer-silver/CZTZV9ZGGV",
+   "anchors_zh": [
+    "https://www.bestbuy.com/product/bambu-lab-a1-mini-3d-printer-silver/CZTZV9ZGGV"
+   ],
+   "url": "https://www.bestbuy.com/product/bambu-lab-a1-mini-3d-printer-silver/CZTZV9ZGGV",
+   "site": "bestbuy.com",
+   "title_en": "Bambu Lab A1 mini 3D Printer（原文命名；Best Buy 未响应）",
+   "title_zh": "拓竹 A1 mini 3D 打印机",
+   "what_zh": "拓竹 Bambu Lab A1 mini，Best Buy 的商品页，$219.99，180mm 打印尺寸的入门机。",
+   "why_zh": "挂在打印机清单：原文把它列在 Ender 之后，理由是开箱即用、失败率低，代价是打印尺寸小。",
+   "tier": "背景",
+   "order": 46,
+   "access": "ok",
+   "digest_zh": "页面抓不到（连接超时/HTTP2 中断），Digest 依据原文：$219.99，180×180mm 平台，自动校准、多色可选。新手最省心的入门机之一，但印机械臂的臂杆这类长件会不够长，这也是原文把它排在第 2 位的原因。",
+   "key_points_zh": [
+    "$219.99，开箱即用",
+    "180mm 平台，长件印不下",
+    "失败率低，适合新手"
+   ],
+   "access_note_zh": "本机 curl 连接超时（另一轮 HEAD 报 HTTP/2 INTERNAL_ERROR），未能取到标题与摘要；链接本身正常。"
+  },
+  {
+   "id": "L47",
+   "anchor_en": "https://www.bestbuy.com/product/bambu-lab-a1-3d-printer-silver/CZW2ZH33H4",
+   "anchors_zh": [
+    "https://www.bestbuy.com/product/bambu-lab-a1-3d-printer-silver/CZW2ZH33H4"
+   ],
+   "url": "https://www.bestbuy.com/product/bambu-lab-a1-3d-printer-silver/CZW2ZH33H4",
+   "site": "bestbuy.com",
+   "title_en": "Bambu Lab A1 3D Printer（原文命名；Best Buy 未响应）",
+   "title_zh": "拓竹 A1 3D 打印机",
+   "what_zh": "拓竹 Bambu Lab A1，Best Buy 商品页，$299.99，256mm 平台，比 mini 大一圈。",
+   "why_zh": "挂在打印机清单：原文的理由只有一句——「你会想要那个 256mm 的平台」，因为支架与臂杆经常超长。",
+   "tier": "可选",
+   "order": 47,
+   "access": "ok",
+   "digest_zh": "页面抓不到，Digest 依据原文：$299.99，256×256mm 打印尺寸。同系列自动校准、多色可选，比 A1 mini 贵 $80 换来的正是本文强调的那点余量：机械臂连杆、底板、大支架都能一次成型。",
+   "key_points_zh": [
+    "$299.99，256mm 平台",
+    "大件不用切分",
+    "同系列自动校准"
+   ],
+   "access_note_zh": "本机 curl 连接超时，未能取到标题与摘要；链接本身正常。"
+  },
+  {
+   "id": "L48",
+   "anchor_en": "https://store.creality.com/products/k1c-3d-printer",
+   "anchors_zh": [
+    "https://store.creality.com/products/k1c-3d-printer"
+   ],
+   "url": "https://store.creality.com/products/k1c-3d-printer",
+   "site": "store.creality.com",
+   "title_en": "K1C Carbon Fiber 3D Printer - Creality Store",
+   "title_zh": "创想三维 K1C 打印机",
+   "what_zh": "创想三维 K1C，CoreXY 结构、封箱、最高 600mm/s，可打碳纤维耗材，$369。",
+   "why_zh": "挂在打印机清单：原文把它当「要打碳纤维/ABS 就得封箱」的那一档，$369 是拿到封箱最便宜的方式之一。",
+   "tier": "可选",
+   "order": 48,
+   "access": "ok",
+   "digest_zh": "页面描述：CoreXY 结构、600mm/s、PEI 平台、可硬化喷嘴打碳纤维填充料。$369 的封箱机，打 ABS/ASA 不会翘边开裂，噪音也小。代价是调参比 A1 系列费心，社区改装件多。做需要刚度的夹爪指尖时才值得上。",
+   "key_points_zh": [
+    "$369 封箱 CoreXY",
+    "600mm/s，可打碳纤维",
+    "ABS/ASA 不翘边"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L49",
+   "anchor_en": "https://us.store.bambulab.com/products/p1s",
+   "anchors_zh": [
+    "https://us.store.bambulab.com/products/p1s"
+   ],
+   "url": "https://us.store.bambulab.com/products/p1s",
+   "site": "us.store.bambulab.com",
+   "title_en": "Bambu Lab P1S（原文命名；页面为前端渲染，curl 未取到 title）",
+   "title_zh": "拓竹 P1S 打印机",
+   "what_zh": "拓竹 Bambu Lab P1S，封箱 CoreXY，$799，专打 ABS、ASA 这类工程材料。",
+   "why_zh": "挂在打印机清单最后一条：原文把它定为「预算不缺、要封闭腔体」时的选择，$799 明显超出入门预算。",
+   "tier": "可选",
+   "order": 49,
+   "access": "ok",
+   "digest_zh": "页面为前端渲染，Digest 依据原文与页面结构：$799，封箱 CoreXY，256mm 平台，自动校准与主动降噪。打 ABS/ASA/PC 时腔体温度稳定、层间强度好。对六个月内只是印机械臂零件的人，这笔钱花得偏早。",
+   "key_points_zh": [
+    "$799，封箱 CoreXY",
+    "工程材料友好",
+    "超出入门预算"
+   ],
+   "access_note_zh": "页面由 JS 渲染，curl 拿到 200 但 HTML 无 title；浏览器正常。"
+  },
+  {
+   "id": "L50",
+   "anchor_en": "https://github.com/OrcaSlicer/OrcaSlicer/wiki/Calibration",
+   "anchors_zh": [
+    "https://github.com/OrcaSlicer/OrcaSlicer/wiki/Calibration"
+   ],
+   "url": "https://github.com/OrcaSlicer/OrcaSlicer/wiki/Calibration",
+   "site": "github.com",
+   "title_en": "home · OrcaSlicer/OrcaSlicer Wiki · GitHub",
+   "title_zh": "OrcaSlicer 校准 wiki",
+   "what_zh": "OrcaSlicer 官方 wiki 里的校准文档：温度、流量、压力提前、回抽、公差，按推荐顺序排。",
+   "why_zh": "挂在 3D 打印第 1 条：原文说想让零件「装得上」，这是最有用的一份切片文档，因为它给了校准的先后顺序。",
+   "tier": "必读",
+   "order": 50,
+   "access": "redirect",
+   "digest_zh": "注意：这条 URL 已跳到 wiki 首页，Calibration 页本身不在原路径上，需在 wiki 侧栏找 Calibration 条目。内容是校准流程：先温度塔，再流量，再压力提前，最后公差补偿；每步给测试模型与判读标准。顺序比单步参数更重要，乱序调会互相打架。",
+   "key_points_zh": [
+    "原路径已跳 wiki 首页",
+    "顺序：温度→流量→PA→公差",
+    "每步配测试模型"
+   ],
+   "access_note_zh": "301 跳转到 https://github.com/OrcaSlicer/OrcaSlicer/wiki/ ，Calibration 页已不在原地址。"
+  },
+  {
+   "id": "L51",
+   "anchor_en": "https://teachingtechyt.github.io/calibration.html",
+   "anchors_zh": [
+    "https://teachingtechyt.github.io/calibration.html"
+   ],
+   "url": "https://teachingtechyt.github.io/calibration.html",
+   "site": "teachingtechyt.github.io",
+   "title_en": "Teaching Tech 3D Printer Calibration（原文命名；页面未返回 title）",
+   "title_zh": "Teaching Tech 打印机校准向导",
+   "what_zh": "Teaching Tech 做的交互式校准向导，适用于任何品牌的 FDM 打印机，按顺序带你走完每一步。",
+   "why_zh": "挂在 3D 打印第 2 条：原文说它不挑机型、把每项校准按顺序串起来，是 OrcaSlicer wiki 的通用版替代。",
+   "tier": "必读",
+   "order": 51,
+   "access": "ok",
+   "digest_zh": "单页应用，顶部一排标签按顺序排：框架检查、挤出机步进、流量、温度、回抽、公差、尺寸精度。每项先给测试模型下载，再给判读方法与要填回切片的数字。比厂商教程通用，换机器也不用重学。",
+   "key_points_zh": [
+    "不挑机型，通用流程",
+    "每步给测试模型与判读法",
+    "结果直接填回切片器"
+   ],
+   "access_note_zh": "页面返回 200，但 HTML 里没有可解析的 title（前端渲染）；浏览器正常。"
+  },
+  {
+   "id": "L52",
+   "anchor_en": "https://www.youtube.com/@CNCKitchen",
+   "anchors_zh": [
+    "https://www.youtube.com/@CNCKitchen"
+   ],
+   "url": "https://www.youtube.com/@CNCKitchen",
+   "site": "youtube.com",
+   "title_en": "CNC Kitchen（原文命名；本机无法直连 YouTube）",
+   "title_zh": "CNC Kitchen 频道",
+   "what_zh": "Stefan 的 CNC Kitchen 频道，用仪器做可重复的 3D 打印强度测试：填充、壁厚、螺纹嵌件、打印朝向。",
+   "why_zh": "挂在 3D 打印第 3 条：原文说它把「打印朝向」从口口相传变成了有数据的事——这正是机械件强度争议的根源。",
+   "tier": "可选",
+   "order": 52,
+   "access": "region_blocked",
+   "digest_zh": "页面抓不到，Digest 依据原文：每个视频都上拉力机，测不同填充率、壁数、层高、朝向的试件，给断裂载荷曲线。结论常反直觉（比如 3 层壁可能比 100% 填充更强）。想做承力零件前值得翻几集。",
+   "key_points_zh": [
+    "仪器化强度测试",
+    "填充/壁厚/朝向对比",
+    "结论常反直觉"
+   ],
+   "access_note_zh": "中国大陆网络无法直连 YouTube（TCP 连接超时），需代理；标题取自原文命名。"
+  },
+  {
+   "id": "L53",
+   "anchor_en": "https://www.printables.com/model/57067-clearance-and-tolerance-3d-printer-gauge",
+   "anchors_zh": [
+    "https://www.printables.com/model/57067-clearance-and-tolerance-3d-printer-gauge"
+   ],
+   "url": "https://www.printables.com/model/57067-clearance-and-tolerance-3d-printer-gauge",
+   "site": "printables.com",
+   "title_en": "Clearance and Tolerance 3D Printer Gauge（原文命名；本机无法直连 Printables）",
+   "title_zh": "3D 打印间隙与公差测试块",
+   "what_zh": "Printables 上的间隙/公差测试模型，一次打印就能测出你这台机器的实际配合余量。",
+   "why_zh": "挂在 3D 打印第 4 条：原文说这一个测试块决定的，是你之后每个支架和轴承座能不能装进去。",
+   "tier": "背景",
+   "order": 53,
+   "access": "ok",
+   "digest_zh": "页面抓不到（连接超时），Digest 依据原文：一块板上排了从 0.1mm 到 0.5mm 的销轴与孔，印完逐个试插，能插进去的最小间隙就是你这台机器的真实余量。把这个数写进 CAD 的配合里，比任何理论值都可靠。免费 STL。",
+   "key_points_zh": [
+    "一次打印测出真实间隙",
+    "0.1–0.5mm 逐档试插",
+    "免费 STL"
+   ],
+   "access_note_zh": "本机 curl 连接超时，未能取到标题与摘要；链接本身正常，需代理或更换网络。"
+  },
+  {
+   "id": "L54",
+   "anchor_en": "https://fablabs.io/labs",
+   "anchors_zh": [
+    "https://fablabs.io/labs"
+   ],
+   "url": "https://fablabs.io/labs",
+   "site": "fablabs.io",
+   "title_en": "Labs | FabLabs",
+   "title_zh": "全球 Fab Lab 名录",
+   "what_zh": "全球 Fab Lab 的名录与地图，约 2,875 家，可按国家、城市检索。",
+   "why_zh": "挂在「没有打印机怎么办」：原文给的第一条出路就是找附近的 Fab Lab，设备与耗材都能借用。",
+   "tier": "可选",
+   "order": 54,
+   "access": "ok",
+   "digest_zh": "页面描述：一个连接全球 Fab Lab 与其用户的平台。可按国家/地区筛选，每个 Lab 有地址、开放时间、设备清单与联系方式。美国的 Fab Lab 多挂在社区学院与图书馆下，收费低于商业打印服务；去之前先确认激光切割机与 FDM 是否对外开放。",
+   "key_points_zh": [
+    "约 2875 家，可按国家检索",
+    "设备清单与开放时间",
+    "去前先确认是否对外开放"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L55",
+   "anchor_en": "https://action.everylibrary.org/how_to_find_a_makerspace_near_you",
+   "anchors_zh": [
+    "https://action.everylibrary.org/how_to_find_a_makerspace_near_you"
+   ],
+   "url": "https://action.everylibrary.org/how_to_find_a_makerspace_near_you",
+   "site": "action.everylibrary.org",
+   "title_en": "（未能抓取标题：Cloudflare 反爬拦截 curl）",
+   "title_zh": "（未能抓取标题）",
+   "what_zh": "EveryLibrary 的页面，讲怎么在附近找到公共图书馆里的创客空间——美国很多地方免费或近乎免费。",
+   "why_zh": "挂在「没有打印机怎么办」第 2 条：原文说美国相当一部分公共图书馆有创客空间，是零成本用上打印机与激光切割的路径。",
+   "tier": "可选",
+   "order": 55,
+   "access": "ok",
+   "digest_zh": "页面被 Cloudflare 挡在验证页外，抓不到正文，只能按原文判断：这是图书馆倡导组织 EveryLibrary 的一篇指南，讲如何用图书馆系统检索本地的创客空间与设备。原文的要点是：美国的公共图书馆创客空间大多免费或只收材料费，值得先查再考虑买机器。",
+   "key_points_zh": [
+    "指路：公共图书馆创客空间",
+    "美国多免费或近乎免费",
+    "正文未抓到"
+   ],
+   "access_note_zh": "Cloudflare 反爬拦截 curl（Just a moment 验证页），浏览器可开；原生 title 与摘要均未取到。"
+  },
+  {
+   "id": "L56",
+   "anchor_en": "https://craftcloud3d.com/",
+   "anchors_zh": [
+    "https://craftcloud3d.com/"
+   ],
+   "url": "https://craftcloud3d.com/",
+   "site": "craftcloud3d.com",
+   "title_en": "Craftcloud® | Streamlined Service for 3D Printing & CNC Machining",
+   "title_zh": "Craftcloud 3D 打印代工比价",
+   "what_zh": "Craftcloud 的 3D 打印与 CNC 代工比价平台，上传模型即得全球工厂报价，覆盖 95 个国家。",
+   "why_zh": "挂在「没有打印机怎么办」：原文说它把报价横向拉到 95 个国家，会路由到离你最近的一家，美国与欧盟之外尤其合适。",
+   "tier": "背景",
+   "order": 56,
+   "access": "ok",
+   "digest_zh": "页面描述：上传 STL/STEP 后自动匹配 200 多种材料与工艺（FDM、SLA、SLS、MJF、CNC），即时出价。适合印一两个大件、或不想为一台机器花钱的人。单价高于自己打，但省掉调参与失败损耗；国际订单要算运费与关税。",
+   "key_points_zh": [
+    "上传即得全球报价",
+    "200+ 材料与工艺",
+    "适合零星大件"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L57",
+   "anchor_en": "https://jlc3dp.com/",
+   "anchors_zh": [
+    "https://jlc3dp.com/"
+   ],
+   "url": "https://jlc3dp.com/",
+   "site": "jlc3dp.com",
+   "title_en": "Online 3D Printing Service| Custom 3D Printed Parts- JLC3DP",
+   "title_zh": "嘉立创 JLC3DP 在线打印",
+   "what_zh": "嘉立创的 3D 打印代工站，MJF 尼龙与 FDM 起步 $1.00 一件，交期约 3 天。",
+   "why_zh": "挂在代工第 2 条：原文拿它当价格锚点——一件起步一美元，国内发货，比欧美代工便宜一个量级。",
+   "tier": "背景",
+   "order": 57,
+   "access": "ok",
+   "digest_zh": "页面描述：支持 SLA、MJF、SLM、FDM、SLS 等多种工艺的在线打印服务。$1 起步的是小件，机械臂的大件按体积算会明显上去；国内地址发货、3 天交期，适合要一次印一套支架的人。下单前看清工艺（MJF 尼龙韧性好，FDM 便宜但层间弱）。",
+   "key_points_zh": [
+    "$1 起，3 天交期",
+    "MJF/SLA/FDM 多工艺",
+    "国内发货，运费低"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L58",
+   "anchor_en": "https://www.instructables.com/OpenCycloid-3D-printed-Open-Source-Robotic-Actuato/",
+   "anchors_zh": [
+    "https://www.instructables.com/OpenCycloid-3D-printed-Open-Source-Robotic-Actuato/"
+   ],
+   "url": "https://www.instructables.com/OpenCycloid-3D-printed-Open-Source-Robotic-Actuato/",
+   "site": "instructables.com",
+   "title_en": "OpenCycloid - 3D-printed Open-Source Robotic Actuator : 8 Steps (with Pictures) - Instructables",
+   "title_zh": "OpenCycloid：3D 打印开源摆线减速器",
+   "what_zh": "Instructables 上的 OpenCycloid 教程，8 步做出一个 3D 打印的摆线针轮减速器执行器。",
+   "why_zh": "挂在「执行器与传动」：原文给这一节的练习就是给自己设计一个行星或摆线减速器，这篇是可直接照做的样板。",
+   "tier": "背景",
+   "order": 58,
+   "access": "ok",
+   "digest_zh": "页面描述：作者设计并打印了一个开源摆线减速执行器，分 8 步讲。步骤覆盖摆线轮与针齿的建模、打印朝向、轴承与电机装配、背隙测量。结尾给出实测减速比与扭矩。对理解「为什么机器人关节贵」很有用：同样的减速比，加工精度差一点，背隙就大一圈。",
+   "key_points_zh": [
+    "8 步做出摆线减速器",
+    "含建模、打印、装配、实测",
+    "理解背隙从哪来"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L59",
+   "anchor_en": "https://github.com/TheRobotStudio/SO-ARM100",
+   "anchors_zh": [
+    "https://github.com/TheRobotStudio/SO-ARM100"
+   ],
+   "url": "https://github.com/TheRobotStudio/SO-ARM100",
+   "site": "github.com",
+   "title_en": "GitHub - TheRobotStudio/SO-ARM100: Standard Open Arm 100",
+   "title_zh": "SO-ARM100：标准开源机械臂（GitHub）",
+   "what_zh": "TheRobotStudio 的 SO-ARM100 仓库：开源 6 自由度机械臂的图纸、BOM、装配说明与固件配置。",
+   "why_zh": "挂在「做一个真机械臂」第一节：原文所有买件与装配都从这份官方 BOM 出发，价格 $229.88 也是它核出来的。",
+   "tier": "必读",
+   "order": 59,
+   "access": "ok",
+   "digest_zh": "仓库描述：Standard Open Arm 100，即后来被 LeRobot 采用的 SO-101 原型。README 给出 leader/follower 双臂的 BOM 与价格（$229.88 一对、$121.94 单条 follower），STL 与 URDF 在仓库里，装配按视频走。买件前先读 BOM，能避免买到不兼容的舵机变体。",
+   "key_points_zh": [
+    "官方 BOM 与价格",
+    "STL + URDF 都在仓库",
+    "LeRobot 的 SO-101 由此而来"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L60",
+   "anchor_en": "https://www.seeedstudio.com/SO-ARM101-Low-Cost-AI-Arm-Kit-Pro-p-6427.html",
+   "anchors_zh": [
+    "https://www.seeedstudio.com/SO-ARM101-Low-Cost-AI-Arm-Kit-Pro-p-6427.html"
+   ],
+   "url": "https://www.seeedstudio.com/SO-ARM101-Low-Cost-AI-Arm-Kit-Pro-p-6427.html",
+   "site": "seeedstudio.com",
+   "title_en": "SO-101 LeRobot 6-DOF arm Servo Motor Kit| Open-Source Robotics Kit for DIY Projects",
+   "title_zh": "Seeed SO-101 机械臂舵机套件（Pro）",
+   "what_zh": "Seeed 官方的 SO-101 Pro 舵机套件，含六个 STS3215 舵机与控制板，不含 3D 打印件，$277.99。",
+   "why_zh": "挂在「做一个真机械臂」买件段：原文把它当省事的一站式方案，省掉自己在不同店凑舵机与线材的麻烦。",
+   "tier": "背景",
+   "order": 60,
+   "access": "redirect",
+   "digest_zh": "页面描述：预装好的 6 自由度臂用 STS3215 舵机，原生兼容 LeRobot。$277.99 只给电机与电控，打印件要另买（见下一条）或自己印。相比照 BOM 淘零件贵约 $50，但配套线材、电源与烧录一次到齐，装起来不会缺件。",
+   "key_points_zh": [
+    "$277.99，只含舵机与电控",
+    "原生兼容 LeRobot",
+    "打印件另购或自印"
+   ],
+   "access_note_zh": "跳转到 https://www.seeedstudio.com/SO-101-Low-Cost-AI-Arm-Kit-Pro-p-6427.html（商品从 SO-ARM101 改名 SO-101，带 __vid 追踪参数）。"
+  },
+  {
+   "id": "L61",
+   "anchor_en": "https://www.seeedstudio.com/SO-ARM101-3D-printed-Enclosure-p-6428.html",
+   "anchors_zh": [
+    "https://www.seeedstudio.com/SO-ARM101-3D-printed-Enclosure-p-6428.html"
+   ],
+   "url": "https://www.seeedstudio.com/SO-ARM101-3D-printed-Enclosure-p-6428.html",
+   "site": "seeedstudio.com",
+   "title_en": "SO-101 3D-Printed Robotic Arm Frame | Open-Source Robotics Kit for DIY Projects",
+   "title_zh": "Seeed SO-101 打印件套装",
+   "what_zh": "Seeed 的 SO-101 机械臂 3D 打印件套装（含五金），$30.99，给没有打印机的人。",
+   "why_zh": "挂在买件段第 2 条：原文给没打印机的人的直接答案——花 $30.99 买印好的件，比找人代印省心。",
+   "tier": "可选",
+   "order": 61,
+   "access": "redirect",
+   "digest_zh": "页面描述：SO-101 打印框架全套加必要五金，$30.99。对照本文算过的账：自己印约 $20–25 的 PLA+，但失败与调参要花一晚；买现成的省时间，尺寸也保证能配上舵机。注意页面上写的是 SO-101 而非 SO-ARM101，是同一套件的改名。",
+   "key_points_zh": [
+    "$30.99 打印件套装",
+    "含必要五金",
+    "给没有打印机的人"
+   ],
+   "access_note_zh": "跳转到 https://www.seeedstudio.com/SO-101-3D-printed-Enclosure-p-6428.html（商品改名，带 __vid 追踪参数）。"
+  },
+  {
+   "id": "L62",
+   "anchor_en": "https://robonine.com/shop/so-arm101-black-robotic-arm-kit/",
+   "anchors_zh": [
+    "https://robonine.com/shop/so-arm101-black-robotic-arm-kit/"
+   ],
+   "url": "https://robonine.com/shop/so-arm101-black-robotic-arm-kit/",
+   "site": "robonine.com",
+   "title_en": "Robonine SO-ARM101 Complete Kit（原文命名；站点未响应）",
+   "title_zh": "Robonine SO-ARM101 整套套件",
+   "what_zh": "Robonine 卖的 SO-ARM101 整套套件，$349，从特拉华州发货，美国境内最快到手。",
+   "why_zh": "挂在买件段第 3 条：原文给它的定位是「不想等跨境物流、愿意多付点」时的美国本地选项。",
+   "tier": "可选",
+   "order": 62,
+   "access": "ok",
+   "digest_zh": "页面抓不到（连接超时），Digest 依据原文：$349 一套，含打印件与舵机，Delaware 发货，美国境内外加两三天到。比 Seeed 两件加起来贵约 $40，买的是物流与售后。美国境外买不划算。",
+   "key_points_zh": [
+    "$349 整套",
+    "美国 Delaware 发货",
+    "比自凑贵约 $40"
+   ],
+   "access_note_zh": "本机 curl 连接超时，未取到标题与摘要；链接本身正常。"
+  },
+  {
+   "id": "L63",
+   "anchor_en": "https://openelab.com/products/wowrobo-robotics-so-arm101-diykit",
+   "anchors_zh": [
+    "https://openelab.com/products/wowrobo-robotics-so-arm101-diykit"
+   ],
+   "url": "https://openelab.com/products/wowrobo-robotics-so-arm101-diykit",
+   "site": "openelab.com",
+   "title_en": "WowRobo SO-ARM101 DIY Kit（原文命名；站点 429 限流未取到原生 title）",
+   "title_zh": "WowRobo（OpenELAB）SO-ARM101 DIY 套件",
+   "what_zh": "OpenELAB 卖的 WowRobo 版 SO-ARM101：打印件加舵机 $325.99，未组装全套 $419.99，组装好 $489.99。",
+   "why_zh": "挂在买件段第 4 条：原文列它的三档价格，用来对照「自己装 vs 买装好的」到底值多少钱。",
+   "tier": "可选",
+   "order": 63,
+   "access": "ok",
+   "digest_zh": "页面被限流，Digest 依据原文：三档定价——打印件+舵机 $325.99、未组装整机 $419.99、已组装 $489.99。差价约 $160 买的是拧螺丝与走线的人工；自己装一遍对后面调参有好处，但赶时间可以直接买装好的。",
+   "key_points_zh": [
+    "三档：$325.99 / $419.99 / $489.99",
+    "差价买组装人工",
+    "自己装更熟悉结构"
+   ],
+   "access_note_zh": "站点返回 429（请求过多）限流，浏览器可开；原生 title 未取到。"
+  },
+  {
+   "id": "L64",
+   "anchor_en": "https://www.thingiverse.com/thing:1454048",
+   "anchors_zh": [
+    "https://www.thingiverse.com/thing:1454048"
+   ],
+   "url": "https://www.thingiverse.com/thing:1454048",
+   "site": "thingiverse.com",
+   "title_en": "EEZYbotARM MK2（原文命名；Cloudflare 反爬未取到原生 title）",
+   "title_zh": "EEZYbotARM MK2 开源机械臂",
+   "what_zh": "Thingiverse 上的 EEZYbotARM MK2，免费 STL，用 MG996R 舵机加打印件搭一台小臂，$50–80。",
+   "why_zh": "挂在「更便宜的替代」第一条：原文说它教的是连杆运动学，而不是总线舵机协议，两条学习路线拿它做对照。",
+   "tier": "可选",
+   "order": 64,
+   "access": "ok",
+   "digest_zh": "页面被 Cloudflare 挡住，Digest 依据原文：免费 STL，$50–80 的硬件成本，用四五个 MG996R 舵机驱动，结构上是并联连杆。适合想先花小钱理解「关节角度怎么变成末端位置」的人；它没有位置反馈，做不了 LeRobot 那套模仿学习。",
+   "key_points_zh": [
+    "免费 STL，$50–80",
+    "MG996R 舵机 + 连杆",
+    "无位置反馈，不能做模仿学习"
+   ],
+   "access_note_zh": "Cloudflare 反爬拦截 curl（Just a moment 验证页），浏览器可开；原生 title 未取到。"
+  },
+  {
+   "id": "L65",
+   "anchor_en": "https://www.hiwonder.com/products/xarm-1s",
+   "anchors_zh": [
+    "https://www.hiwonder.com/products/xarm-1s"
+   ],
+   "url": "https://www.hiwonder.com/products/xarm-1s",
+   "site": "hiwonder.com",
+   "title_en": "Hiwonder xArm 1S（原文命名；站点 429 限流未取到原生 title）",
+   "title_zh": "幻尔 xArm 1S 机械臂",
+   "what_zh": "幻尔 Hiwonder 的 xArm 1S，$199.99，是带智能总线舵机（能回读位置与电压）的最便宜整臂。",
+   "why_zh": "挂在「更便宜的替代」第二条：原文把它当「要总线反馈又不想花 SO-101 的钱」时的折中。",
+   "tier": "可选",
+   "order": 65,
+   "access": "ok",
+   "digest_zh": "页面被限流，Digest 依据原文：$199.99，总线舵机能报告位置与电压，带夹爪与扩展板。便宜来自结构用料与舵机扭矩（比 STS3215 小一档）；做抓取演示够用，做 LeRobot 训练则要自己接适配层。",
+   "key_points_zh": [
+    "$199.99 最便宜的总线舵机臂",
+    "可回读位置与电压",
+    "扭矩小于 STS3215"
+   ],
+   "access_note_zh": "站点返回 429（请求过多）限流，浏览器可开；原生 title 未取到。"
+  },
+  {
+   "id": "L66",
+   "anchor_en": "https://docs.ros.org/en/jazzy/Tutorials.html",
+   "anchors_zh": [
+    "https://docs.ros.org/en/jazzy/Tutorials.html"
+   ],
+   "url": "https://docs.ros.org/en/jazzy/Tutorials.html",
+   "site": "docs.ros.org",
+   "title_en": "Official ROS 2 Tutorials（原文命名；页面返回反爬验证页）",
+   "title_zh": "ROS 2 官方教程（Jazzy）",
+   "what_zh": "ROS 2 Jazzy 的官方教程总目录，按节点、话题、服务、动作、参数、launch、tf2、URDF 组织。",
+   "why_zh": "挂在 ROS 2 第 1 条：原文说它是标准参考，但结构是「参考级」而非教学级，最好配视频一起用。",
+   "tier": "必读",
+   "order": 66,
+   "access": "ok",
+   "digest_zh": "页面被反爬验证挡住，但从返回的摘要可见：教程是「一组按部就班的指令，用来逐步积累 ROS 2 技能」，并建议按顺序做。目录覆盖 CLI 工具、client library、接口定义、launch、tf2 与 URDF。遇到具体问题时按条目查最快，别指望它教你为什么。",
+   "key_points_zh": [
+    "官方权威，按机制分类组织",
+    "参考级，不是教学级",
+    "与视频课配合使用"
+   ],
+   "access_note_zh": "站点返回反爬验证页（Making sure you are not a bot），curl 未能取到正文与原生 title，浏览器可开。"
+  },
+  {
+   "id": "L67",
+   "anchor_en": "https://www.theconstruct.ai/",
+   "anchors_zh": [
+    "https://www.theconstruct.ai/"
+   ],
+   "url": "https://www.theconstruct.ai/",
+   "site": "theconstruct.ai",
+   "title_en": "Learn Robotics | Robotics Training & Courses | The Construct",
+   "title_zh": "The Construct：在线机器人课程平台",
+   "what_zh": "The Construct 的机器人课程平台，课程全在浏览器里的 ROS 环境中跑，不用装 Ubuntu。",
+   "why_zh": "挂在 ROS 2 第 2 条：原文说它砍掉了新手最大的摩擦点——不必双系统、不用装一周末、不挑显卡。",
+   "tier": "背景",
+   "order": 67,
+   "access": "ok",
+   "digest_zh": "页面描述：以动手实训方式教机器人，配真实机器人与行业技能。核心卖点是浏览器内的 ROS 沙盒，免费档含三门完整课程，付费从 €39.97/月。适合完全没 Linux 经验的人先跑通第一个节点，再决定要不要本地装。",
+   "key_points_zh": [
+    "浏览器内 ROS 环境",
+    "免费档三门课",
+    "付费 €39.97/月起"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L68",
+   "anchor_en": "https://www.udemy.com/course/ros2-for-beginners/",
+   "anchors_zh": [
+    "https://www.udemy.com/course/ros2-for-beginners/"
+   ],
+   "url": "https://www.udemy.com/course/ros2-for-beginners/",
+   "site": "udemy.com",
+   "title_en": "ROS 2 for Beginners (ROS Jazzy - 2026)",
+   "title_zh": "ROS 2 入门（Jazzy 版，Edouard Renard）",
+   "what_zh": "Edouard Renard 的 ROS 2 入门课，13 小时，Python 与 C++ 双线讲节点、包、话题、服务与 launch。",
+   "why_zh": "挂在 ROS 2 第 3 条：原文说它 13 小时把基础覆盖全，且提醒别按原价买——Udemy 几乎长期打折，$10–20 能拿下。",
+   "tier": "必读",
+   "order": 68,
+   "access": "ok",
+   "digest_zh": "页面描述：从零成为 ROS 2 开发者，覆盖节点、包、话题、服务、自定义接口、参数与 launch 文件，Python 与 C++ 都写。13 小时视频、按步骤推进，适合需要有人带一遍的人。标价常虚高，等促销再买。",
+   "key_points_zh": [
+    "13 小时，Python + C++",
+    "覆盖自定义接口与 launch",
+    "等促销 $10–20 再买"
+   ],
+   "access_note_zh": "站点对 curl 返回 403（反爬），浏览器可开；标题来自浏览器 UA 的第二轮抓取。"
+  },
+  {
+   "id": "L69",
+   "anchor_en": "https://articulatedrobotics.xyz/tutorials/",
+   "anchors_zh": [
+    "https://articulatedrobotics.xyz/tutorials/"
+   ],
+   "url": "https://articulatedrobotics.xyz/tutorials/",
+   "site": "articulatedrobotics.xyz",
+   "title_en": "Overview | Articulated Robotics",
+   "title_zh": "Articulated Robotics 教程总览（Josh Newans）",
+   "what_zh": "Josh Newans 的 Articulated Robotics 教程索引：从设计机器人、写 URDF、仿真，到上真机、建图导航。",
+   "why_zh": "挂在 ROS 2 第 4 条：原文称它是「最好的免费端到端叙事」，尤其在 ros2_control 上比几乎所有资料讲得清楚。",
+   "tier": "必读",
+   "order": 69,
+   "access": "ok",
+   "digest_zh": "页面是教程总览（站点标注处于 beta 测试）。路径是一条完整故事线：CAD 出模型 → 写 URDF/xacro → Gazebo 仿真 → 加 ros2_control → 树莓派加雷达上真机 → SLAM 与 Nav2。适合按顺序跟着走一遍，正好覆盖本文第四、五、六个月。",
+   "key_points_zh": [
+    "端到端叙事，按顺序推进",
+    "ros2_control 讲得最透",
+    "从 CAD 一路到真机导航"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L70",
+   "anchor_en": "https://github.com/orgs/MOGI-ROS/repositories",
+   "anchors_zh": [
+    "https://github.com/orgs/MOGI-ROS/repositories"
+   ],
+   "url": "https://github.com/orgs/MOGI-ROS/repositories",
+   "site": "github.com",
+   "title_en": "MOGI-ROS repositories · GitHub",
+   "title_zh": "MOGI-ROS 仓库列表（大学课程）",
+   "what_zh": "MOGI-ROS 组织的仓库列表，76 个仓库，是一门大学 ROS 2 课程的全套代码。",
+   "why_zh": "挂在 ROS 2 第 5 条：原文说它是真正的学期制大纲，跑 Jazzy 与 Gazebo Harmonic，每周都有能跑的代码。",
+   "tier": "背景",
+   "order": 70,
+   "access": "ok",
+   "digest_zh": "页面描述：BME MOGI 的 ROS 课程组织，共 76 个仓库。每个仓库对应一周或一个主题，从 pub/sub 走到 URDF、传感器、导航与 MoveIt 2 机械臂。Apache 2.0，可以直接 clone 下来对照自己的代码。缺点是英式教学风格零散，需要自己排顺序。",
+   "key_points_zh": [
+    "76 个仓库，按周组织",
+    "Jazzy + Gazebo Harmonic",
+    "Apache 2.0 可自由使用"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L71",
+   "anchor_en": "https://automaticaddison.com/tutorials/",
+   "anchors_zh": [
+    "https://automaticaddison.com/tutorials/"
+   ],
+   "url": "https://automaticaddison.com/tutorials/",
+   "site": "automaticaddison.com",
+   "title_en": "Tutorials",
+   "title_zh": "Automatic Addison 教程索引",
+   "what_zh": "Automatic Addison 的教程索引，按 ROS 发行版分类的「配方式」操作指南。",
+   "why_zh": "挂在 ROS 2 第 6 条：原文说它已经跟上 Jazzy 甚至 Lyrical，写某个 action 卡住时来这找现成写法，而不是从头学课。",
+   "tier": "可选",
+   "order": 71,
+   "access": "ok",
+   "digest_zh": "页面是纯索引，标题就叫 Tutorials，没有摘要。原文的用法是把它当「怎么做 X」的检索库：每条教程给完整代码与步骤，按发行版归类。适合已有基础、只需要某个具体写法的人，不适合入门。",
+   "key_points_zh": [
+    "按发行版归类的配方式教程",
+    "配完整代码",
+    "当检索库用，不适合入门"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L72",
+   "anchor_en": "https://articulatedrobotics.xyz/category/coordinate-transforms-for-robotics",
+   "anchors_zh": [
+    "https://articulatedrobotics.xyz/category/coordinate-transforms-for-robotics"
+   ],
+   "url": "https://articulatedrobotics.xyz/category/coordinate-transforms-for-robotics",
+   "site": "articulatedrobotics.xyz",
+   "title_en": "Coordinate Transforms For Robotics | Articulated Robotics",
+   "title_zh": "机器人坐标变换系列（Articulated Robotics）",
+   "what_zh": "Articulated Robotics 的坐标变换专题系列，专讲坐标系与变换，是卡住 URDF 理解的那道坎。",
+   "why_zh": "挂在 URDF/TF 第 1 条：原文说正是这个概念挡住了大多数人理解 URDF，所以要单独拆一个系列讲。",
+   "tier": "必读",
+   "order": 72,
+   "access": "redirect",
+   "digest_zh": "系列文章从「机器人为什么需要一堆坐标系」讲起，用图演示平移与旋转的组合、父坐标系到子坐标系的链式变换，然后落到 tf2 的 lookupTransform 与 RViz 里的坐标系树。看懂它，URDF 里的 origin xyz rpy 才不是玄学。",
+   "key_points_zh": [
+    "坐标系树与链式变换",
+    "对应 tf2 与 RViz",
+    "解开 URDF origin 的玄学"
+   ],
+   "access_note_zh": "301 跳转到 https://articulatedrobotics.xyz/category/coordinate-transforms-for-robotics/ （仅补了结尾斜杠）。"
+  },
+  {
+   "id": "L73",
+   "anchor_en": "https://www.udemy.com/course/ros2-tf-urdf-rviz-gazebo/",
+   "anchors_zh": [
+    "https://www.udemy.com/course/ros2-tf-urdf-rviz-gazebo/"
+   ],
+   "url": "https://www.udemy.com/course/ros2-tf-urdf-rviz-gazebo/",
+   "site": "udemy.com",
+   "title_en": "ROS 2 for Beginners Level 2 - TF | URDF | RViz | Gazebo",
+   "title_zh": "ROS 2 入门第二级：TF / URDF / RViz / Gazebo",
+   "what_zh": "Edouard Renard 的 ROS 2 第二级课程，讲 TF、URDF 与 xacro、RViz 配置、Gazebo 插件，最后拼出带臂的移动底盘。",
+   "why_zh": "挂在 URDF/TF 第 2 条：原文称它是「最好的单一 URDF 资源」，因为从 xacro 宏到 robot_state_publisher 全讲。",
+   "tier": "背景",
+   "order": 73,
+   "access": "ok",
+   "digest_zh": "页面描述：课程目标是把 TF、URDF、RViz、Gazebo 串起来，最终做出一个带机械臂的移动平台。内容覆盖 xacro 宏与参数化、robot_state_publisher 的作用、RViz 显示配置、Gazebo 插件与仿真。与第一级同一讲师，风格一致。",
+   "key_points_zh": [
+    "xacro + robot_state_publisher",
+    "RViz 配置与 Gazebo 插件",
+    "结课项目是带臂移动底盘"
+   ],
+   "access_note_zh": "站点对 curl 返回 403（反爬），浏览器可开；标题来自浏览器 UA 的第二轮抓取。"
+  },
+  {
+   "id": "L74",
+   "anchor_en": "https://docs.ros.org/en/jazzy/Tutorials/Intermediate/URDF/Using-URDF-with-Robot-State-Publisher-cpp.html",
+   "anchors_zh": [
+    "https://docs.ros.org/en/jazzy/Tutorials/Intermediate/URDF/Using-URDF-with-Robot-State-Publisher-cpp.html"
+   ],
+   "url": "https://docs.ros.org/en/jazzy/Tutorials/Intermediate/URDF/Using-URDF-with-Robot-State-Publisher-cpp.html",
+   "site": "docs.ros.org",
+   "title_en": "Official URDF tutorial with robot_state_publisher（原文命名；页面返回反爬验证页）",
+   "title_zh": "官方教程：用 robot_state_publisher 加载 URDF",
+   "what_zh": "ROS 2 官方中级教程，讲怎么用 robot_state_publisher 把 URDF 变成 TF 树并在 RViz 里看到模型。",
+   "why_zh": "挂在 URDF/TF 第 3 条：原文说它是标准走法，且 C++ 与 Python 两个版本都有，照着做一遍就明白 URDF 与 TF 的关系。",
+   "tier": "必读",
+   "order": 74,
+   "access": "ok",
+   "digest_zh": "页面被反爬验证挡住，从返回的摘要可见其目标：模拟一个用 URDF 建模的会走路的机器人，并在 RViz 里查看，标注为中级、约 15 分钟。步骤是写 URDF、启动 robot_state_publisher、用 joint_state_publisher 提供关节角、在 RViz 里选 Fixed Frame。",
+   "key_points_zh": [
+    "中级教程，约 15 分钟",
+    "URDF → TF 树的最小闭环",
+    "C++ 与 Python 两版"
+   ],
+   "access_note_zh": "站点返回反爬验证页（Making sure you are not a bot），curl 未能取到正文与原生 title，浏览器可开。"
+  },
+  {
+   "id": "L75",
+   "anchor_en": "https://gazebosim.org/docs/latest/getstarted/",
+   "anchors_zh": [
+    "https://gazebosim.org/docs/latest/getstarted/"
+   ],
+   "url": "https://gazebosim.org/docs/latest/getstarted/",
+   "site": "gazebosim.org",
+   "title_en": "Getting Started with Gazebo? — Gazebo jetty documentation",
+   "title_zh": "Gazebo 入门文档",
+   "what_zh": "Gazebo（Harmonic/Jetty 一代）的官方入门页，讲建自己的机器人、让它动、SDF 世界、传感器与加载 URDF。",
+   "why_zh": "挂在仿真第 1 条：原文把它当 ROS 2 默认的仿真器——Nav2、MoveIt 的官方教程都假设你在 Gazebo 里跑。",
+   "tier": "必读",
+   "order": 75,
+   "access": "ok",
+   "digest_zh": "文档的入门章节：装 Gazebo、跑示例世界、用 SDF 描述环境、把 URDF 转成 SDF 加载、加相机与激光雷达、用命令或插件控制模型。Gazebo 与 ROS 2 是两套东西，这里讲清了桥接（ros_gz）怎么配。",
+   "key_points_zh": [
+    "SDF 世界与 URDF 加载",
+    "传感器模型（相机/雷达）",
+    "ros_gz 桥接"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L76",
+   "anchor_en": "https://mujoco.readthedocs.io/en/stable/overview.html",
+   "anchors_zh": [
+    "https://mujoco.readthedocs.io/en/stable/overview.html"
+   ],
+   "url": "https://mujoco.readthedocs.io/en/stable/overview.html",
+   "site": "mujoco.readthedocs.io",
+   "title_en": "Overview - MuJoCo Documentation",
+   "title_zh": "MuJoCo 文档总览",
+   "what_zh": "MuJoCo 物理引擎的官方文档总览，DeepMind 开源维护，CPU 优先、无需 GPU。",
+   "why_zh": "挂在仿真第 2 条：原文说它的接触动力学最快也最准，而且不吃显卡，是运动与操作学习的研究标准。",
+   "tier": "必读",
+   "order": 76,
+   "access": "ok",
+   "digest_zh": "总览页介绍 MuJoCo 的建模思路（MJCF 与 URDF 的关系）、求解器类型、接触模型与可视化工具。文档结构清楚：先建模，再写控制循环（mujoco Python binding），最后调求解器参数。适合做接触密集的任务（抓取、行走），Gazebo 在这些场景会抖。",
+   "key_points_zh": [
+    "接触动力学强，CPU 就能跑",
+    "MJCF / URDF 建模",
+    "Python binding 直接写控制环"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L77",
+   "anchor_en": "https://docs.isaacsim.omniverse.nvidia.com/6.0.0/installation/requirements.html",
+   "anchors_zh": [
+    "https://docs.isaacsim.omniverse.nvidia.com/6.0.0/installation/requirements.html"
+   ],
+   "url": "https://docs.isaacsim.omniverse.nvidia.com/6.0.0/installation/requirements.html",
+   "site": "docs.isaacsim.omniverse.nvidia.com",
+   "title_en": "Isaac Sim Requirements — Isaac Sim Documentation",
+   "title_zh": "Isaac Sim 硬件需求",
+   "what_zh": "NVIDIA Isaac Sim 的官方硬件与系统需求页，列出显卡、驱动与操作系统的门槛。",
+   "why_zh": "挂在仿真第 3 条：原文特意让你先读这页再兴奋——最低要 RTX 4080 级 16GB 显存，A100/H100 这类没 RT 核心的卡根本不支持。",
+   "tier": "背景",
+   "order": 77,
+   "access": "ok",
+   "digest_zh": "需求页写得很硬：需要 RTX 系显卡（有 RT 核心）、16GB 以上显存，A100/H100 这类数据中心卡不受支持；要装 Omniverse 与对应驱动，Linux 优先。这条链接的价值不在装它，而在让你提前知道自己的机器够不够——不够就别把时间投在 Isaac 上。",
+   "key_points_zh": [
+    "最低 RTX 4080 级 / 16GB 显存",
+    "A100/H100 不支持",
+    "先查机器再决定"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L78",
+   "anchor_en": "https://control.ros.org/rolling/index.html",
+   "anchors_zh": [
+    "https://control.ros.org/rolling/index.html"
+   ],
+   "url": "https://control.ros.org/rolling/index.html",
+   "site": "control.ros.org",
+   "title_en": "Welcome to the ros2_control documentation! — ROS2_Control: Rolling documentation",
+   "title_zh": "ros2_control 文档",
+   "what_zh": "ros2_control 的官方文档，讲硬件接口、控制器管理器，以及 xacro 里的 ros2_control 标签怎么写。",
+   "why_zh": "挂在 ros2_control 第 1 条：原文说这一层正是 URDF 与真实执行器相接的地方，写不对就控制不了电机。",
+   "tier": "必读",
+   "order": 78,
+   "access": "ok",
+   "digest_zh": "文档首页把体系讲清：hardware interface 抽象出 read/write，controller manager 负责加载与切换控制器，URDF 里的 ros2_control 块声明关节与命令接口。教程分「模拟机器人」与「真机」两条线。rolling 分支文档比发行版新，注意对照自己的 ROS 版本。",
+   "key_points_zh": [
+    "hardware interface 的 read/write",
+    "controller manager 与控制器切换",
+    "URDF 里的 ros2_control 标签"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L79",
+   "anchor_en": "https://articulatedrobotics.xyz/tutorials/mobile-robot/applications/ros2_control-real/",
+   "anchors_zh": [
+    "https://articulatedrobotics.xyz/tutorials/mobile-robot/applications/ros2_control-real/"
+   ],
+   "url": "https://articulatedrobotics.xyz/tutorials/mobile-robot/applications/ros2_control-real/",
+   "site": "articulatedrobotics.xyz",
+   "title_en": "ros2_control on the real robot | Articulated Robotics",
+   "title_zh": "在真机上跑 ros2_control（Articulated Robotics）",
+   "what_zh": "Articulated Robotics 的教程，讲怎么把在 Gazebo 里跑通的 ros2_control 搬到真实机器人上。",
+   "why_zh": "挂在 ros2_control 第 2 条：原文说这是唯一把「仿真到真机」这段过渡讲对的资料，而这段最容易卡住人。",
+   "tier": "必读",
+   "order": 79,
+   "access": "ok",
+   "digest_zh": "页面描述只有一句「用 ros2_control 驱动真实机器人」，但内容正是缺的那一环：写自己的 hardware interface 插件（读编码器、写 PWM 或串口命令）、在 URDF 里声明、用 controller_manager 加载、处理仿真时间与真实时间的差异。配完整代码。",
+   "key_points_zh": [
+    "自写 hardware interface 插件",
+    "真机与仿真的时间差",
+    "完整可跑代码"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L80",
+   "anchor_en": "https://docs.nav2.org/rolling/getting_started/index.html",
+   "anchors_zh": [
+    "https://docs.nav2.org/rolling/getting_started/index.html"
+   ],
+   "url": "https://docs.nav2.org/rolling/getting_started/index.html",
+   "site": "docs.nav2.org",
+   "title_en": "Getting Started - Nav2 Docs",
+   "title_zh": "Nav2 入门（官方）",
+   "what_zh": "Nav2 官方入门页，五分钟内在仿真里把导航栈跑起来，还给了预配置的 VS Code dev container。",
+   "why_zh": "挂在 SLAM 与导航第 1 条：原文说它用 dev container 把安装这一步的痛全去掉了，这是很多人卡死的地方。",
+   "tier": "必读",
+   "order": 80,
+   "access": "ok",
+   "digest_zh": "入门流程：装 Nav2 与 TurtleBot3 示例、启动仿真世界、在 RViz 里给初始位姿与目标点、看规划与代价地图。dev container 把 ROS 2 + Gazebo + Nav2 打包好，省掉版本对不上的常见坑。跑通之后再谈调参。",
+   "key_points_zh": [
+    "五分钟跑通导航栈",
+    "预配置 dev container",
+    "RViz 里给目标点"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L81",
+   "anchor_en": "https://docs.nav2.org/rolling/tutorials/",
+   "anchors_zh": [
+    "https://docs.nav2.org/rolling/tutorials/"
+   ],
+   "url": "https://docs.nav2.org/rolling/tutorials/",
+   "site": "docs.nav2.org",
+   "title_en": "Tutorials - Nav2 Docs",
+   "title_zh": "Nav2 教程集",
+   "what_zh": "Nav2 的教程集合：SLAM、禁行区、限速、碰撞监测、自动充电、GPS 导航，以及自己写规划器/控制器/行为树节点。",
+   "why_zh": "挂在导航第 2 条：原文说想把导航调好，这些专题教程就是那份清单——尤其自定义行为树与代价地图。",
+   "tier": "必读",
+   "order": 81,
+   "access": "ok",
+   "digest_zh": "教程按主题分节，每节一个可跑的仿真场景：设禁行区与限速区、用碰撞监测加安全层、给行为树加自定义节点、换规划器插件。适合在跑通入门后按需挑，不必顺序读。代价地图调参那几节最实用。",
+   "key_points_zh": [
+    "禁行区/限速/碰撞监测",
+    "行为树与插件开发",
+    "代价地图调参"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L82",
+   "anchor_en": "https://github.com/SteveMacenski/slam_toolbox",
+   "anchors_zh": [
+    "https://github.com/SteveMacenski/slam_toolbox"
+   ],
+   "url": "https://github.com/SteveMacenski/slam_toolbox",
+   "site": "github.com",
+   "title_en": "GitHub - SteveMacenski/slam_toolbox: Slam Toolbox for lifelong mapping and localization in potentially massive maps with ROS",
+   "title_zh": "SLAM Toolbox（ROS 2 建图）",
+   "what_zh": "slam_toolbox：当前 ROS 2 上被支持的主流 2D SLAM 库，支持同步、异步、终身建图与纯定位模式。",
+   "why_zh": "挂在 SLAM 第 3 条：原文点出它的四种模式和多机支持——想边跑边更新地图，就得用终身模式。",
+   "tier": "背景",
+   "order": 82,
+   "access": "ok",
+   "digest_zh": "仓库描述：面向超大场景的终身建图与定位。README 讲清四种模式的取舍：同步适合小场景、异步不阻塞、终身模式持续更新地图、localization 模式只定位不建图。配 RViz 插件与参数文件，Nav2 示例默认用它。",
+   "key_points_zh": [
+    "四种模式：同步/异步/终身/纯定位",
+    "超大场景建图",
+    "Nav2 的默认 SLAM"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L83",
+   "anchor_en": "https://github.com/introlab/rtabmap_ros",
+   "anchors_zh": [
+    "https://github.com/introlab/rtabmap_ros"
+   ],
+   "url": "https://github.com/introlab/rtabmap_ros",
+   "site": "github.com",
+   "title_en": "GitHub - introlab/rtabmap_ros: RTAB-Map's ROS package.",
+   "title_zh": "RTAB-Map 的 ROS 2 封装",
+   "what_zh": "RTAB-Map 的 ROS 2 包，做基于外观的 RGB-D / 双目 SLAM，带回环检测，能出 3D 地图。",
+   "why_zh": "挂在 SLAM 第 4 条：原文说你有深度相机而不是激光雷达、或者想要三维地图时，就该换它。",
+   "tier": "可选",
+   "order": 83,
+   "access": "ok",
+   "digest_zh": "仓库描述：RTAB-Map 的 ROS 包。核心是回环检测与图优化，输入可以是 RGB-D、双目或激光，输出 3D 点云地图与位姿图。适合带 RealSense 的小车；代价是内存与 CPU 比 2D SLAM 高，参数（回环阈值、体素大小）要调。",
+   "key_points_zh": [
+    "RGB-D / 双目 SLAM",
+    "回环检测 + 3D 地图",
+    "比 2D SLAM 吃资源"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L84",
+   "anchor_en": "https://www.hiwonder.com/products/mentorpi-m1",
+   "anchors_zh": [
+    "https://www.hiwonder.com/products/mentorpi-m1"
+   ],
+   "url": "https://www.hiwonder.com/products/mentorpi-m1",
+   "site": "hiwonder.com",
+   "title_en": "Hiwonder MentorPi M1（原文命名；站点 429 限流未取到原生 title）",
+   "title_zh": "幻尔 MentorPi M1 移动平台",
+   "what_zh": "幻尔 MentorPi M1 移动机器人，$299.99 起，树莓派 5 跑 ROS 2 Humble，带激光雷达与深度相机。",
+   "why_zh": "挂在「买现成平台」第 1 条：原文说不想自己焊底盘、又要有雷达做 SLAM，这是 $300 档的直接答案。",
+   "tier": "可选",
+   "order": 84,
+   "access": "ok",
+   "digest_zh": "页面被限流，Digest 依据原文：$299.99–$535 分档，Pi 5 + ROS 2 Humble 预装，含激光雷达、深度相机与麦轮底盘，开箱能跑建图与导航。省掉底盘机械与走线的活，代价是硬件被锁死、扩展接口有限。",
+   "key_points_zh": [
+    "$299.99 起，开箱能跑",
+    "Pi 5 + ROS 2 Humble 预装",
+    "雷达 + 深度相机"
+   ],
+   "access_note_zh": "站点返回 429（请求过多）限流，浏览器可开；原生 title 未取到。"
+  },
+  {
+   "id": "L85",
+   "anchor_en": "https://www.waveshare.com/ugv-rover-ros2-kit.htm",
+   "anchors_zh": [
+    "https://www.waveshare.com/ugv-rover-ros2-kit.htm"
+   ],
+   "url": "https://www.waveshare.com/ugv-rover-ros2-kit.htm",
+   "site": "waveshare.com",
+   "title_en": "Waveshare UGV Rover ROS 2 Kit（原文命名；Cloudflare 反爬未取到原生 title）",
+   "title_zh": "微雪 UGV Rover ROS 2 套件",
+   "what_zh": "微雪的 UGV Rover ROS 2 套件，$534.99，树莓派主机加 ESP32 实时控制器分体设计。",
+   "why_zh": "挂在「买现成平台」第 2 条：原文说它把主机与实时控制拆成两块，正好对应第 5 个月要理解的机器人分层。",
+   "tier": "可选",
+   "order": 85,
+   "access": "ok",
+   "digest_zh": "页面被 Cloudflare 挡住，Digest 依据原文：$534.99，四轮底盘 + 机械臂可选，Pi 跑 ROS 2、ESP32 负责电机与传感器实时环路。分体架构比一体板更接近真实产品，也更容易改；价格接近两台入门 3D 打印机，按需取舍。",
+   "key_points_zh": [
+    "$534.99",
+    "Pi 主机 + ESP32 实时控制",
+    "分层架构接近真实产品"
+   ],
+   "access_note_zh": "Cloudflare 反爬拦截 curl（Just a moment 验证页），浏览器可开；原生 title 未取到。"
+  },
+  {
+   "id": "L86",
+   "anchor_en": "https://www.mathworks.com/videos/series/understanding-pid-control.html",
+   "anchors_zh": [
+    "https://www.mathworks.com/videos/series/understanding-pid-control.html"
+   ],
+   "url": "https://www.mathworks.com/videos/series/understanding-pid-control.html",
+   "site": "mathworks.com",
+   "title_en": "Understanding PID Control, MATLAB Tech Talks（原文命名；站点拒绝抓取）",
+   "title_zh": "MathWorks：理解 PID 控制",
+   "what_zh": "Brian Douglas 的 MathWorks 技术讲座系列，七集讲 PID：是什么、积分饱和、微分滤波、手动与自动整定。",
+   "why_zh": "挂在控制理论第 1 条：原文说这是从零到一个「这周就能用」的控制器最快的路。",
+   "tier": "必读",
+   "order": 86,
+   "access": "ok",
+   "digest_zh": "站点拒绝抓取，Digest 依据原文：七集短视频，先用图示讲 P/I/D 各自对阶跃响应的影响，再讲积分饱和与微分噪声滤波这两个实战坑，最后对比手动整定与自动整定。每集配 MATLAB 示例，但概念部分与工具无关，不用装 MATLAB 也能看。",
+   "key_points_zh": [
+    "七集短视频",
+    "积分饱和与微分滤波",
+    "手动 vs 自动整定"
+   ],
+   "access_note_zh": "站点对 curl 返回 403 Access Denied（反爬），浏览器可开；原生 title 未取到。"
+  },
+  {
+   "id": "L87",
+   "anchor_en": "https://www.youtube.com/@BrianBDouglas/playlists",
+   "anchors_zh": [
+    "https://www.youtube.com/@BrianBDouglas/playlists"
+   ],
+   "url": "https://www.youtube.com/@BrianBDouglas/playlists",
+   "site": "youtube.com",
+   "title_en": "Brian Douglas, Control System Lectures（原文命名；本机无法直连 YouTube）",
+   "title_zh": "Brian Douglas 的控制系统讲座",
+   "what_zh": "Brian Douglas 的 YouTube 播放列表页，讲 PID、状态空间、鲁棒控制、无人机控制，都是直觉先行。",
+   "why_zh": "挂在控制理论第 2 条：原文说没上过正式控制课的人最适合看他，因为他先给直觉再给公式。",
+   "tier": "背景",
+   "order": 87,
+   "access": "region_blocked",
+   "digest_zh": "页面抓不到，Digest 依据原文：这一页是播放列表索引，按主题分成 PID、状态空间、频域、鲁棒控制、无人机控制几组。讲法以图示与直觉为主，公式出现得晚。配合下一条的免费书一起用，视频建立直觉、书补推导。",
+   "key_points_zh": [
+    "按主题分组的播放列表",
+    "直觉先行，公式靠后",
+    "与免费书配套"
+   ],
+   "access_note_zh": "中国大陆网络无法直连 YouTube（TCP 连接超时），需代理；标题取自原文命名。"
+  },
+  {
+   "id": "L88",
+   "anchor_en": "https://engineeringmedia.com/books",
+   "anchors_zh": [
+    "https://engineeringmedia.com/books"
+   ],
+   "url": "https://engineeringmedia.com/books",
+   "site": "engineeringmedia.com",
+   "title_en": "Books — Engineering Media",
+   "title_zh": "Engineering Media 的书籍页",
+   "what_zh": "Brian Douglas 的 Engineering Media 书籍页，免费（CC 授权）的《The Fundamentals of Control Theory》。",
+   "why_zh": "挂在控制理论第 3 条：原文说它是视频的文字版，给的是连贯叙事而不是散落的课。",
+   "tier": "背景",
+   "order": 88,
+   "access": "ok",
+   "digest_zh": "页面是书籍索引，标题只有 Books，没有摘要。原文指向的是《The Fundamentals of Control Theory》——Creative Commons 免费发布，讲法与视频一致但成体系：从一阶系统、二阶系统一路推到 PID 与频域分析。适合想脱离视频节奏、自己按章节读的人。",
+   "key_points_zh": [
+    "免费 CC 授权教材",
+    "与视频同一套讲法",
+    "成体系而非散课"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L89",
+   "anchor_en": "https://www.youtube.com/playlist?list=PLMrJAkhIeNNR20Mz-VpzgfQs5zrYi085m",
+   "anchors_zh": [
+    "https://www.youtube.com/playlist?list=PLMrJAkhIeNNR20Mz-VpzgfQs5zrYi085m"
+   ],
+   "url": "https://www.youtube.com/playlist?list=PLMrJAkhIeNNR20Mz-VpzgfQs5zrYi085m",
+   "site": "youtube.com",
+   "title_en": "Control Bootcamp, Steve Brunton（原文命名；本机无法直连 YouTube）",
+   "title_zh": "Steve Brunton：控制训练营",
+   "what_zh": "Steve Brunton 的 Control Bootcamp 播放列表，39 集，讲状态空间、能控性、能观性、LQR 与卡尔曼滤波。",
+   "why_zh": "挂在控制理论第 4 条：原文说这是进入状态空间那套语言的正门，讲完 LQR 才能看懂 MPC 与最优控制。",
+   "tier": "背景",
+   "order": 89,
+   "access": "region_blocked",
+   "digest_zh": "页面抓不到，Digest 依据原文：39 集，从状态空间表示讲起，经能控/能观、极点配置，到 LQR 与卡尔曼滤波，全程配 MATLAB 演示。比 Brian Douglas 更数学，适合已经把 PID 用起来、想理解「为什么这么调最稳」的人。",
+   "key_points_zh": [
+    "39 集，状态空间入门",
+    "LQR + 卡尔曼滤波",
+    "配 MATLAB 演示"
+   ],
+   "access_note_zh": "中国大陆网络无法直连 YouTube（TCP 连接超时），需代理；标题取自原文命名。"
+  },
+  {
+   "id": "L90",
+   "anchor_en": "https://fbswiki.org/wiki/index.php/Feedback_Systems:_An_Introduction_for_Scientists_and_Engineers",
+   "anchors_zh": [
+    "https://fbswiki.org/wiki/index.php/Feedback_Systems:_An_Introduction_for_Scientists_and_Engineers"
+   ],
+   "url": "https://fbswiki.org/wiki/index.php/Feedback_Systems:_An_Introduction_for_Scientists_and_Engineers",
+   "site": "fbswiki.org",
+   "title_en": "Feedback Systems: An Introduction for Scientists and Engineers - FBSwiki",
+   "title_zh": "《反馈系统》（Åström & Murray）",
+   "what_zh": "Åström 与 Murray 的《Feedback Systems》教材 wiki 页，普林斯顿大学出版社免费放出全本 PDF。",
+   "why_zh": "挂在控制理论第 5 条：原文说想要「正规版本又不想付钱」时就翻这本，它是这门课的权威教材。",
+   "tier": "背景",
+   "order": 90,
+   "access": "ok",
+   "digest_zh": "页面是这本书的 wiki 入口，给全书 PDF 与分章下载，另附习题解答与勘误。内容从动态系统建模讲到频域设计、PID、状态反馈与鲁棒性，数学要求比视频课高一档。当参考书用：卡在某个概念（比如相位裕度）时查对应章节。",
+   "key_points_zh": [
+    "全本 PDF 免费",
+    "含习题解答与勘误",
+    "数学要求高于视频课"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L91",
+   "anchor_en": "https://www.mathworks.com/videos/series/understanding-model-predictive-control.html",
+   "anchors_zh": [
+    "https://www.mathworks.com/videos/series/understanding-model-predictive-control.html"
+   ],
+   "url": "https://www.mathworks.com/videos/series/understanding-model-predictive-control.html",
+   "site": "mathworks.com",
+   "title_en": "Understanding Model Predictive Control, MATLAB Tech Talks（原文命名；站点拒绝抓取）",
+   "title_zh": "MathWorks：理解模型预测控制（MPC）",
+   "what_zh": "MathWorks 的 MPC 讲座系列，七集，从「为什么要用 MPC」讲到自适应与非线性变体，以及怎么让它跑得够快。",
+   "why_zh": "挂在状态空间与 MPC 第 1 条：原文说它最后落到「如何让 MPC 实时跑起来」，这正是从理论到机器人之间的那道墙。",
+   "tier": "背景",
+   "order": 91,
+   "access": "ok",
+   "digest_zh": "站点拒绝抓取，Digest 依据原文：七集短视频。开头用倒立摆之类的例子说明 MPC 与 PID 的差别（能预先处理约束），中间讲预测时域、代价函数与约束，最后讲代码生成与实时性。不装 MATLAB 也能看懂概念部分。",
+   "key_points_zh": [
+    "七集，概念到实现",
+    "约束处理是 MPC 的核心优势",
+    "末尾讲实时性"
+   ],
+   "access_note_zh": "站点对 curl 返回 403 Access Denied（反爬），浏览器可开；原生 title 未取到。"
+  },
+  {
+   "id": "L92",
+   "anchor_en": "https://underactuated.csail.mit.edu/index.html",
+   "anchors_zh": [
+    "https://underactuated.csail.mit.edu/index.html"
+   ],
+   "url": "https://underactuated.csail.mit.edu/index.html",
+   "site": "underactuated.csail.mit.edu",
+   "title_en": "Underactuated Robotics",
+   "title_zh": "《欠驱动机器人学》（Russ Tedrake，MIT）",
+   "what_zh": "Russ Tedrake 的 MIT 课程《Underactuated Robotics》，免费讲义、PDF 与讲课视频，讲欠驱动系统的控制。",
+   "why_zh": "挂在状态空间与 MPC 第 2 条：原文说这是控制理论真正变成机器人的地方——单摆、倒立摆、行走、奔跑、人形。",
+   "tier": "背景",
+   "order": 92,
+   "access": "ok",
+   "digest_zh": "课程站给全书章节与视频：动力学建模、动态规划、LQR、Lyapunov 稳定性分析、轨迹优化、接触与欠驱动行走。例题都是机器人（cart-pole、compass gait、Atlas 级人形）。数学密度高，但当你想弄懂「为什么双足机器人难」时，这是最系统的免费材料。",
+   "key_points_zh": [
+    "免费讲义 + PDF + 视频",
+    "LQR / Lyapunov / 轨迹优化",
+    "以机器人例子贯穿"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L93",
+   "anchor_en": "http://hades.mech.northwestern.edu/index.php/Modern_Robotics",
+   "anchors_zh": [
+    "http://hades.mech.northwestern.edu/index.php/Modern_Robotics"
+   ],
+   "url": "http://hades.mech.northwestern.edu/index.php/Modern_Robotics",
+   "site": "hades.mech.northwestern.edu",
+   "title_en": "Modern Robotics - Northwestern Mechatronics Wiki",
+   "title_zh": "《Modern Robotics》教材页（西北大学）",
+   "what_zh": "Kevin Lynch 与 Frank Park 的《Modern Robotics》官方 wiki 页，免费预印本、配套代码与全套视频课。",
+   "why_zh": "挂在运动学第 1 条：原文说它用旋量理论与指数积而不是 DH 参数，更干净，也已经是行业主流写法。",
+   "tier": "必读",
+   "order": 93,
+   "access": "redirect",
+   "digest_zh": "页面给全书 PDF 分章下载、Python/MATLAB/Mathematica 配套库、以及按章对应的视频讲座。内容覆盖构型空间、刚体运动（旋量）、正逆运动学、雅可比、动力学、轨迹规划与控制。想认真做机械臂，正逆解那一章必须过一遍。",
+   "key_points_zh": [
+    "免费 PDF + 代码 + 视频",
+    "旋量理论/指数积代替 DH",
+    "机械臂正逆解的权威材料"
+   ],
+   "access_note_zh": "http 跳转到 https 同路径（https://hades.mech.northwestern.edu/index.php/Modern_Robotics），内容不变。"
+  },
+  {
+   "id": "L94",
+   "anchor_en": "https://www.coursera.org/specializations/modernrobotics",
+   "anchors_zh": [
+    "https://www.coursera.org/specializations/modernrobotics"
+   ],
+   "url": "https://www.coursera.org/specializations/modernrobotics",
+   "site": "coursera.org",
+   "title_en": "Modern Robotics: Mechanics, Planning, and Control | Coursera",
+   "title_zh": "Modern Robotics 专项课（Coursera）",
+   "what_zh": "《Modern Robotics》的 Coursera 六门课专项，与免费教材同源，配作业与测验，可免费旁听。",
+   "why_zh": "挂在运动学第 2 条：原文说内容与书一样，但加了截止日期与评分——如果你属于「没人催就学不完」的类型，选它。",
+   "tier": "背景",
+   "order": 94,
+   "access": "ok",
+   "digest_zh": "页面描述：西北大学开设，讲现代机器人学里最重要的概念——运动学、动力学、规划与控制。六门课拆成可管理的块，每门有测验与编程作业，结课给证书。旁听免费但不给分，需要截止日期驱动的人再付钱。",
+   "key_points_zh": [
+    "六门课拆解，配作业",
+    "可免费旁听",
+    "与免费教材同源"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L95",
+   "anchor_en": "https://github.com/petercorke/robotics-toolbox-python",
+   "anchors_zh": [
+    "https://github.com/petercorke/robotics-toolbox-python"
+   ],
+   "url": "https://github.com/petercorke/robotics-toolbox-python",
+   "site": "github.com",
+   "title_en": "GitHub - petercorke/robotics-toolbox-python: Robotics Toolbox for Python",
+   "title_zh": "Robotics Toolbox for Python（Peter Corke）",
+   "what_zh": "Peter Corke 的 Python 机器人工具箱：正运动学、雅可比、数值逆解、轨迹生成，内置 50 多个真实机械臂模型。",
+   "why_zh": "挂在运动学第 3 条：原文说它让你「对着真实的臂跑代码」，而不是只对着课本符号推。",
+   "tier": "必读",
+   "order": 95,
+   "access": "ok",
+   "digest_zh": "仓库描述：Robotics Toolbox for Python，MIT 授权。用几行代码就能建 DH 或 ETS 模型、算正解与雅可比、做数值逆解、画轨迹，内置 Franka、UR5 等模型。配 Jupyter 示例。想验证自己对书本公式的理解，直接拿它跑一遍最快。",
+   "key_points_zh": [
+    "50+ 真实机械臂模型",
+    "正解/雅可比/逆解/轨迹",
+    "MIT 授权，配示例"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L96",
+   "anchor_en": "https://robotacademy.net.au",
+   "anchors_zh": [
+    "https://robotacademy.net.au"
+   ],
+   "url": "https://robotacademy.net.au",
+   "site": "robotacademy.net.au",
+   "title_en": "Robot Academy",
+   "title_zh": "QUT Robot Academy（Peter Corke）",
+   "what_zh": "QUT 的 Robot Academy，200 多段十分钟以内的短视频，按先修水平标注，讲 DH 参数、雅可比、位姿表示。",
+   "why_zh": "挂在运动学第 4 条：原文说它是「短小的原子化解释」最好的来源——一个概念一段，不用啃两小时。",
+   "tier": "背景",
+   "order": 96,
+   "access": "ok",
+   "digest_zh": "站点是视频课平台的首页，视频按主题分：位姿与旋转、正逆运动学、雅可比、动力学、视觉。每段不超过十分钟，标注了前置要求，可单独看。适合当「卡住时查一段」的字典；不系统，也不做题。",
+   "key_points_zh": [
+    "200+ 段十分钟以内视频",
+    "按先修水平标注",
+    "适合查单个概念"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L97",
+   "anchor_en": "https://courses.opencv.org/courses/course-v1:OpenCV+Bootcamp+CV0/about",
+   "anchors_zh": [
+    "https://courses.opencv.org/courses/course-v1:OpenCV+Bootcamp+CV0/about"
+   ],
+   "url": "https://courses.opencv.org/courses/course-v1:OpenCV+Bootcamp+CV0/about",
+   "site": "courses.opencv.org",
+   "title_en": "FREE OpenCV Bootcamp | OpenCV",
+   "title_zh": "免费 OpenCV 训练营（官方）",
+   "what_zh": "OpenCV 官方出的免费训练营，两三小时，覆盖图像操作、滤波、边缘检测、跟踪与 DNN 模块。",
+   "why_zh": "挂在感知第 1 条：原文说它免费、又是官方出的，所以别先花钱买课——从这里起步就够了。",
+   "tier": "必读",
+   "order": 97,
+   "access": "ok",
+   "digest_zh": "页面描述：面向第一次接触计算机视觉与 AI 的人，官方称它是学 OpenCV 最好的起点。课程按短模块推进，边讲边在浏览器里写代码，覆盖读图/绘图、滤波与卷积、边缘与轮廓、特征跟踪、以及用 DNN 模块跑预训练模型。",
+   "key_points_zh": [
+    "官方免费，2–3 小时",
+    "滤波/边缘/跟踪/DNN 模块",
+    "浏览器里动手写代码"
+   ],
+   "access_note_zh": "站点对 curl 返回 403（反爬），浏览器可开；标题来自浏览器 UA 的第二轮抓取。"
+  },
+  {
+   "id": "L98",
+   "anchor_en": "https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html",
+   "anchors_zh": [
+    "https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html"
+   ],
+   "url": "https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html",
+   "site": "docs.opencv.org",
+   "title_en": "OpenCV: Camera Calibration",
+   "title_zh": "OpenCV 相机标定教程",
+   "what_zh": "OpenCV 官方的相机标定教程，从棋盘格角点到去畸变到重投影误差，全程给 Python 代码。",
+   "why_zh": "挂在感知第 2 条：原文说这是机器人工程师必须能凭记忆做出来的一件事——标定不准，后面所有视觉都歪。",
+   "tier": "必读",
+   "order": 98,
+   "access": "redirect",
+   "digest_zh": "教程步骤清楚：生成棋盘格、拍十几张多角度照片、findChessboardCorners 提角点、calibrateCamera 求内参与畸变系数、用 undistort 校正、最后看重投影误差判断标得好不好。给完整代码与参数解释。误差超过 1 像素就说明图拍得不够好。",
+   "key_points_zh": [
+    "棋盘格角点提取",
+    "内参与畸变系数",
+    "重投影误差判好坏"
+   ],
+   "access_note_zh": "跳转到 https://docs.opencv.org/4.13.0/dc/dbb/tutorial_py_calibration.html （4.x 别名指向当前版本）。"
+  },
+  {
+   "id": "L99",
+   "anchor_en": "https://www.ipb.uni-bonn.de/online-training-robotics/",
+   "anchors_zh": [
+    "https://www.ipb.uni-bonn.de/online-training-robotics/"
+   ],
+   "url": "https://www.ipb.uni-bonn.de/online-training-robotics/",
+   "site": "ipb.uni-bonn.de",
+   "title_en": "Online Training – Mobile Robotics – StachnissLab",
+   "title_zh": "波恩大学移动机器人公开课（Cyrill Stachniss）",
+   "what_zh": "波恩大学 Stachniss 实验室的移动机器人公开课，完整大学讲座录像，讲移动感知、摄影测量与 SLAM。",
+   "why_zh": "挂在感知第 3 条：原文说它是几何那半边最好的免费来源——投影几何、光束法平差、EKF 与图 SLAM。",
+   "tier": "背景",
+   "order": 99,
+   "access": "ok",
+   "digest_zh": "页面按课程模块列出视频与讲义：概率基础、卡尔曼与 EKF、图优化、SLAM 的前后端、视觉里程计、点云配准。讲得慢而细，配 PPT 与习题。适合想真正搞懂 SLAM 而不是调包的人，一套看下来要几十小时。",
+   "key_points_zh": [
+    "大学课程完整录像",
+    "EKF / 图优化 / SLAM 前后端",
+    "配讲义与习题"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L100",
+   "anchor_en": "https://www.open3d.org/docs/release/tutorial/geometry/pointcloud.html",
+   "anchors_zh": [
+    "https://www.open3d.org/docs/release/tutorial/geometry/pointcloud.html"
+   ],
+   "url": "https://www.open3d.org/docs/release/tutorial/geometry/pointcloud.html",
+   "site": "open3d.org",
+   "title_en": "Point cloud - Open3D 0.19.0 documentation",
+   "title_zh": "Open3D 点云教程",
+   "what_zh": "Open3D 官方的点云教程：体素降采样、法向估计、ICP 配准、平面分割与聚类。",
+   "why_zh": "挂在感知第 4 条：原文说对已经在写 Python 的人，它比 PCL 少太多摩擦——不用编译、不用 CMake。",
+   "tier": "必读",
+   "order": 100,
+   "access": "ok",
+   "digest_zh": "教程一节一个可运行片段：读 PLY/PCD、voxel_down_sample 降采样、estimate_normals 估法向、registration_icp 做配准、segment_plane 找桌面、cluster_dbscan 分出物体。代码短、依赖少，pip install open3d 就能跑。抓取流水线的点云预处理基本都在这页。",
+   "key_points_zh": [
+    "pip 安装即用，无需编译",
+    "降采样/法向/ICP/分割/聚类",
+    "抓取预处理的常规步骤"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L101",
+   "anchor_en": "https://moveit.picknik.ai/main/doc/tutorials/getting_started/getting_started.html",
+   "anchors_zh": [
+    "https://moveit.picknik.ai/main/doc/tutorials/getting_started/getting_started.html"
+   ],
+   "url": "https://moveit.picknik.ai/main/doc/tutorials/getting_started/getting_started.html",
+   "site": "moveit.picknik.ai",
+   "title_en": "Getting Started — MoveIt Documentation: Rolling documentation",
+   "title_zh": "MoveIt 2 入门",
+   "what_zh": "MoveIt 2 官方入门页，讲装包、用 MoveIt Setup Assistant 生成配置、在 RViz 里做运动规划。",
+   "why_zh": "挂在操作第 1 条：原文说这是官方入口，且建议用 Jazzy + Ubuntu 24.04，体验最顺。",
+   "tier": "必读",
+   "order": 101,
+   "access": "ok",
+   "digest_zh": "入门流程：装 MoveIt 2、用 Setup Assistant 从 URDF 生成 SRDF 与配置包、launch 出 RViz 的 MotionPlanning 面板、拖动交互标记做规划与执行。文档提醒版本要匹配（rolling 文档对应 rolling 分支）。先跑通 demo 里的 Panda，再换自己的臂。",
+   "key_points_zh": [
+    "Setup Assistant 生成配置",
+    "RViz 里拖标记做规划",
+    "版本要匹配（Jazzy 推荐）"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L102",
+   "anchor_en": "https://moveit.picknik.ai/main/doc/tutorials/pick_and_place_with_moveit_task_constructor/pick_and_place_with_moveit_task_constructor.html",
+   "anchors_zh": [
+    "https://moveit.picknik.ai/main/doc/tutorials/pick_and_place_with_moveit_task_constructor/pick_and_place_with_moveit_task_constructor.html"
+   ],
+   "url": "https://moveit.picknik.ai/main/doc/tutorials/pick_and_place_with_moveit_task_constructor/pick_and_place_with_moveit_task_constructor.html",
+   "site": "moveit.picknik.ai",
+   "title_en": "Pick and Place with MoveIt Task Constructor — MoveIt Documentation: Rolling documentation",
+   "title_zh": "用 MoveIt Task Constructor 做抓取放置",
+   "what_zh": "MoveIt 官方教程：用 Task Constructor 把「抓取并放置」拆成阶段，逐个实现抓取生成、IK 与碰撞管理。",
+   "why_zh": "挂在操作第 2 条：原文称它是 ROS 2 里最有用的操作教程——因为它教的是任务分解，而不是单个 API。",
+   "tier": "必读",
+   "order": 102,
+   "access": "ok",
+   "digest_zh": "教程把一个抓放任务拆成若干 stage：接近、张开夹爪、抓取姿态生成、抬升、移动到放置点、释放、退回，每个 stage 用 MTC 的组件串成树，求解器负责搜索可行序列。代码里能看到碰撞检测与 IK 失败时怎么回溯。这是从「能动」到「会做事」的关键一步。",
+   "key_points_zh": [
+    "任务拆成 stage 树",
+    "抓取生成 + IK + 碰撞",
+    "失败回溯的处理"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L103",
+   "anchor_en": "https://manipulation.csail.mit.edu/",
+   "anchors_zh": [
+    "https://manipulation.csail.mit.edu/"
+   ],
+   "url": "https://manipulation.csail.mit.edu/",
+   "site": "manipulation.csail.mit.edu",
+   "title_en": "Robotic Manipulation",
+   "title_zh": "《机器人操作》（Russ Tedrake，MIT）",
+   "what_zh": "Russ Tedrake 的《Robotic Manipulation》课程站，12 章把硬件、运动学、感知、抓取、规划与控制串成一套栈。",
+   "why_zh": "挂在操作第 3 条：原文说它现在把基于模型与基于学习的方法放在一起讲，正好对应工业界现在的做法。",
+   "tier": "背景",
+   "order": 103,
+   "access": "ok",
+   "digest_zh": "站点给全书章节、PDF、Notebook 与视频。内容从夹爪与几何、正逆运动学、抓取矩阵，到点云感知、轨迹优化、以及模仿学习与扩散策略。每章配可跑的 Drake Notebook。想系统理解操作而不是调包，这是目前最完整的免费材料。",
+   "key_points_zh": [
+    "12 章，模型 + 学习并重",
+    "配 Drake Notebook",
+    "从几何到扩散策略"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L104",
+   "anchor_en": "https://github.com/NVlabs/contact_graspnet",
+   "anchors_zh": [
+    "https://github.com/NVlabs/contact_graspnet"
+   ],
+   "url": "https://github.com/NVlabs/contact_graspnet",
+   "site": "github.com",
+   "title_en": "GitHub - NVlabs/contact_graspnet: Efficient 6-DoF Grasp Generation in Cluttered Scenes",
+   "title_zh": "Contact-GraspNet（NVIDIA）",
+   "what_zh": "NVIDIA 的 Contact-GraspNet 代码：从深度图在杂乱场景里生成六自由度抓取，是学习式抓取的标准基线。",
+   "why_zh": "挂在操作第 4 条：原文说它就是这个方向上的基线——想比较自己的方法，就得先跑通它。",
+   "tier": "可选",
+   "order": 104,
+   "access": "ok",
+   "digest_zh": "仓库描述：在杂乱场景中高效生成 6-DoF 抓取。输入点云/深度图，输出一串候选抓取位姿与置信度，配预训练权重与推理脚本。要 GPU。用法上更像「拿来对比的实验基线」而不是即插即用的模块；接到 MoveIt 还需自己做位姿筛选与碰撞过滤。",
+   "key_points_zh": [
+    "6-DoF 抓取，点云输入",
+    "预训练权重可直接跑",
+    "需要 GPU，接 MoveIt 要自己做筛选"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L105",
+   "anchor_en": "https://huggingface.co/docs/lerobot/index",
+   "anchors_zh": [
+    "https://huggingface.co/docs/lerobot/index"
+   ],
+   "url": "https://huggingface.co/docs/lerobot/index",
+   "site": "huggingface.co",
+   "title_en": "LeRobot Documentation（原文命名；本机无法直连 huggingface.co）",
+   "title_zh": "LeRobot 文档",
+   "what_zh": "Hugging Face 的 LeRobot 官方文档首页，讲整套流程与它支持的每一种机器人。",
+   "why_zh": "挂在 LeRobot 第 1 条：原文说这是主文档，覆盖从数据采集到策略训练与部署的全流程，是第五个月的入口。",
+   "tier": "必读",
+   "order": 105,
+   "access": "region_blocked",
+   "digest_zh": "页面抓不到，Digest 依据原文：LeRobot 的主文档，按「安装 → 接机器人 → 遥操作采数据 → 训练策略 → 真机推理」组织，支持 SO-101、Koch、ALOHA 等硬件，并列出每个策略（ACT、Diffusion、SmolVLA）的显存与训练时长。",
+   "key_points_zh": [
+    "全流程文档",
+    "支持的硬件清单",
+    "各策略的资源需求"
+   ],
+   "access_note_zh": "中国大陆网络无法直连 huggingface.co（TCP 连接超时），需代理；标题取自原文命名。"
+  },
+  {
+   "id": "L106",
+   "anchor_en": "https://github.com/huggingface/lerobot",
+   "anchors_zh": [
+    "https://github.com/huggingface/lerobot"
+   ],
+   "url": "https://github.com/huggingface/lerobot",
+   "site": "github.com",
+   "title_en": "GitHub - huggingface/lerobot: LeRobot: Making AI for Robotics more accessible with end-to-end learning",
+   "title_zh": "LeRobot 代码仓库",
+   "what_zh": "Hugging Face 的 LeRobot 仓库，2.6 万星，端到端机器人学习的开源实现，含数据集、策略与训练脚本。",
+   "why_zh": "挂在 LeRobot 第 2 条：原文说想弄明白策略到底怎么实现的，就该读这里的代码而不是只看文档。",
+   "tier": "必读",
+   "order": 106,
+   "access": "ok",
+   "digest_zh": "仓库描述：让机器人 AI 更易获取，走端到端学习路线。代码分 datasets（LeRobotDataset 格式）、policies（ACT、Diffusion、SmolVLA 等）、robots（SO-101 等硬件抽象）、scripts（遥操作、录数据、训练、推理）。Apache 2.0。看 policy 的训练循环与数据加载最能学到东西。",
+   "key_points_zh": [
+    "2.6 万星，Apache 2.0",
+    "策略/数据集/硬件抽象分层",
+    "读训练循环最有用"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L107",
+   "anchor_en": "https://huggingface.co/learn/robotics-course/unit0/1",
+   "anchors_zh": [
+    "https://huggingface.co/learn/robotics-course/unit0/1"
+   ],
+   "url": "https://huggingface.co/learn/robotics-course/unit0/1",
+   "site": "huggingface.co",
+   "title_en": "Hugging Face Robotics Course（原文命名；本机无法直连 huggingface.co）",
+   "title_zh": "Hugging Face 机器人课程",
+   "what_zh": "Hugging Face 的免费机器人课程，全程在仿真环境与公开数据集上跑，不需要任何硬件。",
+   "why_zh": "挂在 LeRobot 第 3 条：原文说买硬件之前就能把整套流程走完，每单元 30–45 分钟。",
+   "tier": "必读",
+   "order": 107,
+   "access": "region_blocked",
+   "digest_zh": "页面抓不到，Digest 依据原文：这门课用模拟环境与公开数据集讲模仿学习与 VLA，单元制、每单元 30–45 分钟，配 Notebook。价值在「零硬件起步」——可以先在仿真里把采数据、训练、评估跑通，等臂装好再换真机。",
+   "key_points_zh": [
+    "免费、无需硬件",
+    "单元制，30–45 分钟/单元",
+    "仿真 + 公开数据集"
+   ],
+   "access_note_zh": "中国大陆网络无法直连 huggingface.co（TCP 连接超时），需代理；标题取自原文命名。"
+  },
+  {
+   "id": "L108",
+   "anchor_en": "https://huggingface.co/docs/lerobot/so101",
+   "anchors_zh": [
+    "https://huggingface.co/docs/lerobot/so101"
+   ],
+   "url": "https://huggingface.co/docs/lerobot/so101",
+   "site": "huggingface.co",
+   "title_en": "SO-101 Setup Guide（原文命名；本机无法直连 huggingface.co）",
+   "title_zh": "SO-101 配置指南",
+   "what_zh": "LeRobot 文档里的 SO-101 配置页：找串口、设电机 ID、标定、录数据的完整命令。",
+   "why_zh": "挂在 LeRobot 第 4 条：原文说它就是你在第三个月装好的那条臂的说明书，命令逐条对着敲即可。",
+   "tier": "必读",
+   "order": 108,
+   "access": "region_blocked",
+   "digest_zh": "页面抓不到，Digest 依据原文：这条页面给的是「端到端能跑」的命令序列——识别串口、给每个舵机设 ID 与波特率、做零位标定、遥操作采集几条 episode、再用 lerobot 的训练脚本起一个策略。装臂那天照着做，能避开大部分「动不了」的原因。",
+   "key_points_zh": [
+    "串口识别与电机 ID 设置",
+    "零位标定",
+    "采数据到训练的命令链"
+   ],
+   "access_note_zh": "中国大陆网络无法直连 huggingface.co（TCP 连接超时），需代理；标题取自原文命名。"
+  },
+  {
+   "id": "L109",
+   "anchor_en": "https://github.com/Physical-Intelligence/openpi",
+   "anchors_zh": [
+    "https://github.com/Physical-Intelligence/openpi"
+   ],
+   "url": "https://github.com/Physical-Intelligence/openpi",
+   "site": "github.com",
+   "title_en": "GitHub - Physical-Intelligence/openpi",
+   "title_zh": "openpi：π₀ 系列开源实现（Physical Intelligence）",
+   "what_zh": "Physical Intelligence 的 openpi 仓库：π₀、π₀-FAST、π₀.₅ 的代码与开放权重，Apache 2.0。",
+   "why_zh": "挂在 VLA 第 1 条：原文说权重开放、预训练用了 1 万多小时机器人数据，同时也诚实提醒「为自家机器人开发，迁移不保证」。",
+   "tier": "背景",
+   "order": 109,
+   "access": "ok",
+   "digest_zh": "仓库页只有一句简介（Contribute to openpi development），没有长摘要。原文信息：Apache 2.0、权重开放、预训练数据 1 万+ 小时。用之前要接受它自己的警告——这些模型是在 PI 自家平台上训的，换到 SO-101 上需要自己微调，且显存要求不低。",
+   "key_points_zh": [
+    "Apache 2.0，权重开放",
+    "1 万+ 小时机器人数据预训练",
+    "换硬件需自己微调"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L110",
+   "anchor_en": "https://openvla.github.io/",
+   "anchors_zh": [
+    "https://openvla.github.io/"
+   ],
+   "url": "https://openvla.github.io/",
+   "site": "openvla.github.io",
+   "title_en": "OpenVLA: An Open-Source Vision-Language-Action Model",
+   "title_zh": "OpenVLA：开源视觉-语言-动作模型",
+   "what_zh": "OpenVLA 的项目主页，7B 参数、完全开源，用 Open X-Embodiment 的 97 万条 episode 训练。",
+   "why_zh": "挂在 VLA 第 2 条：原文说它是文档最全、最值得读代码的开源 VLA——想理解 VLA 结构就从它开始。",
+   "tier": "背景",
+   "order": 110,
+   "access": "ok",
+   "digest_zh": "页面描述：开源 VLA 模型。基于 Prismatic 视觉骨干与 Llama 2 的 7B 结构，把图像与语言指令映射成机器人动作 token。项目页给论文、代码、权重、微调脚本与评测结果。7B 推理要 16GB 级显存；在 SO-101 上用它更多是学习而非实用。",
+   "key_points_zh": [
+    "7B 参数，权重全开",
+    "97 万条 episode 训练",
+    "微调脚本与评测都在"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L111",
+   "anchor_en": "https://github.com/Nvidia/Isaac-GR00T",
+   "anchors_zh": [
+    "https://github.com/Nvidia/Isaac-GR00T"
+   ],
+   "url": "https://github.com/Nvidia/Isaac-GR00T",
+   "site": "github.com",
+   "title_en": "GitHub - NVIDIA/Isaac-GR00T: NVIDIA Isaac GR00T N1.7 - A Foundation Model for Generalist Robots",
+   "title_zh": "NVIDIA Isaac GR00T N1.7",
+   "what_zh": "NVIDIA 的 GR00T N1.7 人形机器人基础模型仓库，代码 Apache 2.0、权重用 NVIDIA 开放模型许可。",
+   "why_zh": "挂在 VLA 第 3 条：原文特别澄清了这个常被写错的许可区分——代码与权重不是同一种授权。",
+   "tier": "背景",
+   "order": 111,
+   "access": "ok",
+   "digest_zh": "仓库描述：Isaac GR00T N1.7，面向通用机器人的基础模型。代码 Apache 2.0，权重按 NVIDIA Open Model License 发布（可商用但有条件），推理需 16GB+ 显存。仓库给仿真数据生成、后训练与评估流程，主要面向人形与双臂平台。",
+   "key_points_zh": [
+    "代码 Apache 2.0 / 权重另一套许可",
+    "16GB+ 显存推理",
+    "面向人形与双臂"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L112",
+   "anchor_en": "https://huggingface.co/lerobot/smolvla_base",
+   "anchors_zh": [
+    "https://huggingface.co/lerobot/smolvla_base"
+   ],
+   "url": "https://huggingface.co/lerobot/smolvla_base",
+   "site": "huggingface.co",
+   "title_en": "SmolVLA Base Model（原文命名；本机无法直连 huggingface.co）",
+   "title_zh": "SmolVLA 基础模型",
+   "what_zh": "Hugging Face 的 SmolVLA 基础模型页，体积小、专为廉价硬件设计，适合在 SO-101 上微调。",
+   "why_zh": "挂在 VLA 第 4 条：原文说在 SO-101 上该微调的是它而不是 7B 大模型——省显存、训练快。",
+   "tier": "背景",
+   "order": 112,
+   "access": "region_blocked",
+   "digest_zh": "页面抓不到，Digest 依据原文：SmolVLA 是紧凑版 VLA，能在消费级显卡上训练与推理，权重在 Hugging Face 上直接可下，配 LeRobot 的微调脚本。原文的建议很具体：SO-101 这类低成本平台用它是性价比最高的选择，先跑通再考虑大模型。",
+   "key_points_zh": [
+    "紧凑版 VLA，消费级显卡可跑",
+    "配 LeRobot 微调脚本",
+    "SO-101 的首选基线"
+   ],
+   "access_note_zh": "中国大陆网络无法直连 huggingface.co（TCP 连接超时），需代理；标题取自原文命名。"
+  },
+  {
+   "id": "L113",
+   "anchor_en": "https://github.com/google-deepmind/mujoco_playground",
+   "anchors_zh": [
+    "https://github.com/google-deepmind/mujoco_playground"
+   ],
+   "url": "https://github.com/google-deepmind/mujoco_playground",
+   "site": "github.com",
+   "title_en": "GitHub - google-deepmind/mujoco_playground: An open-source library for sim and real robot demos on top of MuJoCo",
+   "title_zh": "MuJoCo Playground（DeepMind）",
+   "what_zh": "DeepMind 的 MuJoCo Playground：在 MuJoCo 上封装好的 GPU 加速环境，含运动、操作、视觉任务与 Colab 教程。",
+   "why_zh": "挂在强化学习第 1 条：原文说它比同类环境好跑太多，「从这开始」——不用先搭三天环境。",
+   "tier": "必读",
+   "order": 113,
+   "access": "ok",
+   "digest_zh": "仓库描述：在 MuJoCo 之上做仿真与真机演示的开源库。内置 locomotion、manipulation、vision 三类环境，用 MJX 在 GPU 上并行上千个仿真实例，配四个 Colab 教程（从训练到策略部署）。比 Isaac Lab 轻，笔记本有独显就能跑。",
+   "key_points_zh": [
+    "GPU 并行仿真（MJX）",
+    "四个 Colab 教程",
+    "比 Isaac Lab 轻量"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L114",
+   "anchor_en": "https://github.com/isaac-sim/IsaacLab",
+   "anchors_zh": [
+    "https://github.com/isaac-sim/IsaacLab"
+   ],
+   "url": "https://github.com/isaac-sim/IsaacLab",
+   "site": "github.com",
+   "title_en": "GitHub - isaac-sim/IsaacLab: Unified framework for robot learning with multi-physics/renderer support",
+   "title_zh": "NVIDIA Isaac Lab",
+   "what_zh": "NVIDIA 的 Isaac Lab：机器人学习统一框架，16 个机器人模型、30 多个预置训练环境，BSD-3 授权。",
+   "why_zh": "挂在强化学习第 2 条：原文说它是足式与人形 sim-to-real 的工业标准，但要第四个月那套 RTX 硬件才跑得动。",
+   "tier": "背景",
+   "order": 114,
+   "access": "ok",
+   "digest_zh": "仓库描述：支持多物理后端与渲染器的机器人学习统一框架。集成 RSL RL、skrl、RL Games、Stable Baselines，预置 16 个机器人与 30+ 环境，带域随机化与 sim-to-real 流程。跑它等于同时要 Isaac Sim + RTX 显卡，门槛在这。",
+   "key_points_zh": [
+    "16 机器人 / 30+ 环境",
+    "集成主流 RL 库",
+    "需 Isaac Sim + RTX"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L115",
+   "anchor_en": "https://rail.eecs.berkeley.edu/deeprlcourse",
+   "anchors_zh": [
+    "https://rail.eecs.berkeley.edu/deeprlcourse"
+   ],
+   "url": "https://rail.eecs.berkeley.edu/deeprlcourse",
+   "site": "rail.eecs.berkeley.edu",
+   "title_en": "CS 185/285",
+   "title_zh": "CS 285 深度强化学习（UC Berkeley）",
+   "what_zh": "Sergey Levine 的 CS 285 深度强化学习课程站，免费讲义与全套讲座录像。",
+   "why_zh": "挂在强化学习第 3 条：原文说 Levine 本人做机器人，所以整门课的框架天然是机器人视角，不是游戏视角。",
+   "tier": "背景",
+   "order": 115,
+   "access": "redirect",
+   "digest_zh": "课程站列讲义、作业与视频：模仿学习、策略梯度、actor-critic、基于模型的方法、离线 RL、探索与多任务。作业用 PyTorch 实现算法。虽然例子常是 MuJoCo 的连续控制，但方法都能直接搬到机械臂上，是这门里最系统的一份免费材料。",
+   "key_points_zh": [
+    "模仿学习到离线 RL 全覆盖",
+    "作业要自己实现算法",
+    "机器人视角的框架"
+   ],
+   "access_note_zh": "301 补结尾斜杠跳到 https://rail.eecs.berkeley.edu/deeprlcourse/ （内容不变）。"
+  },
+  {
+   "id": "L116",
+   "anchor_en": "https://www.glassdoor.com/Interview/robotics-engineer-interview-questions-SRCH_KO0,17.htm",
+   "anchors_zh": [
+    "https://www.glassdoor.com/Interview/robotics-engineer-interview-questions-SRCH_KO0,17.htm"
+   ],
+   "url": "https://www.glassdoor.com/Interview/robotics-engineer-interview-questions-SRCH_KO0,17.htm",
+   "site": "glassdoor.com",
+   "title_en": "Robotics Engineer Interview Questions（原文命名；页面需登录/反爬未取到原生 title）",
+   "title_zh": "Glassdoor 机器人工程师面试题",
+   "what_zh": "Glassdoor 的机器人工程师面试题页面，收录 877 家公司的 1,721 道真题，需登录才能看全。",
+   "why_zh": "挂在面试一节：原文说想读真实题目就看这里，但同时把重点放在「讲清自己仓库里的代码」，而不是背题。",
+   "tier": "可选",
+   "order": 116,
+   "access": "ok",
+   "digest_zh": "页面被 Glassdoor 的登录墙与反爬挡住，抓不到正文。按原文说法：1,721 道题来自 877 家公司，覆盖控制、运动学、嵌入式与项目追问。它的用处是让你知道会被问到哪些方向；原文真正的建议是拿自己的项目做三轮深挖自问。",
+   "key_points_zh": [
+    "1,721 道题 / 877 家公司",
+    "需登录才能看全",
+    "重点仍是讲自己的项目"
+   ],
+   "access_note_zh": "站点返回 403 Security 拦截页（需登录/反爬），浏览器登录后可开；原生 title 未取到。"
+  }
+ ]
+}

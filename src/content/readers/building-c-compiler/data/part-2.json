@@ -1,0 +1,63 @@
+{
+  "id": "enabling-long-running-claudes",
+  "num": "01",
+  "level": 2,
+  "head_en": "Enabling long-running Claudes",
+  "head_zh": "让 Claude 长时间跑下去",
+  "gist_zh": "让 Claude 不停下来的办法很土：外面套一个 while 无限循环，每次调用都重新喂提示词，做完一个任务立刻接下一个。这个循环会永远运行（作者提醒放到容器里跑）；文中也记录了一个 Claude 误杀自己 shell、反倒把循环结束掉的插曲。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Existing agent scaffolds like Claude Code require an operator to be online and available to work jointly.",
+          "像 Claude Code 这样的现有智能体脚手架，需要一位操作者在线、随时配合，才能一起干活。"
+        ],
+        [
+          "If you ask for a solution to a long and complex problem, the model may solve part of it, but eventually it will stop and wait for continued input—a question, a status update, or a request for clarification.",
+          "如果你让它解决一个又长又复杂的问题，模型可能只解决其中一部分，然后停下来等待你继续输入——可能是一个问题、一次进度更新，或一个澄清请求。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "To elicit sustained, autonomous progress, I built a harness that sticks Claude in a simple loop (if you've seen Ralph-loop, this should look familiar).<sup class='tn' data-note='N1'>1</sup>",
+          "为了让 Claude 持续自主地往前走，我搭了一个运行框架，把 Claude 塞进一个简单的循环里（如果你见过 Ralph-loop，这套东西应该很眼熟）。<sup class='tn' data-note='N1'>1</sup>"
+        ],
+        [
+          "When it finishes one task, it immediately picks up the next. (Run this in a container, not your actual machine).",
+          "它完成一个任务后，会立刻接上下一个。（请把这段程序放在容器里运行，而不是你的真机上）。"
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "示例代码：把 Claude 反复放进无限循环的 bash 脚本（英文原文）",
+      "note_zh": "while true 每轮调用一次 claude；--dangerously-skip-permissions 跳过逐条权限确认（所以要先隔离在容器里）。",
+      "text": "#!/bin/bash\n\nwhile true; do\n    COMMIT=$(git rev-parse --short=6 HEAD)\n    LOGFILE=\"agent_logs/agent_${COMMIT}.log\"\n\n    claude --dangerously-skip-permissions \\\n           -p \"$(cat AGENT_PROMPT.md)\" \\\n           --model claude-opus-X-Y &> \"$LOGFILE\"\ndone"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In the agent prompt, I tell Claude what problem to solve and ask it to approach the problem by breaking it into small pieces, tracking what it's working on, figuring out what to work on next, and to effectively keep going until it's perfect.",
+          "在给智能体的提示词里，我告诉 Claude 要解决什么问题，并要求它这样做事：把问题拆成小块、记录自己正在做什么、想清楚下一步做什么，并且一直干到它认为完美为止。"
+        ],
+        [
+          "(On this last point, Claude has no choice.",
+          "（关于最后一点，Claude 其实没得选。"
+        ],
+        [
+          "The loop runs forever—although in one instance, I did see Claude <code>pkill -9 bash</code> on accident, thus killing itself and ending the loop.",
+          "这个循环会永远跑下去——不过有一次，我确实看到 Claude 不小心执行了 <code>pkill -9 bash</code>，把自己杀掉、也把循环结束了。"
+        ],
+        [
+          "Whoops!).",
+          "哎呀！）。"
+        ]
+      ]
+    }
+  ]
+}

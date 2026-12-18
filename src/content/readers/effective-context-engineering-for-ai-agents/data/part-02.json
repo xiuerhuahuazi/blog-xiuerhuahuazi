@@ -1,0 +1,100 @@
+{
+ "id": "why-context-engineering-matters",
+ "num": "02",
+ "level": 2,
+ "head_en": "Why context engineering is important to building capable agents",
+ "head_zh": "为什么上下文工程对构建有能力的智能体很重要",
+ "gist_zh": "上下文越长，模型不一定越可靠：Chroma 的研究把输入变长导致回忆变差的现象叫「上下文衰减」（context rot）。作者解释其来源：注意力预算有限，Transformer 里 n 个 token 会产生 n² 对关系，训练数据里长序列又更少见。位置插值这类技术能扩窗，但会牺牲一些位置精度。结论：上下文是有限资源，收益递减。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Despite their speed and ability to manage larger and larger volumes of data, we’ve observed that LLMs, like humans, lose focus or experience confusion at a certain point.",
+     "尽管 LLM 速度很快、能处理越来越大量的数据，但我们观察到：它们和人类一样，到某个程度也会走神或感到困惑。"
+    ],
+    [
+     "Studies on needle-in-a-haystack style benchmarking have uncovered the concept of <a data-link='L4'>context rot</a>: as the number of tokens in the context window increases, the model’s ability to accurately recall information from that context decreases.",
+     "针对「大海捞针」式基准测试的研究，揭示了<a data-link='L4'>上下文衰减</a>（context rot）这个概念：随着上下文窗口里 token 数量增加，模型准确回忆其中信息的能力会下降。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "While some models exhibit more gentle degradation than others, this characteristic emerges across all models.",
+     "虽然有些模型的性能下降更平缓，但这种特性在所有模型上都会出现。"
+    ],
+    [
+     "Context, therefore, must be treated as a finite resource with diminishing marginal returns.",
+     "因此，上下文必须被当作一种有限资源，它的边际收益是递减的。"
+    ],
+    [
+     "Like humans, who have <a data-link='L5'>limited working memory capacity</a>, LLMs have an “attention budget” that they draw on when parsing large volumes of context.",
+     "就像人类拥有<a data-link='L5'>有限的工作记忆容量</a>一样，LLM 也有一个「注意力预算」，在解析大量上下文时会不断消耗它。"
+    ],
+    [
+     "Every new token introduced depletes this budget by some amount, increasing the need to carefully curate the tokens available to the LLM.",
+     "每引入一个新 token，都会耗掉这个预算的一部分，于是我们更需要仔细策展提供给 LLM 的 token。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This attention scarcity stems from architectural constraints of LLMs.",
+     "这种注意力稀缺，源于 LLM 的架构约束。"
+    ],
+    [
+     "LLMs are based on the <a data-link='L6'>transformer architecture</a>, which enables every token to <a data-link='L7'>attend to every other token</a> across the entire context.",
+     "LLM 基于<a data-link='L6'>Transformer 架构</a>，该架构让每个 token 都能在整个上下文里<a data-link='L7'>关注其他每一个 token</a>。"
+    ],
+    [
+     "This results in n² pairwise relationships for n tokens.<sup class='tn' data-note='N1'>1</sup>",
+     "对于 n 个 token，这会产生 n² 对两两关系。<sup class='tn' data-note='N1'>1</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "As its context length increases, a model's ability to capture these pairwise relationships gets stretched thin, creating a natural tension between context size and attention focus.",
+     "随着上下文变长，模型捕捉这些两两关系的能力会被摊薄，从而在上下文长度和注意力聚焦之间产生一种天然的张力。"
+    ],
+    [
+     "Additionally, models develop their attention patterns from training data distributions where shorter sequences are typically more common than longer ones.",
+     "此外，模型的注意力模式来自训练数据分布，而训练数据里较短的序列通常比较长的更常见。"
+    ],
+    [
+     "This means models have less experience with, and fewer specialized parameters for, context-wide dependencies.",
+     "这意味着模型对贯穿整个上下文的依赖关系经验更少，专门处理这种依赖的参数也更少。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Techniques like <a data-link='L8'>position encoding interpolation</a> allow models to handle longer sequences by adapting them to the originally trained smaller context, though with some degradation in token position understanding.<sup class='tn' data-note='N2'>2</sup>",
+     "像<a data-link='L8'>位置编码插值</a>这样的技术，能把更长的序列适配回原本训练时的较小上下文，让模型处理长序列，不过对 token 位置的理解会有一些退化。<sup class='tn' data-note='N2'>2</sup>"
+    ],
+    [
+     "These factors create a performance gradient rather than a hard cliff: models remain highly capable at longer contexts but may show reduced precision for information retrieval and long-range reasoning compared to their performance on shorter contexts.",
+     "这些因素造成的是性能的渐变，而不是一道断崖：模型在更长的上下文里仍然很能干，但与较短上下文相比，信息检索和长程推理的精度可能会下降。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "These realities mean that thoughtful context engineering is essential for building capable agents.",
+     "这些现实意味着，要构建有能力的智能体，用心的上下文工程必不可少。"
+    ]
+   ]
+  }
+ ]
+}

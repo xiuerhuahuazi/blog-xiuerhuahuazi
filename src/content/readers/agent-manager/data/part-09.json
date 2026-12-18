@@ -1,0 +1,110 @@
+{
+  "id": "design",
+  "num": "08",
+  "level": 2,
+  "head_en": "Design the run that doesn't need you",
+  "head_zh": "设计一条不需要你的运行",
+  "gist_zh": "无人值守之前先回答五个问题：它知道「做完」长什么样吗、有自我验证吗、边界在哪、护栏是什么、产出在哪谁批。再补两个管理习惯：先试点，先盯头几次。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Best practice:</b> Before deploying an autonomous task, define done, the self-verification, the boundaries, the guardrails, and the human approval.",
+          "<b>最佳实践：</b>在放一个自主任务出去之前，把「怎样算做完」、自我验证、边界、护栏和人工批准都定清楚。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Anti-pattern:</b> Starting a long-running process before bed, without a definition of done or a stopping point, and waking up the next morning to find out that your model has been working overnight on a faulty premise.",
+          "<b>反模式：</b>睡前起一个长时间跑的进程，既没定义「做完」也没设停止点，第二天醒来发现模型整夜都在一个错误的前提上干活。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Skip-level managers don't manage the work of individual engineers; they manage the work of goals, guardrails, checkpoints, and leads.<sup class='tn' data-note='N3'>3</sup>",
+          "跨级管理者（跳过直接下属、去管下一层的人）不管某个工程师具体写什么；他们管的是目标、护栏、检查点，以及各位组长。<sup class='tn' data-note='N3'>3</sup>"
+        ],
+        [
+          "AI agents are following a similar trajectory.",
+          "AI 智能体走的是相似的轨迹。"
+        ],
+        [
+          "They are already delegating parts of a task to sub-agents, and they can run autonomously on schedules, after CI failures or after new pull requests are opened.",
+          "它们已经在把任务拆一部分给子智能体；也能按计划自主运行，或者在 CI 失败后、有新 PR 打开后自己跑起来。"
+        ],
+        [
+          "The frontier is self-governing systems that can autonomously start, self-verify, and only call for human intervention when decisions are needed.",
+          "前沿是自治系统：能自己启动、自己验证，只在需要做决定的时候才叫人。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The role shifts from controlling the session to designing your loops.",
+          "角色从「控制这一次会话」变成「设计你的循环」。"
+        ],
+        [
+          "The five questions to ask yourself when designing an unattended run are the same questions a good manager asks before giving a senior engineer a project and going on vacation:",
+          "设计一次无人值守的运行时要问的五个问题，跟一个好经理把项目交给资深工程师、然后自己去休假之前问的问题，是一样的："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<b>Does it know what done looks like?</b> (Goal condition, spec file, or a failing test it has to turn green.)",
+            "<b>它知道「做完」长什么样吗？</b>（目标条件、spec 文件，或者一个必须转绿的失败测试。）"
+          ]
+        ],
+        [
+          [
+            "<b>Does it have a self-verification mechanism?</b> (Test suite, Stop hook, or review step.)",
+            "<b>它有自我验证的机制吗？</b>（测试套件、Stop 钩子，或者一道审查。）"
+          ]
+        ],
+        [
+          [
+            "<b>What are its boundaries?</b> (Permission controls, sandbox, worktree, or the one branch it's allowed to push to.)",
+            "<b>它的边界在哪？</b>（权限控制、沙箱、工作树，或者只允许推的那一个分支。）"
+          ]
+        ],
+        [
+          [
+            "<b>What are its guardrails?</b> (Turn limit or spend limit.)",
+            "<b>它的护栏是什么？</b>（回合上限，或者花费上限。）"
+          ]
+        ],
+        [
+          [
+            "<b>Where does it produce output, and who approves it?</b> (A PR or summary, and a human approval of any non-reversible actions.)",
+            "<b>它在哪儿产出，谁来批？</b>（一个 PR 或一份总结；以及任何不可逆的动作都要有人批。）"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The guide has two more habits that managers will recognize as good practices: pilot, i.e., get a batch job to run on three files, iterate the prompt, then run the rest; and watch the first few runs of anything new before you trust it unattended.",
+          "指南里还有两个习惯，做管理的会认出来这是好做法：先试点——让批处理先跑三个文件，把 prompt 磨一磨，再跑剩下的；以及任何新东西先盯着头几次运行，再放心让它无人值守。"
+        ],
+        [
+          "Think of it as a probation period.",
+          "把它当成试用期。"
+        ]
+      ]
+    }
+  ]
+}

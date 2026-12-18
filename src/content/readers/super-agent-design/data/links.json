@@ -1,0 +1,54 @@
+{
+  "links": [
+    {
+      "id": "L1",
+      "anchor_en": "Decoupling the brain from the hands",
+      "anchors_zh": [
+        "《把大脑和手解耦》"
+      ],
+      "url": "https://www.anthropic.com/research/managed-agents",
+      "site": "anthropic.com",
+      "title_en": "Scaling Managed Agents with stable interfaces",
+      "title_zh": "《用稳定接口扩展托管智能体》",
+      "what_zh": "Anthropic 工程博客：Managed Agents 把智能体拆成会话、harness、沙箱三个稳定接口，三者可各自替换。",
+      "why_zh": "正文 §5.2 只一句带过「harness 无状态、日志外置、环境按需接入」；这篇补上论证：单容器为何成了「宠物」，拆开后首 token 延迟降六成，密钥为何必须留在沙箱外。",
+      "tier": "必读",
+      "order": 1,
+      "access": "ok",
+      "digest_zh": "Anthropic 把智能体虚拟化成三个可替换的接口：session 是只追加的事件日志，harness 是调用模型、转派工具调用的循环，sandbox 是执行环境。早期三者塞在一个容器里，容器一挂会话就没了，排障只能盯着 WebSocket 事件流猜，他们把这叫「养宠物」。拆开后 harness 变成无状态、可用 wake(sessionId) 重启的「牲口」，容器改成按需 provision，日志留在外面供 getEvents 回读。换来的数字是 p50 首 token 时间降约 60%、p95 降逾 90%。",
+      "key_points_zh": [
+        "session、harness、sandbox 三个接口，各自可替换、可独立失效",
+        "harness 无状态：崩溃后 wake 重启，从会话日志续跑",
+        "沙箱不碰密钥：git token 在克隆时注入，MCP 走代理从 vault 取",
+        "容器改按需 provision，p50 首 token 时间降约 60%",
+        "定位是 meta-harness：对接口有主张，对具体 harness 不表态"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L2",
+      "anchor_en": "dsh-superagent-prototype",
+      "anchors_zh": [
+        "dsh-superagent-prototype"
+      ],
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype",
+      "site": "github.com",
+      "title_en": "dsh-superagent-prototype: Towards a More Autonomous Agent System",
+      "title_zh": "《dsh-superagent-prototype：走向更自主的智能体系统》",
+      "what_zh": "DeepSeek Harness 团队开源的研究原型：只服务单个 GitHub 仓库、被点名或按规则才动手的主动式编码智能体，以插件包装进 DSH。",
+      "why_zh": "正文只在文末提了一句「部分设计实现在这个插件里」；点进去才看得到边界——哪些真写了代码、哪些还只是方向，以及一个天天在跑的超级智能体要处理多少杂事：权限、目录、重试、面板。",
+      "tier": "背景",
+      "order": 2,
+      "access": "ok",
+      "digest_zh": "仓库不是占位：111 个 TypeScript 源文件、65 个测试、9 篇编号设计文档、15 份提示词和 2 个技能包，打包成三个插件（主插件加 GitHub、飞书两个 Source 插件），飞书默认关闭。跑起来要 Node 22.19+/24+、pnpm、git、tmux、Python 3.8+、GitHub CLI 2.48+ 与 DSH 0.2.1-alpha.2+，外加一个专用 GitHub 账号和独立的 superagent profile。它大致对应正文 §2（主 Session 当 Router、Executor Session 当 Worker）、§3（Source/Trigger/Thread/Subscription 与 gate+assessment 两段筛选）、§4（GitHub 与飞书两个 Channel）、§5（Session 与执行环境分离）、§6（health、重试与每小时看护）；§3.4 的投机执行、A2A、BYOM 未见实现。",
+      "key_points_zh": [
+        "111 个 TS 源文件、65 个测试、9 篇编号文档，不是只有 README",
+        "跑起来要 Node 22.19+、pnpm、tmux、GitHub CLI 与 DSH",
+        "只服务一个 GitHub 仓库，可选接飞书，带一个看「谁需要人」的面板",
+        "IM 回复硬上限 100 词，与正文 §4.2 的规则一致",
+        "README 自述：为发布改过，与文章描述的实现不完全一致"
+      ],
+      "access_note_zh": ""
+    }
+  ]
+}

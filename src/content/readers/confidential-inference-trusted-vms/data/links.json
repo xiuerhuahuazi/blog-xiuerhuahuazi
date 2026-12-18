@@ -1,0 +1,166 @@
+{
+ "links": [
+  {
+   "id": "L1",
+   "anchor_en": "entrust",
+   "anchors_zh": [
+    "托付"
+   ],
+   "url": "https://trust.anthropic.com/",
+   "site": "trust.anthropic.com",
+   "title_en": "Anthropic Trust Center",
+   "title_zh": "Anthropic 信任中心",
+   "what_zh": "Anthropic 的 Trust Center：公开安全、合规与隐私相关资料的入口。",
+   "why_zh": "正文开头把用户「托付」（entrust）敏感信息这件事链到这里，可查看 Anthropic 的信任与合规说明。",
+   "tier": "背景",
+   "order": 5,
+   "access": "ok",
+   "access_note_zh": "直连 200，标题 Anthropic Trust Center；页面正文由 JS 加载，抓到的文本很少。",
+   "digest_zh": "Anthropic Trust Center 是 Anthropic 公开信任、安全与合规资料的入口。页面在浏览器里加载动态内容，本次抓取只拿到标题与通用描述；正文的 entrust 链接就是指这里。",
+   "key_points_zh": [
+    "Anthropic 的 Trust Center（信任中心）入口。",
+    "可查看 Anthropic 的安全、合规和隐私材料。"
+   ]
+  },
+  {
+   "id": "L2",
+   "anchor_en": "new report / report / the full report",
+   "anchors_zh": [
+    "新报告",
+    "报告",
+    "完整报告"
+   ],
+   "url": "https://assets.anthropic.com/m/c52125297b85a42/original/Confidential_Inference_Paper.pdf",
+   "site": "assets.anthropic.com",
+   "title_en": "Confidential inference systems: Design principles and security risks",
+   "title_zh": "机密推理系统：设计原则与安全风险（白皮书）",
+   "what_zh": "Anthropic 与 Pattern Labs 2025 年 6 月的白皮书 PDF：Confidential inference systems: Design principles and security risks。",
+   "why_zh": "正文第一段和结尾都指向它——前文说「新报告里描述了机制」，结尾让你读完整报告；这篇博文只是报告的导览。",
+   "tier": "必读",
+   "order": 1,
+   "access": "redirect",
+   "access_note_zh": "原 assets.anthropic.com/.../Confidential_Inference_Paper.pdf 会跳到 assets.claude.com/8bdb…pdf（200，PDF，约 3.3 MB）；PDF 元数据标题为 Confidential inference systems: Design principles and security risks - June 2025。",
+   "digest_zh": "这是一份 2025 年 6 月的白皮书，讨论机密推理系统的设计原则与安全风险。公开记录显示它由 Anthropic 和 Pattern Labs 合写，涵盖用户数据不向服务方暴露、模型权重不被基础设施运营方或攻击者窃取两个方向，也分析机密推理服务的威胁模型与可能引入的风险。",
+   "key_points_zh": [
+    "Anthropic × Pattern Labs，2025 年 6 月白皮书。",
+    "主题：机密推理系统的设计原则与安全风险。",
+    "正文的 new report / report / the full report 三处都链到同一份 PDF。"
+   ]
+  },
+  {
+   "id": "L3",
+   "anchor_en": "Pattern Labs",
+   "anchors_zh": [
+    "Pattern Labs"
+   ],
+   "url": "https://www.patternlabs.co/",
+   "site": "irregular.com",
+   "title_en": "Irregular — Frontier AI Security",
+   "title_zh": "Irregular：前沿 AI 安全（原 Pattern Labs 链接）",
+   "what_zh": "Pattern Labs 的官网；本次实测 patternlabs.co 会跳到 irregular.com（Irregular — Frontier AI Security），页面上已无 Pattern Labs 的旧内容。",
+   "why_zh": "正文把这份研究报告的合作方标注为 Pattern Labs。点开能看到这个域名现在指向哪里。",
+   "tier": "背景",
+   "order": 6,
+   "access": "redirect",
+   "access_note_zh": "patternlabs.co 现跳到 irregular.com（200，标题 Irregular - Frontier AI Security）；具体归属变化本次未核实，只记录跳转事实。",
+   "digest_zh": "原 Pattern Labs 域名现在打开的是 Irregular 的首页。页面自述为「第一家前沿安全实验室」，使命是保护世界应对越来越强的 AI 系统；顶部是 2 亿美元 B 轮融资的消息与最新研究。原文用它标注白皮书的合作方。",
+   "key_points_zh": [
+    "patternlabs.co → irregular.com。",
+    "Irregular 自述为前沿 AI 安全实验室。",
+    "原文中 Pattern Labs 是白皮书的合作方。"
+   ]
+  },
+  {
+   "id": "L4",
+   "anchor_en": "Securing AI Model Weights",
+   "anchors_zh": [
+    "《保护 AI 模型权重》"
+   ],
+   "url": "https://www.rand.org/pubs/research_reports/RRA2849-1.html",
+   "site": "rand.org",
+   "title_en": "Securing AI Model Weights: Preventing Theft and Misuse of Frontier Models",
+   "title_zh": "保护 AI 模型权重：防止前沿模型被窃取与滥用",
+   "what_zh": "RAND（兰德公司）的研究报告：Securing AI Model Weights — Preventing Theft and Misuse of Frontier Models。",
+   "why_zh": "正文用它来指代「越来越强的威胁者」：RAND 这份报告系统梳理了偷 AI 模型权重的攻击路径与安全等级。",
+   "tier": "背景",
+   "order": 3,
+   "access": "ok",
+   "access_note_zh": "直连 200，页面标题 Securing AI Model Weights: Preventing Theft and Misuse of Frontier Models | RAND。",
+   "digest_zh": "RAND 报告讨论怎样防止前沿 AI 模型的权重被窃取或滥用：作者梳理了 38 种明显不同的攻击向量，估计不同类别攻击者的可行性，并定义五级安全等级与初步的基准安全系统建议。它面向前沿 AI 组织的安全团队，也帮助政策制定者理解相关话题。",
+   "key_points_zh": [
+    "38 种攻击向量；五级安全等级与初步基准。",
+    "面向 AI 组织的安全团队与政策制定者。",
+    "原文用「recent report from RAND」点名它。"
+   ]
+  },
+  {
+   "id": "L5",
+   "anchor_en": "egress bandwidth limitations",
+   "anchors_zh": [
+    "出站带宽限制"
+   ],
+   "url": "https://www.anthropic.com/news/activating-asl3-protections",
+   "site": "anthropic.com",
+   "title_en": "Activating AI Safety Level 3 protections",
+   "title_zh": "启用 AI 安全等级 3（ASL-3）保护措施",
+   "what_zh": "Anthropic 2025-05-22 的公告：在发布 Claude Opus 4 时启用 ASL-3 部署与安全标准。",
+   "why_zh": "正文「出站带宽限制」链接到它：ASL-3 安全标准里包含初步的 egress bandwidth controls，限制从存放权重的安全计算环境向外传输数据的速率。",
+   "tier": "背景",
+   "order": 2,
+   "access": "ok",
+   "access_note_zh": "直连 200，标题 Activating AI Safety Level 3 protections | Anthropic；发布日期 2025-05-22。",
+   "digest_zh": "Anthropic 宣布在发布 Claude Opus 4 时启用 ASL-3 部署与安全标准（依据 Responsible Scaling Policy）：安全标准增强内部安全措施、让模型权重更难被窃取，部署标准则收窄可能被用于 CBRN 武器的滥用场景。其中一项独特控制是初步的 egress bandwidth controls——限制存放权重的安全计算环境的出站流量速率，并可用异常带宽阻断可疑外传。",
+   "key_points_zh": [
+    "2025-05-22 随 Claude Opus 4 发布启用 ASL-3。",
+    "egress bandwidth controls：限出站流量速率，利用权重体积大来防外传。",
+    "原文把出站带宽限制列在「未来方向」；ASL-3 公告说该控制已初步实施。"
+   ]
+  },
+  {
+   "id": "L6",
+   "anchor_en": "already done so",
+   "anchors_zh": [
+    "这么做"
+   ],
+   "url": "https://developer.nvidia.com/blog/confidential-computing-on-h100-gpus-for-secure-and-trustworthy-ai/",
+   "site": "developer.nvidia.com",
+   "title_en": "Confidential Computing on NVIDIA H100 GPUs for Secure and Trustworthy AI",
+   "title_zh": "在 NVIDIA H100 GPU 上做机密计算：安全且可信的 AI",
+   "what_zh": "NVIDIA 开发者博客 2023-08-03：Confidential Computing on NVIDIA H100 GPUs for Secure and Trustworthy AI。",
+   "why_zh": "正文说有些硬件设计者「已经这么做了」：H100 的 TEE 就锚定在片上硬件信任根，并给出可验证的 attestation report。",
+   "tier": "背景",
+   "order": 4,
+   "access": "ok",
+   "access_note_zh": "直连 200，标题 Confidential Computing on NVIDIA H100 GPUs...；作者 Emily Apsey 等，2023-08-03。",
+   "digest_zh": "NVIDIA 介绍 H100 GPU 的机密计算：以片上硬件信任根为锚的受信任执行环境（TEE），通过安全、可度量的启动、与 CPU TEE 的 SPDM 会话，以及一份可验证的签名 attestation report 建立信任链。它支持 CC-Off、CC-On、CC-DevTools 三种模式，其中 CC-On 启用完整保护并关闭性能计数器。",
+   "key_points_zh": [
+    "H100 TEE 锚定在芯片上的硬件信任根（RoT）。",
+    "安全启动 + SPDM 会话 + 可验证的签名远程证明报告。",
+    "三种模式：CC-Off / CC-On / CC-DevTools。"
+   ]
+  },
+  {
+   "id": "L7",
+   "anchor_en": "jobs page on our website",
+   "anchors_zh": [
+    "招聘页面"
+   ],
+   "url": "https://www.anthropic.com/jobs",
+   "site": "anthropic.com",
+   "title_en": "Jobs | Anthropic",
+   "title_zh": "Anthropic 招聘",
+   "what_zh": "Anthropic 的招聘页面：可按团队与办公地点筛选职位，含 Security、AI Research & Engineering 等方向。",
+   "why_zh": "正文「Work with us」邀请读者申请列在 Security 与 AI Research and Engineering 板块的开放职位，就链到这里。",
+   "tier": "可选",
+   "order": 7,
+   "access": "redirect",
+   "access_note_zh": "原 anthropic.com/jobs 现跳到 anthropic.com/careers/jobs（200，标题 Jobs | Anthropic）。",
+   "digest_zh": "Anthropic 的招聘页，可按团队（包括 Security、AI Research & Engineering 等）和办公地点筛选现有职位，页面同时提供多个地点的岗位与申请入口。原文末尾用它邀请对机密推理有兴趣的人加入。",
+   "key_points_zh": [
+    "Anthropic 招聘页，可按团队/地点筛选。",
+    "原文提到 Security 与 AI Research & Engineering 两个板块。",
+    "原链接已改跳到 /careers/jobs。"
+   ]
+  }
+ ]
+}

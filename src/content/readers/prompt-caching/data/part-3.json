@@ -1,0 +1,31 @@
+{
+  "id": "models",
+  "num": "03",
+  "level": 2,
+  "head_en": "Don't change models mid-session",
+  "head_zh": "不要在会话中途换模型",
+  "gist_zh": "缓存按模型各算各的。聊到 100k token 再切 Haiku，反而比让 Opus 答更贵，因为要给 Haiku 重建缓存。真要换，用子智能体做交接。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Prompt caches are unique to models and this can make the math of prompt caching quite unintuitive.",
+          "提示缓存是按模型各算各的，这让缓存的账算起来很反直觉。"
+        ],
+        [
+          "For example, if you're 100k tokens into a conversation with Opus and want to ask a question that is fairly easy to answer, it would actually be more expensive to switch to Haiku than to have Opus answer, because we would need to rebuild the prompt cache for Haiku.",
+          "比如你跟 Opus 已经聊了 100k token，这时想问一个挺好回答的问题，切到 Haiku 反而比让 Opus 回答更贵，因为我们得为 Haiku 重建提示缓存。"
+        ],
+        [
+          "If you need to switch models, the best way to do it is with subagents; extending the above example, you could deploy a subagent that prompts Opus to prepare a “hand-off” message to another model on the task that it needs to get done.",
+          "如果确实需要换模型，最好的方式是用子智能体；接着上面的例子，你可以派一个子智能体，让它提示 Opus 写一条「交接」消息给另一个模型，说明它需要完成的任务。"
+        ],
+        [
+          "We do this often with the Claude Code’s Explore agents, which use Haiku.",
+          "Claude Code 的 Explore 智能体就常这么干，它们用的是 Haiku。"
+        ]
+      ]
+    }
+  ]
+}

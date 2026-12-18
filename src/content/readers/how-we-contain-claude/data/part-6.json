@@ -1,0 +1,113 @@
+{
+ "id": "summary",
+ "num": "05",
+ "level": 2,
+ "head_en": "Summary",
+ "head_zh": "总结：几条反复回到的原则",
+ "gist_zh": "三条原则：先在环境层把影响范围圈死，再到模型层引导行为；隔离强度要匹配用户能承担的监督量；警惕自研组件，久经考验的标准原语更可靠。最后一句：智能体虽是新的软件门类，但它读文件、开套接字、起进程——这些系统级交互仍在成熟工具的管辖之内。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "In short, there are a few principles we keep returning to:",
+     "简而言之，有几条原则是我们反复回到的："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Design for containment at the environment layer first, then steer behavior at the model layer.</b>",
+     "<b>先在环境层按约束与隔离来设计，再到模型层引导行为。</b>"
+    ],
+    [
+     "Two of the incidents that taught us the most—the employee phish and the third-party allowlist disclosure—were both cases of egress, in which data left through a permitted path.",
+     "教给我们最多的两起事故——员工被钓鱼和第三方披露的允许列表问题——都是出站问题：数据沿着一条被允许的路径离开了。"
+    ],
+    [
+     "In each, the model layer couldn't help; there was nothing anomalous for it to catch.",
+     "在这两起里，模型层都帮不上忙：没有任何异常可供它捕捉。"
+    ],
+    [
+     "The deterministic boundary is what gets hit when everything probabilistic misses.",
+     "当所有概率性的防线都漏过时，最后撞上的，是那道确定性的边界。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Match isolation strength to the user's capacity for oversight.</b>",
+     "<b>隔离的强度，要匹配用户能承担多少监督。</b>"
+    ],
+    [
+     "A developer who can read bash and a knowledge worker who can't are not running the same threat model.",
+     "看得懂 bash 的开发者与看不懂的知识工作者，面对的不是同一个威胁模型。"
+    ],
+    [
+     "The question of whether a user can evaluate what an agent is about to do should help determine the containment strategy, and answering it wrong in either direction—too much friction for experts, too much trust for non-experts—is its own failure.",
+     "用户能否评估智能体即将做的事，这个问题应当帮助决定约束与隔离的策略；无论往哪个方向答错——给专家的摩擦太多，给非专家的信任太多——本身就是一种失败。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Be wary of custom components.</b>",
+     "<b>警惕自研的组件。</b>"
+    ],
+    [
+     "Battle-tested hypervisors, syscall filters, and container runtimes have survived more adversarial attention than anything you'll build.",
+     "久经实战考验的虚拟机监控器、系统调用过滤器和容器运行时，承受过的对抗性审视比你能造出的任何东西都多。"
+    ],
+    [
+     "Across every deployment described here, the standard primitives held while our own work around them exposed flaws.",
+     "本文描述的每一次部署里，标准化原语都撑住了，反倒是我们围绕它们自研的部分暴露了问题。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Ultimately, while agents may be a new category of software, their system-level interactions are not.",
+     "归根结底，智能体或许是一类新的软件，但它们的系统级交互并不新。"
+    ],
+    [
+     "They still read files, open sockets, and spawn processes; this makes containment with mature tooling a crucially viable defense.",
+     "它们照样要读文件、开套接字、起进程；这让用成熟工具去做约束与隔离，成为一种极其可行的防御。"
+    ],
+    [
+     "The risk-reward balance of deployments will keep shifting as AI develops, but placing a hard limit on blast radius often forces that balance into the right direction.<sup class='tn' data-note='N16'>16</sup>",
+     "随着 AI 发展，部署的风险与收益平衡还会不断移动，但给影响范围设下一道硬上限，往往会把这架天平推向正确的方向。<sup class='tn' data-note='N16'>16</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Acknowledgments",
+   "zh": "致谢"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Written by Max McGuinness, Mikaela Grace, Jiri De Jonghe, Jake Eaton, and Abel Ribbink.",
+     "本文由 Max McGuinness、Mikaela Grace、Jiri De Jonghe、Jake Eaton 和 Abel Ribbink 撰写。"
+    ],
+    [
+     "We're also grateful to Hanah Ho, Hasnain Lakhani, Pedram Navid, Molly Villagra, Maya Nielan, Akila Srinivasan, Travis Szucs, Sam Attard, Alfred Xing, Mohamad El Hajj, Gabby Curtis, David Dworken, Adam Jones, Amie Rotherham, Christian Ryan, Lucas Smedley, Brett Andrews, and others for their contributions.",
+     "我们也感谢 Hanah Ho、Hasnain Lakhani、Pedram Navid、Molly Villagra、Maya Nielan、Akila Srinivasan、Travis Szucs、Sam Attard、Alfred Xing、Mohamad El Hajj、Gabby Curtis、David Dworken、Adam Jones、Amie Rotherham、Christian Ryan、Lucas Smedley、Brett Andrews 等人所作出的贡献。"
+    ],
+    [
+     "Special thanks to our security and product engineering teams, and to the individuals and organizations that have reported vulnerabilities in Claude products.",
+     "特别感谢我们的安全与产品工程团队，以及向 Claude 产品报告过漏洞的个人与组织。"
+    ]
+   ]
+  }
+ ]
+}

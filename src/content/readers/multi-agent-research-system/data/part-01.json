@@ -1,0 +1,157 @@
+{
+ "id": "benefits",
+ "num": "01",
+ "level": 2,
+ "head_en": "Benefits of a multi-agent system",
+ "head_zh": "多智能体系统的好处",
+ "gist_zh": "研究要走的路线事先很难预测，所以需要能自主跑很多轮、边走边改的智能体，而不是一条线性流水线。作者认为多智能体的本质是「搜索即压缩」：子智能体各自带着上下文窗口并行探索，再把要点交给主导者。内部评测里，Opus 4 主导加 Sonnet 4 子智能体的组合比单智能体 Opus 4 高 90.2%；但多智能体也比聊天多烧约 15× token，只适合高价值、可高度并行的任务。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Research work involves open-ended problems where it’s very difficult to predict the required steps in advance.",
+     "研究工作面对的是开放式问题：事先很难预测完成它到底需要哪些步骤。"
+    ],
+    [
+     "You can’t hardcode a fixed path for exploring complex topics, as the process is inherently dynamic and path-dependent.",
+     "你没法为探索复杂主题硬编码一条固定路径，因为这个过程本质上是动态的、具有路径依赖的。"
+    ],
+    [
+     "When people conduct research, they tend to continuously update their approach based on discoveries, following leads that emerge during investigation.",
+     "人们做研究时，往往会根据新发现不断调整自己的方法，顺着调查过程中冒出来的线索往前走。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This unpredictability makes AI agents particularly well-suited for research tasks.",
+     "这种不可预测性，恰恰让 AI 智能体特别适合研究类任务。"
+    ],
+    [
+     "Research demands the flexibility to pivot or explore tangential connections as the investigation unfolds.",
+     "研究要求随着调查的展开，能够灵活地转向，或者探索那些看似旁支的关联。"
+    ],
+    [
+     "The model must operate autonomously for many turns, making decisions about which directions to pursue based on intermediate findings.",
+     "模型必须能自主地运转很多轮，并根据中间的发现来决定接下来该追哪个方向。"
+    ],
+    [
+     "A linear, one-shot pipeline cannot handle these tasks.",
+     "一条线性的、一次性的流水线应付不了这类任务。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The essence of search is compression: distilling insights from a vast corpus.",
+     "搜索的本质是压缩：从极大的语料里提炼出洞见。"
+    ],
+    [
+     "Subagents facilitate compression by operating in parallel with their own context windows, exploring different aspects of the question simultaneously before condensing the most important tokens for the lead research agent.<sup class='tn' data-note='N1'>1</sup>",
+     "子智能体让压缩更容易实现：它们各自带着自己的上下文窗口并行工作，同时探索问题的不同侧面，然后把最重要的 token 浓缩出来，交给主导研究智能体。<sup class='tn' data-note='N1'>1</sup>"
+    ],
+    [
+     "Each subagent also provides separation of concerns—distinct tools, prompts, and exploration trajectories—which reduces path dependency and enables thorough, independent investigations.",
+     "每个子智能体还带来「关注点分离」——各自不同的工具、提示词和探索轨迹——这降低了路径依赖，也让彻底的独立调查成为可能。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Once intelligence reaches a threshold, multi-agent systems become a vital way to scale performance.",
+     "一旦智能达到某个门槛，多智能体系统就成为扩展性能的重要手段。"
+    ],
+    [
+     "For instance, although individual humans have become more intelligent in the last 100,000 years, human societies have become <i>exponentially</i> more capable in the information age because of our <i>collective</i> intelligence and ability to coordinate.",
+     "举个例子：尽管过去 100,000 年里单个人变得更聪明了，但到了信息时代，人类社会却变得<i>指数级</i>地更有能力——靠的是我们的<i>集体</i>智能和协调能力。"
+    ],
+    [
+     "Even generally-intelligent agents face limits when operating as individuals; groups of agents can accomplish far more.",
+     "即便是通用智能体，单独行动也会遇到极限；一群智能体则能完成多得多的事情。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Our internal evaluations show that multi-agent research systems excel especially for breadth-first queries that involve pursuing multiple independent directions simultaneously.<sup class='tn' data-note='N2'>2</sup>",
+     "我们的内部评测显示，多智能体研究系统尤其擅长「广度优先」的查询——这类查询需要同时追查多个互相独立的方向。<sup class='tn' data-note='N2'>2</sup>"
+    ],
+    [
+     "We found that a multi-agent system with Claude Opus 4 as the lead agent and Claude Sonnet 4 subagents outperformed single-agent Claude Opus 4 by 90.2% on our internal research eval.<sup class='tn' data-note='N3'>3</sup>",
+     "我们发现，以 Claude Opus 4 为主导智能体、Claude Sonnet 4 为子智能体的多智能体系统，在我们的内部研究评测上比单智能体的 Claude Opus 4 高出 90.2%。<sup class='tn' data-note='N3'>3</sup>"
+    ],
+    [
+     "For example, when asked to identify all the board members of the companies in the Information Technology S&P 500, the multi-agent system found the correct answers by decomposing this into tasks for subagents, while the single agent system failed to find the answer with slow, sequential searches.<sup class='tn' data-note='N4'>4</sup>",
+     "举个例子：要求找出标普 500 指数信息技术板块所有公司的董事会成员时，多智能体系统把这个任务拆成子智能体的子任务，找到了正确答案；而单智能体系统在缓慢的顺序搜索中没能找到答案。<sup class='tn' data-note='N4'>4</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Multi-agent systems work mainly because they help spend enough tokens to solve the problem.",
+     "多智能体系统之所以有效，主要是因为它们能帮助「花掉足够的 token」来解决问题。"
+    ],
+    [
+     "In our analysis, three factors explained 95% of the performance variance in the <a data-link='L2'>BrowseComp</a> evaluation (which tests the ability of browsing agents to locate hard-to-find information).",
+     "在我们的分析里，三个因素解释了 <a data-link='L2'>BrowseComp</a> 评测中 95% 的性能方差（该评测检验的是浏览型智能体找难找信息的能力）。"
+    ],
+    [
+     "We found that token usage by itself explains 80% of the variance, with the number of tool calls and the model choice as the two other explanatory factors.<sup class='tn' data-note='N5'>5</sup>",
+     "我们发现，光是 token 用量一项就能解释 80% 的方差，另外两个解释因素是工具调用的次数和模型的选择。<sup class='tn' data-note='N5'>5</sup>"
+    ],
+    [
+     "This finding validates our architecture that distributes work across agents with separate context windows to add more capacity for parallel reasoning.",
+     "这一发现验证了我们的架构：把工作分给各自拥有独立上下文窗口的智能体，从而为并行推理增加更多容量。"
+    ],
+    [
+     "The latest Claude models act as large efficiency multipliers on token use, as upgrading to Claude Sonnet 4 is a larger performance gain than doubling the token budget on Claude Sonnet 3.7.",
+     "最新的 Claude 模型是 token 使用效率的巨大倍增器：升级到 Claude Sonnet 4 带来的性能增益，比把 Claude Sonnet 3.7 的 token 预算翻倍还要大。"
+    ],
+    [
+     "Multi-agent architectures effectively scale token usage for tasks that exceed the limits of single agents.",
+     "对于超出单个智能体极限的任务，多智能体架构能有效地把 token 用量扩展开。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "There is a downside: in practice, these architectures burn through tokens fast.",
+     "但有一个缺点：在实践中，这类架构烧 token 烧得很快。"
+    ],
+    [
+     "In our data, agents typically use about 4× more tokens than chat interactions, and multi-agent systems use about 15× more tokens than chats.<sup class='tn' data-note='N6'>6</sup>",
+     "在我们的数据里，智能体通常比聊天式交互多消耗约 4× 的 token，而多智能体系统比聊天多消耗约 15× 的 token。<sup class='tn' data-note='N6'>6</sup>"
+    ],
+    [
+     "For economic viability, multi-agent systems require tasks where the value of the task is high enough to pay for the increased performance.",
+     "从经济可行性看，多智能体系统需要的是这样的任务：它的价值足够高，才付得起这份性能提升的代价。"
+    ],
+    [
+     "Further, some domains that require all agents to share the same context or involve many dependencies between agents are not a good fit for multi-agent systems today.",
+     "另外，有些领域要求所有智能体共享同一份上下文，或者智能体之间存在大量依赖——这些领域今天还不适合用多智能体系统。"
+    ],
+    [
+     "For instance, most coding tasks involve fewer truly parallelizable tasks than research, and LLM agents are not yet great at coordinating and delegating to other agents in real time.",
+     "举例来说，大多数编程任务里真正能并行的部分比研究少，而 LLM 智能体目前还不太擅长实时地协调和分派任务给其他智能体。"
+    ],
+    [
+     "We’ve found that multi-agent systems excel at valuable tasks that involve heavy parallelization, information that exceeds single context windows, and interfacing with numerous complex tools.",
+     "我们发现，多智能体系统擅长的，是那些有价值的任务：需要大量并行、信息量超出单个上下文窗口，还要与大量复杂工具打交道。"
+    ]
+   ]
+  }
+ ]
+}

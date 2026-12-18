@@ -1,0 +1,183 @@
+{
+  "id": "experiment",
+  "num": "07",
+  "level": 2,
+  "head_en": "Product ambition 2: Experiment 20 times, don't argue once",
+  "head_zh": "产品野心之二：做二十次实验，别争一次",
+  "gist_zh": "为选一个方案开三周会，只在「做一个版本要一个冲刺」的年代成立。建造时间短于开会时间，就别开会——把二十次实验压成一条漏斗：十个原型、全员试用、五个用户、假门测试，最后才 A/B。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "We've all been here: a meeting to decide on a new onboarding UX, where there are three ideas under consideration.",
+          "这种场面大家都经历过：开会定一套新的新用户引导，桌上有三个方案在考虑。"
+        ],
+        [
+          "The designer has created two wireframes, and a senior leader has a hard belief in the third.",
+          "设计师画了两张线框图，一位高层则坚信第三个。"
+        ],
+        [
+          "Four meetings over three weeks end with a decision to ship one of the three.",
+          "三周开了四次会，最后决定上线其中一个。"
+        ],
+        [
+          "The next sprint is spent building that one, and we never find out if the other two ideas would have been better.",
+          "下一个冲刺用来做那一个，然后我们从未得知另外两个会不会更好。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "This model made sense when it took a sprint to build a variant.",
+          "在「做一个变体要一个冲刺」的年代，这套做法是合理的。"
+        ],
+        [
+          "It makes less sense when it takes an afternoon.",
+          "当它只要一个下午，就不那么合理了。"
+        ],
+        [
+          "When build time < meeting time, don't have the meeting.",
+          "当建造时间短于开会时间，就别开这个会。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "It's embarrassing to learn, but <a data-link='L5'>Ronny Kohavi</a><sup class='tn' data-note='N3'>3</sup>, who ran personalization at Amazon and Microsoft, says that more than half of the changes Amazon tested didn't move the metrics they were trying to move.",
+          "说出来有点难堪：在亚马逊和微软负责个性化业务的 <a data-link='L5'>Ronny Kohavi</a><sup class='tn' data-note='N3'>3</sup>说，亚马逊测过的改动里，超过一半并没有推动他们想推动的指标。"
+        ],
+        [
+          "And these were changes that had already passed the prioritization filter.",
+          "而这些改动已经通过了优先级筛选。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<a data-link='L2'>Booking.com</a> took this level of humility and embedded it in their product culture.",
+          "<a data-link='L2'>Booking.com</a> 把这种程度的谦卑写进了产品文化。"
+        ],
+        [
+          "As their engineers describe it, they're running over a thousand tests at any given time.",
+          "按他们工程师的说法，任何时候都有一千多个测试在跑。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "But we aren't all <a data-link='L2'>Booking.com</a>.",
+          "但我们不都是 <a data-link='L2'>Booking.com</a>。"
+        ],
+        [
+          "In the past, this was a good enough answer.",
+          "过去，这个回答就够了。"
+        ],
+        [
+          "But now that build time is no longer the constraint, the only legitimate objection is \"but you probably don't have enough traffic to run twenty different A/B tests\".",
+          "但现在建造时间不再是约束，唯一还站得住的反对意见是：「你大概没有足够的流量跑二十个不同的 A/B 测试」。"
+        ],
+        [
+          "Which is true.",
+          "这是实话。"
+        ],
+        [
+          "So don't.",
+          "那就别跑。"
+        ],
+        [
+          "But test in a funnel.",
+          "但要在一个漏斗里测。"
+        ],
+        [
+          "Use a cheaper test at each stage:",
+          "每个阶段用更便宜的测法："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Build ten real prototypes, not wireframes.",
+            "做十个真原型，不是线框图。"
+          ],
+          [
+            "They should be real code, with a working UI, real backend interactions, running in a sandbox.",
+            "它们要是真代码：有能用的界面、真实的后端交互，跑在沙箱里。"
+          ]
+        ],
+        [
+          [
+            "Dogfood all ten for a day.",
+            "十个全都内部试用一天。"
+          ],
+          [
+            "Chances are you'll kill five of them, and probably for reasons you wouldn't have imagined from the wireframes.",
+            "你多半会砍掉五个，而且理由大概是你从线框图里想不到的。"
+          ]
+        ],
+        [
+          [
+            "Run five real-user tests for each of the remaining.",
+            "对剩下的每个跑五个真实用户测试。"
+          ],
+          [
+            "The classic <a data-link='L6'>Jakob Nielsen</a> wisdom that you find most usability problems when you test five users still holds up, though he has always been more focused on the cheap iterations than the number five.",
+            "<a data-link='L6'>Jakob Nielsen</a> 那条经典经验——测五个用户就能发现大部分可用性问题——依然站得住；不过他一直是更看重「便宜地多迭代」，而不是「五」这个数字。"
+          ]
+        ],
+        [
+          [
+            "Test the final two or three with a fake-door or small cohort test and track early metrics.",
+            "最后两三个用假门测试或小范围人群测试，并跟踪早期指标。"
+          ]
+        ],
+        [
+          [
+            "A/B test the final one against the current version, with the traffic you have.",
+            "最后把这一个和现版本做 A/B 测试，用你手头有的流量。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig11"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Most ideas get cut at the top, in the dogfooding and five-user-test<sup class='tn' data-note='N4'>4</sup> stage.",
+          "大多数想法都在漏斗上半段就被砍掉了：内部试用和五个用户测试<sup class='tn' data-note='N4'>4</sup>这两步。"
+        ],
+        [
+          "You're not a spec-writer anymore.",
+          "你不再是写规格的人。"
+        ],
+        [
+          "You're designing the test funnel, setting the thresholds and success criteria.",
+          "你是在设计测试漏斗，设定阈值和成功标准。"
+        ],
+        [
+          "The prototype is your spec.",
+          "原型就是你的规格。"
+        ],
+        [
+          "The learning log becomes your PRD.",
+          "学习日志变成你的产品需求文档。"
+        ]
+      ]
+    }
+  ]
+}

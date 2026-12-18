@@ -1,0 +1,88 @@
+{
+  "figures": [
+    {
+      "id": "figA",
+      "alt_en": "FIG A: The life of a change",
+      "title_zh": "一次改动的完整旅程",
+      "caption_zh": "一次典型的 Claude Code 改动，从作者机器走到用户：开 PR 前先跑通验证，每个 PR 都过 CI、AI 审查与安全审查，按风险决定要不要真人批准，再进合并队列，最后靠功能开关、分阶段发布和值班盯守兜底。",
+      "how_to_read": [
+        "四段大写标题串起全图，MERGING 那格只有 Merge queue，全图共 9 个节点。",
+        "开 PR 前只有一步：Claude 跑 tests、build、linter；另一个智能体用新上下文看 diff。",
+        "每个 PR 上依次是 Required CI、Claude code review、Security review——图上按流水线实际发生的顺序排；正文按章节编号讲，先讲 AI 审查再讲 CI，两处顺序不同不是笔误。",
+        "唯一橙色菱形是 Risk-based approval，图例写 a person decides，只这一步由人定档。",
+        "之后 Behind a flag → Gradual release，坏了就 fix forward 或回退。"
+      ],
+      "takeaway_zh": "人只在橙色菱形那一步出现，其余交给自动检查与快速回退。"
+    },
+    {
+      "id": "figB",
+      "alt_en": "FIG B: Layers, not one gate",
+      "title_zh": "是层层设防，不是一道闸门",
+      "caption_zh": "六层检查画成六块带孔的板子：每层都有漏洞，但漏洞位置各不相同，所以很少有改动能一路漏到底。漏下去的问题被最底下那道 fast rollback 弧线接住。副标题也点明口径：六层检查，回滚在它们之下。",
+      "how_to_read": [
+        "六块灰板，左上 problems in：橙点是问题，白椭圆是每层不同的漏点。",
+        "问题有的在 required CI 就被拦下，有的要一路漏到最底才被弧线接住。",
+        "右侧标签自上而下：verification、required CI、AI review、security review；",
+        "再往下是 human approval、merge queue + flags，最底是那道弧线 fast rollback。",
+        "副标题说 Six layers of checks，rollback 在六层之下，不是第七层。"
+      ],
+      "takeaway_zh": "每层都会漏，关键不是找万无一失的闸门，而是漏了能快速接住。"
+    },
+    {
+      "id": "figC",
+      "alt_en": "FIG C",
+      "title_zh": "按风险档位决定几个人批",
+      "caption_zh": "原文这张图只有代号 FIG C，没有标题也没有图注。内容是三行表格 RISK / EXAMPLES / HUMAN APPROVALS：改动分 Low、Medium、High 三档，对应 0、1、2 个真人批准。",
+      "how_to_read": [
+        "表头三列 RISK / EXAMPLES / HUMAN APPROVALS：风险档、典型例子、要几个真人批准。",
+        "Low 的例子是 Docs、copy、internal-only features 和藏在开关后的增量改动。",
+        "Low 要 0 人：自动审查与安全检查都 green 之后才能合。",
+        "Medium 含 caching、auto-updater、system prompts，要 One person 批。",
+        "High 是最危险代码加一小撮总要两人批的路径，批准数 Two people。"
+      ],
+      "takeaway_zh": "低风险可以零人批、高风险要两人，批准数由档位算，不由头衔算。"
+    },
+    {
+      "id": "figD",
+      "alt_en": "FIG D: Our incidents are the eval",
+      "title_zh": "用事故做评测题库",
+      "caption_zh": "图分上下两条链：上面把每次事故或撤销变成专家核对过的用例、收进题库；下面改动审查系统后每天拿整个题库重跑，分数涨了就留下、不涨就丢掉，再进入下一次改动，闭合成一个循环。",
+      "how_to_read": [
+        "Incident or revert → Expert-checked case → Added to the set。",
+        "小字说前者是 a change that broke something，每条事故加一个用例。",
+        "下半：Change the reviewer → Daily eval run，逐条用例打分。",
+        "Daily eval run 是橙点，后面 Score went up? 决定 keep it / drop it。",
+        "底部箭头 next change 回到起点；Added to the set 有条线汇进 Daily eval run。"
+      ],
+      "takeaway_zh": "每次事故都变成一道考题，改一次审查系统就重考一次，让分数说话。"
+    },
+    {
+      "id": "figE",
+      "alt_en": "FIG E: Review that converges",
+      "title_zh": "会收敛的审查",
+      "caption_zh": "三组横条比较收敛改造前后的内部拉取请求：一轮就过从 65% 升到 78%，要五轮以上从 8.9% 降到 1.5%，平均轮数从 2.08 降到 1.32；灰条 before，橙条 after。",
+      "how_to_read": [
+        "灰条是 before、橙条是 after the convergence work；数字直接标在条尾，图上没有坐标轴。",
+        "Pass after one review and fix round：65% → 78%，一轮就过的比例明显变高。",
+        "Need five or more rounds：8.9% → 1.5%，长尾被压到原来的六分之一左右。",
+        "Mean reviews to pass：2.08 → 1.32，平均要审的次数也降下来了。",
+        "副标题限定口径是 Internal pull requests，不是全部 PR，读数字时别扩大范围。"
+      ],
+      "takeaway_zh": "收敛的目标不是审得更狠，而是让审查更快停下来。"
+    },
+    {
+      "id": "figF",
+      "alt_en": "FIG F: If machines do most of the reading, how does anyone learn the code?",
+      "title_zh": "机器读代码，人怎么学代码",
+      "caption_zh": "当大部分阅读由机器完成，团队改用「就这一块去问 Claude」来学习：点选代码库里的一个小切片，让它几分钟内写出一份贴合当下代码的讲解；有人更进一步，让它做个小工具把这块可视化出来。图底对比了两种学法的价值。",
+      "how_to_read": [
+        "The codebase 一片方格，只有 2×2 四块橙色点亮，标注 managed settings。",
+        "中间：Ask Claude about exactly that slice，例子问 managed settings。",
+        "右上 Claude writes an explainer：几分钟产出，反映当下的代码。",
+        "虚线标 SOME GO A STEP FURTHER：Claude builds a small artifact。",
+        "读琐碎 diff teaches you almost nothing，模块讲解 teaches you a lot。"
+      ],
+      "takeaway_zh": "学代码的入口从读别人的 diff，换成让 Claude 讲你要改的那一块。"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "figures": [
+    {
+      "id": "fig1",
+      "alt_en": "",
+      "title_zh": "AI 原生 SDLC：八个阶段仍在一圈里",
+      "caption_zh": "橙色闭环：Ideation、Requirements、Plan、Code、Test、Deploy、Monitor 顺时针排开，Governance 横跨全程，中心写 Claude-powered cycle。",
+      "how_to_read": [
+        "右上 Legend：橙色=Transformed by Claude，说明多数阶段已由 Claude 接管。",
+        "绿点标 8、写 Governance (cross-cutting)：治理横跨全程，正文该节讲它。",
+        "中心 Claude-powered cycle：整圈由 Claude 驱动，环从左侧 Ideation 起顺时针走。",
+        "阶段名仍是 Plan、Code、Test、Deploy、Monitor：正文明说这套骨架不陌生。",
+        "右侧 KEY INSIGHT：Skills 管住每个 agent-led 阶段，Hooks 守关键人工审批。"
+      ],
+      "takeaway_zh": "阶段名没变，变的是每环由 Claude 驱动，治理与钩子横跨全程。"
+    },
+    {
+      "id": "fig2",
+      "alt_en": "The process internally at Anthropic for an automated PSR.",
+      "title_zh": "自动化 PSR 怎么发起：一张三步操作卡",
+      "caption_zh": "原图注说的是 Anthropic 内部自动化 PSR 的流程，图本身却是发起一次 PSR 的三步操作卡：01 开仓库会话、02 运行 /psr、03 跟着提示走。",
+      "how_to_read": [
+        "左卡 01 Open a session in your repo：会话要开在待评审项目的仓库里。",
+        "中卡 02 Run the command：输入框只有 /psr，要指向 PR、设计文档或讨论串。",
+        "右卡 03 Follow the prompts：Claude 带你走完 intake、追问和 mitigations。",
+        "对照正文：卡片讲怎么发起，正文讲知识索引与 MITRE ATT&CK 的风险结论。"
+      ],
+      "takeaway_zh": "一次 /psr 就能发起 PSR，剩下的由 Claude 引导你走完。"
+    },
+    {
+      "id": "fig3",
+      "alt_en": "",
+      "title_zh": "规范怎么写进代码：一个四步闭环",
+      "caption_zh": "四张卡片围成一圈，中心写 Closed loop；编号 01 到 04 讲规范被写下来、被智能体读取、撞上新 bug 类、再改写回去，正是正文 Code 节的 closed loop。",
+      "how_to_read": [
+        "顶部 01 Best practices are encoded：规范一次写进文件，反复复用。",
+        "右侧 02 Compliant by default：Agents read those files，代码一写下就合规。",
+        "底部 03 A new bug class surfaces：智能体撞上规范没覆盖的 failure mode。",
+        "左侧 04 The source of truth updates：改源文件，这类 bug 不再复发。",
+        "中心 Closed loop 表示回到 01：新问题变成新规范，四步转成一圈。"
+      ],
+      "takeaway_zh": "发现新 bug 就改规范文件，下一轮生成的代码自动免疫。"
+    },
+    {
+      "id": "fig4",
+      "alt_en": "",
+      "title_zh": "告警分诊智能体：三个权限，一道硬边界",
+      "caption_zh": "线上告警触发后，中间 PERMISSION BOUNDARY 框里是 Alert triage agent；部署到生产在 HARD BOUNDARY 之外完成。",
+      "how_to_read": [
+        "最左 An alert fires in production：告警一响，箭头交给中间智能体。",
+        "虚线框顶写 PERMISSION BOUNDARY：框内是单用途 system account，只有三项权限。",
+        "三个胶囊是权限全集，含 Access production logs，但不含部署。",
+        "「When the alert fires, it starts:」下列四项：查日志、定根因、写复盘、起草补丁。",
+        "右侧 HARD BOUNDARY 带锁：Deploy to production 在框外，不能由它推送。"
+      ],
+      "takeaway_zh": "它能查、能写、能起草补丁，但上线这一步永远在权限边界之外。"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+ "id": "intro",
+ "num": "00",
+ "level": 0,
+ "gist_zh": "Claude 的 Research 功能能跨网页、Google Workspace 和各种集成搜索，帮人完成复杂任务。这篇文章复盘的是这套多智能体系统从原型到生产的经验：一个负责规划的智能体，把并行的子智能体派出去同时搜索。作者先给结论：多智能体在需要并行探索的开放式研究上最有用，但代价是烧掉多得多的 token。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Claude now has <a data-link='L1'>Research capabilities</a> that allow it to search across the web, Google Workspace, and any integrations to accomplish complex tasks.",
+     "Claude 现在具备了<a data-link='L1'>研究能力</a>：可以跨网页、Google Workspace 以及任何集成进行搜索，来完成复杂任务。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The journey of this multi-agent system from prototype to production taught us critical lessons about system architecture, tool design, and prompt engineering.",
+     "这套多智能体系统从原型到生产的历程，让我们在系统架构、工具设计和提示工程上学到了关键的经验教训。"
+    ],
+    [
+     "A multi-agent system consists of multiple agents (LLMs autonomously using tools in a loop) working together.",
+     "多智能体系统由多个协同工作的智能体组成——这里的智能体，指自主地在一个循环里使用工具的大语言模型（LLM）。"
+    ],
+    [
+     "Our Research feature involves an agent that plans a research process based on user queries, and then uses tools to create parallel agents that search for information simultaneously.",
+     "我们的 Research 功能里有一个智能体：它先根据用户的提问规划研究流程，然后用工具创建出多个并行的智能体，同时去搜索信息。"
+    ],
+    [
+     "Systems with multiple agents introduce new challenges in agent coordination, evaluation, and reliability.",
+     "含有多个智能体的系统，会在智能体协调、评测和可靠性方面带来新的挑战。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This post breaks down the principles that worked for us—we hope you'll find them useful to apply when building your own multi-agent systems.",
+     "本文拆解了那些对我们确实管用的原则——希望你在搭建自己的多智能体系统时，也能用得上。"
+    ]
+   ]
+  }
+ ]
+}

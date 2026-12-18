@@ -1,0 +1,223 @@
+{
+  "id": "journey",
+  "num": "03",
+  "level": 2,
+  "head_en": "What's the journey of a change?",
+  "head_zh": "一次改动要走过哪些环节？",
+  "gist_zh": "从这里开始逐层拆解一次改动：验证前置 → AI 审查 → 安全审查 → 阻断式 CI → 按风险分级的人审 → 合并队列与功能开关 → 快速回滚。注意「六层」与编号到第 7 项的口径差。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "A typical change, whether it's from an engineer's laptop or a Claude session in Slack, goes through multiple layers of review.",
+          "一次典型的改动，不管起点是工程师的笔记本，还是 Slack 里的一个 Claude 会话，都要经过多层审查。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "figA"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Above is the typical Claude Code change, from the author's environment to production.",
+          "上图就是 Claude Code 里一次典型改动的路径：从作者的环境一直到生产环境。"
+        ],
+        [
+          "Most of this process is automated, with human attention focused on the risky part.",
+          "这个过程大部分是自动化的，人的注意力集中在有风险的那一段。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We have six layers of checks with a rollback mechanism to handle any issues that get through.<sup class='tn' data-note='N2'>2</sup>",
+          "我们有六层检查，外加一套回滚（rollback）机制，用来兜住漏过去的问题。<sup class='tn' data-note='N2'>2</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "figB"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Each layer catches some bugs while missing others.",
+          "每一层都能抓住一些 bug，也都会漏掉另一些。"
+        ],
+        [
+          "Few bugs get through all of the layers, and if some do, we have a rollback mechanism in place.",
+          "很少有 bug 能穿过所有层；万一真有，我们还有一套回滚机制兜底。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "1. Pre-PR verification:",
+      "zh": "1. PR 之前的验证："
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Most of our review is done before we create a PR.",
+          "我们的大部分审查，发生在创建 PR 之前。"
+        ],
+        [
+          "We ask Claude to do something runnable, such as running tests, the build, or comparing a screenshot to the design.",
+          "我们会要求 Claude 做一件能跑起来的事，比如跑测试、跑构建，或者把截图和设计稿比一比。"
+        ],
+        [
+          "Instead of saying the task is done, we ask it to show us the result.",
+          "我们不会让它说「任务完成了」，而是让它把结果拿给我们看。"
+        ],
+        [
+          "Then, a subagent reviews the diff with fresh context.",
+          "然后，由一个子智能体（subagent）在全新的上下文里审查这份差异（diff）。"
+        ],
+        [
+          "Both these strategies are part of our <a data-link='L2'>guide to best practices</a>.",
+          "这两种做法都写进了我们的<a data-link='L2'>最佳实践指南</a>。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Before opening a PR, many of us also run a handful of internal skills -- bug hunting, diff reduction, end-to-end validation, and checking our UI changes against our design guidelines.",
+          "在开 PR 之前，我们当中很多人还会跑几个内部技能（skill）——找 bug、把 diff 缩小、端到端验证，以及拿 UI 改动去对照设计规范。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "According to Boris Cherny, who created Claude Code, equipping Claude with a <a data-link='L3'>verification process</a> is probably the biggest key to higher quality outcomes.",
+          "据 Claude Code 的创建者 Boris Cherny 说，给 Claude 配上一套<a data-link='L3'>验证流程</a>，很可能是拿到更高质量结果最关键的一环。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "He estimates that a verification process improves the quality of Claude's output by a factor of two to three.",
+          "他估计，一套验证流程能把 Claude 产出的质量提高到原来的两到三倍。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The verification process for any given domain can be very different:",
+          "不同领域的验证流程可以很不一样："
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Sometimes it's as simple as running a bash command.",
+          "有时简单到跑一条 bash 命令。"
+        ],
+        [
+          "Sometimes it's running a test suite.",
+          "有时是跑一整套测试。"
+        ],
+        [
+          "Sometimes it's testing the app in a browser or phone simulator.",
+          "有时是在浏览器或手机模拟器里把应用跑起来试。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "If the automated reviewer is consistently flagging the same issue, we fix it at the source -- via the skill itself, a lint rule, or updating documentation files like:",
+          "如果自动审查器反复报同一个问题，我们就从源头修——改那个技能本身、加一条 lint 规则，或者更新这类文档文件："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "CLAUDE.md -- The project description file that you can use to give Claude context about the project (technology stack, conventions, goals, non-goals).",
+            "CLAUDE.md——项目描述文件。你可以用它给 Claude 交代项目背景（技术栈、约定、目标、非目标）。"
+          ],
+          [
+            "Claude Code pulls this file in for every single review, so we keep it brief for large codebases and reference the rest of the documentation here.",
+            "Claude Code 每一次审查都会把这份文件读进来，所以在大型代码库里我们把它写得简短，其余内容在这里用链接指到别的文档。"
+          ],
+          [
+            "When code breaks a convention in this file, or an update makes something in it out of date, the reviewer flags it.",
+            "当代码违反了这个文件里的约定，或者某次更新让它过时了，审查器就会把它标出来。"
+          ]
+        ],
+        [
+          [
+            "REVIEW.md -- The file where code owners tell the reviewer what matters in their part of the code.",
+            "REVIEW.md——代码所有者告诉审查器「我这个部分什么最重要」的那份文件。"
+          ],
+          [
+            "We separately verify whether the reviewer is actually following these guidelines.",
+            "我们会另外验证：审查器是否真的在遵守这些指引。"
+          ],
+          [
+            "Good ones are brief and focus on:",
+            "好的 REVIEW.md 都很短，聚焦在："
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Defining project failure (the docs should not lie; the config should not misroute)",
+            "界定什么算项目失败（文档不能撒谎，配置不能把请求导错地方）"
+          ]
+        ],
+        [
+          [
+            "Limiting nitpicking",
+            "限制吹毛求疵"
+          ]
+        ],
+        [
+          [
+            "Defining ignored paths",
+            "界定哪些路径忽略不看"
+          ]
+        ],
+        [
+          [
+            "Requiring file + line reference, not guessing filenames",
+            "要求给出文件 + 行号，不能靠猜文件名"
+          ]
+        ],
+        [
+          [
+            "Requiring top-level summary including count and clear statement of \"no issues\"",
+            "要求给出顶层总结，包含问题数量，并明确写出「没有问题」"
+          ]
+        ]
+      ],
+      "depth": 1
+    }
+  ]
+}

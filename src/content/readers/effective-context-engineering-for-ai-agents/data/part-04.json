@@ -1,0 +1,425 @@
+{
+ "id": "retrieval",
+ "num": "04",
+ "level": 2,
+ "head_en": "Context retrieval and agentic search",
+ "head_zh": "上下文检索与智能体式搜索",
+ "gist_zh": "上下文检索正在「提前算好的嵌入检索」之上，再加一层「按需」（just in time）策略：智能体只保留文件路径、查询、链接等轻量标识，用到时再取；元数据（文件名、层级、时间戳）本身也是信号。好处是渐进式披露，代价是更慢、更依赖好的工具和引导。对超长任务，原文给了三种武器：上下文压缩、结构化笔记（含「记忆工具」与 Claude 玩宝可梦的例子）、子智能体架构。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "In <a data-link='L10'>Building effective AI agents</a>, we highlighted the differences between LLM-based workflows and agents.",
+     "在<a data-link='L10'>Building effective AI agents</a>一文中，我们强调了基于 LLM 的工作流与智能体之间的区别。"
+    ],
+    [
+     "Since we wrote that post, we’ve gravitated towards a <a data-link='L11'>simple definition</a> for agents: LLMs autonomously using tools in a loop.",
+     "自从写下那篇文章之后，我们越来越倾向于一个关于智能体的<a data-link='L11'>简单定义</a>：LLM 在循环中自主地使用工具。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Working alongside our customers, we’ve seen the field converging on this simple paradigm.",
+     "在与客户合作的过程中，我们看到整个领域正在向这个简单的范式收敛。"
+    ],
+    [
+     "As the underlying models become more capable, the level of autonomy of agents can scale: smarter models allow agents to independently navigate nuanced problem spaces and recover from errors.",
+     "随着底层模型能力增强，智能体的自主程度也可以相应提高：更聪明的模型能让智能体独立地在微妙的问题空间里摸索，并从错误中恢复。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "We’re now seeing a shift in how engineers think about designing context for agents.",
+     "我们现在看到，工程师为智能体设计上下文时的思路正在发生转变。"
+    ],
+    [
+     "Today, many AI-native applications employ some form of embedding-based pre-inference time retrieval to surface important context for the agent to reason over.<sup class='tn' data-note='N6'>6</sup>",
+     "今天，许多原生 AI 应用会采用一些基于嵌入（embedding）、在推理之前完成的检索，把重要的上下文先找出来供智能体推理。<sup class='tn' data-note='N6'>6</sup>"
+    ],
+    [
+     "As the field transitions to more agentic approaches, we increasingly see teams augmenting these retrieval systems with “just in time” context strategies.",
+     "随着领域转向更「智能体化」的做法，我们看到越来越多的团队用「按需上下文」策略——只在用到时才去取——来增强这些检索系统。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Rather than pre-processing all relevant data up front, agents built with the “just in time” approach maintain lightweight identifiers (file paths, stored queries, web links, etc.) and use these references to dynamically load data into context at runtime using tools.",
+     "用「按需上下文」方法构建的智能体，不会预先处理所有相关数据，而是只保留轻量的标识符（文件路径、已保存的查询、网页链接等），并用这些引用在运行时通过工具把数据动态载入上下文。"
+    ],
+    [
+     "Anthropic’s agentic coding solution <a data-link='L12'>Claude Code</a> uses this approach to perform complex data analysis over large databases.",
+     "Anthropic 的智能体编程方案 <a data-link='L12'>Claude Code</a> 就用这种方法，在大型数据库上做复杂的数据分析。"
+    ],
+    [
+     "The model can write targeted queries, store results, and leverage Bash commands like head and tail to analyze large volumes of data without ever loading the full data objects into context.",
+     "模型可以编写有针对性的查询、保存结果，并利用 head、tail 这类 Bash 命令来分析大量数据，而无需把完整的数据对象加载进上下文。"
+    ],
+    [
+     "This approach mirrors human cognition: we generally don’t memorize entire corpuses of information, but rather introduce external organization and indexing systems like file systems, inboxes, and bookmarks to retrieve relevant information on demand.",
+     "这种方法模仿了人类的认知：我们通常不会把整座信息库都背下来，而是建立文件系统、收件箱、书签这类外部组织和索引系统，在需要时按需取回相关信息。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Beyond storage efficiency, the metadata of these references provides a mechanism to efficiently refine behavior, whether explicitly provided or intuitive.",
+     "除了存储效率之外，这些引用的元数据还提供了一种高效细化行为的机制——不管这些元数据是显式给出的，还是凭直觉就能读出来的。"
+    ],
+    [
+     "To an agent operating in a file system, the presence of a file named <code>test_utils.py</code> in a <code>tests</code> folder implies a different purpose than a file with the same name located in <code>src/core_logic/</code><span class='typo' data-typo='1'> Folder hierarchies</span>, naming conventions, and timestamps all provide important signals that help both humans and agents understand how and when to utilize information.",
+     "对在文件系统里工作的智能体来说，一个位于 <code>tests</code> 文件夹、名叫 <code>test_utils.py</code> 的文件，其用途显然不同于藏在 <code>src/core_logic/</code> 目录里的同名文件。文件夹的层级、命名惯例和时间戳都会提供重要信号，帮助人和智能体理解该如何、以及在什么时候使用这些信息。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Letting agents navigate and retrieve data autonomously also enables progressive disclosure—in other words, allows agents to incrementally discover relevant context through exploration.",
+     "让智能体自主地浏览和取回数据，还带来了渐进式披露——换句话说，它让智能体能够通过探索，逐步发现相关的上下文。"
+    ],
+    [
+     "Each interaction yields context that informs the next decision: file sizes suggest complexity; naming conventions hint at purpose; timestamps can be a proxy for relevance.",
+     "每一次交互都会产生能帮助下一步决策的上下文：文件大小暗示复杂度；命名惯例暗示用途；时间戳可以充当相关性的代理指标。"
+    ],
+    [
+     "Agents can assemble understanding layer by layer, maintaining only what's necessary in working memory and leveraging note-taking strategies for additional persistence.",
+     "智能体能够一层一层地拼出理解，在工作记忆里只保留必要的信息，并用记笔记的策略来获得额外的持久性。"
+    ],
+    [
+     "This self-managed context window keeps the agent focused on relevant subsets rather than drowning in exhaustive but potentially irrelevant information.",
+     "这种自我管理的上下文窗口，让智能体专注于相关的那部分信息，而不是淹没在详尽却可能无关的信息里。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Of course, there's a trade-off: runtime exploration is slower than retrieving pre-computed data.",
+     "当然，这中间有权衡：运行时探索比检索预先计算好的数据要慢。"
+    ],
+    [
+     "Not only that, but opinionated and thoughtful engineering is required to ensure that an LLM has the right tools and heuristics for effectively navigating its information landscape.",
+     "不仅如此，还需要有主见、用心的工程工作，才能确保 LLM 拥有合适的工具和启发式，能在它的信息地形里有效地辨路。"
+    ],
+    [
+     "Without proper guidance, an agent can waste context by misusing tools, chasing dead-ends, or failing to identify key information.",
+     "没有恰当的指引，智能体可能会因为误用工具、钻死胡同，或没能识别出关键信息而浪费上下文。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In certain settings, the most effective agents might employ a hybrid strategy, retrieving some data up front for speed, and pursuing further autonomous exploration at its discretion.",
+     "在某些场景下，最有效的智能体可能采用混合策略：先预先载入一些数据以换取速度，再按自己的判断做进一步的自主探索。"
+    ],
+    [
+     "The decision boundary for the ‘right’ level of autonomy depends on the task.",
+     "「合适的自主程度」这条线划在哪里，取决于任务。"
+    ],
+    [
+     "Claude Code is an agent that employs this hybrid model: <a data-link='L13'>CLAUDE.md</a> files are naively dropped into context up front, while primitives like glob and grep allow it to navigate its environment and retrieve files just-in-time, effectively bypassing the issues of stale indexing and complex syntax trees.<sup class='tn' data-note='N7'>7</sup>",
+     "Claude Code 就是采用这种混合模式的智能体：<a data-link='L13'>CLAUDE.md</a> 文件会被原样丢进上下文的开头，而 glob 和 grep 这类基础工具则让它能浏览自己的环境、只在需要时取回文件，从而绕开了索引过期和语法树复杂的问题。<sup class='tn' data-note='N7'>7</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The hybrid strategy might be better suited for contexts with less dynamic content, such as legal or finance work.",
+     "对于内容动态性不那么强的场景，比如法律或金融工作，混合策略可能更合适。"
+    ],
+    [
+     "As model capabilities improve, agentic design will trend towards letting intelligent models act intelligently, with progressively less human curation.",
+     "随着模型能力提升，智能体设计会越来越倾向于让聪明的模型自己聪明地行事，人为的策展逐步减少。"
+    ],
+    [
+     "Given the rapid pace of progress in the field, \"do the simplest thing that works\" will likely remain our best advice for teams building agents on top of Claude.",
+     "鉴于这个领域进展飞快，「做最简单、能跑通的事」很可能仍然是我们给基于 Claude 构建智能体的团队的最佳建议。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Context engineering for long-horizon tasks",
+   "zh": "面向长时程任务的上下文工程"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Long-horizon tasks require agents to maintain coherence, context, and goal-directed behavior over sequences of actions where the token count exceeds the LLM’s context window.",
+     "长时程任务要求智能体在一连串动作中保持连贯、上下文和目标导向，而其中累计的 token 数会超出 LLM 的上下文窗口。"
+    ],
+    [
+     "For tasks that span tens of minutes to multiple hours of continuous work, like large codebase migrations or comprehensive research projects, agents require specialized techniques to work around the context window size limitation.",
+     "对于持续几十分钟到好几小时的任务——比如大型代码库迁移或全面调研项目——智能体需要专门的技术来绕过上下文窗口大小的限制。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Waiting for larger context windows might seem like an obvious tactic.",
+     "坐等更大的上下文窗口，看起来像是一个显而易见的策略。"
+    ],
+    [
+     "But it's likely that for the foreseeable future, context windows of all sizes will be subject to context pollution and information relevance concerns—at least for situations where the strongest agent performance is desired.",
+     "但在可预见的未来，各种大小的上下文窗口很可能都会受到上下文污染和信息相关性问题的困扰——至少在你追求最强智能体表现时是这样。"
+    ],
+    [
+     "To enable agents to work effectively across extended time horizons, we've developed a few techniques that address these context pollution constraints directly: compaction, structured note-taking, and multi-agent architectures.",
+     "为了让智能体能在更长的时间跨度上有效工作，我们发展了几种直接应对这些上下文污染约束的技术：上下文压缩、结构化笔记和多智能体架构。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Compaction",
+   "zh": "上下文压缩"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Compaction is the practice of taking a conversation nearing the context window limit, summarizing its contents, and reinitiating a new context window with the summary.",
+     "上下文压缩（compaction）的做法是：拿一段快要撞到上下文窗口上限的对话，把它的内容总结成摘要，再用这份摘要开启一个新的上下文窗口。"
+    ],
+    [
+     "Compaction typically serves as the first lever in context engineering to drive better long-term coherence.",
+     "上下文压缩通常是上下文工程里用来提升长期连贯性的第一个杠杆。"
+    ],
+    [
+     "At its core, compaction distills the contents of a context window in a high-fidelity manner, enabling the agent to continue with minimal performance degradation.",
+     "从根本上说，上下文压缩会以高保真度提炼上下文窗口的内容，让智能体能在性能下降最小的情况下继续工作。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In Claude Code, for example, we implement this by passing the message history to the model to summarize and compress the most critical details.",
+     "以 Claude Code 为例，我们把消息历史交给模型，让它总结并压缩出最关键的细节，以此实现压缩。"
+    ],
+    [
+     "The model preserves architectural decisions, unresolved bugs, and implementation details while discarding redundant tool outputs or messages.",
+     "模型会保留架构决策、未解决的 bug 和实现细节，同时丢弃冗余的工具输出或消息。"
+    ],
+    [
+     "The agent can then continue with this compressed context plus the five most recently accessed files.",
+     "然后智能体带着这份压缩后的上下文，再加上最近访问过的 5 个文件，继续工作。"
+    ],
+    [
+     "Users get continuity without worrying about context window limitations.",
+     "用户得到了连续性，又不必操心上下文窗口的限制。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The art of compaction lies in the selection of what to keep versus what to discard, as overly aggressive compaction can result in the loss of subtle but critical context whose importance only becomes apparent later.",
+     "压缩的艺术在于挑选：什么该留、什么该丢；因为过于激进的压缩会丢掉一些微妙却关键的上下文，它们的重要性往往只有后来才显现。"
+    ],
+    [
+     "For engineers implementing compaction systems, we recommend carefully tuning your prompt on complex agent traces.",
+     "对于要搭建压缩系统的工程师，我们建议在复杂的智能体轨迹上仔细调校你的提示词。"
+    ],
+    [
+     "Start by maximizing recall to ensure your compaction prompt captures every relevant piece of information from the trace, then iterate to improve precision by eliminating superfluous content.",
+     "先最大化召回，确保压缩提示词能捕捉到轨迹里每一条相关信息；然后再迭代，通过剔除多余内容来提高精确率。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "An example of low-hanging superfluous content is clearing tool calls and results – once a tool has been called deep in the message history, why would the agent need to see the raw result again?<sup class='tn' data-note='N8'>8</sup>",
+     "一个显而易见的冗余内容例子，是清理工具调用和工具结果——一旦某个工具调用已经埋在消息历史的深处，智能体为什么还需要再看一遍原始结果呢？<sup class='tn' data-note='N8'>8</sup>"
+    ],
+    [
+     "One of the safest lightest touch forms of compaction is tool result clearing, most recently launched as a <a data-link='L14'>feature on the Claude Developer Platform</a>.<sup class='tn' data-note='N9'>9</sup>",
+     "最安全、改动最轻的一种压缩方式，就是清理工具结果；它最近作为<a data-link='L14'>Claude 开发者平台上的功能</a>推出。<sup class='tn' data-note='N9'>9</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Structured note-taking",
+   "zh": "结构化笔记"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Structured note-taking, or agentic memory, is a technique where the agent regularly writes notes persisted to memory outside of the context window.",
+     "结构化笔记，也叫智能体记忆，是一种让智能体定期写笔记、把笔记持久保存在上下文窗口之外的记忆里的技术。"
+    ],
+    [
+     "These notes get pulled back into the context window at later times.",
+     "这些笔记会在之后的某个时刻被重新拉回上下文窗口。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This strategy provides persistent memory with minimal overhead.",
+     "这种策略以最小的开销提供了持久记忆。"
+    ],
+    [
+     "Like Claude Code creating a to-do list, or your custom agent maintaining a NOTES.md file, this simple pattern allows the agent to track progress across complex tasks, maintaining critical context and dependencies that would otherwise be lost across dozens of tool calls.",
+     "就像 Claude Code 会创建待办清单，或你的自定义智能体会维护一个 NOTES.md 文件一样，这种简单的模式让智能体能在复杂任务中跟踪进度，保住那些否则会在几十次工具调用之间丢失的关键上下文和依赖关系。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<a data-link='L15'>Claude playing Pokémon</a> demonstrates how memory transforms agent capabilities in non-coding domains.",
+     "<a data-link='L15'>Claude 玩《宝可梦》</a>展示了记忆如何改变智能体在非编程领域的能力。"
+    ],
+    [
+     "The agent maintains precise tallies across thousands of game steps—tracking objectives like \"for the last 1,234 steps I've been training my Pokémon in Route 1, Pikachu has gained 8 levels toward the target of 10.\"",
+     "这个智能体会在数千个游戏步骤之间维持精确的统计——跟踪诸如「过去 1,234 步我一直在 1 号道路训练宝可梦，皮卡丘已经升了 8 级，目标是 10 级」这样的目标。"
+    ],
+    [
+     "Without any prompting about memory structure, it develops maps of explored regions, remembers which key achievements it has unlocked, and maintains strategic notes of combat strategies that help it learn which attacks work best against different opponents.",
+     "没有任何关于记忆结构的提示，它就自发地画出已探索区域的地图、记住自己解锁了哪些关键成就，还维护着战斗策略笔记，帮它弄清面对不同对手时哪些招式最有效。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "After context resets, the agent reads its own notes and continues multi-hour training sequences or dungeon explorations.",
+     "上下文重置之后，智能体读一读自己写的笔记，就能继续好几个小时的训练序列或地下城探索。"
+    ],
+    [
+     "This coherence across summarization steps enables long-horizon strategies that would be impossible when keeping all the information in the LLM’s context window alone.",
+     "这种跨越一次次摘要的连贯性，让长时程策略成为可能；如果只把全部信息留在 LLM 的上下文窗口里，这是做不到的。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "As part of our <a data-link='L16'>Sonnet 4.5 launch</a>, we released <a data-link='L14'>a memory tool</a> in public beta on the Claude Developer Platform that makes it easier to store and consult information outside the context window through a file-based system.",
+     "作为 <a data-link='L16'>Sonnet 4.5 发布</a>的一部分，我们在 Claude 开发者平台上公测推出了<a data-link='L14'>一个记忆工具</a>：它通过一套基于文件的系统，让人们在上下文窗口之外存储和查阅信息变得更容易。"
+    ],
+    [
+     "This allows agents to build up knowledge bases over time, maintain project state across sessions, and reference previous work without keeping everything in context.",
+     "这让智能体能随着时间积累知识库、跨会话维护项目状态，并在引用先前工作时不必把所有东西都留在上下文里。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Sub-agent architectures",
+   "zh": "子智能体架构"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Sub-agent architectures provide another way around context limitations.",
+     "子智能体架构提供了另一种绕开上下文限制的办法。"
+    ],
+    [
+     "Rather than one agent attempting to maintain state across an entire project, specialized sub-agents can handle focused tasks with clean context windows.",
+     "不再让一个智能体试图维护整个项目的状态，而是让专门的子智能体带着干净的上下文窗口去处理聚焦的任务。"
+    ],
+    [
+     "The main agent coordinates with a high-level plan while subagents perform deep technical work or use tools to find relevant information.",
+     "主智能体用一份高层计划做协调，而子智能体负责深度的技术工作，或用工具查找相关信息。"
+    ],
+    [
+     "Each subagent might explore extensively, using tens of thousands of tokens or more, but returns only a condensed, distilled summary of its work (often 1,000-2,000 tokens).",
+     "每个子智能体可能展开大量探索，用掉数万甚至更多 token，但只交回一份经过压缩、提炼的工作摘要（往往 1,000-2,000 token）。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This approach achieves a clear separation of concerns—the detailed search context remains isolated within sub-agents, while the lead agent focuses on synthesizing and analyzing the results.",
+     "这种方法实现了清晰的关注点分离：详细的搜索上下文隔离在子智能体内部，主导智能体则专注于综合和分析结果。"
+    ],
+    [
+     "This pattern, discussed in <a data-link='L17'>How we built our multi-agent research system</a>, showed a substantial improvement over single-agent systems on complex research tasks.",
+     "这种模式在<a data-link='L17'>How we built our multi-agent research system</a>一文中有过讨论；在复杂研究任务上，它相比单智能体系统有显著的提升。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The choice between these approaches depends on task characteristics.",
+     "在这几种方法之间怎么选，取决于任务的特点。"
+    ],
+    [
+     "For example:",
+     "举例来说："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Compaction maintains conversational flow for tasks requiring extensive back-and-forth;",
+      "需要大量来回往复的任务，用上下文压缩来保持对话流；"
+     ]
+    ],
+    [
+     [
+      "Note-taking excels for iterative development with clear milestones;",
+      "有清晰里程碑的迭代式开发，记笔记最拿手；"
+     ]
+    ],
+    [
+     [
+      "Multi-agent architectures handle complex research and analysis where parallel exploration pays dividends.",
+      "需要并行探索才能有回报的复杂研究与分析，则交给多智能体架构。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Even as models continue to improve, the challenge of maintaining coherence across extended interactions will remain central to building more effective agents.",
+     "即便模型继续进步，如何在延长的交互中保持连贯，仍将是构建更有效智能体的核心挑战。"
+    ]
+   ]
+  }
+ ]
+}

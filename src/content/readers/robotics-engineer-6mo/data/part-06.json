@@ -1,0 +1,1005 @@
+{
+ "id": "m3",
+ "num": "05",
+ "level": 2,
+ "head_en": "Month 3: Mechanical design, CAD and manufacturing your own parts",
+ "head_zh": "第 3 个月：机械设计、CAD 与自制零件",
+ "gist_zh": "这个月教你从数据手册出发，在 CAD 里把一个零件设计出来、选对材料打出来，还要真装得上。重点是完全约束的草图、量出来的真实间隙，以及执行器里的减速比与背隙。最容易踩的坑是想一次就做对——支架第一版装不上是正常的，把它改到能装，才是这一节要练的东西。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Your goal this month: design a part in CAD, manufacture it, and have it fit",
+     "这个月的目标：在 CAD 里设计一个零件，把它做出来，并且装得上。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This is the month that separates people who assemble kits from people who build robots",
+     "这个月把「组装套件的人」和「造机器人的人」分开。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Every robot you build after this will contain parts that exist only because you designed them, and being able to go from an idea to a physical bracket in an afternoon changes what projects are possible for you",
+     "之后你造的每一台机器人里，都会有一些零件只因为你设计过才存在；能在一个下午里把一个想法变成实打实的支架，会改变什么项目对你来说是可行的。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "What to learn",
+   "zh": "要学什么"
+  },
+  {
+   "t": "h3",
+   "en": "1. CAD",
+   "zh": "1. CAD"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Pick one tool and go deep rather than sampling all of them",
+     "选一个工具往深里学，别挨个都试一遍。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Decision framework:",
+     "怎么选："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Onshape Free if you are happy designing in public. It runs in a browser, works on any machine including a Chromebook, and its assembly and mate system behaves the way robot joints actually behave. The catch is real: every document is public on the free tier",
+      "Onshape 免费版——只要你不介意公开设计。它跑在浏览器里，任何机器都能用，包括 Chromebook；它的装配和配合系统的行为方式，和机器人关节实际的行为方式一样。代价是真的：免费版里每个文档都是公开的。"
+     ]
+    ],
+    [
+     [
+      "Fusion Personal if you want CAM and 3D-print integration later. Free on a renewable 3-year term for non-commercial use under $1,000 a year of revenue, but with limited import and export file types",
+      "Fusion 个人版——如果你以后想要 CAM 和 3D 打印的集成。非商业用途、年收入低于 1,000 美元时免费，三年一期可续，但导入导出的文件格式有限制。"
+     ]
+    ],
+    [
+     [
+      "FreeCAD if you are somewhere cloud CAD or card payment is a problem, or you object to a licence that can be revoked. Version 1.1 landed in March 2026 and it is genuinely usable now",
+      "FreeCAD——如果你那里用云 CAD 或者刷卡付钱有困难，或者你反感那种可以被收回的授权。1.1 版在 2026 年 3 月发布，现在它是真的能用了。"
+     ]
+    ],
+    [
+     [
+      "SOLIDWORKS for Makers at $48/year if you want the industry-standard tool, with the caveat that native files are watermarked and will not open in commercial SOLIDWORKS",
+      "SOLIDWORKS for Makers，每年 48 美元——如果你想要行业标准工具。要注意：原生文件带水印，在商业版 SOLIDWORKS 里打不开。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Resources:",
+     "资源："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "1. Onshape Learning Center, Fundamentals: CAD (free with account)",
+     "1. Onshape 学习中心，基础篇：CAD（免费，注册账号即可）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L41'>https://learn.onshape.com/learning-paths/onshape-fundamentals-cad</a>",
+     "链接：<a data-link='L41'>https://learn.onshape.com/learning-paths/onshape-fundamentals-cad</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The only free structured CAD curriculum that ends in a credential you can put on a CV, and it ships a dedicated robotics-competition track",
+     "唯一免费又成体系的 CAD 课程，学完还能拿到一张可以写进简历的证书；它还专门开了一条机器人竞赛路线。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "2. Product Design Online, Learn Autodesk Fusion in 30 Days (free)",
+     "2. Product Design Online，《30 天学会 Autodesk Fusion》（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L42'>https://productdesignonline.com/learn-autodesk-fusion-360-in-30-days-official-course/</a>",
+     "链接：<a data-link='L42'>https://productdesignonline.com/learn-autodesk-fusion-360-in-30-days-official-course/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Thirty modelled objects in thirty days, which is the fastest route from never having opened CAD to confident parametric sketching",
+     "三十天建三十个模型，这是从「从没打开过 CAD」到「能自信地做参数化草图」最快的路。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "3. MangoJelly Solutions FreeCAD tutorials (free)",
+     "3. MangoJelly Solutions 的 FreeCAD 教程（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L43'>https://www.youtube.com/@MangoJellySolutions</a>",
+     "链接：<a data-link='L43'>https://www.youtube.com/@MangoJellySolutions</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The best FreeCAD teacher for makers, organised as short targeted lessons rather than one monolithic course",
+     "给创客讲 FreeCAD 讲得最好的老师，课程是短的、有针对性的单节课，而不是一整套大课。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "4. Protolabs Network, Design for 3D printing (free)",
+     "4. Protolabs Network，《面向 3D 打印的设计》（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L44'>https://www.hubs.com/knowledge-base/design-for-3d-printing/</a>",
+     "链接：<a data-link='L44'>https://www.hubs.com/knowledge-base/design-for-3d-printing/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The design-for-manufacture half of CAD: wall thickness, orientation, tolerances, supports, snap-fits, and when to use STL versus 3MF versus STEP",
+     "CAD 里「面向制造」的那一半：壁厚、摆放方向、公差、支撑、卡扣，以及什么时候用 STL、什么时候用 3MF、什么时候用 STEP。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "What to focus on:",
+     "重点盯住："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Fully constrained sketches, because an under-constrained sketch will move when you edit it later and ruin your day",
+      "完全约束的草图——约束不足的草图会在你之后改它的时候乱跑，毁掉你一天。"
+     ]
+    ],
+    [
+     [
+      "Parametric design driven by variables, so changing one dimension updates the whole part",
+      "用变量驱动的参数化设计，改一个尺寸，整个零件跟着更新。"
+     ]
+    ],
+    [
+     [
+      "Assemblies and mates that mirror real joints: revolute, slider, fixed",
+      "能对应真实关节的装配和配合：转动、滑动、固定。"
+     ]
+    ],
+    [
+     [
+      "Designing around hardware you actually own, starting from the servo's datasheet dimensions",
+      "围着你手上真有的硬件来设计，从舵机数据手册上的尺寸开始。"
+     ]
+    ],
+    [
+     [
+      "Exporting STEP for sharing and STL for printing, and knowing the difference",
+      "导出 STEP 用来分享、STL 用来打印，并且知道两者的区别。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: model a bracket that holds the exact servo you bought, with correctly sized screw holes and a shaft clearance, from the manufacturer's datasheet drawing rather than by eye.",
+     "动手任务：给你买的那只舵机建模一个支架，螺孔尺寸要对、轴要留出间隙；依据是厂家数据手册上的图，不是目测。"
+    ],
+    [
+     "Then print it and see if it fits, which it probably will not the first time, and that failure is the lesson",
+     "然后打印出来看装不装得上。第一次多半装不上，而这次失败就是这一课。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "2. 3D printing",
+   "zh": "2. 3D 打印"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Verified printer prices, September 2026:",
+     "核实过的打印机价格，2026 年 9 月："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Creality Ender-3 V3 SE, $199",
+      "Creality Ender-3 V3 SE，199 美元"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L45'>https://store.creality.com/products/ender-3-v3-se-3d-printer</a>",
+     "链接：<a data-link='L45'>https://store.creality.com/products/ender-3-v3-se-3d-printer</a>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Bambu Lab A1 mini, $219.99",
+      "Bambu Lab A1 mini，219.99 美元"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L46'>https://www.bestbuy.com/product/bambu-lab-a1-mini-3d-printer-silver/CZTZV9ZGGV</a>",
+     "链接：<a data-link='L46'>https://www.bestbuy.com/product/bambu-lab-a1-mini-3d-printer-silver/CZTZV9ZGGV</a>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Bambu Lab A1, $299.99, with the 256mm bed you will want for larger brackets",
+      "Bambu Lab A1，299.99 美元；256mm 的打印床，做更大的支架时你会需要它"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L47'>https://www.bestbuy.com/product/bambu-lab-a1-3d-printer-silver/CZW2ZH33H4</a>",
+     "链接：<a data-link='L47'>https://www.bestbuy.com/product/bambu-lab-a1-3d-printer-silver/CZW2ZH33H4</a>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Creality K1C, $369, enclosed and hardened for carbon-fibre filaments",
+      "Creality K1C，369 美元；封闭机身，硬化喷嘴，能吃碳纤维耗材"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L48'>https://store.creality.com/products/k1c-3d-printer</a>",
+     "链接：<a data-link='L48'>https://store.creality.com/products/k1c-3d-printer</a>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Bambu Lab P1S, $799, enclosed CoreXY for ABS and ASA",
+      "Bambu Lab P1S，799 美元；封闭式 CoreXY，用来打 ABS 和 ASA"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L49'>https://us.store.bambulab.com/products/p1s</a>",
+     "链接：<a data-link='L49'>https://us.store.bambulab.com/products/p1s</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Filament, and when to use each:",
+     "耗材，以及每种什么时候用："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "PLA and PLA+ for prototype brackets, jigs, and the SO-101 arm itself, which specifies PLA+ at 15% infill and 0.2mm layers. Stiffest of the easy materials, and it creeps under sustained load and softens around 55 to 60°C",
+      "PLA 和 PLA+：做原型支架、夹具，还有 SO-101 手臂本身——它指定用 PLA+，15% 填充、0.2mm 层高。它是好打的材料里最硬的，但在持续受力下会蠕变，55 到 60°C 左右开始软化。"
+     ]
+    ],
+    [
+     [
+      "PETG for the default real robot part: chassis plates, gearbox housings, servo mounts, anything that must survive a drop. Tough with far better layer adhesion than PLA, and stringy",
+      "PETG：真正要用的机器人零件的默认选择——底盘板、减速箱壳体、舵机安装座，任何必须摔一下还活着的东西。韧，层间结合远好过 PLA，代价是拉丝。"
+     ]
+    ],
+    [
+     [
+      "ABS and ASA for parts near hot motors and for outdoor rovers, and they warp badly without an enclosure",
+      "ABS 和 ASA：给靠近发热电机的零件，以及户外跑的漫游车用；没有封闭机箱的话它们翘边很厉害。"
+     ]
+    ],
+    [
+     [
+      "Nylon for gears and cable guides, and it is easier to order than to print",
+      "尼龙：做齿轮和走线导槽；它订起来比自己打印容易。"
+     ]
+    ],
+    [
+     [
+      "Carbon-fibre filled for stiff structural links, and it needs a hardened nozzle because it is abrasive",
+      "碳纤维填充：做需要刚性的结构连杆；它有磨蚀性，必须用硬化喷嘴。"
+     ]
+    ],
+    [
+     [
+      "TPU for feet, bumpers and compliant gripper fingers",
+      "TPU：做脚垫、保险杠，以及有弹性的夹爪手指。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Resources:",
+     "资源："
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "1. OrcaSlicer Calibration wiki (free)",
+     "1. OrcaSlicer 校准 wiki（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L50'>https://github.com/OrcaSlicer/OrcaSlicer/wiki/Calibration</a>",
+     "链接：<a data-link='L50'>https://github.com/OrcaSlicer/OrcaSlicer/wiki/Calibration</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Temperature, flow, pressure advance, retraction and tolerance calibration in a recommended running order, and it is the most useful slicing document for anyone who wants parts that fit",
+     "温度、流量、压力提前、回抽和公差校准，按推荐的先后顺序排好；对想让零件装得上的人来说，这是最有用的切片文档。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "2. Teaching Tech 3D Printer Calibration (free, interactive)",
+     "2. Teaching Tech 3D 打印机校准（免费，可交互）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L51'>https://teachingtechyt.github.io/calibration.html</a>",
+     "链接：<a data-link='L51'>https://teachingtechyt.github.io/calibration.html</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "A printer-agnostic interactive walkthrough that takes you through every calibration in sequence",
+     "不挑机型的交互式教程，按顺序带你把每一项校准走一遍。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "3. CNC Kitchen (free)",
+     "3. CNC Kitchen（免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L52'>https://www.youtube.com/@CNCKitchen</a>",
+     "链接：<a data-link='L52'>https://www.youtube.com/@CNCKitchen</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Instrumented, repeatable strength tests on infill, walls, threaded inserts and orientation, which is where print orientation stops being folklore and starts being data",
+     "用仪器做的、可重复的强度测试，测填充、外壁、螺纹嵌件和摆放方向；打印方向从「江湖经验」变成「数据」，就是从这儿开始的。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "4. Clearance and Tolerance 3D Printer Gauge (free STL)",
+     "4. 间隙与公差 3D 打印量规（STL 免费）"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L53'>https://www.printables.com/model/57067-clearance-and-tolerance-3d-printer-gauge</a>",
+     "链接：<a data-link='L53'>https://www.printables.com/model/57067-clearance-and-tolerance-3d-printer-gauge</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Print this once and you know your machine's real clearance for press fits and sliding fits, which every bracket and bearing seat you design afterwards depends on",
+     "打一次，你就知道自己这台机器在压配合和滑动配合上的真实间隙；之后你设计的每个支架和轴承座都要靠这个数。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "If you cannot buy a printer:",
+     "如果买不了打印机："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Fab Labs worldwide, roughly 2,875 of them, searchable by country",
+      "全球的 Fab Lab，大约 2,875 家，可以按国家搜"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L54'>https://fablabs.io/labs</a>",
+     "链接：<a data-link='L54'>https://fablabs.io/labs</a>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Public library makerspaces, free or near-free in much of the US",
+      "公共图书馆的创客空间，在美国很多地方免费或近乎免费"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L55'>https://action.everylibrary.org/how_to_find_a_makerspace_near_you</a>",
+     "链接：<a data-link='L55'>https://action.everylibrary.org/how_to_find_a_makerspace_near_you</a>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Craftcloud compares quotes across a network spanning 95 countries and routes to a manufacturer near you, which is the right choice outside the US and EU",
+      "Craftcloud 在覆盖 95 个国家的网络里比价，把单子派给你附近的厂商；在美国和欧盟之外，这是更合适的选择"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L56'>https://craftcloud3d.com/</a>",
+     "链接：<a data-link='L56'>https://craftcloud3d.com/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "JLC3DP starts at $1.00 per part for MJF nylon and FDM, with 3-day builds",
+      "JLC3DP 的 MJF 尼龙和 FDM 每件 1.00 美元起，3 天出货"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L57'>https://jlc3dp.com/</a>",
+     "链接：<a data-link='L57'>https://jlc3dp.com/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The honest economics: an SO-101 arm needs roughly 1kg of PLA+, which is about $20 to $25 of filament on your own machine against $30.99 for a ready-printed set.",
+     "算笔实在账：一只 SO-101 手臂大约要 1kg PLA+，在自己机器上打是 20 到 25 美元的耗材，而一套打好的成品是 30.99 美元。"
+    ],
+    [
+     "A printer does not pay for itself on one build.",
+     "打印机不是靠一次打印回本的。"
+    ],
+    [
+     "It pays for itself on iteration, because the tenth revision of a gripper finger costs 40 cents and 25 minutes at home, against $8 and a week from a service",
+     "它靠反复迭代回本：夹爪手指改到第十版，在家里是 40 美分加 25 分钟，交给服务商是 8 美元加一周。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: print the tolerance gauge, write down your machine's actual clearance numbers, then design and print a two-part snap-fit enclosure for your ESP32 that closes without glue.",
+     "动手任务：打印那个公差量规，把你机器实际的间隙数字记下来，然后给你的 ESP32 设计并打印一个两件式卡扣外壳，不用胶水就能合上。"
+    ],
+    [
+     "Iterate until it clicks properly.",
+     "一直改到它能好好地咔一声扣上。"
+    ],
+    [
+     "This is the loop that all mechanical design is made of",
+     "所有机械设计，都是这个循环做出来的。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "3. Actuators, transmissions and why robots are hard",
+   "zh": "3. 执行器、传动，以及机器人为什么难"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Understanding gear reduction, backlash and torque density is what separates a robot that works in a video from a robot that works repeatedly",
+     "懂减速、背隙和扭矩密度，是「视频里能动的机器人」和「每次都能动的机器人」之间的分界线。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "What to focus on:",
+     "重点盯住："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Gear ratios and the trade between speed and torque",
+      "减速比，以及速度与扭矩之间的取舍"
+     ]
+    ],
+    [
+     [
+      "Backlash, and why it destroys position accuracy in a way software cannot fully fix",
+      "背隙，以及它为什么会以软件没法完全修好的方式毁掉定位精度"
+     ]
+    ],
+    [
+     [
+      "Bearing selection and preload",
+      "轴承选型和预紧"
+     ]
+    ],
+    [
+     [
+      "Belt versus gear versus direct drive",
+      "皮带、齿轮和直驱的对比"
+     ]
+    ],
+    [
+     [
+      "Why a cheap servo's plastic gearset is the first thing to fail on any arm",
+      "为什么便宜舵机的塑料齿轮组，总是任何一只手臂上第一个坏的东西"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: design and print a simple planetary or cycloidal reducer for a NEMA17 stepper or a hobby motor, and accept that the first one will be bad.",
+     "动手任务：给 NEMA17 步进电机或者一个普通小电机，设计并打印一个简单的行星或摆线减速器，并且接受第一个肯定很糟。"
+    ],
+    [
+     "Measure the backlash by holding the output and rocking it, then redesign to reduce it.",
+     "捏住输出端来回晃，量出背隙，然后重新设计把它减小。"
+    ],
+    [
+     "Reference builds are on Instructables and Hackaday if you want a starting geometry",
+     "想要一个起步的几何结构，Instructables 和 Hackaday 上有现成的参考方案"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L58'>https://www.instructables.com/OpenCycloid-3D-printed-Open-Source-Robotic-Actuato/</a>",
+     "链接：<a data-link='L58'>https://www.instructables.com/OpenCycloid-3D-printed-Open-Source-Robotic-Actuato/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "4. Build a real robot arm",
+   "zh": "4. 造一只真的机械臂"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This is the capstone of the month, and it is the single best hardware purchase in this entire roadmap",
+     "这是这个月的压轴项目，也是整份路线图里最值的一次硬件采购。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The SO-101 is an open-source 5-DOF arm plus gripper from TheRobotStudio and Hugging Face, designed to be built as a leader and follower pair so you can hand-guide one and have the other mirror it",
+     "SO-101 是 TheRobotStudio 和 Hugging Face 出的开源 5 自由度手臂加夹爪，设计上就是做一对「主臂 + 从臂」：你手动掰一只，另一只跟着复现。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "That teleoperation setup is what lets you record demonstrations, which is what month six is built on",
+     "有了这套遥操作，你才能录示教数据；第六个月就是建在这上面的。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Official bill of materials, verified in the repo: $229.88 US for a leader and follower pair, $121.94 for a single follower arm, excluding 3D printing<sup class='tn' data-note='N5'>5</sup>",
+     "官方物料清单，在仓库里核实过：主从一对 229.88 美元，单只从臂 121.94 美元，都不含 3D 打印。<sup class='tn' data-note='N5'>5</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L59'>https://github.com/TheRobotStudio/SO-ARM100</a>",
+     "链接：<a data-link='L59'>https://github.com/TheRobotStudio/SO-ARM100</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Where to buy, verified prices:",
+     "去哪儿买，核实过的价格："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Seeed Studio SO-ARM101 Pro servo kit, $277.99, motors and control boards without printed parts",
+      "Seeed Studio SO-ARM101 Pro 舵机套装，277.99 美元，含电机和控制板，不含打印件"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L60'>https://www.seeedstudio.com/SO-ARM101-Low-Cost-AI-Arm-Kit-Pro-p-6427.html</a>",
+     "链接：<a data-link='L60'>https://www.seeedstudio.com/SO-ARM101-Low-Cost-AI-Arm-Kit-Pro-p-6427.html</a>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Seeed Studio printed parts set, $30.99, if you have no printer",
+      "Seeed Studio 打印件套装，30.99 美元，给没有打印机的人"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L61'>https://www.seeedstudio.com/SO-ARM101-3D-printed-Enclosure-p-6428.html</a>",
+     "链接：<a data-link='L61'>https://www.seeedstudio.com/SO-ARM101-3D-printed-Enclosure-p-6428.html</a>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Robonine SO-ARM101 complete kit, $349.00, shipping from Delaware",
+      "Robonine SO-ARM101 整机套件，349.00 美元，从特拉华州发货"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L62'>https://robonine.com/shop/so-arm101-black-robotic-arm-kit/</a>",
+     "链接：<a data-link='L62'>https://robonine.com/shop/so-arm101-black-robotic-arm-kit/</a>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "WowRobo via OpenELAB, $325.99 printed parts plus servos, $419.99 unassembled full kit, $489.99 fully assembled",
+      "OpenELAB 上的 WowRobo，325.99 美元是打印件加舵机，419.99 美元是未组装的整机套件，489.99 美元是全组装好的"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Link: <a data-link='L63'>https://openelab.com/products/wowrobo-robotics-so-arm101-diykit</a>",
+     "链接：<a data-link='L63'>https://openelab.com/products/wowrobo-robotics-so-arm101-diykit</a>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Cheaper alternatives at every tier:",
+     "每一档都有更便宜的替代："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "$0: everything in the LeRobot stack runs in MuJoCo simulation before hardware exists, which is the answer if you cannot import anything",
+      "0 美元：LeRobot 整套东西在硬件到手之前都能在 MuJoCo 仿真里跑；如果你什么都不能进口，这就是答案"
+     ]
+    ],
+    [
+     [
+      "$50 to $80: the EEZYbotARM MK2, free STLs, built from MG996R hobby servos and printed parts. It teaches linkage kinematics rather than servo-bus protocols Link: <a data-link='L64'>https://www.thingiverse.com/thing:1454048</a>",
+      "50 到 80 美元：EEZYbotARM MK2，STL 免费，用 MG996R 航模舵机和打印件搭起来。它教的是连杆运动学，不是舵机总线协议 链接：<a data-link='L64'>https://www.thingiverse.com/thing:1454048</a>"
+     ]
+    ],
+    [
+     [
+      "$122: a single SO-101 follower arm if you print the parts yourself. You lose teleoperation and keep the entire software path",
+      "122 美元：自己打印零件的话，一只 SO-101 从臂。你会失去遥操作，但整条软件路线都还在"
+     ]
+    ],
+    [
+     [
+      "$199.99: Hiwonder xArm 1S, the cheapest arm with intelligent bus servos that report position and voltage Link: <a data-link='L65'>https://www.hiwonder.com/products/xarm-1s</a>",
+      "199.99 美元：Hiwonder xArm 1S，最便宜的、用能回报位置和电压的智能总线舵机的手臂 链接：<a data-link='L65'>https://www.hiwonder.com/products/xarm-1s</a>"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Practice task: build the SO-101, calibrate every servo, and teleoperate the follower with the leader.",
+     "动手任务：把 SO-101 装起来，逐个校准每个舵机，用主臂遥操作从臂。"
+    ],
+    [
+     "Then design and print your own gripper fingers to replace the stock ones, in TPU, and test them on three objects of different shapes.",
+     "然后自己设计并打印一副夹爪手指替换原装的，用 TPU，在三种不同形状的物体上试。"
+    ],
+    [
+     "The arm is the platform for months five and six, and the custom fingers are the part that proves you can design as well as assemble",
+     "这只手臂是第五、第六个月的平台；而自己设计的手指，是证明你不但会组装、也会设计的那部分。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Month 3 Milestone",
+   "zh": "第 3 个月里程碑"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "By the end of this month you should be able to:",
+     "到这个月底，你应该能："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Model a part from a datasheet in CAD with fully constrained sketches",
+      "在 CAD 里照着数据手册给一个零件建模，草图完全约束"
+     ]
+    ],
+    [
+     [
+      "State your printer's real clearance numbers from measurement rather than guesswork",
+      "说出你这台打印机真实的间隙数字，是量出来的，不是猜的"
+     ]
+    ],
+    [
+     [
+      "Design a part specifically for FDM, accounting for orientation, overhangs and layer adhesion",
+      "专门为 FDM 设计一个零件，考虑到摆放方向、悬垂和层间结合"
+     ]
+    ],
+    [
+     [
+      "Choose PLA, PETG, ABS or TPU for a given part and justify it",
+      "给某个零件选定 PLA、PETG、ABS 还是 TPU，并说出理由"
+     ]
+    ],
+    [
+     [
+      "Explain what backlash is and demonstrate it on something you built",
+      "解释背隙是什么，并在你自己做的东西上把它演示出来"
+     ]
+    ],
+    [
+     [
+      "Show a working robot arm you assembled, calibrated and modified with your own parts",
+      "拿出一只你能用的机械臂，它由你组装、校准，并用你自己的零件改过"
+     ]
+    ]
+   ]
+  }
+ ]
+}

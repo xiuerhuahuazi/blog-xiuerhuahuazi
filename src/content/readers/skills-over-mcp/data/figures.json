@@ -1,0 +1,32 @@
+{
+  "figures": [
+    {
+      "id": "fig1",
+      "alt_en": "Skills over MCP (beta): an MCP server ships three layers to Claude. Skills carry domain knowledge tailored to each user or org, tools are actions Claude can take, and resources are context Claude can pull in. Skills load only when needed and update with the server.",
+      "title_zh": "一张图看懂：MCP 服务器向 Claude 交付的三层东西",
+      "caption_zh": "Skills over MCP（公测）：一个 MCP 服务器向 Claude 交付三层东西——技能是知识，工具是可执行的动作，资源是可拉取的上下文。技能只在需要时加载，并随服务器一起更新。",
+      "how_to_read": [
+        "右边三块色条自上而下对应三层：Skills（珊瑚色）、Tools（黑色）、Resources（白色），每块后面跟着一句英文说明。",
+        "看每层后面的英文：Domain knowledge tailored to each user or org、Actions Claude can take、Context Claude can pull in——分别对应知识、动作、上下文。",
+        "左边是三层菱形自上而下叠放，用珊瑚色虚线竖向串联：虚线在 Tools 层处带一个 ▶ 箭头，到 Resources 层时以圆点收尾——图形讲的是分层，不是「谁调用谁」。",
+        "最下面那行 Skills load only when needed and update with the server 是全图最该记住的一句：按需加载 + 随服务器更新。"
+      ],
+      "takeaway_zh": "技能不是又一套工具，而是叠在工具之上的一层「怎么做」。",
+      "frame_note_zh": ""
+    },
+    {
+      "id": "fig2",
+      "alt_en": "Tasks: Claude hands off a long-running job to an MCP server, keeps working, and picks up the result when it's ready.",
+      "title_zh": "一张图看懂：Tasks 把长活交出去之后 Claude 在干什么",
+      "caption_zh": "Tasks：Claude 把一项长时工作交给 MCP 服务器，自己继续干活，等结果好了再把结果取回来。",
+      "how_to_read": [
+        "上面那条带箭头的横线是 Claude 的时间线，中间一排黑方块是它继续做的其他事；Hand off 的箭头往下，指向 MCP 服务器那条长条。",
+        "下面那条标着 Long-running job 的珊瑚色长条，是这次被交出去的工作，它的长度代表耗时——比 Claude 那几步都长。",
+        "右侧向上的箭头写着 Returns the result，落在 Claude 时间线上带 ✓ 的那一格：这说明结果是在 Claude 主动来取时才对上号的。",
+        "最下面一句 Claude keeps working and picks up the result when it's ready 把整张图的意思说完了：不阻塞、异步取回。"
+      ],
+      "takeaway_zh": "长任务不再阻塞对话，Claude 的时间线可以继续往前走。",
+      "frame_note_zh": ""
+    }
+  ]
+}

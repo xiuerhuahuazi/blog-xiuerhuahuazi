@@ -1,0 +1,61 @@
+{
+  "id": "next",
+  "num": "04",
+  "level": 2,
+  "head_en": "What comes next",
+  "head_zh": "下一步会怎样",
+  "gist_zh": "模型变强之后，harness 不是在缩小，而是在移动：每个组件都编码着「模型做不到什么」的假设。作者的建议是持续做实验、读真实运行轨迹、拆掉不再承重的部件，并在新模型到来时重新审视整套设计。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "As models continue to improve, we can roughly expect them to be capable of working for longer, and on more complex tasks.",
+          "随着模型继续进步，我们大致可以预期它们能工作得更久、处理更复杂的任务。"
+        ],
+        [
+          "In some cases, that will mean the scaffold surrounding the model matters less over time, and developers can wait for the next model and see certain problems solve themselves.",
+          "在一些情况下，这意味着模型外围的脚手架（scaffolding）会随时间变得没那么重要，开发者可以等下一个模型发布，看某些问题自己消失。"
+        ],
+        [
+          "On the other hand, the better the models get, the more space there is to develop harnesses that can achieve complex tasks beyond what the model can do at baseline.",
+          "另一方面，模型越强，留给 harness 的空间反而越大——可以做出更复杂的 harness，去完成超出模型基线能力的任务。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "With this in mind, there are a few lessons from this work worth carrying forward.",
+          "基于这些，这项工作里有一些经验值得带走。"
+        ],
+        [
+          "It is always good practice to experiment with the model you're building against, read its traces on realistic problems, and tune its performance to achieve your desired outcomes.",
+          "永远值得做的事：拿你真正在用的模型做实验，读它在真实问题上的运行轨迹，调它的表现来达到你想要的结果。"
+        ],
+        [
+          "When working on more complex tasks, there is sometimes headroom from decomposing the task and applying specialized agents to each aspect of the problem.",
+          "处理更复杂的任务时，把任务拆开、让专门的智能体各管一块，有时确实有提升空间。"
+        ],
+        [
+          "And when a new model lands, it is generally good practice to re-examine a harness, stripping away pieces that are no longer load-bearing to performance and adding new pieces to achieve greater capability that may not have been possible before.",
+          "而当新模型落地时，通常值得重新审视一套 harness：拆掉对性能不再承重的部件，再加上新的部件，去拿到以前可能拿不到的能力。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "From this work, my conviction is that the space of interesting harness combinations doesn't shrink as models improve.",
+          "从这项工作中，我越来越确信：有趣的 harness 组合空间，不会随模型变强而缩小。"
+        ],
+        [
+          "Instead, it moves, and the interesting work for AI engineers is to keep finding the next novel combination.",
+          "它只是在移动；AI 工程师真正有意思的工作，是不断找到下一个新颖的组合。"
+        ]
+      ]
+    }
+  ]
+}

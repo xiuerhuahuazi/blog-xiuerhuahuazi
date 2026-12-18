@@ -1,0 +1,124 @@
+{
+  "links": [
+    {
+      "id": "L2",
+      "anchor_en": "guide to best practices",
+      "anchors_zh": [
+        "最佳实践指南"
+      ],
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "site": "code.claude.com",
+      "title_en": "Best practices for Claude Code",
+      "title_zh": "Claude Code 最佳实践",
+      "what_zh": "Claude Code 最佳实践：用 CLAUDE.md 补上下文、给 Claude 可跑的检查、用 hook 兜底。",
+      "why_zh": "正文说「给 Claude 可运行的东西、再让子智能体 用全新上下文审 diff」两条都出自这份指南；它给出验证循环的四档严格度。",
+      "tier": "必读",
+      "order": 1,
+      "access": "ok",
+      "digest_zh": "核心是给 Claude 一个能返回 pass/fail 的检查：测试、构建退出码、linter、截图对比都行，有了它 Claude 才能自己闭环。文档给出四档严格度，从写在 prompt 里到用 Stop hook 强制，并建议向 Claude 要证据（命令与输出）。另一条是让没参与写代码的子智能体 审 diff，或用 /code-review 在全新上下文里审。",
+      "key_points_zh": [
+        "最有用的一行 CLAUDE.md 是跑检查的命令；检查可以是测试、构建退出码、linter 或截图对比。",
+        "严格度四档：写进 prompt、设为 /goal、用 Stop hook 强制、交给没写代码的子智能体 审。",
+        "子智能体 买到的是并行与「没见过代码怎么写成」的新鲜视角，模型不一定更强，成本主要是 token。",
+        "reviewer 子智能体 只给 Read/Grep/Glob，限制由运行框架（harness）强制，而不是靠 prompt 请求。"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L5",
+      "anchor_en": "article",
+      "anchors_zh": [
+        "原文"
+      ],
+      "url": "https://claude.dev/blog/solving-code-review-at-anthropic/",
+      "site": "claude.dev",
+      "title_en": "How the Claude Code team does code review",
+      "title_zh": "Claude Code 团队怎么做代码审查",
+      "what_zh": "本文的博客原版：Addy Osmani 等三人合写的 14 分钟长文，讲团队如何把大部分代码阅读交给机器。",
+      "why_zh": "X 版是这篇的改写；原版更长、配图完整，并保留三位作者署名，适合读完译文后再看一遍完整论证与过渡。",
+      "tier": "必读",
+      "order": 2,
+      "access": "ok",
+      "digest_zh": "博客版发表于 2026-10-15，作者是 Addy Osmani、Morgan Westlee Lunt、Qing Wang；讲 Claude Code 团队如何在 agent 产出量下重新设计 code review。核心结论：从 6 月到 9 月，合并 PR 翻倍多，回滚比例下降 40% 以上；大多数 PR 最多一个人在环（可以是作者），回滚与事故率作为护栏。文章把流程逐层拆开，并给出团队落地清单。",
+      "key_points_zh": [
+        "2026-10-15 发布，14 分钟读完；X 版 10-26 发布，晚 11 天。",
+        "6–9 月合并 PR 翻倍多，回滚比例下降 40% 以上。",
+        "流程逐层：PR 前验证、每 PR 的 AI review、安全审查、CI、按风险人工批准、merge queue/flags、快速回滚。",
+        "文末落地清单：CLAUDE.md、REVIEW.md、AI reviewer、merge queue、把 incident/revert 变成 eval。"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L1",
+      "anchor_en": "30,000",
+      "anchors_zh": [
+        "30,000"
+      ],
+      "url": "https://www.anthropic.com/engineering/redesigning-source-control",
+      "site": "anthropic.com",
+      "title_en": "Redesigning source control at Anthropic",
+      "title_zh": "重新设计 Anthropic 的版本控制",
+      "what_zh": "Anthropic 工程博客：合并量涨到日均 3 万次后，团队为何自建版本控制系统 Scion 并迁出 git。",
+      "why_zh": "本文开头的「30,000」就出自这篇：它交代了 5 月到 9 月合并量的十倍增长、迁移代价，以及为 agent 规模重建设施的完整背景。",
+      "tier": "背景",
+      "order": 3,
+      "access": "redirect",
+      "digest_zh": "Anthropic 的 monorepo 合并量从 2026 年 5 月的日均约 2,500 次涨到 9 月的 30,000 次以上，主分支历史近 100 GB。为此团队自建版本控制系统 Scion，五个月内把 monorepo 从 git 全量迁移，同时自建代码审查工具 Antique。Scion 假设客户端始终在线、计算放在服务端、不保留完整仓库副本；基础设施占用比旧 git 镜像方案小 200 倍，CI 检出从分钟级降到秒级。",
+      "key_points_zh": [
+        "5 月日均约 2,500 次合并，9 月超过 30,000 次；主分支历史近 100 GB，压缩工作副本超 25 GB。",
+        "Scion 把提交、rebase、merge 放到服务端，客户端只保留有界缓存与稀疏/虚拟检出。",
+        "迁移后基础设施 CPU/内存占用缩到 1/200，CI 与研究会话检出快两个数量级，CI 省下 25% CPU。",
+        "七人团队五个月建成 Scion 与 Antique，同期每日合并量还涨了 10 倍。"
+      ],
+      "access_note_zh": "实测 HTTP 308 永久重定向到 /research/redesigning-source-control，跟随重定向后返回 200；内容可正常读取。"
+    },
+    {
+      "id": "L4",
+      "anchor_en": "Code Review for Claude Code",
+      "anchors_zh": [
+        "Code Review for Claude Code"
+      ],
+      "url": "https://code.claude.com/docs/en/code-review",
+      "site": "code.claude.com",
+      "title_en": "Code Review",
+      "title_zh": "代码审查（Code Review）",
+      "what_zh": "Claude Code 官方 Code Review 文档：多 agent 找 bug、验证过滤误报、按严重度留评论。",
+      "why_zh": "正文说 Code Review 已向 Team 和 Enterprise 客户开放；这里能看到四阶段流程、三档深度，以及「只发 findings、不批准合并」的边界。",
+      "tier": "背景",
+      "order": 4,
+      "access": "ok",
+      "digest_zh": "Code Review 在 GitHub PR 上并行跑多个 agent 找逻辑错误、安全漏洞和边界问题，再由验证步骤对照代码过滤误报，按严重度发 inline comment 和 summary。它只发 findings，不批准也不阻止合并；运行在 Anthropic 基础设施上，对仓库只读、不 push commit。面向 Team 与 Enterprise 计划，分 Quick / Standard / Deep 三档，本地另可用 /code-review。",
+      "key_points_zh": [
+        "四阶段：Find（多 agent 并行）→ Verify（对照代码剔除误报）→ Rank（去重并按严重度排序）→ Post（inline comment + summary + check run）。",
+        "review 不批准也不阻止 PR，合并决定仍归团队；check run 不会以 failure 结束。",
+        "分 Quick / Standard / Deep 三档；组织选默认档，单个仓库可覆盖。",
+        "需要 Team 或 Enterprise 计划；本地用 /code-review，任意计划即可。"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L3",
+      "anchor_en": "verification process",
+      "anchors_zh": [
+        "验证流程"
+      ],
+      "url": "https://x.com/bcherny/status/2007179861115511237",
+      "site": "x.com",
+      "title_en": "A final tip: give Claude a way to verify its work",
+      "title_zh": "最后一条建议：给 Claude 一条验证自己工作的路径",
+      "what_zh": "Boris Cherny 线程第 13 条：给 Claude 一条能验证自己工作的反馈回路，最终质量可提升 2–3 倍。",
+      "why_zh": "正文「verification process 能让输出质量提高两到三倍」的原始出处；原话还有「每个领域验证方式不同」和用 Chrome 扩展实测 UI 的例子。",
+      "tier": "可选",
+      "order": 5,
+      "access": "ok",
+      "digest_zh": "Boris Cherny 说，让 Claude Code 产出好结果最重要的一件事，是给它验证自己工作的办法；有反馈回路，最终质量能提升 2–3 倍。他举的例子包括跑 bash 命令、跑测试套件，以及在浏览器或手机模拟器里测应用；他本人用 Claude Chrome 扩展让 Claude 打开浏览器测 UI，直到代码能用。推文还链到 Chrome 扩展文档。",
+      "key_points_zh": [
+        "推文编号 13/，2026-01-02 发布，作者是 Claude Code 创建者 Boris Cherny。",
+        "原话估计：有验证回路时，最终结果的质量能到 2–3 倍。",
+        "验证方式按领域不同：bash 命令、测试套件、浏览器或手机模拟器。",
+        "附链接指向 code.claude.com/docs/en/chrome（Claude Code 的 Chrome 扩展）。"
+      ],
+      "access_note_zh": "x.com 会挡掉自动化请求（curl 返回 000、node fetch 超时），浏览器里直接打开正常。这里的正文、作者与发布时间经 api.fxtwitter.com 取得。"
+    }
+  ]
+}

@@ -1,0 +1,525 @@
+{
+  "id": "programmatic",
+  "num": "02",
+  "level": 2,
+  "head_en": "Programmatic Tool Calling",
+  "head_zh": "程序化工具调用",
+  "gist_zh": "当一次工作流要调用很多工具、中间结果又很大时，把每一步都送回模型既贵又慢。Programmatic Tool Calling 让 Claude 写 Python 编排调用，中间结果留在代码执行环境里，只有最终结果进入上下文。原文报告复杂研究任务的平均 token 用量从 43,588 降到 27,297（−37%），并用预算合规的例子演示。",
+  "blocks": [
+    {
+      "t": "h3",
+      "en": "The challenge",
+      "zh": "挑战"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Traditional tool calling creates two fundamental problems as workflows become more complex:",
+          "当工作流变得复杂时，传统工具调用会带来两个根本问题："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<b>Context pollution from intermediate results</b>: When Claude analyzes a 10MB log file for error patterns, the entire file enters its context window, even though Claude only needs a summary of error frequencies.",
+            "<b>中间结果污染上下文</b>：当 Claude 分析一个 10MB 的日志文件找错误模式时，整个文件都会进入它的上下文窗口，可它其实只需要一份错误频次的摘要。"
+          ],
+          [
+            "When fetching customer data across multiple tables, every record accumulates in context regardless of relevance.",
+            "从多张数据表里读取客户数据时，每一条记录都会留在上下文里，不管它相不相关。"
+          ],
+          [
+            "These intermediate results consume massive token budgets and can push important information out of the context window entirely.",
+            "这些中间结果会吃掉大量 token 预算，还可能把重要信息整个挤出上下文窗口。"
+          ]
+        ],
+        [
+          [
+            "<b>Inference overhead and manual synthesis</b>: Each tool call requires a full model inference pass.",
+            "<b>推理开销与手工综合</b>：每次工具调用都要模型做一整轮推理。"
+          ],
+          [
+            "After receiving results, Claude must \"eyeball\" the data to extract relevant information, reason about how pieces fit together, and decide what to do next—all through natural language processing.",
+            "收到结果之后，Claude 还得用「肉眼」扫数据、提取相关信息、琢磨这些片段如何拼在一起、再决定下一步做什么——全靠自然语言处理。"
+          ],
+          [
+            "A five tool workflow means five inference passes plus Claude parsing each result, comparing values, and synthesizing conclusions.",
+            "一个用到五个工具的工作流，就意味着五次推理，外加 Claude 去解析每个结果、比较数值、综合出结论。"
+          ],
+          [
+            "This is both slow and error-prone.",
+            "这既慢，又容易出错。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Our solution",
+      "zh": "我们的方案"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Programmatic Tool Calling enables Claude to orchestrate tools through code rather than through individual API round-trips.<sup class='tn' data-note='N7'>7</sup>",
+          "程序化工具调用让 Claude 通过代码来编排工具，而不是靠一次次单独的 API 往返。<sup class='tn' data-note='N7'>7</sup>"
+        ],
+        [
+          "Instead of Claude requesting tools one at a time with each result being returned to its context, Claude writes code that calls multiple tools, processes their outputs, and controls what information actually enters its context window.",
+          "Claude 不再一次只请求一个工具、再把每个结果都送回自己的上下文，而是写一段代码，调用多个工具、处理它们的输出，并决定到底哪些信息进入上下文窗口。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Claude excels at writing code and by letting it express orchestration logic in Python rather than through natural language tool invocations, you get more reliable, precise control flow.",
+          "Claude 擅长写代码；让它用 Python 而不是自然语言工具调用来表达编排逻辑，你就能得到更可靠、更精确的控制流。"
+        ],
+        [
+          "Loops, conditionals, data transformations, and error handling are all explicit in code rather than implicit in Claude's reasoning.",
+          "循环、条件、数据转换和错误处理在代码里全是显式的，而不必隐藏在 Claude 的推理过程中。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Example: Budget compliance check",
+      "zh": "示例：预算合规检查"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Consider a common business task: \"Which team members exceeded their Q3 travel budget?\"",
+          "看一个常见的业务任务：「哪些团队成员超出了第三季度的差旅预算？」"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "You have three tools available:",
+          "你有三个可用的工具："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<code>get_team_members(department)</code> - Returns team member list with IDs and levels",
+            "<code>get_team_members(department)</code> —— 返回团队成员名单，含 ID 与级别"
+          ]
+        ],
+        [
+          [
+            "<code>get_expenses(user_id, quarter)</code> - Returns expense line items for a user",
+            "<code>get_expenses(user_id, quarter)</code> —— 返回某个用户的报销明细"
+          ]
+        ],
+        [
+          [
+            "<code>get_budget_by_level(level)</code> - Returns budget limits for an employee level",
+            "<code>get_budget_by_level(level)</code> —— 返回某个员工级别的预算上限"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Traditional approach</b>:",
+          "<b>传统做法</b>："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Fetch team members → 20 people",
+            "取回团队成员 → 20 人"
+          ]
+        ],
+        [
+          [
+            "For each person, fetch their Q3 expenses → 20 tool calls, each returning 50-100 line items (flights, hotels, meals, receipts)",
+            "对每个人取回其第三季度报销 → 20 次工具调用，每次返回 50-100 条明细（机票、酒店、餐饮、收据）"
+          ]
+        ],
+        [
+          [
+            "Fetch budget limits by employee level",
+            "按员工级别取回预算上限"
+          ]
+        ],
+        [
+          [
+            "All of this enters Claude's context: 2,000+ expense line items (50 KB+)",
+            "所有这些都进入 Claude 的上下文：2,000+ 条报销明细（50 KB+）"
+          ]
+        ],
+        [
+          [
+            "Claude manually sums each person's expenses, looks up their budget, compares expenses against budget limits",
+            "Claude 手工加总每个人的开销、查对应的预算、再把开销与预算上限做比较"
+          ]
+        ],
+        [
+          [
+            "More round-trips to the model, significant context consumption",
+            "更多次的模型往返，可观的上下文消耗"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>With Programmatic Tool Calling</b>:",
+          "<b>使用程序化工具调用时</b>："
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Instead of each tool result returning to Claude, Claude writes a Python script that orchestrates the entire workflow.",
+          "Claude 不再让每个工具结果都回到自己这里，而是写一段 Python 脚本编排整个工作流。"
+        ],
+        [
+          "The script runs in the Code Execution tool (a sandboxed environment), pausing when it needs results from your tools.<sup class='tn' data-note='N8'>8</sup>",
+          "这段脚本在代码执行工具（一个沙箱环境）里运行，需要你的工具返回结果时就暂停。<sup class='tn' data-note='N8'>8</sup>"
+        ],
+        [
+          "When you return tool results via the API, they're processed by the script rather than consumed by the model.",
+          "当你通过 API 送回工具结果时，处理它们的是脚本，而不是模型。"
+        ],
+        [
+          "The script continues executing, and Claude only sees the final output.",
+          "脚本继续执行，而 Claude 只看到最终输出。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig2"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Programmatic Tool Calling enables Claude to orchestrate tools through code rather than through individual API round-trips, allowing for parallel tool execution.",
+          "程序化工具调用让 Claude 通过代码来编排工具，而不是靠一次次单独的 API 往返，并且允许并行执行工具。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Here's what Claude's orchestration code looks like for the budget compliance task:",
+          "以下是 Claude 为预算合规任务写出的编排代码："
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "Claude 写的编排脚本：预算合规检查（Python）",
+      "text": "team = await get_team_members(\"engineering\")\n\n# Fetch budgets for each unique level\nlevels = list(set(m[\"level\"] for m in team))\nbudget_results = await asyncio.gather(*[\n    get_budget_by_level(level) for level in levels\n])\n\n# Create a lookup dictionary: {\"junior\": budget1, \"senior\": budget2, ...}\nbudgets = {level: budget for level, budget in zip(levels, budget_results)}\n\n# Fetch all expenses in parallel\nexpenses = await asyncio.gather(*[\n    get_expenses(m[\"id\"], \"Q3\") for m in team\n])\n\n# Find employees who exceeded their travel budget\nexceeded = []\nfor member, exp in zip(team, expenses):\n    budget = budgets[member[\"level\"]]\n    total = sum(e[\"amount\"] for e in exp)\n    if total > budget[\"travel_limit\"]:\n        exceeded.append({\n            \"name\": member[\"name\"],\n            \"spent\": total,\n            \"limit\": budget[\"travel_limit\"]\n        })\n\nprint(json.dumps(exceeded))"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Claude's context receives only the final result: the two to three people who exceeded their budget.",
+          "Claude 的上下文只收到最终结果：那两三个超出预算的人。"
+        ],
+        [
+          "The 2,000+ line items, the intermediate sums, and the budget lookups do not affect Claude’s context, reducing consumption from 200KB of raw expense data to just 1KB of results.",
+          "那 2,000+ 条明细、中间求和与预算查询都不会进入 Claude 的上下文，消耗从 200KB 原始报销数据降到仅 1KB 的结果。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The efficiency gains are substantial:",
+          "效率提升很可观："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<b>Token savings</b>: By keeping intermediate results out of Claude's context, PTC dramatically reduces token consumption.<sup class='tn' data-note='N9'>9</sup>",
+            "<b>节省 token</b>：把中间结果挡在 Claude 的上下文之外，PTC 大幅降低了 token 消耗。<sup class='tn' data-note='N9'>9</sup>"
+          ],
+          [
+            "Average usage dropped from 43,588 to 27,297 tokens, a 37% reduction on complex research tasks.",
+            "在复杂研究任务上，平均用量从 43,588 个 token 降到 27,297 个，减少了 37%。"
+          ]
+        ],
+        [
+          [
+            "<b>Reduced latency</b>: Each API round-trip requires model inference (hundreds of milliseconds to seconds).",
+            "<b>更低的延迟</b>：每次 API 往返都要模型推理（耗时从几百毫秒到几秒不等）。"
+          ],
+          [
+            "When Claude orchestrates 20+ tool calls in a single code block, you eliminate 19+ inference passes.",
+            "当 Claude 在一个代码块里编排 20+ 次工具调用时，你就省掉了 19+ 轮推理。"
+          ],
+          [
+            "The API handles tool execution without returning to the model each time.",
+            "API 会负责执行工具，不必每次都回到模型。"
+          ]
+        ],
+        [
+          [
+            "<b>Improved accuracy</b>: By writing explicit orchestration logic, Claude makes fewer errors than when juggling multiple tool results in natural language.",
+            "<b>更高的准确率</b>：把编排逻辑写清楚，Claude 出错的次数比用自然语言同时摆弄一堆工具结果时更少。"
+          ],
+          [
+            "Internal knowledge retrieval improved from 25.6% to 28.5%; <a data-link='L4'><span class='typo' data-typo='0'>GIA</span> benchmarks</a> from 46.5% to 51.2%.",
+            "内部知识检索从 25.6% 提升到 28.5%；<a data-link='L4'><span class='typo' data-typo='0'>GIA</span> 基准测试</a>从 46.5% 提升到 51.2%。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Production workflows involve messy data, conditional logic, and operations that need to scale.",
+          "生产环境的工作流要面对杂乱的数据、带条件的分支，以及必须能扩展的操作。"
+        ],
+        [
+          "Programmatic Tool Calling lets Claude handle that complexity programmatically while keeping its focus on actionable results rather than raw data processing.",
+          "程序化工具调用让 Claude 用程序处理这类复杂性，把注意力放在可据以行动的结果上，而不是原始数据的处理上。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "How Programmatic Tool Calling works",
+      "zh": "程序化工具调用是怎么工作的"
+    },
+    {
+      "t": "h3",
+      "en": "1. Mark tools as callable from code",
+      "zh": "1. 把工具标记为可从代码调用"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Add <code>code_execution</code> to tools, and set <code>allowed_callers</code> to opt-in tools for programmatic execution:",
+          "把 <code>code_execution</code> 加入工具列表，并给愿意参与程序化执行（opt-in）的工具设置 <code>allowed_callers</code>："
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "第 1 步：开启 code_execution，并在工具上设置 allowed_callers",
+      "text": "{\n  \"tools\": [\n    {\n      \"type\": \"code_execution_20250825\",\n      \"name\": \"code_execution\"\n    },\n    {\n      \"name\": \"get_team_members\",\n      \"description\": \"Get all members of a department...\",\n      \"input_schema\": {...},\n      \"allowed_callers\": [\"code_execution_20250825\"] # opt-in to programmatic tool calling\n    },\n    {\n      \"name\": \"get_expenses\",\n \t...\n    },\n    {\n      \"name\": \"get_budget_by_level\",\n\t...\n    }\n  ]\n}"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The API converts these tool definitions into Python functions that Claude can call.",
+          "API 会把这些工具定义转换成 Claude 可以调用的 Python 函数。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "2. Claude writes orchestration code",
+      "zh": "2. Claude 编写编排代码"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Instead of requesting tools one at a time, Claude generates Python code:",
+          "Claude 不再一次只请求一个工具，而是生成 Python 代码："
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "第 2 步：Claude 发出 server_tool_use，input 里是 Python 代码",
+      "text": "{\n  \"type\": \"server_tool_use\",\n  \"id\": \"srvtoolu_abc\",\n  \"name\": \"code_execution\",\n  \"input\": {\n    \"code\": \"team = get_team_members('engineering')\\n...\" # the code example above\n  }\n}"
+    },
+    {
+      "t": "h3",
+      "en": "3. Tools execute without hitting Claude's context",
+      "zh": "3. 工具执行不经过 Claude 的上下文"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When the code calls <code>get_expenses()</code>, you receive a tool request with a <code>caller</code> field:",
+          "当代码调用 <code>get_expenses()</code> 时，你会收到一个带有 <code>caller</code> 字段的工具请求："
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "第 3 步：你的工具收到带 caller 字段的 tool_use 请求",
+      "text": "{\n  \"type\": \"tool_use\",\n  \"id\": \"toolu_xyz\",\n  \"name\": \"get_expenses\",\n  \"input\": {\"user_id\": \"emp_123\", \"quarter\": \"Q3\"},\n  \"caller\": {\n    \"type\": \"code_execution_20250825\",\n    \"tool_id\": \"srvtoolu_abc\"\n  }\n}"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "You provide the result, which is processed in the Code Execution environment rather than Claude's context.",
+          "你提供结果，结果会在代码执行环境里被处理，而不是进入 Claude 的上下文。"
+        ],
+        [
+          "This request-response cycle repeats for each tool call in the code.",
+          "代码里的每次工具调用都会重复这一轮请求—响应。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "4. Only final output enters context",
+      "zh": "4. 只有最终输出进入上下文"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When the code finishes running, only the results of the code are returned to Claude:",
+          "代码运行结束后，回到 Claude 那里的只有代码的结果："
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "第 4 步：只有代码执行的最终结果回到 Claude",
+      "text": "{\n  \"type\": \"code_execution_tool_result\",\n  \"tool_use_id\": \"srvtoolu_abc\",\n  \"content\": {\n    \"stdout\": \"[{\\\"name\\\": \\\"Alice\\\", \\\"spent\\\": 12500, \\\"limit\\\": 10000}...]\"\n  }\n}"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "This is all Claude sees, not the 2000+ expense line items processed along the way.",
+          "这就是 Claude 看到的全部内容，而不是中途处理过的 2000+ 条报销明细。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "When to use Programmatic Tool Calling",
+      "zh": "什么时候该用程序化工具调用"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Programmatic Tool Calling adds a code execution step to your workflow.",
+          "程序化工具调用会给你的工作流增加一个代码执行步骤。"
+        ],
+        [
+          "This extra overhead pays off when the token savings, latency improvements, and accuracy gains are substantial.",
+          "当省下的 token、降低的延迟和提升的准确率足够可观时，这点额外开销就划得来。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Most beneficial when:</b>",
+          "<b>最有益的情况：</b>"
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Processing large datasets where you only need aggregates or summaries",
+            "处理大型数据集，而你只需要汇总量或摘要"
+          ]
+        ],
+        [
+          [
+            "Running multi-step workflows with three or more dependent tool calls",
+            "运行包含三个及以上有依赖关系的工具调用的多步工作流"
+          ]
+        ],
+        [
+          [
+            "Filtering, sorting, or transforming tool results before Claude sees them",
+            "在 Claude 看到之前先对工具结果做过滤、排序或转换"
+          ]
+        ],
+        [
+          [
+            "Handling tasks where intermediate data shouldn't influence Claude's reasoning",
+            "处理那些中间数据不该影响 Claude 推理的任务"
+          ]
+        ],
+        [
+          [
+            "Running parallel operations across many items (checking 50 endpoints, for example)",
+            "对许多条目并行执行操作（例如检查 50 个端点）"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Less beneficial when:</b>",
+          "<b>收益较小的情况：</b>"
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Making simple single-tool invocations",
+            "调用单个工具就能完成的简单请求"
+          ]
+        ],
+        [
+          [
+            "Working on tasks where Claude should see and reason about all intermediate results",
+            "任务要求 Claude 看到并推理所有中间结果"
+          ]
+        ],
+        [
+          [
+            "Running quick lookups with small responses",
+            "做响应很小的快速查询"
+          ]
+        ]
+      ]
+    }
+  ]
+}

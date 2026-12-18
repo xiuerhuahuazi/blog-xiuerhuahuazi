@@ -1,0 +1,707 @@
+{
+ "id": "the-core-primitives",
+ "num": "02",
+ "level": 2,
+ "head_en": "The core primitives",
+ "head_zh": "五个核心原语",
+ "gist_zh": "五个原语逐个拆：收件箱负责排队与去重，定时器负责「未来的事件」，记忆负责跨运行携带信息，权限负责无人时的边界，发件箱负责送达。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "The surrounding architecture of an always-on agent has five core primitives: an event inbox, timers, memory, permissions, and an outbox.",
+     "常驻智能体的外围架构包含五个核心原语：事件收件箱、定时器、记忆、权限和发件箱。"
+    ],
+    [
+     "Let’s take a look at each.",
+     "下面逐一介绍。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Event inbox",
+   "zh": "事件收件箱"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Most AI agents only run when the user sends a message.",
+     "大多数 AI 智能体只有在用户发送消息时才会运行。"
+    ],
+    [
+     "In contrast, always-on agents can be triggered by many types of events, including webhooks, scheduled tasks, and background jobs.",
+     "相比之下，常驻智能体可以由多种类型的事件触发，包括 webhook、计划任务和后台作业。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "One tempting approach is to have each event source call the agent directly, but that has a few failure modes.",
+     "一种很容易想到的做法是让每个事件源直接调用智能体，但这种做法存在几种故障情形。"
+    ],
+    [
+     "For example, two events arriving at the same time can start competing runs, and a crash can lose an event entirely.",
+     "例如，两个同时到达的事件可能会启动相互竞争的运行，而一次崩溃就可能导致某个事件彻底丢失。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This is where the event inbox comes in.",
+     "这时，事件收件箱就派上用场了。"
+    ],
+    [
+     "Instead of calling the agent, every source sends an event to an inbox, where a worker picks it up.",
+     "各个事件源将事件发送到收件箱，由工作进程从中取出事件，而不是直接调用智能体。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The simplest version has three components:",
+     "最简单的版本包含三个组件："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "A durable list of events, usually a database table;",
+      "一个持久化的事件列表，通常是一张数据库表；"
+     ]
+    ],
+    [
+     [
+      "A handler, usually an HTTP endpoint, that writes events to the list; and",
+      "一个将事件写入列表的处理器，通常是一个 HTTP 端点；以及"
+     ]
+    ],
+    [
+     [
+      "A worker, usually a background service, that reads from the list.",
+      "一个从列表中读取事件的工作进程，通常是一个后台服务。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The inbox should track the status of each event, and events can be deduplicated based on unique identifiers from the source.",
+     "收件箱应跟踪每个事件的状态，还可以根据事件源提供的唯一标识符对事件进行去重。"
+    ],
+    [
+     "A relational database works well for the inbox, with every event appended as a new row.",
+     "关系型数据库很适合用作收件箱，每个事件都作为新的一行追加进去。"
+    ],
+    [
+     "We recommend starting with one inbox per user, but you can split this further if you need more parallelism.",
+     "我们建议一开始为每个用户设置一个收件箱，但如果需要更高的并行度，也可以进一步细分。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig2"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "When a new event comes in, the handler writes the event to the inbox and wakes the worker.",
+     "新事件到达时，处理器会将事件写入收件箱，并唤醒工作进程。"
+    ],
+    [
+     "The worker reads whatever is pending and starts a run.",
+     "工作进程会读取所有待处理的事件，并启动一次运行。"
+    ],
+    [
+     "Events that continue earlier work, such as a reply from the user, resume an existing session, while everything else starts a new session.",
+     "延续先前工作的事件（例如用户的回复）会恢复已有会话，而其他所有事件都会开启新会话。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "From there, the worker passes the events to the agent loop, waits for the run to finish, and marks the corresponding events as done.",
+     "随后，工作进程会将这些事件传给智能体循环，等待运行结束，再将相应事件标记为已完成。"
+    ],
+    [
+     "The implementation details can get tricky, so here are a few best practices:",
+     "实现细节可能比较棘手，因此这里给出一些最佳实践："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "<b>The handler should acknowledge events quickly</b>.",
+      "<b>处理器应迅速确认收到事件</b>。"
+     ],
+     [
+      "Some sources, such as webhook providers, treat slow responses as failures.",
+      "某些事件来源（例如 webhook 提供方）会将响应缓慢视为失败。"
+     ],
+     [
+      "The handler can still run lightweight checks, but any deeper verification, such as checking for prompt injection, should be done during the run.",
+      "处理器仍然可以执行轻量检查，但任何更深入的验证（例如检查提示词注入）都应在运行期间进行。"
+     ]
+    ],
+    [
+     [
+      "<b>The inbox should be the source of truth</b>.",
+      "<b>收件箱应作为事实依据</b>。"
+     ],
+     [
+      "When the worker is woken up, it should pull the latest events from the inbox first.",
+      "工作进程被唤醒时，应先从收件箱拉取最新事件。"
+     ],
+     [
+      "That way, if the worker dies mid-run, a new one can pick up the same event and retry.",
+      "这样，即使工作进程在运行途中崩溃，新的工作进程也能接手同一个事件并重试。"
+     ]
+    ],
+    [
+     [
+      "<b>An inbox should only have one active worker at a time</b>.",
+      "<b>一个收件箱在同一时间只能有一个活跃的工作进程</b>。"
+     ],
+     [
+      "This prevents two runs from duplicating work or overwriting each other.",
+      "这可以防止两次运行重复执行工作或相互覆盖结果。"
+     ],
+     [
+      "When a new event shows up mid-run, you can either push it to the next run, fold it into the current run, or interrupt and restart.",
+      "如果新事件在运行途中出现，可以将其留到下一次运行处理，纳入当前运行，或中断运行并重新启动。"
+     ]
+    ],
+    [
+     [
+      "<b>The worker should batch pending events together.</b> For example, if the user sends several messages in a row, the worker can merge them into a single run, so the agent only needs to reply once.",
+      "<b>工作进程应将待处理事件合并成批处理。</b>例如，如果用户连续发送多条消息，工作进程可以将这些消息合并到一次运行中，这样智能体只需回复一次。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Timers",
+   "zh": "定时器"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Together with the event inbox, timers let always-on agents be proactive.",
+     "定时器与事件收件箱配合，让常驻智能体能够主动采取行动。"
+    ],
+    [
+     "Timers generally fall into one of two categories: follow-ups or schedules.",
+     "定时器通常分为两类：后续跟进和定期任务。"
+    ],
+    [
+     "A follow-up is a deadline that the agent sets for itself, such as checking in on a reply.",
+     "后续跟进是智能体为自己设定的一个截止时间，例如到时查看是否收到回复。"
+    ],
+    [
+     "A schedule, on the other hand, is a recurring task that happens on a known cadence, such as a daily newsletter.",
+     "而定期任务则是按已知周期重复执行的任务，例如每日简报。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Timers live in their own durable store, usually another database table, separate from the inbox.",
+     "定时器保存在独立于收件箱的持久化存储中，通常是另一张数据库表。"
+    ],
+    [
+     "The inbox should only hold events that are ready to be worked on.",
+     "收件箱应只存放已准备好处理的事件。"
+    ],
+    [
+     "A follow-up and a schedule can share a similar schema, but a schedule needs to track its recurrence as well.",
+     "后续跟进和定期任务可以采用类似的数据结构，但定期任务还需要记录其重复执行规则。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig3"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "A timer doesn’t initiate a run on its own.",
+     "定时器本身不会启动一次运行。"
+    ],
+    [
+     "Instead, a scheduler, usually a background service, polls the store at a fixed interval and fires anything that’s due.",
+     "相反，调度器（通常是一个后台服务）会按固定间隔轮询存储，并触发所有已到期的定时器。"
+    ],
+    [
+     "On each pass, the scheduler:",
+     "每轮轮询中，调度器会："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "ol": true,
+   "items": [
+    [
+     [
+      "Scans the store and finds timers that are due.",
+      "调度器扫描存储，找出已到期的定时器。"
+     ]
+    ],
+    [
+     [
+      "Updates each timer based on its category.",
+      "然后按类别更新每个定时器。"
+     ],
+     [
+      "A follow-up should be marked as done.",
+      "跟进任务应标记为已完成。"
+     ],
+     [
+      "A schedule should get its due time updated to the next occurrence.",
+      "定期计划应把到期时间更新为下一次触发。"
+     ]
+    ],
+    [
+     [
+      "Adds an event to the inbox and wakes the worker.",
+      "最后向收件箱添加一个事件，并唤醒工作进程。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "For the scheduler, you can either build your own service or use a durable execution engine.",
+     "对于调度器，你可以自行构建服务，也可以使用持久执行引擎。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Memory",
+   "zh": "记忆"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Always-on agents work across many disjointed runs and rely on memory to maintain continuity.",
+     "常驻智能体会经历多次彼此独立的运行，并依靠记忆来保持连续性。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Similar to the event inbox and timers, memory should have its own store.",
+     "与事件收件箱和定时器类似，记忆也应有自己的存储。"
+    ],
+    [
+     "In our products, such as Claude Code’s <a data-link='L3'>auto memory</a> and the Messages API’s <a data-link='L4'>memory tool</a>, this is implemented as a directory of files.",
+     "在我们的产品中，例如 Claude Code 的<a data-link='L3'>自动记忆</a>和 Messages API 的<a data-link='L4'>记忆工具</a>，记忆以文件目录的形式实现。"
+    ],
+    [
+     "For an always-on agent, the directories should map to durable storage, usually a database or an object store.",
+     "对于常驻智能体，这些目录应映射到持久存储，通常是数据库或对象存储。"
+    ],
+    [
+     "This way memories outlive the worker.",
+     "这样，即使工作进程结束，记忆仍然存在。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "As a rule of thumb, memory should only hold what the agent can’t look up again.",
+     "一条经验法则是，记忆只应保存智能体无法再次查到的信息。"
+    ],
+    [
+     "If something already lives in another system, such as an issue tracker, you should save a pointer instead.",
+     "如果某项信息已经存在于另一个系统中，例如问题跟踪系统，就应保存指向它的引用。"
+    ],
+    [
+     "Here is a breakdown of the types of memory an always-on agent should store:",
+     "以下是常驻智能体应存储的记忆类型："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "<b>User instructions:</b> Any instructions from the user about agent behavior should be saved in their own file and loaded at the start of every run.",
+      "<b>用户指令：</b>用户对智能体行为提出的任何指令，都应保存在单独的文件中，并在每次运行开始时加载。"
+     ],
+     [
+      "The user won’t always be around to steer the agent, so the instructions have to carry over between runs.",
+      "用户不会一直在旁引导智能体，因此这些指令必须在不同运行之间保留下来。"
+     ]
+    ],
+    [
+     [
+      "<b>User notes:</b> The agent should save what it’s learned about the user, such as their role, their preferences, or any corrections they’ve given.",
+      "<b>用户笔记：</b>智能体应保存它了解到的用户信息，例如用户的角色、偏好或提出过的纠正意见。"
+     ],
+     [
+      "You can start with one file and move to several small files as the notes grow.",
+      "你可以从一个文件开始，随着笔记增多，再改用多个小文件。"
+     ],
+     [
+      "In the latter case, only an index is loaded at the start of each run, but the agent can pull the individual files into context when it needs more details.",
+      "在后一种情况下，每次运行开始时只加载索引，但当智能体需要更多细节时，可以将各个文件载入上下文。"
+     ]
+    ],
+    [
+     [
+      "<b>Past messages:</b> The agent should keep track of what it’s already told the user so nothing is repeated.",
+      "<b>历史消息：</b>智能体应记录已经对用户说过的内容，以免重复。"
+     ],
+     [
+      "It can either store this in a separate file that’s loaded at the start of each run, or have the worker load the agent’s last few messages with the user.",
+      "它可以将这些内容存储在一个单独的文件中，在每次运行开始时加载；也可以让工作进程加载智能体与用户交流时最近的几条消息。"
+     ]
+    ],
+    [
+     [
+      "<b>Task progress:</b> For each ongoing task, the agent should keep a progress file that covers what’s been done and what’s left.",
+      "<b>任务进度：</b>对于每个进行中的任务，智能体都应维护一个进度文件，记录已完成的工作和尚待完成的工作。"
+     ],
+     [
+      "Any new run can then read that file and pick up where the previous run left off.",
+      "这样，任何一次新的运行都可以读取该文件，接着上一次运行的进度继续。"
+     ],
+     [
+      "Similar to user notes, only an index is loaded at the start of each run, but the agent can pull the individual files into context when it needs more details.",
+      "与用户笔记类似，每次运行开始时只加载索引，但当智能体需要更多细节时，可以将各个文件载入上下文。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The diagram below shows one example setup.",
+     "下图展示了一种配置示例。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig4"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "All of the above describes memory that’s saved during a run.",
+     "以上描述的都是在运行过程中保存的记忆。"
+    ],
+    [
+     "You can also add dreaming, which reviews past sessions to curate memories.",
+     "你还可以加入做梦机制，通过回顾过去的会话来整理记忆。"
+    ],
+    [
+     "Dreaming can replace outdated entries and find patterns that only show up across many runs.",
+     "做梦机制可以替换过时的条目，并发现只有在多次运行中才会显现的模式。"
+    ],
+    [
+     "If you’re interested in learning more, our <a data-link='L5'>post on agent memory</a> covers this in more detail.",
+     "如果你想了解更多，我们<a data-link='L5'>关于智能体记忆的文章</a>对此有更详细的介绍。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Inside the context window",
+   "zh": "上下文窗口内部"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Before doing any work, the agent loads the system prompt, tool definitions, and memory files.",
+     "在开展任何工作之前，智能体会加载系统提示词、工具定义和记忆文件。"
+    ],
+    [
+     "This initial context “overhead” is included in every run, so we recommend keeping it lean and using <a data-link='L6'>prompt caching</a> to lower costs.",
+     "每次运行都包含这部分初始上下文“开销”，因此我们建议尽量精简它，并使用<a data-link='L6'>提示词缓存</a>来降低成本。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "A new session starts only with this context overhead and the events that triggered the run.",
+     "新会话开始时，只有这部分上下文开销和触发本次运行的事件。"
+    ],
+    [
+     "An existing session, on the other hand, brings back the messages and tool calls from its earlier runs.",
+     "而已有会话则会恢复此前各次运行中的消息和工具调用。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "If a session becomes too long, you can either <a data-link='L7'>compact the older messages</a> or start a new session.",
+     "如果会话变得太长，你可以<a data-link='L7'>压缩较早的消息</a>，也可以开始一个新会话。"
+    ],
+    [
+     "Both approaches lose detail, so anything that needs to persist should be saved to memory along the way.",
+     "这两种方式都会丢失细节，因此，需要持久保留的内容都应在过程中存入记忆。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig5"
+  },
+  {
+   "t": "h3",
+   "en": "Permissions",
+   "zh": "权限"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Permissions are where always-on agents carry the most risk.",
+     "权限是常驻智能体风险最大的环节。"
+    ],
+    [
+     "A run holds the user’s access and, by design, operates unattended.",
+     "一次运行持有用户的访问权限，并且按设计会在无人值守的情况下工作。"
+    ],
+    [
+     "For each tool call, the agent needs to decide whether to proceed on its own, block it, or wait for approval.",
+     "对于每次工具调用，智能体都需要决定是自行继续、阻止调用，还是等待批准。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The components for permissions are the same ones other agents use:",
+     "权限相关的组件与其他智能体使用的相同："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "<b>Credential store:</b> Always-on agents often need sensitive user credentials like passwords or access tokens to be useful.",
+      "<b>凭据存储：</b>常驻智能体往往需要密码或访问令牌等敏感的用户凭据，才能发挥作用。"
+     ],
+     [
+      "The <a data-link='L8'>recommended pattern</a> is a proxy outside the agent’s environment that adds credentials to outgoing requests.",
+      "<a data-link='L8'>推荐的做法</a>是在智能体环境之外设置一个代理，由它为发出的请求添加凭据。"
+     ],
+     [
+      "The agent sends requests without credentials, and the proxy injects the real credentials before forwarding.",
+      "智能体发送不带凭据的请求，代理在转发前注入真实凭据。"
+     ]
+    ],
+    [
+     [
+      "<b>Auto mode:</b> An always-on agent should be able to work without constant user input.",
+      "<b>自动模式：</b>常驻智能体应该能够在无需用户不断输入的情况下工作。"
+     ],
+     [
+      "We’ve already tackled a version of this problem with <a data-link='L9'>auto mode</a> in Claude Code.",
+      "我们已经通过 Claude Code 中的<a data-link='L9'>自动模式</a>，解决了这个问题的一种情形。"
+     ],
+     [
+      "Auto mode uses classifiers to review higher-risk actions and block the ones they identify as dangerous so Claude can find a safer approach.",
+      "自动模式使用分类器审查风险较高的操作，并阻止被判定为危险的操作，以便 Claude 寻找更安全的做法。"
+     ],
+     [
+      "User review, however, is still necessary for the most important decisions.",
+      "不过，最重要的决策仍然需要用户审查。"
+     ]
+    ],
+    [
+     [
+      "<b>Deferred tool calls:</b> In Claude Code, <a data-link='L10'>a hook can defer a tool call</a> and wait for additional input from the user.",
+      "<b>延后执行的工具调用：</b>在 Claude Code 中，<a data-link='L10'>钩子可以延后执行工具调用</a>，等待用户提供更多输入。"
+     ],
+     [
+      "The same pattern applies to always-on agents, which may need clarification or approval before taking certain actions.",
+      "同样的模式也适用于常驻智能体，因为它们在执行某些操作之前，可能需要澄清或获得批准。"
+     ],
+     [
+      "When a call is deferred, the run ends and the session is saved mid-call.",
+      "当工具调用被延后执行时，本次运行结束，会话则保存在调用尚未完成的状态。"
+     ],
+     [
+      "The request is shown to the user (e.g., through an interactive card built with <a data-link='L11'>MCP Apps</a>), and their answer comes back as an event in the inbox.",
+      "请求会展示给用户（例如，通过使用 <a data-link='L11'>MCP Apps</a> 构建的交互卡片），用户的回答则作为一个事件返回到收件箱。"
+     ],
+     [
+      "That event starts a new run, which resumes the saved session with the user’s input.",
+      "该事件会启动一次新的运行，带着用户的输入恢复已保存的会话。"
+     ],
+     [
+      "While the deferred call waits for a response, the worker can pick up other events, so the agent isn’t blocked.",
+      "在延后执行的调用等待响应期间，工作进程可以处理其他事件，因此智能体不会被阻塞。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Outbox",
+   "zh": "发件箱"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "With most AI agents, the response is streamed to the user as it’s generated, so they can follow along as Claude reasons through the problem, calls tools, and writes its answer.",
+     "大多数 AI 智能体会在生成回答的同时，将内容流式传输给用户，因此用户可以跟随 Claude 分析问题、调用工具并撰写回答的过程。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Always-on agents, on the other hand, do most of their work in the background.",
+     "而常驻智能体的大部分工作都在后台进行。"
+    ],
+    [
+     "The user gets the outcome and a few details, rather than the entire step-by-step breakdown.",
+     "用户收到的是结果和少量细节，而非完整的逐步说明。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig6"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "A run can end in one of three ways:",
+     "一次运行可以通过以下三种方式之一结束："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "The agent sends a message to the outbox,",
+      "智能体向发件箱发送一条消息，"
+     ]
+    ],
+    [
+     [
+      "The agent decides that nothing needs to be sent, or",
+      "智能体判断无需发送任何内容，或者"
+     ]
+    ],
+    [
+     [
+      "The agent uses a deferred tool call to request permission or additional input.",
+      "智能体通过延后执行的工具调用请求权限或更多输入。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Most always-on agents can get by with a “send” tool that delivers the message directly to the user.",
+     "大多数常驻智能体只需一个将消息直接发送给用户的“send”工具，就足以满足需求。"
+    ],
+    [
+     "You only need a formal outbox when you want to pace your agent’s messages or allow your agent to recover from errors.",
+     "只有当你希望控制智能体发送消息的节奏，或让智能体能够从错误中恢复时，才需要一个正式的发件箱。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The outbox is a separate table of outgoing messages, analogous to the event inbox.",
+     "发件箱是一张独立的待发送消息表，与事件收件箱类似。"
+    ],
+    [
+     "There’s also a dispatcher, usually a background service, that’s analogous to the worker.",
+     "此外，还有一个与工作进程类似的分发器，通常是一个后台服务。"
+    ],
+    [
+     "The dispatcher reads the pending messages, decides what to deliver, and sends those to the user.",
+     "分发器读取待发送的消息，决定要投递哪些消息，并将这些消息发送给用户。"
+    ],
+    [
+     "A request from a deferred tool call can either go through the outbox or be shown directly in the interface.",
+     "来自延迟工具调用的请求既可以通过发件箱发送，也可以直接显示在界面中。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Beyond delivery, it’s important to tune how many messages the agent sends.",
+     "除了消息投递之外，调整智能体发送消息的数量也很重要。"
+    ],
+    [
+     "An agent that sends too many becomes noisy, while an agent that doesn’t send enough misses things that the user needs to know.",
+     "智能体发送的消息太多，就会造成干扰；发送的消息太少，又会遗漏用户需要知道的事情。"
+    ],
+    [
+     "We recommend building evals to find the right balance.",
+     "我们建议构建评估来找到合适的平衡点。"
+    ],
+    [
+     "In practice, it’s better for the agent to start quiet and then earn more of the user’s attention over time.",
+     "在实践中，最好让智能体起初保持安静，再随着时间推移逐步赢得用户更多的关注。"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "id": "gaps",
+ "num": "09",
+ "level": 2,
+ "head_en": "Dreaming can fill in gaps a session leaves behind",
+ "head_zh": "「做梦」可以补上单次会话留下的缺口",
+ "gist_zh": "一次会话只看得到自己那点上下文，所以建维基时会出现指向空页面的链接。第二轮「做梦」跨会话看：九条指向「escrow-agreement」的死链被重指到已有的同文档页面，还补了索引等三页。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    ["When Claude writes memory notes, it sees only the context in <i>that</i> particular session.", "Claude 写记忆笔记时，只看得到<i>那一次</i>会话里的上下文。"],
+    ["Dreaming can search across many sessions to find common patterns or correct common mistakes.", "「做梦」可以跨很多次会话搜索，找出常见模式，或修正常见错误。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["When building the wikis for the LAB benchmark (as an example, see Figure 14), sometimes Claude would link to pages that hadn’t yet been created.", "为 LAB 基准建维基时（示例见图 14），Claude 有时会链到还没创建的页面。"],
+    ["A second dreaming pass closed many of these gaps.", "第二轮「做梦」补上了其中很多缺口。"],
+    ["On one task (Figure 15), dreaming found nine links to a missing page in the wiki and repointed them to an existing page for the same document.", "在一项任务里（图 15），「做梦」发现维基里有九条链接指向一个不存在的页面，于是把它们改成指向同一份文档已有的页面。"],
+    ["It also added three new pages, including an index, to improve the wiki.", "它还新增了三个页面（包括一个索引）来改进维基。"]
+   ]
+  },
+  { "t": "fig", "fig": "fig15" },
+  {
+   "t": "p",
+   "s": [
+    ["The wiki before and after a second dreaming pass.", "第二轮「做梦」前后的维基。"]
+   ]
+  }
+ ]
+}

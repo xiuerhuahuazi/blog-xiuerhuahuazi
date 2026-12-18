@@ -1,0 +1,364 @@
+{
+  "id": "pre",
+  "num": "04",
+  "level": 2,
+  "head_en": "Pre-implementation",
+  "head_zh": "实现之前",
+  "gist_zh": "开工前的五招，目标都是趁「改起来还便宜」的时候把未知挖出来：盲区扫描、头脑风暴与原型的、反过来采访你、拿现成代码当参照、写实施计划并把它最可能变的部分顶到最前面。",
+  "blocks": [
+    { "t": "h3", "en": "Blind Spot Pass", "zh": "盲区扫描" },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When starting work, one of the most useful things you can do is understand your blindspots.",
+          "刚开始一项工作时，最有用的动作之一，是先搞清楚自己的盲区在哪里。"
+        ],
+        [
+          "For example, if you’re writing a feature in a new part of the codebase or using Claude to help you with unfamiliar work like iterating on a design, you’re likely to have a lot of <b>unknown unknowns</b>.",
+          "比如：你正在代码库里一块从没碰过的地方写新功能，或者让 Claude 帮你做不熟的事（比如反复打磨一个设计），那你身上很可能堆着一大把<b>未知的未知</b>。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "You may not know what questions to ask, what good looks like, what historical work has been done or what potholes to avoid.",
+          "你可能不知道该问什么问题、不知道「好」长什么样、不知道以前有人做过什么、也不知道哪些坑要绕开。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "To do this, you can ask Claude to help you find your unknown unknowns and explain them to you.",
+          "要补上这一块，你可以直接让 Claude 帮你找未知的未知，并把它讲给你听。"
+        ],
+        [
+          "I like to use the literal words “blindspot pass” and “unknown unknowns”.",
+          "我喜欢在提示词里原样用 “blindspot pass”（盲区扫描）和 “unknown unknowns”（未知的未知）这两个说法。"
+        ],
+        [
+          "Giving it context on who you are and what you know is usually important for<sup class='tn' data-note='N2'>2</sup>",
+          "顺带交代你是谁、你已经懂什么，通常很重要。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Example Prompts:</b>",
+          "<b>示例提示词：</b>"
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "“I'm working on adding a new auth provider but I know nothing about the auth modules in this codebase.",
+            "“我正在加一个新的登录认证服务商（auth provider），但这个代码库里的认证模块我一无所知。"
+          ],
+          [
+            "Can you do a blindspot pass to help me figure out my relevant unknown unknowns and help me prompt you better.”",
+            "你能做一次盲区扫描，帮我找出相关的未知的未知，让我把提示词写得更好吗？”"
+          ]
+        ],
+        [
+          [
+            "“I don’t know what color grading is but I need to grade this video.",
+            "“我不知道调色是什么，但我需要给这个视频调色。"
+          ],
+          [
+            "Can you teach me to understand my unknown unknowns about color grading, so that I can prompt better?”",
+            "你能不能先教我看清自己对调色的未知的未知，这样我才能把话说清楚？”"
+          ]
+        ]
+      ]
+    },
+    { "t": "h3", "en": "Brainstorms and prototypes", "zh": "头脑风暴与原型" },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When I’m working in an area with a lot of <b>unknown knowns</b>, involving criteria I only know to define when I see it, I like to ask Claude to brainstorm and prototype with me.",
+          "当我做的这块领域堆着很多<b>未知的已知</b>——也就是那些标准只有亲眼看到才说得出来的事——我喜欢让 Claude 陪我一起头脑风暴、一起做原型。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "It’s extremely valuable to identify and verbalize unknown knowns early during prototyping, because finding them out during implementation can be (relatively) expensive.",
+          "在原型阶段就认出这些未知的已知、并把它们说出口，极有价值；因为等到实现阶段才发现，代价（相对）会大得多。"
+        ],
+        [
+          "Small changes in a feature or spec can cause drastically different implementations in code and it can be more difficult for your agent to revert previous changes.",
+          "功能或规格上的一点点改动，都可能在代码里变成完全不同的实现；而且要让智能体回退已经做过的改动，往往更麻烦。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "For example, you may just want to see how a button added to a frame looks without having to wire up a backend route or maintaining additional state in the frontend.",
+          "举个例子：你可能只是想看看「在一张画框上加个按钮」长什么样，并不想为此接一条后端路由、也不想在前端多维护一份状态。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Visual design is something that for me is difficult to articulate, but I know what I want when I see it.",
+          "视觉设计对我来说很难讲清楚，但我看到就知道是不是我想要的。"
+        ],
+        [
+          "In these cases, I’ll ask for several design approaches to an artifact.",
+          "这种时候，我会让它针对同一个产物给出几种不同的设计方案。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "I also start almost every coding session with an exploration or brainstorming phase.",
+          "我几乎每一次编码会话，都以一个探索或头脑风暴阶段开场。"
+        ],
+        [
+          "This helps me start with intent to define the project’s scope.",
+          "这让我一开始就带着意图去界定项目范围。"
+        ],
+        [
+          "Claude often finds high-value approaches I would have missed and sometimes misses the forest through the trees.",
+          "Claude 常常能找到我会漏掉的高价值做法，有时也会一头钻进树里、看不见森林。"
+        ],
+        [
+          "Brainstorming prevents me from setting too narrow or too wide a scope.",
+          "先头脑风暴，能防止我把范围定得太窄或太宽。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Example prompts:</b>",
+          "<b>示例提示词：</b>"
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "\"I want a dashboard for this data but I have no visual taste and don't know what's possible.",
+            "“我想给这批数据做一个仪表盘，但我没有视觉品味，也不知道能做到什么程度。"
+          ],
+          [
+            "Make me an HTML page with 4 wildly different design directions so I can react to them.”",
+            "给我做一个 HTML 页面，里面放四个差异极大的设计方向，让我对着它们说喜欢哪个、不喜欢哪个。”"
+          ]
+        ],
+        [
+          [
+            "“Before wiring anything up, make a single HTML file mocking the new editor toolbar with fake data.",
+            "“先别接线，用假数据做单个 HTML 文件，把新的编辑器工具栏假扮出来。"
+          ],
+          [
+            "I want to react to the layout before you touch the <span class='typo' data-typo='1'>treal</span> app.\"",
+            "我想在你动真实应用之前，先对布局有个反应。”"
+          ]
+        ],
+        [
+          [
+            "\"Here's my rough problem: users churn after onboarding.",
+            "“我的问题大致是这样：用户走完新手引导之后就流失。"
+          ],
+          [
+            "Search the codebase and brainstorm 10 places we could intervene, from cheapest to most ambitious.",
+            "翻一遍代码库，头脑风暴出十个可以介入的地方，按从最便宜到最有野心排序。"
+          ],
+          [
+            "I'll tell you which ones resonate.\"",
+            "我来告诉你哪几个打动我。”"
+          ]
+        ]
+      ]
+    },
+    { "t": "h3", "en": "Interviews", "zh": "让 Claude 反过来采访你" },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Once I’ve done sufficient brainstorming, I likely still have unknowns.",
+          "头脑风暴做得差不多了，我身上通常还是留着一些未知。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In this case, I ask Claude to interview me about any unknowns or ambiguities.",
+          "这种时候，我会让 Claude 就任何未知或含糊之处来采访我。"
+        ],
+        [
+          "When asking Claude to interview you, try and give it context about your problem to guide its questions.",
+          "让 Claude 采访你时，尽量先把你的问题交代清楚，好让它的问题问得准。"
+        ],
+        [
+          "Here are some examples.",
+          "下面是一些例子。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Example prompts:</b>",
+          "<b>示例提示词：</b>"
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "\"Interview me one question at a time about anything ambiguous, prioritize questions where my answer would change the architecture.\"",
+            "“一次只问我一个问题，问那些含糊的地方；优先问『我的答案会改变架构』的那种。”"
+          ]
+        ]
+      ]
+    },
+    { "t": "h3", "en": "References", "zh": "拿现成的东西当参照" },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Sometimes you can’t describe what you want in detail.",
+          "有时候你没办法把自己想要的东西讲得很细。"
+        ],
+        [
+          "For example, you might not have the language or it might be so complicated that it would take you quite a while.",
+          "比如你没有那套词汇，或者它复杂到要讲清楚得花你好一阵子。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In this case, the best answer is a reference.",
+          "这种时候，最好的答案是给一个参照。"
+        ],
+        [
+          "While you can include diagrams, documentation or pictures, the absolute best reference is <i>source code</i>.",
+          "图表、文档、图片都可以塞进去，但最好的参照其实是<i>源代码</i>。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "If you have a library that implements something in a certain way or a design component you really like, just point Fable at the folder and tell it what to look for, even if it’s in a different language.",
+          "如果你有一个库是按某种特定方式实现的，或者有一个你特别喜欢的设计组件，直接把 Fable 指到那个文件夹，告诉它要看什么——哪怕那是另一种语言。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "This is also the way Claude Design works.",
+          "Claude Design 用的也是这个路子。"
+        ],
+        [
+          "You don't have to hand it a file (although you can do that too).",
+          "你不一定要交给它一个文件（当然你也可以交）。"
+        ],
+        [
+          "You can point it at a module on a website you like, and it reads the underlying code, not just the screenshot.",
+          "你可以把它指到你喜欢的网站上的某个模块，它读的是底下的代码，而不只是截图。"
+        ],
+        [
+          "This provides much richer detail around the markup, structure, and how the component is actually built.",
+          "这样它拿到的细节丰富得多：标记怎么写的、结构怎么搭的、这个组件实际是怎么造出来的。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Example prompts:</b>",
+          "<b>示例提示词：</b>"
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "This Rust crate in vendor/rate-limiter implements the exact backoff behavior I want.",
+            "vendor/rate-limiter 里这个 Rust crate 实现的退避行为，就是我要的那一种。"
+          ],
+          [
+            "Read it and reimplement the same semantics in our TypeScript API client.",
+            "读一遍它，然后在我们这个 TypeScript API 客户端里重实现同一套语义。"
+          ]
+        ]
+      ]
+    },
+    { "t": "h3", "en": "Implementation Plans", "zh": "实施计划" },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When I think I’m ready to implement, I tend to ask Claude to put together an implementation plan for me to review that focuses on the parts that might be most likely to change, for example to review data models, type interfaces or UX flows.",
+          "当我自认为可以开工了，我通常会让 Claude 写一份实施计划给我审，重点是那些最可能变的部分——比如数据模型、类型接口或 UX 流程。"
+        ],
+        [
+          "This allows Claude to surface things I might actually need to alter.",
+          "这样它就能把那些我其实可能要改的东西，主动摊到我面前。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Example Prompts:</b>",
+          "<b>示例提示词：</b>"
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Write an implementation plan in HTML, but lead with the decisions I'm most likely to tweak with: data model changes, new type interfaces, and anything user-facing.",
+            "用 HTML 写一份实施计划，但把最可能被我改的决定放在最前面：数据模型的改动、新的类型接口、以及任何面向用户的东西。"
+          ],
+          [
+            "Bury the mechanical refactoring at the bottom, I trust you on that part.\"",
+            "机械性的重构埋到最底下，那部分我信你。”"
+          ]
+        ]
+      ]
+    }
+  ]
+}

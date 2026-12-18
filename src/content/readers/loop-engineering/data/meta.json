@@ -1,0 +1,94 @@
+{
+  "title_en": "The Art of Loop Engineering",
+  "title_zh": "循环工程的艺术：四层循环，让智能体越跑越好",
+  "subtitle_zh": "LangChain 把「循环」拆成四层：干活的智能体循环、检查的验证循环、被事件触发的事件循环、用 trace 自我改进的爬坡循环。前三层让工作自动执行，第四层让运行框架持续改进。",
+  "source_url": "https://www.langchain.com/blog/the-art-of-loop-engineering",
+  "published": "2026-06-16",
+  "org_en": "LangChain · Blog",
+  "read_min": 9,
+  "cover": {
+    "asset": "cover.webp",
+    "alt": "The Art of Loop Engineering — LangChain blog cover",
+    "caption_zh": "题图｜LangChain 原文封面：深蓝底上的点阵与标题。它只是封面，不含信息；四层循环的结构在 fig1–fig8 里。"
+  },
+  "overview_title_zh": "60 秒速览：这篇文章在说什么",
+  "overview_zh": [
+    "**一句话结论**：可靠的智能体不是「强模型 + 一组工具」，而是模型外面套着几层循环——干活、验证、被事件触发、用运行记录自我改进。",
+    "**四层循环**：第一层智能体循环（模型反复调工具直到完成）→ 第二层验证循环（评分器按量表打分，不合格带反馈重试）→ 第三层事件驱动循环（定时、webhook、消息触发，常驻系统）→ 第四层爬坡循环（运行记录喂给分析智能体，改写运行框架）。",
+    "**关键区别**：前三层自动化的是「工作」，第四层自动化的是「改进」；第四层的回箭头不只是绕回顶部，而是伸进内层、直接改智能体循环。",
+    "**落地对应**：文中给的都是 LangChain 原语：create_agent、RubricMiddleware 与 after_agent 钩子、LangSmith Deployment 与 Fleet channels、LangSmith Engine。",
+    "**代价与边界**：验证会增加延迟和成本，当质量比速度更重要时，增加验证通常是值得的；人的判断仍然要放在敏感动作、评分和上线前审查这些位置。",
+    "**作者的判断**：价值正在从第一、二层（把活干完）转向第三、四层（把智能体嵌进生态、持续变好）；早早建起学习循环的组织会拿到难以复制的优势。"
+  ],
+  "overview_foot_zh": "读法建议：速览和对比卡是译者按正文压缩的，不是原文；正文里带虚线下划线的词可以悬停看术语卡，上标数字是译者注。原文 2026-06-16 发布在 LangChain Blog，作者 Sydney Runkle。",
+  "compare_zh": {
+    "left_title": "常见搭法：只搭基础循环，外围靠人工",
+    "left_items": [
+      "一个智能体 + 一组工具，跑完就交给人",
+      "错误靠人工 review 抓，失败后手动重来",
+      "智能体要人手动触发，跑在一次会话里",
+      "线上出问题靠人翻日志、改 prompt"
+    ],
+    "right_title": "本文建议：四层循环叠起来",
+    "right_items": [
+      "第一层 智能体循环：把活干完",
+      "第二层 验证循环：评分器自动打分、带反馈重试",
+      "第三层 事件驱动循环：cron / webhook / 消息触发，常驻系统",
+      "第四层 爬坡循环：运行记录喂给分析智能体，改写运行框架，越跑越好",
+      "四层可嵌套：外层循环让内层循环更有效"
+    ],
+    "foot_zh": "左右两栏是译者按正文归纳，不是原文；原文自己的对照表在「把四层拼起来」一节。"
+  },
+  "notes": [
+    {
+      "id": "N1",
+      "title_zh": "这里的「运行框架」指什么",
+      "body_zh": "本文的 harness 指围绕模型的整套运行配置：prompt、工具、评分器、循环结构；不是评测集，也不是训练框架。"
+    },
+    {
+      "id": "N2",
+      "title_zh": "loopcraft 的原帖",
+      "body_zh": "swyx 原文发在 Latent Space；文章里给的链接（/p/ainews-loopcraft-the-art-of-stacking）已经 404，本页链接卡改指可用的 /p/loopcraft/。"
+    },
+    {
+      "id": "N3",
+      "title_zh": "rubric 与 grader 的分工",
+      "body_zh": "rubric 是「什么叫做好」的评分标准；grader 是执行打分的组件，可以是确定性测试，也可以是 LLM 裁判。"
+    },
+    {
+      "id": "N4",
+      "title_zh": "webhook 的方向和正文相反",
+      "body_zh": "正文说「webhook 到达」触发智能体（入站）；LangChain 的 webhook 文档讲的是运行完成后向外部服务发 POST（出站）。两者方向相反，链接卡里写清楚了。"
+    },
+    {
+      "id": "N5",
+      "title_zh": "heartbeat 这条链接已经变了",
+      "body_zh": "原文把 openclaw 的 heartbeat 当作定时任务的流行用法；该文档现在已是迁移指南：heartbeat 监控被退休，改成普通 automation jobs。引用时按「当时的用法」理解。"
+    },
+    {
+      "id": "N6",
+      "title_zh": "trace 与 Engine",
+      "body_zh": "trace 是一次运行的完整记录（模型做了什么、调了哪些工具、评分器反馈）；Engine 是 LangSmith 里跨 trace 找问题的分析智能体。"
+    },
+    {
+      "id": "N7",
+      "title_zh": "Satya 那段是转述",
+      "body_zh": "结尾关于 Satya 的那句话是文章作者的转述，不是逐字引语。按 Satya 原文，token capital 指公司自己构建并拥有的 AI 能力，与 human capital（人的知识、判断与关系）并列；它不是单纯烧掉的算力预算。"
+    }
+  ],
+  "typos": [
+    {
+      "quote_en": "plans and draft changes",
+      "body_zh": "原文语法如此（应为 drafts），中文按「规划并起草」翻译。"
+    },
+    {
+      "quote_en": "early,where human judgment",
+      "body_zh": "原文逗号后缺空格，英文照录。"
+    }
+  ],
+  "foot_zh": "原文：LangChain Blog，2026-06-16，作者 Sydney Runkle。本页为非官方中文精读：英文照录原文，译文、速览、术语卡、图注与译注为译者所加；原文与配图版权归 LangChain 与原作者，第三方链接内容版权归各站。",
+  "link_stats": {
+    "refs": 16,
+    "images": 8
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "intro",
+  "num": "",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "默认的逐条审批（用户实际会接受 93%）会带来审批疲劳；沙箱安全但维护成本高，跳过权限零维护却没有保护。auto mode 是两者之间的中间档：把审批委托给模型分类器，想抓住不符合用户意图的危险动作。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "By default, Claude Code asks users for approval before running commands or modifying files.",
+          "默认情况下，Claude Code 在运行命令或修改文件之前会先向用户请求批准。"
+        ],
+        [
+          "This keeps users safe, but it also means a lot of clicking \"approve.\"",
+          "这保证了用户的安全，但也意味着要点很多次「批准」。"
+        ],
+        [
+          "Over time that leads to approval fatigue, where people stop paying close attention to what they're approving.",
+          "久而久之就会导致审批疲劳（approval fatigue）：人们不再仔细看自己到底在批准什么。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Users have two solutions for avoiding this fatigue: a built-in sandbox where tools are isolated to prevent dangerous actions, or the <code>--dangerously-skip-permissions</code> flag that disables all permission prompts and lets Claude act freely, which is unsafe in most situations.",
+          "为了避开这种疲劳，用户有两条路：要么用内置沙箱（sandbox）把工具隔离起来、阻止危险动作，要么用 <code>--dangerously-skip-permissions</code> 标志——它关闭所有权限弹窗，让 Claude 自由行动，但在大多数情况下并不安全。"
+        ],
+        [
+          "Figure 1 lays out the tradeoff space.",
+          "图 1 把这组取舍空间画了出来。"
+        ],
+        [
+          "Sandboxing is safe but high-maintenance: each new capability needs configuring, and anything requiring network or host access breaks isolation.",
+          "沙箱隔离很安全，但维护成本很高：每增加一项能力都要配置，而且任何需要网络或宿主机访问的操作都会破坏隔离。"
+        ],
+        [
+          "Bypassing permissions is zero-maintenance but offers no protection.",
+          "绕过权限零维护，但完全没有任何保护。"
+        ],
+        [
+          "Manual prompts sit in the middle, and in practice users accept 93% of them anyway.<sup class='tn' data-note='N1'>1</sup>",
+          "手动弹窗居中，而实际上用户会接受其中 93% 的请求。<sup class='tn' data-note='N1'>1</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig1"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We keep an internal incident log focused on agentic misbehaviors.",
+          "我们有一份内部事故日志，专门记录智能体的不当行为。"
+        ],
+        [
+          "Past examples include deleting remote git branches from a misinterpreted instruction, uploading an engineer's GitHub auth token to an internal compute cluster, and attempting migrations against a production database.",
+          "过去的例子包括：因误解一条指令而删除远程 git 分支、把一位工程师的 GitHub 认证令牌上传到内部计算集群，以及试图对生产数据库执行迁移。"
+        ],
+        [
+          "Each of these was the result of the model being overeager, taking initiative in a way the user didn't intend.",
+          "这些都是模型过度主动（overeager）的产物——它以用户并不想要的方式主动采取了行动。"
+        ],
+        [
+          "We documented this pattern in the <a data-link='L1'>Claude Opus 4.6 system card</a> (§6.2.1 and §6.2.3.3).",
+          "我们在 <a data-link='L1'>Claude Opus 4.6 系统卡</a>（§6.2.1 与 §6.2.3.3）里记录了这一模式。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Auto mode is a new mode for Claude Code that delegates approvals to model-based classifiers—a middle ground between manual review and no guardrails.<sup class='tn' data-note='N2'>2</sup>",
+          "自动模式（auto mode）是 Claude Code 新增的一种模式：它把审批交给基于模型的分类器——在人工逐条审核与完全没有护栏之间取一个中间值。<sup class='tn' data-note='N2'>2</sup>"
+        ],
+        [
+          "The goal is to catch the dangerous actions that aren't aligned with user intent, while letting the rest run without approval prompts.",
+          "它的目标是抓住那些与用户意图（user intent）不一致的危险动作，其余的动作则不必审批弹窗就能运行。"
+        ],
+        [
+          "Get started using auto mode by following the <a data-link='L2'>docs</a>.",
+          "照<a data-link='L2'>文档</a>的说明，就可以开始使用自动模式。"
+        ]
+      ]
+    }
+  ]
+}

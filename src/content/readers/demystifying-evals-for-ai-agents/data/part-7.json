@@ -1,0 +1,85 @@
+{
+ "id": "conclusion",
+ "num": "07",
+ "level": 2,
+ "head_en": "Conclusion",
+ "head_zh": "结论",
+ "gist_zh": "没有评测的团队陷在救火循环里，早早投入的团队则让失败变成测试用例、指标取代瞎猜。要点是尽早开始、用真实失败做任务、写清标准、审慎设计评分器，并且——去读轨迹。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Teams without evals get bogged down in reactive loops—fixing one failure, creating another, unable to distinguish real regressions from noise.",
+     "没有评测的团队会陷在被动循环里——修好一个故障，又造出另一个，也分不清真正的退化和噪声。"
+    ],
+    [
+     "Teams that invest early find the opposite: development accelerates as failures become test cases, test cases prevent regressions, and metrics replace guesswork.",
+     "早早投入的团队则恰恰相反：失败变成测试用例，测试用例挡住退化，指标取代瞎猜，开发随之加速。"
+    ],
+    [
+     "Evals give the whole team a clear hill to climb, turning “the agent feels worse” into something actionable.",
+     "评测给整个团队一座看得见的山去爬，把“这个智能体好像变差了”变成可行动的事情。"
+    ],
+    [
+     "The value compounds, but only if you treat evals as a core component, not an afterthought.",
+     "价值会复利增长，但只有把评测当成核心组件、而非事后才想到的补丁，才会如此。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The patterns vary by agent type, but the fundamentals described here are constant.",
+     "具体做法因智能体类型而异，但这里讲的底层原则是不变的。"
+    ],
+    [
+     "Start early and don’t wait for the perfect suite.",
+     "尽早开始，别等那套完美的评测套件。"
+    ],
+    [
+     "Source realistic tasks from the failures you see.",
+     "从你看到的失败里提炼真实的任务。"
+    ],
+    [
+     "Define unambiguous, robust success criteria.",
+     "定义清晰无歧义、经得起变化的标准。"
+    ],
+    [
+     "Design graders thoughtfully and combine multiple types.",
+     "用心设计评分器，并组合多种类型。"
+    ],
+    [
+     "Make sure the problems are hard enough for the model.",
+     "确保问题对模型来说足够难。"
+    ],
+    [
+     "Iterate on the evaluations to improve their signal-to-noise ratio.",
+     "迭代评测，提高它的信噪比。"
+    ],
+    [
+     "Read the transcripts!",
+     "去读轨迹！"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "AI agent evaluation is still a nascent, fast-evolving field.",
+     "AI 智能体评测仍是一个新生的、快速演进的领域。"
+    ],
+    [
+     "As agents take on longer tasks, collaborate in multi-agent systems, and handle increasingly subjective work, we will need to adapt our techniques.",
+     "随着智能体承担更长的任务、在多智能体系统里协作、处理越来越主观的工作，我们也需要调整自己的技术。"
+    ],
+    [
+     "We’ll keep sharing best practices as we learn more.",
+     "等我们学到更多，会继续分享最佳实践。"
+    ]
+   ]
+  }
+ ]
+}

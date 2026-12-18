@@ -1,0 +1,31 @@
+{
+  "id": "outcome",
+  "num": "03",
+  "level": 2,
+  "head_en": "Good tests, good results",
+  "head_zh": "好测试，好结果",
+  "gist_zh": "收束成一条：把验证层当成一个有权限边界的系统来经营——隔离它的权限、对着真 bug 打分、记下并定期修剪教训。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "We’ve found that giving your agent a way to verify its work with a strong feedback loop makes all the difference.",
+          "我们发现，给智能体一条带强反馈回路的自我验证途径，差别是决定性的。"
+        ],
+        [
+          "Treat your verification layer like you would any other system.",
+          "把验证层当成任何一个别的系统来对待。"
+        ],
+        [
+          "Keep it out of reach of the changes they judge, grade them against the bugs that mattered to you, and write down lessons when they miss something so that it doesn’t happen more than once, and prune those lessons so they stay worth running.",
+          "让它够不着它所审判的那些改动；用它去对着你在意的那些 bug 打分；它漏了的时候把教训写下来，让同一件事不会发生第二次；再修剪这些教训，让它们始终值得跑。"
+        ],
+        [
+          "Do that and your job shifts from reading every diff to defining what “done” looks like and reviewing the evidence, which is what lets you run many Claudes at once.",
+          "做到这些，你的工作就从「读每一份 diff」变成「定义「完成」长什么样，并审阅证据」——而这，正是让你能同时跑很多个 Claude 的原因。"
+        ]
+      ]
+    }
+  ]
+}

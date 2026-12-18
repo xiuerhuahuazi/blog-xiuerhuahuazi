@@ -1,0 +1,53 @@
+{
+  "id": "intro",
+  "num": "",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "作者同时推进两件事：让 Claude 做出高质量的前端设计，让它无需人工干预地构建完整应用。两条线都靠提示词工程与 harness 设计把表现推到远超基线，但最终都撞上天花板；于是他借 GAN 的结构设计了「生成器 + 评估器」的多智能体循环，再把同一套思路迁移到长程全栈编程。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Over the past several months I’ve been working on two interconnected problems: getting Claude to produce high-quality frontend designs, and getting it to build complete applications without human intervention.",
+          "过去几个月，我一直在琢磨两个相互关联的难题：怎么让 Claude 产出高质量的前端设计，怎么让它无需人工干预就能构建出完整应用。"
+        ],
+        [
+          "This work originated with earlier efforts on our <a data-link='L1'>frontend design skill</a> and <a data-link='L2'>long-running coding agent harness</a>, where my colleagues and I were able to improve Claude’s performance well above baseline through prompt engineering and harness design—but both eventually hit ceilings.",
+          "这项工作源自我们早先的<a data-link='L1'>前端设计技能（frontend design skill）</a>和<a data-link='L2'>长程编程智能体的 harness</a>：靠提示词工程和 harness（运行框架）设计，我和同事曾把 Claude 的表现提升到远超基线的水平——但这两项早先的工作最终都撞上了天花板。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "To break through, I sought out novel AI engineering approaches that held across two quite different domains, one defined by subjective taste, the other by verifiable correctness and usability.",
+          "为了突破，我去寻找新的 AI 工程方法，要求它能在两个相当不同的领域同时成立：一个由主观审美定义，另一个由可验证的正确性和可用性定义。"
+        ],
+        [
+          "Taking inspiration from <a data-link='L3'>Generative Adversarial Networks</a> (GANs), I designed a multi-agent structure with a <b>generator</b> and <b>evaluator</b> agent.<sup class='tn' data-note='N1'>1</sup>",
+          "借鉴<a data-link='L3'>生成对抗网络（GAN）</a>的思路，我设计了一套多智能体结构：一个<b>生成器（generator）</b>加一个<b>评估器（evaluator）</b>智能体（agent）。<sup class='tn' data-note='N1'>1</sup>"
+        ],
+        [
+          "Building an evaluator that graded outputs reliably—and with taste—meant first developing a set of criteria that could turn subjective judgments like “is this design good?” into concrete, gradable terms.",
+          "要做出一个既能稳定打分、又懂品味的评估器，就得先定义一套标准，把「这个设计好不好？」这类主观判断，变成具体、可评分的表述。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "I then applied these techniques to long-running autonomous coding, carrying over two lessons from our earlier harness work: decomposing the build into tractable chunks, and using structured artifacts to hand off context between sessions.",
+          "之后我把这些方法用到长程自主编程上，并沿用了早先 harness 工作的两条经验：把构建拆成一块块能处理的任务；用结构化产物在会话之间交接上下文。"
+        ],
+        [
+          "The final result was a three-agent architecture—planner, generator, and evaluator—that produced rich full-stack applications over multi-hour autonomous coding sessions.",
+          "最终得到的是一个三智能体架构——规划器（planner）、生成器、评估器——它能在持续数小时的自主编程会话里，产出功能丰富的全栈（full-stack）应用。"
+        ]
+      ]
+    }
+  ]
+}

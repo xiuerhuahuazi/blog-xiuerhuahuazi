@@ -1,0 +1,167 @@
+{
+ "id": "evaluation",
+ "num": "04",
+ "level": 2,
+ "head_en": "Effective evaluation of agents",
+ "head_zh": "如何有效地评测智能体",
+ "gist_zh": "评测智能体不能假设它每次都走同一条路：同样的起点，两个智能体可能用完全不同的合理路径拿到答案，所以要看结果对不对、过程是否合理。作者的经验是：立刻从约 20 个代表性问题的小样本开始；用 LLM 评委、按评分量表打 0.0-1.0 分并给及格或不及格；再用人工评测补上自动评测看不到的边界情况。多智能体有涌现行为，最好的提示词是协作框架，而不是死指令。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Good evaluations are essential for building reliable AI applications, and agents are no different.",
+     "好的评测对构建可靠的 AI 应用至关重要，智能体也不例外。"
+    ],
+    [
+     "However, evaluating multi-agent systems presents unique challenges.",
+     "不过，评测多智能体系统存在独特的挑战。"
+    ],
+    [
+     "Traditional evaluations often assume that the AI follows the same steps each time: given input X, the system should follow path Y to produce output Z.",
+     "传统评测往往假设 AI 每次都走同样的步骤：给定输入 X，系统就应当沿着路径 Y，产生输出 Z。"
+    ],
+    [
+     "But multi-agent systems don't work this way.",
+     "但多智能体系统不是这样工作的。"
+    ],
+    [
+     "Even with identical starting points, agents might take completely different valid paths to reach their goal.",
+     "即使起点完全相同，智能体也可能走完全不同的有效路径到达目标。"
+    ],
+    [
+     "One agent might search three sources while another searches ten, or they might use different tools to find the same answer.",
+     "一个智能体可能搜 3 个来源，另一个搜了 10 个；它们也可能用不同的工具找到同一个答案。"
+    ],
+    [
+     "Because we don’t always know what the right steps are, we usually can't just check if agents followed the “correct” steps we prescribed in advance.",
+     "因为我们并不总是知道正确步骤是什么，通常没法只检查智能体有没有照着预先规定的「正确」步骤走。"
+    ],
+    [
+     "Instead, we need flexible evaluation methods that judge whether agents achieved the right outcomes while also following a reasonable process.",
+     "相反，我们需要灵活的评测方法：既判断智能体有没有得到正确结果，也看它走的过程是否合理。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Start evaluating immediately with small samples</b>.",
+     "<b>立刻用小样本开始评测</b>。"
+    ],
+    [
+     "In early agent development, changes tend to have dramatic impacts because there is abundant low-hanging fruit.<sup class='tn' data-note='N8'>8</sup>",
+     "在智能体开发的早期，改动往往会产生戏剧性的影响，因为此时「低垂的果实」很多。<sup class='tn' data-note='N8'>8</sup>"
+    ],
+    [
+     "A prompt tweak might boost success rates from 30% to 80%.",
+     "改一下提示词，就可能把成功率从 30% 提到 80%。"
+    ],
+    [
+     "With effect sizes this large, you can spot changes with just a few test cases.",
+     "效应量这么大时，只用几个测试用例就能发现变化。"
+    ],
+    [
+     "We started with a set of about 20 queries representing real usage patterns.",
+     "我们起步时用了一组约 20 个查询，代表真实的用法模式。"
+    ],
+    [
+     "Testing these queries often allowed us to clearly see the impact of changes.",
+     "测试这些查询，常常能让我们清楚地看到改动带来的影响。"
+    ],
+    [
+     "We often hear that AI developer teams delay creating evals because they believe that only large evals with hundreds of test cases are useful.",
+     "我们常常听到，AI 开发团队会推迟建立评测，因为他们相信只有包含数百个测试用例的大型评测才有用。"
+    ],
+    [
+     "However, it’s best to start with small-scale testing right away with a few examples, rather than delaying until you can build more thorough evals.",
+     "不过，最好是立刻用几个例子开始小规模测试，而不是拖到能搭出更全面的评测时才动手。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>LLM-as-judge evaluation scales when done well.</b> Research outputs are difficult to evaluate programmatically, since they are free-form text and rarely have a single correct answer.",
+     "<b>做得好，LLM 评委（LLM-as-judge）式的评测就能规模化。</b> 研究产出的成果很难用程序来评：它们是自由格式的文本，很少只有一个正确答案。"
+    ],
+    [
+     "LLMs are a natural fit for grading outputs.",
+     "LLM 天生适合给这类输出打分。"
+    ],
+    [
+     "We used an LLM judge that evaluated each output against criteria in a rubric: factual accuracy (do claims match sources?), citation accuracy (do the cited sources match the claims?), completeness (are all requested aspects covered?), source quality (did it use primary sources over lower-quality secondary sources?), and tool efficiency (did it use the right tools a reasonable number of times?).<sup class='tn' data-note='N9'>9</sup>",
+     "我们用一个 LLM 评委，按评分量表上的标准逐项评估每份输出：事实准确性（论断与来源是否相符？）、引用准确性（引用的来源与论断是否对得上？）、完整性（是否覆盖了所有被要求的方面？）、来源质量（是否优先采用一手来源，而不是质量更低的二手来源？）、工具效率（是否以合理的次数使用了正确的工具？）。<sup class='tn' data-note='N9'>9</sup>"
+    ],
+    [
+     "We experimented with multiple judges to evaluate each component, but found that a single LLM call with a single prompt outputting scores from 0.0-1.0 and a pass-fail grade was the most consistent and aligned with human judgements.",
+     "我们试过用多个评委分别评估每个组成部分，但发现：用单次 LLM 调用、单个提示词，输出 0.0-1.0 的分数和一个及格或不及格的判定，结果最稳定，也最贴合人工判断。"
+    ],
+    [
+     "This method was especially effective when the eval test cases <i>did</i> have a clear answer, and we could use the LLM judge to simply check if the answer was correct (i.e. did it accurately list the pharma companies with the top 3 largest R&D budgets?).",
+     "当评测用例<i>确实</i>有明确答案时，这个方法尤其有效：我们直接让 LLM 评委检查答案对不对就行（比如：它有没有准确列出研发预算最高的 3 家制药公司？）。"
+    ],
+    [
+     "Using an LLM as a judge allowed us to scalably evaluate hundreds of outputs.",
+     "用 LLM 评委，让我们能规模化地评测数百份输出。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Human evaluation catches what automation misses.</b> People testing agents find edge cases that evals miss.",
+     "<b>人工评测能抓住自动化漏掉的东西。</b> 测试智能体的人能发现评测漏掉的边界情况。"
+    ],
+    [
+     "These include hallucinated answers on unusual queries, system failures, or subtle source selection biases.",
+     "这些包括：在罕见查询上编造答案、系统故障，或者细微的来源选择偏差。"
+    ],
+    [
+     "In our case, human testers noticed that our early agents consistently chose SEO-optimized content farms over authoritative but less highly-ranked sources like academic PDFs or personal blogs.<sup class='tn' data-note='N10'>10</sup>",
+     "在我们的例子里，人工测试者注意到，早期智能体一贯偏好为搜索引擎优化过的内容农场，而不是学术 PDF 或个人博客这类权威、但排名没那么高的来源。<sup class='tn' data-note='N10'>10</sup>"
+    ],
+    [
+     "Adding source quality heuristics to our prompts helped resolve this issue.",
+     "在提示词里加入来源质量的启发式规则，帮助解决了这个问题。"
+    ],
+    [
+     "Even in a world of automated evaluations, manual testing remains essential.",
+     "即便在一个自动评测普及的世界里，人工测试依然必不可少。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Multi-agent systems have emergent behaviors, which arise without specific programming.",
+     "多智能体系统会表现出涌现行为——它们并不是被专门编程写出来的。"
+    ],
+    [
+     "For instance, small changes to the lead agent can unpredictably change how subagents behave.",
+     "比如，对主导智能体做一点小改动，就可能以难以预料的方式改变子智能体的行为。"
+    ],
+    [
+     "Success requires understanding interaction patterns, not just individual agent behavior.",
+     "要成功，就需要理解它们之间的交互模式，而不只是单个智能体的行为。"
+    ],
+    [
+     "Therefore, the best prompts for these agents are not just strict instructions, but frameworks for collaboration that define the division of labor, problem-solving approaches, and effort budgets.",
+     "因此，对这类智能体来说，最好的提示词不只是严格的指令，更是协作框架：它规定分工、解决问题的思路和投入预算。"
+    ],
+    [
+     "Getting this right relies on careful prompting and tool design, solid heuristics, observability, and tight feedback loops.",
+     "要把这件事做对，靠的是细致的提示与工具设计、扎实的启发式、可观测性，以及紧密的反馈闭环。"
+    ],
+    [
+     "See the <a data-link='L7'>open-source prompts in our Cookbook</a> for example prompts from our system.",
+     "我们系统的示例提示词，可以看<a data-link='L7'>Cookbook 里的开源提示词</a>。"
+    ]
+   ]
+  }
+ ]
+}

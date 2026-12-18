@@ -1,0 +1,283 @@
+{
+  "id": "contextual",
+  "num": "02",
+  "level": 2,
+  "head_en": "Introducing Contextual Retrieval",
+  "head_zh": "引入上下文检索",
+  "gist_zh": "上下文检索的做法：每个切片都请 Claude 3 Haiku 读一遍整篇文档，为它生成 50–100 token 的专属定位上下文，拼在块前面，再一起做嵌入（Contextual Embeddings）和建立 BM25 索引（Contextual BM25）。提示词缓存让「同一篇文档反复作为参考」的成本变得很低——原文估算一次性成本约每百万文档 token 1.02 美元。评测指标是 1 − recall@20；上下文化向量嵌入把失败率从 5.7% 降到 3.7%（降 35%），加上上下文化 BM25 降到 2.9%（降 49%）。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Contextual Retrieval solves this problem by prepending chunk-specific explanatory context to each chunk before embedding (\"Contextual Embeddings\") and creating the BM25 index (\"Contextual BM25\").<sup class='tn' data-note='N3'>3</sup>",
+          "上下文检索解决这个问题的办法是：在嵌入之前先给每个切片前面加上一段专门解释它的上下文（即「上下文化向量嵌入」，Contextual Embeddings），并在建立 BM25 索引时也这样做（即「上下文化 BM25」，Contextual BM25）。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Let's return to our SEC filings collection example.",
+          "让我们回到刚才那批 SEC 文件集合的例子。"
+        ],
+        [
+          "Here's an example of how a chunk might be transformed:",
+          "下面是一个切片可能如何被改造的例子："
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "示例代码：同一段切片的原样与上下文版（原文英文，不翻译）",
+      "note_zh": "拿到上下文后，把它拼在切片前面",
+      "text": "original_chunk = \"The company's revenue grew by 3% over the previous quarter.\"\n\ncontextualized_chunk = \"This chunk is from an SEC filing on ACME corp's performance in Q2 2023; the previous quarter's revenue was $314 million. The company's revenue grew by 3% over the previous quarter.\""
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "It is worth noting that other approaches to using context to improve retrieval have been proposed in the past.",
+          "值得指出的是，过去也有人提出过其他用上下文来改进检索的做法。"
+        ],
+        [
+          "Other proposals include: <a data-link='L4'>adding generic document summaries to chunks</a> (we experimented and saw very limited gains), <a data-link='L5'>hypothetical document embedding</a>, and <a data-link='L6'>summary-based indexing</a> (we evaluated and saw low performance).",
+          "其他提议包括：<a data-link='L4'>给切片添加通用的文档摘要</a>（我们试过，收益非常有限）、<a data-link='L5'>假设文档嵌入</a>（hypothetical document embedding），以及<a data-link='L6'>基于摘要的索引</a>（我们评测过，表现不佳）。"
+        ],
+        [
+          "These methods differ from what is proposed in this post.",
+          "这些方法都与本文提出的做法不同。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Implementing Contextual Retrieval",
+      "zh": "实现上下文检索"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Of course, it would be far too much work to manually annotate the thousands or even millions of chunks in a knowledge base.",
+          "当然，要手动给一个知识库里成千上万、甚至几百万个切片做标注，工作量实在太大了。"
+        ],
+        [
+          "To implement Contextual Retrieval, we turn to Claude.",
+          "为了落地上下文检索，我们请出了 Claude。"
+        ],
+        [
+          "We've written a prompt that instructs the model to provide concise, chunk-specific context that explains the chunk using the context of the overall document.",
+          "我们写了一条提示词，指示模型给每个切片补一段简短、专属的上下文，并借助整篇文档的上下文来解释这个切片。"
+        ],
+        [
+          "We used the following Claude 3 Haiku prompt to generate context for each chunk:<sup class='tn' data-note='N4'>4</sup>",
+          "我们用的是下面这条 Claude 3 Haiku 提示词，为每个切片生成上下文："
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "Claude 3 Haiku 提示词（原文英文）",
+      "note_zh": "让模型只输出简短的定位上下文",
+      "text": "<document> \n{{WHOLE_DOCUMENT}} \n</document> \nHere is the chunk we want to situate within the whole document \n<chunk> \n{{CHUNK_CONTENT}} \n</chunk> \nPlease give a short succinct context to situate this chunk within the overall document for the purposes of improving search retrieval of the chunk. Answer only with the succinct context and nothing else. "
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The resulting contextual text, usually 50-100 tokens, is prepended to the chunk before embedding it and before creating the BM25 index.",
+          "生成的上下文字串通常有 50-100 个 token，它会被加到切片前面，然后再做嵌入、再建立 BM25 索引。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Here's what the preprocessing flow looks like in practice:",
+          "实际运行时的预处理流程大致如下："
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig2"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "If you're interested in using Contextual Retrieval, you can get started with <a data-link='L1'>our cookbook</a>.",
+          "如果你对上下文检索感兴趣，可以照着<a data-link='L1'>我们的 cookbook</a> 开始动手。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Using Prompt Caching to reduce the costs of Contextual Retrieval",
+      "zh": "用提示词缓存降低上下文检索的成本"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Contextual Retrieval is uniquely possible at low cost with Claude, thanks to the special prompt caching feature we mentioned above.",
+          "正因为前面提到的特殊提示词缓存功能，上下文检索在 Claude 上才可能以很低的成本实现。"
+        ],
+        [
+          "With prompt caching, you don't need to pass in the reference document for every chunk.",
+          "有了提示词缓存，你不需要为每个切片都传一遍参考文档。"
+        ],
+        [
+          "You simply load the document into the cache once and then reference the previously cached content.",
+          "你只需把文档加载进缓存一次，之后引用之前缓存好的内容即可。"
+        ],
+        [
+          "Assuming 800 token chunks, 8k token documents, 50 token context instructions, and 100 tokens of context per chunk, <b>the one-time cost to generate contextualized chunks is $1.02 per million document tokens</b>.<sup class='tn' data-note='N5'>5</sup>",
+          "假设每个切片 800 个 token、每篇文档 8k 个 token、上下文指令 50 个 token、每个切片生成 100 个 token 的上下文，那么<b>一次性生成上下文化切片的成本是每百万文档 token 1.02 美元</b>。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Methodology",
+      "zh": "方法"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We experimented across various knowledge domains (codebases, fiction, ArXiv papers, Science Papers), embedding models, retrieval strategies, and evaluation metrics.",
+          "我们实验覆盖了多种知识领域（代码库、小说、ArXiv 论文、科学论文）、多种嵌入模型、检索策略和评测指标。"
+        ],
+        [
+          "We've included a few examples of the questions and answers we used for each domain in <a data-link='L7'>Appendix II</a>.",
+          "每个领域用到的部分问题和答案示例，我们放在<a data-link='L7'>附录 II</a> 里了。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The graphs below show the average performance across all knowledge domains with the top-performing embedding configuration (Gemini Text 004) and retrieving the top-20-chunks.<sup class='tn' data-note='N6'>6</sup>",
+          "下面的图展示了在所有知识领域上的平均表现：用的是表现最好的嵌入配置（Gemini Text 004），并检索前 20 个切片。"
+        ],
+        [
+          "We use 1 minus recall@20 as our evaluation metric, which measures the percentage of relevant documents that fail to be retrieved within the top 20 chunks.<sup class='tn' data-note='N7'>7</sup>",
+          "我们用 1 减去 recall@20（即前 20 条召回率）作为评测指标，它衡量的是相关文档未能出现在前 20 个切片中的比例。"
+        ],
+        [
+          "You can see the full results in the appendix - contextualizing improves performance in every embedding-source combination we evaluated.",
+          "完整结果可以看附录——在我们评测过的每一种嵌入来源组合里，补上下文都提升了表现。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Performance improvements",
+      "zh": "性能提升"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Our experiments showed that:",
+          "我们的实验表明："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<b>Contextual Embeddings reduced the top-20-chunk retrieval failure rate by 35%</b> (5.7% → 3.7%).",
+            "<b>上下文化向量嵌入把前 20 个切片的检索失败率降低了 35%</b>（5.7% → 3.7%）。"
+          ]
+        ],
+        [
+          [
+            "<b>Combining Contextual Embeddings and Contextual BM25 reduced the top-20-chunk retrieval failure rate by 49%</b> (5.7% → 2.9%).<sup class='tn' data-note='N8'>8</sup>",
+            "<b>把上下文化向量嵌入与上下文化 BM25 结合起来，把前 20 个切片的检索失败率降低了 49%</b>（5.7% → 2.9%）。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig3"
+    },
+    {
+      "t": "h3",
+      "en": "Implementation considerations",
+      "zh": "实现时的注意事项"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When implementing Contextual Retrieval, there are a few considerations to keep in mind:",
+          "在实现上下文检索时，有几点需要考虑："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "ol": true,
+      "items": [
+        [
+          [
+            "<b>Chunk boundaries:</b> Consider how you split your documents into chunks.",
+            "<b>切片边界：</b>想想你怎样把文档拆成切片。"
+          ],
+          [
+            "The choice of chunk size, chunk boundary, and chunk overlap can affect retrieval performance<span class='typo' data-typo='0'><sup class='fn'>1</sup></span>.",
+            "切片大小、切片边界和切片重叠的选择，都可能影响检索表现。"
+          ]
+        ],
+        [
+          [
+            "<b>Embedding model:</b> Whereas Contextual Retrieval improves performance across all embedding models we tested, some models may benefit more than others.",
+            "<b>嵌入模型：</b>虽然上下文检索在我们测试过的所有嵌入模型上都能提升表现，但有些模型可能受益更多。"
+          ],
+          [
+            "We found <a data-link='L8'>Gemini</a> and <a data-link='L9'>Voyage</a> embeddings to be particularly effective.",
+            "我们发现 <a data-link='L8'>Gemini</a> 和 <a data-link='L9'>Voyage</a> 的嵌入尤其有效。"
+          ]
+        ],
+        [
+          [
+            "<b>Custom contextualizer prompts:</b> While the generic prompt we provided works well, you may be able to achieve even better results with prompts tailored to your specific domain or use case (for example, including a glossary of key terms that might only be defined in other documents in the knowledge base).",
+            "<b>自定义上下文化提示词：</b>我们给出的通用提示词已经很好用，但针对你的具体领域或用例定制的提示词，可能取得更好的效果（例如，附上一份关键术语表——这些术语可能只在知识库的其他文档里才有定义）。"
+          ]
+        ],
+        [
+          [
+            "<b>Number of chunks:</b> Adding more chunks into the context window increases the chances that you include the relevant information.",
+            "<b>切片数量：</b>往上下文窗口里塞进更多切片，会提高把相关信息包含进来的机会。"
+          ],
+          [
+            "However, more information can be distracting for models so there's a limit to this.",
+            "不过，更多信息也可能分散模型的注意力，所以这里有个上限。"
+          ],
+          [
+            "We tried delivering 5, 10, and 20 chunks, and found using 20 to be the most performant of these options (see appendix for comparisons) but it's worth experimenting on your use case.<sup class='tn' data-note='N9'>9</sup>",
+            "我们试过给模型 5、10、20 个切片，发现 20 个是这些选项里表现最好的（对比见附录）；不过在你的用例上仍值得亲自实验。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<b>Always run evals:</b> Response generation may be improved by passing it the contextualized chunk and distinguishing between what is context and what is the chunk.",
+          "<b>始终要跑评测：</b>把带上下文的切片传给模型，并区分清楚哪些是上下文、哪些是切片本身，可能会改善回答生成。"
+        ]
+      ]
+    }
+  ]
+}

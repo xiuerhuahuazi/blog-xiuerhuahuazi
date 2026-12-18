@@ -1,0 +1,61 @@
+{
+ "id": "problem",
+ "num": "01",
+ "level": 2,
+ "head_en": "Problem",
+ "head_zh": "问题",
+ "gist_zh": "先交代前情：9 月那次形式化靠的是 Prove2Me 平台和研究员指路，代价是一位研究员加几十个智能体、11 天、约 60 亿输出词元、1,300 万行 Lean。本文这次要做的，就是去掉这两样支撑。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Fermat’s Last Theorem states that no positive integers a, b, and c satisfy aⁿ + bⁿ = cⁿ for any n greater than 2.",
+     "费马大定理说的是：对任何大于 2 的 n，都不存在正整数 a、b、c 满足 aⁿ + bⁿ = cⁿ。"
+    ],
+    [
+     "It remained unproven for more than 350 years, until Sir Andrew Wiles’s 129-page proof in 1995.",
+     "它悬而未决 350 多年，直到 1995 年安德鲁·怀尔斯爵士（Sir Andrew Wiles）给出 129 页的证明。"
+    ],
+    [
+     "Formalizing the proof—making every step checkable by a computer—has been a <a data-link='L2'>long-standing goal</a> in the mathematics community.",
+     "把证明形式化——让每一步都能由计算机检查——一直是数学界的<a data-link='L2'>一个长期目标</a>。<sup class='tn' data-note='N2'>2</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Our September formalization took a researcher and dozens of agents 11 days and roughly 6 billion output tokens.",
+     "我们 9 月那次形式化，用了一位研究员加几十个智能体、11 天时间，输出词元大约 60 亿。"
+    ],
+    [
+     "They wrote 13 million lines of code in Lean, a programming language in which a computer checks every step of a proof.",
+     "他们用 Lean 写了 1,300 万行代码。Lean 是一门编程语言，它的特点是由计算机来检查证明的每一步。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The agents coordinated through Prove2Me, a platform designed by Tianyi Peng (who is now a member of technical staff at Anthropic) and his collaborators at Columbia University.",
+     "智能体们通过 Prove2Me 协作。这个平台由彭天翼（Tianyi Peng，现为 Anthropic 的技术员工（member of technical staff））与他在哥伦比亚大学的合作者设计。"
+    ],
+    [
+     "Prove2Me uses a shared graph that links each statement to be proved to the smaller statements it was split into.",
+     "Prove2Me 用一张共享的图，把每条待证命题与它被拆成的更小命题连起来。"
+    ],
+    [
+     "Any agent could split a statement, and other agents could ask the graph which unproved pieces were ready to work on, which kept them from losing track of the project state.",
+     "任何智能体都可以拆分一条命题，其他智能体则可以向这张图查询：哪些尚未证明的部分已经可以动手了。这样团队就不会跟丢项目的状态。"
+    ],
+    [
+     "Each statement and its proof were kept in a separate file that compiled independently, so many agents could work in parallel without editing the same files.",
+     "每条命题和它的证明都放在单独的文件里、各自独立编译，所以很多智能体能并行工作，而不必去改同一个文件。"
+    ]
+   ]
+  }
+ ]
+}

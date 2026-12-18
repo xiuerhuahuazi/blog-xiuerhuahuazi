@@ -1,0 +1,62 @@
+{
+  "id": "where-to-start",
+  "num": "05",
+  "level": 2,
+  "head_en": "Where to start",
+  "head_zh": "从哪里开始",
+  "gist_zh": "不必采用全部建议，但一项好的评测应当尽可能多遵循。若只做三件事：收集数据前写下要测的构念、信任任何数字前用人工判断验证评分器、报告不确定性以便读者分辨信号与噪声。这些建议也会随评测科学成熟而演进。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Not every eval necessarily needs to employ every recommendation in this post, but we believe a good eval should follow as many as possible.",
+          "并不是每一项评测都必须采用本文中的每一条建议，但我们认为一项好的评测应当尽可能多地遵循它们。"
+        ],
+        [
+          "If you only do three things, do these: write down the construct you want to measure before collecting data, validate your grader against human judgment before trusting any number it produces, and report uncertainty so readers can tell signal from noise.",
+          "如果你只做三件事，就做这三件：在收集数据之前写下你想测量的构念；在信任评分器产出的任何数字之前，用人工判断来验证它；报告不确定性，让读者能分辨信号与噪声。"
+        ],
+        [
+          "As evaluation science continues to mature, these recommendations may evolve.",
+          "随着评测科学不断成熟，这些建议也可能演进。"
+        ],
+        [
+          "For now, we hope they can help the community build the safety evals we need to ensure our models remain safe, helpful, and harmless.",
+          "就目前而言，我们希望它们能帮助社区构建我们所需要的安全评测，以确保我们的模型始终保持安全、有用且无害。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Our earlier post on <a data-link='L7'>designing evals for AI agents</a> covered capability evals, which test whether a model succeeded at a given task.",
+          "我们早前那篇关于<a data-link='L7'>为 AI 智能体设计评测</a>的文章，讲的是能力评测，也就是测试模型是否在某个给定任务上取得了成功。"
+        ],
+        [
+          "The safety evaluations we discuss here assess whether a model did the right thing in a given situation.",
+          "我们这里讨论的安全评测，评估的是模型在给定情境中是否做对了事。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "This can be measured in different ways, such as by checking whether the grader made different judgments across multiple attempts.",
+          "这可以用不同的方式来测量，比如检查评分器在多次尝试中是否做出了不同的判定。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "With statistics like Cohen’s kappa, which discount the agreement two raters would reach by luck.<sup class='tn' data-note='N7'>7</sup>",
+          "用 Cohen’s kappa 这类统计量，它会扣除两位评分者靠运气也能达成的一致。<sup class='tn' data-note='N7'>7</sup>"
+        ]
+      ]
+    }
+  ]
+}

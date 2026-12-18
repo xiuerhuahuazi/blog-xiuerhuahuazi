@@ -4,14 +4,15 @@
 
 ## 这是什么
 
-个人站点：双语精读（逐句英中对照）+ 技术手记。纯静态，Python 3 标准库生成，无第三方运行时依赖；默认零外部请求，只有显式开启统计时才加载一份 GoatCounter 脚本。部署在 GitHub Pages 子路径 `/blog-xiuerhuahuazi/`。
+个人站点：双语精读（逐句英中对照）+ 技术手记。纯静态：主体用 Python 3 标准库生成；精读页由共享的 Node 构建器 `tools/reader-build/`（只用内置模块，无 npm 依赖）在 build 时渲染。默认零外部请求，只有显式开启统计时才加载一份 GoatCounter 脚本。部署在 GitHub Pages 子路径 `/blog-xiuerhuahuazi/`。
 
 ## 目录约定
 
 - `src/` 是唯一手改区域；`dist/` 是构建产物，已 gitignore，**不要手改、不要提交**。
-- `src/content/` 是内容唯一数据源：手记 `posts/*.json`、精读索引 `readers.json`、精读策展 `readers_curated.json`。
-- `src/readers/` 是导入物（精读成品），只能由 `tools/import_readers.py` 覆盖，不要手工编辑。
-- `src/static/` 构建时原样复制到 `dist/`；`src/templates/` 放页面模板（静态 HTML 与 `{{槽位}}`），其中 `readers-shell/` 是例外——放注入精读页的 CSS / JS / HTML。
+- `src/content/` 是内容唯一数据源：手记 `posts/*.json`、精读数据 `readers/<slug>/{data,media}`、精读策展 `readers_curated.json`、读后笔记 `reader_notes.json`、精读 SEO 描述 `reader_descriptions.json`。**没有 `src/readers/` 成品，也没有手写的 `readers.json`**——catalog 在 build 时渲染完从页面算出。
+- `src/content/readers/<slug>/data/` 与 `media/` 由 `tools/sync_readers.py` 从 `bilingual-readers` 同步，别在博客里手改（改了会被下次同步覆盖）；改内容去源仓。
+- `src/static/` 构建时原样复制到 `dist/`；`src/templates/` 放页面模板（静态 HTML 与 `{{槽位}}`），其中 `readers-shell/` 是精读页外壳的 CSS / JS / 顶栏，build 时注入。
+- `tools/reader-build/` 是 vendor 的一份共享精读渲染器（来自 `bilingual-annotated-reader` 2.3.3；模板 / style / app 只此一份，46 篇共用）。
 - 条件、循环、转义、路径计算都在 `tools/blog/`；入口脚本只做参数与调度。
 - `tests/` 是检查器回归测试；CI 在 build/check 后跑 `python3 -m unittest discover -s tests -v`。
 - `docs/ARCHITECTURE.md` 是维护者文档（结构、命令、检查器覆盖、部署）；项目约定在本文件，历史在 `CHANGELOG.md`。
@@ -35,20 +36,20 @@ python3 tools/build.py --check  # 只打印页面字符数，不写文件
 python3 tools/check.py          # 检查 dist/，失败 exit 1
 python3 -m unittest discover -s tests -v
 python3 tools/new_post.py note.md
-python3 tools/import_readers.py --src /path/to/bilingual-readers --force
+python3 tools/sync_readers.py --src ~/Documents/project/bilingual-readers   # 同步 data + media；--check 只报告差异
 python3 -m http.server -d dist 8000
 ```
 
 ## 内容工作流
 
 - 新手记：`tools/new_post.py` 写 `src/content/posts/<slug>.json`，自动 build + check。
-- 新精读：先在 `bilingual-readers` 生成 `cloud/`，再 `import_readers.py --force`，然后 build。分类/导读/`featured` 改 `src/content/readers_curated.json`。
+- 新精读：先在 `bilingual-readers` 生成数据 + cloud（旧流程），再 `tools/sync_readers.py` 把 `data/` 与 `cloud/media/` 同步进 `src/content/readers/<slug>/`；分类/导读/`featured` 改 `src/content/readers_curated.json`；meta description 改 `src/content/reader_descriptions.json`；然后 build（自动渲染全部精读）。
 - 老文章：`tools/oneoff/import_legacy.py` 只对 Butterfly 时期的原始页面有效，正常内容维护不要跑。
 
 ## 验收
 
 - 任何模板/生成逻辑改动：`build.py` + `check.py` + 单测必须过；页面结构应与此前产物对比（无意改版时应逐字节一致）。
-- 精读导入改动：源仓未变时，重导后 `diff -r` 现有 `src/readers/` 应无差异。
+- 精读数据改动：`tools/sync_readers.py --check` 应为 0 差异；build 后 46 篇正文与改前对拍（`<main>` 文本不变才成立）。
 - 版式改动：在真实浏览器里看首页、书架、一篇精读、一篇手记、404；390px 宽无横向溢出。
 - 部署后：首页 / 书架 / 一篇精读 / 一篇手记 / 资源 / 未知路径 404 各验一次。
 
@@ -61,12 +62,13 @@ python3 -m http.server -d dist 8000
 
 ## 已知坑
 
-- 精读源在另一个仓库；`--force` 会删掉不在策展数据里的目录，先确认 `readers_curated.json` 是全的。导入前会预检 meta 必需字段、cover 指向的媒体文件、glossary/figures 结构；缺 glossary/figures 会告警并按 0 计，声明了 cover 但文件缺失时中止。
+- 精读源在另一个仓库（bilingual-readers）；`reader-build` 的 `ROOT` 用 `READER_ROOT` 指向 `src/content/readers/<slug>`，`READER_OUT` 指向 dist；没有 `assets/` 时媒体从 `media/` 兜底（config 里 `slim/fig.mp4` 会取 basename）。
+- `tools/sync_readers.py` 会镜像 data/media（删掉源里已没有的）；它不会动 curated/description 等策展层。build 里 `readers_render.build_catalog()` 负责算 pairs/words/chars 与排序。
 - `check.py` 离线运行，不检查外部链接、CSS `url()` 与 JS 运行时生成的 URL；这些要在真实浏览器/网络面板确认。
 - 子路径部署：正文资源写 `{{ROOT}}img/...`（构建时按页面层级替换）或相对路径，**不要写 `/img/...`**。
 - `404.html` 生成后会把相对 `href/src` 绝对化，因为 404 可能从任意深度被请求。
 - `sitemap.xml` 的 `lastmod` 用构建当天，逐字节对比要同一天跑。
-- `readers-shell/*` 注入的是第三方成品页结构；源页改版后注入锚点（`topbar-in`、`<body>`）可能失配，`inject()` 会直接报错而不是静默跳过。
+- `readers_render.externalize_shell()` 会在 `inject()` 后把 mast/nav/a11y/events 的内联块换成 `dist/assets/reader/*` 外链（这份共享资产由 `write_shared_assets()` 写入）。改 `readers-shell/*` 后重跑 build 即可，不用再刷新 46 篇。
 - 图片/目录含中文或括号时，canonical 与 sitemap 必须百分号编码（`abs_url` 已处理）。
 - 本机 `github.com` 直连基本会超时，push 要过本地代理。端口不固定：先试 `HTTPS_PROXY=http://127.0.0.1:7890`，不通就换 `7897`（2026-11-20 实测可用）；都失败时用 `scutil --proxy` 看当前 `HTTPPort`，别把端口写死。
 
@@ -76,8 +78,8 @@ python3 -m http.server -d dist 8000
 
 - 文案按站点写：不出现"本机文件 / 离线 / 断网可用 / 打开本地文件"这类描述；也不要承诺"内容都在这一页里"。
 - 跨页指路用站内绝对路径 `/blog-xiuerhuahuazi/readers/<slug>/`，不用 `../<slug>/index.html`；卡片 `site` 写"本站"。
-- 引入源的时机：`import_readers.py --force` 会删掉不在 `readers_curated.json` 里的目录——新精读先补策展条目，再导入。
-- 导入后核对：`check.py` 会验所引站内路径在 `dist/` 中存在；再 `grep` 一遍旧口径词（本机/离线/断网可用）应为 0 命中。
+- 引入源的时机：`sync_readers.py` 只同步 `bilingual-readers` 里存在的目录；新精读先补 `readers_curated.json` 与 `reader_descriptions.json`，再 sync + build。
+- 上站前核对：`check.py` 会验所引站内路径在 `dist/` 中存在；再 `grep` 一遍旧口径词（本机/离线/断网可用）应为 0 命中。
 - push 后验线上：`curl` 该 URL 拿到 200，并用浏览器确认文案是新版（Actions 有延迟，几十秒到两分钟；必要时硬刷新）。
 - 判据只有一条：**线上那条 URL 打开是什么样，就是交付成什么样**。
 

@@ -1,0 +1,82 @@
+{
+  "figures": [
+    {
+      "id": "fig1",
+      "alt_en": "A Standard Retrieval-Augmented Generation (RAG) system that uses both embeddings and Best Match 25 (BM25) to retrieve information. TF-IDF (term frequency-inverse document frequency) measures word importance and forms the basis for BM25.",
+      "title_zh": "标准 RAG 流水线：两路检索，一趟融合",
+      "caption_zh": "一套标准的检索增强生成（RAG）系统：同时用嵌入与 Best Match 25（BM25）来检索信息。TF-IDF（term frequency-inverse document frequency，词频-逆文档频率）衡量词的重要性，并构成 BM25 的基础。",
+      "how_to_read": [
+        "图分两块：左边 PREPROCESSING（预处理），右边 RUNTIME（运行时）。预处理只做一次，运行时对每个 Query 都跑一遍。",
+        "左半从 Corpus 开始：文档被切成 Chunks，一路经 Embedding model 生成 Embeddings、存进 Vector database；另一路建 TF-IDF 索引（TF-IDF encodings → TF-IDF index）。",
+        "右半 Query 同时打向 Vector database 和 TF-IDF index，两路在 Rank fusion 汇合；融合后取 Top K chunks 送给 Generative model，产出 Response。",
+        "记住两条路各有所长：向量路线管语义相似，TF-IDF→BM25 路线管词面精确匹配（原文的 TS-999 例子）。"
+      ],
+      "takeaway_zh": "这是传统 RAG 的基线：切块后直接建索引，块本身不知道自己来自哪篇文档的哪个位置。"
+    },
+    {
+      "id": "fig2",
+      "alt_en": "Contextual Retrieval is a preprocessing technique that improves retrieval accuracy.",
+      "title_zh": "上下文检索的预处理：先给每块写一段「自我介绍」",
+      "caption_zh": "上下文检索是一种提升检索准确率的预处理技术。",
+      "how_to_read": [
+        "看向蓝色部分 PREPROCESSING (new)：Corpus 被切成 Chunk 1、Chunk 2、…、Chunk X。",
+        "每个块都被送进中间那一步 Run prompt for every chunk to situate it within the document（带着 Claude 图标）：模型看完整个文档，为这块写一段定位上下文。",
+        "产出变成 Context 1 + Chunk 1、Context 2 + Chunk 2、…、Context X + Chunk X；左边注释写着：Claude 返回 50–100 tokens 的上下文，再 prepend 到对应块前面。",
+        "这些拼好的文本才分别进入 Embedding model → Vector database 和 TF-IDF → TF-IDF index；右边的 Query 运行时流程与标准 RAG 相同。"
+      ],
+      "takeaway_zh": "改的只是预处理这一步：把「这篇文档的上下文」补进每个切片，再建索引。"
+    },
+    {
+      "id": "fig3",
+      "alt_en": "Combining Contextual Embedding and Contextual BM25 reduce the top-20-chunk retrieval failure rate by 49%.",
+      "title_zh": "实验主结果：失败率从 5.7% 降到 2.9%",
+      "caption_zh": "把上下文化向量嵌入与上下文化 BM25 结合起来，让前 20 个切片的检索失败率降低了 49%。",
+      "how_to_read": [
+        "纵轴写 AVERAGE % Failed Retrievals @20——前 20 个切片里没找到相关文档的平均百分比，越低越好。",
+        "虚线左边是 Standard Retrieval：Embedding 5.7%、Embedding + BM25 5.0%。先记住 5.7% 这个基线。",
+        "虚线右边是 Contextual Retrieval：Contextual embedding 3.7%、Contextual embedding + contextual BM25 2.9%；也就是原文说的降 35% 与降 49%。",
+        "别只看「49%」：这组数字的绝对差是 5.7%→2.9%（2.8 个百分点）；中间还有 Embedding + BM25 的 5.0% 作对照。"
+      ],
+      "takeaway_zh": "同一套评测下，上下文化嵌入 + 上下文化 BM25 把前 20 检索失败率从 5.7% 压到 2.9%。"
+    },
+    {
+      "id": "fig4",
+      "alt_en": "Combine Contextual Retrieva and Reranking to maximize retrieval accuracy.",
+      "title_zh": "组合拳：上下文检索 + 重排",
+      "caption_zh": "把上下文检索与重排结合起来，最大化检索准确率。",
+      "how_to_read": [
+        "左块 PREPROCESSING (with Contextual Retrieval) 和之前一样：Chunk → Run prompt… → Context + Chunk → Embedding / TF-IDF 索引。",
+        "右块 RUNTIME (with Reranking)：Query 先到 Vector database 和 TF-IDF index，然后 Rank fusion → Top N chunks。",
+        "关键的新步骤在中间：Top N chunks 进 Reranker，打分后只留 Top K chunks，再送 Generative model 生成 Response——这就是重排加入的位置。",
+        "图题是 Combined；左上与右上分别标着 with Contextual Retrieval 与 with Reranking。英文图注把 Retrieval 拼成了「Retrieva」，见原文笔误栏。"
+      ],
+      "takeaway_zh": "预处理补上下文，运行时加重排：一个治「索引时丢信息」，一个治「初排不够准」。"
+    },
+    {
+      "id": "fig5",
+      "alt_en": "Reranked Contextual Embedding and Contextual BM25 reduces the top-20-chunk retrieval failure rate by 67%.",
+      "title_zh": "加一步重排：失败率最低降到 1.9%",
+      "caption_zh": "经过重排的上下文化向量嵌入 + 上下文化 BM25，把前 20 个切片的检索失败率降低了 67%。",
+      "how_to_read": [
+        "纵轴同图 3：AVERAGE % Failed Retrievals @20；虚线仍把 Standard Retrieval 与 Contextual Retrieval 分开。",
+        "左组三根：Embedding 5.7%、Embedding + BM25 5.0%、Reranked embedding + BM25 3.5%。",
+        "右组三根：Contextual embedding 3.7%、Contextual embedding + contextual BM25 2.9%、Reranked contextual embedding + contextual BM25 1.9%。",
+        "1.9% 对应原文的 67%（5.7%→1.9%）；它是「重排 + 上下文化嵌入 + 上下文化 BM25」全叠加的结果，不是单加重排。"
+      ],
+      "takeaway_zh": "收益是一层层叠出来的：上下文补索引，重排再筛候选；1.9% 是文中最好的组合。"
+    },
+    {
+      "id": "fig6",
+      "alt_en": "1 minus recall @ 20 results across data sets and embedding providers.",
+      "title_zh": "附录一的明细：五个数据集 × 六种嵌入",
+      "caption_zh": "不同数据集与嵌入供应商上，1 减去 recall@20 的结果（越低越好）。",
+      "how_to_read": [
+        "这是五个小面板的柱状图，每面板一个数据集：Codebases、Codebases-Vague、Fiction、ArXiv Papers、Science Papers，标题都带 % Failed Retrievals at 20。",
+        "每面板横轴是六种嵌入：Voyage-2、Voyage Large-2、Cohere Multilingual v3.0、Cohere English v3.0、Gemini 001、Gemini Text 004；纵轴是 % Failed Retrievals @ 20。",
+        "图例六条：Embedding、Embedding + BM25、Reranked Embedding + BM25、Contextual Embedding、Contextual Embedding + cBM25、Reranked Contextual Embedding + cBM25——通常越往右是加料越多的组合。",
+        "每根柱上标着该组合在该数据集上的失败率：比如 Codebases 的 Voyage-2 一组是 9.9 / 9.2 / 4.9 / 7.2 / 4.9 / 2.9。别只看平均值，同一面板内不同嵌入供应商的差异也很大。"
+      ],
+      "takeaway_zh": "平均结果背后，不同数据集和嵌入模型差异很大；读分组明细，不要只记一个总平均。"
+    }
+  ]
+}

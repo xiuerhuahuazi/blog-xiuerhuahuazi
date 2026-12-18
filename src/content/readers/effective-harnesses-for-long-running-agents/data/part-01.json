@@ -1,0 +1,139 @@
+{
+ "id": "problem",
+ "num": "01",
+ "level": 2,
+ "head_en": "The long-running agent problem",
+ "head_zh": "长时运行的智能体问题",
+ "gist_zh": "压缩不够：模型可能一次想做太多（留下半成品，还把上下文耗尽），也可能在项目后期看到已有进展就宣布完成。解法有两半：初始化时把所有功能的地基和清单铺好；每个会话只朝目标做增量推进，并在结束时把代码留在可合并的干净状态。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "The Claude Agent SDK is a powerful, general-purpose agent harness adept at coding, as well as other tasks that require the model to use tools to gather context, plan, and execute.",
+     "Claude Agent SDK 是一个强大、通用的智能体 harness：它擅长写代码，也擅长其他需要模型借助工具收集上下文、做计划并执行的任务。"
+    ],
+    [
+     "It has context management capabilities such as compaction, which enables an agent to work on a task without exhausting the context window.",
+     "它具备上下文管理能力，比如上下文压缩——让智能体能在不耗尽上下文窗口的情况下持续推进一个任务。"
+    ],
+    [
+     "Theoretically, given this setup, it should be possible for an agent to continue to do useful work for an arbitrarily long time.",
+     "从理论上说，在这样的设置下，智能体应当可以任意长久地持续做有用的工作。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "However, compaction isn’t sufficient.",
+     "然而，上下文压缩并不够。"
+    ],
+    [
+     "Out of the box, even a frontier coding model like Opus 4.5 running on the Claude Agent SDK in a loop across multiple context windows will fall short of building a production-quality web app if it’s only given a high-level prompt, such as “build a clone of <a data-link='L3'>claude.ai</a>.”",
+     "开箱即用时，即便是 Opus 4.5 这样的前沿编码模型，在 Claude Agent SDK 上循环跑过多个上下文窗口，如果只拿到一句高层次的提示词——比如「做一个 <a data-link='L3'>claude.ai</a> 的克隆」——也建不出生产质量的 Web 应用。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Claude’s failures manifested in two patterns.",
+     "Claude 的失败表现为两种模式。"
+    ],
+    [
+     "First, the agent tended to try to do too much at once—essentially to attempt to one-shot the app.",
+     "第一，智能体往往想一次做太多——本质上，是想一口气把整个应用一次成型。"
+    ],
+    [
+     "Often, this led to the model running out of context in the middle of its implementation, leaving the next session to start with a feature half-implemented and undocumented.",
+     "这常常导致模型在实现到一半时把上下文用完，留给下一个会话的是一个做到一半、又没有任何记录的功能。"
+    ],
+    [
+     "The agent would then have to guess at what had happened, and spend substantial time trying to get the basic app working again.",
+     "下一个智能体只好去猜之前发生了什么，花上大量时间让这个基础应用重新跑起来。"
+    ],
+    [
+     "This happens even with compaction, which doesn’t always pass perfectly clear instructions to the next agent.<sup class='tn' data-note='N2'>2</sup>",
+     "即便有上下文压缩，这种情况仍会发生——压缩并不总能把完全清楚的指令传给下一个智能体。<sup class='tn' data-note='N2'>2</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "A second failure mode would often occur later in a project.",
+     "第二种失败模式常常出现在项目后期。"
+    ],
+    [
+     "After some features had already been built, a later agent instance would look around, see that progress had been made, and declare the job done.",
+     "一些功能已经做好之后，后来的某个智能体实例会四处看看，发现已有进展，就宣布任务完成了。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This decomposes the problem into two parts.",
+     "这就把问题拆成了两部分。"
+    ],
+    [
+     "First, we need to set up an initial environment that lays the foundation for <i>all</i> the features that a given prompt requires, which sets up the agent to work step-by-step and feature-by-feature.",
+     "第一，我们需要搭好一个初始环境，为某个提示词要求的<i>所有</i>功能打下基础，让智能体能够一步一步、一个功能一个功能地做。"
+    ],
+    [
+     "Second, we should prompt each agent to make incremental progress towards its goal while also leaving the environment in a clean state at the end of a session.",
+     "第二，我们应该提示每个智能体朝着目标做增量推进，同时在会话结束时把环境留在干净状态。"
+    ],
+    [
+     "By “clean state” we mean the kind of code that would be appropriate for merging to a main branch: there are no major bugs, the code is orderly and well-documented, and in general, a developer could easily begin work on a new feature without first having to clean up an unrelated mess.<sup class='tn' data-note='N3'>3</sup>",
+     "所谓「干净状态」，是指那种适合合入主分支的代码：没有重大 bug，代码有条理、文档齐全，总体上，开发者可以直接开始做新功能，而不必先收拾一堆不相干的烂摊子。<sup class='tn' data-note='N3'>3</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "When experimenting internally, we addressed these problems using a two-part solution:",
+     "在内部试验时，我们用一套两部分组成的方案来应对这些问题："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Initializer agent: The very first agent session uses a specialized prompt that asks the model to set up the initial environment: an <code>init.sh</code> script, a claude-progress.txt file that keeps a log of what agents have done, and an initial git commit that shows what files were added.",
+      "初始化智能体：第一个智能体会话使用一段专门的提示词，让模型搭好初始环境：一个 <code>init.sh</code> 脚本、一个用来记录智能体做过什么事的 claude-progress.txt 文件，以及一个显示新增了哪些文件的初始 git 提交。"
+     ]
+    ],
+    [
+     [
+      "Coding agent: Every subsequent session asks the model to make incremental progress, then leave structured updates.<sup>1</sup>",
+      "编码智能体：之后的每个会话都让模型做增量推进，然后留下结构化的更新。<sup>1</sup>"
+     ]
+    ]
+   ],
+   "ol": true
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The key insight here was finding a way for agents to quickly understand the state of work when starting with a fresh context window, which is accomplished with the claude-progress.txt file alongside the git history.",
+     "这里的关键洞见，是找到一种办法，让智能体在带着全新的上下文窗口开始时能快速弄懂工作进展到了哪一步——靠的就是 claude-progress.txt 文件加上 git 历史。"
+    ],
+    [
+     "Inspiration for these practices came from knowing what effective software engineers do every day.",
+     "这些做法的灵感，来自我们了解的、高效的软件工程师每天是怎么工作的。"
+    ]
+   ]
+  }
+ ]
+}

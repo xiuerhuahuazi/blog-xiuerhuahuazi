@@ -1,0 +1,119 @@
+{
+  "id": "developing",
+  "num": "02",
+  "level": 2,
+  "head_en": "Developing and evaluating skills",
+  "head_zh": "开发与评估技能",
+  "gist_zh": "作者给出四条编写与测试指南：先用代表性任务做评估找缺口，再增量补技能；SKILL.md 笨重就拆分并引用文件；从 Claude 的视角观察它如何使用技能并迭代，尤其打磨 name 与 description；和 Claude 一起把成功做法与常见错误沉淀进技能。安全上只装可信来源的技能，不可信来源要审计文件、依赖、脚本与外链。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Here are some helpful guidelines for getting started with authoring and testing skills:",
+          "以下是一些有助于你开始编写和测试技能的指南："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<b>Start with evaluation:</b> Identify specific gaps in your agents’ capabilities by running them on representative tasks and observing where they struggle or require additional context.",
+            "<b>从评估开始：</b>让智能体去跑有代表性的任务，观察它们在哪里吃力或需要额外上下文，从而找出能力上的具体缺口。"
+          ],
+          [
+            "Then build skills incrementally to address these shortcomings.",
+            "然后逐步构建技能来补上这些短板。"
+          ]
+        ],
+        [
+          [
+            "<b>Structure for scale:</b> When the <code>SKILL.md</code> file becomes unwieldy, split its content into separate files and reference them.",
+            "<b>为扩展而组织结构：</b>当 <code>SKILL.md</code> 文件变得笨重难管时，把它的内容拆到单独的文件里，再引用这些文件。"
+          ],
+          [
+            "If certain contexts are mutually exclusive or rarely used together, keeping the paths separate will reduce the token usage.",
+            "如果某些上下文互斥或很少一起使用，把路径分开就能减少 token 用量。"
+          ],
+          [
+            "Finally, code can serve as both executable tools and as documentation.",
+            "最后，代码既可以是可执行的工具，也可以充当文档。"
+          ],
+          [
+            "It should be clear whether Claude should run scripts directly or read them into context as reference.",
+            "应当明确说明：Claude 是应该直接运行脚本，还是把它们读进上下文当作参考资料。"
+          ]
+        ],
+        [
+          [
+            "<b>Think from Claude’s perspective:</b> Monitor how Claude uses your skill in real scenarios and iterate based on observations: watch for unexpected trajectories or overreliance on certain contexts.",
+            "<b>站在 Claude 的视角思考：</b>在真实场景中观察 Claude 如何使用你的技能，并根据观察不断迭代：留意意料之外的路径，或对某些上下文的过度依赖。"
+          ],
+          [
+            "Pay special attention to the <code>name</code> and <code>description</code> of your skill.",
+            "要特别注意技能的 <code>name</code> 和 <code>description</code>。"
+          ],
+          [
+            "Claude will use these when deciding whether to trigger the skill in response to its current task.",
+            "Claude 会依据它们来决定：面对当前任务时是否触发这项技能。"
+          ]
+        ],
+        [
+          [
+            "<b>Iterate with Claude:</b> As you work on a task with Claude, ask Claude to capture its successful approaches and common mistakes into reusable context and code within a skill.",
+            "<b>与 Claude 一起迭代：</b>当你和 Claude 一起做任务时，让 Claude 把成功的做法和常见的错误整理成可复用的上下文与代码，放进技能里。"
+          ],
+          [
+            "If it goes off track when using a skill to complete a task, ask it to self-reflect on what went wrong.",
+            "如果它在使用某项技能完成任务时跑偏了，就让它自我反思哪里出了问题。"
+          ],
+          [
+            "This process will help you discover what context Claude actually needs, instead of trying to anticipate it upfront.",
+            "这个过程会帮你发现 Claude 实际需要什么上下文，而不是事先凭猜想预判。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Security considerations when using Skills",
+      "zh": "使用技能时的安全考量"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Skills provide Claude with new capabilities through instructions and code.",
+          "技能通过指令和代码为 Claude 提供新的能力。"
+        ],
+        [
+          "While this makes them powerful, it also means that malicious skills may introduce vulnerabilities in the environment where they’re used or direct Claude to exfiltrate data and take unintended actions.",
+          "这固然让技能很强大，但也意味着恶意技能可能在使用它们的环境里引入漏洞，或诱导 Claude 外泄数据、采取非预期的操作。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We recommend installing skills only from trusted sources.",
+          "我们建议只从可信来源安装技能。"
+        ],
+        [
+          "When installing a skill from a less-trusted source, thoroughly audit it before use.",
+          "如果要安装来自不太可信来源的技能，请在使用前彻底审计它。"
+        ],
+        [
+          "Start by reading the contents of the files bundled in the skill to understand what it does, paying particular attention to code dependencies and bundled resources like images or scripts.",
+          "先阅读技能目录中捆绑的文件内容，弄清它做什么，尤其要留意代码依赖，以及图片或脚本这类捆绑资源。"
+        ],
+        [
+          "Similarly, pay attention to instructions or code within the skill that instruct Claude to connect to potentially untrusted external network sources.",
+          "同样，也要留意技能中那些指示 Claude 连接潜在不可信外部网络来源的指令或代码。"
+        ]
+      ]
+    }
+  ]
+}

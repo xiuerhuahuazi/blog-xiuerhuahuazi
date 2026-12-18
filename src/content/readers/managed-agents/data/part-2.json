@@ -1,0 +1,78 @@
+{
+  "id": "don-t-adopt-a-pet",
+  "num": "01",
+  "level": 2,
+  "head_en": "Don’t adopt a pet",
+  "head_zh": "别把宠物领回家",
+  "gist_zh": "把所有组件塞进一个容器，短期省事：文件编辑是直接系统调用，也不用设计服务边界。代价是服务器变成了丢不起的「宠物」：容器一挂会话就丢，出故障时只剩 WebSocket 事件流可看，连故障发生在哪一层都分不出来；而运行框架还默认资源就住在容器旁边，接客户自己的云就成了难题。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "We started by placing all agent components into a single container, which meant the session, agent harness, and sandbox all shared an environment.",
+          "一开始，我们把智能体的所有组件都塞进同一个容器，也就是说会话、智能体运行框架和沙箱共享同一个环境。"
+        ],
+        [
+          "There were benefits to this approach, including that file edits are direct syscalls, and there were no service boundaries to design.",
+          "这种做法有好处：文件编辑是直接的系统调用，也不需要设计服务边界。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "But by coupling everything into one container, we ran into an old infrastructure problem: we’d adopted a <a data-link='L7'><i>pet</i></a>.<sup class='tn' data-note='N2'>2</sup>",
+          "但把所有东西耦合成一个容器之后，我们撞上了一个老掉牙的基础设施问题：我们养了一只<a data-link='L7'><i>宠物</i></a>。<sup class='tn' data-note='N2'>2</sup>"
+        ],
+        [
+          "In the pets-vs-cattle analogy, a pet is a named, hand-tended individual you can’t afford to lose, while cattle are interchangeable.",
+          "在「宠物与牲畜」的比喻里，宠物是有名字、要亲手照料、丢不起的个体；牲畜则可以随意替换。"
+        ],
+        [
+          "In our case, the server became that pet; if a container failed, the session was lost.",
+          "在我们的场景里，服务器成了那只宠物：某个容器一挂，会话就丢了。"
+        ],
+        [
+          "If a container was unresponsive, we had to nurse it back to health.",
+          "某个容器没了响应，我们就得把它救回来。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Nursing containers meant debugging unresponsive stuck sessions.",
+          "所谓救容器，就是去调试那些卡死的会话。"
+        ],
+        [
+          "Our only window in was the WebSocket event stream, but that couldn’t tell us <i>where</i> failures arose, which meant that a bug in the harness, a packet drop in the event stream, or a container going offline all presented the same.",
+          "我们唯一的观察窗口是 WebSocket 事件流，但它说不清故障出在<i>哪里</i>；结果就是，运行框架里的一个 bug、事件流里的一次丢包、一个容器掉线，看起来全都一模一样。"
+        ],
+        [
+          "To figure out what went wrong, an engineer had to open a shell inside the container, but because that container often also held user data, that approach essentially meant we lacked the ability to debug.",
+          "要弄清哪里出了错，工程师得在容器里开一个 shell；可那个容器里往往还放着用户数据，所以这么做实际上等于我们压根没有调试能力。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "A second issue was that the harness assumed that whatever Claude worked on lived in the container with it.",
+          "第二个问题是，运行框架默认 Claude 处理的一切都和它住在同一个容器里。"
+        ],
+        [
+          "When customers asked us to connect Claude to their virtual private cloud, they had to either peer their network with ours, or run our harness in their own environment.",
+          "客户要求把 Claude 接到他们自己的虚拟私有云时，要么把他们的网络和我们的做对等互联，要么在他们自己的环境里跑我们的运行框架。"
+        ],
+        [
+          "An assumption baked into the harness became a problem when we wanted to connect it to different infrastructure.",
+          "一个固化在运行框架里的假设，在我们想把它接到不同基础设施上时就变成了问题。"
+        ]
+      ]
+    }
+  ]
+}

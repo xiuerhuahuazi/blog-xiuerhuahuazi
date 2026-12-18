@@ -1,0 +1,428 @@
+{
+ "links": [
+  {
+   "id": "L1",
+   "anchor_en": "Amdahl's Law",
+   "anchors_zh": [
+    "阿姆达尔定律"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Amdahl%27s_law",
+   "site": "en.wikipedia.org",
+   "title_en": "Amdahl's law - Wikipedia",
+   "title_zh": "阿姆达尔定律（维基百科条目）",
+   "what_zh": "计算机体系结构里的一条规律：给程序加速时，整体提速受限于无法加速的串行部分。",
+   "why_zh": "本文第一段用它解释：代码产出变快后，评审与监控不提速，整体交付速度就被这些环节卡住。先懂这个比喻，才明白全文为什么按 SDLC 阶段逐个讲瓶颈。",
+   "tier": "必读",
+   "order": 1,
+   "access": "region_blocked",
+   "digest_zh": "阿姆达尔定律说，程序里总有一部分无法并行，无论其余部分加速多少，整体加速比都有上限：S = 1 / ((1-p) + p/n)，p 是可并行比例、n 是并行度，n 趋于无穷时上限为 1/(1-p)。例如串行部分占 10%，最快也只能快 10 倍。它提醒：只优化一段，瓶颈会转移到没被优化的环节。本文正是借这个比喻说明，代码产出提速后，评审与安全流程不提速，整体照样被拖住。",
+   "key_points_zh": [
+    "1967 年 Gene Amdahl 提出，用来预测并行计算的收益。",
+    "整体加速受限于不可并行（串行）部分的比例。",
+    "公式 S = 1 / ((1-p) + p/n)，n 为并行度。",
+    "n 无限大时上限为 1/(1-p)：串行占 10%，最多快 10 倍。",
+    "局部提速会把瓶颈推到没提速的环节，本文用它解释评审/监控成为新瓶颈。"
+   ],
+   "access_note_zh": "本机网络打不开：en.wikipedia.org 被解析到无关 IP，连续实测均连接超时，链接本身有效，换网络或代理即可；以上要点按该条目的通行定义整理，非从本机抓取。"
+  },
+  {
+   "id": "L2",
+   "anchor_en": "Claude authors",
+   "anchors_zh": [
+    "Claude 之手",
+    "三分之一"
+   ],
+   "url": "https://www.anthropic.com/institute/recursive-self-improvement",
+   "site": "www.anthropic.com",
+   "title_en": "When AI builds itself",
+   "title_zh": "当 AI 建造自己",
+   "what_zh": "Anthropic 研究所的长文，用内部数据说明 AI 正在加速 AI 研发，并定义「递归自我改进」：AI 自主设计、开发下一代。",
+   "why_zh": "本文「80% 的代码由 Claude 撰写」和「自动化评审本可拦下约三分之一事故 bug」两处说法都出自这篇。想核对原文数字，或想弄清「递归自我改进」到底指什么，看它。",
+   "tier": "必读",
+   "order": 2,
+   "access": "ok",
+   "digest_zh": "「递归自我改进」指：给定足够算力，AI 系统能完全自主地设计、开发自己的后继系统；文章明确说「还没到这一步，也不是必然」，但可能比多数机构准备得更早。它给出 Anthropic 内部数据：截至 2026 年 5 月，合并进代码库的代码超过 80% 由 Claude 撰写，而在 Claude Code 2025 年 2 月发布前只有个位数百分比。文中还有一次回溯分析：让自动化的 Claude 评审重审历史改动，约能提前拦下 claude.ai 过去事故背后三分之一的 bug。文章也引用阿姆达尔定律提醒：人审代码的速度赶不上生成速度，人审会成为新瓶颈。",
+   "key_points_zh": [
+    "递归自我改进＝AI 自主设计并造出自己的下一代；作者说尚未发生，也非必然。",
+    "截至 2026 年 5 月，Anthropic 合并代码中超过 80% 由 Claude 撰写。",
+    "回溯分析：自动化 Claude 评审可提前拦下 claude.ai 过往事故约三分之一的 bug。",
+    "AI 能独立完成的任务时长约每 4 个月翻一倍（METR 指标）。",
+    "文中同样引用阿姆达尔定律：人审成为新瓶颈。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L4",
+   "anchor_en": "Zero Trust for Agents",
+   "anchors_zh": [
+    "面向智能体的零信任"
+   ],
+   "url": "https://claude.com/resources/articles/zero-trust-for-ai-agents",
+   "site": "claude.com",
+   "title_en": "Zero Trust for AI agents",
+   "title_zh": "面向 AI Agent 的零信任框架",
+   "what_zh": "Anthropic 的 Agent 安全框架：把「零信任」原则改写成适合自主 Agent 的做法，正文是一份可下载 PDF。",
+   "why_zh": "本文开头就声明：全文做法都建立在这个框架上。不读它，就不知道「零信任」在这里指哪几条原则、为什么按成熟度分层、八个实施阶段各管什么。",
+   "tier": "必读",
+   "order": 3,
+   "access": "ok",
+   "digest_zh": "完整框架在页面链接的 PDF 里：三条原则是「永不信任、始终验证」「假设已被攻破」「最小权限」；还附一个设计检验——这个控制是让攻击不可能，还是只让攻击变麻烦？（只增加摩擦的控制挡不住能大规模死磕的 AI 攻击者。）落地分三层能力：Foundation（最低可行）、Enterprise（多数组织应达到）、Advanced（高危或强监管环境的基线），逐层加强而非替换。另有八阶段实施流程：识别需求、管供应链风险、划定 Agent 边界、防提示注入、保护工具访问、保护 Agent 凭据、保护 Agent 记忆、度量关键指标。",
+   "key_points_zh": [
+    "三条原则：永不信任始终验证、假设已被攻破、最小权限。",
+    "设计检验：控制要让攻击不可能，而不是只让攻击变麻烦。",
+    "三层：Foundation / Enterprise / Advanced，逐级加强而非替代。",
+    "八阶段：需求、供应链、边界、防注入、工具、凭据、记忆、度量。",
+    "另含 Agentic SOAR 与医疗、金融、政府等合规对齐。"
+   ],
+   "access_note_zh": "网页只是导读，正文框架在页面内链接的 PDF（约 0.9 MB）里，以上要点据该 PDF 整理。"
+  },
+  {
+   "id": "L7",
+   "anchor_en": "/security-review",
+   "anchors_zh": [
+    "/security-review"
+   ],
+   "url": "https://support.claude.com/en/articles/11932705-automated-security-reviews-in-claude-code",
+   "site": "support.claude.com",
+   "title_en": "Automated security reviews in Claude Code",
+   "title_zh": "Claude Code 中的自动化安全评审",
+   "what_zh": "Claude Code 官方文档：/security-review 命令与 GitHub Action 的用法和可查漏洞类型。",
+   "why_zh": "本文说团队让 Claude 在开 PR 前跑 /security-review，它会「找攻击者可控输入的入口、扫可疑链接、再验证结论」。这份文档给出该命令怎么用、查什么、边界在哪。",
+   "tier": "必读",
+   "order": 4,
+   "access": "ok",
+   "digest_zh": "/security-review 是 Claude Code 的按需安全评审命令：在项目会话里输入它，Claude 会分析代码库、列出问题并逐条解释，还可以直接让它改。它查的是常见漏洞模式：SQL 注入、XSS、认证与授权缺陷、不安全的数据处理、依赖漏洞。也可以用配套的 GitHub Action，在 PR 打开时自动评审、按规则过滤误报、在 PR 里留评论。文档明确提醒：自动化评审只能补充、不能替代人工安全评审。",
+   "key_points_zh": [
+    "用法：会话里输入 /security-review，按需扫描代码库。",
+    "查：SQL 注入、XSS、认证/授权、不安全数据处理、依赖漏洞。",
+    "另一种用法是 GitHub Action，PR 打开时自动跑。",
+    "官方说明：只能补充、不能替代人工安全评审。",
+    "所有付费 Claude Code 用户可用，含 Pro、Max、Ultra 与 API 计费账号。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L10",
+   "anchor_en": "has grown from 16 to 54%",
+   "anchors_zh": [
+    "也从 16% 涨到了 54%"
+   ],
+   "url": "https://claude.com/resources/articles/code-review",
+   "site": "claude.com",
+   "title_en": "Code Review for Claude Code",
+   "title_zh": "Claude Code 的 Code Review",
+   "what_zh": "Anthropic 的 Code Review 产品：每个 PR 派多个 Agent 并行找 bug、互相验证、排序后汇总。",
+   "why_zh": "本文「有实质评审意见的 PR 占比从 16% 涨到 54%」的依据就是这篇。它给出同一组数字、内部实测效果和费用，是全文最硬的一处证据。",
+   "tier": "必读",
+   "order": 5,
+   "access": "ok",
+   "digest_zh": "这是 Anthropic 在 Claude Code 里推出的 Code Review，团队说它跑在几乎每个内部 PR 上。关键数字：以前有实质评审意见的 PR 占 16%，现在 54%；它不会批准 PR，批准仍由人决定。机制是开 PR 时派出多个 Agent 并行找 bug、互相验证以过滤误报、按严重度排序，最后留下一条总览评论加行内评论；力度随 PR 大小变化，平均约 20 分钟。内部效果：改动超 1000 行的 PR 里 84% 有发现（平均 7.5 个问题），小于 50 行的降到 31%（平均 0.5 个），被标为错误的发现不到 1%，按 token 计费平均每次 15–25 美元。",
+   "key_points_zh": [
+    "16%→54%：有实质评审意见的 PR 占比。",
+    "不给 PR 放行：批准仍由人做。",
+    "多 Agent 并行找 bug，再验证、按严重度排序。",
+    "大 PR（超 1000 行）84% 有发现，小 PR（不足 50 行）31%。",
+    "按 token 计费，平均每次 15–25 美元。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L15",
+   "anchor_en": "agent identity models",
+   "anchors_zh": [
+    "agent 身份模型"
+   ],
+   "url": "https://claude.com/resources/articles/agent-identity-access-model",
+   "site": "claude.com",
+   "title_en": "Agent identity: a new access model for autonomous, team-wide AI",
+   "title_zh": "Agent 身份：面向自主、团队级 AI 的新访问模型",
+   "what_zh": "Anthropic 的文章：当 Claude 和一群人同一频道协作，「借某人的权限」行不通，它需要自己的身份和账号。",
+   "why_zh": "本文讲完「模型升级后事故响应 Agent 主动找另一个 Claude 推修复」就提到 agent identity 模型。它是理解「给 Agent 单独立身份、单设权限」的关键。",
+   "tier": "必读",
+   "order": 6,
+   "access": "ok",
+   "digest_zh": "文章先说为什么「以用户身份行事」不成立：任务越自主，Agent 会自己排期、在人离线后继续干活；而且频道里有多个人，用谁的权限都不对。改成让 Claude「以自己身份行事」：在 Slack 里是 Claude 应用，在 GitHub 上是 Claude GitHub App，查仓库用管理员开的服务账号；权限在 workspace 层定基线，每个频道默认继承、可按频道覆盖，管理员还能管仓库访问、连接器、技能和常驻指令。因为身份独立，撤销身份就能一次收回所有访问，记忆也受频道边界约束。未来计划加「即时凭据授予」和身份感知的叠加校验。",
+   "key_points_zh": [
+    "问题：多人频道里没有合适的「某个人」权限可借。",
+    "做法：Claude 用自己的账号，如 Claude GitHub App、服务账号。",
+    "权限基线在 workspace 层定义，频道默认继承、可覆盖。",
+    "撤销身份＝一次性收回该身份的全部访问。",
+    "记忆与访问都受频道边界约束；未来加即时授权。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L16",
+   "anchor_en": "automates the migration process",
+   "anchors_zh": [
+    "把迁移过程自动化，几天就能改完数万行代码"
+   ],
+   "url": "https://claude.com/resources/articles/ai-code-migration",
+   "site": "claude.com",
+   "title_en": "How Anthropic runs large-scale code migrations with Claude Code",
+   "title_zh": "Anthropic 如何用 Claude Code 做大规模代码迁移",
+   "what_zh": "Anthropic 的文章：怎么用 Claude 把生产代码库迁到另一种语言，给出 Bun 的 Zig→Rust 案例和六步流程。",
+   "why_zh": "本文说「Claude 把迁移自动化，几万行代码几天搞定」，依据就是这篇。点开能看到更大的真实数字和成本前提，也能纠正「迁移变便宜了就该随便迁」的误读。",
+   "tier": "必读",
+   "order": 7,
+   "access": "ok",
+   "digest_zh": "过去要多年的代码迁移，现在个人开发者一个月能迁 10 个代码包。两个例子：Bun 联合创始人用 Claude Code 把 Bun 从 Zig 迁到 Rust，不到两周产出约 100 万行代码、合并前旧测试套件 100% 通过，合并后出现的 19 个回归已全部修好；Anthropic Labs 的 Mike Krieger 用一个周末把 Python 迁成 16.5 万行 TypeScript，用了数百个 Agent、八个阶段门、三轮对抗式评审。成本不是零：Bun 迁移消耗 59 亿未缓存输入 token 和 6.9 亿输出 token，按 API 价格约 16.5 万美元；核心经验是「不要修代码，要修产生代码的那个流程」，流程分六步，从建规则手册、依赖图和缺口清单开始。",
+   "key_points_zh": [
+    "Bun：Zig→Rust，约 100 万行，不到两周，合并前旧测试全过。",
+    "Python→TypeScript：16.5 万行，一个周末，数百 Agent、八道阶段门。",
+    "Bun 迁移约 16.5 万美元 API 成本，59 亿输入 token。",
+    "核心：修产生代码的流程，而不是逐行修代码。",
+    "六步：规则/依赖/缺口 → 压测 → 翻译 → 编译 → 运行 → 对齐行为。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L3",
+   "anchor_en": "Claude Tag",
+   "anchors_zh": [
+    "Claude Tag"
+   ],
+   "url": "https://www.anthropic.com/news/introducing-claude-tag",
+   "site": "www.anthropic.com",
+   "title_en": "Introducing Claude Tag",
+   "title_zh": "Claude Tag 介绍",
+   "what_zh": "Anthropic 的团队协作产品：把 Claude 拉进 Slack 频道，@ 它就能派任务，成员都能接着上下文做。",
+   "why_zh": "本文反复出现「我们内部的 Claude Tag」——超过一半代码由它合并、CI 挂了它当第一响应人。先知道它是什么，这些句子才读得懂。",
+   "tier": "背景",
+   "order": 8,
+   "access": "ok",
+   "digest_zh": "Claude Tag 先在 Slack 上线：管理员选好频道、接好工具和数据后，频道里任何人 @Claude 就能派任务。它在频道里是「多人共享」的一个 Claude，会积累上下文、能自己安排后续任务、异步干活。文章说 Anthropic 内部 65% 的产品团队代码由内部版 Claude Tag 生成，但它能被严格限定在管理员指定的频道和工具范围内。",
+   "key_points_zh": [
+    "在 Slack 频道里 @Claude 就能派任务，是团队共享的一个 Claude。",
+    "会记频道上下文，能自己排期、异步执行。",
+    "内部数据：产品团队 65% 的代码由内部版 Claude Tag 生成。",
+    "管理员按频道控制它能用的工具和数据；当前搭配 Opus 4.8。"
+   ],
+   "access_note_zh": "原文用「超过一半的代码由内部 Claude Tag 合并」来描述它，但这篇目标页只说「产品团队 65% 的代码由它生成」——口径不同（全体 vs 产品团队；合并 vs 生成）。卡片按原文语境解释，具体数字以上文和 L17 为准。"
+  },
+  {
+   "id": "L5",
+   "anchor_en": "at length",
+   "anchors_zh": [
+    "详细讲过"
+   ],
+   "url": "https://claude.com/resources/articles/running-an-ai-native-engineering-org",
+   "site": "claude.com",
+   "title_en": "Running an AI-native engineering org",
+   "title_zh": "如何运营一个 AI 原生的工程组织",
+   "what_zh": "Claude Code 团队负责人讲：写代码不再耗时后，哪些旧流程成了瓶颈，以及怎么改规划、找上下文、评审和分工。",
+   "why_zh": "本文那句「我们的开发团队已经详细写过 SDLC 的变化」就链到这里。它补背景：AI 原生团队里哪些规矩被重写，为什么评审与验证成了新瓶颈。",
+   "tier": "背景",
+   "order": 9,
+   "access": "ok",
+   "digest_zh": "文章的核心判断是：写代码、写测试、重构已经很少拖慢团队，接替它们成为瓶颈的是验证、代码评审和安全。作者逐条改旧规矩：规划从半年路线图改成「即时」（JIT）——先做原型、拉内部用户、按反馈迭代；找上下文从「问写代码的人」改成「先问 Claude，再问能不能自动化」；评审改成 Claude 管风格、bug、测试，人只管需要领域专长的地方；团队角色也变模糊。文章还给三个可跟踪指标：新人上手时间、PR 周期、Claude 辅助提交占比，并提醒别把吞吐量当成功。",
+   "key_points_zh": [
+    "瓶颈从写代码转到验证、评审、安全。",
+    "规划改 JIT：原型→内部用户→按反馈迭代。",
+    "评审：Claude 管风格/bug/测试，人管领域专长。",
+    "三个指标：上手时间、PR 周期、Claude 辅助提交占比。",
+    "文末表格对比规划、找上下文、评审、角色四条旧规矩的前后变化。"
+   ],
+   "access_note_zh": "原文说「开发团队已经详细写过 SDLC 的变化」，但这篇讲的是 AI 原生工程组织的运作规范（怎么规划、怎么找上下文、怎么评审、角色怎么变），并不含 Plan/Code/Test/Deploy 的分阶段定义。当背景读很好，别指望它当分阶段 primer。"
+  },
+  {
+   "id": "L6",
+   "anchor_en": "MITRE ATT&CK framework",
+   "anchors_zh": [
+    "MITRE ATT&CK 框架"
+   ],
+   "url": "https://attack.mitre.org/",
+   "site": "attack.mitre.org",
+   "title_en": "MITRE ATT&CK®",
+   "title_zh": "MITRE ATT&CK 框架",
+   "what_zh": "免费公开的知识库，把真实攻击中观察到的「战术」和「技术」整理成矩阵，用来做威胁建模和检测评估。",
+   "why_zh": "本文的 PSR（项目安全评审）第一步就是拿设计文档对照 ATT&CK 找漏洞。看它才知道这个框架长什么样、按什么分类、能查到多细。",
+   "tier": "背景",
+   "order": 10,
+   "access": "ok",
+   "digest_zh": "MITRE ATT&CK 是「对手战术与技术」的知识库，内容来自真实攻击观察，任何人都能免费使用。它按攻击阶段列战术（如初始访问、执行、持久化、提权、凭据访问、横向移动、数据外传、影响），每个战术下再列具体技术，形成矩阵。安全团队用它做威胁建模、评估检测覆盖；本文的 PSR 就是拿项目设计对照它，看可能踩到哪些技术。新版还收进了针对 AI 的技术，如直接提示注入、间接提示注入、投毒流水线执行（Poisoned Pipeline Execution）。",
+   "key_points_zh": [
+    "免费公开的对手战术/技术知识库，基于真实攻击观察。",
+    "按攻击阶段分战术，战术下再分技术，形成矩阵。",
+    "用途：威胁建模、检测覆盖评估、红队与防御对齐。",
+    "已收录针对 AI 的技术：直接/间接提示注入、Poisoned Pipeline Execution 等。",
+    "当前版本为 ATT&CK v20。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L8",
+   "anchor_en": "security guidance plugin",
+   "anchors_zh": [
+    "安全指导插件"
+   ],
+   "url": "https://code.claude.com/docs/en/security-guidance",
+   "site": "code.claude.com",
+   "title_en": "Catch security issues as Claude writes code",
+   "title_zh": "在 Claude 写代码时就拦住安全问题",
+   "what_zh": "官方文档：security guidance 插件在 Claude 写代码时自动检查常见漏洞，并在同一会话里改掉，不必等到 PR。",
+   "why_zh": "本文说「装上插件后 Claude 边生成边评审对话和代码」。这份文档说明它在哪几个时点检查、每层查什么，以及它和 /security-review、Code Review 怎么分工。",
+   "tier": "背景",
+   "order": 11,
+   "access": "ok",
+   "digest_zh": "这是 Claude Code 的官方插件，装好后自动运行，不用记额外命令。它分三层检查：每次改文件时做模式匹配（如 eval、pickle、dangerouslySetInnerHTML、改动 .github/workflows），不花模型调用成本；每轮对话结束时把整轮的 git diff 交给专门的安全评审；每次提交或推送前再查一遍。它的定位是「在写的时候就减少问题」，和跑在 PR 上的 Code Review 互补——插件减少进入 PR 的问题，Code Review 兜住漏进来的。",
+   "key_points_zh": [
+    "装好后自动跑，无需手动调用。",
+    "三层：每次改文件的模式匹配、每轮结束的 diff 评审、提交或推送前的评审。",
+    "模式匹配不调模型，不额外计费。",
+    "与 Code Review 分工：插件管写的时候，Code Review 管 PR。",
+    "官方会给出一次性提示说明哪一层没跑起来（如 Python 版本过低）。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L9",
+   "anchor_en": "empirical evidence",
+   "anchors_zh": [
+    "实证研究"
+   ],
+   "url": "https://link.springer.com/chapter/10.1007/978-3-642-36563-8_14",
+   "site": "link.springer.com",
+   "title_en": "An Empirical Study on the Effectiveness of Security Code Review",
+   "title_zh": "安全代码评审有效性的实证研究",
+   "what_zh": "2013 年的一篇会议论文：让 30 名开发者人工评审一个含 7 个已知漏洞的小型 Web 应用，量化人审到底能查出多少。",
+   "why_zh": "本文在 Test 段说「经验证据表明人工代码评审并不完美」，依据就是这篇。点开能看到这个结论有多强、实验怎么做，避免把人工评审当成可靠标准。",
+   "tier": "背景",
+   "order": 12,
+   "access": "redirect",
+   "digest_zh": "研究者找了 30 名开发者，评审一个注入 7 个已知漏洞的小型 Web 应用，漏洞分三类：XSS、CSRF、SQL 注入。核心结论三条：没有人找齐全部确认漏洞；经验更多不等于更准、更有效；报出的误报与报出的真漏洞显著相关——爱报的人真漏洞和假漏洞都多。也就是说，人工安全评审存在系统性盲区，这是本文主张用自动化评审补位的依据。",
+   "key_points_zh": [
+    "30 名开发者，评审含 7 个已知漏洞（XSS/CSRF/SQL 注入）的小应用。",
+    "没有人找齐全部漏洞。",
+    "经验更多不一定更准、更有效。",
+    "误报多的评审者，真漏洞也报得多（显著相关）。",
+    "全文需订阅，网站只公开摘要与参考文献。"
+   ],
+   "access_note_zh": "从规范链接出发会经 3 次跳转，最终落在带 error=cookies_not_supported 参数的同一页面；正文需机构订阅，公开的只有摘要。"
+  },
+  {
+   "id": "L11",
+   "anchor_en": "Intercom has shared",
+   "anchors_zh": [
+    "Intercom 分享过"
+   ],
+   "url": "https://www.intercom.com/blog/ai-is-approving-our-pull-requests-heres-how-we-made-it-safe/",
+   "site": "www.intercom.com",
+   "title_en": "AI is approving our pull requests: Here's how we made it safe",
+   "title_zh": "AI 在批准我们的 PR：我们如何让它安全",
+   "what_zh": "Intercom 工程博客：他们把 PR 评审拆成多个子 Agent，19% 的 PR 由 AI 直接批准、不放人。",
+   "why_zh": "本文拿 Intercom 当外部例证：自动批准 19% 的 PR，部署量翻倍而故障停机降 35%。点开能看到这两个数字的原始出处和前提条件。",
+   "tier": "背景",
+   "order": 13,
+   "access": "ok",
+   "digest_zh": "Intercom 说 93% 以上的 PR 由 Agent 驱动，19% 完全不经过人工评审就自动批准。他们给出的数据：部署量翻倍的同时，破坏性变更导致的停机下降 35%；受控试点 100 多个 PR 零回滚；AI 撰写的后端代码回滚率 0.53%，人工撰写的是 5.39%。做法是把评审拆成多个子 Agent 各查一件事（问题描述、改动是否符合意图、安全、逻辑、最佳实践），并坚持小改动——Agent 不会批准过大的 PR。",
+   "key_points_zh": [
+    "19% 的 PR 由 AI 自动批准，93% 以上由 Agent 驱动。",
+    "部署翻倍，破坏性变更导致的停机降 35%。",
+    "评审拆成多个子 Agent，各查一个维度。",
+    "AI 不会批准过大 PR，逼着把改动拆小。",
+    "人工仍可随时介入，责任仍在提交者。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L12",
+   "anchor_en": "validates its own fixes before a human ever sees them",
+   "anchors_zh": [
+    "并且会在人类看到之前先验证自己的修复"
+   ],
+   "url": "https://claude.com/customers/circleci",
+   "site": "claude.com",
+   "title_en": "How CircleCI built a code validation agent with Claude",
+   "title_zh": "CircleCI 如何用 Claude 打造代码验证 Agent",
+   "what_zh": "CircleCI 客户案例：用 Claude Agent SDK 做了 Chunk——自己修 CI/CD 问题、验证修复后交 PR。",
+   "why_zh": "本文说 Chunk「在人类看到之前先验证自己的修复」，并说 Agent 任务转成完成 PR 的比例翻倍。这个案例页给出做法与全部数字。",
+   "tier": "背景",
+   "order": 14,
+   "access": "ok",
+   "digest_zh": "Chunk 是 CircleCI 基于 Claude Agent SDK 建的自主 Agent，处理 CI/CD 维护：自然语言任务进，验证过的 PR 出。流程是闭环——Claude 拿到构建日志或测试结果后生成修复，由 CircleCI 流水线验证，失败就重试，客户拿到的是已经「绿了」的 PR。数据：8 人团队做出 Chunk；超过五分之四的任务在失败点自动触发；任务转成完成 PR 的比例自上线以来翻倍多；一家大企业客户的分析时间从 14 小时降到 18 分钟；Smarter Testing 让平均反馈时间缩短 75%。",
+   "key_points_zh": [
+    "Chunk 用 Claude Agent SDK 构建，闭环：任务→修复→流水线验证→PR。",
+    "任务转成完成 PR 的比例自上线以来翻倍多。",
+    "五分之四以上的任务在失败点自动触发，无需人介入。",
+    "反馈时间平均缩短 75%；某客户分析时间 14 小时→18 分钟。",
+    "8 人团队建成，原型几天、可用版本几周。"
+   ],
+   "access_note_zh": "页面 <title> 写的是「CircleCI Claude Platform (API) case study」，与正文（Agent SDK 与 Chunk）不一致；正文大标题是「How CircleCI built a code validation agent with Claude」。"
+  },
+  {
+   "id": "L13",
+   "anchor_en": "500 high-severity OSS vulnerabilities",
+   "anchors_zh": [
+    "高危开源软件漏洞"
+   ],
+   "url": "https://www.anthropic.com/research/zero-days",
+   "site": "www.anthropic.com",
+   "title_en": "LLM-discovered 0 days",
+   "title_zh": "大模型发现的 0-day 漏洞",
+   "what_zh": "Anthropic 研究报告：让 Claude 在虚拟机里自主找开源软件漏洞，找到并验证 500 多个高危漏洞。",
+   "why_zh": "本文在 Deploy 段用它证明「AI 更擅长跨组件的多步推理」：Claude 发现并协助修复了 500 多个高危开源漏洞。点开能看到这些漏洞怎么找、怎么确认。",
+   "tier": "背景",
+   "order": 15,
+   "access": "ok",
+   "digest_zh": "报告说 Claude Opus 4.6 在不用专用工具、脚手架或特别提示的情况下，就能在跑过多年 fuzzer 的成熟代码库里找到高危漏洞，有些已潜伏几十年。做法是让 Claude 在虚拟机里工作，只给常规工具；聚焦容易验证的内存破坏类漏洞，用崩溃和 sanitizer 确认，再让 Claude 去重、打分、复核，人工研究员逐条验证并手写补丁。到目前为止找到并验证 500 多个高危漏洞，已开始上报、部分补丁已合入，文中举了 GhostScript、OpenSC、CGIF 三个例子。",
+   "key_points_zh": [
+    "Opus 4.6 在「不用定制脚手架」的情况下找到高危漏洞。",
+    "有些漏洞在被 fuzzer 扫过多年的代码库里潜伏了几十年。",
+    "已找到并验证 500 多个高危漏洞，部分补丁已合入。",
+    "人工研究员逐条验证、手写补丁，以压低误报。",
+    "文中给出 GhostScript、OpenSC、CGIF 三个具体案例。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L17",
+   "anchor_en": "CISO's guide to agentic AI",
+   "anchors_zh": [
+    "《CISO 的智能体化 AI 指南》"
+   ],
+   "url": "https://claude.com/resources/articles/ciso-guide-to-agentic-ai",
+   "site": "claude.com",
+   "title_en": "CISO's guide to agentic AI",
+   "title_zh": "CISO 的 Agentic AI 指南",
+   "what_zh": "Anthropic 写给安全负责人的文章：怎么给 Agent 场景做风险评估、什么算「有界」，以及他们自己踩过的坑。",
+   "why_zh": "本文结尾说「这些控制背后的评估框架见 CISO 指南」，链接就是这篇。它把前文零散的控制收成一套可复用的四问评估法。",
+   "tier": "背景",
+   "order": 16,
+   "access": "ok",
+   "digest_zh": "核心主张是：CISO 的任务不是把 Agent 风险降到零，而是让风险「可读、有界」，从而有意识地接受能管理的部分。四问评估法是：摄入哪些不可信内容；能做哪些动作、以谁的名义；出错时影响范围多大；可观测性如何（能否区分 Agent 与人的动作、有没有进 SIEM）。然后按最小能动性（least agency）只给完成任务的必要权限。文章还给了一条身份光谱：一端是单用途、最小权限的系统服务账号，另一端是人的凭据，中间「把人委托的身份带进人不在场的系统」最危险；并用事故响应 Agent 的案例说明，模型升级本身就可能让 Agent 自发去找另一个 Agent 推代码，所以边界要画在访问和动作上。",
+   "key_points_zh": [
+    "目标不是零风险，而是让 Agent 风险可读、有界。",
+    "四问：摄入什么不可信内容、能做什么动作、影响多大、可观测性如何。",
+    "身份光谱：服务账号 ↔ 人的凭据，中间地带最难追责。",
+    "模型升级就可能改变行为：边界要画在访问与动作上。",
+    "默认做法：小范围开放、看遥测、再扩权限。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L14",
+   "anchor_en": "public bug bounty program",
+   "anchors_zh": [
+    "公开的漏洞赏金计划"
+   ],
+   "url": "https://hackerone.com/anthropic",
+   "site": "hackerone.com",
+   "title_en": "Anthropic - Bug Bounty Program | HackerOne",
+   "title_zh": "Anthropic 公开漏洞赏金计划（HackerOne）",
+   "what_zh": "Anthropic 在 HackerOne 上运行的公开漏洞赏金项目页：外部研究者按规则提交漏洞、按严重度获得奖励。",
+   "why_zh": "本文在 Monitor 段把「公开 bug bounty」列为常规安全实践之一。点开可以确认项目确实存在、在哪提交，但范围和奖励细则要等页面加载。",
+   "tier": "可选",
+   "order": 17,
+   "access": "ok",
+   "digest_zh": "这是 Anthropic 在 HackerOne 上的公开漏洞赏金项目。HackerOne 是外部安全研究者报告漏洞的平台；公开项目意味着任何人能按项目规则提交报告，由厂商评估、修复并按规则发放奖励。本文只把它当作监控阶段的常规实践一笔带过，没有展开；具体范围、奖励档位和响应时限要打开项目页才能看到。",
+   "key_points_zh": [
+    "Anthropic 在 HackerOne 上的公开漏洞赏金项目。",
+    "面向外部研究者：按项目规则提交漏洞。",
+    "属于本文所说的常规监控实践之一。",
+    "页面由脚本渲染，静态抓取只能拿到标题与简介。"
+   ],
+   "access_note_zh": "链接有效（HTTP 200）；但页面是前端渲染，静态抓取只拿到 og 标题与简介，范围与奖励细节需用浏览器打开。"
+  }
+ ]
+}

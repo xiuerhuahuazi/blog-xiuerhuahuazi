@@ -1,0 +1,31 @@
+{
+  "source": "building-c-compiler.html",
+  "generatedAt": "2026-12-18T05:51:00.121Z",
+  "counts": {
+    "figure": 1,
+    "img": 1,
+    "table": 0,
+    "video": 0,
+    "pre": 1,
+    "h2": 6,
+    "h3": 17,
+    "p": 40,
+    "links": {
+      "total": 10,
+      "unique": 8
+    },
+    "article": {
+      "img": 1,
+      "table": 0,
+      "pre": 1,
+      "links": 6
+    }
+  },
+  "notes": [
+    "原始 HTML 共 2 个 img：1 个是文章页头封面 VYxBBq_CoverImage（alt 为标题，位于 data-article-body 之外，870×489 展示，实际 1920×1080），按装饰性题图处理，不计入正文配图，也未设 meta.cover（沿用 migrating-api-to-rust / building-effective-agents 等已成品惯例）；正文 <figure> 实为 1 个，即 YouTube 视频缩略图（Video thumbnail，1280×720）。已按正文数对齐 counts.img=1、counts.figure=1。",
+    "原始 HTML 的 1 个 figure 是 YouTube 视频嵌入：页面用 <button aria-label=\"Play video\"> + <img alt=\"Video thumbnail\">，没有 iframe/video 标签，所以 survey 的 video=0 是计数口径所致；RSC 数据里 embedUrl=https://www.youtube.com/watch?v=vNeIQS9GsZ8。按 08-media-cloud 与 lead 的「YouTube 用链接卡（不内嵌）」决定：缩略图作为 figures.json 的 vid1（still 内嵌），video_url 指向 YouTube，不下载/内嵌视频。",
+    "data/article.md 已按原始 HTML 的 PA4F1q_body 逐块重建（python html.parser DOM）：defuddle md 少了 Acknowledgments 整节（1 段，已补入 part-7），并把视频缩略图的 alt 复制成一行孤立文本 \"Video thumbnail\"（重建后只保留图片行，alt 由 figures.json.alt_en 提供）；把 --fast 的 code 尾随空格排成 `--fast` option；把列表的编号/超链接、粗体/斜体/行内 code 都按原文补全。",
+    "正文 h2=5（另有 Acknowledgments）+ h3=5；原始 HTML 的 h2=6 / h3=17 含站点页脚导航。正文 p=40 含页脚，重建从 data-article-body 取 51 个全块（含 5 个 h3、2 个列表、1 个代码块、1 个 figure）。正文外链锚点 5（3 个唯一 URL：GitHub 仓库出现 3 次，GCC 1 次，GCC torture tests 1 次）；links.json 收 3 条，meta.link_stats.refs=5。",
+    "原始 HTML 共 10 个 <a href=http…> 锚点、8 个唯一 URL，其余为站点头部/页脚/「推荐阅读」等外围链接，非正文外链，未收入 links.json。表格 0、pre 1（bash while 循环）与 article.md 一致。原文笔误：扫描未发现；meta.typos=[]。"
+  ]
+}

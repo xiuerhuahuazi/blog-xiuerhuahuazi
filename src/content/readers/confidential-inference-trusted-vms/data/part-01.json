@@ -1,0 +1,155 @@
+{
+ "id": "inference-service",
+ "num": "01",
+ "level": 2,
+ "head_en": "Inference service",
+ "head_zh": "推理服务",
+ "gist_zh": "指导原则：敏感数据除了被处理的那一点之外都要加密。用户明文会在 API 服务器与推理服务器两处被接触；模型权重只经过推理服务器。本文聚焦推理服务器：大部分逻辑跑在「不可信」侧，真正可信的是由 hypervisor 隔离的独立虚拟机里的小小「加载器」——它解密、调用加速器、再返回加密结果，只接受安全 CI 签名的程序。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "The guiding principle behind Confidential Inference is that sensitive data should remain encrypted except at the point where it's processed.",
+     "机密推理背后的指导原则是：敏感数据应当始终保持加密，只在它被处理的那个点上例外。"
+    ],
+    [
+     "To enforce this, we use the established methods of confidential computing.",
+     "为了落实这一点，我们采用已经成熟的机密计算（confidential computing）方法。"
+    ],
+    [
+     "This means we build a chain of trust that attests to the security of our software, and then use that attestation to enforce rules about exactly which software is allowed to use the encryption keys.",
+     "这意味着我们要构建一条信任链，为软件的安全性作证；然后用这份远程证明来执行规则：究竟哪些软件才被允许使用加密密钥。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "For user data, there are two points where we need to operate on the sensitive cleartext (that is, on text that isn’t encrypted or otherwise obscured in any way):",
+     "对于用户数据，有两个地方需要处理敏感明文（也就是没有被加密或以任何方式遮掩的文本）："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "The API Server.",
+      "API 服务器。"
+     ],
+     [
+      "This server handles a prompt, transforms it into tokens, and operates most of the logic behind a Claude API request;",
+      "它负责接收提示词、把提示词转成 token，并执行 Claude API 请求背后的大部分逻辑；"
+     ]
+    ],
+    [
+     [
+      "The Inference Server.",
+      "推理服务器。"
+     ],
+     [
+      "This server runs the “brains” of Claude on hardware accelerators to generate completion tokens from the prompt.",
+      "它让 Claude 的「大脑」在硬件加速器上运行，从提示词生成补全 token。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "For model weights, only the Inference Server receives sensitive data.",
+     "至于模型权重，只有推理服务器会接收敏感数据。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "We'll focus on the Inference Server for this post—the security of the API Server is equally important, but beyond the scope of what we're trying to describe.",
+     "本文聚焦推理服务器——API 服务器的安全同样重要，但超出了本文想讲的范围。"
+    ],
+    [
+     "Because not all accelerators fully support confidential computing yet, we’re exploring an Inference Server implemented on top of a small, secure \"model loader and invoker\", which can run within a trusted environment.",
+     "由于并非所有加速器都完全支持机密计算，我们正在探索一种推理服务器实现：它建立在一个小巧、安全的「模型加载与调用组件」（model loader and invoker）之上，后者可以在可信环境中运行。"
+    ],
+    [
+     "This loader program performs a few simple jobs:",
+     "这个加载程序只做几件简单的事："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Accept encrypted data, decrypt it, and send to the accelerator;",
+      "接收加密数据，解密后发送给加速器；"
+     ]
+    ],
+    [
+     [
+      "Invoke calls against the accelerator, and return the encrypted results to the caller.",
+      "向加速器发起调用，并把加密后的结果返回给调用方。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Only the \"trusted\" loader is able to access decrypted data.",
+     "只有「可信」的加载器才能访问解密后的数据。"
+    ],
+    [
+     "The rest of the system is \"untrusted\", but can send requests to the loader.",
+     "系统的其余部分是「不可信」的，但可以向加载器发送请求。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "We're working on a system based on this design for our own implementation.",
+     "我们正基于这一设计来搭建自己的实现系统。"
+    ],
+    [
+     "For this implementation, the majority of our Inference Server runs on the \"untrusted\" side—where it might change frequently, but where changes cannot affect the security of the system as a whole.",
+     "在这个实现里，推理服务器的大部分都跑在「不可信」一侧——这里可能经常改动，但无论如何改动，都不能影响整个系统的安全。"
+    ],
+    [
+     "We have a small trusted loader, running on a separate virtual machine isolated by the hypervisor.",
+     "我们有一个小巧的可信加载器，运行在一台由 hypervisor 隔离的独立虚拟机上。"
+    ],
+    [
+     "The loader presents itself to the Inference Server as a \"virtual accelerator\", agnostic to model architecture details.",
+     "加载器把自身呈现给推理服务器，充当一个「虚拟加速器」，与模型架构细节无关。"
+    ],
+    [
+     "This \"virtual accelerator\" only accepts programs that have been signed by our secure continuous integration server, which ensures that any code that's run has been reviewed by multiple engineers.<sup class='tn' data-note='N2'>2</sup>",
+     "这个「虚拟加速器」只接受由我们的安全持续集成服务器签名的程序——这确保了运行的任何代码都经过多位工程师审核。<sup class='tn' data-note='N2'>2</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The end result is to ensure that, should the loader be run correctly, our confidentiality requirements are met <i>no matter what the rest of the system does</i>.",
+     "最终目标是确保：只要加载器正确运行，那么<i>无论系统其余部分怎么做</i>，我们的保密要求都能得到满足。"
+    ],
+    [
+     "It’s therefore critical to establish that the loader is run correctly.",
+     "因此，确认加载器确实被正确运行，就变得至关重要。"
+    ]
+   ]
+  }
+ ]
+}

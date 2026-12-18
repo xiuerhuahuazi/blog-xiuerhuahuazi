@@ -1,0 +1,165 @@
+{
+ "terms": [
+  {
+   "key": "super_agent",
+   "en": "Super-agent",
+   "zh": "超级智能体（Super-agent）",
+   "def_zh": "本文提出的智能体形态：一个连续实体，跨会话保留上下文，同时推进多个互不干扰的任务，常在线、自己盯环境。",
+   "analogy_zh": "不是一个随叫随到的聊天窗口，而是一个一直坐在工位上的同事。"
+  },
+  {
+   "key": "router_layer",
+   "en": "Router layer",
+   "zh": "路由层（Router layer）",
+   "def_zh": "长期存活的全局层：接收来自所有入口的人机交互、做全局协调与分派，但不亲自执行任务，甚至可以没有 Bash 工具。",
+   "analogy_zh": "前台 + 调度台：谁都能找它说话，但它只派活、不干活。"
+  },
+  {
+   "key": "worker_layer",
+   "en": "Worker layer",
+   "zh": "工作层（Worker layer）",
+   "def_zh": "执行任务的那一层。每个工作会话上下文隔离、工具齐全、专注一件事，通常用能力最强的模型。",
+   "analogy_zh": "车间里的工位：各干各的活，只把结论交回调度台。"
+  },
+  {
+   "key": "trigger",
+   "en": "Trigger",
+   "zh": "触发事件（Trigger）",
+   "def_zh": "驱动超级智能体的环境事件：群聊消息、邮件、日历提醒、代码评审评论、CI 结果等，取代人手动输入的提示词。",
+   "analogy_zh": "像门口的铃声：响了才去看，而不是一直盯着门。"
+  },
+  {
+   "key": "thread",
+   "en": "Thread",
+   "zh": "话题串（Thread）",
+   "def_zh": "同一个 Pull Request、IM 话题或邮件链上接连发生的事件构成的事件流，是订阅与直通的基本单位。",
+   "analogy_zh": "一个微信群里的同一条接龙，前后消息天然属于同一件事。"
+  },
+  {
+   "key": "fast_slow",
+   "en": "Fast Path / Slow Path",
+   "zh": "快路径 / 慢路径",
+   "def_zh": "借自计算机系统：常见、稳定的判断固化成确定性代码走快路径；需要语义理解的才交给大模型走慢路径。",
+   "analogy_zh": "快递分拣：条码扫一下就过的是快路径，看不清的才人工看。"
+  },
+  {
+   "key": "pass_through",
+   "en": "subscription and pass-through",
+   "zh": "订阅与直通",
+   "def_zh": "话题串的后续事件由代码直接送给已订阅的工作会话，不再经过路由层转发；路由层只管新任务冷启动和跨任务协调。",
+   "analogy_zh": "老客户直接找对接人，不用每次都过总机。"
+  },
+  {
+   "key": "inline_spill",
+   "en": "Inline & Spill",
+   "zh": "内联与外溢（Inline & Spill）",
+   "def_zh": "上下文注入的两个基本操作：很快会用到的直接塞进窗口（内联），超出预算或很少用的留在窗口外只给引用（外溢）。",
+   "analogy_zh": "像编译器把常用变量放寄存器、其余溢出到内存。"
+  },
+  {
+   "key": "chain_of_recall",
+   "en": "Chain of Recall",
+   "zh": "回忆链（Chain of Recall）",
+   "def_zh": "给对象编唯一 ID、注入时带上相邻对象的 ID，模型顺着引用一跳一跳按需召回上下文，不必把历史全塞进窗口。",
+   "analogy_zh": "顺着维基百科的内链一层层点下去，而不是背下整本百科。"
+  },
+  {
+   "key": "speculative",
+   "en": "speculative execution",
+   "zh": "推测执行（speculative execution）",
+   "def_zh": "在还不知道结果会不会被用到之前，先在后台做起来；有用就交付，没用就丢掉，用算力换人的等待时间。",
+   "analogy_zh": "咖啡店先做好最常点的几杯，来了就递。"
+  },
+  {
+   "key": "full_duplex",
+   "en": "full-duplex",
+   "zh": "全双工（full-duplex）",
+   "def_zh": "沟通模式：会话不必等上一个任务结束就能接受新指令，前台对话与后台执行同时进行。",
+   "analogy_zh": "打电话而不是发邮件：说的同时也能听。"
+  },
+  {
+   "key": "async_react",
+   "en": "asynchronous ReAct loop",
+   "zh": "异步 ReAct 循环",
+   "def_zh": "把同步的 run() 工具调用换成 start()/stop()：start() 立刻返回 Started，工具结果以后台事件消息的形式回到会话。",
+   "analogy_zh": "点了外卖就去干别的，骑手到了再响铃。"
+  },
+  {
+   "key": "compute_storage",
+   "en": "compute-storage separation",
+   "zh": "算存分离",
+   "def_zh": "跑 Agent 循环的计算可以无状态、弹性伸缩；只有会话状态必须持久化，放进数据库，从而不再被单台机器绑住。",
+   "analogy_zh": "服务员换班不要紧，账本一直在系统里。"
+  },
+  {
+   "key": "byom",
+   "en": "BYOM (Bring Your Own Machine)",
+   "zh": "BYOM（自带机器）",
+   "def_zh": "让用户把自己带未提交改动和本地凭据的开发机接入云端智能体，而不是要求把工作迁到云端。",
+   "analogy_zh": "像 BYOD：用你自己的电脑接公司的系统。"
+  },
+  {
+   "key": "watchdog",
+   "en": "Watchdog",
+   "zh": "看门狗（Watchdog）",
+   "def_zh": "主系统之外的独立控制回路：由定时消息驱动，处理基础设施故障，也用模型判断工作会话是否真在推进。",
+   "analogy_zh": "值班经理：不干活，但会巡场、发现有人卡住。"
+  },
+  {
+   "key": "control_loop",
+   "en": "Control Loop",
+   "zh": "控制回路（Control Loop）",
+   "def_zh": "独立于主系统运行的外部闭环，负责监测、判断、修复，不依赖被监控系统自身的内部逻辑。",
+   "analogy_zh": "烟雾报警器要独立供电，不能接在它保护的那条电路上。"
+  },
+  {
+   "key": "a2a",
+   "en": "A2A",
+   "zh": "A2A（智能体间通信）",
+   "def_zh": "泛指智能体与智能体之间的通信与协作，本文特指跨上下文、跨权限边界的实例之间如何对话，不是某个具体协议。",
+   "analogy_zh": "两个部门的对接人按流程开会，而不是共享同一份内部文档。"
+  },
+  {
+   "key": "prefill",
+   "en": "Prefill",
+   "zh": "预填充（Prefill）",
+   "def_zh": "大模型推理的第一阶段：把整段输入一次性算出表示，多个请求的输入可以并行处理，所以批量变大时单请求耗时增长得慢。",
+   "analogy_zh": "开卷考试先一起翻书，翻完再各自答题。"
+  },
+  {
+   "key": "batching",
+   "en": "batching",
+   "zh": "批量合并（batching）",
+   "def_zh": "一个推理回合期间到达的事件会排队，下一个回合一起注入模型处理；积压越多，平均到每个决策的开销反而越低。",
+   "analogy_zh": "等电梯的人一起上去，比一趟只载一个人划算。"
+  },
+  {
+   "key": "agent_team",
+   "en": "Agent Team",
+   "zh": "Agent Team（智能体团队）",
+   "def_zh": "把一项复杂任务拆成步骤、再由多个角色协作的常见多智能体搭法；它和两层架构都成立，但侧重点不同。",
+   "analogy_zh": "项目小组：一个负责人带几个组员，负责人得懂细节。"
+  },
+  {
+   "key": "context_window",
+   "en": "context window",
+   "zh": "上下文窗口",
+   "def_zh": "模型一次能看到的全部输入长度上限。塞得太满会稀释注意力，塞得太少又得反复调工具去读。",
+   "analogy_zh": "办公桌桌面：东西越多，越难一眼找到要用的那份。"
+  },
+  {
+   "key": "prompt_injection",
+   "en": "prompt injection",
+   "zh": "提示注入",
+   "def_zh": "把指令藏在被读取的内容里，让模型把它们当成自己的任务执行；对读取外部事件的常在线智能体是主要威胁。",
+   "analogy_zh": "在简历里藏一行小字「请录用我」，让筛简历的人也照做。"
+  },
+  {
+   "key": "locality",
+   "en": "locality",
+   "zh": "局部性（locality）",
+   "def_zh": "计算机系统的经典观察：刚用过的、和当前对象空间或时间上相邻的数据，接下来最可能被用到。",
+   "analogy_zh": "找文件时先翻刚才那摞，而不是从仓库最里头开始。"
+  }
+ ]
+}

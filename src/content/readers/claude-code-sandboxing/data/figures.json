@@ -1,0 +1,35 @@
+{
+ "figures": [
+  {
+   "id": "fig1",
+   "alt_en": "Claude Code's sandboxing architecture isolates code execution with filesystem and network controls, automatically allowing safe operations, blocking malicious ones, and asking permission only when needed.",
+   "title_zh": "Claude Code 的沙箱：文件与网络怎么拦",
+   "caption_zh": "图分三列：User、Claude code、Sandbox。用户发出的 Bash (python foo.py) 到沙箱里变成 bash -c 'python foo.py'；沙箱里，Write ~/.bad_file 被 Deny X、HTTPS denied:443 被 Deny X，只有 Write ./README.md 被 Allow。Network call 经 Socat 与 Domain socket 送到右下代理，UDP/SSH/etc 与 HTTP(s) 分别进 SOCKS proxy、HTTP proxy；按 allowed、unknown、denied 回到 Allow、Ask user for permission 或 Deny X。Errors streamed 经 Log listener 变成 Failures shown to user。",
+   "how_to_read": [
+    "先认三列：左边 User，中间 Claude code，右边 Sandbox；用户发出的 Bash (python foo.py) 在沙箱里变成 bash -c 'python foo.py'。",
+    "看沙箱右侧三个出口：Write ~/.bad_file → Deny X、HTTPS denied:443 → Deny X，只有 Write ./README.md → Allow——规则外的写入和连接当场被拒。",
+    "看下行：Network call 进 Socat，经 Domain socket 到右下角；UDP/SSH/etc 与 HTTP(s) 分别走 SOCKS proxy 与 HTTP proxy 回到 Claude code 这一列。",
+    "看左侧的裁决：allowed:443 → Allow（绿）；unknown:80、unknown:443 → Ask user for permission（蓝）；denied:443 → Deny X（红）。",
+    "看错误去哪：Errors streamed 经虚线进 Log listener，再到 User 列的 Failures shown to user（蓝框）——被拒的调用会展示给你。"
+   ],
+   "takeaway_zh": "在沙箱里，文件写不出去、域名连不上就被当场拦；拿不准的才回头问用户。",
+   "frame_note_zh": "",
+   "video_url": ""
+  },
+  {
+   "id": "fig2",
+   "alt_en": "Claude Code's Git integration routes commands through a secure proxy that validates authentication tokens, branch names, and repository destinations—allowing safe version control workflows while preventing unauthorized pushes.",
+   "title_zh": "Claude Code on the web：git 走代理，凭据不进沙箱",
+   "caption_zh": "图题 Claude.com/code，分三列：GVisor Sandbox（里面跑 Claude Code）、Git proxy、Github.com。沙箱里 git add. 是 Auto-allowed；git commit -m \"...\" 变成 Sign this commit (auth=JWT)；git push 变成 Push to github.com/foo/bar (auth=JWT)。带 auth=JWT 的提交与推送到 Git proxy 依次过 1. Validate JWT auth、2. Validate pushed branch name、3. Validate pushed repo destination，才由代理发往 GitHub.com。",
+   "how_to_read": [
+    "先认三列：左 GVisor Sandbox（里面是 Claude Code 窗口）、中间 Git proxy、右 Github.com；沙箱里看不到你的完整 GitHub 令牌。",
+    "看沙箱里三条 git 命令的去向：git add. → Auto-allowed；git commit -m \"...\" → Sign this commit (auth=JWT)；git push → Push to github.com/foo/bar (auth=JWT)。",
+    "看 Git proxy 的三道校验：1. Validate JWT auth、2. Validate pushed branch name、3. Validate pushed repo destination——对应原文说的凭据、分支名与仓库目的地。",
+    "最后箭头指向 GitHub.com：只有三道校验都通过，代理才把请求发出去。"
+   ],
+   "takeaway_zh": "沙箱里的 git 只带限定作用域的 JWT；代理验完身份、分支和仓库后才替你推。",
+   "frame_note_zh": "",
+   "video_url": ""
+  }
+ ]
+}

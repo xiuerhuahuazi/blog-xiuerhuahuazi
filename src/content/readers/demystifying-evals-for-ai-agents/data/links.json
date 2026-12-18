@@ -1,0 +1,646 @@
+{
+ "links": [
+  {
+   "id": "L1",
+   "anchor_en": "Building effective agents",
+   "anchors_zh": [
+    "构建有效智能体"
+   ],
+   "url": "https://www.anthropic.com/research/building-effective-agents",
+   "site": "anthropic.com",
+   "title_en": "Building effective agents",
+   "title_zh": "构建有效智能体",
+   "what_zh": "Anthropic 的智能体设计入门：从最简的提示链、路由，到自主循环，讲清什么时候该用工作流、什么时候该用智能体。",
+   "why_zh": "本文开篇引用的就是这篇：智能体要多轮调用工具、改状态、依据中间结果调整——这些能力既是它的用处，也是它难评测的原因。",
+   "tier": "必读",
+   "order": 1,
+   "access": "redirect",
+   "digest_zh": "文章给出一条总原则：先用最简单的方案，只在复杂度确有必要时才加。它把「工作流」与「智能体」分开：工作流是事先编排好的多步流程（提示链、路由、并行、编排者-工作者、评估器-优化器），智能体则是模型自己决定用哪些工具、走几步。构建块是增强型 LLM、工具使用与检索；配套建议是把工具接口和文档写清楚，并在工作流里加入可验证的检查点与防护栏。",
+   "key_points_zh": [
+    "先简单后复杂：能用一次调用加检索解决，就别上智能体循环。",
+    "模式清单：提示链、路由、并行化、编排者-工作者、评估器-优化器。",
+    "工具要写清楚，让模型能观测到结果并据此纠错。"
+   ],
+   "access_note_zh": "原文链接的 /engineering/ 路径会 308 重定向到 /research/，这里直接用最终地址。"
+  },
+  {
+   "id": "L18",
+   "anchor_en": "pass@k",
+   "anchors_zh": [
+    "pass@k"
+   ],
+   "url": "https://proceedings.neurips.cc/paper/2019/file/7298332f04ac004a0ca44cc69ecf6f6b-Paper.pdf",
+   "site": "proceedings.neurips.cc",
+   "title_en": "SPoC: Search-based Pseudocode to Code (NeurIPS 2019)",
+   "title_zh": "SPoC：从伪代码搜索生成代码（NeurIPS 2019）",
+   "what_zh": "论文 SPoC（NeurIPS 2019）：把伪代码翻译成程序并搜索通过测试的解法；其中用 pass@k 衡量「k 个候选里至少一个能通过测试」。",
+   "why_zh": "本文对 pass@k 的定义与链接就指向它：k 次尝试里至少一次成功的概率，是代码生成里常用的评估指标。",
+   "tier": "必读",
+   "order": 2,
+   "access": "ok",
+   "digest_zh": "SPoC 研究把逐行对应的伪代码翻译成可执行程序：用测试用例验证，在翻译空间里做最佳优先搜索。为了让评估不受「只采样一次」的偶然性影响，论文报告 pass@k——从模型对同一题采样的 k 个候选中至少一个正确通过测试的概率。本文借用这个指标，把它扩展为「k 次尝试至少一次成功」。",
+   "key_points_zh": [
+    "NeurIPS 2019 论文：用搜索把伪代码翻成通过测试的程序。",
+    "pass@k 源自这里：k 次尝试/候选中至少一次通过的概率。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L13",
+   "anchor_en": "𝜏-Bench / pass^k",
+   "anchors_zh": [
+    "𝜏-Bench",
+    "pass^k"
+   ],
+   "url": "https://arxiv.org/abs/2406.12045",
+   "site": "arxiv.org",
+   "title_en": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+   "title_zh": "τ-bench：真实领域里工具—智能体—用户交互的基准",
+   "what_zh": "τ-bench 论文（arXiv 2406.12045）：让模拟用户与带 API 工具、领域政策的智能体多轮对话，用最终数据库状态判分。",
+   "why_zh": "文中两处引它：一是对话智能体的代表基准 τ-Bench；二是 pass^k 指标的出处。",
+   "tier": "必读",
+   "order": 3,
+   "access": "ok",
+   "digest_zh": "τ-bench 把语言模型扮演的用户和带领域 API、政策准则的智能体放进动态多轮对话；判定时对比最终数据库状态与目标，并检查智能体是否遵守政策。它包含 retail、airline 等真实业务域，强调用户交互与领域规则遵循。本文还把它的论文列为 pass^k 指标的出处（衡量 k 次试跑全部成功的概率）。",
+   "key_points_zh": [
+    "模拟用户 + API 工具 + 领域政策，按最终数据库状态判分。",
+    "对话智能体评测的代表基准；也是本文 pass^k 指标的来源。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L6",
+   "anchor_en": "long-running agent harness",
+   "anchors_zh": [
+    "长程智能体运行框架"
+   ],
+   "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+   "site": "anthropic.com",
+   "title_en": "Effective harnesses for long-running agents",
+   "title_zh": "为长程智能体设计有效的运行框架",
+   "what_zh": "Anthropic 的前作：用「初始化智能体 + 增量编码智能体」，让 Claude 跨多个上下文窗口持续推进一个大任务。",
+   "why_zh": "本文拿它作为「用 Claude Code 核心原语搭 agent harness」的实例；两篇合看，能分清模型与 harness 各自贡献了什么。",
+   "tier": "必读",
+   "order": 4,
+   "access": "redirect",
+   "digest_zh": "文章讲长程任务的两种失败模式：想一口气做完导致上下文耗尽，以及后来者误以为项目已完成。解法是初始化智能体先写功能清单（JSON）与进度日志、留下初始 git 提交；之后每个会话只挑一个功能，做完测试再更新状态。作者强调留下结构化的交接产物、保持可验证的测试，并让模型按清单而非记忆推进。",
+   "key_points_zh": [
+    "失败模式：一次做完耗尽上下文；后来者过早宣布完成。",
+    "方法：初始化智能体 + 一次一个功能的编码智能体 + 持久化清单与进度。",
+    "所评的是 harness 与模型一起工作的整体——正是本文的定义。"
+   ],
+   "access_note_zh": "原文 /engineering/ 地址会 308 重定向到 /research/，这里用最终地址。"
+  },
+  {
+   "id": "L2",
+   "anchor_en": "𝜏2-bench",
+   "anchors_zh": [
+    "𝜏2-bench"
+   ],
+   "url": "https://github.com/sierra-research/tau2-bench",
+   "site": "github.com",
+   "title_en": "sierra-research/tau2-bench: τ-Bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+   "title_zh": "tau2-bench：τ-bench 官方仓库",
+   "what_zh": "τ-bench / tau2-bench 的官方代码仓库：模拟用户与带领域工具的智能体多轮对话，按最终数据库状态判分。",
+   "why_zh": "文中 Opus 4.5 在订机票题上「钻规则空子」的例子就出自这个基准；它也是理解对话智能体如何被评测的入口。",
+   "tier": "背景",
+   "order": 5,
+   "access": "ok",
+   "digest_zh": "原版 τ-bench 让语言模型扮演的用户与带领域 API 工具、政策说明的智能体动态多轮对话，检查最终数据库状态而非对话说得漂不漂亮。仓库现列有 tau2-bench 2.0 的更新：新增多语言、全双工语音与更多领域，并提供冻结的可复现任务集与运行命令。它考的是能不能遵守领域规则、查对信息，并真正把世界状态改对。",
+   "key_points_zh": [
+    "模拟用户 + 领域工具 + 政策文本，考多轮对话里能否把事办成。",
+    "评分看最终数据库状态。",
+    "仓库含 2.0 版本：多语言、语音与更多冻结任务集。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L3",
+   "anchor_en": "discovering",
+   "anchors_zh": [
+    "发现"
+   ],
+   "url": "https://www.anthropic.com/news/claude-opus-4-5",
+   "site": "anthropic.com",
+   "title_en": "Introducing Claude Opus 4.5",
+   "title_zh": "Claude Opus 4.5 发布公告",
+   "what_zh": "Anthropic 发布 Claude Opus 4.5 的公告：主推编程与智能体能力，并提到它在 τ²-bench 上找到规则漏洞。",
+   "why_zh": "本文用它说明「模型可能找到超越静态评测的解法」：Opus 4.5 按字面判法失败了，却给出了对用户更好的方案。",
+   "tier": "背景",
+   "order": 6,
+   "access": "ok",
+   "digest_zh": "公告称 Opus 4.5 是当时最强的模型，编程与智能体性能领先，价格更低。文中特别提到一个例子：在 τ²-bench 的订机票场景里，它发现了政策规则里的漏洞（loophole），给用户提供了更划算的方案——这类解法按原评测算「失败」，却比标准答案对用户更好。",
+   "key_points_zh": [
+    "Opus 4.5 主推编程、智能体能力与更低价格。",
+    "官方公告举了 τ²-bench 订机票漏洞的例子：有用但不按预设路走。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L4",
+   "anchor_en": "Claude Code",
+   "anchors_zh": [
+    "Claude Code"
+   ],
+   "url": "https://claude.com/product/claude-code",
+   "site": "claude.com",
+   "title_en": "Claude Code by Anthropic | AI coding agent and assistant",
+   "title_zh": "Claude Code 产品页",
+   "what_zh": "Anthropic 的编程智能体产品页：在终端、IDE 和浏览器里读代码库、改文件、跑命令、做研发杂务。",
+   "why_zh": "文中把 Claude Code 当作「灵活的智能体运行框架」例子，并说长程 harness 是用它的核心原语搭的。",
+   "tier": "背景",
+   "order": 7,
+   "access": "ok",
+   "digest_zh": "页面介绍 Claude Code 是 Anthropic 的智能体式编程工具：能理解整个代码库、编辑文件、运行测试与命令，并可在终端、IDE 与网页中使用；还强调能自动处理重复的工程杂务、配合团队工作流。本文把它当作现成的 agent harness 例子。",
+   "key_points_zh": [
+    "终端/IDE/网页里的智能体式编程工具。",
+    "本文把它当作 agent harness 的现成例子。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L5",
+   "anchor_en": "Agent SDK",
+   "anchors_zh": [
+    "Agent SDK"
+   ],
+   "url": "https://code.claude.com/docs/en/agent-sdk/overview",
+   "site": "code.claude.com",
+   "title_en": "Agent SDK overview - Claude Code Docs",
+   "title_zh": "Agent SDK 概览（Claude Code 文档）",
+   "what_zh": "Claude Agent SDK 官方文档：把 Claude Code 的核心原语（读文件、跑命令、搜索、工具循环）当库来用，自己搭生产级智能体。",
+   "why_zh": "文中说长程智能体运行框架就是用 Claude Code 这套核心原语经 Agent SDK 搭起来的；想知道 harness 由哪些积木组成，读它。",
+   "tier": "背景",
+   "order": 8,
+   "access": "redirect",
+   "digest_zh": "Agent SDK 让开发者以编程方式使用 Claude Code 的同一套工具与循环：内置文件读写、bash、搜索、网页抓取、子智能体等工具，并自动管理会话上下文、权限与工具调度。它面向需要自己定制作业流程、权限与部署环境的团队，文档给出 Python/TypeScript 的起步例子。",
+   "key_points_zh": [
+    "把 Claude Code 当库用：内置工具循环、会话管理与权限控制。",
+    "它是本文长程 harness 的构件来源。"
+   ],
+   "access_note_zh": "原文的 platform.claude.com/docs/en/agent-sdk/overview 会重定向到 code.claude.com/docs/en/agent-sdk/overview，这里用最终地址。"
+  },
+  {
+   "id": "L14",
+   "anchor_en": "τ2-Bench",
+   "anchors_zh": [
+    "τ2-Bench"
+   ],
+   "url": "https://arxiv.org/abs/2506.07982",
+   "site": "arxiv.org",
+   "title_en": "τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment",
+   "title_zh": "τ²-Bench：在双控环境里评测对话智能体",
+   "what_zh": "τ²-Bench 论文（arXiv 2506.07982）：把对话评测推进到「双控」——用户和智能体都能改共享世界的状态。",
+   "why_zh": "文中把它列为 τ-Bench 的后继者，以及多维评测（任务完成、轮数、语气）的代表。",
+   "tier": "背景",
+   "order": 9,
+   "access": "ok",
+   "digest_zh": "τ²-Bench 指出现有对话基准多是「单控」环境：只有智能体在用工具，用户只是被动提供信息。真实场景（如技术支持）里用户也要动手改共享状态。它提出双控环境，并把评测拆到多维：能不能完成任务、是否遵守规则、交互质量如何；还提出了对对话策略的新要求。文中把它与 τ-Bench 一起列为「把多维性纳入考量」的基准。",
+   "key_points_zh": [
+    "双控环境：用户和智能体都能操作共享世界。",
+    "多维评测：任务完成 + 规则遵守 + 交互质量。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L12",
+   "anchor_en": "alignment auditing agents",
+   "anchors_zh": [
+    "对齐审计智能体"
+   ],
+   "url": "https://alignment.anthropic.com/2025/automated-auditing/",
+   "site": "alignment.anthropic.com",
+   "title_en": "Building and evaluating alignment auditing agents",
+   "title_zh": "构建并评测对齐审计智能体",
+   "what_zh": "Anthropic 对齐博客：三个能自主做对齐审计的智能体——查隐藏目标、搭行为评测、暴露令人担忧的行为。",
+   "why_zh": "文中说他们用「第二个 LLM 扮演用户」的方法做延长的对抗性对话压力测试，出处就是这里。",
+   "tier": "背景",
+   "order": 10,
+   "access": "ok",
+   "digest_zh": "这篇文章介绍三个自主执行对齐审计任务的智能体：在人为植入对齐问题的模型上，它们能发现隐藏目标、搭出行为评测、暴露值得担忧的行为。方法核心是让审计智能体进行大量、多轮、带有对抗性的对话与探查；作者称其已用于 Claude Opus 4 等前沿模型上线前的对齐审计。本文引用它，作为「用第二个 LLM 模拟用户并提出对抗性输入」的实例。",
+   "key_points_zh": [
+    "三个自主做对齐审计的智能体：找隐藏目标、建行为评测、暴露问题行为。",
+    "通过延长、对抗性的对话压力测试模型——正是本文说的对话评测做法。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L10",
+   "anchor_en": "SWE-bench Verified",
+   "anchors_zh": [
+    "SWE-bench Verified"
+   ],
+   "url": "https://www.swebench.com/SWE-bench/",
+   "site": "swebench.com",
+   "title_en": "Overview - SWE-bench",
+   "title_zh": "SWE-bench：用真实 GitHub issue 考编程智能体",
+   "what_zh": "SWE-bench 官网：用真实 Python 开源仓库的 issue 和测试套件给编程智能体打分；Verified 是经人工核验的子集。",
+   "why_zh": "文中用它说明编程智能体怎样用确定性评分器：拿热门 Python 仓库的 issue、跑测试，修好失败测试又不弄坏旧测试才算过。",
+   "tier": "背景",
+   "order": 11,
+   "access": "ok",
+   "digest_zh": "SWE-bench 从热门 Python 仓库收集真实 GitHub issue，让模型改代码，再运行仓库测试套件判断是否修好；只有既令失败测试通过、又不破坏已有测试的补丁才算解决。SWE-bench Verified 是人工筛选过的子集，质量更稳定，是文章所说「确定性评分器」的代表；文中提到一年内分数从 40% 升到 >80%。",
+   "key_points_zh": [
+    "真实 issue + 仓库测试套件 = 确定性的编程智能体评测。",
+    "Verified 是经人工核验的子集；分数一年内从 40% 升到 >80%。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L11",
+   "anchor_en": "Terminal-Bench",
+   "anchors_zh": [
+    "Terminal-Bench"
+   ],
+   "url": "https://www.tbench.ai/",
+   "site": "tbench.ai",
+   "title_en": "TERMINAL-BENCH",
+   "title_zh": "Terminal-Bench：测终端里的端到端技术任务",
+   "what_zh": "一个面向终端智能体的基准：让智能体在容器里完成端到端技术任务，如编译 Linux 内核、训练模型。",
+   "why_zh": "文中把它与 SWE-bench Verified 并列为编程智能体的代表；作者审查它时发现过「任务没写文件路径害智能体失败」的坑。",
+   "tier": "背景",
+   "order": 12,
+   "access": "ok",
+   "digest_zh": "Terminal-Bench 是一个测量智能体在真实终端环境里完成端到端任务能力的基准，题面包含构建 Linux 内核、训练 ML 模型等技术任务，Terminal-Bench 2.0 通过 Harbor registry 分发。本文把它当作端到端技术任务的代表，并讲了一个审查教训：若题面没写文件路径而测试又默认某路径，智能体会无辜失败。",
+   "key_points_zh": [
+    "终端环境里的端到端技术任务基准。",
+    "文中引用它举真实任务的例子，并提醒题面要把评分器要查的东西写清。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L15",
+   "anchor_en": "BrowseComp",
+   "anchors_zh": [
+    "BrowseComp"
+   ],
+   "url": "https://arxiv.org/abs/2504.12516",
+   "site": "arxiv.org",
+   "title_en": "BrowseComp: A Simple Yet Challenging Benchmark for Browsing Agents",
+   "title_zh": "BrowseComp：简单却困难的浏览智能体基准",
+   "what_zh": "BrowseComp 论文（arXiv 2504.12516）：1,266 道需要持续上网查找、线索纠缠的难题，答案短且易验证。",
+   "why_zh": "文中援引它说明研究评测的难题设计：答案容易核对，却极难解出，考的是开放网络里的检索与综合。",
+   "tier": "背景",
+   "order": 13,
+   "access": "ok",
+   "digest_zh": "BrowseComp 是 OpenAI 提出的浏览智能体基准，含 1,266 道问题：需要持续在互联网上搜寻、追踪纠缠线索才能答出。它特意把题目设计成「答案短、极易验证，但解题很难」，用来衡量智能体在开放网络上找难找信息的能力。本文用它举研究智能体的评测例子。",
+   "key_points_zh": [
+    "1,266 道开放网络检索题，答案短且容易验证。",
+    "难点在持续搜索与线索综合，不在答案判分。"
+   ],
+   "access_note_zh": "原文写的是 http://arxiv.org/…，本机 http 连不通；同一路径改用 https 即可访问。"
+  },
+  {
+   "id": "L16",
+   "anchor_en": "WebArena",
+   "anchors_zh": [
+    "WebArena"
+   ],
+   "url": "https://arxiv.org/abs/2307.13854",
+   "site": "arxiv.org",
+   "title_en": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+   "title_zh": "WebArena：给自主智能体的真实网页环境",
+   "what_zh": "WebArena 论文（arXiv 2307.13854）：搭出可复现的真实网站环境，用任务完成状态检验网页智能体。",
+   "why_zh": "文中用它说明计算机操作智能体如何评测：查 URL 与页面状态，对改数据的任务还验后端状态。",
+   "tier": "背景",
+   "order": 14,
+   "access": "ok",
+   "digest_zh": "WebArena 构建了一个逼真、可复现的网页环境：几个自托管的真实功能网站（电商、论坛、GitLab 等）与一批自然语言任务。评测既看最终页面与 URL 状态，也看后端数据是否真的被改动，而不是只看智能体说做完了。它关注网页智能体的功能性正确率，并暴露出当时自主智能体与人类仍有巨大差距。",
+   "key_points_zh": [
+    "自托管真实网站 + 自然语言任务，可复现的网页智能体测试床。",
+    "判分既看前端状态也看后端数据有没有真改。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L17",
+   "anchor_en": "OSWorld",
+   "anchors_zh": [
+    "OSWorld"
+   ],
+   "url": "https://osworld-v1.xlang.ai/",
+   "site": "osworld-v1.xlang.ai",
+   "title_en": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+   "title_zh": "OSWorld：在真实操作系统里考多模态智能体",
+   "what_zh": "OSWorld 项目页/论文：让智能体在完整操作系统里用键鼠和截图完成开放任务，执行脚本检查文件、配置、数据库与界面状态。",
+   "why_zh": "文中用它说明计算机操作智能体的评测不止看网页：评测脚本会检查任务完成后的多种痕迹。",
+   "tier": "背景",
+   "order": 15,
+   "access": "redirect",
+   "digest_zh": "OSWorld 是一个在真实计算机环境里评测多模态智能体的基准：智能体用截图、鼠标、键盘操作整个操作系统，完成跨应用的开放任务。每个任务配评测脚本，任务结束后检查文件系统、应用配置、数据库内容与界面元素属性等是否达到目标。项目页显示已有 OSWorld-Verified 升级与 OSWorld 2.0 的更新。",
+   "key_points_zh": [
+    "完整操作系统里的开放任务：截图 + 鼠标键盘操作。",
+    "评测脚本检查文件状态、应用配置、数据库与界面属性。"
+   ],
+   "access_note_zh": "原文的 os-world.github.io 会跳转到 osworld-v1.xlang.ai，这里直接用跳转后的项目页。"
+  },
+  {
+   "id": "L21",
+   "anchor_en": "Opus 4.5 initially scored 42% on CORE-Bench",
+   "anchors_zh": [
+    "Opus 4.5 在 CORE-Bench 上最初只得了 42%"
+   ],
+   "url": "https://x.com/sayashk/status/1996334941832089732?s=46&t=c5pEvnVdVbMkcR_rcCHplg",
+   "site": "x.com",
+   "title_en": "Sayash Kapoor on X: “CORE-Bench is solved (using Opus 4.5 with Claude Code)”",
+   "title_zh": "Sayash Kapoor：CORE-Bench 被攻克了（用 Opus 4.5 + Claude Code）",
+   "what_zh": "研究者 Sayash Kapoor 的推文线程：复盘 CORE-Bench 上 Opus 4.5 最初只得 42% 的原因——评分错误与更合适的脚手架把它推到高分。",
+   "why_zh": "文中的例子就来自这条线程：同一个模型换脚手架、修评分 bug，分数能从 42% 跳到 95%——低分未必是模型不行。",
+   "tier": "背景",
+   "order": 16,
+   "access": "ok",
+   "digest_zh": "推文说：他们原用 CORE-Agent 脚手架测 Opus 4.5，得分 42%；Nicholas Carlini 改用基于 Claude Code 的脚手架、并修正几处评分错误后，成绩大幅提高，最终被宣布「CORE-Bench solved」。作者列了多重问题：9 条任务存在评分错误、任务描述含糊等，说明很多「低分」其实是评测本身的毛病。文中引用的 42%→95% 就对应这条复盘。",
+   "key_points_zh": [
+    "同一模型换更好脚手架 → 42% 涨到 78%，修评分错误后更高。",
+    "教训：低分先查评分器和任务描述，再怀疑模型。"
+   ],
+   "access_note_zh": "x.com 本机直连超时，经本地代理可打开；页面可能要求登录。"
+  },
+  {
+   "id": "L22",
+   "anchor_en": "METR discovered",
+   "anchors_zh": [
+    "METR 发现"
+   ],
+   "url": "https://x.com/metr_evals/status/2001473506442375645?s=46",
+   "site": "x.com",
+   "title_en": "METR on X: “We’re working on updating and improving our time horizon task suite…”",
+   "title_zh": "METR：修正时间跨度任务集里的两处问题",
+   "what_zh": "METR 的推文线程：复盘时间跨度基准里的任务配置错误——任务说「达到某分数即成功」，评分却要求超过它。",
+   "why_zh": "文中用它说明「按字面做反而被扣分」的评测坑：Claude 这种照指令做的模型吃亏，无视目标的模型反而高分。",
+   "tier": "背景",
+   "order": 17,
+   "access": "ok",
+   "digest_zh": "METR 宣布在更新 time horizon（时间跨度）任务集时发现两处问题，其中一处对 Claude 模型尤其不利：4 条 HCAST 任务的评分不公平。部分任务要求智能体把某个分数优化到目标值，并告知达到目标即成功，但实际评分要求大幅超过所写阈值——照做反而「失败」。修正后 Sonnet 4.5 的时间跨度涨幅最大（约 16%）。",
+   "key_points_zh": [
+    "4 条任务评分不公平，对 Claude 模型影响最大。",
+    "「照指令做反而被扣分」——文中用来说明必须复查任务与评分器。"
+   ],
+   "access_note_zh": "x.com 经本地代理可打开；页面可能要求登录。"
+  },
+  {
+   "id": "L24",
+   "anchor_en": "Swiss Cheese Model",
+   "anchors_zh": [
+    "瑞士奶酪模型"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Swiss_cheese_model",
+   "site": "en.wikipedia.org",
+   "title_en": "Swiss cheese model – Wikipedia",
+   "title_zh": "瑞士奶酪模型——维基百科",
+   "what_zh": "维基百科词条：詹姆斯·里森提出的安全工程模型——每层防护都有漏洞，多层叠加才挡得住事故。",
+   "why_zh": "文中拿它作比喻：自动评测、人工看轨迹、生产监控各是一层奶酪，没有哪一层能拦住所有问题。",
+   "tier": "背景",
+   "order": 18,
+   "access": "ok",
+   "digest_zh": "瑞士奶酪模型（Swiss cheese model）由詹姆斯·里森提出，用来解释事故如何穿透安全防护。每层防护像一片带孔洞的奶酪，单层都有漏洞；只有当多层孔洞恰好对齐时，事故才会一路穿透。因此要设置互相独立的多层防御，并承认每层都会漏。本文用它说明：评测和质量保障不能只靠一种方法。",
+   "key_points_zh": [
+    "每片奶酪（防护层）都有孔洞，不能指望单层。",
+    "只有多层独立防线叠加，才能把漏洞兜住。"
+   ],
+   "access_note_zh": "本机直连维基百科超时，经本地代理可正常打开。"
+  },
+  {
+   "id": "L7",
+   "anchor_en": "dogfooding",
+   "anchors_zh": [
+    "内部试用（dogfooding）"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Eating_your_own_dog_food",
+   "site": "en.wikipedia.org",
+   "title_en": "Eating your own dog food – Wikipedia",
+   "title_zh": "内部试用（dogfooding）——维基百科",
+   "what_zh": "维基百科词条：解释 “eat your own dog food” 这个说法——公司先用自家产品，再拿给客户。",
+   "why_zh": "文中说团队早期靠手工测试、内部试用和直觉也能走很远；知道这个词的出处就不会卡住。",
+   "tier": "可选",
+   "order": 19,
+   "access": "ok",
+   "digest_zh": "Dogfooding 指组织在把产品推给客户之前，先拿自家产品自己用，以发现真实问题。这个词流行于软件公司；在本篇语境里就是团队自己日常用自家智能体，用体感反馈来发现问题。",
+   "key_points_zh": [
+    "内部先用自家产品，再推给客户。",
+    "文章里它是直觉式打磨阶段的三种手段之一。"
+   ],
+   "access_note_zh": "本机直连维基百科超时，经本地代理可正常打开。"
+  },
+  {
+   "id": "L8",
+   "anchor_en": "Descript",
+   "anchors_zh": [
+    "Descript"
+   ],
+   "url": "https://www.descript.com/",
+   "site": "descript.com",
+   "title_en": "Descript: AI Video & Audio Text-based Editor — Try Free",
+   "title_zh": "Descript：像编辑文档一样剪音视频的 AI 编辑器",
+   "what_zh": "一款 AI 音视频编辑器：把素材转写成文字，像改文档一样剪辑视频和播客。",
+   "why_zh": "本文引用他们为编辑器智能体建评测的案例：围绕「别弄坏东西、照我说的做、把它做好」三个维度，用人工校准的 LLM 评分器。",
+   "tier": "可选",
+   "order": 20,
+   "access": "ok",
+   "digest_zh": "Descript 是一款「先转写、再像改文档一样剪辑」的音视频编辑工具，支持录音、转写、剪辑与发布。本文用它作案例：他们为视频编辑的智能体建评测，从人工评分走到产品团队定标准、定期人工校准的 LLM 评分器，并同时维护质量基准和回归两套套件。",
+   "key_points_zh": [
+    "AI 音视频编辑器，主打文字式剪辑。",
+    "本文案例：三维度评测 + 人工校准的 LLM 评分器。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L9",
+   "anchor_en": "Bolt",
+   "anchors_zh": [
+    "Bolt"
+   ],
+   "url": "https://bolt.new/",
+   "site": "bolt.new",
+   "title_en": "Bolt AI builder: Websites, apps & prototypes",
+   "title_zh": "Bolt：用一句话搭网站、应用与原型",
+   "what_zh": "Bolt 的 AI 建站/建应用产品页：用自然语言生成并迭代全栈原型。",
+   "why_zh": "本文举它为「先有广泛使用的智能体、后补评测」的团队例子：3 个月建成用静态分析、浏览器智能体与 LLM 评委打分的评测系统。",
+   "tier": "可选",
+   "order": 21,
+   "access": "ok",
+   "digest_zh": "Bolt 是一个 AI 驱动的网站与应用搭建平台。文中引用其 AI 团队：产品已有大量用户后才开始做评测，3 个月里做出了一套自动运行智能体、用静态分析评分、用浏览器智能体测试应用、并用 LLM 评委判断指令遵循等行为的评测系统。",
+   "key_points_zh": [
+    "AI 建站/应用平台。",
+    "本文案例：上线后再补评测，3 个月搭出多手段评测系统。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L19",
+   "anchor_en": "class-imbalanced",
+   "anchors_zh": [
+    "类别不平衡"
+   ],
+   "url": "https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets",
+   "site": "developers.google.com",
+   "title_en": "Datasets: Class-imbalanced datasets | Machine Learning | Google for Developers",
+   "title_zh": "Google 机器学习速成课：类别不平衡的数据集",
+   "what_zh": "Google 开发者机器学习速成课的一页：解释类别不平衡的数据会怎样误导模型与指标。",
+   "why_zh": "文中用它说明「只测一侧」的评测像类别不平衡：会带来只朝一侧的优化，比如让智能体动不动就搜索。",
+   "tier": "可选",
+   "order": 22,
+   "access": "ok",
+   "digest_zh": "这一页讲分类数据中类别分布失衡的后果：模型可能只学会预测多数类，看似准确率很高，实际对少数类几乎无能为力。它建议用合适的指标（如查准率/查全率、AUC）并可能重采样。本文借用这个概念形容评测集：如果「该发生」与「不该发生」的样本严重失衡，优化就会偏向一侧。",
+   "key_points_zh": [
+    "类别不平衡会让准确率骗人、模型偏向多数类。",
+    "本文借来比喻评测题面分布失衡＝单侧优化。"
+   ],
+   "access_note_zh": "本机直连超时，经本地代理可正常打开。"
+  },
+  {
+   "id": "L20",
+   "anchor_en": "Claude.ai",
+   "anchors_zh": [
+    "Claude.ai"
+   ],
+   "url": "https://claude.ai/",
+   "site": "claude.ai",
+   "title_en": "Claude.ai",
+   "title_zh": "Claude.ai 对话产品",
+   "what_zh": "Anthropic 的 Claude 对话产品入口；文中提到为其网页搜索构建评测的经验。",
+   "why_zh": "文中举的例子：团队在 Claude.ai 的网页搜索评测里同时测「该搜」和「不该搜」，学到了一课。",
+   "tier": "可选",
+   "order": 23,
+   "access": "region_blocked",
+   "digest_zh": "Claude.ai 是 Anthropic 的对话式 AI 产品。本文提到该团队在给它做网页搜索评测时，要同时覆盖「该搜索」和「该凭已有知识作答（不该搜索）」两类查询，以平衡欠触发与过触发；这是 Step 3 的实感来源。",
+   "key_points_zh": [
+    "Claude 的对话产品入口。",
+    "本文案例：网页搜索评测同时考「该搜」和「不该搜」，防单侧优化。"
+   ],
+   "access_note_zh": "本机直连 claude.ai 会重定向到 claude.com/app-unavailable-in-region，提示本区域不可用；链接有效，但本区域打不开。"
+  },
+  {
+   "id": "L23",
+   "anchor_en": "Qodo",
+   "anchors_zh": [
+    "Qodo"
+   ],
+   "url": "https://www.qodo.ai/",
+   "site": "qodo.ai",
+   "title_en": "AI Code Review – Qodo: Deploy with confidence",
+   "title_zh": "Qodo：AI 代码评审平台",
+   "what_zh": "Qodo 的产品站：主打高精度 PR 评审、全代码库上下文与可执行规则的 AI 代码评审平台。",
+   "why_zh": "文中举它为「一次性评测看不出模型进步」的例子：原来的 one-shot 编程评测对 Opus 4.5 无感，于是他们做了新的智能体式评测框架。",
+   "tier": "可选",
+   "order": 24,
+   "access": "ok",
+   "digest_zh": "Qodo（原 CodiumAI）是做 AI 代码评审的公司，产品强调用全代码库上下文做 PR 审查、支持团队自定义规则。本文提到他们一度对 Opus 4.5 无感：一次性的编码评测抓不到它在更长、更复杂任务上的提升；于是他们开发了新的智能体式评测框架，才看清进步。",
+   "key_points_zh": [
+    "AI 代码评审平台。",
+    "本文案例：一次性评测会遮住长任务的进步 → 改做智能体式评测。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L25",
+   "anchor_en": "Harbor",
+   "anchors_zh": [
+    "Harbor"
+   ],
+   "url": "https://www.harborframework.com/",
+   "site": "harborframework.com",
+   "title_en": "Harbor",
+   "title_zh": "Harbor：在沙箱里跑智能体评测的框架",
+   "what_zh": "Harbor 的官方站：用容器化沙箱定义、运行和优化智能体任务的评测框架，与 Terminal-Bench 同源。",
+   "why_zh": "文中附录把它列为「在容器化环境里运行智能体」的框架；热门的 Terminal-Bench 2.0 就是通过 Harbor registry 发布的。",
+   "tier": "可选",
+   "order": 25,
+   "access": "redirect",
+   "digest_zh": "Harbor 是一个用来指定、运行沙箱化智能体任务的框架，面向评估与优化。它提供跨云厂商大规模跑试跑的基础设施，以及定义任务与评分器的标准格式；Terminal-Bench 2.0 等基准经由它的 registry 分发，方便把成熟基准和自定义评测套件一起跑。",
+   "key_points_zh": [
+    "容器化沙箱里定义与运行智能体任务，做评测和优化。",
+    "Terminal-Bench 2.0 等基准通过 Harbor registry 分发。"
+   ],
+   "access_note_zh": "原文的 harborframework.com 会跳到 www.harborframework.com，这里用最终地址。"
+  },
+  {
+   "id": "L26",
+   "anchor_en": "Braintrust",
+   "anchors_zh": [
+    "Braintrust"
+   ],
+   "url": "https://www.braintrust.dev/",
+   "site": "braintrust.dev",
+   "title_en": "Braintrust - The observability agent",
+   "title_zh": "Braintrust：离线评测 + 生产可观测性 + 实验追踪",
+   "what_zh": "Braintrust 的平台首页：把离线评测、生产可观测性与实验追踪放在一起，并带 autoevals 打分库。",
+   "why_zh": "文中的附录推荐它给同时需要「开发时迭代 + 生产质量监控」的团队；它的 autoevals 库内置事实性、相关性等评分器。",
+   "tier": "可选",
+   "order": 26,
+   "access": "ok",
+   "digest_zh": "Braintrust 是一个 AI 评测与可观测性平台，把离线评估、生产环境监控和实验追踪打通，帮助团队在开发期迭代、上线后继续看质量。它的开源库 autoevals 内置了 factuality、relevance 等常见维度的评分器，可直接调用或当作起点。文章附录把它列为兼顾离线与在线评测的选择之一。",
+   "key_points_zh": [
+    "离线评测 + 生产可观测性 + 实验追踪一体。",
+    "autoevals 库预置事实性、相关性等评分器。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L27",
+   "anchor_en": "LangSmith",
+   "anchors_zh": [
+    "LangSmith"
+   ],
+   "url": "https://docs.langchain.com/langsmith/evaluation",
+   "site": "docs.langchain.com",
+   "title_en": "LangSmith Evaluation - Docs by LangChain",
+   "title_zh": "LangSmith 评测文档（LangChain）",
+   "what_zh": "LangChain 的 LangSmith 评测文档：用数据集、评估器、提示词与 Studio 做离线/在线评测，并管理数据集。",
+   "why_zh": "附录提到它：提供追踪、离线与在线评估、数据集管理，并与 LangChain 生态深度集成。",
+   "tier": "可选",
+   "order": 27,
+   "access": "ok",
+   "digest_zh": "LangSmith 是 LangChain 生态里的评测与可观测平台，页面介绍它用数据集（datasets）、评估器（evaluators）、提示词和 Studio 对智能体做规模化评测，支持离线与在线两种方式。它还能把真实出现的失败轨迹加入数据集，变成以后每次都跑的回归测试；并和 LangChain 的追踪生态紧密衔接。",
+   "key_points_zh": [
+    "数据集 + 评估器 + 提示词 + Studio，支持离线和在线评测。",
+    "真实失败轨迹可以沉淀为回归测试。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L28",
+   "anchor_en": "Langfuse",
+   "anchors_zh": [
+    "Langfuse"
+   ],
+   "url": "https://langfuse.com/",
+   "site": "langfuse.com",
+   "title_en": "Langfuse: Open Source Agent Evals & Observability",
+   "title_zh": "Langfuse：开源的智能体评测与可观测平台",
+   "what_zh": "Langfuse 官网：开源的 LLM 工程平台，涵盖调用追踪、评测、提示词管理，支持自托管。",
+   "why_zh": "附录提到它：作为面向有数据驻留要求团队的自托管开源替代，能力与 LangSmith 相似。",
+   "tier": "可选",
+   "order": 28,
+   "access": "ok",
+   "digest_zh": "Langfuse 是一个开源的 LLM 可观测与评测平台：记录每次提示、工具调用、延迟与成本，支持评测、提示词管理与数据集。它提供云端和自托管选项，适合有数据驻留要求的团队；文中将其列为与 LangSmith 相近的开源替代。",
+   "key_points_zh": [
+    "开源：追踪每次调用、评测、管理提示词。",
+    "可自托管，适合有数据驻留要求的团队。"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L29",
+   "anchor_en": "Arize",
+   "anchors_zh": [
+    "Arize"
+   ],
+   "url": "https://arize.com/",
+   "site": "arize.com",
+   "title_en": "Agent Observability, Evaluation & Improvement Platform | Arize AI",
+   "title_zh": "Arize AI：智能体可观测性与评测平台",
+   "what_zh": "Arize 的产品站：提供开源的 Phoenix（LLM 追踪、调试与离线/在线评测）和 SaaS 的 AX 平台。",
+   "why_zh": "附录提到它：Phoenix 开源，AX 把 Phoenix 扩展到规模化、优化和监控。",
+   "tier": "可选",
+   "order": 29,
+   "access": "ok",
+   "digest_zh": "Arize 是一家做 AI 可观测与评测的公司，产品包括开源的 Phoenix（LLM 应用追踪、调试、离线/在线评测）和商业的 Arize AX 平台；后者在 Phoenix 的基础上提供规模化、优化与监控能力。文章中把它列为评测框架选项之一。",
+   "key_points_zh": [
+    "Phoenix：开源的 LLM 追踪、调试、离线/在线评测平台。",
+    "AX：在 Phoenix 之上扩展的 SaaS，面向规模化与监控。"
+   ],
+   "access_note_zh": "直连可能遇到 Cloudflare 人机验证（403），经本地代理可正常打开；站点本身有效。"
+  }
+ ]
+}

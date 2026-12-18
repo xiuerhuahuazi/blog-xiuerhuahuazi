@@ -1,0 +1,171 @@
+{
+ "id": "structure",
+ "num": "02",
+ "level": 2,
+ "head_en": "The structure of an evaluation",
+ "head_zh": "一次评测由什么组成",
+ "gist_zh": "把评测拆成七个部件：任务、试跑、评分器、轨迹、最终状态、评测运行框架、评测套件；并分清「智能体运行框架（harness）与模型」是一起被评测的。还有一个关键区分：看最终留下的状态，而不是只看模型说了什么。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "An <b>evaluation</b> (“eval”) is a test for an AI system: give an AI an input, then apply grading logic to its output to measure success.",
+     "<b>评测</b>（“eval”）是对 AI 系统的一种测试：给 AI 一个输入，再用评分逻辑处理它的输出，以此衡量成功。"
+    ],
+    [
+     "In this post, we focus on <b>automated evals</b> that can be run during development without real users.",
+     "本文聚焦<b>自动化评测</b>：它们可以在开发阶段运行，不需要真实用户参与。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Single-turn evaluations</b> are straightforward: a prompt, a response, and grading logic.",
+     "<b>单轮评测</b>很直接：一条提示词、一个回答，再加一套评分逻辑。"
+    ],
+    [
+     "For earlier LLMs, single-turn, non-agentic evals were the main evaluation method.",
+     "对更早的 LLM 来说，单轮、非智能体式的评测是主要的评测方法。"
+    ],
+    [
+     "As AI capabilities have advanced, <b>multi-turn evaluations</b> have become increasingly common.",
+     "随着 AI 能力进步，<b>多轮评测</b>越来越常见。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig1"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Agent evaluations</b> are even more complex.",
+     "<b>智能体评测</b>还要更复杂。"
+    ],
+    [
+     "Agents use tools across many turns, modifying state in the environment and adapting as they go—which means mistakes can propagate and compound.",
+     "智能体会在多轮中调用工具，修改环境状态，并一路随机应变——这意味着错误会传播并累积。"
+    ],
+    [
+     "Frontier models can also find creative solutions that surpass the limits of static evals.",
+     "前沿模型还可能找到超越静态评测边界的创造性解法。"
+    ],
+    [
+     "For instance, Opus 4.5 solved a <a data-link='L2'>𝜏2-bench</a> problem about booking a flight by <a data-link='L3'>discovering</a> a loophole in the policy.",
+     "例如，Opus 4.5 在解决一道 <a data-link='L2'>𝜏2-bench</a> 的订机票题时，<a data-link='L3'>发现</a>了策略里的一个漏洞。<sup class='tn' data-note='N1'>1</sup>"
+    ],
+    [
+     "It “failed” the evaluation as written, but actually came up with a better solution for the user.",
+     "按评测的既定判法，它“失败”了；但它其实为这个用户想出了一个更好的解法。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "When building agent evaluations, we use the following definitions:",
+     "在构建智能体评测时，我们使用下面这组定义："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "A <b>task</b> (a.k.a <b>problem</b> or <b>test case</b>) is a single test with defined inputs and success criteria.",
+      "一条<b>任务</b>（又叫<b>问题</b>或<b>测试用例</b>）是一项单独的测试，有明确的输入和成功标准。"
+     ]
+    ],
+    [
+     [
+      "Each attempt at a task is a <b>trial</b>.",
+      "对一条任务的每一次尝试，是一次<b>试跑</b>。"
+     ],
+     [
+      "Because model outputs vary between runs, we run multiple trials to produce more consistent results.",
+      "模型的输出在不同运行之间会波动，所以我们跑多次试跑，以得到更一致的结果。"
+     ]
+    ],
+    [
+     [
+      "A <b>grader</b> is logic that scores some aspect of the agent’s performance.",
+      "<b>评分器</b>是给智能体某些方面的表现打分的逻辑。"
+     ],
+     [
+      "A task can have multiple graders, each containing multiple assertions (sometimes called <b>checks</b>)<b>.</b>",
+      "一条任务可以有多个评分器，每个评分器又包含多条断言（有时也叫<b>检查项</b>）。"
+     ]
+    ],
+    [
+     [
+      "A <b>transcript</b> (also called a <b>trace</b> or <b>trajectory</b>) is the complete record of a trial, including outputs, tool calls, reasoning, intermediate results, and any other interactions.",
+      "<b>轨迹</b>（transcript，也叫 <b>trace</b> 或 <b>trajectory</b>）是一次试跑的完整记录，包括输出、工具调用、推理过程、中间结果以及其他所有交互。"
+     ],
+     [
+      "For the Anthropic API, this is the full messages array at the end of an eval run - containing all the calls to the API and all of the returned responses during the evaluation.",
+      "对 Anthropic API 来说，轨迹就是一次评测运行结束时完整的 messages 数组——包含评测期间对 API 的所有调用，以及返回的所有响应。"
+     ]
+    ],
+    [
+     [
+      "The <b>outcome</b> is the final state in the environment at the end of the trial.",
+      "<b>最终状态</b>（outcome）是试跑结束时环境里留下的状态。"
+     ],
+     [
+      "A flight-booking agent might say “Your flight has been booked” at the end of the transcript, but the outcome is whether a reservation exists in the environment’s SQL database.",
+      "一个订票智能体可能在轨迹末尾说“您的航班已预订”，但最终状态是：环境里的 SQL 数据库中是否真有一条预订记录。"
+     ]
+    ],
+    [
+     [
+      "An <b>evaluation harness</b> is the infrastructure that runs evals end-to-end.",
+      "<b>评测运行框架</b>是端到端跑评测的基础设施。"
+     ],
+     [
+      "It provides instructions and tools, runs tasks concurrently, records all the steps, grades outputs, and aggregates results.",
+      "它提供指令和工具，并发运行任务，记录每一步，给输出评分，并汇总结果。"
+     ]
+    ],
+    [
+     [
+      "An <b>agent harness</b> (or <b>scaffold</b>) is the system that enables a model to act as an agent: it processes inputs, orchestrates tool calls, and returns results.",
+      "<b>智能体运行框架</b>（agent harness，或称<b>脚手架</b> scaffold）是让模型能像智能体一样行动的系统：它处理输入、编排工具调用并返回结果。"
+     ],
+     [
+      "When we evaluate “an agent,” we’re evaluating the harness <i>and</i> the model working together.",
+      "我们评测“一个智能体”时，评测的是运行框架<i>与</i>模型协同工作的整体。"
+     ],
+     [
+      "For example, <a data-link='L4'>Claude Code</a> is a flexible agent harness, and we used its core primitives through the <a data-link='L5'>Agent SDK</a> to build our <a data-link='L6'>long-running agent harness</a>.",
+      "例如，<a data-link='L4'>Claude Code</a> 是一款灵活的智能体运行框架；我们通过 <a data-link='L5'>Agent SDK</a> 使用它的核心原语，搭建了我们的<a data-link='L6'>长程智能体运行框架</a>。"
+     ]
+    ],
+    [
+     [
+      "An <b>evaluation suite</b> is a collection of tasks designed to measure specific capabilities or behaviors.",
+      "<b>评测套件</b>是一组任务，用来衡量特定的能力或行为。"
+     ],
+     [
+      "Tasks in a suite typically share a broad goal.",
+      "同一个套件里的任务通常有一个共同的大目标。"
+     ],
+     [
+      "For instance, a customer support eval suite might test refunds, cancellations, and escalations.",
+      "例如，一个客服评测套件可能会测退款、取消和升级处理。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig2"
+  }
+ ]
+}

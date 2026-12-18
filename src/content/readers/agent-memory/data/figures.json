@@ -1,0 +1,194 @@
+{
+ "figures": [
+  {
+   "id": "fig1",
+   "alt_en": "Diagram of a memory hierarchy between one session and the next. From bottom to top: transcripts (a searchable event log), memory notes written by Claude, memory representations such as wikis, and injected context loaded into every session. Inside a box labeled “Dreaming,” arrows run from transcripts up to each layer, and in both directions between neighboring upper layers.",
+   "title_zh": "记忆层级：四层，以及「做梦」在层间搬运",
+   "caption_zh": "最底层是会话记录（可搜索的事件日志），往上依次是 Claude 写的记忆笔记、由记录与笔记算出的记忆表示（如维基），最顶层是每次会话都会加载的注入上下文。「做梦」的原料在最底层，相邻两层之间是双向箭头。",
+   "how_to_read": [
+    "从下往上读四个方框：Transcripts → Memory notes → Memory representations → Injected context；越往上越省 token，越往下越原始。",
+    "看箭头的起点：橙色实线全部从最底层的 Transcripts 出发，说明「做梦」的原料是会话记录本身。",
+    "相邻两层之间是双向箭头（笔记↔表示、表示↔注入），意味着一轮整理既能往上浮、也能往下沉。",
+    "最右侧 Next session 只从注入上下文那一层取东西——新会话开场能白拿的只有顶层。"
+   ],
+   "takeaway_zh": "记忆不是一堆文件，而是一叠可以互相搬运的层级。"
+  },
+  {
+   "id": "fig2",
+   "alt_en": "The same memory hierarchy, with the memory notes layer highlighted. An arrow runs from the session directly to the memory notes, described as salient observations written by Claude.",
+   "title_zh": "只发生一件事：会话直接写笔记",
+   "caption_zh": "同一张层级图，这次只高亮记忆笔记：会话临结束时，Claude 把当下的显著观察直接写进笔记。记忆表示与注入上下文这两层此时还没动，这是「当场记」的路径。",
+   "how_to_read": [
+    "与图 1 对比：其余三层被淡化，只有 Memory notes 是橙色描边。",
+    "从 Session 出发有两条箭头：一条橙色进 Memory notes，一条灰色进 Transcripts——先记录，再挑。",
+    "被淡化的记忆表示层和注入层说明：这一刻只写笔记，还没到整理地图、决定注入什么的时候。"
+   ],
+   "takeaway_zh": "现场能做的只有「写下来」，判断显著性就发生在这一刻。"
+  },
+  {
+   "id": "fig3",
+   "alt_en": "Left: bar chart of mean reward on the CL-Bench database task, stateless baseline versus memory store. Opus 5.5: 0.655, 0.838. Sonnet 5.5: 0.644, 0.833. Opus 5: 0.564, 0.828. Opus 4.7: 0.383, 0.700. Sonnet 5: 0.306, 0.610. Sonnet 4.6: 0.330, 0.364. Right: line chart of running-mean reward over 30 questions for the same models, with and without memory.",
+   "title_zh": "有记忆 vs 无状态：六个模型的 CL-Bench 数据库题得分",
+   "caption_zh": "左图每个模型两根柱：实心是「有记忆存储」，斜纹是「无状态基线」；右图是同样六条曲线在 30 道题上的累计均值。Sonnet 4.6 只有 0.330 → 0.364，几乎没吃到记忆的好处；Opus 5.5 是 0.655 → 0.838。",
+   "how_to_read": [
+    "左图先看每一对的差值：差值越大，说明记忆帮得越多；Sonnet 4.6 的差值只有 0.034。",
+    "右图虚线是无状态、实线是有记忆；两条线的开口在越强的模型上张得越早。",
+    "两幅图共用图例：With memory store 实心，Stateless baseline 斜纹（右图是实线/虚线）。",
+    "右图横轴写的是 running mean of all questions so far——越往后越稳，前几题的起伏不必当真。"
+   ],
+   "takeaway_zh": "记忆的增益随模型变强而放大，弱模型几乎吃不进去。"
+  },
+  {
+   "id": "fig4",
+   "alt_en": "Two treemaps of Pokémon memory directories at the same scale, where area shows characters of memory. Claude Sonnet 3.7’s is large and crowded, with 413 files and 977,930 characters across folders such as locations, main, battles, and several “consolidated” folders. Claude Fable 5’s is small, with 10 files and 43,406 characters in locations, gameplay, and global.md.",
+   "title_zh": "同一尺度下的两份宝可梦记忆目录",
+   "caption_zh": "面积代表记忆字符数，不是文件数。Sonnet 3.7（413 个文件、977,930 字符）几乎铺满整张图，Fable 5（10 个文件、43,406 字符）只占右侧一小块；两者都截在第 9,989 步。",
+   "how_to_read": [
+    "先看面积比例，再看右边那三个小方块：Fable 5 的 locations/、gameplay/ 与 global.md。",
+    "颜色是分类：橙点是「像新起点或新的规范知识库」的目录，红点是警报式命名（sos、emergency、evac），灰点是其他主题目录——Sonnet 3.7 大量用「consolidated」「core」这类词给自己建规范库。",
+    "标题下都写着 step 9,989：正文说的「约第 10,000 步」就是这个截点。",
+    "注意 Fable 5 的 global.md 只占一小条，却是唯一的顶层文件——顶层要小，正文后面会讲。"
+   ],
+   "takeaway_zh": "同样的步数，记忆体积差 20 多倍，进度却反过来了。"
+  },
+  {
+   "id": "fig5",
+   "alt_en": "Left: bar chart of Sonnet 4.6’s mean reward on the CL-Bench database task: 0.330 at baseline, 0.364 with memory, and 0.641 with memory and refined instruction. Reference lines mark Opus 4.7 with memory at 0.700 and Opus 5 with memory at 0.828. Right: change in memory gain when told to record only failures: Opus 5, −0.234; Opus 4.7, −0.150; Sonnet 4.6, −0.020.",
+   "title_zh": "引导的作用：补提示 vs 加规则",
+   "caption_zh": "左图是 Sonnet 4.6 的三根柱（基线 0.330、有记忆 0.364、有记忆 + 细化指令 0.641），两条横线是 Opus 5 与 Opus 4.7 有记忆时的参考值；右图是「只记录失败」这条规则带来的增益变化，三个模型全为负。",
+   "how_to_read": [
+    "左图三根柱的标签带着 runs 数（3 runs），误差棒是跨 run 的标准差；横线标签写着 16 runs / 3 runs。",
+    "0.364 → 0.641 这一步只多了一句「先读记忆、再验证假说」，模型没换。",
+    "右图纵轴是 Change in gain from memory：负值表示这条规则把记忆的增益吃掉了，Opus 5 的 −0.234 最深。",
+    "右图 Sonnet 4.6 只有 1 run（−0.020），别拿它和 3 runs 的另外两根比精度。"
+   ],
+   "takeaway_zh": "同一条「只记失败」的规则，对强模型伤害更大。"
+  },
+  {
+   "id": "fig6",
+   "alt_en": "The memory hierarchy with dreaming, highlighting an arrow from the transcripts layer up to the memory notes layer, which shows dreaming correcting notes against transcripts.",
+   "title_zh": "「做梦」做的一件事：拿会话记录校正笔记",
+   "caption_zh": "虚线框标出这一轮「做梦」的范围，橙色高亮记忆笔记；一条粗箭头从最底层的 Transcripts 直上 Memory notes，表示逐条对质、改错。其余三层这一轮不动。",
+   "how_to_read": [
+    "与图 1 对比：整个「做梦」框变成虚线，只有笔记层被高亮——这一轮只修笔记。",
+    "看那条最陡的箭头：它跳过记忆表示层，直接从 Transcripts 连到 Memory notes，这就是「校对」。",
+    "其余箭头保持灰色，表示它们没参与这一轮。"
+   ],
+   "takeaway_zh": "校正的原料是原始记录，不是别的笔记。"
+  },
+  {
+   "id": "fig7",
+   "alt_en": "Two Pokémon map panels with the agent next to a ledge. Left, “Raw memory,” where the stored note is wrong: an arrow shows the agent heading for the next city. Right, “Memory + dreaming,” where an offline pass corrected the note: an arrow shows the agent heading back to the cave entrance.",
+   "title_zh": "一条记错的笔记如何改变路线",
+   "caption_zh": "左「Raw memory」：笔记记错宝可梦中心在山东侧，Claude 走出中心后说「月见山在我身后」，朝下一座城市走；右「Memory + dreaming」：离线校对后笔记被改正，它转身回洞口。",
+   "how_to_read": [
+    "两幅图场景完全相同（同一段崖边、同一个 Agent 位置），差别在标题下那行小字（Stored note is wrong / Offline pass corrected the note）和箭头旁的标注。",
+    "两幅图的红箭头都朝右（左图那条略朝右下），区别在标注：左图写 Heads for the next city，右图写 Heads back to the cave entrance——标注里的目的地就是结论。",
+    "白圈标出的是 Agent 左侧那段岩壁与崖边；两边都没画「爬回去的路」，这正是陷阱所在。"
+   ],
+   "takeaway_zh": "同一条笔记写对还是写错，决定它往哪走。"
+  },
+  {
+   "id": "fig8",
+   "alt_en": "Line chart of progress toward Cerulean over 3,000 cumulative actions. The memory plus dreaming run reaches Cerulean at action 1,935. The raw memory run falls off the ledge and backtracks to Pewter. The run with no memory never reaches Cerulean.",
+   "title_zh": "3,000 步里的三次坠落与一次出洞",
+   "caption_zh": "纵轴是从 Pewter 到 Cerulean 的估计进度，横轴是累计动作数；橙红实线是「记忆 + 做梦」，蓝色虚线是「原始记忆」，灰色点线是「无记忆」。红线在 1,935 步抵达华蓝市，蓝线从崖边掉下去后一路退回深灰市。",
+   "how_to_read": [
+    "先认纵轴那几道横线：Pewter（最底）→ Below the ledge（粉色带）→ Cave entrance / Outside the cave → Ladders near the entrance → Starting point → Cave exit (east) → Cerulean（最顶）。",
+    "蓝色虚线每次下探进粉色带就是一次从崖边掉下去；它掉了三次，最后停在 Pewter 那条线。",
+    "橙红实线在 1,500 步之后陡升，旁边的标注是 Dreaming finds the exit ladder and leaves the cave to the east，终点是星号 Reached Cerulean (action 1935)。",
+    "灰色点线一直在中段来回，从没接近 Cave exit——无记忆那次连洞口都没走出去。",
+    "中间那条竖虚线把图切成 First 1,500 actions / Next 1,500 actions，前一半三条线还很难分。"
+   ],
+   "takeaway_zh": "校正笔记省下的不是时间，是三次坠落。"
+  },
+  {
+   "id": "fig9",
+   "alt_en": "The memory hierarchy with dreaming, highlighting arrows from transcripts and from memory notes up to the memory representations layer, such as wikis.",
+   "title_zh": "「做梦」的第三种产出：把记忆表示搭起来",
+   "caption_zh": "同一张层级图，这一轮高亮记忆表示层：箭头同时从 Transcripts 和 Memory notes 进入它，表示维基这类页面由「原始记录 + 已有笔记」共同算出。",
+   "how_to_read": [
+    "找两条进入记忆表示层的箭头：一条来自最底层（记录），一条来自笔记层——两层都是原料。",
+    "表示层与注入层之间是双向箭头：地图可以往上供索引，也可以被索引修正。",
+    "把图 2、图 9、图 13 连着看：三次高亮分别落在笔记、记忆表示、注入上下文，正好是三件「做梦」能做的事。"
+   ],
+   "takeaway_zh": "表示层是「算出来的」，不是写出来的。"
+  },
+  {
+   "id": "fig10",
+   "alt_en": "Center: line chart of graded criteria met as wiki generation grows from 2M to 128M dreaming tokens. Wiki plus search tool rises from 54% to 61%, wiki alone rises from 13% to 48%, and the search tool with no wiki is flat at 53%. Left and right: network graphs of an example wiki, with 103 pages and 766 links after 2 sessions and 222 pages and 12,893 links after 128 sessions.",
+   "title_zh": "维基长大以后：13% → 48%，以及 54% → 61%",
+   "caption_zh": "中间折线：横轴是「做梦」消耗的 token（2M 到 128M，对数刻度），纵轴是 25 个问题里满足的评分要点。两侧是同一个示例维基在 2 次与 128 次会话后的网络图：103 页 766 条链接 → 222 页 12,893 条链接。",
+   "how_to_read": [
+    "三条线分开看：Wiki + search tool 从 54% 到 61%；Wiki alone 从 13% 到 48%；Search tool, no wiki 是一条 53% 的水平虚线，不随维基长大而变。",
+    "左右两张网络图共用图例：浅灰点是 2 次会话时就有的页，橙点是后来新增的；注意右侧中心密度的变化。",
+    "横轴标着 Log scale，2M→8M→32M→128M 每一格都是 4 倍，别读成线性增长。",
+    "图下一行小字：Budget of 1M tokens per session, not measured spend——「2M」是两轮各 1M 的预算口径。"
+   ],
+   "takeaway_zh": "维基单独用能到 48%，配上搜索到 61%，但纯搜索本身就有 53%。"
+  },
+  {
+   "id": "fig11",
+   "alt_en": "Two diagrams linking graded criteria to source documents. Left, the task where the wiki showed more benefit: most of the 24 criteria connect to two or more of 10 documents, and nine need judgment or arithmetic. Right, the task where the wiki showed less benefit: most of the 57 criteria can be found by text search in a single document, usually the deal overview memo.",
+   "title_zh": "两类任务的对照：跨文档综合 vs 单文档检索",
+   "caption_zh": "两幅桑基图都把「评分条目」连到「满足它所需的来源文档」。左：24 个条目里多数要跨两份以上文档，9 条需要判断或算数；右：57 个条目大多能靠 deal overview memo 一份文档搞定。",
+   "how_to_read": [
+    "先认颜色：灰=一份文档文本搜索即可，橙=要跨多份，红=要判断或算术，虚线=两份里任一份就够。",
+    "左图红线和橙线的密度就是「维基有增益」的部分；右图几乎全是灰色，所以维基没有优势。",
+    "右侧括号里的数字是「有多少条目指向这份文档」：deal overview memo (37)，图下小字说它一份就满足了 57 条里的 31 条。",
+    "图下那行 Class labels are model-assigned 是作者自己的提醒：看形状，别抠单根线。"
+   ],
+   "takeaway_zh": "维基帮的是「要综合、要判断」的任务，不是「能搜到」的任务。"
+  },
+  {
+   "id": "fig12",
+   "alt_en": "Diagram of a wiki build and second pass. On the left, a circle holds the corpus: 10 documents, 115 KB of text. An arrow leads to a larger circle holding the wiki built from it: 68 pages, 255 links, and 203 KB, or 1.77 times the corpus. Some of the wiki’s pages have no links.",
+   "title_zh": "维基比原始文档还大：68 页、255 条链接、203 KB",
+   "caption_zh": "左边一圈是语料（10 份文档、115 KB 文本），右边一圈是从它建出来的维基：68 页、255 条链接、203 KB，是语料的 1.77 倍。灰色小点是没有任何链接的页——它们既不被找到，也不指向别处。",
+   "how_to_read": [
+    "比较两个圆的面积：右边明显更大，标题下写着 1.77× the corpus。",
+    "看右下角那一片灰色小点：图例说是 Page with no links，这些页等于写了也没人读。",
+    "圆点大小 = 页面大小（Circle area = page size），中间那些大点就是被反复引用的页。"
+   ],
+   "takeaway_zh": "不做抽象的维基，只是把原文换了个容器。"
+  },
+  {
+   "id": "fig13",
+   "alt_en": "The memory hierarchy with dreaming, highlighting arrows from transcripts and from memory representations up to the injected context layer at the top, which feeds into the next session.",
+   "title_zh": "「做梦」的第四种产出：决定顶层注入什么",
+   "caption_zh": "高亮最顶层的 Injected context：箭头从 Transcripts 与 Memory representations 两处上来，再进入 Next session——这就是「预加载」。顶层容量有限，所以它只该放索引与指针。",
+   "how_to_read": [
+    "顺着最上方那条橙色箭头：它从记录层越过笔记层与表示层，直达注入层。",
+    "注入层到 Next session 的箭头是唯一的出口——每次新会话开场能「白拿」的只有这一层。",
+    "回想正文的数字：MEMORY.md 只加载前 200 行或 25 KB，这就是「顶层必须小」的具体形态。"
+   ],
+   "takeaway_zh": "顶层决定「下一次会话开场就知道什么」。"
+  },
+  {
+   "id": "fig14",
+   "alt_en": "Two diagrams. Before: four agents write to the same shared page, provisions.md, and one agent’s save erases another’s lines; 41 of 57 graded facts survived. After: four agents each write their own contract’s page, with terms copied word for word; all 57 of 57 graded facts survived.",
+   "title_zh": "指令改一句：41/57 → 57/57",
+   "caption_zh": "左：四个智能体同时写一张共享表 provisions.md，一个的保存会抹掉另一个的行，57 条被打分的合同事实只剩 41 条。右：一份合同一个页面、一个作者、条款逐字引用，57 条全在。",
+   "how_to_read": [
+    "左图那条汇合的箭头就是问题本身：四条线汇进同一个文件，等于同时写。",
+    "左下红字 Parallel writers collide: one agent's save erases another agent's lines，是失败的直接原因。",
+    "右图文件名就是四份真实合同（apex-distribution-agreement.md 等）；中间说明 Terms copied word-for-word, one writer per page 是两个关键改动。",
+    "底部两块色块对比 41 of 57 graded facts survived 与 All 57 of 57——后者是改指令之后的结果。"
+   ],
+   "takeaway_zh": "不是模型变强了，是「页面所有权」与「逐字引用」被写进了指令。"
+  },
+  {
+   "id": "fig15",
+   "alt_en": "Two network graphs of a wiki. Before the second pass: 38 entries and 225 links, with nine links from six pages pointing to “escrow-agreement,” a page that doesn’t exist. After: 41 entries and 278 links, with all nine links pointing to “buyer-form-escrow-agreement” and three new pages: index, instructions email, and escalations.",
+   "title_zh": "第二轮「做梦」：九条死链被重指",
+   "caption_zh": "左：38 个条目、225 条链接，其中九条来自六个页面、指向一个叫 escrow-agreement 的不存在页面。右：41 个条目、278 条链接，九条链接全被重指到已有的 buyer-form-escrow-agreement，另外新增 index、instructions email、escalations 三页。",
+   "how_to_read": [
+    "左图左上角那行红字就是病历：Nine links from six pages, but no page by this name。",
+    "左图左侧那团虚线箭头全指向空白——它们落在那个不存在的页上。",
+    "右图把同一批箭头收拢到 buyer-form-escrow-agreement，旁边标着 All nine links now point here。",
+    "图例里橙色圆点 = Written by the second pass，也就是这一轮新增的三页。"
+   ],
+   "takeaway_zh": "跨会话的第二轮，补的是单次会话看不见的全局缺口。"
+  }
+ ]
+}

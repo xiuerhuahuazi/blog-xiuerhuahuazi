@@ -1,0 +1,83 @@
+{
+  "id": "context",
+  "num": "06",
+  "level": 2,
+  "head_en": "Team context",
+  "head_zh": "团队语境：机器读了，人怎么学代码",
+  "gist_zh": "大部分人不再逐行读 diff 之后，「靠读 diff 学代码」这条路就断了。他们的替代方案是：让 Claude 就你要改的那一小块写一份讲解。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Code review has always served the dual purpose of communicating codebase changes.",
+          "代码审查一直还承担着另一个作用：让代码库的改动被传达出去。"
+        ],
+        [
+          "Reading the diff of a colleague's change is how people usually understand what has changed, and how the codebase works.",
+          "读同事这次改动的 diff，是人们平常理解「改了什么」「代码库怎么运转」的方式。"
+        ],
+        [
+          "If the bulk of the reading is done by machines, what becomes the way to learn the codebase?",
+          "如果大部分阅读都交给机器做了，那学习代码库的途径变成了什么？"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We don't have any formal mechanism for this.",
+          "对此我们没有任何正式机制。"
+        ],
+        [
+          "No member of the team has a full mental model of Claude Code in their head, nor do we think anyone needs to.",
+          "团队里没有人脑子里装着 Claude Code 的完整心智模型，我们也不认为有谁需要这样。"
+        ],
+        [
+          "Rather, when anyone wants to learn about a piece of the codebase, they ask Claude to generate an explainer about that exact slice.",
+          "而是说，谁想了解代码库的某一块，就让 Claude 就着那一小块生成一份讲解（explainer）。"
+        ],
+        [
+          "It only takes a few minutes and the explainer is always up to date.",
+          "只需要几分钟，而且讲解总是与当前代码同步。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "figF"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "For some of us, we go the extra step and have Claude generate a mini artifact that visualizes this area and teaches it in our preferred style.",
+          "我们当中有些人还会多走一步，让 Claude 生成一个小 artifact（可交互的小作品），把这块代码可视化出来，并按自己习惯的方式讲。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "This is a better way to focus our human attention than reading trivial diffs line by line, which teaches you very little (e.g. a one-line copy change).",
+          "这比逐行读那些无关紧要的 diff 更能聚焦人的注意力——后者教给你的东西很少（比如改一行文案）。"
+        ],
+        [
+          "Creating an explainer about the module you're going to change teaches you a lot.",
+          "而为你要改的那个模块做一份讲解，能让你学到很多。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Plus, we're generally open by default, working in open Slack channels, and seeing what others are building as they build it.",
+          "另外，我们默认是开放的：在公开的 Slack 频道里工作，别人一边建一边就能看见。"
+        ]
+      ]
+    }
+  ]
+}

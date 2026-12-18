@@ -1,0 +1,82 @@
+{
+  "title_en": "Equipping agents for the real world with Agent Skills",
+  "title_zh": "Agent Skills：让通用智能体按需学会一套流程",
+  "subtitle_zh": "Anthropic 介绍 Agent Skills：把指令、脚本和资源按文件夹组织，让智能体按需发现、逐层加载，甚至直接运行其中预先写好的脚本。",
+  "source_url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+  "published": "2025-10-16",
+  "org_en": "Barry Zhang、Keith Lazuka、Mahesh Murag · Anthropic",
+  "read_min": 7,
+  "overview_title_zh": "60 秒速览：这篇文章在说什么",
+  "overview_zh": [
+    "**一句话结论**：技能（Agent Skills）不是把所有指令和附件都塞进系统提示，而是把元数据常驻、正文和附件按需加载：先看每个技能的 name 和 description，匹配当前任务才读 SKILL.md，再按需读附件或运行脚本。",
+    "**三层渐进式披露**：第 1 层是 SKILL.md 的 YAML 元数据（name/description，启动时进系统提示）；第 2 层是 SKILL.md 正文（任务匹配时读入）；第 3 层及以后是技能目录里链接的额外文件（Claude 按需浏览）。所以技能可以打包的上下文「实际无上限」。",
+    "**代码也是技能的一部分**：技能可以带预先写好的脚本（比如 PDF 技能里的 Python 脚本），Claude 按需运行，不必把脚本或 PDF 读进上下文；原文举的排序例子说明：某些操作交给确定性代码，比让模型逐 token 生成更省、也更可靠。",
+    "**怎么写、怎么评**：先拿代表性任务做评估找缺口，再增量补技能；SKILL.md 太臃肿就拆文件；从 Claude 的视角观察轨迹与触发情况，并和 Claude 一起迭代。要特别打磨 name 与 description——Claude 靠它们决定要不要触发。",
+    "**安全**：技能同时带来指令与代码，恶意技能可能引入漏洞或诱导泄数据。只装可信来源的技能；不可信来源要彻底审计文件、依赖、脚本和外部网络来源。",
+    "**时效**：原文 2025-10-16 发布；页首 2025-12-18 的更新宣布 Agent Skills 已作为开放标准发布，可在 agentskills.io 查看。"
+  ],
+  "overview_foot_zh": "读法建议：如果只记一条——技能的价值在于「按需加载」而不是「塞得更多」。写自己的技能前先读「Developing and evaluating skills」的四条；文中图 2–6 是理解全文的捷径。",
+  "compare_zh": {
+    "left_title": "没有 Skills 时（原文对照）",
+    "left_items": [
+      "把所有指令、脚本和资源都塞进上下文",
+      "用模型逐 token 生成来做排序这类确定性操作",
+      "为每个用例单独打造零散、定制的智能体"
+    ],
+    "right_title": "Agent Skills 的做法",
+    "right_items": [
+      "三层渐进式披露：元数据常驻 → 正文按需 → 附件与脚本再按需",
+      "确定性操作写成脚本，交给代码执行（不必进上下文）",
+      "可组合、可移植的技能文件夹，装进任何兼容的智能体"
+    ],
+    "foot_zh": "对照表由译者按原文整理，不是原文自带的表格。"
+  },
+  "notes": [
+    {
+      "title_zh": "页面顶部这条更新要单独看",
+      "body_zh": "本文正文发布于 2025-10-16；页面顶部的这条 Update 标注 2025-12-18，宣布 Agent Skills 已作为跨平台可移植的开放标准发布。读后面的「The future of Skills」时，请把发布时点（2025-10）与这条更新（2025-12）分开看。",
+      "id": "N1"
+    },
+    {
+      "title_zh": "智能体为什么能「读」技能",
+      "body_zh": "因为像 Claude Code 这样的宿主有本地代码执行和文件系统：技能就是磁盘上的文件夹，Claude 用工具按路径读取其中的 SKILL.md 与附属文件（图 5 的 Bash cat 步骤）。这也是为什么技能可以超出上下文窗口的体量——不必一次全读进来。",
+      "id": "N2"
+    },
+    {
+      "title_zh": "YAML frontmatter 是什么",
+      "body_zh": "它指 SKILL.md 文件最开头、由两条 --- 包起来的元数据块（见图 2）；这里至少有 name 和 description 两项。正文说 agent 启动时会预加载这两项进 system prompt。原文图注里的 a file name and description 按上下文应指 name 与 description 两个字段（图 2 的 frontmatter 写的就是 name: pdf）。",
+      "id": "N3"
+    },
+    {
+      "title_zh": "为什么说「实际无上限」",
+      "body_zh": "不是因为上下文窗口变大了，而是因为带文件系统的 agent 可以按需读取：需要哪一层才读哪一层。原文用 effectively unbounded（实际上无上限）形容可打包进技能的上下文量。",
+      "id": "N4"
+    },
+    {
+      "title_zh": "系统提示词里放的是短片段",
+      "body_zh": "图 5 左侧标注 Short snippets from each Skill appended to the system prompt：启动时放进系统提示词的只是每个技能的短片段；命中后才通过读文件加载完整 SKILL.md，再读 forms.md 这样的附属文件。",
+      "id": "N5"
+    },
+    {
+      "title_zh": "确定性可靠性",
+      "body_zh": "同样的输入与依赖下，代码每次给出同样的结果；作者的对比是「用 token 逐个生成来排序」远比直接运行排序算法贵。除了省 token，确定性也是代码适合做解析、排序、格式检查等操作的原因。",
+      "id": "N6"
+    },
+    {
+      "title_zh": "「supported today」的时点",
+      "body_zh": "原文写 supported today 是 2025-10-16 的发布时点，页首 2025-12-18 的更新又宣布了开放标准。支持产品和功能的清单会变，接入前请以当前的官方文档为准。",
+      "id": "N7"
+    },
+    {
+      "title_zh": "Skills 与 MCP 是互补的",
+      "body_zh": "MCP 把外部工具与数据连给模型；Skills 教模型用这些工具和软件完成更复杂的工作流。原文的说法是 Skills can complement MCP servers，不是替代。",
+      "id": "N8"
+    }
+  ],
+  "typos": [],
+  "foot_zh": "原文 © Anthropic，作者 Barry Zhang、Keith Lazuka、Mahesh Murag，2025-10-16（页面顶部另有 2025-12-18 更新）。本页为英中逐句对照的学习用译本；速览、对照表、要点、术语卡、图片解读与译注为译者所加，原文没有。",
+  "link_stats": {
+    "refs": 10,
+    "images": 6
+  }
+}

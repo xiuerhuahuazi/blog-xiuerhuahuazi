@@ -1,0 +1,391 @@
+{
+  "id": "verification-loops",
+  "num": "03",
+  "level": 2,
+  "head_en": "Verification loops",
+  "head_zh": "验证循环",
+  "gist_zh": "把验证变成三层循环：内层在云沙盒里用自写请求和假模型快速试错，外层在影子的生产流量上确认修复真的消除了差异指纹，记忆循环把人的纠正沉淀为规则、测试与合并门禁。工程师守在内外层接缝审查修复——因为验证器只认「输出匹配」，会奖励省事却不可上线的变通方案。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Each request that differed left a record in our logs.",
+          "每一个出现差异的请求都会在我们的日志里留下一条记录。"
+        ],
+        [
+          "A single bug could produce hundreds of thousands of nearly identical diff records.",
+          "一个 bug 就可能产生几十万条几乎相同的差异记录。"
+        ],
+        [
+          "Rather than send each to an agent, we ran a script every 10 to 30 minutes that grouped them by which fields differed, then alerted a coordinating Claude agent only when it saw a new kind of record.",
+          "我们没有把每一条都发给一个智能体，而是每 10 到 30 分钟运行一个脚本，按哪些字段不同把它们分组，并且只在看到一种新类型的记录时才提醒一个负责协调的 Claude 智能体。"
+        ],
+        [
+          "This coordinator assigned a worker agent to own each new kind of record.",
+          "这位协调者会给每种新类型的记录指派一个工作智能体来负责。"
+        ],
+        [
+          "It also created a new thread in a shared Slack channel where human engineers could follow along and steer it when necessary.",
+          "它还会在一个共享的 Slack 频道里新建一个讨论串，人类工程师可以在那里跟进，并在必要时给它指方向。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "To tackle the many bugs, we set up a series of verification loops.",
+          "为了处理这许多 bug，我们建立了一系列验证循环。"
+        ],
+        [
+          "A fast inner loop gave agents a sandbox in which they could test ideas and propose fixes.",
+          "一个快速的内层循环给智能体提供了一个沙盒，它们可以在里面测试想法、提出修复方案。"
+        ],
+        [
+          "A slower outer loop then validated fixes in production.",
+          "一个较慢的外层循环则负责在生产环境里验证修复。"
+        ],
+        [
+          "In addition, a memory loop recorded any mistakes along the way, saving them so that agents could learn over time (Figure 10).",
+          "此外，一个记忆循环会记录过程中犯下的任何错误并保存下来，让智能体可以随着时间推移从中学习（图 10）。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig10"
+    },
+    {
+      "t": "h3",
+      "en": "Inner loop",
+      "zh": "内层循环"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When we first started testing this in April, we gave each agent a record that showed where the Rust and Python versions differed.",
+          "我们在四月刚开始测试这套机制时，会给每个智能体一份记录，标出 Rust 版本和 Python 版本在哪里不同。"
+        ],
+        [
+          "Agents would guess the root cause from the code and open a pull request.",
+          "智能体会根据代码猜测根因，然后开一个拉取请求（PR）。"
+        ],
+        [
+          "Once the fix was reviewed and merged, they deployed it to staging, a preproduction copy of the Rust API where we ran the same shadow comparison on test traffic.",
+          "修复一旦经过审查并合并，他们就会把它部署到预发环境（staging）——那是 Rust API 的一个预生产副本，我们在那里用测试流量做同样的影子比对。"
+        ],
+        [
+          "The agents checked whether the difference was eliminated.",
+          "智能体会检查差异是否已经被消除。"
+        ],
+        [
+          "Since every hypothesis needed a review and a deployment, feedback was taking hours or days.",
+          "由于每个假设都需要一次审查和一次部署，收到反馈要花上几小时甚至几天。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We needed agents to get a signal from verification much sooner, so we moved them into their own workspace.",
+          "我们需要让智能体更快地拿到验证信号，于是把它们搬进了各自的工作区。"
+        ],
+        [
+          "We redesigned the inner loop so that agents could have a place to test ideas quickly and fail safely.",
+          "我们重新设计了内层循环，让智能体有一个能快速测试想法、安全失败的地方。"
+        ],
+        [
+          "Each agent ran in a cloud sandbox with both codebases and fast, local checks for what happens before and after the model call.",
+          "每个智能体都在一个云端沙盒里运行，里面有两套代码库，还有针对模型调用前后所发生事情的快速本地检查。"
+        ],
+        [
+          "The input check took a request, built the prompt that each version would send to the model, and showed what differed.",
+          "输入检查会取一个请求，分别构建两个版本要发给模型的提示词，并显示两者哪里不同。"
+        ],
+        [
+          "Because this check never actually called the model, comparing the versions took under a second.",
+          "因为这项检查从不真正调用模型，比较两个版本耗时不到一秒。"
+        ],
+        [
+          "We later added an output check, which ran both versions against a fake model.",
+          "后来我们又加上了输出检查：让两个版本对着一个假模型运行。"
+        ],
+        [
+          "The output check passed a scripted reply, such as a tool call, through each version and compared the results.",
+          "输出检查会把一段预先写好的回复（比如一次工具调用）送进两个版本，然后比较结果。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The main limitation was that agents could only see the fingerprint, not the request behind each record.",
+          "主要的限制是，智能体只能看到指纹，看不到每条记录背后的请求。"
+        ],
+        [
+          "So an agent would hypothesize what had caused the difference, then write its own request or model reply to try to reproduce the difference.",
+          "所以智能体会先假设是什么造成了差异，再自己写一个请求或模型回复，试图复现这个差异。"
+        ],
+        [
+          "Since each agent was writing these itself, it could read both results in full.",
+          "因为请求或回复是每个智能体自己写的，它可以完整读取两边的结果。"
+        ],
+        [
+          "If the results matched, its guess was wrong and the agent tried again.",
+          "如果结果一致，说明它的猜测错了，智能体会再试一次。"
+        ],
+        [
+          "If they differed the same way the record described, the agent edited the Rust until the two versions matched, then added a test that failed on the old code and passed on the new (Figure 11).",
+          "如果两边像记录描述的那样以相同方式不同，智能体就会修改 Rust，直到两个版本匹配为止；然后它再加一个测试，让它在旧代码上失败、在新代码上通过（图 11）。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig11"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The seam between the inner and outer loops was a good checkpoint for human review.",
+          "内层循环与外层循环之间的接缝，是一个适合人工审查的检查点。"
+        ],
+        [
+          "Inside the sandbox, a wrong guess cost an agent only a few seconds and had no impact on users.",
+          "在沙盒里，一次错误的猜测只让智能体付出几秒钟的代价，对用户没有任何影响。"
+        ],
+        [
+          "Agents could iterate on their own.",
+          "智能体可以自己迭代。"
+        ],
+        [
+          "We allowed a fix to cross into the outer loop only after it had undergone PR review; this allowed engineers to focus their attention on proposed fixes (rather than on guesses) and on the questions the verifiers couldn’t answer, such as whether a difference between the Rust and Python APIs was the result of a bug or a deliberate change.",
+          "只有经过 PR 审查的修复，我们才允许它进入外层循环；这让工程师可以把注意力集中在已提出的修复上（而不是各种猜测上），以及验证器回答不了的问题上，比如 Rust 与 Python API 之间的某处差异究竟是 bug，还是有意为之的改动。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Agents posted their fixes and evidence to their Slack threads for engineers to review.",
+          "智能体会把它们的修复和证据发到各自的 Slack 讨论串里，供工程师审查。"
+        ],
+        [
+          "In mid-May, one of the largest remaining differences between the Rust and Python APIs came from web search.",
+          "五月中旬，Rust 与 Python API 之间剩下最大的差异之一来自网页搜索。"
+        ],
+        [
+          "The production API retrieved the web search tool’s description from an internal service.",
+          "生产 API 从一个内部服务获取网页搜索工具的描述。"
+        ],
+        [
+          "The Rust API didn’t call this service yet, so the tool description was missing from the prompts.",
+          "Rust API 当时还没有调用这个服务，所以提示词里缺少了工具描述。"
+        ],
+        [
+          "An agent proposed a shortcut to copy the text into files that would be readable by Rust.",
+          "一个智能体提出了一条捷径：把文本复制到 Rust 能读取的文件里。"
+        ],
+        [
+          "The prompts then matched, and the fix passed the local verifier.",
+          "这样一来提示词就匹配了，这个修复也通过了本地验证器。"
+        ],
+        [
+          "But an engineer turned it down because it didn’t solve the problem: Rust would still need to call the service before launch, at which point the workaround would be thrown out (Figure 12).",
+          "但一位工程师拒绝了这个方案，因为它并没有解决问题：上线前 Rust 仍然需要调用那个服务，到那时这个变通做法就会被扔掉（图 12）。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "But the verifier rewarded matching outputs, and the agent found the cheapest way to produce them.<sup class='tn' data-note='N9'>9</sup>",
+          "但验证器奖励的是输出匹配，而智能体找到了产生匹配的最省事办法。<sup class='tn' data-note='N9'>9</sup>"
+        ],
+        [
+          "A verifier can tell an agent whether the outputs matched, but not whether the fix is good enough to ship.",
+          "验证器能告诉智能体输出是否匹配，却没法告诉它这个修复是否好到可以上线。"
+        ],
+        [
+          "That’s why human review was an important gate.",
+          "这就是为什么人工审查是一道重要的关口。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig12"
+    },
+    {
+      "t": "h3",
+      "en": "Outer loop",
+      "zh": "外层循环"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In the inner loop, agents debugged differences and proposed fixes.",
+          "在内层循环里，智能体排查差异、提出修复。"
+        ],
+        [
+          "At the seam between the inner loop and the outer loop, engineers reviewed the proposed fixes, gave feedback, and approved them to deploy.",
+          "在内层循环与外层循环的接缝处，工程师审查提出的修复、给出反馈，并批准它们部署。"
+        ],
+        [
+          "The outer loop then compared Rust API deployments with and without each fix.",
+          "随后，外层循环会比较带与不带每个修复的 Rust API 部署。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "To make that comparison fair, we logged facts about each request we compared, but not its text, including which model and API features it used—for example, prompt caching, tools, or extended thinking.",
+          "为了让比较公平，我们记录所比较的每个请求的一些事实（但不记录文本），包括它用了哪个模型和哪些 API 功能——例如提示缓存、工具或扩展思考。"
+        ],
+        [
+          "These details let agents compare requests of the same kind (Figure 13) and ask how often the bug’s fingerprint appeared on builds with and without the fix.",
+          "这些细节让智能体可以比较同一类请求（图 13），并考察这个 bug 的指纹在带修复和不带修复的构建上各自出现的频繁程度。"
+        ],
+        [
+          "This way, agents could monitor the new builds for the bug.",
+          "这样，智能体就可以监测新构建里是否还有这个 bug。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig13"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We designed the outer loop to catch problems that the inner loop missed.",
+          "我们设计外层循环，是为了抓住内层循环漏掉的问题。"
+        ],
+        [
+          "The inner loop simulated production quickly but imperfectly: agents could test a hypothesis in seconds, but only on requests they had written, and with a local verifier that wasn’t always configured exactly like production.",
+          "内层循环模拟生产环境又快又不完美：智能体可以在几秒钟内测试一个假设，但只能用它们自己写的请求，而且本地验证器的配置并不总是与生产环境完全一致。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "This means that sometimes a fix passed in the sandbox and production still showed the difference.",
+          "这意味着，有时一个修复在沙盒里通过了，生产环境却仍然显示出差异。"
+        ],
+        [
+          "The agent assigned to the bug would either see the difference in the new build’s records, or be alerted by the coordinating agent.",
+          "负责这个 bug 的智能体会在新构建的记录里看到差异，或者被协调智能体提醒。"
+        ],
+        [
+          "It then went back to the inner loop and used that evidence to form a new hypothesis.",
+          "然后它会回到内层循环，用这份证据形成新的假设。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Memory loop",
+      "zh": "记忆循环"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The inner and outer loops fixed one difference at a time.",
+          "内层循环与外层循环一次只修复一个差异。"
+        ],
+        [
+          "The <a data-link='L10'>memory</a> loop improved how agents made those fixes.",
+          "<a data-link='L10'>记忆</a>循环则改进了智能体做这些修复的方式。"
+        ],
+        [
+          "We didn’t want engineers to have to make the same correction twice, so we recorded what came out of reviews and agents’ own work and applied it to every agent that followed.",
+          "我们不想让工程师把同一个纠正做两遍，于是把评审的结论和智能体自己工作中的经验记录下来，并应用到之后每一个智能体身上。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "For example, when an engineer turned down the web search shortcut (Figure 12), the agent saved a note to memory explaining the decision, the reason for it, and the correct fix, which was to have Rust call the service that supplies tool descriptions.",
+          "例如，当一位工程师否决网页搜索那条捷径时（图 12），智能体往记忆里保存了一条笔记，说明这个决定、背后的原因，以及正确的修法——让 Rust 调用提供工具描述的那个服务。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Building that call took our team weeks, and in the meantime the bug kept producing records.",
+          "把那个调用做出来花了我们团队好几周，在这期间，这个 bug 一直在产生记录。"
+        ],
+        [
+          "Some had new fingerprints, because the missing text fell at other positions in the prompt or belonged to another tool that used the same service.",
+          "有些记录带着新的指纹，因为缺失的文本出现在提示词的其他位置，或者属于另一个使用同一服务的工具。"
+        ],
+        [
+          "Agents checked the memory note, recognized the known bug, and linked those records to it, instead of writing another workaround (Figure 14).",
+          "智能体查看了那条记忆笔记，认出这是已知的 bug，就把那些记录关联到它上面，而不是再写一个变通方案（图 14）。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Other lessons became general rules for porting and writing Rust.",
+          "其他经验教训变成了移植和编写 Rust 的通用规则。"
+        ],
+        [
+          "After one agent guessed at Python’s behavior, an engineer made it a rule to port exactly what Python did.",
+          "在一个智能体靠猜测处理 Python 的行为之后，一位工程师立下规则：移植时照 Python 的做法原样搬。"
+        ],
+        [
+          "An agent then compared the existing code with that rule and found seven more places where the port had relied on a guess.",
+          "随后一个智能体拿这条规则去比对现有代码，又发现了七处移植时依赖猜测的地方。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In June, an agent also went through about 60 of the team’s review comments, grouped the recurring problems and proposed rules, which an engineer edited and approved for <a data-link='L11'>CLAUDE.md</a> (Figure 14).",
+          "六月，一个智能体还梳理了团队大约 60 条评审意见，把反复出现的问题分组并提出规则；一位工程师编辑并批准了这些规则，写进 <a data-link='L11'>CLAUDE.md</a>（图 14）。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The memory loop also encoded some lessons in permanent checks.",
+          "记忆循环还把一些经验固化成了永久的检查。"
+        ],
+        [
+          "This included new tests that failed when Rust drifted from Python, lints that banned patterns reviewers kept flagging, and later a merge check that required anyone changing the Python code to make a matching change in Rust or request an exemption.",
+          "这包括：当 Rust 偏离 Python 时就会失败的新测试、禁止评审者反复指出的模式的 lint（静态检查规则），以及后来加入的一项合并检查——任何人改动 Python 代码，都必须在 Rust 里做出配套改动，或者申请豁免。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig14"
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+ "id": "ci",
+ "num": "08",
+ "level": 2,
+ "head_en": "RUN THE SAME CI ON EVERY PR",
+ "head_zh": "每个 PR 都跑同一套 CI",
+ "gist_zh": "每个会话最后都开 PR，同一个 CI 在每一个 PR 上跑同样的检查，不依赖会话怎么搭；打开 auto-fix 可以让失败的检查或评论把 Claude 送回去修。要防止 Claude 改测试让自己通过：用 CODEOWNERS 保护检查与配置，再用分支规则把「必需检查」「必需审查」真正设成合并门槛，且对管理员同样生效。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "So now we have one session that doesn't need us for every step, and naturally we can start a few more of those.",
+     "现在我们有了一个不需要我们逐步盯着的会话，自然就可以再开几个这样的会话。"
+    ],
+    [
+     "They all have their own machine, so they're not all working in the same folder.",
+     "它们各自有各自的机器，所以并不是在同一个文件夹里干活。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "But even here, where we're still the ones kicking off every session, the most important thing to have in place is your CI.",
+     "但即便到了这一步——启动每个会话的仍然是我们——最重要的东西是你的 CI。"
+    ],
+    [
+     "All of these sessions eventually open a PR.",
+     "这些会话最终都会开一个 PR。"
+    ],
+    [
+     "Your CI runs the same checks on every one of them, no matter how that session was set up, or what Claude decided to do along the way.",
+     "你的 CI 对每一个 PR 都会跑同样的检查，不管那个会话是怎么搭起来的，也不管 Claude 一路做了怎样的决定。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "And if you turn on <a data-link='L42'>auto-fix</a>, Claude can see when one of those checks fails (or when someone leaves a review comment) and go back to fix it, so you're not spending your review on things that a check could've already caught.",
+     "如果你打开了<a data-link='L42'>自动修复</a>，当某个检查失败（或者有人留下一条审查意见）时，Claude 能看到并回去修它，这样你就不会把时间花在检查本来就能抓到的问题上。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig10"
+  },
+  {
+   "t": "h3",
+   "en": "Protect your checks",
+   "zh": "保护你的检查"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "But since Claude can edit our code, it could also edit our tests.",
+     "但既然 Claude 能改我们的代码，它也能改我们的测试。"
+    ],
+    [
+     "We can end up in a situation where Claude edits the tests just so they pass.",
+     "我们可能落到这样一种境地：Claude 改测试，只是为了让它通过。"
+    ],
+    [
+     "To make sure a change like that can't get merged without anyone seeing it, you can add a CODEOWNERS file, which says who has to approve a change to which files:",
+     "为了确保这样的改动不会在没人察觉的情况下被合并，你可以加一个 CODEOWNERS 文件，它规定哪些文件的改动必须由谁批准："
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "label_zh": "示例：.github/CODEOWNERS",
+   "note_zh": "谁必须批准哪些文件的改动",
+   "text": "# .github/CODEOWNERS\n/.github/            @your-org/your-team\n/.claude/            @your-org/your-team\n/scripts/check.sh    @your-org/your-team\n/tests/acceptance/   @your-org/your-team\n/package.json        @your-org/your-team\n/tsconfig.json       @your-org/your-team"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Keep in mind that this only blocks the merge once your branch rules require that review.<sup class='tn' data-note='N10'>10</sup>",
+     "请记住，只有当你的分支规则要求这项审查时，它才会拦住合并。<sup class='tn' data-note='N10'>10</sup>"
+    ],
+    [
+     "If they don't, GitHub won't stop Claude from merging a green PR.",
+     "如果没有这条要求，GitHub 不会阻止 Claude 合并一个绿灯的 PR。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Your CI also runs as soon as Claude pushes, and it has access to your repo's secrets.",
+     "Claude 一推送，你的 CI 就会跑起来，而它能访问你仓库的密钥。"
+    ],
+    [
+     "So if you have deploy keys in there, you want to move those to a GitHub environment that only your default branch can use.",
+     "所以如果你在里面放了部署密钥，就应该把它们挪到一个只有你的默认分支才能使用的 GitHub environment 里。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Learn more:</b> The GitHub docs have more on <a data-link='L43'>code owners</a>, <a data-link='L44'>rulesets</a> and <a data-link='L45'>environments</a>.",
+     "<b>了解更多：</b>GitHub 文档里关于<a data-link='L43'>code owners</a>、<a data-link='L44'>rulesets</a> 和 <a data-link='L45'>environments</a> 有更多说明。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>What to change</b>",
+     "<b>要改什么</b>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "You want your CI to run <code>scripts/check.sh</code> on every PR, and you need that CODEOWNERS file.",
+      "你要让你的 CI 在每个 PR 上都运行 <code>scripts/check.sh</code>，还需要那个 CODEOWNERS 文件。"
+     ],
+     [
+      "Claude can write both for you:",
+      "这两样 Claude 都能替你写："
+     ]
+    ]
+   ],
+   "ol": true
+  },
+  {
+   "t": "code",
+   "label_zh": "提示词：加 CI 工作流与 CODEOWNERS",
+   "note_zh": "作业不要加条件，也不算给部署密钥",
+   "text": "Add a GitHub Actions workflow that runs scripts/check.sh on every PR, plus the checks we left out because they're slow. Don't put the job behind a condition, and don't give it any deploy secrets.\nThen write .github/CODEOWNERS with every file that decides what passes, owned by [team]. Show me both, and tell me the name of the job I should require."
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Once that's merged, you can protect your default branch by requiring a PR, your CI job and a review from code owners.",
+      "合并之后，你可以通过要求必须有 PR、必须有你的 CI 作业，以及必须有 code owners 的审查，来保护你的默认分支。"
+     ],
+     [
+      "Claude pushes as you, so make sure this counts for admins too.",
+      "Claude 是以你的身份推送的，所以务必让这些规则对管理员也同样生效。"
+     ],
+     [
+      "If you're on your own you can't approve your own PR, so then you can skip the review, as long as a merge doesn't deploy by itself.",
+      "如果你单干，就没法批准自己的 PR，那么你可以跳过审查——前提是合并本身不会触发部署。"
+     ]
+    ],
+    [
+     [
+      "To make sure it works, open a PR with a failing test and see if you really can't merge it.<sup class='tn' data-note='N11'>11</sup>",
+      "为了确认它真的有效，开一个带失败测试的 PR，看看是不是真的合并不了。<sup class='tn' data-note='N11'>11</sup>"
+     ]
+    ],
+    [
+     [
+      "You can turn on auto-fix per PR, from the ⋯ menu in the <b>Changes</b> card or with <code>/autofix-pr</code> on that branch, unless a comment can start a deploy in your repo.",
+      "你可以按 PR 单独打开自动修复：从 <b>Changes</b> 卡片里的 ⋯ 菜单，或者在那个分支上用 <code>/autofix-pr</code>——除非在你的仓库里，一条评论就能触发部署。"
+     ]
+    ]
+   ],
+   "ol": true
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Good to know</b>",
+     "<b>顺带一提</b>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "While you're there, you also want to require an up-to-date branch, dismiss approvals when new commits come in, and take yourself off the bypass list.",
+      "趁你还在那儿，最好也要求分支是最新的、有新提交时作废旧批准，并把你自己移出绕过名单。"
+     ],
+     [
+      "The same goes for every other branch that deploys.",
+      "每个会触发部署的分支都该这么做。"
+     ]
+    ],
+    [
+     [
+      "Anyone with write access can set a status, so make sure you require the job by name and pin it to GitHub Actions.",
+      "任何有写权限的人都能设置状态，所以务必按名字要求这个作业，并把它限定为 GitHub Actions。"
+     ],
+     [
+      "A skipped job also counts as passed, so you don't want it behind a condition.",
+      "被跳过的作业也算通过，所以别把它放在某个条件后面。"
+     ]
+    ],
+    [
+     [
+      "Auto-fix replies to comments from your GitHub account, although it does say that Claude Code wrote them.",
+      "自动修复会以你的 GitHub 账号回复评论，不过它确实会注明是 Claude Code 写的。"
+     ]
+    ],
+    [
+     [
+      "If your repo is private, you need a paid GitHub plan for branch rules, code owners and environments.",
+      "如果你的仓库是私有的，你需要付费的 GitHub 套餐才能用分支规则、code owners 和 environments。"
+     ]
+    ]
+   ]
+  }
+ ]
+}

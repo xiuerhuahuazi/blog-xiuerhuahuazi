@@ -1,0 +1,34 @@
+{
+ "figures": [
+  {
+   "id": "fig1",
+   "alt_en": "In contrast to the discrete task of writing a prompt, context engineering is iterative and the curation phase happens each time we decide what to pass to the model.",
+   "title_zh": "提示词工程 vs. 上下文工程：单轮 vs. 每轮策展",
+   "caption_zh": "原文图注：与「写一条提示词」这种一次性的任务不同，上下文工程是迭代的——每次决定把什么传给模型时，策展都在发生。左边是单轮问答的提示词工程，右边是智能体的上下文工程：从一堆候选里经 Curation 挑出 Context window，工具结果再回流到 Message history。",
+   "how_to_read": [
+    "先看左右两栏的标题：左边 Prompt engineering for single turn queries，右边 Context engineering for agents——单轮问答 vs. 需要自己调工具的智能体。",
+    "左边的 Context window 里只有 System prompt 和 User message 两块；右边 Possible context to give model 里堆着 Doc、Tool、Memory file、Comprehensive instructions、Domain knowledge、Message history 等一大堆候选。",
+    "中间的 Curation 箭头是重点：不是全塞，而是挑出这份 Context window（System prompt、Doc 1/2、Memory file、Tool 1/2、User message、Message history）。",
+    "看右侧输出：模型除了 Assistant message，还可能发 Tool call；最底下的 Tool result 会回流进 Message history，等下一轮再被策展。",
+    "左右各有一把剪刀：两边的上下文窗口都有限、都要取舍；右边还多了一堆进不来的候选——这就是「策展」。"
+   ],
+   "takeaway_zh": "写提示词是一次写好指令；做上下文工程是每一轮从候选池里挑出该进窗口的那几样。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig2",
+   "alt_en": "At one end of the spectrum, we see brittle if-else hardcoded prompts, and at the other end we see prompts that are overly general or falsely assume shared context.",
+   "title_zh": "校准系统提示词：太具体、刚刚好、太含糊",
+   "caption_zh": "原文图注：在光谱的一端是脆弱、写死 if-else 的提示词，另一端是过于笼统、或错误假设了共享背景的提示词；中间才是「刚刚好」。图里用同一家面包店的客服场景，把三种写法并排对照。",
+   "how_to_read": [
+    "先看顶部的色带与三个标签：左边是 Too specific，中间绿色是 Just right，右边是 Too vague——两端都是失败模式。",
+    "看左边 Too specific 的提示词：MUST FOLLOW THESE STEPS、枚举的 intent 清单、一条条 if 规则……原文叫它 brittle if-else hardcoded prompts。",
+    "看中间 Just right：开头是角色与目标（You are a customer support agent for Claude's Bakery…），接着用 Response Framework 与 Guidelines 给流程和原则，而不是穷举每种情况。",
+    "看右边 Too vague：只有一句 You are a bakery assistant，说要「consistent with the principles and essence of the company brand」，没给模型可执行的具体信号。",
+    "把三个框对照着读：好提示词给的是清晰的角色、目标、流程和边界——具体到能指导，又不把每种情况写死。"
+   ],
+   "takeaway_zh": "好的系统提示词在「太具体」和「太含糊」之间：给清晰的角色、流程和指南，而不是写死的 if-else。",
+   "frame_note_zh": ""
+  }
+ ]
+}

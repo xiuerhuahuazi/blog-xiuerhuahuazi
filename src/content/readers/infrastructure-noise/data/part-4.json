@@ -1,0 +1,61 @@
+{
+  "id": "what-we-recommend",
+  "num": "04",
+  "level": 2,
+  "head_en": "What we recommend",
+  "head_zh": "我们的建议",
+  "gist_zh": "理想情况是每次评测的硬件条件完全一致，但常常不现实。作者建议：每任务分别写明保证分配量与硬性上限，校准两者之间的区间，使下限与上限的分数差落在噪声内。Terminal-Bench 2.0 的 3x 上限让基础设施错误率降约三分之二，同时分数提升仍在噪声内（p=0.40）；具体倍率因基准而异，应当报告。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "The ideal scenario is to run each eval under the exact same hardware conditions—both the scaffold running the eval and the inference stack—as it would ensure perfect reproducibility across the board.<sup class='tn' data-note='N8'>8</sup>",
+          "理想的情况，是在完全相同的硬件条件下运行每次评测——既包括运行评测的评测脚手架，也包括推理栈——这样就能保证所有环节都完全可复现。<sup class='tn' data-note='N8'>8</sup>"
+        ],
+        [
+          "However, this may not always be practical.",
+          "然而，这可能并不总是切实可行。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Given how container runtimes actually enforce resources—via a guaranteed allocation and a separate hard kill threshold—we recommend that evals specify both parameters per task, not a single pinned value.",
+          "鉴于容器运行时实际上是通过一个保证分配量和一个独立的强制终止阈值来执行资源约束的，我们建议评测为每项任务分别指定这两个参数，而不是只钉死一个数值。"
+        ],
+        [
+          "A single exact spec sets the guaranteed allocation equal to the kill threshold, leaving zero margin: the transient memory spikes we documented at 1x are enough to destabilize the eval.",
+          "只给一个精确规格，就等于把保证分配量设为与终止阈值相同，不留任何余量：我们在 1x 下记录到的瞬时内存尖峰，就足以让评测变得不稳定。"
+        ],
+        [
+          "Separating the two parameters lets you give containers enough breathing room to avoid spurious OOM kills, while still enforcing a hard ceiling that prevents score inflation.",
+          "把这两个参数分开，就能给容器留出足够的呼吸空间，避免无谓的 OOM 终止，同时仍用一个硬上限防止分数虚高。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The band between them should be calibrated so that scores at the floor and ceiling fall within noise of each other.",
+          "应当校准两者之间的区间，让下限端与上限端的分数彼此落在噪声范围内。"
+        ],
+        [
+          "For instance, in Terminal-Bench 2.0, a 3x ceiling over the per-task specs cut infra error rates by roughly two-thirds (5.8% to 2.1%, p < 0.001) while keeping the score lift modest and well within noise (p = 0.40).<sup class='tn' data-note='N9'>9</sup>",
+          "例如，在 Terminal-Bench 2.0 中，以每任务规格的 3x 作为上限，使基础设施错误率降低约三分之二（5.8% 到 2.1%，p < 0.001），同时分数提升不大，完全落在噪声范围内（p = 0.40）。<sup class='tn' data-note='N9'>9</sup>"
+        ],
+        [
+          "That's a reasonable tradeoff: the infrastructure confounder is largely neutralized without removing meaningful resource pressure.",
+          "这是一个合理的权衡：基础设施这一混杂因素基本被消除，同时又没有移走有意义的资源压力。"
+        ],
+        [
+          "The exact multiplier will vary by benchmark and task distribution, and should thus be reported, but the empirical calibration principle is general.",
+          "具体倍率会随基准和任务分布而变化，因此应当报告；但靠实证校准的原则是通用的。"
+        ]
+      ]
+    }
+  ]
+}

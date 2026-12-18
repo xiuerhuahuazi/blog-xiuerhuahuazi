@@ -1,0 +1,245 @@
+{
+ "id": "open",
+ "num": "08",
+ "level": 2,
+ "head_en": "8. Open Problems",
+ "head_zh": "8. 尚未解决的问题",
+ "gist_zh": "四个开放问题：两层架构怎么扩展（路由层何时分片、工作会话何时直连）、没有会话概念之后产品该怎么呈现任务、跨权限边界的上下文与 A2A 协作、以及云端 Agent 循环与持有凭据的端点相连带来的安全与隐私风险。作者把它写成「我们还没想清楚的地方」，而不是结论。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Sections 2 through 6 describe the five modules that form the basic architecture of a Super-agent.",
+     "第 2 节到第 6 节描述了构成超级智能体基本架构的五个模块。"
+    ],
+    [
+     "The experiments in Section 7 show that its core scheduling and routing mechanisms work when many tasks run concurrently.",
+     "第 7 节的实验表明，在大量任务并发运行时，它的核心调度与路由机制是有效的。"
+    ],
+    [
+     "The system can stay relatively simple largely because, at this stage, we have simplified both the engineering design and the scenarios we support.",
+     "系统之所以能保持相对简单，很大程度上是因为现阶段我们把工程设计和所支持的场景都做了简化。"
+    ],
+    [
+     "Beyond those simplifications, problems remain open in four areas: scaling the two-level architecture (Section 8.1), working with an agent without sessions (Section 8.2), context boundaries and agent-to-agent (A2A) communication (Section 8.3), and security and privacy (Section 8.4).",
+     "在这些简化之外，还有四个方面的问题悬而未决：两层架构如何扩展（第 8.1 节）、如何与一个没有会话概念的智能体协作（第 8.2 节）、上下文边界与智能体间（A2A）通信（第 8.3 节），以及安全与隐私（第 8.4 节）。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "8.1 How to Scale the Two-Layer Architecture",
+   "zh": "8.1 两层架构如何扩展"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "So far, a simple combination has covered most of our daily tasks at low engineering cost: a single long-lived Router Session, subscription and pass-through, and no direct communication between Workers.",
+     "到目前为止，一个简单的组合以很低的工程成本覆盖了我们的大部分日常任务：单个长期存活的路由会话、订阅与直通、工作会话之间不直接通信。"
+    ],
+    [
+     "Once tasks grow larger and more tightly coupled than one Router Session can handle, the right structure for each layer is not yet settled.",
+     "一旦任务变得更大、耦合更紧，超出单个路由会话能应付的范围，每一层该用什么结构就还没有定论。"
+    ],
+    [
+     "We still need to test more scenarios to find out when the Router layer should be sharded and how finely, and when peer Workers should communicate directly and in what collaboration topology.",
+     "我们还需要测试更多场景，弄清路由层什么时候该分片、分到多细，同级工作会话什么时候该直接通信、用什么协作拓扑。"
+    ],
+    [
+     "Co-designing the system and the model is another direction worth exploring.",
+     "把系统与模型协同设计，是另一个值得探索的方向。"
+    ],
+    [
+     "Training the model specifically for Router-layer work, such as judging events, dispatching in batches, and recalling context, may further improve the Router layer's throughput and decision quality.",
+     "针对路由层的工作专门训练模型——比如判断事件、批量分派、召回上下文——可能进一步提升路由层的吞吐量和决策质量。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Memory also limits how far the system can scale.",
+     "记忆同样限制了系统能扩展到多大。"
+    ],
+    [
+     "The long-lived Router layer, together with Chain of Recall over the reference graph, mainly handles on-demand retrieval of recent tasks and session history.",
+     "长期存活的路由层，加上在引用图上的回忆链，主要解决的是近期任务和会话历史的按需检索。"
+    ],
+    [
+     "Once the system has run for months or longer, long-term memory becomes the main bottleneck.",
+     "一旦系统跑上几个月甚至更久，长期记忆就成了主要瓶颈。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "8.2 How to Work with an Agent without Sessions",
+   "zh": "8.2 如何与一个没有会话的智能体协作"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Because the two-level architecture hides multi-session management from users, sessions stop being the main concern of product design.",
+     "因为两层架构把多会话管理藏在了用户视线之外，会话也就不再是产品设计的主要关注点。"
+    ],
+    [
+     "But once the execution sessions underneath no longer map directly to conversations in the interface, a new question arises: how to present tasks to users, and what forms of interaction and project management feel natural.",
+     "但一旦底层执行会话不再与界面上的对话直接对应，新问题就来了：该怎样把任务呈现给用户，什么样的交互和项目管理形式才自然。"
+    ],
+    [
+     "We think the chat window became the center of interaction partly through path dependence.",
+     "我们认为聊天窗口之所以成为交互中心，一部分是路径依赖的结果。"
+    ],
+    [
+     "More interaction may move into domain-specific interfaces, as with our Super-agent instance, which works directly in GitHub Issues and Pull Requests.",
+     "更多交互可能会移进领域专属的界面，就像我们的超级智能体实例，直接在 GitHub Issue 和 Pull Request 里工作。"
+    ],
+    [
+     "Sessions can also remain in the interface because users are used to them, but one conversation the user sees need not correspond to one underlying session.",
+     "会话也可以留在界面里，因为用户已经习惯了；但用户看到的「一个对话」，不必对应底层的「一个会话」。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The earlier sections mostly cover human interaction at the start of a task and at sign-off.",
+     "前面几节主要讲的是任务开始时和签字确认时的人机交互。"
+    ],
+    [
+     "But during this transition, while models are improving quickly, many tasks still need a person partway through.",
+     "但在模型快速变强的这段过渡期里，许多任务中途仍然需要人。"
+    ],
+    [
+     "It is also worth exploring how product design can let users intervene step by step on key details without losing the efficiency of autonomous background work.",
+     "也值得探索：产品设计如何让用户在关键细节上逐步介入，同时不丢掉自主后台工作的效率。"
+    ],
+    [
+     "For example, users could step in, take over, or work with the agent in real time at any point during background execution.",
+     "例如，用户可以在后台执行的任何时刻介入、接管，或者与智能体实时协同工作。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Overall, the project management and interaction that users need depend heavily on their work domain and personal style, so the final design is likely to be highly customized.",
+     "总体来看，用户需要的项目管理和交互方式在很大程度上取决于他们的工作领域和个人风格，所以最终设计很可能高度定制化。"
+    ],
+    [
+     "DeepSeek Harness has an open architecture, which makes such customization easier to support.",
+     "DeepSeek Harness 有一套开放的架构，这让支持这类定制化更容易。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "8.3 How to Define Context Boundaries and Collaborate via A2A",
+   "zh": "8.3 如何界定上下文边界，并通过 A2A 协作"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "So far we have discussed the design of a single Super-agent instance and assumed that all information within its scope is gathered in one global context.",
+     "到目前为止我们讨论的都是单个超级智能体实例的设计，并假定它范围内的所有信息都汇集在一份全局上下文里。"
+    ],
+    [
+     "As use grows from individuals and small teams to larger organizations, deciding how to provision Super-agents becomes, in effect, deciding which context is shared and which is isolated.",
+     "随着使用从个人、小团队扩展到更大的组织，如何配置超级智能体，实际上就变成了如何决定哪些上下文共享、哪些上下文隔离。"
+    ],
+    [
+     "Parts of an organization that need shared context share one instance, and parts that need isolation each get their own.",
+     "组织里需要共享上下文的部分共用一个实例，需要隔离的部分各自拥有自己的实例。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Once isolated instances exist within or across organizations, collaboration across their boundaries is A2A communication, for example between each member's personal agent and the team's shared Super-agent.",
+     "一旦组织内部或跨组织出现了彼此隔离的实例，跨越这些边界的协作就是 A2A 通信——比如每位成员的个人智能体与团队共享的超级智能体之间的通信。"
+    ],
+    [
+     "Here A2A means agent-to-agent communication in general, not a specific protocol.",
+     "这里的 A2A 泛指智能体之间的通信，不是某个具体协议。"
+    ],
+    [
+     "We still need to work out how agents that share no underlying context and each represent a different permission boundary can communicate and collaborate securely and reliably.",
+     "我们还需要弄清：彼此不共享底层上下文、各自代表不同权限边界的智能体，怎样安全可靠地通信与协作。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "8.4 How to Ensure Security and Privacy",
+   "zh": "8.4 如何保障安全与隐私"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The event-driven design in Section 3 lets a wider range of environments drive the agent, but it also exposes the agent to more untrusted input.",
+     "第 3 节的事件驱动设计让更多种类的环境能驱动智能体，但也让它暴露在更多不可信输入之下。"
+    ],
+    [
+     "Unless security and privacy are handled well, a Super-agent can only work within a very small, trusted scope.",
+     "除非安全和隐私处理得当，超级智能体只能在很小的可信范围内工作。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "For example, the design in Section 5 runs the Agent Loop in the cloud and installs lightweight daemons on execution devices.",
+     "例如，第 5 节的设计把 Agent 循环放在云端跑，在执行设备上安装轻量守护进程。"
+    ],
+    [
+     "It implicitly assumes that the cloud and the endpoints trust each other.",
+     "它隐含地假设云端和各端点互相信任。"
+    ],
+    [
+     "But the cloud-hosted Agent Loop keeps taking in external events, while endpoint devices hold private code, sensitive data, and local credentials.",
+     "但云端托管的 Agent 循环持续接收外部事件，而端点设备上存着私有代码、敏感数据和本地凭据。"
+    ],
+    [
+     "Connecting the two creates significant security and privacy risks.",
+     "把两者连起来，就会带来重大的安全和隐私风险。"
+    ],
+    [
+     "If a server-side intrusion or a prompt injection compromises the Agent Loop, every endpoint device connected to it could be taken over.",
+     "如果一次服务端入侵或一次提示注入攻陷了 Agent 循环，连到它的每一台端点设备都可能被接管。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Credentials can leak even if the cloud is never compromised.",
+     "即使云端从未被攻陷，凭据也可能泄露。"
+    ],
+    [
+     "As long as credentials on an endpoint can enter the model's context, normal execution can expose them.",
+     "只要端点上的凭据能进入模型的上下文，正常运行就可能把它们暴露出去。"
+    ],
+    [
+     "The agent therefore needs a way to use credentials without ever seeing them.",
+     "因此智能体需要一种「用到凭据却不看见凭据」的方式。"
+    ],
+    [
+     "For this architecture to be used more widely, it has to solve these security and privacy problems while keeping its ability to recall context from many different environments.",
+     "要让这套架构被更广泛地采用，它必须在保留「从众多不同环境召回上下文」这一能力的同时，解决这些安全与隐私问题。"
+    ]
+   ]
+  }
+ ]
+}

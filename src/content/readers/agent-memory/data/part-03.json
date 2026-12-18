@@ -1,0 +1,73 @@
+{
+ "id": "salience",
+ "num": "03",
+ "level": 2,
+ "head_en": "Claude has learned to judge salience",
+ "head_zh": "Claude 学会了判断显著性",
+ "gist_zh": "用宝可梦红做第二个考场：给每个模型一个可读写的记忆文件夹。Sonnet 3.7 什么都记，413 个文件反而拖慢了自己；Fable 5 只记「游戏不会明说」的策略与规则，10 个文件拿到四枚徽章。判断标准从「可能有用」变成「不记下来就会消失」。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    ["We also evaluated Claude’s ability to play <i>Pokémon Red</i>, a game that <a data-link='L15'>challenges Claude to navigate</a> complex long-horizon tasks, as a test of Claude’s judgment about <i>what</i> to save to memory.", "我们还评测了 Claude 玩<i>宝可梦 红</i>的能力——这款游戏<a data-link='L15'>要求 Claude 在复杂的长时程任务里做导航</a>——用来检验它对「<i>什么</i>该存进记忆」的判断力。"],
+    ["At the start of each run, we gave each model a folder of memory files that it could read from and write to while it played (Figure 4).", "每次运行开始时，我们给每个模型一个记忆文件夹，它可以在游戏过程中读写（图 4）。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["We compared the memory folders from one run each of Claude Sonnet 3.7 and Claude Fable 5, when each was about 10,000 steps into the game.<sup class='tn' data-note='N5'>5</sup>", "我们各取一次运行来比较记忆文件夹：Claude Sonnet 3.7 与 Claude Fable 5，都玩到大约第 10,000 步。<sup class='tn' data-note='N5'>5</sup>"],
+    ["A key difference we noticed was what each model thought was worth remembering.", "我们注意到的一个关键差异，是它们各自认为什么值得记。"],
+    ["Sonnet 3.7 assumed everything might matter and wrote to memory indiscriminately.", "Sonnet 3.7 假设什么都可能有用，不加区分地往记忆里写。"],
+    ["Its memory folder contained an archive of encounters, often with a separate file for each battle it fought, each item it found, and each non-player character it met.", "它的记忆文件夹像一份遭遇存档：经常为每场战斗、捡到的每个道具、遇到的每个非玩家角色各开一个文件。"],
+    ["Ultimately, Sonnet 3.7 wrote 413 memory files across 225 folders and earned one badge (badges mark a player’s progress through the game).", "最终，Sonnet 3.7 在 225 个文件夹里写了 413 个记忆文件，拿到一枚徽章（徽章代表玩家在游戏里的进度）。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["Fable 5, by comparison, wrote nine files in two folders, plus a single top-level file called `global.md`, and earned four badges.", "相比之下，Fable 5 只在两个文件夹里写了九个文件，外加一个顶层文件 `global.md`，拿到了四枚徽章。"]
+   ]
+  },
+  { "t": "fig", "fig": "fig4" },
+  {
+   "t": "p",
+   "s": [
+    ["Claude’s memory directories for Sonnet 3.7 versus Fable 5 while playing Pokémon.", "玩宝可梦时，Sonnet 3.7 与 Fable 5 的记忆目录对比。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["Sonnet 3.7’s approach was a problem mainly because the game state of Pokémon changes constantly—Sonnet 3.7’s detailed record was continuously going out of date.", "Sonnet 3.7 的做法成问题，主要是因为宝可梦的游戏状态一直在变——它那份详尽的记录不断过期。"],
+    ["As a result, as Claude progressed, it had to spend more time and resources combing through its memories rather than playing the game.", "结果，随着游戏推进，Claude 得把越来越多的时间和资源花在翻自己的记忆上，而不是玩游戏。"],
+    ["Around step 10,000, for example, Sonnet 3.7 started its fourth folder of “master” memory files.", "比如在第 10,000 步前后，Sonnet 3.7 开始建第四个「主」记忆文件夹。"],
+    ["Over the next 17 steps, it created six files, deleted nine others, and took no actions in the game itself.", "接下来的 17 步里，它新建了六个文件、删掉另外九个，游戏本身一步没走。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["Fable 5’s approach used memory for things the game didn’t explicitly tell it.", "Fable 5 的做法，是把记忆用在游戏没有明说的东西上。"],
+    ["Some of the kinds of information Sonnet 3.7 wrote to memory—such as how much money the player has or where the player is on the map—can be read off the screen every turn, so storing it is redundant.", "Sonnet 3.7 写进记忆的某些信息——比如玩家有多少钱、玩家在地图上的位置——每回合都能从屏幕上直接读出来，存下来是冗余的。"],
+    ["By contrast, memory files about strategy, plans, and tested rules exist only if Claude works them out, and they disappear unless Claude writes them down.", "相反，关于策略、计划和验证过的规则的文件，只有 Claude 想出来了才存在；不写下来，它们就消失了。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["Fable 5 organized its memory accordingly.", "Fable 5 据此组织自己的记忆。"],
+    ["Its `global.md` file acted as a dashboard, holding the current goal, a prewritten plan for tackling gyms (the challenges where badges are won), and the model’s own rules for using memory.", "它的 `global.md` 像一块仪表盘：放着当前目标、一份预先写好的打道馆计划（道馆是赢徽章的挑战），以及模型自己定的「怎么用记忆」的规则。"],
+    ["A `locations` folder held plans for navigating particular routes, and a `gameplay` folder held strategies based on what it had learned about how the game works.", "`locations` 文件夹放具体路线的导航计划，`gameplay` 文件夹放它从游戏机制里学到的策略。"],
+    ["For example, after seven Poké Balls in a row failed to catch a Magikarp (one of the easiest Pokémon to catch), Claude wrote, “If 3+ balls fail in a row, VARY the timing (insert extra ‘wait’ presses between menu steps) - the catch landed right after doing this.”", "例如，连续七个精灵球都没抓到鲤鱼王（最容易抓的宝可梦之一）之后，Claude 写道：“如果连续 3 个以上球都失败，就改变时机（在菜单步骤之间多插入几次「等待」）——这样做之后立刻就成功了。”"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["With a much smaller memory folder, Fable 5 progressed much further in the game than Sonnet 3.7.", "靠一个小得多的记忆文件夹，Fable 5 在游戏里推进得比 Sonnet 3.7 远得多。"],
+    ["Opus 5.5 took a similar approach: it kept a small folder of memory notes that tracked its current goal and next steps, rewrote them as it played, and beat the game.", "Opus 5.5 用了类似做法：维护一个小文件夹，记着当前目标和下一步，边玩边重写，最后通关。"]
+   ]
+  }
+ ]
+}

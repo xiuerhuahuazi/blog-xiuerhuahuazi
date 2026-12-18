@@ -1,0 +1,395 @@
+{
+  "links": [
+    {
+      "id": "L1",
+      "anchor_en": "how we built Claude Managed Agents",
+      "anchors_en": [
+        "how we built Claude Managed Agents"
+      ],
+      "anchors_zh": [
+        "我们如何构建 Claude Managed Agents"
+      ],
+      "url": "https://www.anthropic.com/engineering/managed-agents",
+      "site": "www.anthropic.com",
+      "title_en": "Scaling Managed Agents with stable interfaces",
+      "title_zh": "用稳定的接口扩展 Managed Agents",
+      "what_zh": "Anthropic 工程博客：讲 Claude Managed Agents 如何把「大脑」（Claude 与 harness）、「手」（沙盒和工具）和「会话日志」拆成稳定接口。",
+      "why_zh": "原文顶部的更新说明把这篇作为「我们现在怎么做」的入口；想了解今天托管智能体的架构可从它读起。",
+      "tier": "必读",
+      "order": 1,
+      "access": "redirect",
+      "access_note_zh": "原 URL /engineering/managed-agents 会重定向到 /research/managed-agents；最终返回 200，页面标题为 Scaling Managed Agents with stable interfaces。",
+      "digest_zh": "文章把 Managed Agents 拆成三个抽象：session（会话事件日志）、harness（调用 Claude 并把工具调用路由到基础设施的循环）、sandbox（执行环境）。他们先把三者放进同一个容器，后来把「大脑」（Claude 与 harness）和「手」（沙盒与工具）以及会话解耦成稳定接口，让具体 harness 实现可以演进。",
+      "key_points_zh": [
+        "session / harness / sandbox 三个组件",
+        "解耦大脑（Claude 与 harness）与手（沙盒、工具）",
+        "稳定接口比具体的 harness 实现更持久"
+      ]
+    },
+    {
+      "id": "L2",
+      "anchor_en": "Managed Agents documentation",
+      "anchors_en": [
+        "Managed Agents documentation"
+      ],
+      "anchors_zh": [
+        "Managed Agents 文档"
+      ],
+      "url": "https://platform.claude.com/docs/en/managed-agents/overview",
+      "site": "platform.claude.com",
+      "title_en": "Managed Agents documentation",
+      "title_zh": "Managed Agents 文档",
+      "what_zh": "原文顶部的更新说明指向的官方 Managed Agents 文档入口。",
+      "why_zh": "与 L1 配套：想看当前 API 与用法时读它；本机访问该域名会被跳到区域不可用页。",
+      "tier": "背景",
+      "order": 9,
+      "access": "region_blocked",
+      "access_note_zh": "本机实测 platform.claude.com 会 307 跳转，最终落到 claude.com/app-unavailable-in-region（标题 App unavailable in region）；属区域受限，不代表链接失效。",
+      "digest_zh": "官方 Managed Agents 文档入口，用于查看当前托管智能体的 API 与用法说明。原文只把它列为「当前做法」的参考；本环境区域受限，未能抓取正文核对细节。",
+      "key_points_zh": [
+        "当前做法官方文档",
+        "本环境区域受限，未抓正文"
+      ]
+    },
+    {
+      "id": "L3",
+      "anchor_en": "Claude Agent SDK",
+      "anchors_en": [
+        "Claude Agent SDK"
+      ],
+      "anchors_zh": [
+        "Claude Agent SDK"
+      ],
+      "url": "https://platform.claude.com/docs/en/agent-sdk/overview",
+      "site": "platform.claude.com",
+      "title_en": "Agent SDK overview - Claude Code Docs",
+      "title_zh": "Agent SDK 概览｜Claude Code 文档",
+      "what_zh": "官方 SDK 文档：把 Claude Code 的 agent loop、上下文管理、工具、权限与会话做成 Python/TypeScript 库，用来构建生产智能体。",
+      "why_zh": "原文把 Claude Agent SDK 列为框架清单第一项；这篇文档说明它实际提供什么。注意这份含 Claude Agent SDK 的清单来自 2026-10-09 更新版页面，不是 2024 年初版用名。",
+      "tier": "背景",
+      "order": 7,
+      "access": "redirect",
+      "access_note_zh": "原 platform.claude.com 链接会 307 跳到 code.claude.com/docs/en/agent-sdk/overview，最终 200，标题 Agent SDK overview - Claude Code Docs。",
+      "digest_zh": "Agent SDK 让你在自己的 Python 或 TypeScript 应用里嵌入 Claude Code 的 agent loop：内置读写文件、运行命令、搜索网页等工具，还支持 hooks、subagents 与 MCP。文档还区分了 Agent SDK、CLI、Client SDK 与 Managed Agents 的分工：SDK 是运行在你自有进程里的库。",
+      "key_points_zh": [
+        "把 Claude Code 的 agent loop 做成 Python/TypeScript 库",
+        "内置工具、hooks、子代理、MCP",
+        "与 CLI、Client SDK、Managed Agents 区分"
+      ]
+    },
+    {
+      "id": "L4",
+      "anchor_en": "Strands Agents SDK by AWS",
+      "anchors_en": [
+        "Strands Agents SDK by AWS"
+      ],
+      "anchors_zh": [
+        "AWS 的 Strands Agents SDK"
+      ],
+      "url": "https://strandsagents.com/latest/",
+      "site": "strandsagents.com",
+      "title_en": "Strands Agents | The open source toolkit for production AI agents",
+      "title_zh": "Strands Agents：面向生产 AI 智能体的开源工具包",
+      "what_zh": "AWS 的开源智能体工具包/框架，支持 Python、TypeScript、Rust，提供 agent harness、策略强制沙盒与评测等组件。",
+      "why_zh": "原文把它列为框架之一；它出现在 2026-10-09 更新版页面的清单里，官网当前的功能介绍可用来了解现状，不能当 2024 年初版的内容。",
+      "tier": "可选",
+      "order": 12,
+      "access": "ok",
+      "access_note_zh": "直接可达 HTTP 200。",
+      "digest_zh": "Strands 自称面向生产 AI 智能体的开源工具包，支持 Python、TypeScript、Rust；页面列出 agent harness、策略强制沙盒、评测，以及 /harness、/harness-sdk、/box、/shell、/decider 等组件。",
+      "key_points_zh": [
+        "AWS 的开源智能体工具包",
+        "支持 Python、TypeScript、Rust",
+        "包含 harness、沙盒、评测"
+      ]
+    },
+    {
+      "id": "L5",
+      "anchor_en": "Rivet",
+      "anchors_en": [
+        "Rivet"
+      ],
+      "anchors_zh": [
+        "Rivet"
+      ],
+      "url": "https://rivet.ironcladapp.com/",
+      "site": "rivet.ironcladapp.com",
+      "title_en": "Rivet",
+      "title_zh": "Rivet：开源的可视化 AI 编程环境",
+      "what_zh": "开源的可视化、节点式图编辑器，用于搭建和调试 LLM 提示词图与智能体工作流；图可存成 YAML。",
+      "why_zh": "原文把它列为拖拽式 GUI LLM 工作流构建器的例子；官网现在仍以 visual programming for AI agents 为主。",
+      "tier": "可选",
+      "order": 11,
+      "access": "ok",
+      "access_note_zh": "直接可达 HTTP 200。",
+      "digest_zh": "Rivet 是开源的视觉化 AI 编程环境：在图形界面里搭 prompt graph，实时调试、协作，再把图以 YAML 的形式放进代码库版本管理并部署到应用。官网还引用了 Ironclad 团队的使用反馈。",
+      "key_points_zh": [
+        "可视化节点图编辑 LLM 工作流",
+        "prompt graph 存为 YAML 可版本化",
+        "可调试与协作"
+      ]
+    },
+    {
+      "id": "L6",
+      "anchor_en": "Vellum",
+      "anchors_en": [
+        "Vellum"
+      ],
+      "anchors_zh": [
+        "Vellum"
+      ],
+      "url": "https://www.vellum.ai/",
+      "site": "www.vellum.ai",
+      "title_en": "Vellum: Your Personal Intelligence",
+      "title_zh": "Vellum：你的个人智能助手（当前站点）",
+      "what_zh": "原文的框架清单把它列为构建和测试复杂工作流的 GUI 工具；本机 2026-12 实测，该 URL 现在打开的是「Your Personal Intelligence」个人 AI 助手产品页。",
+      "why_zh": "原文的框架清单把它列为 GUI 工作流工具，但这个链接已随产品改版而变化。当前链接指向的已是另一类产品，保留它可对照原文说法与今天的实际页面，不必照原文的描述来选型。",
+      "tier": "可选",
+      "order": 13,
+      "access": "ok",
+      "access_note_zh": "URL 仍返回 200，但页面内容已改为 Vellum 个人 AI 助手（不是原文所描述的 GUI 工作流构建器）——属内容漂移，不是死链。",
+      "digest_zh": "当前 vellum.ai 首页介绍的是 Vellum 个人 AI 助手：可定制、有长期记忆、跨设备、可在本地或云端运行、能操作邮件/日历/网页等，并支持细粒度权限。原文的框架清单把它列为构建测试复杂工作流的 GUI 工具，现行页面已看不到那套说法。",
+      "key_points_zh": [
+        "原文描述：GUI 工作流构建与测试工具",
+        "现页面：个人 AI 助手（Your Personal Intelligence）",
+        "内容会过时的实例：以成文日期为准"
+      ]
+    },
+    {
+      "id": "L7",
+      "anchor_en": "cookbook",
+      "anchors_en": [
+        "cookbook"
+      ],
+      "anchors_zh": [
+        "示例手册"
+      ],
+      "url": "https://platform.claude.com/cookbook/patterns-agents-basic-workflows",
+      "site": "platform.claude.com",
+      "title_en": "Basic workflows | Claude Cookbook",
+      "title_zh": "基础工作流｜Claude Cookbook",
+      "what_zh": "Claude Cookbook 的示例 notebook，用代码演示三种多 LLM 工作流：Prompt-Chaining、Parallelization、Routing，并说明是教学示例。",
+      "why_zh": "原文在框架一节说「See our cookbook for some sample implementations」——它给出可运行的代码，对应本节前三种工作流。",
+      "tier": "背景",
+      "order": 6,
+      "access": "ok",
+      "access_note_zh": "HTTP 200，页面可直连。",
+      "digest_zh": "该 notebook 标题为 Basic workflows，用代码演示三种用成本或延迟换取表现的工作流：Prompt-Chaining 把任务拆成顺序子步骤；Parallelization 用并发把独立子任务分给多个 LLM；Routing 按输入特征动态选择专门路径。文中注明只是示例实现、不是生产代码。",
+      "key_points_zh": [
+        "三种示例：Prompt-Chaining、Parallelization、Routing",
+        "教学示例，不是生产代码",
+        "用成本或延迟换表现"
+      ]
+    },
+    {
+      "id": "L8",
+      "anchor_en": "Model Context Protocol",
+      "anchors_en": [
+        "Model Context Protocol"
+      ],
+      "anchors_zh": [
+        "模型上下文协议"
+      ],
+      "url": "https://www.anthropic.com/news/model-context-protocol",
+      "site": "www.anthropic.com",
+      "title_en": "Introducing the Model Context Protocol",
+      "title_zh": "Introducing the Model Context Protocol（MCP 发布公告）",
+      "what_zh": "Anthropic 2024-11 宣布开源 Model Context Protocol（MCP）的文章：连接 AI 助手与数据所在的系统，例如内容库、业务工具和开发环境。",
+      "why_zh": "原文在讲增强 LLM 的实现方式时，链接到「刚刚发布的 Model Context Protocol」；这篇就是当时的发布公告。",
+      "tier": "必读",
+      "order": 2,
+      "access": "ok",
+      "access_note_zh": "HTTP 200，直接可达。",
+      "digest_zh": "MCP 是一个开放标准，目标是让 AI 系统安全地双向连接数据源与工具：开发者可以用 MCP server 暴露数据，或在应用里用 MCP client 接入。公告同时发布了规范、SDK、Claude Desktop 的本地 MCP server 支持与预置 server 示例。",
+      "key_points_zh": [
+        "MCP：开放标准，连接 AI 与数据源",
+        "server 暴露数据；client 在应用内接入",
+        "2024-11 发布，含规范、SDK 与 Claude Desktop 支持"
+      ]
+    },
+    {
+      "id": "L9",
+      "anchor_en": "client implementation",
+      "anchors_en": [
+        "client implementation"
+      ],
+      "anchors_zh": [
+        "客户端实现"
+      ],
+      "url": "https://modelcontextprotocol.io/tutorials/building-a-client#building-mcp-clients",
+      "site": "modelcontextprotocol.io",
+      "title_en": "Building a client – Model Context Protocol tutorial",
+      "title_zh": "构建 MCP 客户端｜Model Context Protocol 教程",
+      "what_zh": "MCP 官方教程的「Building a client」一节，教开发者实现一个能连接 MCP server 的客户端。",
+      "why_zh": "原文在「Model Context Protocol」之后紧接着链接 client implementation，指向如何写客户端去接入第三方工具生态。",
+      "tier": "可选",
+      "order": 14,
+      "access": "region_blocked",
+      "access_note_zh": "本机对 modelcontextprotocol.io 的 fetch、curl 与 web_fetch 均连接超时（2026-12-18），未能抓取页面；按区域/网络不可达记录，不代表链接失效。",
+      "digest_zh": "MCP 官方文档的「Building a client」教程入口，面向想自己实现 MCP 客户端的开发者（本环境无法访问、未抓正文；根据搜索索引，教程从基础客户端结构与服务器连接管理讲起）。",
+      "key_points_zh": [
+        "MCP 客户端教程入口",
+        "本机无法访问，未抓正文"
+      ]
+    },
+    {
+      "id": "L10",
+      "anchor_en": "SWE-bench tasks",
+      "anchors_en": [
+        "SWE-bench tasks",
+        "SWE-bench Verified",
+        "SWE-bench"
+      ],
+      "anchors_zh": [
+        "SWE-bench 任务",
+        "SWE-bench Verified",
+        "SWE-bench"
+      ],
+      "url": "https://www.anthropic.com/research/swe-bench-sonnet",
+      "site": "www.anthropic.com",
+      "title_en": "Raising the bar on SWE-bench Verified with Claude 3.5 Sonnet",
+      "title_zh": "用 Claude 3.5 Sonnet 提高 SWE-bench Verified 的成绩",
+      "what_zh": "Anthropic 研究博客：讲围绕 Claude 3.5 Sonnet 搭建的编程智能体如何在 SWE-bench Verified 上达到 49%（当时），以及基准与 agent scaffold 的设计。",
+      "why_zh": "原文三处引用它：SWE-bench 任务的例子、SWE-bench Verified 成绩、以及「优化工具比优化整体提示词花的时间还多」这条经验。",
+      "tier": "背景",
+      "order": 4,
+      "access": "ok",
+      "access_note_zh": "HTTP 200，直接可达。",
+      "digest_zh": "文章介绍 SWE-bench：用真实开源仓库的 GitHub issue 做任务，每个任务由关闭该 issue 的 PR 中的真实单元测试判分；SWE-bench Verified 是经人工审核的 500 题子集。作者把 agent scaffold 做得尽量精简（提示词 + Bash Tool + Edit Tool），把控制权尽量交给模型；当时的升级版 Claude 3.5 Sonnet 取得 49%。",
+      "key_points_zh": [
+        "SWE-bench Verified 是 500 题人工审核子集",
+        "真实 GitHub issue + PR 单元测试判分",
+        "极简 scaffold：Bash/Edit 工具 + 提示词；当时成绩 49%"
+      ]
+    },
+    {
+      "id": "L11",
+      "anchor_en": "“computer use” reference implementation",
+      "anchors_en": [
+        "“computer use” reference implementation"
+      ],
+      "anchors_zh": [
+        "「计算机使用」参考实现"
+      ],
+      "url": "https://github.com/anthropics/anthropic-quickstarts/tree/main/computer-use-demo",
+      "site": "github.com",
+      "title_en": "anthropics/claude-quickstarts — computer-use-demo",
+      "title_zh": "anthropics/claude-quickstarts：computer-use-demo",
+      "what_zh": "GitHub 上的 computer-use-demo 参考实现（仓库已从 anthropic-quickstarts 更名为 claude-quickstarts）：演示 Claude 如何用计算机完成任务。",
+      "why_zh": "原文把它作为「自主智能体」的实例之一：Claude 通过使用计算机来完成任务。",
+      "tier": "可选",
+      "order": 10,
+      "access": "redirect",
+      "access_note_zh": "原 github.com/anthropics/anthropic-quickstarts/... 链接会重定向到 github.com/anthropics/claude-quickstarts/tree/main/computer-use-demo，最终 200。",
+      "digest_zh": "这是 Anthropic quickstarts 仓库里的计算机使用演示：提供一套让 Claude 操作虚拟计算机的参考实现。README 显示 demo 的默认模型会随版本更新（例如现在默认使用 Claude Opus 4.8 等较新模型），因此别把 2024 年原文写作时的模型名当成现状。",
+      "key_points_zh": [
+        "Anthropic quickstarts 的 computer-use-demo",
+        "让 Claude 操作计算机的参考实现",
+        "仓库地址已迁移到 claude-quickstarts"
+      ]
+    },
+    {
+      "id": "L12",
+      "anchor_en": "Tools",
+      "anchors_en": [
+        "Tools"
+      ],
+      "anchors_zh": [
+        "工具"
+      ],
+      "url": "https://www.anthropic.com/news/tool-use-ga",
+      "site": "www.anthropic.com",
+      "title_en": "Claude can now use tools | Claude by Anthropic",
+      "title_zh": "Claude 现在可以使用工具",
+      "what_zh": "Anthropic 的公告：Claude 3 全系在 Messages API、Amazon Bedrock、Google Cloud Vertex AI 上正式支持 tool use（工具使用）。",
+      "why_zh": "原文附录 2 第一段把 Tools 链接到这里，作为「工具让 Claude 与外部服务和 API 交互」的背景。",
+      "tier": "背景",
+      "order": 5,
+      "access": "redirect",
+      "access_note_zh": "原 anthropic.com/news/tool-use-ga 会重定向到 claude.com/resources/articles/tool-use-ga，最终 200。",
+      "digest_zh": "公告说 tool use 正式可用：开发者在请求里定义工具集，模型会根据自然语言决定选哪个工具并在合适时调用；文中举了抽取发票结构化数据、把自然语言转成 API 调用、搜索数据库或网页、自动化 API 任务等例子，并提到 streaming、forced tool use、图像输入等功能。",
+      "key_points_zh": [
+        "2024 年 Claude 3 全系 tool use 正式可用",
+        "定义 toolset → 模型选工具并调用",
+        "列举结构化抽取、API 调用、检索、自动化等用例"
+      ]
+    },
+    {
+      "id": "L13",
+      "anchor_en": "tool use block",
+      "anchors_en": [
+        "tool use block"
+      ],
+      "anchors_zh": [
+        "工具使用块"
+      ],
+      "url": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use#example-api-response-with-a-tool-use-content-block",
+      "site": "docs.anthropic.com",
+      "title_en": "Tool use — Claude API docs (example API response with a tool use content block)",
+      "title_zh": "工具使用｜Claude API 文档（tool use block 示例）",
+      "what_zh": "Anthropic Claude API 文档里关于 tool use 的章节，链接锚点指向包含 tool use content block 的 API 响应示例。",
+      "why_zh": "原文附录 2 说：Claude 若计划调用工具，会在 API 响应里带上 tool use block；链接就是该响应结构的文档。",
+      "tier": "背景",
+      "order": 8,
+      "access": "region_blocked",
+      "access_note_zh": "本机访问 docs.anthropic.com 该地址会重定向到 claude.com/app-unavailable-in-region（标题 App unavailable in region）；属区域受限。",
+      "digest_zh": "官方 API 文档的 tool use 章节，对应原文「tool use block」的说明：当模型决定调用工具时，API 响应中会出现描述工具名与输入参数的工具使用块（本环境区域受限，未能抓取正文）。",
+      "key_points_zh": [
+        "官方 tool use 文档",
+        "tool use block = 响应中描述工具调用（工具名与参数）的块",
+        "本环境区域受限"
+      ]
+    },
+    {
+      "id": "L14",
+      "anchor_en": "workbench",
+      "anchors_en": [
+        "workbench"
+      ],
+      "anchors_zh": [
+        "工作台"
+      ],
+      "url": "https://console.anthropic.com/workbench",
+      "site": "console.anthropic.com",
+      "title_en": "Anthropic Console — Workbench",
+      "title_zh": "Anthropic Console：Workbench",
+      "what_zh": "Anthropic Console 里的 Workbench：在浏览器里反复试提示词与示例输入的交互界面。",
+      "why_zh": "原文建议「在 workbench 里跑很多示例输入，看模型会犯哪些错并迭代」。",
+      "tier": "可选",
+      "order": 15,
+      "access": "region_blocked",
+      "access_note_zh": "本机访问 console.anthropic.com/workbench 最终落到 claude.com/app-unavailable-in-region；属区域受限，未能打开。",
+      "digest_zh": "Anthropic Console 的 Workbench 入口，用来在浏览器里反复试提示词与输入；原文建议用它测试工具并观察模型的错误（本环境区域受限，未打开）。",
+      "key_points_zh": [
+        "Console 的提示词试验界面",
+        "本环境区域受限"
+      ]
+    },
+    {
+      "id": "L15",
+      "anchor_en": "Poka-yoke",
+      "anchors_en": [
+        "Poka-yoke"
+      ],
+      "anchors_zh": [
+        "防错设计"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Poka-yoke",
+      "site": "en.wikipedia.org",
+      "title_en": "Poka-yoke - Wikipedia",
+      "title_zh": "Poka-yoke（防错）— 维基百科",
+      "what_zh": "维基百科条目，解释日本制造业中的 poka-yoke（防错 / 错误预防）概念。",
+      "why_zh": "原文最后一条工具设计建议就是「Poka-yoke your tools」；理解这个词需要这个入门。",
+      "tier": "背景",
+      "order": 3,
+      "access": "region_blocked",
+      "access_note_zh": "本机访问 en.wikipedia.org 的 fetch 与 web_fetch 均连接超时（2026-12-18），按网络不可达记录。",
+      "digest_zh": "Poka-yoke 源自日语「ポカヨケ」，意为防错、mistake-proofing：通过设计让操作者难以犯错，或在错误发生时立刻察觉并纠正。概念由丰田生产体系的 Shigeo Shingo 形式化（本环境访问超时，以上据搜索索引摘要）。",
+      "key_points_zh": [
+        "日语「防错 / 错误预防」",
+        "让错误更难发生或立即可见",
+        "原文借它说明：改参数让用错更难"
+      ]
+    }
+  ]
+}

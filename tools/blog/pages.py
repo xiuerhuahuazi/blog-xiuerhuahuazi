@@ -13,8 +13,9 @@ import shutil
 import sys
 from datetime import date
 
-from .config import (BASE, DIST, READERS_SRC, ROOT, SITE, STATIC, TEMPLATES,
-                      analytics_head, analytics_note, load_readers, load_terms)
+from .config import (BASE, DIST, ROOT, SITE, STATIC, TEMPLATES,
+                      analytics_head, analytics_note, load_terms)
+from . import readers_render
 from .content import load_posts
 from .links import domain, load_links
 from .markdown import convert
@@ -22,13 +23,25 @@ from .reader_notes import load_notes, render as render_note
 from .template import Templates
 from .utils import abs_url, depth_of, esc, human_date, nav_html, rel, txt
 
-READERS = load_readers()
 FAMILIES, TERMS = load_terms()
 LINKS = load_links()
-FEATURED = next((r for r in READERS if r.get("featured")), READERS[0] if READERS else None)
-READER_BY_SLUG = {r["slug"]: r for r in READERS}
-NOTES = load_notes({r["slug"] for r in READERS})
-NOTE_SLUGS = set(NOTES)
+
+# 精读的 catalog（title/blurb/pairs/…）在 build 时由 readers_render 渲染后算出，
+# 不再有手写的 readers.json。以下是 main() 里 _set_reader_state() 填充的占位。
+READERS = []
+READER_BY_SLUG = {}
+FEATURED = None
+NOTES = {}
+NOTE_SLUGS = set()
+
+
+def _set_reader_state(catalog):
+    global READERS, READER_BY_SLUG, FEATURED, NOTES, NOTE_SLUGS
+    READERS = catalog
+    READER_BY_SLUG = {r["slug"]: r for r in READERS}
+    FEATURED = next((r for r in READERS if r.get("featured")), READERS[0] if READERS else None)
+    NOTES = load_notes(set(READER_BY_SLUG))
+    NOTE_SLUGS = set(NOTES)
 NOTE_CHIP = '<span class="chip chip-note">读后笔记</span>'
 NOTE_CSS = (TEMPLATES / "readers-shell" / "note.css").read_text(encoding="utf-8")
 TODAY = date.today().isoformat()
@@ -659,8 +672,24 @@ def main():
 
     all_posts = load_posts()
     posts = [p for p in all_posts if not is_archived(p)]
+
+    if args.check:
+        _set_reader_state(readers_render.check_catalog())
+    else:
+        # 防御性检查：只有仓库根下的 dist 才允许被整个删除
+        if DIST.name != "dist" or DIST.parent != ROOT:
+            sys.exit(f"拒绝清空 {DIST}：dist 必须是仓库根下的 dist 目录")
+        if DIST.exists():
+            shutil.rmtree(DIST)
+        DIST.mkdir()
+        shutil.copytree(STATIC, DIST, dirs_exist_ok=True)
+        _set_reader_state(readers_render.render_to(DIST))
+        inject_reader_notes()
+        if NOTES:
+            print(f"注入读后笔记 {len(NOTES)} 篇")
+
     if not READERS:
-        sys.exit("src/content/readers.json 为空：先跑 tools/import_readers.py")
+        sys.exit("src/content/readers/ 为空：先跑 tools/sync_readers.py 同步精读数据")
 
     pages = []
     pages.append(("index.html", build_home(posts)))
@@ -696,19 +725,6 @@ def main():
             print(f"{len(content):8d}  {path}")
         print("共", len(pages), "个页面（未写入）")
         return
-
-    # 防御性检查：只有仓库根下的 dist 才允许被整个删除
-    if DIST.name != "dist" or DIST.parent != ROOT:
-        sys.exit(f"拒绝清空 {DIST}：dist 必须是仓库根下的 dist 目录")
-
-    if DIST.exists():
-        shutil.rmtree(DIST)
-    DIST.mkdir()
-    shutil.copytree(STATIC, DIST, dirs_exist_ok=True)
-    shutil.copytree(READERS_SRC, DIST / "readers")
-    inject_reader_notes()
-    if NOTES:
-        print(f"注入读后笔记 {len(NOTES)} 篇")
 
     for path, content in pages:
         write(path, content)

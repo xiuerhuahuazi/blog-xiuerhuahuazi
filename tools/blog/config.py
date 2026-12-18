@@ -7,7 +7,6 @@
   POSTS            src/content/posts
   TERMS            src/content/terms.json
   STATIC           src/static
-  READERS_SRC      src/readers
   TEMPLATES        src/templates
   SITE             src/site.json
   BASE             SITE["url"] 去掉末尾斜杠后的站点绝对前缀
@@ -24,7 +23,6 @@ POSTS = CONTENT / "posts"
 TERMS = CONTENT / "terms.json"
 READER_NOTES = CONTENT / "reader_notes.json"
 STATIC = SRC / "static"
-READERS_SRC = SRC / "readers"
 TEMPLATES = SRC / "templates"
 
 SITE = json.loads((SRC / "site.json").read_text(encoding="utf-8"))
@@ -32,11 +30,19 @@ BASE = SITE["url"].rstrip("/")
 
 
 def load_readers():
-    """读取精读索引；缺失时给出可执行的提示，而不是抛裸异常。"""
-    path = CONTENT / "readers.json"
-    if not path.is_file():
-        raise SystemExit(f"找不到 {path.relative_to(ROOT)}：先跑 tools/import_readers.py 导入精读")
-    return json.loads(path.read_text(encoding="utf-8"))["readers"]
+    """精读 slug 列表（只给 load_terms 校验 readers 引用用）。
+
+    完整的精读书架（title/blurb/pairs/…）由 blog.readers_render 在 build 时从
+    src/content/readers/<slug>/data 渲染后算出——不再有手写的 readers.json。
+    """
+    base = CONTENT / "readers"
+    if not base.is_dir():
+        raise SystemExit(f"找不到 {base.relative_to(ROOT)}：先跑 tools/sync_readers.py 同步精读数据")
+    out = [{"slug": d.name} for d in sorted(base.iterdir())
+           if (d / "data" / "meta.json").is_file()]
+    if not out:
+        raise SystemExit(f"{base.relative_to(ROOT)} 里没有精读：先跑 tools/sync_readers.py")
+    return out
 
 
 TERMS_REQUIRED = ("slug", "term", "zh", "family", "one_line", "ask")

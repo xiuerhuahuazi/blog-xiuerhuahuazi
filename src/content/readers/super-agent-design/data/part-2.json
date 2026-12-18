@@ -1,0 +1,365 @@
+{
+ "id": "layers",
+ "num": "02",
+ "level": 2,
+ "head_en": "2. Two-Level Architecture",
+ "head_zh": "2. 两层架构",
+ "gist_zh": "连续性和吞吐量在会话组织方式上是互相拉扯的：一个会话最连续但最慢，每个事件一个新会话最快但最散。解法是把职责分两层：长期存活的路由层负责人机交互与全局协调，上下文隔离的工作层负责高并发执行。作者还论证了单一路由会话为什么不容易成为瓶颈（事件在下一回合被批量合并、预填充阶段并行计算）。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Supporting both continuous interaction across channels and productive concurrency across tasks forces a fundamental trade-off between continuity and throughput in how the system organizes its sessions.",
+     "要同时支持跨通道的连续交互和跨任务的高效并发，系统在组织会话的方式上就被迫做一个取舍：连续性与吞吐量之间的矛盾。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Routing every event to one session gives the most continuous context, because that session sees everything.",
+     "把每个事件都路由到一个会话，能得到最连续的上下文，因为那个会话什么都看得见。"
+    ],
+    [
+     "But a ReAct loop runs one step at a time, which caps how fast a single session can work: tasks take a long time and throughput stays low.",
+     "但一个 ReAct 循环一次只走一步，这给单个会话的工作速度设了上限：任务耗时长，吞吐量也低。"
+    ],
+    [
+     "The intermediate details of different tasks also end up interleaved in one context, which degrades the results.",
+     "不同任务的中间细节还会在同一个上下文里相互交错，从而拉低结果质量。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Giving every event its own new session reverses the trade-off.",
+     "让每个事件都用一个新会话，就走到这个取舍的另一头：吞吐上去了，连续性丢了。"
+    ],
+    [
+     "It maximizes concurrent throughput, but when tasks are not fully independent, the lack of a shared global context leaves their results disconnected.",
+     "它把并发吞吐量拉满，但当任务并非完全独立时，缺少共享的全局上下文会让它们的结果彼此脱节。"
+    ],
+    [
+     "Several sessions replying to the user separately also make the interaction confusing.",
+     "几个会话分别回复用户，也会让交互变得混乱。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "To get both continuity and throughput, we can split the work between two layers.",
+     "要同时拿到连续性和吞吐量，我们可以把工作分到两层去做。"
+    ],
+    [
+     "A long-lived <b>Router layer</b> (Section 2.1) maintains global continuity by handling all human interaction and global coordination, while a context-isolated <b>Worker layer</b> (Section 2.2) runs tasks with high concurrency, as shown below:",
+     "一个长期存活的<b>路由层（Router layer，第 2.1 节）</b>通过承接全部人机交互和全局协调来维持全局连续性；而一个上下文隔离的<b>工作层（Worker layer，第 2.2 节）</b>以高并发执行任务，如下图所示："
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig4"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "With the two-level architecture, the system takes over context management and concurrent execution, so users seldom have to think about sessions and always work with the same Super-agent.",
+     "有了两层架构，系统接管了上下文管理和并发执行，用户很少需要去想会话这回事，始终与同一个超级智能体打交道。"
+    ],
+    [
+     "Making users manage sessions by hand, then, is largely a design habit carried over from low-level LLM APIs.",
+     "让用户手工管理会话，很大程度上是从底层大模型 API 沿用下来的一种设计习惯。"
+    ],
+    [
+     "Sessions should be an implementation detail of the system, not a mental burden on its users.",
+     "会话应当是系统的实现细节，而不是压在用户身上的心智负担。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In existing designs, a session does two jobs: it manages the model's context, and it is the user's unit of project management.",
+     "在现有设计里，一个会话干两件事：管理模型的上下文，同时又是用户做项目管理的单位。"
+    ],
+    [
+     "Once the product is decoupled from the underlying sessions, project management no longer has to follow session boundaries.",
+     "一旦产品与底层会话解耦，项目管理就不必再跟着会话的边界走。"
+    ],
+    [
+     "What interaction and task management to offer users becomes a separate product question, which we return to later.",
+     "该给用户提供什么样的交互和任务管理，就变成了一个独立的产品问题，我们稍后再谈。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The two levels are a logical division of responsibilities.",
+     "这两层是职责上的逻辑划分。"
+    ],
+    [
+     "Neither layer has to be implemented as a single session, and each can have its own internal structure.",
+     "哪一层都不必实现为单个会话，各层内部可以有自己的结构。"
+    ],
+    [
+     "The next two subsections describe the two layers in turn.",
+     "接下来两小节依次描述这两层。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "2.1 Router Layer",
+   "zh": "2.1 路由层"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The Router layer is a long-lived global routing layer that receives human interaction from every entry point.",
+     "路由层长期存活，承担全系统的路由：从各个入口接收人机交互。"
+    ],
+    [
+     "All cross-task information and decisions come together there, so it serves as the system's global sequence point, coordination point, and memory.",
+     "所有跨任务的信息和决策都在这里汇合，所以它充当系统的全局顺序点、协调点和记忆。<sup class='tn' data-note='N3'>3</sup>"
+    ],
+    [
+     "To keep this single global node from becoming a performance bottleneck, the Router layer is designed not to execute tasks itself.",
+     "为了不让这个唯一的全局节点变成性能瓶颈，路由层被设计成不亲自执行任务。"
+    ],
+    [
+     "It only interacts with humans and dispatches tasks, and it can run without a Bash tool at all.",
+     "它只与人交互、分派任务，甚至可以完全不需要 Bash 工具就能运行。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "With one central node dispatching tasks to several execution nodes, this structure looks like a typical Agent Team, but the two focus on different things.",
+     "一个中心节点把任务分派给几个执行节点，这个结构看起来像典型的 Agent Team（智能体团队），但两者的侧重不同。"
+    ],
+    [
+     "An Agent Team usually breaks one complex task into steps and coordinates the roles that work on them.",
+     "Agent Team 通常把一项复杂任务拆成若干步骤，并协调负责各步骤的角色。"
+    ],
+    [
+     "Because those steps tend to be tightly coupled, the Team Lead often has to understand the task in depth, plan subtasks, and coordinate members frequently, which adds up to a heavy reasoning load.",
+     "由于这些步骤往往耦合很紧，团队负责人常常必须深入理解任务、规划子任务、频繁协调成员，累计起来是沉重的推理负担。"
+    ],
+    [
+     "In a Super-agent, the Router layer only dispatches tasks and tracks how they relate to each other at a high level.",
+     "在超级智能体里，路由层只分派任务，并在高层跟踪任务之间的相互关系。"
+    ],
+    [
+     "It does not break down individual tasks.",
+     "它不拆解单个任务。"
+    ],
+    [
+     "Conversely, an Agent Team can also work as a two-level architecture.",
+     "反过来，Agent Team 也可以按两层架构来运作。"
+    ],
+    [
+     "For that, its prompts must keep the main session from executing tasks itself and limit it to external interaction and to dispatching separate tasks to members, who work on them independently.",
+     "为此，它的提示词必须约束主会话不亲自执行任务，只做外部交互，并把彼此独立的任务分派给成员各自去做。"
+    ],
+    [
+     "In our experience, the Router layer's work is often simpler than expected, and a lighter model can usually provide both speed and quality.",
+     "按我们的经验，路由层的工作往往比预想的简单，一个更轻的模型通常就能兼顾速度和质量。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Internally, the Router layer does not have to be a single session either, and some of its logic may not need an LLM at all.",
+     "在内部，路由层同样不必是单个会话，它的一部分逻辑甚至可能完全不需要大模型。"
+    ],
+    [
+     "We chose the most direct design, a single long-lived LLM session, and found that it is less likely to become a throughput bottleneck than it might seem.",
+     "我们选了最直接的设计——一个长期存活的单个大模型会话——结果发现它并没有看上去那么容易变成吞吐瓶颈。"
+    ],
+    [
+     "The reason is that environmental events (the Triggers of Section 3) that arrive during one inference turn queue up and are processed together in the next turn.",
+     "原因在于：在一次推理回合中到达的环境事件（也就是第 3 节所说的触发事件）会排队，并在下一个回合被一起处理。"
+    ],
+    [
+     "The result is <b>batching</b>, and processing the events together adds little overhead:",
+     "结果就是<b>批量合并（batching）</b>，而把事件放在一起处理几乎不增加多少开销："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "When external events arrive at a steady rate, Triggers reach the Router Session one at a time, and each response comes back quickly.",
+      "当外部事件以稳定的速率到达时，触发事件一个接一个进入路由会话，每次响应都很快返回。"
+     ]
+    ],
+    [
+     [
+      "When events arrive in bursts and start to queue at the Router Session, the Triggers that built up during the previous turn are merged automatically and injected together into the next LLM call.",
+      "当事件成串涌入、开始在路由会话处排队时，上一个回合期间积攒下来的触发事件会被自动合并，一起注入下一次大模型调用。"
+     ],
+     [
+      "Because the Router Session only does lightweight interaction and dispatch, each step usually has a long input and a short output.",
+      "由于路由会话只做轻量交互和分派，每一步通常都是长输入、短输出。"
+     ],
+     [
+      "Triggers merged into one LLM API call are computed in parallel during Prefill, so the time per request grows much more slowly than the batch size.",
+      "合并进同一次大模型 API 调用的触发事件会在<b>预填充（Prefill）</b>阶段并行计算，所以单次请求耗时随批量大小的增长要慢得多。<sup class='tn' data-note='N4'>4</sup>"
+     ],
+     [
+      "Up to a point, then, the larger the backlog, the lower the amortized inference time per decision.",
+      "于是一直到某个限度之前，积压越多，平均到每个决策上的推理时间反而越低。"
+     ],
+     [
+      "The limit depends on the context length and on how many Triggers the model can handle accurately in one turn.",
+      "这个限度取决于上下文长度，以及模型在一个回合里能准确处理多少个触发事件。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Section 7.2 quantifies the effect of batching with an experiment.",
+     "第 7.2 节用实验量化了批量合并的效果。"
+    ],
+    [
+     "Combined with subscription and pass-through (Section 3.2) and Chain of Recall (Section 3.3), a single long-lived Router Session keeps the context continuous and is already enough for a team of our current size.",
+     "再配合订阅与直通（第 3.2 节）和回忆链（第 3.3 节），一个长期存活的单一路由会话就能保持上下文连续，并且已经足够支撑我们当前规模的团队。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "If the system grows to the point where one session really cannot keep up, the Router layer can use a multi-stage filtering structure internally, or be split into several sessions by <b>horizontal sharding</b>.",
+     "如果系统增长到单个会话确实扛不住的程度，路由层可以在内部采用多级过滤的结构，或者按<b>水平分片（horizontal sharding）</b>拆成几个会话。"
+    ],
+    [
+     "Its internal design then comes down to the same trade-off between continuity and throughput.",
+     "那样一来，它的内部设计又回到同样的连续性与吞吐量之间的取舍。"
+    ],
+    [
+     "The finer the sharding, the more concurrent throughput the Router layer gets, but the less memory and context the shards share.",
+     "分片越细，路由层拿到的并发吞吐越高，但各分片之间共享的记忆和上下文越少。"
+    ],
+    [
+     "This trade-off will remain until the global memory problem is solved.",
+     "这个取舍会一直存在，直到全局记忆问题被解决。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "2.2 Worker Layer",
+   "zh": "2.2 工作层"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The Worker layer consists of the sessions that execute tasks.",
+     "工作层由执行任务的会话组成。"
+    ],
+    [
+     "Each Worker has an isolated context and a full set of execution tools, and is dedicated to a single task.",
+     "每个工作会话都有隔离的上下文和一整套执行工具，并且专注于单一任务。"
+    ],
+    [
+     "Worker Sessions directly determine the result of each task and the quality of its code, so they usually need the most capable models.",
+     "工作会话直接决定每项任务的结果和代码质量，所以它们通常需要能力最强的模型。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Workers never interact with humans directly.",
+     "工作会话从不直接与人交互。"
+    ],
+    [
+     "Their reasoning process and tool calls stay out of external channels.",
+     "它们的推理过程和工具调用不会进入外部通道。"
+    ],
+    [
+     "Instead, each Worker reports its status to the Router layer, which handles all replies to the user.",
+     "反过来，改由每个工作会话向路由层汇报状态，由路由层统一负责对用户的所有回复。"
+    ],
+    [
+     "This way, the system keeps both its concurrency and the quality of its output, without the confusion of several sessions replying separately.",
+     "这样系统既保住了并发和输出质量，又不会出现几个会话各自回复用户的混乱。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "When tasks run concurrently, each Worker works on its own task, and peer Workers usually do not need to communicate directly.",
+     "任务并发运行时，每个工作会话各自处理自己的任务，同级工作会话之间通常不需要直接通信。"
+    ],
+    [
+     "Conflicts between Workers tend to arise in a shared working environment, such as the same Pull Request.",
+     "工作会话之间的冲突，往往出现在共享的工作环境里，比如同一个 Pull Request。"
+    ],
+    [
+     "As long as the Workers involved all subscribe to that environment's Thread, they receive the same event notifications (Section 3.2) and have a chance to spot and resolve the conflict on their own.",
+     "只要相关的工作会话都订阅了那个环境的话题串，它们就会收到同样的事件通知（第 3.2 节），并且有机会自己发现并解决冲突。"
+    ],
+    [
+     "The Router layer relays the few cases that need coordination across tasks.",
+     "少数需要跨任务协调的情况，由路由层转达。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Like the Router layer, a Worker does not have to be a single session internally.",
+     "和路由层一样，一个工作会话在内部也不必是单个会话。"
+    ],
+    [
+     "For a complex task, a Worker can create subagents or be an Agent Team itself, and this is transparent to the Router layer above it.",
+     "面对复杂任务时，一个工作会话可以创建子智能体，或者它本身就是一个 Agent Team，而这对上层的路由层是透明的。"
+    ],
+    [
+     "The same structure fits code collaboration, where independent tasks such as reproducing issues, reviewing Pull Requests, and developing features can proceed at once without blocking each other.",
+     "同样的结构也契合代码协作：复现问题、评审 Pull Request、开发功能这些彼此独立的任务可以同时推进，互不阻塞。"
+    ],
+    [
+     "It also fits personal agent scenarios, even though a personal agent usually offers only a single chat page.",
+     "它也契合个人智能体场景，尽管个人智能体通常只提供一个聊天页面。"
+    ],
+    [
+     "When a user discusses several topics at once in that chat, the page keeps the conversation continuous.",
+     "当用户在那一个聊天里同时讨论几个话题时，页面上保持对话的连续。"
+    ],
+    [
+     "Meanwhile, the backend can dispatch a separate Worker for each topic to work on tasks and draft replies in parallel.",
+     "与此同时，后端可以为每个话题分别派出一个工作会话来并行推进任务、起草回复。"
+    ]
+   ]
+  }
+ ]
+}

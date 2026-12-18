@@ -1,0 +1,107 @@
+{
+  "title_en": "Introducing advanced tool use on the Claude Developer Platform",
+  "title_zh": "高级工具调用：何时发现、何时交给代码",
+  "subtitle_zh": "Anthropic 发布三项测试版能力：按需发现工具的 Tool Search Tool、把多步调用交给代码的 Programmatic Tool Calling、用实例补齐 schema 说不清的 Tool Use Examples。",
+  "source_url": "https://www.anthropic.com/research/advanced-tool-use",
+  "published": "2025-11-24",
+  "org_en": "Bin Wu · Anthropic",
+  "read_min": 14,
+  "overview_title_zh": "60 秒速览：这篇文章在说什么",
+  "overview_zh": [
+    "**一句话结论**：当工具有成百上千种时，瓶颈不只是模型能力：工具定义会挤占上下文、每个中间结果都要过一次推理、JSON Schema 也说不清参数惯例。Anthropic 用三项互补的能力分别修这三处。",
+    "**按需发现**：Tool Search Tool 让你给绝大多数工具标上 defer_loading: true；Claude 先搜索，再把匹配到的工具定义展开进上下文。原文示例把上下文占用从约 77K token 降到约 8.7K；MCP 评测里 Opus 4 从 49% 升到 74%，Opus 4.5 从 79.5% 升到 88.1%。",
+    "**交给代码**：Programmatic Tool Calling 让 Claude 写 Python 编排多次工具调用，中间结果在代码执行环境里处理，只有最终结果回到上下文。原文报告复杂研究任务的平均 token 用量从 43,588 降到 27,297（减少 37%），并减少模型往返。",
+    "**示例补位**：Tool Use Examples 在工具定义里放 1-5 个真实调用样例，示范格式、嵌套结构和可选参数的组合；原文内部测试称复杂参数处理的准确率从 72% 提升到 90%。",
+    "**怎么选**：先解决最大的瓶颈——工具定义撑爆上下文用 Tool Search Tool，中间结果污染上下文用 Programmatic Tool Calling，参数错误多就用 Tool Use Examples。三项功能互补，但都有额外开销和各自的适用边界（原文每节末尾都列了「何时用」）。",
+    "**时效提醒**：这是 2025-11-24 的发布文章，文中三项功能当时都是 beta；API 版本号与接入方式请以当前官方文档为准。"
+  ],
+  "overview_foot_zh": "读法建议：先扫一遍每节要点和配图，再挑你当前卡住的那一节精读；「什么时候用」列表直接给的是原文的取舍条件。若要动手接入，直接看 Getting started 的代码与文末文档。",
+  "compare_zh": {
+    "left_title": "没有这三项功能时（原文对照）",
+    "left_items": [
+      "所有工具定义都预先加载进上下文",
+      "每个工具调用都要一整轮推理，中间结果全部回到上下文",
+      "只靠 JSON Schema 定义结构合法性"
+    ],
+    "right_title": "本文的三项功能",
+    "right_items": [
+      "Tool Search Tool：工具按需发现，只展开当前需要的定义",
+      "Programmatic Tool Calling：用代码编排多步调用，只把最终结果送回模型",
+      "Tool Use Examples：用真实调用示例补 schema 说不清的用法"
+    ],
+    "foot_zh": "对照表由译者按原文整理，不是原文自带的表格；三项功能可组合，先解决最大的瓶颈。"
+  },
+  "notes": [
+    {
+      "title_zh": "「they」指谁",
+      "body_zh": "原句以目的状语 To build effective agents 开头，主句的 they 没有明说先行词；按上下文应指用 Claude 构建的智能体（或搭建它们的开发者）。译文把主语补成「它们」，指智能体。",
+      "id": "N1"
+    },
+    {
+      "title_zh": "JSON Schema 管什么、不管什么",
+      "body_zh": "JSON Schema 是描述 JSON 数据结构的标准格式：能规定字段类型、哪些必填、可选值枚举。但它表达不了「什么时候该带可选字段」「哪些字段值彼此相关」这类使用惯例——本文第三节的 Tool Use Examples 正是来补这层。",
+      "id": "N2"
+    },
+    {
+      "title_zh": "两个只差一个词的工具名",
+      "body_zh": "notification-send-user 与 notification-send-channel 只差最后一个词：发给某个用户，还是发到某个频道。这类名字靠搜索或模型直觉都容易选错，所以原文强调「选错工具」是最常见的失败之一，也提醒工具的名称和描述要写清楚。",
+      "id": "N3"
+    },
+    {
+      "title_zh": "为什么延迟加载不破坏提示缓存",
+      "body_zh": "提示缓存要求请求的前缀尽量保持稳定。被 defer_loading 延迟的工具定义一开始就不在提示里，所以初始前缀不变、仍可命中缓存；等 Claude 搜索到某个工具，它的完整定义才作为后续内容加入上下文。原文把「deferred tools are excluded from the initial prompt entirely」当作关键。",
+      "id": "N4"
+    },
+    {
+      "title_zh": "BM25 与 embeddings 各是什么",
+      "body_zh": "BM25 是一种经典的关键词检索算法：按查询词与文档的匹配程度打分。正则（regex）适合写精确模式，BM25 适合自然语言查询，嵌入（embeddings）则按语义相似度找工具。原文说前两种平台开箱提供，第三种可以自己实现。",
+      "id": "N5"
+    },
+    {
+      "title_zh": "ROI 在这里指什么",
+      "body_zh": "ROI（return on investment，投资回报率）。这里不是财务指标：搜索多了一步、会增加延迟，只有当省下的上下文与提升的准确率抵得上这一步延迟时，才值得启用。",
+      "id": "N6"
+    },
+    {
+      "title_zh": "为什么「交给代码」能省推理",
+      "body_zh": "自然语言工具调用每调用一次都要一整轮模型推理，结果再回到上下文。让 Claude 写一段代码把多次调用串起来，模型只需写一次代码、看一次最终输出——原文后面说 20+ 次工具调用可以省掉 19+ 轮推理。",
+      "id": "N7"
+    },
+    {
+      "title_zh": "Code Execution tool 和沙箱",
+      "body_zh": "这里说的 Code Execution tool 是 Anthropic 提供的沙箱化代码执行环境，负责运行 Claude 写出的编排脚本。脚本调用你的工具时会暂停，API 以 caller 字段把请求发给你；你回传结果后脚本继续。工具结果在脚本里处理，不进入 Claude 的上下文。",
+      "id": "N8"
+    },
+    {
+      "title_zh": "PTC 是什么的缩写",
+      "body_zh": "PTC = Programmatic Tool Calling，程序化工具调用。原文从这一条的 Token savings 起用这个缩写。",
+      "id": "N9"
+    },
+    {
+      "title_zh": "SLA 与 kebab-case",
+      "body_zh": "SLA（service-level agreement，服务级别协议）常约定响应或解决的时限；示例里 sla_hours 越小，意味着 SLA 越紧、越紧急。kebab-case 指用小写字母加短横线连接单词的命名法，例如 feature-request。",
+      "id": "N10"
+    },
+    {
+      "title_zh": "beta 与版本时效",
+      "body_zh": "原文发布于 2025-11-24，三项功能当时都是 beta，要加 beta 请求头并把对应工具定义放进请求。API 版本号、模型名与支持范围会随平台更新（文末文档已出现比原文更新的版本号）；接入前请对照当前官方文档。",
+      "id": "N11"
+    }
+  ],
+  "typos": [
+    {
+      "quote_en": "GIA benchmarks",
+      "body_zh": "原文正文与链接文字写作 GIA benchmarks，链接指向的 arXiv 论文标题是 GAIA: a benchmark for General AI Assistants（arXiv:2311.12983）——应为 GAIA 之误。英文照录，译文保留 GIA 并在此备案。"
+    }
+  ],
+  "foot_zh": "原文 © Anthropic，作者 Bin Wu，2025-11-24。本页为英中逐句对照的学习用译本；速览、对照表、要点、术语卡、图解与译注为译者所加，原文没有。",
+  "link_stats": {
+    "refs": 9,
+    "images": 3
+  },
+  "cover": {
+    "asset": "cover.webp",
+    "alt": "原文题图：蓝底上排列着深绿色小方格，三块大方格分别为绿色、橙色和红色。",
+    "caption_zh": "原文题图（Anthropic 文章页头图）：一幅像素方格风格的抽象插画，与正文的具体内容无关。"
+  }
+}

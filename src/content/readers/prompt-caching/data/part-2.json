@@ -1,0 +1,31 @@
+{
+  "id": "messages",
+  "num": "02",
+  "level": 2,
+  "head_en": "Use messages for updates",
+  "head_zh": "用消息传递更新",
+  "gist_zh": "信息过期时，改提示词会造成缓存未命中。正确做法是在下一轮的用户消息或工具结果里带一个 <system-reminder> 标签，把新信息交给模型。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "There may be times when the information you put in your prompt becomes out of date, for example if you have the time or if the user changes a file.",
+          "有时你放进提示词的信息会过期，比如你放了当前时间，或者用户改了一个文件。"
+        ],
+        [
+          "It may be tempting to update the prompt, but that would result in a cache miss and could end up being quite expensive for the user.",
+          "把提示词更新一下很诱人，但那会造成缓存未命中，对用户来说可能相当贵。"
+        ],
+        [
+          "Consider if you can pass in this information via messages in the agent’s next turn instead.",
+          "可以先想想：能不能在智能体的下一轮里，用消息把这些信息传进去？"
+        ],
+        [
+          "In Claude Code, we add a system-reminder tag in the next user message or tool result with the updated information for the model, which helps preserve the cache.",
+          "在 Claude Code 里，我们在下一条用户消息或工具结果里加一个 `<system-reminder>` 标签，把更新后的信息带给模型，这样能保住缓存。"
+        ]
+      ]
+    }
+  ]
+}

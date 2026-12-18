@@ -1,0 +1,71 @@
+{
+  "id": "what-is-a-tool",
+  "num": "01",
+  "level": 2,
+  "head_en": "What is a tool?",
+  "head_zh": "什么是工具？",
+  "gist_zh": "工具不是普通的函数调用：它的另一头是非确定性的智能体，可能调用、可能凭常识回答、可能反问，也可能用错。所以别把为人类开发者写的 API 直接搬过来，而要按智能体感知和行动的方式来设计。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "In computing, deterministic systems produce the same output every time given identical inputs, while <em>non-deterministic</em> systems—like agents—can generate varied responses even with the same starting conditions.",
+          "在计算领域，确定性系统只要给定相同的输入，每次都会产生相同的输出；而<em>非确定性</em>系统——比如智能体——即便从相同的初始条件出发，也可能给出不同的回应。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "When we traditionally write software, we’re establishing a contract between deterministic systems.",
+          "在传统软件开发中，我们建立的是一份确定性系统之间的契约。"
+        ],
+        [
+          "For instance, a function call like getWeather(“NYC”) will always fetch the weather in New York City in the exact same manner every time it is called.",
+          "例如，调用 getWeather(“NYC”) 这样的函数时，无论调用多少次，它总是会以完全相同的方式获取纽约市的天气。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Tools are a new kind of software which reflects a contract between deterministic systems and non-deterministic agents.",
+          "工具是一类新的软件，它体现的是确定性系统与非确定性智能体之间的契约。"
+        ],
+        [
+          "When a user asks <span class='typo' data-typo='1'>\"Should I bring an umbrella today?,”</span> an agent might call the weather tool, answer from general knowledge, or even ask a clarifying question about location first.",
+          "当用户问“今天要不要带伞？”时，智能体可能会调用天气工具，可能凭通用知识作答，甚至可能先追问一句你在哪里。"
+        ],
+        [
+          "Occasionally, an agent might hallucinate or even fail to grasp how to use a tool.",
+          "偶尔，智能体也可能会产生幻觉，甚至根本没弄明白该怎么用某个工具。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "This means fundamentally rethinking our approach when writing software for agents: instead of writing tools and <a data-link='L2'>MCP servers</a> the way we’d write functions and APIs for other developers or systems, we need to design them for agents.",
+          "这意味着，为智能体写软件时，我们要从根本上重新思考自己的做法：不再像给其他开发者或系统写函数和 API 那样去写工具和 <a data-link='L2'>MCP 服务器</a>，而是要为智能体而设计。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Our goal is to increase the surface area over which agents can be effective in solving a wide range of tasks by using tools to pursue a variety of successful strategies.",
+          "我们的目标，是扩大智能体能够有效解决问题的范围——让它们能借助工具采取各种各样成功的策略，去应对广泛的任务。"
+        ],
+        [
+          "Fortunately, in our experience, the tools that are most “ergonomic” for agents also end up being surprisingly intuitive to grasp as humans.",
+          "好在，以我们的经验，那些对智能体来说最“顺手”（ergonomic）的工具，最终也往往出人意料地容易让人类凭直觉掌握。"
+        ]
+      ]
+    }
+  ]
+}

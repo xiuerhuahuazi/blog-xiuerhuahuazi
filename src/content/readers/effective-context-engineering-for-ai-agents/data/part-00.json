@@ -1,0 +1,47 @@
+{
+ "id": "intro",
+ "num": "00",
+ "level": 0,
+ "gist_zh": "提示工程关心「怎么写提示词」，上下文工程关心「这一轮模型能看到哪些 token」。作者把上下文看作有限资源：LLM 的注意力预算有限，上下文变长会让召回变差（context rot）。要构建可驾驭的智能体，就得在每一轮从不断膨胀的信息里，挑出最小但信号最强的那一组 token。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "After a few years of prompt engineering being the focus of attention in applied AI, a new term has come to prominence: <b>context engineering</b>.",
+     "在应用 AI 领域，提示工程占据焦点的几年之后，一个新的术语开始崭露头角：<b>上下文工程</b>（context engineering）。"
+    ],
+    [
+     "Building with language models is becoming less about finding the right words and phrases for your prompts, and more about answering the broader question of “what configuration of context is most likely to generate our model’s desired behavior?<span class='typo' data-typo='0'>\"</span>",
+     "用语言模型构建应用，越来越不在于为你的提示词找到对的字句，而在于回答一个更宽的问题：「什么样的上下文配置，最有可能让我们的模型产生期望的行为？」"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Context</b> refers to the set of tokens included when sampling from a large-language model (LLM).",
+     "<b>上下文</b>指的是在从大语言模型（LLM）采样时纳入的那一组 token。"
+    ],
+    [
+     "The <b>engineering</b> problem at hand is optimizing the utility of those tokens against the inherent constraints of LLMs in order to consistently achieve a desired outcome.",
+     "这里要解决的<b>工程</b>问题是：在 LLM 固有的约束之下，优化这些 token 的效用，以稳定地达成想要的结果。"
+    ],
+    [
+     "Effectively wrangling LLMs often requires <i>thinking in context</i> — in other words: considering the holistic state available to the LLM at any given time and what potential behaviors that state might yield.",
+     "要有效地驾驭 LLM，往往需要<i>在上下文中思考</i>——换句话说，就是要考虑 LLM 在任意时刻可用的整体状态，以及这个状态可能引出哪些行为。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In this post, we’ll explore the emerging art of context engineering and offer a refined mental model for building steerable, effective agents.",
+     "在这篇文章里，我们会探讨正在成形的上下文工程这门艺术，并给出一个更精细的心智模型，用来构建可驾驭、真正有效的智能体。"
+    ]
+   ]
+  }
+ ]
+}

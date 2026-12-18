@@ -1,0 +1,108 @@
+{
+ "id": "the-graph-is-the-layer-above",
+ "num": "03",
+ "level": 2,
+ "head_en": "The graph is the layer above",
+ "head_zh": "图是上面那一层",
+ "gist_zh": "图 = 节点 + 边；边只在「下游真的读上游输出」时存在，识别假边通常能一次性省下最多的等待。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "A graph is the shape of the work: what runs, what runs at the same time, what waits, what never runs at all, and where results go back.",
+     "图就是工作的组织方式：哪些要运行、哪些要同时运行、哪些要等待、哪些根本不运行，以及结果要回传到哪里。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Two things and nothing else.",
+     "只有两样东西，别无其他。"
+    ],
+    [
+     "A node is a unit of work: one bounded job, one input in, one output out.",
+     "节点就是一个工作单元：一项边界明确的任务，一个输入进来，一个输出出去。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "An edge is a dependency, this node's output feeds that node's input.",
+     "边就是依赖关系，这个节点的输出会成为那个节点的输入。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The mistake behind every unnecessary wait is treating \"and then\" as an edge.",
+     "每一次不必要的等待，背后的错误都是把“然后”当成了一条边。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Summarize the file and then check the weather has no edge between them.",
+     "“总结文件，然后查看天气”这两个步骤之间没有边。"
+    ],
+    [
+     "The weather does not consume the summary.",
+     "查看天气不会用到摘要。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Those are two independent nodes that a linear script chained, and the chaining came from the order you typed them.",
+     "这是两个独立的节点，被线性脚本串在了一起，而串联的依据只是你输入它们的顺序。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "So run this on every arrow in a pipeline you already have: does the next step actually read the previous step's output?",
+     "所以，检查一下现有流水线中的每一个箭头：下一步真的会读取上一步的输出吗？"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "If you cannot name the variable that crosses, there is no edge, and the wait is pure waste.",
+     "如果你说不出哪个变量沿着箭头传递，那就没有边，等待纯粹是在浪费时间。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Most chains have two or three arrows like that, and finding them is usually the largest single speedup available.",
+     "大多数链条中都有两三个这样的箭头，找出它们通常就能带来最大的单项提速。"
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "s": [
+    [
+     "The full breakdown of all five layers, in the order they matter, is here: agent-layers.vercel.app",
+     "这里按重要性顺序详细解析了全部五个层次：agent-layers.vercel.app"
+    ]
+   ]
+  }
+ ]
+}

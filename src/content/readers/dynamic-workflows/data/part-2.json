@@ -1,0 +1,40 @@
+{
+  "id": "how",
+  "num": "02",
+  "level": 2,
+  "head_en": "How dynamic workflows work",
+  "head_zh": "动态工作流怎么运作",
+  "gist_zh": "动态工作流就是一个 JavaScript 文件，里面的 agent() 派生单个子智能体，parallel() 与 pipeline() 把调用组合起来；它还能替每个智能体挑模型、决定是否隔离到独立 worktree，被打断后可以续跑。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Dynamic workflows execute a javascript file with a few special functions that help spawn and coordinate <a data-link='L8'>subagents</a>:",
+          "动态工作流执行的是一个 JavaScript 文件，其中有几个特殊函数，用来派生和协调<a data-link='L8'>子智能体</a>："
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig1"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Dynamic workflows also include standard JavaScript functions like JSON, Math, and Array, to help process data.",
+          "动态工作流里也能用标准 JavaScript 函数，比如 JSON、Math 和 Array，用来处理数据。"
+        ],
+        [
+          "It’s particularly useful to know that dynamic workflows can decide which models an agent uses and whether subagents are run in their own worktree, allowing Claude to choose the intelligence level and isolation needed.",
+          "值得特别知道的一点：动态工作流可以决定每个智能体用哪个模型，以及子智能体是否各自跑在独立的 worktree 里——让 Claude 自己选所需的智能水平和隔离程度。"
+        ],
+        [
+          "If a workflow is interrupted, for example by user action or quitting the terminal, resuming the session will allow the workflow to pick up where it left off.",
+          "如果工作流被打断（比如用户操作或关掉终端），恢复会话后工作流会从断点继续。"
+        ]
+      ]
+    }
+  ]
+}

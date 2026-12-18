@@ -1,0 +1,61 @@
+{
+ "id": "how-everything-fits-together",
+ "num": "03",
+ "level": 2,
+ "head_en": "How everything fits together",
+ "head_zh": "五个原语如何扣在一起",
+ "gist_zh": "把五个原语放回一张图：定时器与收件箱启动运行，运行在会话里用记忆与权限，发件箱把话送出去，用户的回答再变成事件。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Here is how the five primitives fit together:",
+     "这五个原语的协作方式如下："
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig7"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Every run starts with an event from the inbox, whether it’s a user message, a webhook, or a timer.",
+     "每次运行都由收件箱中的一个事件触发，无论它是用户消息、webhook，还是定时器事件。"
+    ],
+    [
+     "When the worker picks up an event, it kicks off a run and wakes the agent in a new or existing session.",
+     "当工作进程接收到一个事件时，它会启动一次运行，并在新的或现有的会话中唤醒智能体。"
+    ],
+    [
+     "The agent reads its memory to get a baseline, works within its permissions to take actions, and then updates its memory with anything it has learned.",
+     "智能体读取记忆以了解基本情况，在其权限范围内采取行动，然后将学到的内容更新到记忆中。"
+    ],
+    [
+     "Once the run is finished, the agent pushes a row to the outbox, and the dispatcher delivers the message to the user.",
+     "运行结束后，智能体向发件箱写入一条记录，分发器再将消息投递给用户。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Together, these form a cycle.",
+     "这些环节共同构成一个循环。"
+    ],
+    [
+     "A run can set a timer that wakes the agent again later, and when the user replies to a message, their answer comes back as an event in the inbox.",
+     "一次运行可以设置一个定时器，在稍后再次唤醒智能体；当用户回复消息时，回复会作为一个事件回到收件箱中。"
+    ],
+    [
+     "Each run is brief, but the cycle keeps going indefinitely, and that’s what makes the agent feel like it’s always on.",
+     "每次运行都很短暂，但这个循环会持续不断地进行，这正是智能体让人感觉始终在线的原因。"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "figures": [
+  {
+   "id": "fig1",
+   "alt_en": "The multi-agent architecture in action: user queries flow through a lead agent that creates specialized subagents to search for different aspects in parallel.",
+   "title_zh": "Research 的高层架构：主导者、子智能体、记忆与引用",
+   "caption_zh": "左边 Claude.ai chat 里用户提出查询，请求进入右边 Multi-agent research system：Lead agent（编排器）分析后派出多个 Search subagent 并行搜索，再由 Citations subagent 处理引用；Memory 与主导者双向相连。",
+   "how_to_read": [
+    "先认左右两大框：左边是 Claude.ai chat（入口），右边是 Multi-agent research system（正文讲的那套系统）；User request 从左进，Final report 从右出。",
+    "中间是 Lead agent (orchestrator)。框里列着它的工具：search tools + MCP tools + memory + run_subagent + complete_task——派子智能体靠 run_subagent，收工靠 complete_task。",
+    "下方三个 Search subagent 各带一条回环箭头，表示它们自己反复调搜索工具；与主导者之间的箭头是双向的：任务下发，结果回传。",
+    "右上角 Memory 与主导者双向相连：它能读也能写；左边的 Citations subagent 只有一条从主导者指向它的单向箭头——主导者把结果交给它处理引用。",
+    "看左框里的原始需求：列出 2025 年美国做 AI 智能体的公司，至少 100 家，每家给名称、网站、产品、描述、智能体类型与行业——正是正文说的「拆成并行子任务」。"
+   ],
+   "takeaway_zh": "主导者拆题、子智能体并行查、引用子智能体管出处——分头找证据，再汇成一份报告。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig2",
+   "alt_en": "Process diagram showing the complete workflow of our multi-agent Research system. When a user submits a query, the system creates a LeadResearcher agent that enters an iterative research process. The LeadResearcher begins by thinking through the approach and saving its plan to Memory to persist the context, since if the context window exceeds 200,000 tokens it will be truncated and it is important to retain the plan. It then creates specialized Subagents (two are shown here, but it can be any number) with specific research tasks. Each Subagent independently performs web searches, evaluates tool results using interleaved thinking, and returns findings to the LeadResearcher. The LeadResearcher synthesizes these results and decides whether more research is needed—if so, it can create additional subagents or refine its strategy. Once sufficient information is gathered, the system exits the research loop and passes all findings to a CitationAgent, which processes the documents and research report to identify specific locations for citations. This ensures all claims are properly attributed to their sources. The final research results, complete with citations, are then returned to the user.",
+   "title_zh": "系统时序图：从用户提问到带引用的报告",
+   "caption_zh": "一张泳道时序图：User 把查询交给 System，System 创建 LeadResearcher；它在 Iterative Research Process 里把计划存进 Memory，派出 Subagent1/2 各自 web_search、think (evaluate)、complete_task，再判断要不要继续；信息足够后交给 CitationAgent 定位引用，把带引用的报告交回 User。",
+   "how_to_read": [
+    "先认顶部七条泳道：User、System、LeadResearcher、Subagent1、Subagent2、Memory、CitationAgent——每一列只画自己的动作。",
+    "看绿色大框 Iterative Research Process：LeadResearcher 先 think (plan approach)，把计划 save plan 进 Memory，之后还能 retrieve context 取回。",
+    "中段：create subagent for aspect A / B 之后，两个 Subagent 各自 web_search → think (evaluate) → complete_task，把发现交回。",
+    "框底的 More research needed? 有 Exit loop 和 Continue loop 两条路；接着 complete_task (research result) 把结果交回 System。",
+    "最下面几步：CitationAgent 做 Process documents and research report to identify locations for citations，再 Return report with citations inserted；System Persist results 后把带引用的结果返回 User。"
+   ],
+   "takeaway_zh": "一个循环：想计划、存记忆、派子智能体、综合结果、判断要不要再查；最后才交给引用智能体。",
+   "frame_note_zh": ""
+  },
+  {
+   "id": "fig3",
+   "alt_en": "A Clio embedding plot showing the most common ways people are using the Research feature today. The top use case categories are developing software systems across specialized domains (10%), develop and optimize professional and technical content (8%), develop business growth and revenue generation strategies (8%), assist with academic research and educational material development (7%), and research and verify information about people, places, or organizations (5%).",
+   "title_zh": "Clio 嵌入图：人们都在拿 Research 做什么",
+   "caption_zh": "Clio 把真实使用聚成了这张嵌入点图。原文图注点出最热门的五类用途：软件开发（10%）、专业与技术内容开发优化（8%）、业务增长与营收策略（8%）、学术研究与教育材料（7%）、查证人物地点或组织的信息（5%）。",
+   "how_to_read": [
+    "先看整体：黑色背景上，每一团彩色点是一个语义簇；图中英文标签就是这一簇用法的名字，离得近的簇在语义上更接近。 这是 <a class='lnk' href='https://www.anthropic.com/research/clio' target='_blank' rel='noopener' data-link='L9'>Clio</a> 的嵌入图。",
+    "原文图注列了五类，图上能辨认出其中四类：Develop software systems across specialized domains（10%）、Develop and optimize professional and technical content（8%）、Develop business growth and revenue generation strategies（8%）、Assist with academic research and educational material development（7%）。",
+    "再看别的簇：Translate text or documents between languages、Draft and analyze legal documents and provide regulatory guidance、Analyze financial markets and develop profitable investment strategies——用途远比写代码广。",
+    "原文图注还列了 Research and verify information about people, places, or organizations（5%）；图上没有单独可辨的标签，以原文图注为准。 图注开头的 <a class='lnk' href='https://www.anthropic.com/research/clio' target='_blank' rel='noopener' data-link='L9'>Clio</a> 就是这套隐私保护聚类分析的名字。"
+   ],
+   "takeaway_zh": "Research 的用途远比写代码广：软件、内容、商业、学术、法律、金融都有它的点。",
+   "frame_note_zh": ""
+  }
+ ]
+}

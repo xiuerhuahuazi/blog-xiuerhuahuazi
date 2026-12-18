@@ -1,0 +1,47 @@
+{
+  "id": "launch",
+  "num": "03",
+  "level": 2,
+  "head_en": "Launch week",
+  "head_zh": "发布周",
+  "gist_zh": "结果：30 小时破百万份文档，9 月 22 日过 460 万，20 亿请求只 60 次服务器错误，9 月推生产 629 次、零回滚。排练过的十个故障场景，有七个真的发生了——但修复早已在开关后面等着。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "The service held at launch scale.",
+          "这套服务在发布规模上稳住了。"
+        ],
+        [
+          "The first million docs showed up in about 30 hours, and we were past 4.6 million by September 22.",
+          "第一百万份文档在大约 30 小时里出现，到 9 月 22 日我们已经超过 460 万。"
+        ],
+        [
+          "We rolled prod 629 times in September and never once rolled back.",
+          "9 月里我们向生产推了 629 次，从未回滚过一次。"
+        ],
+        [
+          "Launch week felt weirdly familiar.",
+          "发布周的感觉，莫名地眼熟。"
+        ],
+        [
+          "Claude is great at imagining ways a service can fail and had planned for most of them well before launch.",
+          "Claude 很擅长想象一个服务会怎么挂掉，而且在发布之前，它已经把其中大部分都准备好了。"
+        ],
+        [
+          "Seven of the ten scenarios we’d rehearsed on staging actually happened in prod.",
+          "我们在预发排练过的十个场景里，有七个真的在生产里发生了。"
+        ],
+        [
+          "By then the harness had already put staging through most of it, and Claude had shipped the fixes behind runtime flags.",
+          "到那时，测试载体已经把预发推过其中大部分，Claude 也早把修复放在运行时开关后面发好了。"
+        ],
+        [
+          "When part of the infra ran into pressure, we usually just flipped a flag.",
+          "当某一部分基础设施吃紧时，我们通常只是拧一下开关。"
+        ]
+      ]
+    }
+  ]
+}

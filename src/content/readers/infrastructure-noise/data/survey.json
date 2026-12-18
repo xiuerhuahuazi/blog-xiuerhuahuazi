@@ -1,0 +1,39 @@
+{
+  "source": "infrastructure-noise.html",
+  "generatedAt": "2026-12-18T05:27:10.590Z",
+  "counts": {
+    "figure": 1,
+    "img": 1,
+    "table": 0,
+    "video": 0,
+    "pre": 0,
+    "h2": 6,
+    "h3": 12,
+    "p": 30,
+    "links": {
+      "total": 6,
+      "unique": 6
+    },
+    "article": {
+      "img": 1,
+      "table": 0,
+      "pre": 0,
+      "links": 0
+    }
+  },
+  "rawCounts": {
+    "img": 2,
+    "figure": 1,
+    "extraImg": "cover image (class VYxBBq_CoverImage, alt=Quantifying infrastructure noise in agentic coding evals) — header artwork, not a content figure; put in meta.cover, excluded from figures.json",
+    "linksTotal": 6,
+    "linksUnique": 6,
+    "linksNote": "6 external anchors are outside article body: 1 careers link in the Acknowledgments section + 5 footer social links; body has 0 in-text hyperlinks, so links.json has 0 entries."
+  },
+  "notes": [
+    "原始 HTML 共 2 个 img：figure 内 1 张（fig1, 1920x1080, alt 为空），另 1 张是文章头图（class VYxBBq_CoverImage），放在 meta.cover，不计入正文配图；figures.json 只登记 fig1。",
+    "原始 HTML 的 1 个 figure 与 article.md 的 1 张图一一对应；表格 0、视频 0、pre 0 一致。",
+    "defuddle 重建：defuddle 的 md 丢了 h2「What we recommend」，且未收原始 HTML 的 Acknowledgments 区块（未收入正文）。以原始 HTML 的 article body 逐块重建 data/article.md，补回 h2「What we recommend」；其余文本与 defuddle 的 md 一致（diff 仅此 h2 与文件尾换行）。",
+    "原文正文有 0 个 <a> 超链接（6 个外部锚点全在致谢/页脚），因此 links.json 为 0 条、meta.link_stats.refs=0；未把致谢或页脚链接当正文链接。",
+    "原文笔误 1 处：P14 的「succeed.We replicated」句号后缺空格，按原文照录并以 data-typo 标记备案；不是抽取瑕疵。"
+  ]
+}

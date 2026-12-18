@@ -1,0 +1,90 @@
+{
+  "id": "intro",
+  "num": "",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "开 PR 之后的收尾活为什么总把人拽走，以及 Anthropic 为什么决定把这一段交给三个 agent。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Anyone who has opened a pull request knows how this goes.",
+          "任何开过拉取请求（PR）的人都知道这套流程是怎么走的。"
+        ],
+        [
+          "They start on the next thing, and then the review comes back.",
+          "他们转身去干下一件事，然后评审回来了。"
+        ],
+        [
+          "So they stop, dig back into the old code, push a fix, and wait for the review to run again.",
+          "于是他们停下来，翻回旧代码、推一版修复，再等着评审重跑一遍。"
+        ],
+        [
+          "Then they go find someone to approve it.",
+          "然后还得去找人来批。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "There’s a good reason it works this way.",
+          "这套流程能一直这样，是有原因的。"
+        ],
+        [
+          "Most teams want a person to approve every change, and that’s easy to keep up with when people write every line.",
+          "多数团队希望每一处改动都由人来批，而当每一行都是人写的时候，这个要求不难跟上。"
+        ],
+        [
+          "But a lot of developers build with agents now.",
+          "但现在很多开发者都在用智能体干活。"
+        ],
+        [
+          "On the Claude Code team, <a data-link='L1'>Claude writes most of our code</a>, and we wanted everything after the PR to move that fast too.",
+          "在 Claude Code 团队，<a data-link='L1'>Claude 写了我们大部分代码</a>，于是我们也希望 PR 之后的一切都能以同样的速度往前走。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "That’s why we built <a data-link='L2'>Claude Ship</a>, available today in beta.",
+          "这就是我们做 <a data-link='L2'>Claude Ship</a> 的原因，它今天起以公测形式开放。"
+        ],
+        [
+          "It can review PRs, fix them, and decide what’s ready to merge based on policies each team sets.",
+          "它能审 PR、修 PR，并按每个团队自己写的策略判断哪些改动可以合并。"
+        ],
+        [
+          "Teams stay in control of where it runs and which changes need a person.",
+          "团队仍然掌握它在哪些仓库跑、哪些改动必须由人来定。"
+        ],
+        [
+          "The goal: ship code as fast as teams write it.",
+          "目标就一句：代码写得多快，就能发得多快。"
+        ]
+      ]
+    },
+    {
+      "t": "callout",
+      "s": [
+        [
+          "Eligible Claude Enterprise organizations can claim at least $10,000 in Claude Ship credits to use within 30 days of claiming.",
+          "符合条件的 Claude Enterprise 组织可以领取至少 $10,000 的 Claude Ship 额度，须在领取后 30 天内用完。<sup class='tn' data-note='N1'>1</sup>"
+        ],
+        [
+          "Claim by January 15, 2027.",
+          "领取截止 2027 年 1 月 15 日。"
+        ],
+        [
+          "<a data-link='L3'>Terms apply</a>.",
+          "<a data-link='L3'>条款适用</a>。"
+        ]
+      ]
+    }
+  ]
+}

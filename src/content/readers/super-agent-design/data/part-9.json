@@ -1,0 +1,104 @@
+{
+ "id": "conclusion",
+ "num": "09",
+ "level": 2,
+ "head_en": "9. Conclusion",
+ "head_zh": "9. 结语",
+ "gist_zh": "本文做的是把计算机系统的经典思路搬到智能体系统：两层架构、事件驱动、异步多通道、算存分离、外部看门狗。作者的主张是：单项任务的人为干预会越来越少，真正的瓶颈转向人的注意力，因此系统要替人管会话、同步上下文，让人回到决策与签字确认。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Rather than proposing new theory, this design applies classic engineering ideas from computer systems to building agent systems.",
+     "这篇文章没有提出新理论，而是把计算机系统里的经典工程思路应用到了构建智能体系统上。"
+    ],
+    [
+     "Specific implementations will change as the technology develops, but we believe the system design ideas behind them will remain useful for longer.",
+     "随着技术发展，具体实现会变，但我们相信它们背后的系统设计思路会有更长的生命力。"
+    ],
+    [
+     "Our internal Super-agent instance, built on these ideas and on DeepSeek Harness, is already running continuously.",
+     "我们内部那个建立在这些思路和 DeepSeek Harness 之上的超级智能体实例，已经在持续运行。"
+    ],
+    [
+     "It helps every day with reproducing and fixing issues, responding to code reviews, and developing DeepSeek Harness itself.",
+     "它每天都在帮忙复现和修复问题、回应代码评审，以及开发 DeepSeek Harness 本身。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "As we noted at the start, large models need less and less human intervention on individual tasks, so the bottleneck to further productivity gains is shifting to human attention.",
+     "正如开头所说，大模型在单项任务上需要的人工干预越来越少，于是进一步提升生产效率的瓶颈，正转向人的注意力。"
+    ],
+    [
+     "Together, the two-level architecture, event-driven design, asynchronous multi-channel interaction, compute-storage separation, and an external Watchdog let the system take over the tedious work of managing sessions and syncing context.",
+     "两层架构、事件驱动设计、异步多通道交互、算存分离，再加上一个外部的看门狗，让系统接过了管理会话和同步上下文这些琐碎工作。"
+    ],
+    [
+     "People can then move further up, from execution details to higher-level decisions and sign-off.",
+     "人们于是可以再往上走一步，从执行细节走向更高层的决策和签字确认。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Built this way, an agent is no longer only a chat window that waits for instructions.",
+     "这样构建出来的智能体，不再只是一个等待指令的聊天窗口。"
+    ],
+    [
+     "It becomes an autonomous collaborator that stays online in the digital environments people use.",
+     "它成为一个自主的协作者，常驻在人们使用的数字环境里。"
+    ],
+    [
+     "For individuals, it can be a personal agent that helps with daily tasks across devices.",
+     "对个人来说，它可以是一个跨设备帮忙处理日常事务的个人智能体。"
+    ],
+    [
+     "For teams, it becomes part of the R&D workflow, taking on tasks and moving them forward.",
+     "对团队来说，它成为研发工作流的一部分，接过任务并把它推进下去。"
+    ],
+    [
+     "We believe that as models and system architectures evolve together, this more autonomous way of working could become the norm in human-agent collaboration.",
+     "我们相信，随着模型与系统架构一起演进，这种更自主的工作方式可能成为人机协作的常态。"
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "s": [
+    [
+     "Parts of the design in this article are implemented in <a data-link='L2'>dsh-superagent-prototype</a>.",
+     "本文的部分设计实现在 <a data-link='L2'>dsh-superagent-prototype</a> 里。"
+    ],
+    [
+     "This plugin is only a prototype for validating the technical approach, not an official DeepSeek product.",
+     "这个插件只是用于验证技术路线的原型，不是 DeepSeek 的官方产品。"
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "s": [
+    [
+     "Author & Acknowledgements",
+     "作者与致谢"
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "s": [
+    [
+     "This article is based on shared work by the DeepSeek Harness team. Yujia Qiao implemented the system and wrote the article. Huanqi Cao, Zui Chen, Xieting Chu, Tianyi Cui, Shiyuan Feng, Yudong Han, Kexin Liu, Shichun Liu, Gesi Luo, Yifan Shi, Tongrui Xiong, Hanxiang Xu, C.C. Yu, Ziya Zhang, F. Zhou, and others took part in reviews and discussions and gave feedback. Both the system and this article owe much to the team's daily exchanges and the experience it has built up.",
+     "本文基于 DeepSeek Harness 团队的共同工作。Yujia Qiao 实现了系统并撰写了本文。Huanqi Cao、Zui Chen、Xieting Chu、Tianyi Cui、Shiyuan Feng、Yudong Han、Kexin Liu、Shichun Liu、Gesi Luo、Yifan Shi、Tongrui Xiong、Hanxiang Xu、C.C. Yu、Ziya Zhang、F. Zhou 等人参与了评审、讨论并给出了反馈。系统与本文都大大受益于团队的日常交流以及它积累起来的经验。"
+    ]
+   ]
+  }
+ ]
+}

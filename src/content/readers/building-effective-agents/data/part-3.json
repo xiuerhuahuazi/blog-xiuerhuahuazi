@@ -1,0 +1,91 @@
+{
+  "id": "frameworks",
+  "num": "03",
+  "level": 2,
+  "head_en": "When and how to use frameworks",
+  "head_zh": "何时以及如何使用框架",
+  "gist_zh": "框架省去调用 LLM、定义解析工具、串联调用等底层样板，却也常加一层让提示词与回复不透明的抽象，甚至诱使你在简单方案够用时加复杂度。建议先直接用 LLM API；要用框架就弄懂底层代码——原文还列了四个框架与示例手册——注意这些名字来自 2026-10-09 更新版页面，不是 2024 年初版。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "There are many frameworks that make agentic systems easier to implement, including:",
+          "有许多框架能让智能体系统更容易实现，包括："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "The <a data-link='L3'>Claude Agent SDK</a>;",
+            "<a data-link='L3'>Claude Agent SDK</a>；"
+          ]
+        ],
+        [
+          [
+            "<a data-link='L4'>Strands Agents SDK by AWS</a>;",
+            "<a data-link='L4'>AWS 的 Strands Agents SDK</a>；"
+          ]
+        ],
+        [
+          [
+            "<a data-link='L5'>Rivet</a>, a drag and drop GUI LLM workflow builder; and",
+            "<a data-link='L5'>Rivet</a>，一个拖拽式的 GUI LLM 工作流构建器；以及"
+          ]
+        ],
+        [
+          [
+            "<a data-link='L6'>Vellum</a>, another GUI tool for building and testing complex workflows.",
+            "<a data-link='L6'>Vellum</a>，另一个用于构建和测试复杂工作流的 GUI 工具。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "These frameworks make it easy to get started by simplifying standard low-level tasks like calling LLMs, defining and parsing tools, and chaining calls together.",
+          "这些框架简化了调用 LLM、定义与解析工具、把多次调用串联起来等标准底层任务，让上手变得容易。"
+        ],
+        [
+          "However, they often create extra layers of abstraction that can obscure the underlying prompts and responses, making them harder to debug.",
+          "不过，它们往往会加上额外的抽象层，这可能遮蔽底层的提示词与回复，让调试更困难。"
+        ],
+        [
+          "They can also make it tempting to add complexity when a simpler setup would suffice.",
+          "它们还会让人忍不住在更简单的配置就足够时，仍然去增加复杂度。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "We suggest that developers start by using LLM APIs directly: many patterns can be implemented in a few lines of code.",
+          "我们建议开发者从直接使用 LLM API 开始：很多模式用几行代码就能实现。"
+        ],
+        [
+          "If you do use a framework, ensure you understand the underlying code.",
+          "如果你确实要用框架，请确保你理解底层代码。"
+        ],
+        [
+          "Incorrect assumptions about what’s under the hood are a common source of customer error.",
+          "对底层机制的错误假设，是客户出错的常见来源。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "See our <a data-link='L7'>cookbook</a> for some sample implementations.<sup class='tn' data-note='N3'>3</sup>",
+          "一些示例实现请参阅我们的<a data-link='L7'>示例手册</a>。<sup class='tn' data-note='N3'>3</sup>"
+        ]
+      ]
+    }
+  ]
+}

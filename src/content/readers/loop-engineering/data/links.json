@@ -1,0 +1,341 @@
+{
+ "links": [
+  {
+   "id": "L1",
+   "anchor_en": "loopcraft: the art of stacking loops",
+   "anchors_zh": [
+    "「loopcraft：堆叠循环的艺术」",
+    "loopcraft"
+   ],
+   "url": "https://latent.space/p/loopcraft/",
+   "site": "latent.space",
+   "title_en": "Loopcraft: The Art of Stacking Loops",
+   "title_zh": "Loopcraft：堆叠循环的艺术",
+   "what_zh": "swyx 在 Latent Space 的文章：把「循环」当作设计对象，一层层叠起来搭智能体。",
+   "why_zh": "本文的整个框架来自这篇；正文只借了标题，读原文能拿到「为什么可以叠、怎么叠」的论证。",
+   "tier": "必读",
+   "order": 1,
+   "access": "redirect",
+   "digest_zh": "文章把智能体系统看成一摞可嵌套的循环：内层负责行动，外层负责验证、触发和改进。关键不是某一层多强，而是层与层如何咬合、外层如何改写内层。",
+   "key_points_zh": [
+    "loopcraft = 把 loop 当设计对象",
+    "循环可以叠加而不是替换",
+    "外层循环能改写内层配置"
+   ],
+   "access_note_zh": "原文里给的 /p/ainews-loopcraft-the-art-of-stacking 已 404，卡片改用作者现在的页面 /p/loopcraft/。"
+  },
+  {
+   "id": "L2",
+   "anchor_en": "create_agent",
+   "anchors_zh": [
+    "create_agent"
+   ],
+   "url": "https://docs.langchain.com/oss/python/langchain/agents",
+   "site": "docs.langchain.com",
+   "title_en": "Agents — Docs by LangChain",
+   "title_zh": "Agents：create_agent 文档",
+   "what_zh": "LangChain 里创建智能体的入口：给模型、给工具，得到一个能跑的循环。",
+   "why_zh": "正文第一层循环的落地实现就是它；文档还讲了 prompt、工具、中间件怎么共同构成运行框架。",
+   "tier": "必读",
+   "order": 2,
+   "access": "ok",
+   "digest_zh": "官方把智能体定义为「模型在循环里调用工具直到任务完成」，并强调运行框架（prompt、工具、middleware）决定行为边界。",
+   "key_points_zh": [
+    "最小智能体 = 模型 + 工具 + 循环",
+    "运行框架决定行为",
+    "与后续中间件、钩子衔接"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L3",
+   "anchor_en": "Tools",
+   "anchors_zh": [
+    "工具"
+   ],
+   "url": "https://docs.langchain.com/oss/python/langchain/tools",
+   "site": "docs.langchain.com",
+   "title_en": "Tools — Docs by LangChain",
+   "title_zh": "Tools：工具文档",
+   "what_zh": "给智能体定义可调用工具的方式：取实时数据、执行代码、查数据库、对外部系统动手。",
+   "why_zh": "第一层循环里，模型之所以能「采取行动」，靠的就是工具；这一段正文只一句话带过。",
+   "tier": "背景",
+   "order": 4,
+   "access": "ok",
+   "digest_zh": "工具是模型与外部世界之间的动作接口；文档讲工具的描述、参数 schema、调用与错误处理。",
+   "key_points_zh": [
+    "工具 = 动作接口",
+    "schema 影响调用准确率"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L4",
+   "anchor_en": "LLM as a judge",
+   "anchors_zh": [
+    "LLM 当裁判"
+   ],
+   "url": "https://docs.langchain.com/langsmith/llm-as-judge",
+   "site": "docs.langchain.com",
+   "title_en": "How to define an LLM-as-a-judge evaluator",
+   "title_zh": "如何定义 LLM 裁判",
+   "what_zh": "用一个大模型按给定标准给另一个模型的输出打分。",
+   "why_zh": "正文说评分器可以「确定性」也可以「智能体式」，LLM 裁判就是后者最典型的例子。",
+   "tier": "背景",
+   "order": 5,
+   "access": "ok",
+   "digest_zh": "LLM 裁判适合「没有唯一正确答案、但有明确标准」的任务；文档给评分标准、样例与偏差控制的写法。",
+   "key_points_zh": [
+    "适合主观但有标准的任务",
+    "标准要写成可逐条检查的 rubric"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L5",
+   "anchor_en": "RubricMiddleware",
+   "anchors_zh": [
+    "RubricMiddleware"
+   ],
+   "url": "https://docs.langchain.com/oss/python/deepagents/rubric",
+   "site": "docs.langchain.com",
+   "title_en": "Grading rubrics — Docs by LangChain",
+   "title_zh": "评分量表（RubricMiddleware）",
+   "what_zh": "按评分量表反复迭代、直到达标的中间件。",
+   "why_zh": "第二层验证循环的现成实现；正文把它和 after_agent 钩子并列为两种接法。",
+   "tier": "必读",
+   "order": 3,
+   "access": "ok",
+   "digest_zh": "把「好」写成 rubric，让评分器逐轮打分；不达标就把反馈送回模型重试，直到通过或耗尽预算。",
+   "key_points_zh": [
+    "rubric = 可检查的标准",
+    "不达标自动带反馈重试"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L6",
+   "anchor_en": "cron schedules",
+   "anchors_zh": [
+    "cron 定时任务"
+   ],
+   "url": "https://docs.langchain.com/langsmith/cron-jobs",
+   "site": "docs.langchain.com",
+   "title_en": "Use cron jobs — Docs by LangChain",
+   "title_zh": "使用 cron 定时任务",
+   "what_zh": "LangSmith 里按时间表触发智能体运行。",
+   "why_zh": "第三层事件驱动循环最常见的触发方式之一。",
+   "tier": "背景",
+   "order": 6,
+   "access": "ok",
+   "digest_zh": "用 cron 表达式给部署好的智能体排期；文档讲时区、调度与运行记录。",
+   "key_points_zh": [
+    "时间触发",
+    "部署后才有意义"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L7",
+   "anchor_en": "webhooks",
+   "anchors_zh": [
+    "webhook"
+   ],
+   "url": "https://docs.langchain.com/langsmith/use-webhooks",
+   "site": "docs.langchain.com",
+   "title_en": "Use webhooks — Docs by LangChain",
+   "title_zh": "使用 webhook",
+   "what_zh": "LangSmith 的出站 webhook：某次运行完成后，向外部服务发 POST 回调。",
+   "why_zh": "正文说的是「webhook 到达」触发智能体（入站）；这篇文档讲的是反方向（出站通知），读的时候别混。",
+   "tier": "背景",
+   "order": 7,
+   "access": "ok",
+   "digest_zh": "文档介绍运行完成后的出站 POST：指定回调地址、配置鉴权头、管理重试。另有 automation webhooks，同样由 LangSmith 向外部端点发 POST，只是触发条件改成规则匹配运行或会话——两者都不是「外部事件打进 LangSmith」。",
+   "key_points_zh": [
+    "方向：LangSmith → 外部服务",
+    "触发点：某次运行完成",
+    "与正文的入站事件方向相反"
+   ],
+   "access_note_zh": "文档标题 Use webhooks，正文明确是 outbound webhook requests。"
+  },
+  {
+   "id": "L8",
+   "anchor_en": "openclaw",
+   "anchors_zh": [
+    "openclaw"
+   ],
+   "url": "https://docs.openclaw.ai/gateway/heartbeat",
+   "site": "docs.openclaw.ai",
+   "title_en": "Heartbeat migration — OpenClaw",
+   "title_zh": "openclaw 的 heartbeat（已迁移）",
+   "what_zh": "原文引用的「heartbeat」用法：定时唤醒智能体，让它变成常在线、主动干活的助手。",
+   "why_zh": "正文把它当作 cron 在实践中的流行例子；但这条链接的内容已经变了。",
+   "tier": "可选",
+   "order": 8,
+   "access": "ok",
+   "digest_zh": "注意：这个页面现在是迁移指南——heartbeat 监控已经退休，改成普通的 automation jobs，由 job 自己带 schedule、prompt、scratch 与运行历史。原文说的「heartbeat 让 agent 常在线」是当时的用法。",
+   "key_points_zh": [
+    "heartbeat 已退休",
+    "改为 automation jobs",
+    "引用要按当时的语境理解"
+   ],
+   "access_note_zh": "页面标题已是 Heartbeat migration；heartbeat 监控被 automation jobs 取代。"
+  },
+  {
+   "id": "L9",
+   "anchor_en": "Fleet",
+   "anchors_zh": [
+    "Fleet"
+   ],
+   "url": "https://www.langchain.com/langsmith/fleet",
+   "site": "langchain.com",
+   "title_en": "Fleet — LangSmith",
+   "title_zh": "Fleet：无代码智能体搭建器",
+   "what_zh": "LangChain 的无代码智能体搭建器，文档智能体就托管在它上面。",
+   "why_zh": "正文用它做「事件触发」的落地例子：channels 与 schedules。",
+   "tier": "背景",
+   "order": 9,
+   "access": "ok",
+   "digest_zh": "Fleet 面向不写代码的团队：用 channel 接消息、用 schedule 定时，底层仍是同一套循环与运行记录。",
+   "key_points_zh": [
+    "channels 接事件",
+    "schedules 做定时"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L10",
+   "anchor_en": "produce a trace",
+   "anchors_zh": [
+    "产生一条运行记录"
+   ],
+   "url": "https://docs.langchain.com/langsmith/observability",
+   "site": "docs.langchain.com",
+   "title_en": "LangSmith Observability",
+   "title_zh": "LangSmith 观测与 trace",
+   "what_zh": "记录并查看智能体每一次运行：模型调用、工具调用、评分反馈。",
+   "why_zh": "第四层爬坡循环的原料就是 trace；没有它，改进没有依据。",
+   "tier": "必读",
+   "order": 10,
+   "access": "ok",
+   "digest_zh": "trace 是一次运行的完整链路；LangSmith 支持筛选、对比与监控，让「哪一步在拖后腿」变得可查。",
+   "key_points_zh": [
+    "trace = 一次运行的全链路",
+    "可筛选、可监控"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L11",
+   "anchor_en": "Engine",
+   "anchors_zh": [
+    "Engine"
+   ],
+   "url": "https://www.langchain.com/langsmith/engine",
+   "site": "langchain.com",
+   "title_en": "LangSmith Engine",
+   "title_zh": "LangSmith Engine：trace 分析智能体",
+   "what_zh": "跨 trace 找问题的分析智能体，是第四层循环里的「分析者」。",
+   "why_zh": "正文用它落地爬坡循环：发现问题、提交 prompt 或工具改动。",
+   "tier": "必读",
+   "order": 11,
+   "access": "ok",
+   "digest_zh": "Engine 会归纳失败模式、写 prompt 或代码修复、验证不引入回归；接了代码库还可以直接开 GitHub PR 供团队 review 合并。本文的文档智能体例子只写到「提交 issue 请求改动」，比当前产品能力保守。",
+   "key_points_zh": [
+    "写 prompt / 代码修复并自测",
+    "可开 GitHub PR",
+    "本文例子只提「请求改动」"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L12",
+   "anchor_en": "require human input",
+   "anchors_zh": [
+    "要求人工输入"
+   ],
+   "url": "https://docs.langchain.com/oss/python/langchain/human-in-the-loop",
+   "site": "docs.langchain.com",
+   "title_en": "Human-in-the-loop — Docs by LangChain",
+   "title_zh": "人在回路：人工输入",
+   "what_zh": "在敏感动作或工具调用前停下来，等人工输入。",
+   "why_zh": "正文「人的监督」一节的第一条落地方式。",
+   "tier": "背景",
+   "order": 12,
+   "access": "ok",
+   "digest_zh": "人审不是把整条流程停下来，而是在关键节点插入审批；文档讲中断、恢复与状态保存。",
+   "key_points_zh": [
+    "敏感动作前中断",
+    "恢复后继续执行"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L13",
+   "anchor_en": "first class primitive",
+   "anchors_zh": [
+    "一等公民"
+   ],
+   "url": "https://docs.langchain.com/oss/python/deepagents/human-in-the-loop",
+   "site": "docs.langchain.com",
+   "title_en": "Human-in-the-loop — Deep Agents",
+   "title_zh": "Deep Agents：人在回路",
+   "what_zh": "Deep Agents 把人工审批做成框架里的一等能力。",
+   "why_zh": "正文说 LangChain 的开源框架都把它做成一等公民，这里是 Deep Agents 的版本。",
+   "tier": "背景",
+   "order": 13,
+   "access": "ok",
+   "digest_zh": "为敏感工具配置审批门：调用前暂停、等人决定、再继续；适合金融、数据库这类不可逆操作。",
+   "key_points_zh": [
+    "审批门是框架能力",
+    "面向不可逆操作"
+   ],
+   "access_note_zh": ""
+  },
+  {
+   "id": "L14",
+   "anchor_en": "frames the organizational stakes",
+   "anchors_zh": [
+    "把组织层面的利害关系讲清楚"
+   ],
+   "url": "https://x.com/satyanadella/status/2066182223213293753",
+   "site": "x.com",
+   "title_en": "A frontier without an ecosystem is not stable",
+   "title_zh": "Satya Nadella：没有生态的前沿并不稳定",
+   "what_zh": "Satya 的 X 长文，谈 AI 经济里公司的未来：人与数字系统之间第一次出现真正的认知循环。",
+   "why_zh": "正文结尾借它把「学习循环」从工程问题抬到组织问题。",
+   "tier": "背景",
+   "order": 14,
+   "access": "region_blocked",
+   "digest_zh": "长文的核心：竞争不再只是买工具，而是组织能不能持续学习、积累 IP、把人判断与模型能力接成回路；早建循环的公司会得到复利。",
+   "key_points_zh": [
+    "认知循环发生在组织层",
+    "学习速度决定优势",
+    "人判断与 token 资本一起复利"
+   ],
+   "access_note_zh": "X 需要登录；本机直连超时，内容经 fxtwitter 接口确认存在（2026-06-14 发布）。"
+  },
+  {
+   "id": "L15",
+   "anchor_en": "Loop Engineering with LangChain Deep Agents",
+   "anchors_zh": [
+    "《Loop Engineering with LangChain Deep Agents》"
+   ],
+   "url": "https://www.deeplearning.ai/courses/loop-engineering-with-langchain-deep-agents",
+   "site": "deeplearning.ai",
+   "title_en": "Loop Engineering with LangChain Deep Agents",
+   "title_zh": "课程：用 LangChain Deep Agents 做循环工程",
+   "what_zh": "DeepLearning.AI 的短课，作者是 LangChain 团队。",
+   "why_zh": "想把这套四层循环上手做一遍的人，可以从这里开始。",
+   "tier": "可选",
+   "order": 15,
+   "access": "ok",
+   "digest_zh": "课程围绕 agent loop 与外围循环展开：先让模型会行动，再给它验证、触发和改进的框架。",
+   "key_points_zh": [
+    "官方团队授课",
+    "从 agent loop 讲到外围循环"
+   ],
+   "access_note_zh": ""
+  }
+ ]
+}

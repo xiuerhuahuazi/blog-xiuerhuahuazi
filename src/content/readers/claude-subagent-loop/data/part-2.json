@@ -1,0 +1,80 @@
+{
+ "id": "failures",
+ "num": "01",
+ "level": 2,
+ "head_en": "Agent building failure modes for large organizations",
+ "head_zh": "大型组织构建智能体的典型失败模式",
+ "gist_zh": "公司想让一个智能体统一多个产品，但每项能力归不同的团队，于是很自然地「各建一个，再盖一个编排器」。这看起来最省事，却会连锁引发五个问题，其中最后一个是延迟——有客户实测，多智能体的耗时约为单循环的两倍。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Companies often want to build an agent that unites multiple products and capabilities into a single customer interface.",
+     "公司常常想做一个智能体，把多个产品和能力统一到同一个客户界面里。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Typically, each capability is owned by a separate team, so companies start by letting each individual team build their own agent, then a central platform team builds an orchestrator on top.",
+     "通常每项能力都归一个不同的团队管，于是公司的起点是：让各团队先各自建一个智能体，再由一个中央平台团队在最上面加一个编排器。"
+    ],
+    [
+     "This can take on several structures including orchestrator-subagent or a single agent with specific agents exposed as MCP tools.",
+     "这可以落成好几种结构，比如「编排器 + 子智能体」，或者一个主智能体、把若干特定智能体作为 MCP 工具暴露出来。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This looks like the simplest solution but introduces immediate complexity around:",
+     "这看起来是最省事的做法，但它会立刻在几个方面引入复杂度："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "<b>Context management:</b> You need to decide what context is exchanged between agents and often lose details in the back and forth.",
+      "<b>上下文管理</b>：你得决定智能体之间交换哪些上下文，而在来回传递中细节经常会丢。"
+     ]
+    ],
+    [
+     [
+      "<b>Subagent sprawl</b>: Every team ships its own subagent, so companies end up with hundreds of overlapping subagents with no enforced standards and no specific owner.",
+      "<b>子智能体泛滥</b>：每个团队都交付自己的子智能体，于是公司最后攒下几百个功能重叠的子智能体，既没有强制执行的标准，也没有明确的归属人。"
+     ]
+    ],
+    [
+     [
+      "<b>The Frankenprompt</b>: Every team adds a sentence to the system prompt, resulting in conflicting rules and no consistent voice.",
+      "<b>「缝合怪」提示词</b>：每个团队都往系统提示词里加一句，最后规则互相冲突，语气也不统一。"
+     ]
+    ],
+    [
+     [
+      "<b>Unvetted, overly localized evals</b>: Everyone adds their own evals that are overly optimized for their subtask.",
+      "<b>未经统一把关、过度局部化的评测</b>：人人都加自己的评测，而且都只为自己那块子任务过度优化。"
+     ],
+     [
+      "No one owns or maintains the whole set, and leadership makes decisions based on watered-down, overly localized scores.",
+      "整套评测既没有负责人也没有维护者，领导层最后只能基于被稀释的、只反映局部情况的分数做决策。"
+     ]
+    ],
+    [
+     [
+      "<b>Latency</b>: Multi-agent architectural complexity adds latency. One customer that evaluated their multi-agent harness against a single agent loop saw a roughly 2x faster runtime with the latter.",
+      "<b>延迟</b>：多智能体架构的复杂度会带来额外延迟。有个客户拿自己的多智能体框架（harness）和单智能体循环做过对比，换成单循环跑同样的任务，大约只要一半时间。"
+     ]
+    ]
+   ]
+  }
+ ]
+}

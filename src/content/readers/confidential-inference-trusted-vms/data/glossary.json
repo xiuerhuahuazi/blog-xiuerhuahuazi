@@ -1,0 +1,137 @@
+{
+ "terms": [
+  {
+   "key": "confidential-inference",
+   "en": "Confidential Inference",
+   "zh": "机密推理",
+   "def_zh": "Anthropic 与 Pattern Labs 讨论的一类系统：让敏感数据除了被处理的那一刻之外始终加密，并证明它只在可信服务器里可读。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "confidential-computing",
+   "en": "confidential computing",
+   "zh": "机密计算",
+   "def_zh": "用硬件隔离与远程证明来保护「正在使用中」的数据的一类技术；原文说他们用已成熟的方法来落实机密推理。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "cleartext",
+   "en": "cleartext",
+   "zh": "明文",
+   "def_zh": "没有被加密、也没有以其他方式遮掩的文本。原文说敏感明文只在 API 服务器与推理服务器这两处出现。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "attestation",
+   "en": "attestation",
+   "zh": "远程证明",
+   "def_zh": "由硬件度量并签出的证据，供远程验证方核对环境是否可信。原文里 TPM 给出的哈希就构成一份 attestation。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "chain-of-trust",
+   "en": "chain of trust",
+   "zh": "信任链",
+   "def_zh": "从硬件信任根一路验证软件与配置，逐层建立可信关系的链条。原文说他们用它来为软件安全作证。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "tpm",
+   "en": "trusted platform module",
+   "zh": "可信平台模块",
+   "def_zh": "记录启动过程度量的硬件信任根（TPM）：它度量每个启动阶段，并报告一个代表最终结果的哈希。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "keyserver",
+   "en": "keyserver",
+   "zh": "密钥服务器",
+   "def_zh": "检查远程证明、决定是否发放解密密钥的服务。原文说一个环境是否「可信」，最终由它裁定。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "hypervisor",
+   "en": "hypervisor",
+   "zh": "hypervisor",
+   "def_zh": "在硬件之上、操作系统之下，负责创建与隔离虚拟机的底层软件层。原文说可信加载器跑在它隔离的独立 VM 里。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "virtual-accelerator",
+   "en": "virtual accelerator",
+   "zh": "虚拟加速器",
+   "def_zh": "加载器呈现给推理服务器的接口：它像一块加速器，却与模型架构细节无关，并且只接受安全 CI 签名的程序。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "model-loader",
+   "en": "model loader and invoker",
+   "zh": "模型加载与调用组件",
+   "def_zh": "在可信环境里运行的小程序：接收加密数据→解密→送加速器→把加密结果返回调用方；其余系统都不可信。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "model-weights",
+   "en": "model weights",
+   "zh": "模型权重",
+   "def_zh": "模型里编码核心能力的可学习参数。原文说它可以加密存储、在加载器解密，并且永远不离开那里。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "trust-boundary",
+   "en": "trust boundary",
+   "zh": "信任边界",
+   "def_zh": "为了让安全成立，必须信赖的硬件与软件组件的范围。原文说加速器若带硬件信任根，这条边界可以显著缩小。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "hardware-root-of-trust",
+   "en": "hardware root of trust",
+   "zh": "硬件信任根",
+   "def_zh": "嵌入芯片、无法被上层软件伪造的信任起点。原文说，如果加速器附有硬件信任根，这类系统的信任边界可以大幅缩小。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "safety-classifier",
+   "en": "safety classifier",
+   "zh": "安全分类器",
+   "def_zh": "用来判断内容是否可能有害的模型。原文设想：未来也许要求有它的签名才能运行推理。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "api-server",
+   "en": "API Server",
+   "zh": "API 服务器",
+   "def_zh": "接收提示词、转成 token 并处理大部分 Claude API 请求逻辑的服务器。原文说它也要接触用户明文。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "inference-server",
+   "en": "Inference Server",
+   "zh": "推理服务器",
+   "def_zh": "让 Claude 的「大脑」在硬件加速器上运行、从提示词生成补全的服务器；本文的重点就是它的安全设计。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "trusted-environment",
+   "en": "trusted environment",
+   "zh": "可信环境",
+   "def_zh": "经验证可放心处理明文的环境：加载器在其中的机密计算虚拟机里解密、调用加速器并加密结果。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "key-release",
+   "en": "key release",
+   "zh": "密钥发放",
+   "def_zh": "证明和策略匹配之后，密钥服务器才把解密密钥交给接收方。原文的表述是 only release decryption keys when the recipient has proven itself secure。",
+   "analogy_zh": ""
+  },
+  {
+   "key": "trusted-computing-base",
+   "en": "trusted computing base",
+   "zh": "可信计算基",
+   "def_zh": "保护成立所必须信赖的硬件、软件和服务集合。原文的「信任边界」（trust boundary）就是围绕它画的。",
+   "analogy_zh": ""
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "id": "focus",
+ "num": "08",
+ "level": 2,
+ "head_en": "Dreaming can focus memory on a specific goal",
+ "head_zh": "「做梦」可以把记忆聚焦到特定目标",
+ "gist_zh": "记忆长成什么样，取决于指令告诉它「什么才重要」。LAB 的合同任务没写清这一点，几个智能体同写一张共享表，57 条事实只剩 41 条；让 Claude 自己反思失败、重写指令，改成一份合同一页、条款逐字引用，才补到 100%。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    ["Dreaming can also shape how memory grows.", "「做梦」还能塑造记忆如何生长。"],
+    ["An assistant like <a data-link='L19'>Claude Duet</a>, for example, often benefits from having memories that are organized around the person it’s helping, and dreaming can be tuned to build memory in service of a particular goal.", "比如 <a data-link='L19'>Claude Duet</a> 这类助手，如果记忆围绕它所帮助的那个人来组织，往往更得益；而「做梦」则可以按某个特定目标来调校，让它围绕这个目标建记忆。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["The instructions that guide how memory grows differ by task and tell Claude what information actually matters.", "指导记忆如何生长的指令随任务而不同，它们告诉 Claude 哪些信息才真正重要。"],
+    ["For example, one task in the LAB benchmark simulates a company acquisition and provides a set of contracts.<sup class='tn' data-note='N11'>11</sup>", "例如，LAB 基准里有一项任务模拟公司收购，并提供一组合同。<sup class='tn' data-note='N11'>11</sup>"],
+    ["The brief is graded on whether it correctly describes the contract terms.", "简报的评分要点是：它有没有正确描述合同条款。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["We started with basic instructions for generating the wiki that didn’t tell Claude <i>how</i> to use the wiki.", "我们起初用的建维基指令很基础，没有告诉 Claude <i>怎么</i>用这个维基。"],
+    ["This task relied heavily on contract terms.", "这项任务高度依赖合同条款。"],
+    ["While the wiki was being built, several agents wrote to a shared table of contract terms at the same time (Figure 14, left).", "建维基期间，有几个智能体同时往一张共享的合同条款表里写（图 14 左）。"]
+   ]
+  },
+  { "t": "fig", "fig": "fig14" },
+  {
+   "t": "p",
+   "s": [
+    ["How many graded contract facts made it into the wiki, before and after instructions changed.", "指令改动前后，有多少条被打分的合同事实进了维基。"],
+    ["Left: several agents writing to one shared page; 41 of 57 facts survived.", "左：多个智能体写同一张共享页面；57 条事实里存活 41 条。"],
+    ["Right: one agent per contract, each writing its own page and quoting terms word for word; 57 of 57 facts survived.", "右：每份合同一个智能体、各写各的页面，条款逐字引用；57 条事实全部存活。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["The result was a wiki that was missing key facts.", "结果是一个缺了关键事实的维基。"],
+    ["When we graded a brief generated from the wiki, Claude had included only 41 of the 57 facts (72%).", "我们给基于这个维基生成的简报打分时，Claude 只覆盖了 57 条事实里的 41 条（72%）。"],
+    ["When we looked at what had gone wrong, we found that the shared table summarized the contract terms poorly and was missing some of them altogether, because agents had overwritten one another’s work.", "追查问题出在哪时，我们发现那张共享表对合同条款概括得很差，有些条款干脆整条丢失，因为智能体之间互相覆盖了对方的写入。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["The contract terms were the most important part of the wiki, but the instructions didn’t say that.", "合同条款是这份维基里最重要的部分，可指令里没这么说。"],
+    ["To find better instructions, we ran a loop in which Claude reflected on its failures, proposed a change to the instructions, and rebuilt the wiki.", "为了找到更好的指令，我们跑了一个循环：Claude 反思自己的失败，提出对指令的修改，然后重建维基。"],
+    ["This loop allowed Claude to discover how important it was to follow the contract terms, and it rewrote the instructions for building the wiki accordingly.", "这个循环让 Claude 自己发现「照着合同条款走」有多重要，并据此重写了建维基的指令。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["Each contract got its own page in the wiki, written by a single agent, which quoted the terms word for word rather than summarizing them into a shared table.", "每份合同在维基里各有自己的页面，由单个智能体撰写；条款逐字引用，而不是概括进一张共享表。"],
+    ["When we graded the brief generated from this improved wiki, 100% of the criteria could be met, up from 72%.", "给基于这个改进版维基生成的简报打分时，100% 的评分要点都能满足，比之前的 72% 提高了。"]
+   ]
+  }
+ ]
+}

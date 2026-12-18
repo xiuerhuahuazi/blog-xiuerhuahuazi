@@ -1,0 +1,220 @@
+{
+  "links": [
+    {
+      "id": "L1",
+      "anchor_en": "View more",
+      "anchors_zh": [
+        "查看更多"
+      ],
+      "url": "https://agentskills.io/",
+      "site": "agentskills.io",
+      "title_en": "Agent Skills Overview - Agent Skills",
+      "title_zh": "Agent Skills 概览（开放标准官网）",
+      "what_zh": "Agent Skills 开放标准的官方文档首页：介绍这个轻量开放格式、技能由什么组成、如何工作、哪里能用。",
+      "why_zh": "原文顶部 Update 让读者「View more」的就是这里。它说明 Agent Skills 后来成了跨平台开放标准，是理解本文概念的现行入口。",
+      "tier": "必读",
+      "order": 1,
+      "access": "redirect",
+      "digest_zh": "Agent Skills 是一个轻量、开放的格式：一个技能就是一个包含 SKILL.md 的文件夹，文件里至少有 name 与 description 元数据，以及告诉 agent 怎么完成某类任务的说明；还可以附带 scripts/、references/、assets/ 等目录。它用渐进式披露让 agent 按需加载技能，目标是可组合、可移植、可重复的工作流。",
+      "key_points_zh": [
+        "一个技能 = 一个含 SKILL.md 的文件夹",
+        "SKILL.md 至少要有 name 与 description 元数据",
+        "可选 scripts/、references/、assets/ 等目录",
+        "用渐进式披露按需加载；可组合、可移植、可重复"
+      ],
+      "access_note_zh": "复核时直连超时；经代理可访问，会 302 到 https://agentskills.io/home ，最终 200。"
+    },
+    {
+      "id": "L2",
+      "anchor_en": "Claude Code",
+      "anchors_zh": [
+        "Claude Code"
+      ],
+      "url": "https://claude.com/product/claude-code",
+      "site": "claude.com",
+      "title_en": "Claude Code by Anthropic | AI coding agent and assistant",
+      "title_zh": "Claude Code：Anthropic 的 AI 编程智能体",
+      "what_zh": "Claude Code 产品页：Anthropic 的 AI 编程智能体，在终端、IDE（VS Code、JetBrains）、浏览器、桌面端或 Slack 里工作。",
+      "why_zh": "原文拿它当「能用本地代码执行和文件系统的高级智能体」的例子；理解 Claude Code 是什么，能理解技能为什么能当作文件被按需读取。",
+      "tier": "可选",
+      "order": 7,
+      "access": "ok",
+      "digest_zh": "Claude Code 是 Anthropic 的 AI 编程智能体：读仓库、跑测试，遇到问题时继续处理，需要决策时会问你。可从终端安装（curl -fsSL https://claude.ai/install.sh | bash），也有 VS Code（含 Cursor、Devin Desktop）与 JetBrains 扩展，以及浏览器、桌面与 Slack 入口。",
+      "key_points_zh": [
+        "Anthropic 的 AI 编程智能体",
+        "终端、IDE、浏览器、桌面、Slack 多入口",
+        "会读仓库、跑测试、跨文件工作并找你确认决策",
+        "页面给出的安装命令：curl -fsSL https://claude.ai/install.sh | bash"
+      ],
+      "access_note_zh": ""
+    },
+    {
+      "id": "L3",
+      "anchor_en": "Agent Skills / supported today",
+      "anchors_zh": [
+        "Agent Skills",
+        "得到支持"
+      ],
+      "url": "https://www.anthropic.com/news/skills",
+      "site": "anthropic.com",
+      "title_en": "Introducing Agent Skills",
+      "title_zh": "Introducing Agent Skills：Agent Skills 发布公告",
+      "what_zh": "2025-10-16 的产品公告：Skills 是什么、怎么工作、在哪些 Claude 产品里可用，以及当时怎么开始用。",
+      "why_zh": "本文是工程博客，这篇是配套的产品公告；两处都写于 2025-10，公告里还带一条 2025-12-18 的更新，适合对照发布口径。",
+      "tier": "背景",
+      "order": 3,
+      "access": "redirect",
+      "digest_zh": "公告说 Claude 现在可以用 Skills 提升它在特定任务上的表现：Skills 是装着指令、脚本和资源的文件夹，只在相关时被加载。它把 Skills 总结为 Composable（可叠加）、Portable（同一格式跨 Claude apps、Claude Code 与 API）、Efficient（只按需加载）、Powerful（能带可执行代码）。页面还带有 2025-12-18 更新：加入组织级管理、合作方技能目录，并把 Agent Skills 作为开放标准发布。",
+      "key_points_zh": [
+        "Skills = 装着指令、脚本和资源的文件夹，只在相关时加载",
+        "四大特点：Composable / Portable / Efficient / Powerful",
+        "覆盖 Claude apps、Claude Code 与 API",
+        "2025-12-18 更新：组织级管理、合作方目录、开放标准"
+      ],
+      "access_note_zh": "原链接经 308/301 两次跳转到 https://claude.com/resources/articles/skills ，最终 200。"
+    },
+    {
+      "id": "L4",
+      "anchor_en": "Claude’s recently launched document editing abilities",
+      "anchors_zh": [
+        "Claude 最近推出的文档编辑能力"
+      ],
+      "url": "https://www.anthropic.com/news/create-files",
+      "site": "anthropic.com",
+      "title_en": "Claude can now create and edit files",
+      "title_zh": "Claude 现在可以创建和编辑文件",
+      "what_zh": "2025-09-09 的公告：Claude 能在 Claude.ai 与桌面应用里直接生成和编辑 Excel、文档、PowerPoint 与 PDF 文件。",
+      "why_zh": "原文用它指代「最近推出的文档编辑能力」，而 PDF 技能正是驱动这些能力的技能之一。",
+      "tier": "背景",
+      "order": 6,
+      "access": "redirect",
+      "digest_zh": "Claude can now create and edit Excel spreadsheets, documents, PowerPoint slide decks, and PDFs directly in Claude.ai and the desktop app：描述需求、上传数据，就能拿回可用的文件，而不只是文字回复。文章举例：把原始数据变成带清洗、统计、图表和结论的输出；并提到文件创建当时以预览形式提供给 Max、Team 与 Enterprise 用户，Pro 用户将在随后几周获得。",
+      "key_points_zh": [
+        "Claude.ai 与桌面端可直接创建/编辑 Excel、文档、PPT、PDF",
+        "从需求与上传数据生成可用文件，不只是文字回复",
+        "发布时是 Max、Team、Enterprise 的预览，Pro 稍后",
+        "2025-10-21 更新：付费计划全面可用（含网络与出口控制）"
+      ],
+      "access_note_zh": "原链接现经两次跳转到 https://claude.com/resources/articles/create-files ，最终 200。"
+    },
+    {
+      "id": "L5",
+      "anchor_en": "PDF skill",
+      "anchors_zh": [
+        "PDF 技能"
+      ],
+      "url": "https://github.com/anthropics/skills/tree/main/document-skills/pdf",
+      "site": "github.com",
+      "title_en": "anthropics/skills — PDF skill",
+      "title_zh": "anthropics/skills：PDF 文档技能",
+      "what_zh": "Anthropic 官方 skills 仓库里的 PDF 技能：一份在生产里使用的文档技能，含 SKILL.md、FORMS.md、REFERENCE.md 与 scripts/。",
+      "why_zh": "原文从头到尾拿它当解剖示例——从三层披露、拆文件到附加可执行脚本；想看真实写法，就打开这个目录。",
+      "tier": "必读",
+      "order": 2,
+      "access": "redirect",
+      "digest_zh": "仓库里的 PDF 技能现在位于 skills/pdf：SKILL.md 的 description 说明它用于读取/提取 PDF 文本与表格、合并拆分、旋转页面、加水印、创建新 PDF、填写表单、加解密、提取图片、对扫描件 OCR 等；正文分 Overview、Quick Start（pypdf 读写示例）等；另带 REFERENCE.md、FORMS.md 与 scripts/。",
+      "key_points_zh": [
+        "仓库已重组：PDF 技能位于 skills/pdf（原链接 404）",
+        "SKILL.md 的 description 很长：列举了它适用的各种 PDF 操作",
+        "文档含 Quick Start 代码：from pypdf import PdfReader, PdfWriter",
+        "附带 FORMS.md、REFERENCE.md 与 scripts/"
+      ],
+      "access_note_zh": "原文链接 …/tree/main/document-skills/pdf 现返回 404：仓库已重组，PDF 技能已移到同一仓库的 skills/pdf 目录（GitHub API 200，含 SKILL.md、FORMS.md、REFERENCE.md、scripts/、LICENSE.txt）。"
+    },
+    {
+      "id": "L6",
+      "anchor_en": "Claude.ai",
+      "anchors_zh": [
+        "Claude.ai"
+      ],
+      "url": "http://claude.ai",
+      "site": "claude.ai",
+      "title_en": "Claude.ai",
+      "title_zh": "Claude.ai（Claude 网页版）",
+      "what_zh": "Claude 的网页版入口；原文把它列为当时已支持 Agent Skills 的宿主之一。",
+      "why_zh": "原文里「supported today across Claude.ai…」的一环；这是产品入口，不是技术细节。",
+      "tier": "可选",
+      "order": 8,
+      "access": "region_blocked",
+      "digest_zh": "原文说 Agent Skills 当时已在 Claude.ai（以及 Claude Code、Claude Agent SDK、Claude Developer Platform）上得到支持。claude.ai 是 Claude 的网页/应用端。具体可用的技能与功能随产品更新，以当前官方说明为准。",
+      "key_points_zh": [
+        "Claude 的网页/应用入口",
+        "原文列为已支持 Agent Skills 的宿主之一",
+        "当前网络访问被区域重定向"
+      ],
+      "access_note_zh": "原文 URL 写作 http://claude.ai，复核时访问会重定向到 https://claude.com/app-unavailable-in-region，属区域限制。"
+    },
+    {
+      "id": "L7",
+      "anchor_en": "Model Context Protocol",
+      "anchors_zh": [
+        "模型上下文协议"
+      ],
+      "url": "https://modelcontextprotocol.io/",
+      "site": "modelcontextprotocol.io",
+      "title_en": "What is the Model Context Protocol (MCP)?",
+      "title_zh": "什么是模型上下文协议（MCP）？",
+      "what_zh": "MCP 官方文档的介绍页：MCP 是连接 AI 应用与外部系统的开放标准，连到数据源、工具与工作流。",
+      "why_zh": "原文最后说技能可以「补充（complement）」MCP 服务器：MCP 管连接，技能管教 agent 怎么用这些工具；先知道 MCP 是什么才读得懂这句。",
+      "tier": "背景",
+      "order": 5,
+      "access": "ok",
+      "digest_zh": "MCP（Model Context Protocol）是一个开源标准，用来把 AI 应用连到外部系统：数据源（本地文件、数据库）、工具（搜索、计算器）与工作流。官方把它比作 AI 应用的 USB-C 口：以前每个连接都要定制，现在一个标准协议统一。它让智能体能访问日历、Notion 等外部服务，并增强能力。",
+      "key_points_zh": [
+        "MCP = 连接 AI 应用与外部系统的开放标准",
+        "可连数据源、工具与工作流",
+        "官方比喻：AI 应用的 USB-C 口",
+        "原文：Skills 可以 complement MCP 服务器，而非替代"
+      ],
+      "access_note_zh": "复核时直连超时；经代理访问时重定向到 https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro ，最终 200。"
+    },
+    {
+      "id": "L8",
+      "anchor_en": "docs",
+      "anchors_zh": [
+        "文档"
+      ],
+      "url": "https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview",
+      "site": "docs.claude.com",
+      "title_en": "Agent Skills — Claude Docs",
+      "title_zh": "Agent Skills（Claude 官方文档概览）",
+      "what_zh": "Claude 官方文档的 Agent Skills 概览：说明 SKILL.md 结构、三层渐进式披露、如何使用与创建技能。",
+      "why_zh": "原文末尾让读者去看的官方文档；想真的动手写技能，下一站就是这里。",
+      "tier": "背景",
+      "order": 4,
+      "access": "region_blocked",
+      "digest_zh": "官方文档把技能内容按加载时机分三层：Level 1 元数据（YAML frontmatter，启动时总是加载；description 必须说清「做什么、何时用」，因为 Claude 靠它匹配请求）；Level 2 指令（SKILL.md 正文，触发时加载）；以及按需加载的资源与脚本。文档还给出 SKILL.md 的结构与写法。",
+      "key_points_zh": [
+        "Level 1 元数据总是加载：name/description",
+        "description 要同时写清「做什么」与「何时用」",
+        "Level 2 指令在触发时加载，资源按需加载",
+        "原文链接现可能由 platform.claude.com 的同名文档承接"
+      ],
+      "access_note_zh": "当前网络环境下访问 docs.claude.com 会被重定向到 claude.com/app-unavailable-in-region（区域限制）；检索结果显示同文档现由 https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview 提供（另有 platform.claude.com/docs/zh-CN 版本）。"
+    },
+    {
+      "id": "L9",
+      "anchor_en": "cookbook",
+      "anchors_zh": [
+        "示例集"
+      ],
+      "url": "https://github.com/anthropics/claude-cookbooks/tree/main/skills",
+      "site": "github.com",
+      "title_en": "Claude Skills Cookbook",
+      "title_zh": "Claude Skills Cookbook（Claude Skills 示例集）",
+      "what_zh": "Anthropic Cookbook 的 Skills 章：用 Jupyter notebook 教 Skills 的入门、财务应用与自定义技能开发。",
+      "why_zh": "原文文末推荐的动手入口；它用 Excel / PowerPoint / PDF 生成与自定义技能的例子，演示怎么在 API 里用 Skills。",
+      "tier": "可选",
+      "order": 9,
+      "access": "ok",
+      "digest_zh": "这个 cookbook 演示如何用 Claude 内置的 Excel、PowerPoint、PDF 等技能，以及如何为特殊工作流搭建自定义技能。目录包含 01_skills_introduction、02_skills_financial_applications、03_skills_custom_development 三个 notebook，还有 sample_data、custom_skills、outputs 等。用 Skills 需要 beta 头（如 code-execution-2025-08-25、files-api-2025-04-14、skills-2025-10-02）。",
+      "key_points_zh": [
+        "三个 notebook：入门 / 财务应用 / 自定义技能开发",
+        "覆盖内置文档技能与自建技能",
+        "调用时需要 Skills 相关 beta 头",
+        "仓库里还有 sample_data、custom_skills、outputs"
+      ],
+      "access_note_zh": "GitHub 直连返回 200，页面标题为 claude-cookbooks/skills at main · anthropics/claude-cookbooks。"
+    }
+  ]
+}

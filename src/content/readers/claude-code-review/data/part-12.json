@@ -1,0 +1,113 @@
+{
+  "id": "implement",
+  "num": "09",
+  "level": 2,
+  "head_en": "How to implement",
+  "head_zh": "怎么落地",
+  "gist_zh": "这一节是可以直接抄走的部分：PR 之前做什么、每个 PR 上做什么。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Most of the components of this approach are already available to your team.",
+          "这套做法的多数组件，你的团队现在就能用起来。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Before the pull request",
+      "zh": "PR 之前"
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Give the agent a checklist of checks it can run.",
+            "给智能体一份它能自己跑的检查清单。"
+          ],
+          [
+            "List these checks in a short CLAUDE.md file",
+            "把这些检查写进一个简短的 CLAUDE.md 文件"
+          ]
+        ],
+        [
+          [
+            "Set up the agent to call formatters and linters via hooks",
+            "让智能体通过 hooks 调用格式化和 lint 工具"
+          ]
+        ],
+        [
+          [
+            "Run /code-review and /security-review locally or have a new-context subagent review the changes",
+            "在本地跑 /code-review 和 /security-review，或者让一个全新上下文的子智能体来审这些改动"
+          ]
+        ],
+        [
+          [
+            "Create a REVIEW.md, and use it to track recurring review issues",
+            "建一个 REVIEW.md，用它来跟踪反复出现的审查问题"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "On every pull request",
+      "zh": "每个拉取请求上"
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "Enforce CI",
+            "强制 CI"
+          ]
+        ],
+        [
+          [
+            "Update your PR template with \"Testing\", \"Risk\" and \"How to revert\"",
+            "在 PR 模板里加上「怎么测的」「风险」「怎么撤销」三项"
+          ]
+        ],
+        [
+          [
+            "On one repo, add an AI reviewer (Code Review for Claude Code, or the Claude Code GitHub Action), and iterate on your REVIEW.md for a few weeks before rolling it out to more repos.",
+            "先在一个仓库上加 AI 审查者（Code Review for Claude Code，或者 Claude Code GitHub Action），用几周时间迭代你的 REVIEW.md，再推广到更多仓库。"
+          ]
+        ],
+        [
+          [
+            "Add an automated security review",
+            "加一道自动化安全审查"
+          ]
+        ],
+        [
+          [
+            "Require that all review threads be resolved before merging",
+            "要求所有审查评论串在合并前都被解决"
+          ]
+        ],
+        [
+          [
+            "Apply review rigor according to risk: a quick pass for routine changes, and a thorough review for high-risk areas (where bugs are expensive).",
+            "按风险施加审查强度：常规改动快速过一遍，高风险区域（bug 代价很高的地方）做彻底审查。"
+          ],
+          [
+            "Code Review has Quick, Standard and Deep levels.",
+            "Code Review 有 Quick、Standard、Deep 三档。"
+          ]
+        ],
+        [
+          [
+            "Limit the number of review rounds, and after a few rounds, just review the new diff.",
+            "限制审查轮次，几轮之后只看新增的 diff。"
+          ]
+        ]
+      ]
+    }
+  ]
+}

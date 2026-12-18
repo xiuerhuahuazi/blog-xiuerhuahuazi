@@ -1,0 +1,227 @@
+{
+  "id": "primer",
+  "num": "01",
+  "level": 2,
+  "head_en": "A primer on RAG: scaling to larger knowledge bases",
+  "head_zh": "RAG 入门：扩到更大的知识库",
+  "gist_zh": "RAG 的标准流水线：先把文档切成块，分别建向量索引和词面索引（TF-IDF → BM25）。查询时两路各找候选，再用秩融合合并、去重，把前 K 块交给生成模型。向量擅长语义、BM25 擅长精确匹配（如错误码 TS-999）。但切片一旦脱离原文，就常丢掉「谁、何时」——这是传统 RAG 的上下文困境。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "For larger knowledge bases that don't fit within the context window, RAG is the typical solution.",
+          "对于大到装不进上下文窗口的知识库，RAG 是典型的解决方案。"
+        ],
+        [
+          "RAG works by preprocessing a knowledge base using the following steps:",
+          "RAG 的做法是先对知识库做预处理，步骤如下："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "ol": true,
+      "items": [
+        [
+          [
+            "Break down the knowledge base (the \"corpus\" of documents) into smaller chunks of text, usually no more than a few hundred tokens;",
+            "把知识库（文档的「语料库」，corpus）拆成更小的文本切片，通常每片不超过几百个 token；"
+          ]
+        ],
+        [
+          [
+            "Use an embedding model to convert these chunks into vector embeddings that encode meaning;",
+            "使用嵌入模型（embedding model）把这些切片转换成向量嵌入（vector embeddings），用它们编码语义；"
+          ]
+        ],
+        [
+          [
+            "Store these embeddings in a vector database that allows for searching by semantic similarity.",
+            "把这些嵌入存进向量数据库，它允许按语义相似度来搜索。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "At runtime, when a user inputs a query to the model, the vector database is used to find the most relevant chunks based on semantic similarity to the query.",
+          "运行时，当用户向模型输入查询，系统会用向量数据库找出与查询在语义上最相似的切片。"
+        ],
+        [
+          "Then, the most relevant chunks are added to the prompt sent to the generative model.",
+          "然后，最相关的切片会被加进发给生成模型的提示词。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "While embedding models excel at capturing semantic relationships, they can miss crucial exact matches.",
+          "嵌入模型擅长捕捉语义关系，却可能漏掉关键的精确匹配。"
+        ],
+        [
+          "Fortunately, there's an older technique that can assist in these situations.",
+          "幸运的是，有一种更老的技术可以在这些情况下帮忙。"
+        ],
+        [
+          "BM25 (Best Matching 25) is a ranking function that uses lexical matching to find precise word or phrase matches.",
+          "BM25（Best Matching 25）是一种词面相关性排序函数：它用词面匹配来找出精确的词或短语匹配。"
+        ],
+        [
+          "It's particularly effective for queries that include unique identifiers or technical terms.",
+          "对于包含唯一标识符或技术术语的查询，它特别有效。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "BM25 works by building upon the TF-IDF (Term Frequency-Inverse Document Frequency) concept.",
+          "BM25 建立在 TF-IDF（Term Frequency-Inverse Document Frequency，词频-逆文档频率）概念之上。"
+        ],
+        [
+          "TF-IDF measures how important a word is to a document in a collection.",
+          "TF-IDF 衡量一个词对集合中某篇文档有多重要。"
+        ],
+        [
+          "BM25 refines this by considering document length and applying a saturation function to term frequency, which helps prevent common words from dominating the results.",
+          "BM25 对此做了改进：它考虑文档长度，并对词频施加饱和函数，从而避免常见词主导结果。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Here's how BM25 can succeed where semantic embeddings fail: Suppose a user queries \"Error code TS-999\" in a technical support database.",
+          "下面看 BM25 如何在语义嵌入失败的地方成功：假设用户在一个技术支持数据库里查询「Error code TS-999」。"
+        ],
+        [
+          "An embedding model might find content about error codes in general, but could miss the exact \"TS-999\" match.",
+          "嵌入模型可能会找到泛泛讨论错误码的内容，却漏掉「TS-999」这个精确匹配。"
+        ],
+        [
+          "BM25 looks for this specific text string to identify the relevant documentation.",
+          "BM25 则查找这个特定的文本字符串，以找到相关的文档。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "RAG solutions can more accurately retrieve the most applicable chunks by combining the embeddings and BM25 techniques using the following steps:",
+          "RAG 方案可以把向量嵌入与 BM25 两种技术按以下步骤结合起来，更准确地检索出最适用的切片："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "ol": true,
+      "items": [
+        [
+          [
+            "Break down the knowledge base (the \"corpus\" of documents) into smaller chunks of text, usually no more than a few hundred tokens;",
+            "把知识库（文档的「语料库」，corpus）拆成更小的文本切片，通常每片不超过几百个 token；"
+          ]
+        ],
+        [
+          [
+            "Create TF-IDF encodings and semantic embeddings for these chunks;",
+            "为这些切片创建 TF-IDF 编码和语义向量嵌入；"
+          ]
+        ],
+        [
+          [
+            "Use BM25 to find top chunks based on exact matches;",
+            "用 BM25 基于精确匹配找出排名靠前的切片；"
+          ]
+        ],
+        [
+          [
+            "Use embeddings to find top chunks based on semantic similarity;",
+            "用嵌入（embeddings）基于语义相似度找出排名靠前的切片；"
+          ]
+        ],
+        [
+          [
+            "Combine and deduplicate results from (3) and (4) using rank fusion techniques;",
+            "用秩融合（rank fusion）技术合并第（3）步和第（4）步的结果并去重；"
+          ]
+        ],
+        [
+          [
+            "Add the top-K chunks to the prompt to generate the response.",
+            "把前 K（top-K）个切片加入提示词，生成回答。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "By leveraging both BM25 and embedding models, traditional RAG systems can provide more comprehensive and accurate results, balancing precise term matching with broader semantic understanding.",
+          "同时利用 BM25 和嵌入模型，传统 RAG 系统可以提供更全面、更准确的结果，在精确的词面匹配与更宽广的语义理解之间取得平衡。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig1"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "This approach allows you to cost-effectively scale to enormous knowledge bases, far beyond what could fit in a single prompt.",
+          "这种做法让你能以较低成本扩展到极其庞大的知识库，远远超出单个提示词能装下的规模。"
+        ],
+        [
+          "But these traditional RAG systems have a significant limitation: they often destroy context.",
+          "但这些传统 RAG 系统有一个明显的局限：它们常常会破坏上下文。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "The context conundrum in traditional RAG",
+      "zh": "传统 RAG 的上下文困境"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In traditional RAG, documents are typically split into smaller chunks for efficient retrieval.",
+          "在传统 RAG 里，文档通常会被拆成更小的切片，以便高效检索。"
+        ],
+        [
+          "While this approach works well for many applications, it can lead to problems when individual chunks lack sufficient context.",
+          "这种做法对许多应用都有效，但当单个切片缺少足够的上下文时，就可能出问题。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "For example, imagine you had a collection of financial information (say, U.S. SEC filings) embedded in your knowledge base, and you received the following question: \"What was the revenue growth for ACME Corp in Q2 2023?\"",
+          "举个例子：假设你的知识库里嵌入了一批财务信息（比如美国证券交易委员会 SEC 的文件），然后你收到这样一个问题：「ACME 公司在 2023 年第二季度的营收增长是多少？」"
+        ],
+        [
+          "A relevant chunk might contain the text: \"The company's revenue grew by 3% over the previous quarter.\"",
+          "一个相关的切片可能包含这样的文字：「公司营收较上一季度增长了 3%。」"
+        ],
+        [
+          "However, this chunk on its own doesn't specify which company it's referring to or the relevant time period, making it difficult to retrieve the right information or use the information effectively.",
+          "然而，这个切片单看并没有指明它说的是哪家公司，也没有说明相关的时期，因此既难检索到正确的信息，也难把信息用好。"
+        ]
+      ]
+    }
+  ]
+}

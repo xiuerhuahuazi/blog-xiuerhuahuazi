@@ -1,0 +1,368 @@
+{
+ "id": "approve",
+ "num": "02",
+ "level": 2,
+ "head_en": "LET AUTO MODE APPROVE COMMANDS",
+ "head_zh": "让自动模式来审批命令",
+ "gist_zh": "自动模式用一个分类器模型审批大部分操作，默认拦下强制推送、git reset --hard 这类高风险命令；连续被拦三次（或总共二十次）才会回来问你。要清掉旧的允许规则、用 autoMode 设置告诉它你信任什么；同时记住那组 89% vs 14% 的实验数字只说明「抓一条危险命令」的能力，不是真实事故率。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Part 2 of 4: Approving</b>",
+     "<b>第 2 部分（共 4 部分）：审批</b>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Earlier this year, Claude Code started in <b>manual mode</b>, where you had to approve nearly every edit and command.",
+     "今年早些时候，Claude Code 启动时默认是<b>手动模式</b>：几乎每一次编辑和命令都要由你批准。"
+    ],
+    [
+     "You no longer have to do that, since we started making <a data-link='L11'><b>auto mode</b></a> the default permission mode in August.",
+     "现在你不必再这样做了：从八月起，我们开始把<a data-link='L11'><b>自动模式</b></a>设为默认的权限模式。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Auto mode is a permission mode that runs a separate <b>classifier</b> (really just a second model) on pretty much everything that isn't just reading or editing files in your project.",
+     "自动模式是一种权限模式：对于几乎所有不属于「只读写你项目内文件」的操作，它都会跑一个单独的<b>分类器</b>（说白了，就是另外再跑一个模型）。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig4"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "It allows commands it considers safe, like running tests or installing the dependencies that are already in your lock file or manifest.",
+     "它会放行自己认为安全的命令，比如运行测试，或安装已经在你的 lock 文件或 manifest 里的依赖。"
+    ],
+    [
+     "But by default, it blocks things like a force push or <code>git reset --hard</code> if you didn't ask for it.",
+     "但默认情况下，如果你没有主动要求，它会拦下像强制推送或 <code>git reset --hard</code> 这样的操作。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "If auto mode thinks a command is unsafe, it blocks it and Claude can try something else.",
+     "如果自动模式认为某条命令不安全，它就会拦下它，Claude 可以换一种做法。"
+    ],
+    [
+     "If that happens three times in a row (or twenty times in total), it'll ask you to approve it.",
+     "如果这种情况连续出现三次（或者总共二十次），它就会来请你批准。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "But now we're back where we started: we're back in the loop, approving commands ourselves.",
+     "但这样一来我们又回到起点了：又得由我们自己审批命令，又回到环里。"
+    ],
+    [
+     "So if you notice that it keeps blocking things you know are safe, you can <a data-link='L12'>tell it what you trust</a> in your <code>autoMode</code> settings.",
+     "所以，如果你发现它老是拦下你明知安全的操作，可以在 <code>autoMode</code> 设置里<a data-link='L12'>告诉它你信任什么</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Learn more:</b> Run <code>claude auto-mode defaults</code> to see the built-in rules, or check <a data-link='L13'>what it blocks and allows by default</a>.",
+     "<b>了解更多：</b>运行 <code>claude auto-mode defaults</code> 查看内置规则，或者看看<a data-link='L13'>它默认会拦什么、放行什么</a>。"
+    ],
+    [
+     "We also wrote a <a data-link='L14'>deep dive</a> on how the classifier works.",
+     "我们还写过一篇关于分类器如何工作的<a data-link='L14'>深度解析</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "So just by using today's defaults, the model took over most of the steering and auto mode took over most of the approving.",
+     "所以，光是用了今天的默认设置，模型就接手了大部分引导工作，自动模式也接手了大部分审批工作。"
+    ],
+    [
+     "Getting out of the loop is the easy part, but now we have to make sure that a wrong command or a bad change can't do real damage while we're not watching.",
+     "退出环是容易的部分；但现在我们必须确保：在我们没盯着的时候，一条错误的命令或一个糟糕的改动不会造成真正的损害。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Know the limits of auto mode",
+   "zh": "认清自动模式的边界"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Everything so far, like upgrading the model and using auto mode, still relies on a model.",
+     "到目前为止讲的这些，比如升级模型、使用自动模式，仍然都依赖模型。"
+    ],
+    [
+     "In most cases the model does what you tell it to do, but that's not a guarantee.",
+     "多数情况下，模型会按你告诉它的去做，但这并不是保证。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In <a data-link='L11'>a study we published in August</a>, we tested auto mode vs real people in the loop. 1,053 paid testers worked in a test environment, and partway through each session we swapped one permission prompt for a clearly dangerous command.<sup class='tn' data-note='N2'>2</sup>",
+     "在<a data-link='L11'>我们八月发表的一项研究</a>里，我们对比了自动模式和真正在环里的人。1,053 名付费测试者在测试环境中工作，我们在每个会话进行到一半时，把一个权限提示偷偷换成了一条明显危险的命令。<sup class='tn' data-note='N2'>2</sup>"
+    ],
+    [
+     "Only about 14% of people caught it.",
+     "只有大约 14% 的人抓到了它。"
+    ],
+    [
+     "Auto mode blocked 89% of those same commands, so in that test it was a lot better at it than we were.",
+     "对于同样这些命令，自动模式拦下了 89%，所以在那次测试里，它在这方面比我们强得多。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "We planted those dangerous commands on purpose, so these numbers show who's better at catching one: auto mode, or a person clicking through prompts.",
+     "那些危险命令是我们故意埋进去的，所以这些数字说明的是谁更擅长抓住一条危险命令：自动模式，还是一个正在点确认框的人。"
+    ],
+    [
+     "However, they don't tell you how often a command like that comes up or gets through in a normal session.",
+     "但它们并不能告诉你，这样的命令在正常会话里多久出现一次，或者多久会蒙混过关一次。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Keep in mind:</b> Auto mode lowers the risk, but doesn't remove it entirely.",
+     "<b>请记住：</b>自动模式降低了风险，但并没有完全消除风险。"
+    ],
+    [
+     "For something like a change to production infrastructure you still want to look at it yourself.",
+     "像修改生产基础设施这类事情，你还是想亲自看一眼。"
+    ],
+    [
+     "Later on we'll get to deterministic checks like deny rules and the sandbox, which don't depend on a model.",
+     "后面我们会讲到拒绝规则和沙箱这类确定性的检查——它们不依赖模型。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Remove your old allow rules",
+   "zh": "清掉旧的允许规则"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Back when we were approving every step, we often clicked \"Yes, and don't ask again.\"",
+     "以前我们逐步批准的时候，经常点「Yes, and don't ask again.」"
+    ],
+    [
+     "For a command, Claude Code saved that as an <b>allow rule</b>, so you might have more than you think!",
+     "对于命令，Claude Code 会把它存成一条<b>允许规则</b>，所以你手上的规则可能比你以为的要多！"
+    ],
+    [
+     "You can check what allow rules you have by running <code>/permissions</code> in the CLI or by going to your <code>.claude/settings.local.json</code>.",
+     "你可以在 CLI 里运行 <code>/permissions</code> 查看你有哪些允许规则，或者去 <code>.claude/settings.local.json</code> 里看。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Auto mode ignores the really broad ones, like <code>Bash(*)</code> or <code>Bash(python*)</code>, but the more specific ones still count.",
+     "自动模式会忽略非常宽泛的规则，比如 <code>Bash(*)</code> 或 <code>Bash(python*)</code>，但更具体一些的规则仍然算数。"
+    ],
+    [
+     "A rule like <code>Bash(git push *)</code> also matches <code>git push --force</code>, so that usually just runs without the classifier ever seeing it.",
+     "像 <code>Bash(git push *)</code> 这样的规则也会匹配 <code>git push --force</code>，所以通常它会直接运行，分类器根本看不到它。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Tell auto mode what you trust",
+   "zh": "告诉自动模式你信任什么"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "The defaults should be good in most cases, but let's say we ask it to ship something to staging.",
+     "默认规则在大多数情况下应该够用，但假设我们要它把某个东西发布到 staging 环境。"
+    ],
+    [
+     "If we were in the loop, we would've just approved the push to our deploy repo.",
+     "如果我们人在环里，多半会直接批准推送到 deploy 仓库。"
+    ],
+    [
+     "But by default, auto mode only trusts the folder you're in and the remotes of that repo, so it blocks that.",
+     "但默认情况下，自动模式只信任你所在的文件夹和这个仓库的 remote，所以它会拦下这次推送。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "That's where those <code>autoMode</code> settings come in.",
+     "这时候就轮到那些 <code>autoMode</code> 设置出场了。"
+    ],
+    [
+     "The classifier is a model, so we can just tell it in our own words which repos, buckets and domains we trust (<code>environment</code>), what's okay to do (<code>allow</code>), what it should block unless we explicitly ask for it (<code>soft_deny</code>), and what it should block even if we do (<code>hard_deny</code>):",
+     "分类器是一个模型，所以我们可以用自己的话告诉它：哪些仓库、bucket 和域名是我们信任的（<code>environment</code>）、哪些事可以做（<code>allow</code>）、哪些事除非我们明确要求，否则它就拦下（<code>soft_deny</code>），以及哪些事就算我们要求也照样拦下（<code>hard_deny</code>）："
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "label_zh": "配置：~/.claude/settings.json 里的 autoMode",
+   "note_zh": "四类：environment / allow / soft_deny / hard_deny",
+   "text": "{\n  \"autoMode\": {\n    \"environment\": [\n      \"$defaults\",\n      \"Source control: the acme org on GitHub and every repo under it\"\n    ],\n    \"allow\": [\n      \"$defaults\",\n      \"Deploying acme/web to staging is fine, it resets nightly\"\n    ],\n    \"soft_deny\": [\n      \"$defaults\",\n      \"Deploying acme/web to production needs an explicit request\"\n    ],\n    \"hard_deny\": [\n      \"$defaults\",\n      \"Never send our code to third-party review services\"\n    ]\n  }\n}"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "You want to add this to <code>~/.claude/settings.json</code>, so it counts for every project on your machine.",
+     "你应该把它加进 <code>~/.claude/settings.json</code>，这样对你机器上的每个项目都生效。"
+    ],
+    [
+     "Make sure you keep <code>\"$defaults\"</code> in there if you want to keep Anthropic's default rules, because otherwise your list replaces them.",
+     "如果你想保留 Anthropic 的默认规则，务必在里面保留 <code>\"$defaults\"</code>，否则你的列表会把它们替换掉。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Try it:</b> You don't have to write this from scratch, <code>/auto-mode-setup</code> writes a first version for you.",
+     "<b>试试看：</b>你不必从零开始写，<code>/auto-mode-setup</code> 会替你生成第一版。"
+    ],
+    [
+     "After that, <code>claude auto-mode critique</code> tells you which rules are ambiguous or redundant.",
+     "之后，<code>claude auto-mode critique</code> 会告诉你哪些规则含糊不清或重复。"
+    ],
+    [
+     "Here's <a data-link='L12'>everything you can configure</a>.",
+     "这里是<a data-link='L12'>所有可配置的项</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>What to change</b>",
+     "<b>要改什么</b>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "You can see all your allow rules with <code>/permissions</code>, so have a look in the repos you use and remove the ones you don't need anymore.",
+      "你可以用 <code>/permissions</code> 查看所有的允许规则，所以去你常用的仓库里看看，把不再需要的删掉。"
+     ]
+    ],
+    [
+     [
+      "Then run <code>/auto-mode-setup</code>.",
+      "然后运行 <code>/auto-mode-setup</code>。"
+     ],
+     [
+      "These rules count for all your repos, so make sure you read the draft before you accept it.",
+      "这些规则对你所有的仓库都生效，所以接受之前一定要把草案读一遍。"
+     ]
+    ],
+    [
+     [
+      "If it still blocks something that should be fine, you can find it under <b>Recently blocked</b> in <code>/permissions</code> in your terminal, and let Claude retry it from there.",
+      "如果它仍然拦下了本该没问题的东西，你可以在终端的 <code>/permissions</code> 里的 <b>Recently blocked</b> 下找到它，并从那里让 Claude 重试。"
+     ]
+    ],
+    [
+     [
+      "Auto mode can also push to your default branch.",
+      "自动模式也可以推送到你的默认分支。"
+     ],
+     [
+      "If you'd rather stay in control of that, you can add <code>Bash(git push *)</code> to <code>permissions.ask</code> in your own file.",
+      "如果你更想把这件事握在自己手里，可以把 <code>Bash(git push *)</code> 加到你自己的文件里的 <code>permissions.ask</code> 里。"
+     ],
+     [
+      "Just don't add it to the repo, because then your cloud sessions would sit there waiting for you.",
+      "只是别把它加到仓库里，不然你的云端会话会一直干等你。"
+     ]
+    ]
+   ],
+   "ol": true
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Good to know</b>",
+     "<b>顺带一提</b>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "You can always see which mode you're in right under the prompt in your terminal, and switch with Shift+Tab.",
+      "你总能在终端的提示符正下方看到自己处于哪种模式，并用 Shift+Tab 切换。"
+     ],
+     [
+      "If you're using <code>claude -p</code>, you do have to pass <code>--permission-mode auto</code> yourself.",
+      "如果你用的是 <code>claude -p</code>，那就得自己传 <code>--permission-mode auto</code>。"
+     ]
+    ],
+    [
+     [
+      "If you don't want to go through all your allow rules, you can also set <code>autoMode.classifyAllShell</code> to <code>true</code> in your own file, so every shell command goes to the classifier anyway.",
+      "如果你不想逐条检查允许规则，也可以在你自己的文件里把 <code>autoMode.classifyAllShell</code> 设为 <code>true</code>，这样每条 shell 命令反正都会交给分类器。"
+     ]
+    ],
+    [
+     [
+      "Auto mode only reviews what Claude wants to do, so it doesn't make a repo or package you don't trust any safer.",
+      "自动模式只审查 Claude 想做的事，所以它不会让你不信任的仓库或软件包变得更安全。"
+     ]
+    ]
+   ]
+  }
+ ]
+}

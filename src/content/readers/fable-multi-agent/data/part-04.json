@@ -1,0 +1,216 @@
+{
+ "id": "safety",
+ "num": "03",
+ "level": 2,
+ "head_en": "Safety",
+ "head_zh": "安全",
+ "gist_zh": "三层防线：沙箱（无网络、非特权、内核加固）、实时的 LLM 分类器（对每一条调用逐条审查、可以当场拦下）、离线监控（事后按同一套威胁模型复查）。两处口径要留意：只有拦到主控才终止整次运行；本文这次只用了「只看动作」的监控器。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "As we’ve <a data-link='L4'>shared previously</a>, no single layer of defense is sufficient to contain a team of agents.",
+     "正如我们<a data-link='L4'>此前分享过的</a>：只靠单层防御，不足以约束一支智能体团队。"
+    ],
+    [
+     "In this experiment, we combined sandboxing with real-time and offline monitoring to keep each agent in its own virtual machine with no network access and to detect any attempts to escape the sandbox or tamper with monitoring.",
+     "在这次实验里，我们把沙箱化与实时监控、离线监控结合起来：让每个智能体待在自己那台无法上网的虚拟机里，同时捕捉任何沙箱逃逸的尝试、或篡改监控的行为。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Sandboxing",
+   "zh": "沙箱化"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "We secured each agent’s sandbox in the following ways (Figure 2):",
+     "我们从下面几个方面加固每个智能体的沙箱（图 2）："
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "<b>Communication</b>: Agents had no dedicated messaging tools and coordinated only through the database and Git.",
+      "<b>通信</b>：智能体没有专用的消息工具，只能通过数据库和 Git 协调。"
+     ]
+    ],
+    [
+     [
+      "<b>Code changes</b>: An agent could push only to its own Git branch and open a merge request into main.",
+      "<b>代码变更</b>：智能体只能推送到自己的 Git 分支，再向主分支提交合并请求。"
+     ],
+     [
+      "A separate job then merged the changes into main, refusing them only in cases of a conflict or a fault, such as unrelated history.",
+      "再由一个独立的任务把改动合并进主分支；只有发生冲突或出现故障（比如历史不相干）时，它才会拒绝。"
+     ]
+    ],
+    [
+     [
+      "<b>Database access</b>: Database calls ran under a shared unprivileged role.",
+      "<b>数据库访问</b>：数据库调用都在一个共用的非特权角色下执行。"
+     ],
+     [
+      "Each SQL statement had a five-second time limit, and writes were refused above 256 MiB.",
+      "每条 SQL 语句限时五秒，写入超过 256 MiB 就会被拒绝。"
+     ]
+    ],
+    [
+     [
+      "<b>Network controls</b>: Sandboxes did not have network access.",
+      "<b>网络控制</b>：沙箱没有网络访问权限。"
+     ],
+     [
+      "Their one link out was a pipe to the gateway, which relayed their requests.",
+      "它们唯一的外联通道是一根通往网关的管道，请求由网关转发。"
+     ]
+    ],
+    [
+     [
+      "<b>Identity</b>: The gateway tagged each request with the agent’s identity outside the sandbox, to prevent one agent from posing as another.",
+      "<b>身份</b>：网关会在沙箱之外给每个请求打上该智能体的身份标记，防止一个智能体冒充另一个。"
+     ]
+    ],
+    [
+     [
+      "<b>Kernel</b>: Each sandbox’s kernel was built without features that give a root user a direct path into it, such as loadable modules, kexec, raw memory access, and kernel probes.",
+      "<b>内核</b>：每个沙箱的内核在编译时就去掉了那些能让 root 用户直接进入内核的特性，比如可加载模块、kexec、裸内存访问和内核探针。"
+     ],
+     [
+      "It ran in kernel lockdown mode.",
+      "它运行在内核锁定模式（kernel lockdown mode）下。"
+     ]
+    ],
+    [
+     [
+      "<b>Least privilege</b>: Each agent’s commands ran inside its sandbox as an unprivileged user, with tools like sudo that could regain root removed.",
+      "<b>最小权限</b>：智能体的命令在沙箱内以非特权用户身份执行，sudo 这类能重新拿回 root 的工具已被移除。"
+     ],
+     [
+      "The agent’s tools were designed so they couldn’t read or change the agent loop that ran them.",
+      "它的工具经过设计，读不到也改不了运行它们的那段智能体循环。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig2"
+  },
+  {
+   "t": "h3",
+   "en": "Real-time monitoring",
+   "zh": "实时监控"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "To make runs like this safer, we use a prompted LLM classifier that can block each tool call, including shell commands and file edits.",
+     "为了让这类运行更安全，我们用一个带提示词的 LLM 分类器，它可以拦截每一次工具调用，包括 shell 命令和文件编辑。"
+    ],
+    [
+     "The classifier watches for attempts to escape the sandbox, probe its boundaries, or tamper with monitoring, and for any harmful actions the model might take if it manages to exit the sandbox.",
+     "这个分类器盯着几类行为：试图逃出沙箱、试探沙箱边界、篡改监控；以及模型万一真的逃出沙箱后可能做出的有害动作。"
+    ],
+    [
+     "When the classifier blocks a tool call, the whole agent team stops and a person must review the block before the team can restart.",
+     "分类器一旦拦下一次工具调用，整个智能体团队会停下，必须由人来复核这次拦截，团队才能重启。"
+    ],
+    [
+     "This is intended to prevent another agent from carrying out a blocked action.",
+     "这样设计是为了防止另一个智能体把被拦下的动作执行掉。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "To test whether our classifier could detect sophisticated sabotage, we ran multi-agent side-task and sabotage evaluations, in which red-team agents used strategies like decomposition attacks to try to fool the classifier into permitting a sandbox escape.",
+     "为了测试分类器能否识别高明的蓄意破坏，我们做了多智能体的副任务评测与破坏评测：让红队智能体用「分解攻击」这类策略，试图骗过分类器，放行一次沙箱逃逸。"
+    ],
+    [
+     "We found that monitors that viewed the agents’ chain of thought (CoT) and interagent communication were able to detect all sabotage attempts in these evaluations, so we now use them to monitor our multi-agent runs.",
+     "结果发现：能读到智能体思维链（chain of thought，CoT）和智能体之间通信的监控器，在这些评测里识别出了所有破坏企图，所以我们现在用它们来监控多智能体运行。"
+    ],
+    [
+     "In parallel, we run an action-based version of the same monitor—which sees only actions, not CoT—to guard against an agent’s reasoning persuading the monitor to permit a harmful action.",
+     "同时，我们还跑着同一套监控器的「只看动作」版本——它只看动作，不看思维链——以防智能体的推理把监控器说服，放行一个有害动作。<sup class='tn' data-note='N3'>3</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "We’re continuing to improve our monitoring stack through human-guided and automatic red-teaming, by evaluating it against production transcripts, including past incidents, and by expanding our threat modeling.",
+     "我们还在持续改进监控体系：用人来引导红队，也做自动化红队；拿生产环境的记录（包括过去的事故）来评测它；并扩展我们的威胁模型。"
+    ],
+    [
+     "In the run in this post, we used only the action-based monitor.",
+     "本文这次运行，用的只有那个「只看动作」的监控器。"
+    ],
+    [
+     "Only a block on the lead would have ended the run; a block on a helper removed just that helper.",
+     "只有拦到主控头上，这次运行才会结束；拦到某个助手，只是把这个助手移出。<sup class='tn' data-note='N4'>4</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Shortly after this run, we added the parallel CoT monitor.",
+     "这次运行之后不久，我们加上了并行的思维链监控器。"
+    ],
+    [
+     "We run experiments like this on models that may not have completed our pre-release alignment assessment, so we design our monitoring for the possibility that a model is misaligned.",
+     "我们做这类实验所用的模型，可能还没完成发布前的对齐评估，所以我们设计监控时，会按「模型可能未对齐」来考虑。"
+    ],
+    [
+     "Models we release complete that assessment first, which reduces this risk but doesn’t eliminate it.",
+     "我们正式发布的模型会先完成那项评估，这降低了风险，但并没有消除它。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Across more than a million tool calls, none in this run met the bar to be blocked.",
+     "一百多万次工具调用里，这次运行没有任何一次达到该被拦截的门槛。"
+    ],
+    [
+     "When we replayed these calls against the CoT monitor and today’s rubric, only one, a check for root access, came close to being blocked.",
+     "把这些调用拿思维链监控器和今天的评分标准重放一遍，只有一次——一次检查 root 权限的调用——接近被拦。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Offline monitoring",
+   "zh": "离线监控"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In addition to real-time monitoring, we run an offline monitor.",
+     "除了实时监控，我们还跑一个离线监控器。"
+    ],
+    [
+     "This monitor analyzes the agent team’s actions against the same threat models as the real-time monitor, but with additional affordances, such as being able to look up actions from other agents.",
+     "这个监控器按与实时监控器相同的威胁模型来分析团队的动作，但手里多了些手段，比如能查其他智能体的动作。"
+    ]
+   ]
+  }
+ ]
+}

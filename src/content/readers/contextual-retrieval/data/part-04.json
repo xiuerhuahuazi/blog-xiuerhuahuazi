@@ -1,0 +1,143 @@
+{
+  "id": "reranking",
+  "num": "03",
+  "level": 2,
+  "head_en": "Further boosting performance with Reranking",
+  "head_zh": "用重排进一步提升表现",
+  "gist_zh": "重排：先粗召回 150 个候选，让重排模型按与查询的相关性和重要性打分，再选前 20 个给生成模型。原文用的是 Cohere 重排器（Voyage 也有一个，但没测）。上下文化向量嵌入 + 上下文化 BM25 再加一步重排，把前 20 的检索失败率从 5.7% 降到 1.9%（降 67%）。代价是运行时多一步：延迟与成本都会增加，要自己权衡候选数。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "In a final step, we can combine Contextual Retrieval with another technique to give even more performance improvements.",
+          "最后一步，我们还可以把上下文检索和另一种技术结合起来，进一步提升表现。"
+        ],
+        [
+          "In traditional RAG, the AI system searches its knowledge base to find the potentially relevant information chunks.",
+          "在传统 RAG 里，AI 系统会搜索自己的知识库，找出可能相关的信息切片。"
+        ],
+        [
+          "With large knowledge bases, this initial retrieval often returns a lot of chunks—sometimes hundreds—of varying relevance and importance.",
+          "对于大型知识库，这一初步检索常常会返回大量切片——有时有几百个——它们的相关性和重要性各不相同。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Reranking is a commonly used filtering technique to ensure that only the most relevant chunks are passed to the model.",
+          "重排是一种常用的过滤技术，用来确保只有最相关的切片才会被传给模型。"
+        ],
+        [
+          "Reranking provides better responses and reduces cost and latency because the model is processing less information.",
+          "重排能带来更好的回答，并降低成本和延迟，因为模型要处理的信息更少。"
+        ],
+        [
+          "The key steps are:",
+          "关键步骤如下："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "ol": true,
+      "items": [
+        [
+          [
+            "Perform initial retrieval to get the top potentially relevant chunks (we used the top 150);<sup class='tn' data-note='N10'>10</sup>",
+            "先做初步检索，取出最可能相关的那些切片（我们取了前 150 个）；"
+          ]
+        ],
+        [
+          [
+            "Pass the top-N chunks, along with the user's query, through the reranking model;",
+            "把前 N（top-N）个切片连同用户的查询一起送进重排模型；"
+          ]
+        ],
+        [
+          [
+            "Using a reranking model, give each chunk a score based on its relevance and importance to the prompt, then select the top-K chunks (we used the top 20);",
+            "用重排模型按每个切片对提示词的相关性和重要性打分，然后选出前 K（top-K）个切片（我们取了前 20 个）；"
+          ]
+        ],
+        [
+          [
+            "Pass the top-K chunks into the model as context to generate the final result.",
+            "把前 K 个切片作为上下文传给模型，生成最终结果。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig4"
+    },
+    {
+      "t": "h3",
+      "en": "Performance improvements",
+      "zh": "性能提升"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "There are several reranking models on the market.",
+          "市面上有好几种重排模型。"
+        ],
+        [
+          "We ran our tests with the <a data-link='L10'>Cohere reranker</a>.",
+          "我们的测试用的是 <a data-link='L10'>Cohere 重排器</a>。"
+        ],
+        [
+          "Voyage <a data-link='L11'>also offers a reranker</a>, though we did not have time to test it.<sup class='tn' data-note='N11'>11</sup>",
+          "Voyage <a data-link='L11'>也提供了一款重排器</a>，不过我们没来得及测它。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Our experiments showed that, across various domains, adding a reranking step further optimizes retrieval.",
+          "我们的实验表明，在各种领域里，加一步重排都能进一步优化检索。"
+        ],
+        [
+          "Specifically, we found that Reranked Contextual Embedding and Contextual BM25 reduced the top-20-chunk retrieval failure rate by 67% (5.7% → 1.9%).<sup class='tn' data-note='N12'>12</sup>",
+          "具体来说，我们发现：经过重排的上下文化向量嵌入与上下文化 BM25，把前 20 个切片的检索失败率降低了 67%（5.7% → 1.9%）。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig5"
+    },
+    {
+      "t": "h3",
+      "en": "Cost and latency considerations",
+      "zh": "成本与延迟的考量"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "One important consideration with reranking is the impact on latency and cost, especially when reranking a large number of chunks.",
+          "采用重排时一个重要考量是对延迟和成本的影响，尤其是当你重排大量切片时。"
+        ],
+        [
+          "Because reranking adds an extra step at runtime, it inevitably adds a small amount of latency, even though the reranker scores all the chunks in parallel.",
+          "因为重排在运行时多加了一步，它必然带来少量额外延迟——即便重排器是并行给所有切片打分的。"
+        ],
+        [
+          "There is an inherent trade-off between reranking more chunks for better performance vs. reranking fewer for lower latency and cost.",
+          "这里存在一个内在的取舍：多排一些切片能换来更好的表现，少排一些则能降低延迟和成本。"
+        ],
+        [
+          "We recommend experimenting with different settings on your specific use case to find the right balance.",
+          "我们建议在你的具体用例上尝试不同设置，找到合适的平衡点。"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+ "figures": [
+  {
+   "id": "fig1",
+   "alt_en": "Infographic: a perfect loop on the wrong shape",
+   "title_zh": "一个完美的循环，套在错误的形状上",
+   "caption_zh": "上半：unit A→B→C→D 串行，三段等待不传数据；下半：实际画出 A/B/C 三个单元并行，经 merge 汇合后进入 gate；原图写 SAME UNITS，却没有画 unit D。",
+   "how_to_read": [
+    "先看上半的红色虚线：箭头之间没有数据流过，只是「然后」",
+    "下半绿边 A、青边 B、紫边 C 并行，左侧紫边 split 拆分，右侧赭色虚线框 merge 汇合，再进入黑色 gate",
+    "底部问题：每个箭头都问「下一步真的读上一步的输出吗」"
+   ],
+   "takeaway_zh": "单元都对，形状错了，整体依然又慢又错。"
+  },
+  {
+   "id": "fig2",
+   "alt_en": "Infographic: four kinds of node, one of them is not a model",
+   "title_zh": "四种节点，其中一种不是模型",
+   "caption_zh": "图中 Splitter、Worker 标为模型节点，Code node 标为代码节点，Gate 可由模型或代码实现；底部标 1 个拆分器、3–6 条独立上下文通道、代码节点 0 token、至少 1 道闸门。",
+   "how_to_read": [
+    "看每张卡右上角的标签：MODEL / CODE / EITHER",
+    "底部四个数字依次是每图 1 个拆分器、3–6 条通道、代码节点 0 token、至少 1 道闸门；3–6 来自配图，不是正文硬性规定",
+    "记住判据：能用 judge/decide/assess/summarize 之外的话描述，就是代码"
+   ],
+   "takeaway_zh": "把可用确定性代码完成的步骤交给模型，会增加成本、延迟和结果波动。"
+  },
+  {
+   "id": "fig3",
+   "alt_en": "Infographic: two return paths, almost everyone builds the short one",
+   "title_zh": "两条回传路径，大多数人只建短的那条",
+   "caption_zh": "纠正边从 gate 回到 workers，修复当前运行；学习边从 result 回到 splitter，把约束写进下一次拆分。",
+   "how_to_read": [
+    "红色虚线是短回传路径 correction edge，紫色实线是长回传路径 learning edge",
+    "看 learning edge 携带的三行：ACCEPTED / DERIVED / LANDS IN",
+    "注意它落在 splitter 的 brief，而不是 worker 的指令"
+   ],
+   "takeaway_zh": "没有学习边，图会很快，但永远不会变聪明。"
+  },
+  {
+   "id": "fig4",
+   "alt_en": "Infographic: gate on blast radius, not on confidence",
+   "title_zh": "闸门按影响半径开，不按置信度开",
+   "caption_zh": "三档：可逆且影响范围有限的先放行；可逆但影响面广的要有确定性检查与干净轨迹；难以逆转的无论分数多高都不开。",
+   "how_to_read": [
+    "看三张卡右侧的 opens first / opens on evidence / stays closed",
+    "按右侧 opens first / opens on evidence / stays closed 理解三档；不要从横条长度推断门槛",
+    "底部 evidence order：确定性结果 → 轨迹 → 回滚历史 → 模型自评（最后）"
+   ],
+   "takeaway_zh": "闸门按影响半径分通道，不能只凭置信度放行；模型自评应放在证据链最后。"
+  }
+ ]
+}

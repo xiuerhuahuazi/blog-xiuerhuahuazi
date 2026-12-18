@@ -1,0 +1,274 @@
+{
+ "id": "deny",
+ "num": "03",
+ "level": 2,
+ "head_en": "SET DENY RULES FOR WHAT YOU CAN'T UNDO",
+ "head_zh": "给无法撤销的操作设拒绝规则",
+ "gist_zh": "拒绝规则在分类器之前生效，匹配上的工具调用分类器根本看不到。判断标准只有一个：如果 Claude 搞错一次，你能撤回吗？拿不回来的后果（丢弃未提交改动、泄露密钥、发布）才值得写规则；Bash 规则只看命令文本，换个写法就可能绕过。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Back when we were in the loop, we were also the ones saying no.",
+     "以前我们在环里的时候，说「不行」的也是我们。"
+    ],
+    [
+     "If you still want that same level of determinism without having to do it yourself, you can only enforce it in the harness, so in Claude Code itself.",
+     "如果你还想要同样程度的确定性，又不想凡事亲力亲为，那就只能在 harness 这一层强制执行——也就是在 Claude Code 本身里。"
+    ],
+    [
+     "This is where one of our older best practices still matters, and that's permissions.",
+     "这正是我们一条较早的最佳实践至今仍然重要的地方：权限（permissions）。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "If you have a <a data-link='L15'>deny rule</a> for a specific tool call in your project, Claude Code looks at this rule before the auto mode classifier even looks at it.",
+     "如果你的项目里针对某个具体的工具调用设了<a data-link='L15'>拒绝规则</a>，Claude Code 会在自动模式的分类器看到它之前就先检查这条规则。"
+    ],
+    [
+     "In fact, <b>if a tool call matches a deny rule, the classifier never even sees it.</b>",
+     "事实上，<b>如果一个工具调用匹配到拒绝规则，分类器绝不会看到它。</b>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "For example, let's say we never want Claude reading our <code>.env</code> file.",
+     "举个例子，假设我们从不希望 Claude 读我们的 <code>.env</code> 文件。"
+    ],
+    [
+     "By default, auto mode is fine with this, so it would've approved it.",
+     "默认情况下，自动模式觉得这没问题，所以本来会批准。"
+    ],
+    [
+     "But if we add a deny rule, Claude can't read it anymore, and commands like <code>cat .env</code> can't open it either.",
+     "但如果我们加一条拒绝规则，Claude 就读不了它，像 <code>cat .env</code> 这样的命令也打不开它。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig5"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "You can also tell Claude \"don't push until I've seen it,\" and the classifier does treat that as a boundary.",
+     "你也可以告诉 Claude「在我看过之前不要推送」，分类器确实会把这句话当作一条边界。"
+    ],
+    [
+     "But it reads that from the conversation, so in a long session that message can be gone after a compaction.",
+     "但它是从对话里读出来的，所以在长会话里，这条消息可能在一次上下文压缩之后就消失了。"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "en": "Decide what needs a rule",
+   "zh": "决定哪些操作需要规则"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Now that models have gotten so good, not <i>everything</i> needs a rule.",
+     "既然模型已经这么强了，就并不是<i>每件事</i>都需要一条规则。"
+    ],
+    [
+     "Now it essentially comes down to one question: <b>if Claude gets this wrong once, can you take it back?</b> The answer depends on your project, but here are two examples:<sup class='tn' data-note='N3'>3</sup>",
+     "现在它基本上归结为一个问题：<b>如果 Claude 把这件事搞错了一次，你能撤回吗？</b>答案取决于你的项目，不过这里有两个例子：<sup class='tn' data-note='N3'>3</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "If it writes the wrong code, you can still revert that, so you can leave that to the model.",
+      "如果它写错了代码，你还可以改回来，所以可以交给模型。"
+     ]
+    ],
+    [
+     [
+      "But if it throws away your uncommitted changes, or reads a key that's now in your transcript, you can't, so that should still be a rule.",
+      "但如果它把你还没提交的改动扔掉了，或者读到了现在留存在你的会话记录里的一把密钥，你就撤不回来了，所以这些仍然应该是一条规则。"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "These rules go in <code>.claude/settings.json</code> at the root of your repo, so everyone on your team gets them:",
+     "这些规则放在你仓库根目录的 <code>.claude/settings.json</code> 里，这样团队里每个人都能拿到："
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "label_zh": "配置：.claude/settings.json 里的拒绝规则",
+   "note_zh": "Read 与 Bash 的 deny 规则都放在这里",
+   "text": "{\n  \"permissions\": {\n    \"deny\": [\n      \"Read(/.env)\",\n      \"Read(/.env.local)\",\n      \"Bash(git * --hard*)\",\n      \"Bash(git checkout -- *)\",\n      \"Bash(git stash drop *)\",\n      \"Bash(git clean *)\",\n      \"Bash(git restore *)\",\n      \"Bash(gh pr merge *)\",\n      \"Bash(gh api *merge*)\"\n    ]\n  }\n}"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Just make sure you start Claude Code from the root of your repo.",
+     "只要确保你是从仓库根目录启动 Claude Code 的就行。"
+    ],
+    [
+     "It only looks for this file in the folder you start it in, so if you start it from a subfolder, these rules won't apply.",
+     "它只会去你启动时所在的文件夹里找这个文件，所以如果你从子文件夹启动，这些规则就不会生效。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "A Bash rule only looks at the text of the command.",
+     "Bash 规则只看命令的文本。"
+    ],
+    [
+     "So our <code>Bash(git checkout -- *)</code> rule blocks <code>git checkout -- .</code>, but it doesn't block <code>git checkout .</code> or <code>sh -c 'git checkout -- .'</code>, even though they throw away the exact same changes.",
+     "所以我们的 <code>Bash(git checkout -- *)</code> 规则会拦下 <code>git checkout -- .</code>，但拦不住 <code>git checkout .</code> 或 <code>sh -c 'git checkout -- .'</code>，尽管它们扔掉的是完全相同的改动。"
+    ],
+    [
+     "Those don't match the rule, so they just go to the classifier.",
+     "这些命令匹配不到规则，于是就直接交给分类器。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Learn more:</b> Here's the <a data-link='L16'>rule syntax</a>, and <a data-link='L17'>what a Bash rule doesn't match</a>.",
+     "<b>了解更多：</b>这里是<a data-link='L16'>规则语法</a>，以及<a data-link='L17'>Bash 规则匹配不到什么</a>。"
+    ],
+    [
+     "And <code>/rewind</code> can undo Claude's own file edits, but <a data-link='L18'>not a file that only a shell command changed</a>.",
+     "另外，<code>/rewind</code> 可以撤销 Claude 自己做的文件编辑，但<a data-link='L18'>不能撤销一个只被 shell 命令改过的文件</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>What to change</b>",
+     "<b>要改什么</b>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Your secrets are usually in the files that git ignores, so you can list those first and add a Read rule for the ones that have a secret in them:",
+      "你的密钥通常在被 git 忽略的文件里，所以你可以先把这些文件列出来，再给其中含密钥的文件加一条 Read 规则："
+     ]
+    ]
+   ],
+   "ol": true
+  },
+  {
+   "t": "code",
+   "label_zh": "命令：列出被 git 忽略的文件",
+   "note_zh": "这些文件里往往就藏着密钥",
+   "text": "git ls-files --others --ignored --exclude-standard --directory"
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "Then you want a Bash rule for the commands you can't undo, like <code>Bash(npm publish *)</code>.",
+      "然后，为那些你无法撤销的命令加一条 Bash 规则，比如 <code>Bash(npm publish *)</code>。"
+     ],
+     [
+      "You can also have Claude look for these:",
+      "你也可以让 Claude 帮你找这些命令："
+     ]
+    ]
+   ],
+   "ol": true
+  },
+  {
+   "t": "code",
+   "label_zh": "提示词：让 Claude 找出无法撤销的命令",
+   "note_zh": "只列清单，不执行",
+   "text": "Go through our scripts, CI config and README, and list the commands that can't be undone here, so anything that publishes, deploys or deletes data. For each one, propose a deny rule for .claude/settings.json and tell me which other ways to run it wouldn't match. Don't run any of them, and leave my .env files closed. Just give me the list for now."
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "For the keys in your home folder, you can add rules like <code>Read(~/.ssh/**)</code> and <code>Read(~/.aws/**)</code> to your own file, so they count in every project.",
+      "对于你主目录里的密钥，可以把类似 <code>Read(~/.ssh/**)</code> 和 <code>Read(~/.aws/**)</code> 的规则加到你自己的文件里，这样它们在每个项目都生效。"
+     ]
+    ],
+    [
+     [
+      "To make sure it worked, start a new session and see if they show up in <code>/permissions</code> before you commit the file.",
+      "为了确认它生效了，新开一个会话，在提交这个文件之前先看看它们会不会出现在 <code>/permissions</code> 里。"
+     ]
+    ]
+   ],
+   "ol": true
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Good to know</b>",
+     "<b>顺带一提</b>"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    [
+     [
+      "A Read rule also covers commands like <code>cat</code>, <code>head</code> and <code>sed</code>, but only when they name the file.",
+      "Read 规则也覆盖 <code>cat</code>、<code>head</code> 和 <code>sed</code> 这类命令，但只在这些命令明确点名该文件时才有效。"
+     ],
+     [
+      "So a <code>grep -r</code> or a script can still print it, and <code>cat .env*</code> or <code>source .env</code> can get past the rule.",
+      "所以 <code>grep -r</code> 或一个脚本仍然能把文件打印出来，<code>cat .env*</code> 或 <code>source .env</code> 也能绕过这条规则。"
+     ]
+    ],
+    [
+     [
+      "<code>Read(/.env)</code> only covers the file at the root, so if you have them in more folders you want <code>Read(.env)</code>.",
+      "<code>Read(/.env)</code> 只覆盖根目录下的那个文件，如果你在更多文件夹里都有它，你要的是 <code>Read(.env)</code>。"
+     ],
+     [
+      "Something like <code>.env.production</code> still needs its own line.",
+      "像 <code>.env.production</code> 这种东西仍然需要单独写一行。"
+     ]
+    ],
+    [
+     [
+      "If you've installed a <a data-link='L19'>mod</a>, that can approve calls too, and in some setups that even wins over a deny rule.",
+      "如果你装了一个 <a data-link='L19'>mod</a>，它也能批准调用，而且在某些配置下，它甚至能压过一条拒绝规则。"
+     ]
+    ]
+   ]
+  }
+ ]
+}

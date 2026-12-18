@@ -1,0 +1,32 @@
+{
+  "id": "appendix",
+  "num": "05",
+  "level": 2,
+  "head_en": "Appendix I",
+  "head_zh": "附录 I",
+  "gist_zh": "附录一按数据集、嵌入供应商、是否在向量嵌入之外加 BM25、是否用上下文检索、是否用重排，列出 Retrievals @ 20 的全部结果。附录二是 @10 与 @5 的明细，以及各数据集的示例问答。原文指标同样是「失败率」（1 − recall@20）。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Below is a breakdown of results across datasets, embedding providers, use of BM25 in addition to embeddings, use of contextual retrieval, and use of reranking for Retrievals @ 20.",
+          "下面是按数据集、嵌入供应商、是否在向量嵌入之外使用 BM25、是否使用上下文检索、是否使用重排拆分的结果明细（Retrievals @ 20）。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "See <a data-link='L7'>Appendix II</a> for the breakdowns for Retrievals @ 10 and @ 5 as well as example questions and answers for each dataset.",
+          "Retrievals @ 10 与 @ 5 的明细，以及每个数据集的示例问题与答案，见<a data-link='L7'>附录 II</a>。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig6"
+    }
+  ]
+}

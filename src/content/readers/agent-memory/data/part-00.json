@@ -1,0 +1,56 @@
+{
+ "id": "intro",
+ "num": "00",
+ "level": 0,
+ "gist_zh": "人类靠两套机制形成记忆：海马体当场记录，睡眠与休息时再慢慢巩固进新皮层。智能体可以照搬这套分工——工作过程落在会话记录里，「做梦」负责离线整理。全文就是围绕这条记忆层级展开的。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    ["Søren Kierkegaard wrote that life can only be understood <i>backward</i>, but it must be lived <i>forward</i>.<sup class='tn' data-note='N1'>1</sup>", "索伦·克尔凯郭尔写过：生活只能<i>倒着</i>理解，却必须<i>正着</i>过。<sup class='tn' data-note='N1'>1</sup>"],
+    ["We’ve encountered a similar bind when designing memory for AI agents.", "为 AI 智能体设计记忆时，我们撞上了同一种两难。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["As humans, we encode memory constantly as we go about our lives.", "人类在日常生活中不断把记忆编码存下来。"],
+    ["<a data-link='L1'>The hippocampus</a> plays a central role in this, capturing experiences in the moment so that memories form quickly and are immediately available.", "<a data-link='L1'>海马体</a>在其中扮演核心角色：它在当下捕捉经历，让记忆快速形成、立即可用。"],
+    ["But only <a data-link='L2'>some experiences</a> are consolidated into long-term knowledge.", "但只有<a data-link='L2'>部分经历</a>会被巩固为长期知识。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["Much of that consolidation appears to happen when our brains are offline.", "这种巩固似乎大多发生在大脑「离线」的时候。"],
+    ["As we sleep, and during quiet <a data-link='L3'>rest</a>, the hippocampus replays our recent experiences.", "我们睡着时、以及在安静的<a data-link='L3'>休息</a>中，海马体会重放最近的经历。"],
+    ["This is thought to gradually distill <a data-link='L4'>those experiences and integrate them</a> into the neocortex—the part of our brains that stores most of what we think of as knowledge.<sup class='tn' data-note='N2'>2</sup>", "一般认为，这个过程会把<a data-link='L4'>这些经历</a>逐步提炼、整合进新皮层——大脑里存放我们大部分所谓「知识」的部位。<sup class='tn' data-note='N2'>2</sup>"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["Agent memory can use a similar division of labor.", "智能体记忆可以沿用类似的分工。"],
+    ["Agents capture much of their work in logs or transcripts.", "智能体把大量工作记录在日志或会话记录里。"],
+    ["Researchers at Letta and UC Berkeley proposed <a data-link='L5'>sleep-time compute</a> as a way for models to use idle time between interactions to reorganize their existing context.", "Letta 与加州大学伯克利分校的研究者提出<a data-link='L5'>睡眠时计算</a>：让模型利用两次交互之间的空闲时间，重组自己已有的上下文。"],
+    ["The same idea can help agents organize their memory by reflecting on logs to fix mistakes or produce new notes and representations.", "同样的思路可以帮智能体整理记忆——回看日志、修正错误，或产出新的笔记与记忆表示。"],
+    ["This process is often <a data-link='L6'>called</a> <a data-link='L7'><i>dreaming</i></a> (Figure 1).", "这个过程常<a data-link='L6'>被称为</a><a data-link='L7'><i>做梦</i></a>（图 1）。"]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    ["We’ve found that dreaming has been a useful tool for helping us give Claude effective memory.", "我们发现，「做梦」是个好用的工具，帮我们给 Claude 配上了有效的记忆。"],
+    ["In this post, we share how we’ve come to think about agent memory and walk through several evaluations we’ve used to explore agent memory, including the use of dreaming, and what each component contributes to memory organization.", "本文分享我们如今怎样理解智能体记忆，并逐一走过我们用来探索智能体记忆的几组评测——包括「做梦」的用法，以及每个组成部分对记忆组织各自的贡献。"]
+   ]
+  },
+  { "t": "fig", "fig": "fig1" },
+  {
+   "t": "p",
+   "s": [
+    ["Claude can use dreaming to organize memory.", "Claude 可以用「做梦」来整理记忆。"],
+    ["This can correct mistakes, create notes, build new memory representations, or shape what’s preemptively loaded into future sessions.", "这可以修正错误、写笔记、搭出新的记忆表示，或者塑造「哪些内容会预先装进未来会话」。"]
+   ]
+  }
+ ]
+}

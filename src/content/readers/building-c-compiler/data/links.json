@@ -1,0 +1,75 @@
+{
+  "links": [
+    {
+      "id": "L1",
+      "anchor_en": "The compiler is an interesting artifact",
+      "anchors_zh": [
+        "编译器本身是个有趣的作品",
+        "Git 仓库",
+        "编译器的源代码已公开"
+      ],
+      "url": "https://github.com/anthropics/claudes-c-compiler",
+      "site": "github.com",
+      "title_en": "GitHub - anthropics/claudes-c-compiler: Claude Opus 4.6 wrote a dependency-free C compiler in Rust, with backends targeting x86 (64- and 32-bit), ARM, and RISC-V, capable of compiling a booting Linux kernel.",
+      "title_zh": "anthropics/claudes-c-compiler：Claude Opus 4.6 写的 C 编译器源码",
+      "what_zh": "原文的产物：用 Rust 从零写成的 C 编译器（CCC）的 GitHub 仓库，含源码、设计文档与任务记录。",
+      "why_zh": "正文反复指向它：读提交历史能看到智能体如何上锁、分工与合并；也可以下载源码，亲自试编译你喜欢的 C 项目。",
+      "tier": "必读",
+      "order": 1,
+      "access": "ok",
+      "digest_zh": "仓库简介说 Claude Opus 4.6 写了一个无依赖的 C 编译器，后端覆盖 x86-64、i686、AArch64 和 RISC-V 64；README 列出 ccc、ccc-x86、ccc-arm、ccc-riscv、ccc-i686 五个二进制，采用 CC0-1.0 许可。README 还明确写着：除了一段由人写的话之外，100% 的代码与文档由 Opus 4.6 写成，作者不建议直接使用（尚未验证正确性）；仓库约有 3,982 次提交，含 current_tasks/、DESIGN_DOC.md、BUILDING_LINUX.txt 等目录与文件。",
+      "key_points_zh": [
+        "Rust 从零写的 C 编译器，后端覆盖 x86 / ARM / RISC-V",
+        "CC0-1.0；约 3,982 次提交；含 current_tasks/ 与设计文档",
+        "作者提醒：未验证正确性，不建议直接使用"
+      ],
+      "access_note_zh": "直接打开，200，仓库首页与 README 可读。"
+    },
+    {
+      "id": "L2",
+      "anchor_en": "GCC",
+      "anchors_zh": [
+        "GCC"
+      ],
+      "url": "https://gcc.gnu.org/",
+      "site": "gcc.gnu.org",
+      "title_en": "GCC, the GNU Compiler Collection - GNU Project",
+      "title_zh": "GCC：GNU 编译器套件",
+      "what_zh": "GCC 官网：GNU 编译器套件的主页。",
+      "why_zh": "原文把 GCC 当作「已知正确的编译器参考判定器」：拿它的编译结果做对照，把 Linux 内核这个巨型失败拆成可并行处理的小故障。",
+      "tier": "背景",
+      "order": 2,
+      "access": "ok",
+      "digest_zh": "GCC（GNU Compiler Collection）支持 C、C++、Fortran、Ada、Go、D 等多种语言，可在多种目标和架构上编译代码。原文里它既当正确性参照，也在收尾处兜底：大部分内核文件、x86 的 16 位启动阶段，以及演示视频的汇编与链接都交给 GCC；而编译器自己的 x86_32、x86_64 后端是 Claude 写的。",
+      "key_points_zh": [
+        "GCC 官网（gcc.gnu.org）",
+        "原文把它当参考判定器，也当 16 位启动阶段的兜底",
+        "支持多语言、多目标架构的编译器套件"
+      ],
+      "access_note_zh": "直接打开，200，页面可读。"
+    },
+    {
+      "id": "L3",
+      "anchor_en": "GCC torture test suite",
+      "anchors_zh": [
+        "GCC 酷刑测试套件"
+      ],
+      "url": "https://gcc.gnu.org/onlinedocs/gccint/Torture-Tests.html",
+      "site": "gcc.gnu.org",
+      "title_en": "Torture Tests (GNU Compiler Collection (GCC) Internals)",
+      "title_zh": "GCC 内部文档：Torture Tests（酷刑测试）",
+      "what_zh": "GCC 文档的「Torture Tests」一节：同一批测试程序用许多不同的编译选项重复运行。",
+      "why_zh": "原文说新编译器在多数测试套件上通过率 99%，包括 GCC 的 torture test suite；这一节解释了「酷刑测试」到底指什么。",
+      "tier": "可选",
+      "order": 3,
+      "access": "ok",
+      "digest_zh": "文档说：编译器测试套件里有若干目录下的测试会被重复运行很多次，每次换一组不同的编译选项，这些就被称为 torture tests。lib/torture-options.exp 定义了用于建立选项列表的过程（torture-init、set-torture-options 等）。",
+      "key_points_zh": [
+        "同一批测试用多组编译选项反复运行",
+        "是 GCC 测试套件的一部分",
+        "原文说新编译器在包括它在内的多数套件上通过率 99%"
+      ],
+      "access_note_zh": "直接打开，200，GCC 内部文档可读。"
+    }
+  ]
+}

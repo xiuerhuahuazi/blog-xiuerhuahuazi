@@ -1,0 +1,188 @@
+{
+  "id": "tests",
+  "num": "01",
+  "level": 2,
+  "head_en": "Not all tests are created equal: 3 tests worth investing in",
+  "head_zh": "不是所有测试生而平等：三类值得投入的测试",
+  "gist_zh": "选测试先看失败模式：不稳定会让智能体学会重跑，太慢会让它少测。三类值得投入——端到端最不容易被骗；属性测试补上人想不到的边界；差分测试拿旧系统当标准答案。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "No matter which test type you choose, there are a few failure modes to avoid.",
+          "不管你选哪一类测试，都有几种失败模式要避开。"
+        ],
+        [
+          "If your tests are flaky you’ll train the agent to run them again rather than fixing the failing code.",
+          "测试如果不稳定（flaky），你就是在训练智能体重跑测试，而不是去修真正出错的那段代码。"
+        ],
+        [
+          "If your tests are slow, the agent will do fewer tests across batches which can make pinpointing issues difficult.",
+          "测试如果太慢，智能体在批次之间就会跑得更少，定位问题也会变得更难。"
+        ],
+        [
+          "Heavier tests are best deployed before you’ve committed the changes.",
+          "更重的测试，最好放在你提交改动之前跑。"
+        ],
+        [
+          "Now, here are the three types of tests I think are most worth investing in.",
+          "下面是我认为最值得投入的三类测试。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "E2E tests",
+      "zh": "端到端（E2E）测试"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "If you have to focus on one test type, pick end-to-end.",
+          "如果只能押一类测试，那就选端到端。"
+        ],
+        [
+          "These tests describe real user flows like adding an item to a cart, checking out, and moving to a confirmation page.",
+          "这类测试描述真实的用户流程，比如把商品加进购物车、结账、跳到确认页。"
+        ],
+        [
+          "The reason E2E tests are so effective is that they are difficult to fool–either the whole feature works or it doesn't.",
+          "E2E 测试之所以有效，是因为它很难被骗过——整个功能要么能用，要么不能用。"
+        ],
+        [
+          "They also have definitive done criteria and can concretely tell you what’s broken.",
+          "它们还有明确的完成标准，并且能具体告诉你哪里坏了。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig1"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "While unit tests are faster and less flaky, it’s possible to pass them and still break the feature.",
+          "单元测试更快、也更不容易不稳定，但它是可能通过了、功能却仍然是坏的。"
+        ],
+        [
+          "This is because both the agent and the test don’t understand the full task.",
+          "这是因为智能体和测试都没有理解完整的任务。"
+        ],
+        [
+          "With E2E tests, it is effective to give your agent hands and eyes on the real running system.",
+          "用 E2E 测试，很有效的一点是让智能体在真正跑起来的系统上「有手有眼」。"
+        ],
+        [
+          "You can use a skill to boot, drive, and inspect the app with tools like <a data-link='L4'>CDP</a>, simulators, or API harnesses.",
+          "你可以用一个技能，借 <a data-link='L4'>CDP</a>、模拟器或 API harness 这类工具，把应用启动、驱动起来并检查一遍。"
+        ],
+        [
+          "The feature map can serve as a guide and grading rubric for agents as they typically list features from the user’s point of view with descriptions of paths, keyboard shortcuts, selectors, and expected results.",
+          "功能地图可以当作智能体的引导和评分标准，因为它通常从用户视角列出功能，并描述路径、快捷键、选择器和预期结果。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Property tests: constraints that can’t break",
+      "zh": "属性测试：不会破的约束"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "A lot of tests are based on what you thought might go wrong.",
+          "很多测试是建立在「你预想可能会出什么错」之上的。"
+        ],
+        [
+          "Property tests look at the edge cases that people tend to miss, which is where agents often fail.",
+          "属性测试看的是人们往往漏掉的边界情况，而这些地方恰恰是智能体经常出错的地方。"
+        ],
+        [
+          "You start by writing a statement you think can’t fail and then use a test library (<a data-link='L5'>fast-check</a> for JS/TS, <a data-link='L6'>Hypothesis</a> for Python, <a data-link='L7'>proptest</a> for Rust, etc.) to generate thousands of inputs that try to prove otherwise.",
+          "你先写一句你认为不可能失败的陈述，然后用一个测试库（JS/TS 用 <a data-link='L5'>fast-check</a>，Python 用 <a data-link='L6'>Hypothesis</a>，Rust 用 <a data-link='L7'>proptest</a>，等等）生成成千上万个输入，设法证明它错。"
+        ],
+        [
+          "There are many properties in virtually every software project like:",
+          "几乎每个软件项目里都有很多这样的属性，比如："
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<b>Round-trip encoding</b>: “if you encode X then decode it back, you get X.” This works for parsing and serialization as well.",
+            "<b>往返编码</b>：「把 X 编码、再解码回来，得到的还是 X。」解析与序列化也适用。"
+          ]
+        ],
+        [
+          [
+            "<b>Invariants</b>: Things that must always be true, like “account balance can never become negative.”",
+            "<b>不变量</b>：必须始终为真的事，比如「账户余额绝不会变成负数」。"
+          ]
+        ],
+        [
+          [
+            "<b>Idempotency</b>: Doing an action (migration, normalization, retry) twice has the same effect as doing it once.",
+            "<b>幂等性</b>：同一个动作（迁移、归一化、重试）做两次，效果与做一次相同。"
+          ]
+        ],
+        [
+          [
+            "<b>Equivalence</b>: Optimized code produces the same result as naive but correct code.",
+            "<b>等价性</b>：优化后的代码产生的结果，与朴素但正确的代码相同。"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Property libraries are a great way to keep agents honest by using edge cases that aren’t created with the same bias as the agent that created the original code.",
+          "属性测试库是让智能体保持诚实的好办法：它用的边界情况，不会带着「写下原始代码的那个智能体」的偏见。"
+        ],
+        [
+          "They are also particularly helpful for rewrites when the spec has drifted from production behavior and is no longer a reliable source for verification.",
+          "在重写时它尤其有用——此时的规格已经偏离了生产环境的行为，不再是可靠的验证依据。"
+        ]
+      ]
+    },
+    {
+      "t": "h3",
+      "en": "Differential tests: the old system is the oracle",
+      "zh": "差分测试：让旧系统当标准答案"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Differential tests are particularly effective for <a data-link='L8'>large-scale migration</a> use cases where functionality is expected to remain the same.",
+          "差分测试对<a data-link='L8'>大规模迁移</a>这类场景特别有效，因为这类场景里功能理应是保持不变的。"
+        ],
+        [
+          "For these tests, you run both the old system and the new system with the same inputs and see if you get different results.",
+          "做法是：用同一批输入，同时跑旧系统和新系统，看结果是否有差异。"
+        ],
+        [
+          "If you do, there is a bug or breaking change that needs to be fixed.",
+          "如果有差异，就说明存在一个 bug，或者一处需要修的破坏性变更。"
+        ],
+        [
+          "The key for differential tests is to use randomly generated inputs or a sample of production traffic.",
+          "差分测试的关键，是用随机生成的输入，或者生产流量的一份样本。"
+        ],
+        [
+          "You’ll also want to normalize irrelevant factors like whitespace and keep a list of approved changes for situations where the new environment should differ from the old.",
+          "你还会想把无关因素（比如空白）归一化，并维护一份「已批准的变更」清单，用于那些新环境本来就该与旧环境不同的情形。"
+        ]
+      ]
+    }
+  ]
+}
