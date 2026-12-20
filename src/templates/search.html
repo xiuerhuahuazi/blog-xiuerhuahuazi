@@ -1,0 +1,26 @@
+<header class="page-head"><div class="wrap">
+  <p class="kicker">夜读手账 · 找内容</p>
+  <h1>搜索全站</h1>
+  <p class="page-lede">查标题、导读或关键词，覆盖双语精读、技术手记和词表。不搜索全文。</p>
+</div></header>
+<section class="block search-section"><div class="wrap" data-site-search data-index="{{index}}" data-count="{{count}}">
+  <form class="site-search-form" hidden role="search">
+    <label for="site-query">关键词</label>
+    <div class="search-input">
+      <input id="site-query" name="q" type="search" placeholder="例如：Claude Code、Ollama、KPI" maxlength="120">
+      <button type="submit">搜索</button>
+    </div>
+    <label for="site-search-kind">内容类型</label>
+    <select id="site-search-kind" name="kind">
+      <option value="">全部</option><option value="reader">双语精读</option><option value="note">技术手记</option><option value="term">词表</option>
+    </select>
+  </form>
+  <noscript><p>搜索需要 JavaScript；下方目录仍可使用。</p></noscript>
+  <p class="search-status" role="status" aria-live="polite"></p>
+  <button type="button" class="search-retry" hidden>重试加载</button>
+  <ul class="search-results"></ul>
+  <button type="button" class="search-more" hidden>显示更多</button>
+  <p class="search-browse">直接浏览：
+    <a href="../readers/">双语书架</a> · <a href="../notes/">技术手记</a> · <a href="../terms/">词表</a>
+  </p>
+</div></section>

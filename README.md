@@ -14,6 +14,7 @@ src/
     readers/<slug>/data/    精读内容数据（从 bilingual-readers 同步；part / meta / glossary / figures / links）
     readers/<slug>/media/   精读媒体（外置，cloud 版）
     readers_curated.json    精读策展：分类、一句话导读、本期精读（首页主推）
+    reader_journeys.json    问题式选读路线、接读指向、本站实质更新
     reader_descriptions.json 精读 meta description（46 条）
     reader_notes.json       读后笔记（build 时注入精读页）
   static/                   构建时原样复制到 dist/
@@ -118,6 +119,12 @@ python3 tools/build.py
 3. 使用 Node 返回的结构化统计生成书架，不解析页面文案。
 
 分类、一句话导读与「本期精读」在 `src/content/readers_curated.json`（`featured` 指定首页大图卡）。`src/templates/readers-shell/` 是外壳的 CSS/JS/HTML（build 时注入；`reader-build/src/` 是精读正文的共享模板）。
+
+## 读者导览
+
+- `src/content/reader_journeys.json` 维护首页和书架的阅读路线、重点精读的接读推荐，以及标有实际日期的本站更新。精读数据照常从上游同步；推荐不写入原文数据。章节链接使用构建产物已有的 ID，站点链接检查会拦截无效锚点。
+- `/search/` 只搜标题、导读、标签等元数据；目录由构建生成，通过独立的版本化索引按需加载。搜索失败或无 JS 时，三个静态目录仍在。
+- 「原文发表」和「本站实质更新」分开；站点地图的 `lastmod` 只出现在有据可查的页面，不写全站构建日期。
 
 ## 设计约定
 

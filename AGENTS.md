@@ -9,7 +9,7 @@
 ## 目录约定
 
 - `src/` 是唯一手改区域；`dist/` 是构建产物，已 gitignore，**不要手改、不要提交**。
-- `src/content/` 是内容唯一数据源：手记 `posts/*.json`、精读数据 `readers/<slug>/{data,media}`、精读策展 `readers_curated.json`、读后笔记 `reader_notes.json`、精读 SEO 描述 `reader_descriptions.json`。**没有 `src/readers/` 成品，也没有手写的 `readers.json`**——catalog 在 build 时渲染完从页面算出。
+- `src/content/` 是内容唯一数据源：手记 `posts/*.json`、精读数据 `readers/<slug>/{data,media}`、精读策展 `readers_curated.json`、读后笔记 `reader_notes.json`、精读 SEO 描述 `reader_descriptions.json`。**没有 `src/readers/` 成品，也没有手写的 `readers.json`**——catalog 使用构建器返回的结构化统计，不解析页面文案。
 - `src/content/readers/<slug>/data/` 与 `media/` 由 `tools/sync_readers.py` 从 `bilingual-readers` 同步，别在博客里手改（改了会被下次同步覆盖）；改内容去源仓。
 - `src/static/` 构建时原样复制到 `dist/`；`src/templates/` 放页面模板（静态 HTML 与 `{{槽位}}`），其中 `readers-shell/` 是精读页外壳的 CSS / JS / 顶栏，build 时注入。
 - `tools/reader-build/` 是 vendor 的一份共享精读渲染器（来自 `bilingual-annotated-reader` 2.3.3；模板 / style / app 只此一份，46 篇共用）。
@@ -31,6 +31,7 @@
 ## 命令
 
 ```bash
+python3 tools/check_reader_content.py  # 精读章节清单、双语结构与媒体
 python3 tools/build.py          # 清空 dist 后全量生成
 python3 tools/build.py --check  # 只打印页面字符数，不写文件
 python3 tools/check.py          # 检查 dist/，失败 exit 1
@@ -67,7 +68,7 @@ python3 -m http.server -d dist 8000
 - `check.py` 离线运行，不检查外部链接、CSS `url()` 与 JS 运行时生成的 URL；这些要在真实浏览器/网络面板确认。
 - 子路径部署：正文资源写 `{{ROOT}}img/...`（构建时按页面层级替换）或相对路径，**不要写 `/img/...`**。
 - `404.html` 生成后会把相对 `href/src` 绝对化，因为 404 可能从任意深度被请求。
-- `sitemap.xml` 的 `lastmod` 用构建当天，逐字节对比要同一天跑。
+- `sitemap.xml` 的 `lastmod` 只使用已记录的本站实质更新（路线策展更新与读后笔记日期取较新值）；无可靠日期就省略，不用构建日期。
 - 站点外壳与读后笔记经 `schema: 1` 插槽传给 Node，共享资源由 `write_shared_assets()` 生成。改 `readers-shell/*` 后重跑 build 即可，不用再刷新 46 篇。
 - 图片/目录含中文或括号时，canonical 与 sitemap 必须百分号编码（`abs_url` 已处理）。
 - 本机 `github.com` 直连基本会超时，push 要过本地代理。端口不固定：先试 `HTTPS_PROXY=http://127.0.0.1:7890`，不通就换 `7897`（2026-11-20 实测可用）；都失败时用 `scutil --proxy` 看当前 `HTTPPort`，别把端口写死。

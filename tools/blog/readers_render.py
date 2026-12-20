@@ -18,6 +18,7 @@ import tempfile
 from pathlib import Path
 
 from .config import CONTENT, ROOT
+from . import reader_journeys
 from .reader_notes import load_notes, render as render_note
 from .reader_shell import (A11Y_SCRIPT, MAST_SCRIPT, MAST_STYLE, NAV_STYLE, TRACK_JS,
                            site_slots)
@@ -104,10 +105,15 @@ def build_catalog(out_root: Path):
     descriptions = json.loads(DESCRIPTIONS.read_text(encoding="utf-8"))
     notes = load_notes(set(curated))
     readers = []
+    journeys = reader_journeys.load_journeys(set(curated))
+    metas = {slug: json.loads((READER_CONTENT / slug / "data" / "meta.json").read_text(encoding="utf-8"))
+             for slug in curated}
+    titles = {slug: meta["title_zh"] for slug, meta in metas.items()}
     for slug, cur in curated.items():
-        meta = json.loads((READER_CONTENT / slug / "data" / "meta.json").read_text(encoding="utf-8"))
+        meta = metas[slug]
         out_file = out_root / "readers" / slug / "index.html"
         note = render_note(slug, notes[slug]) if slug in notes else ""
+        note += reader_journeys.render_followup(journeys, slug, titles)
         nums = render_one(slug, meta, cur.get("blurb", ""), descriptions[slug], out_file, note)
         media_src = READER_CONTENT / slug / "media"
         if media_src.is_dir():
