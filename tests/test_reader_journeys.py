@@ -20,9 +20,12 @@ class ReaderJourneysTest(unittest.TestCase):
         self.assertIn('../readers/rethinking-claude-code-best-practices/#s-check', home)
         self.assertIn('&lt;shipping-with-claude-code&gt;', home)
         self.assertIn('../search/', home)
+        self.assertEqual(home.count('data-route-start='), 3)
+        self.assertIn('data-route-next="../readers/shipping-with-claude-code/"', home)
         next_html = reader_journeys.render_followup(
             data, 'rethinking-claude-code-best-practices', {s: v['title_zh'] for s, v in rows.items()})
         self.assertIn('../../readers/shipping-with-claude-code/', next_html)
+        self.assertIn('data-route-followup', next_html)
 
     def test_bad_config_fails_loudly(self):
         data = {'journeys': [], 'related': {'a': [{'reader': 'a', 'label': 'self'}]}, 'updates': {}}
@@ -52,3 +55,10 @@ class ReaderJourneysTest(unittest.TestCase):
         self.assertEqual([r['kind'] for r in data['rows']], ['reader', 'note', 'term'])
         self.assertEqual(data['rows'][1]['path'], '2026/12/01/%E4%B8%AD%E6%96%87/')
         self.assertEqual(data['rows'][1]['detail'], 'Ollama')
+
+    def test_search_does_not_load_analytics_or_forward_a_referrer(self):
+        with patch.object(pages, 'analytics_head', return_value='<script id="analysis-sentinel"></script>'):
+            doc = pages.build_site_search('{}', 0)
+            self.assertNotIn('analysis-sentinel', doc)
+            self.assertNotIn('assets/track.js', doc)
+            self.assertIn('<meta name="referrer" content="no-referrer">', doc)

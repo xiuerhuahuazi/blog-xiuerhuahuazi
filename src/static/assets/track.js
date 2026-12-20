@@ -20,6 +20,36 @@
     trackEvent('outbound/' + host, 'Outbound: ' + host);
   }, true);
 
+  // Reader pathways: only a curated route ID leaves the browser. The tab-local
+  // marker matches the intended first reader and next destination, not a user.
+  var routeKey = 'moonlit:route';
+  var routeId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest && e.target.closest('a[data-route-start],a[data-route-followup]');
+    if (!a || a.target && a.target !== '_self') return;
+    try {
+      var href = new URL(a.href);
+      if (href.origin !== location.origin) return;
+      if (a.hasAttribute('data-route-start')) {
+        var id = a.dataset.routeStart;
+        var next = new URL(a.dataset.routeNext, document.baseURI);
+        if (!routeId.test(id) || next.origin !== location.origin) return;
+        sessionStorage.setItem(routeKey, JSON.stringify({
+          id: id, from: href.pathname, to: next.pathname, time: Date.now()
+        }));
+        trackEvent('reading-route/open/' + id, 'Reading route opened');
+      } else {
+        var state = JSON.parse(sessionStorage.getItem(routeKey));
+        if (!state || typeof state.id !== 'string' || !routeId.test(state.id)
+           || state.from !== location.pathname || state.to !== href.pathname
+           || Date.now() - state.time > 1800000 || Date.now() < state.time) return;
+        sessionStorage.removeItem(routeKey);
+        trackEvent('reading-route/continue/' + state.id, 'Reading route continued');
+      }
+    } catch (_) { /* storage unavailable: never block navigation */ }
+  });
+
   // 阅读深度：25 / 50 / 75 / 100 各记一次
   var marks = [25, 50, 75, 100];
   var seen = {};

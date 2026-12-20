@@ -282,4 +282,14 @@ a.lnk::after{opacity:.72}
 .reader-followup span,.reader-followup b{display:block;line-height:1.5}
 .reader-followup span{color:var(--accent-text);font-size:.8rem}
 @media(max-width:540px){.reader-followup .journey-steps{grid-template-columns:1fr}.sec-head:has(.reader-section-link){display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px}.sec-head .reader-section-link{grid-column:2;margin-inline-start:0;justify-self:start}}
+/* Reader-owned position and section-level feedback. */
+.sec-head .reader-chapter-feedback{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;color:var(--ink-2);font:600 .72rem/1.35 var(--f-sans);white-space:nowrap;text-underline-offset:.2em}
+.reader-feedback,.reader-resume{max-width:880px;margin:28px auto;padding:14px clamp(12px,3vw,24px);border:1px solid var(--rule);border-radius:8px;background:var(--surface);font-family:var(--f-sans)}
+.reader-feedback h2{font:750 1.15rem/1.35 var(--f-display);margin:0}
+.reader-feedback p{margin:.4em 0;color:var(--ink-2);font-size:.85rem}
+.reader-feedback a,.reader-resume a{color:var(--accent-text);text-underline-offset:.2em;overflow-wrap:anywhere}
+.reader-resume:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:.25rem 1rem}
+.reader-resume button{font:inherit;font-size:.78rem;color:var(--ink-2);background:transparent;border:1px solid var(--rule);border-radius:5px;min-height:44px;padding:3px 10px;cursor:pointer}
+.reader-resume small{color:var(--ink-3);font-size:.75rem}
+@media(max-width:540px){.sec-head:has(.reader-section-link){grid-template-columns:auto minmax(0,1fr) auto}.sec-head:has(.reader-section-link) h2{grid-column:2/-1}.sec-head .reader-chapter-feedback{grid-column:3;grid-row:2}.reader-feedback,.reader-resume{margin-inline:0}}
 </style>

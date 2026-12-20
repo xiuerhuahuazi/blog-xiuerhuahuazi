@@ -35,7 +35,11 @@ class ReaderRenderHelpersTest(unittest.TestCase):
             self.assertIn(f"句对 <i>{base['pairs']}</i>", rendered)
             self.assertIn('content="新 &amp; &quot;description&quot;"', rendered)
             self.assertIn('class="cell en" lang="en"', rendered)
-            self.assertIn('<section id="fixture-note"></section>\n</main>', rendered)
+            self.assertIn('<section id="fixture-note"></section>\n<section class="reader-feedback"', rendered)
+            self.assertIn('data-reader-feedback', rendered)
+            self.assertIn('/issues/new?', rendered)
+            for cls in ('h-en', 'h3-en', 'th-en', 'td-en'):
+                self.assertIn(f'class="{cls}" lang="en"', rendered.replace("class='h3-en'", 'class="h3-en"'))
             self.assertIn('<style id="site-note-style">', rendered)
             self.assertEqual(stats, base)
 

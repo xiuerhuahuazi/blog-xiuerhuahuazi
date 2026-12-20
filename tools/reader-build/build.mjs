@@ -189,7 +189,7 @@ function renderBlock(b, secId, bi) {
   if (b.t === "h3") {
     return (
       '<div class="row h3row wide" id="h-' + rid + '">' +
-      "<h3><span class='h3-en'>" + esc(b.en) + "</span><span class='h3-zh'>" + esc(b.zh) + "</span></h3>" +
+      "<h3><span class='h3-en'" + enLang + ">" + esc(b.en) + "</span><span class='h3-zh'>" + esc(b.zh) + "</span></h3>" +
       "</div>"
     );
   }
@@ -229,10 +229,10 @@ function renderBlock(b, secId, bi) {
   }
   if (b.t === "table") {
     const head = (b.head || [])
-      .map((c) => '<th><span class="th-en">' + mdInline(c[0] || "") + '</span><span class="th-zh">' + mdInline(c[1] || "") + "</span></th>")
+      .map((c) => '<th><span class="th-en"' + enLang + ">" + mdInline(c[0] || "") + '</span><span class="th-zh">' + mdInline(c[1] || "") + "</span></th>")
       .join("");
     const rows = (b.rows || [])
-      .map((r) => "<tr>" + r.map((c) => '<td><span class="td-en">' + mdInline(c[0] || "") + '</span><span class="td-zh">' + mdInline(c[1] || "") + "</span></td>").join("") + "</tr>")
+      .map((r) => "<tr>" + r.map((c) => '<td><span class="td-en"' + enLang + ">" + mdInline(c[0] || "") + '</span><span class="td-zh">' + mdInline(c[1] || "") + "</span></td>").join("") + "</tr>")
       .join("");
     return (
       '<div class="row wide tblrow"><div class="tbl-wrap"><table class="bt"><thead><tr>' +
@@ -336,7 +336,7 @@ const body = parts
     if (sec.level === 2) {
       h +=
         '<div class="sec-head"><span class="sec-num">' + esc(sec.num) + "</span><h2>" +
-        '<span class="h-en">' + esc(sec.head_en) + "</span>" +
+        '<span class="h-en"' + enLang + ">" + esc(sec.head_en) + "</span>" +
         '<span class="h-zh">' + esc(sec.head_zh) + "</span></h2></div>";
       toc.push({ id: "s-" + sec.id, level: 2, text: sec.head_zh });
     }
