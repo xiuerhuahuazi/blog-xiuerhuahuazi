@@ -3,6 +3,7 @@
 插槽资源从 src/templates/readers-shell/ 读取；由 readers_render 传给 Node builder。
 """
 import html
+from urllib.parse import urlencode
 
 from .config import BASE, SITE, STATIC, TEMPLATES, analytics_head
 from .template import Templates
@@ -57,15 +58,21 @@ def site_slots(slug: str, title: str, desc: str, cover: str,
         f'<script id="site-mast-script" src="{asset_base}site-mast.js"></script>',
         f'<script id="site-a11y" src="{asset_base}site-a11y.js"></script>',
         '<script src="../../assets/reader-share.js" defer></script>',
+        '<script src="../../assets/reader-experience.js" defer></script>',
     ]
     if snippet := analytics_head():
         scripts.extend((snippet,
                         '<script id="site-analytics-events" src="../../assets/track.js"></script>'))
+    issue_url = SITE["repo"] + "/issues/new?" + urlencode({
+        "title": f"精读反馈：{title}",
+        "body": f"文章：{url}\n\n问题（译文 / 链接 / 其他）：\n\n原句或位置：\n\n建议（可选）：\n",
+    })
+    feedback = SHELL_T.render("feedback.html", {"url": html.escape(issue_url, quote=True)})
     return {
         "description": html.escape(description, quote=True),
         "head": head,
         "bodyStart": MAST_HTML + "\n",
         "topbarStart": NAV_LINK + "\n    ",
         "bodyEnd": "\n".join(scripts) + "\n",
-        "note": note + "\n" if note else "",
+        "note": note + "\n" + feedback + "\n",
     }

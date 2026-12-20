@@ -62,7 +62,7 @@ def is_archived(p):
 
 
 def render_page(path, title, desc, body, *, active="", extra="", bodyclass="",
-                ogtype="website", image=None):
+                ogtype="website", image=None, include_analytics=True):
     """填 base.html 的共享槽位，返回整份 HTML 文档。"""
     depth = depth_of(path)
     page_title = f"{title} · {SITE['name']}" if title else SITE["title"]
@@ -72,6 +72,7 @@ def render_page(path, title, desc, body, *, active="", extra="", bodyclass="",
             "url": f"{BASE}/{image}",
             "alt": esc(title),
         })
+    tracking = analytics_head() if include_analytics else ""
     return T.render("base.html", {
         "lang": SITE["lang"], "title": esc(page_title), "desc": esc(desc),
         "author": esc(SITE["author"]), "canonical": abs_url(path.replace("index.html", "")),
@@ -80,9 +81,9 @@ def render_page(path, title, desc, body, *, active="", extra="", bodyclass="",
         "extra": extra, "bodyclass": bodyclass, "nav": nav_html(depth, active),
         "footer_nav": nav_html(depth, ""), "tagline": txt(SITE["tagline"]),
         "year": TODAY[:4], "content": body,
-        "analytics": analytics_head(), "foot_note": analytics_note(),
+        "analytics": tracking, "foot_note": analytics_note() if include_analytics else "此页不启用访问统计",
         "track": (f'\n<script src="{rel(depth)}assets/track.js" defer></script>'
-                  if analytics_head() else ""),
+                  if tracking else ""),
     })
 
 
@@ -245,7 +246,9 @@ def build_site_search(index, count):
     return render_page(
         "search/index.html", "搜索全站", "按标题、导读或关键词搜索精读、手记和词表。", body,
         extra='<meta name="robots" content="noindex, follow">'
+              '<meta name="referrer" content="no-referrer">'
               '<script src="../assets/site-search.js" defer></script>',
+        include_analytics=False,
     )
 
 

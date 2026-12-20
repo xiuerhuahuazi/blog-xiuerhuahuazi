@@ -22,7 +22,8 @@ class ReaderShellSlotsTest(unittest.TestCase):
         self.assertIn("site-nav", slots["topbarStart"])
         self.assertNotIn("track.js", slots["bodyEnd"])
         self.assertNotIn("site-note-style", slots["head"])
-        self.assertEqual(slots["note"], "")
+        self.assertIn("data-reader-feedback", slots["note"])
+        self.assertNotIn("site-note-style", slots["head"])
 
     def test_site_shell_includes_shared_events_only_when_enabled(self):
         with patch("blog.reader_shell.analytics_head", return_value="<script>fixture</script>"):

@@ -70,7 +70,10 @@ def render_start(data, readers, root):
         steps = ''.join(T.render('journey-step.html', {
             'href': esc(reader_href(root, step)), 'label': txt(step['label']),
             'title': txt(readers[step['reader']]['title_zh']),
-        }) for step in item['steps'])
+            'tracking': (f' data-route-start="{esc(item["id"])}"'
+                         f' data-route-next="{esc(reader_href(root, item["steps"][1]))}"')
+                        if index == 0 and len(item['steps']) > 1 else '',
+        }) for index, step in enumerate(item['steps']))
         cards.append(T.render('journey-card.html', {
             'id': esc(item['id']), 'title': txt(item['title']), 'desc': txt(item['desc']), 'steps': steps,
         }))
@@ -98,5 +101,6 @@ def render_followup(data, slug, titles):
                  if a['reader'] == slug][:2]
     rows = ''.join(T.render('journey-step.html', {
         'href': esc(reader_href('../../', s)), 'label': txt(s['label']), 'title': txt(titles[s['reader']]),
+        'tracking': ' data-route-followup',
     }) for s in steps)
     return T.render('journey-followup.html', {'steps': rows}) if rows else ''
