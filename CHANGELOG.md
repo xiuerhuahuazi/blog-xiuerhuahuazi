@@ -6,6 +6,8 @@
 
 ### Changed
 
+- 区分原文发表与本站更新：书架明确标注原文日期，首页列本站实质更新；sitemap 仅在有记录时输出实际修改日期。
+
 - **精读发布、渲染与词表索引**：PR 和 main 检查独立章节清单、双语块与引用；同步预检可发现目标残留文件。精读的统计、外壳、SEO 和读后笔记改用 Python/Node 的版本化接口。词表保留每页 8 条的静态浏览，共享搜索索引按需请求，不再随每页重复发送全量词条。
 
 - **全站精读架构升级：数据化 + 共享渲染（2026-12-18）**：删掉 `src/readers/` 的 46 份独立成品 HTML（8.88 MB，其中约 3.0 MB 是逐页重复的 CSS/JS）与手写 `readers.json`；精读数据改存 `src/content/readers/<slug>/{data,media}`，`tools/sync_readers.py` 从 bilingual-readers 同步。`tools/reader-build/` vendor 一份共享渲染器（模板/style/app，只用 Node 内置模块；`build.py` 对 46 篇各渲染一次），`reader_shell.inject` 接外壳，`readers_render.externalize_shell` 把 mast/nav/a11y/events 换成共享外链，写 `dist/assets/reader/`。46 篇 index 合计 8.88 → 6.23 MB（−30%），check 163 页 / 5,709 引用。删 `import_readers.py`、`patch_reader_meta.py`、`patch_finding_unknowns_alt.py`；description 移到 `src/content/reader_descriptions.json`，`alt_label` 进 `figures.json`；`build_catalog()` 在渲染后算 pairs/words/chars。CI 加 setup-node 22；新增 `tests/test_readers_render.py`（36 条单测）。
@@ -14,6 +16,8 @@
 - **书架导语与精读页防溢出**：`src/templates/readers.html` 导语改为「46 篇精读，共 7,699 组英中逐句对照…」，删掉已不存在的「逐节导读」措辞；`src/templates/readers-shell/mast.css` 给长 URL 链接卡与句对 span 加 `overflow-wrap:anywhere`，修掉 contextual-retrieval 与 building-c-compiler 在 390px 的 2 处横向溢出（无头 Chrome 逐篇 46/46 复测为 0）。
 
 ### Added
+
+- 读者导览：首页和书架新增 3 条问题式选读路线；精读页支持章链接复制，并在策展覆盖处推荐下一篇。「搜索全站」按标题、导读和关键词查找精读、手记与词表，原目录无 JS 可读。
 
 - 新增内容板块「外链」：`src/content/links.json`（首条 `poteto-fyi`）驱动 `/links/`，整张卡外链新窗口打开，显示标题、域名、一句推荐与标签，无 JS 可读；`tools/blog/links.py` 校验必填字段、http(s) 绝对地址、slug 唯一、tags 与 added 格式，文件缺失即失败，按 added 倒序。导航在「词表」后加「外链」，sitemap 加 `links/`；词表页脚补一句整理版在 poteto.fyi；新增 `tests/test_links.py`（6 条）。
 

@@ -56,6 +56,7 @@ def site_slots(slug: str, title: str, desc: str, cover: str,
     scripts = [
         f'<script id="site-mast-script" src="{asset_base}site-mast.js"></script>',
         f'<script id="site-a11y" src="{asset_base}site-a11y.js"></script>',
+        '<script src="../../assets/reader-share.js" defer></script>',
     ]
     if snippet := analytics_head():
         scripts.extend((snippet,

@@ -1,0 +1,42 @@
+{
+  "journeys": [
+    {
+      "id": "verify-ai",
+      "title": "怎么验证 AI 写的改动？",
+      "desc": "先定什么算做对，再把验证接进 PR。",
+      "steps": [
+        {"reader": "rethinking-claude-code-best-practices", "label": "先定验收标准", "anchor": "s-check"},
+        {"reader": "shipping-with-claude-code", "label": "再走一遍 PR 流程"}
+      ]
+    },
+    {
+      "id": "first-agent",
+      "title": "第一次做智能体，从哪起步？",
+      "desc": "先判断需不需要智能体，再把工具设计到它用得顺手。",
+      "steps": [
+        {"reader": "building-effective-agents", "label": "先选最简单的架构"},
+        {"reader": "writing-tools-for-agents", "label": "再设计它要用的工具"}
+      ]
+    },
+    {
+      "id": "long-context",
+      "title": "长任务怎么少带无关信息？",
+      "desc": "先认清上下文的成本，再看资料切片怎么保住出处。",
+      "steps": [
+        {"reader": "effective-context-engineering-for-ai-agents", "label": "先给任务留足上下文"},
+        {"reader": "contextual-retrieval", "label": "再让检索找回有来历的资料"}
+      ]
+    }
+  ],
+  "related": {
+    "rethinking-claude-code-best-practices": [
+      {"reader": "shipping-with-claude-code", "label": "想实操：把 PR 送到可合并"},
+      {"reader": "claude-code-review", "label": "想查证：看看代码审查看的是什么"}
+    ]
+  },
+  "updates": {
+    "rethinking-claude-code-best-practices": {"date": "2026-12-18", "label": "补齐全文并加入读后笔记"},
+    "migrating-api-to-rust": {"date": "2026-12-18", "label": "补齐全文并加入读后笔记"},
+    "building-effective-agents": {"date": "2026-12-18", "label": "补齐双语全文"}
+  }
+}

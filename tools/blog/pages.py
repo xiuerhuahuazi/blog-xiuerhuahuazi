@@ -17,7 +17,7 @@ from datetime import date
 
 from .config import (BASE, DIST, ROOT, SITE, STATIC, TEMPLATES,
                       analytics_head, analytics_note, load_terms)
-from . import readers_render
+from . import reader_journeys, readers_render, site_search
 from .content import load_posts
 from .links import domain, load_links
 from .markdown import convert
@@ -35,15 +35,17 @@ READER_BY_SLUG = {}
 FEATURED = None
 NOTES = {}
 NOTE_SLUGS = set()
+JOURNEYS = {}
 
 
 def _set_reader_state(catalog):
-    global READERS, READER_BY_SLUG, FEATURED, NOTES, NOTE_SLUGS
+    global READERS, READER_BY_SLUG, FEATURED, NOTES, NOTE_SLUGS, JOURNEYS
     READERS = catalog
     READER_BY_SLUG = {r["slug"]: r for r in READERS}
     FEATURED = next((r for r in READERS if r.get("featured")), READERS[0] if READERS else None)
     NOTES = load_notes(set(READER_BY_SLUG))
     NOTE_SLUGS = set(NOTES)
+    JOURNEYS = reader_journeys.load_journeys(set(READER_BY_SLUG))
 NOTE_CHIP = '<span class="chip chip-note">读后笔记</span>'
 TODAY = date.today().isoformat()
 
@@ -193,9 +195,11 @@ def build_home(posts):
     body = T.render("home.html", {
         "root": "", "readers": len(READERS), "pairs": f"{total_pairs:,}", "terms": total_terms,
         "notes": len(posts), "feature": _feature_html(),
+        "journeys": reader_journeys.render_start(JOURNEYS, READER_BY_SLUG, ""),
+        "recent": reader_journeys.render_recent(JOURNEYS, READER_BY_SLUG, "", NOTES),
         "head_readers": section_head(
             "双语书架", f"{len(READERS)} 篇 · {total_pairs:,} 句对", "readers/",
-            f"全部 {len(READERS)} 篇", note="新读完的先摆在上面"),
+            f"全部 {len(READERS)} 篇", note="按原文发表日期排序"),
         "rows": rows,
         "head_notes": section_head(
             "技术手记", f"{len(posts)} 篇", "notes/", f"全部 {len(posts)} 篇",
@@ -216,6 +220,8 @@ def build_readers_index():
     total_pairs = sum(r["pairs"] for r in READERS)
     body = T.render("readers.html", {
         "count": len(READERS), "pairs": f"{total_pairs:,}", "rows": rows,
+        "journeys": reader_journeys.render_start(JOURNEYS, READER_BY_SLUG, "../"),
+        "recent": reader_journeys.render_recent(JOURNEYS, READER_BY_SLUG, "../", NOTES),
     })
     cover = (FEATURED or {}).get("cover") or ""
     og = f"readers/{FEATURED['slug']}/{cover}" if FEATURED and cover else None
@@ -229,6 +235,18 @@ def build_notes_index(posts):
     body = T.render("notes.html", {"rows": rows})
     return render_page("notes/index.html", "技术手记", "系统、模型与工具的实操记录。", body,
                        active="notes/")
+
+
+def build_site_search(index, count):
+    revision = hashlib.sha256(index.encode()).hexdigest()[:12]
+    body = T.render("search.html", {
+        "index": esc(f"../{site_search.PATH}?v={revision}"), "count": count,
+    })
+    return render_page(
+        "search/index.html", "搜索全站", "按标题、导读或关键词搜索精读、手记和词表。", body,
+        extra='<meta name="robots" content="noindex, follow">'
+              '<script src="../assets/site-search.js" defer></script>',
+    )
 
 
 TERMS_PAGE_SIZE = 8
@@ -653,9 +671,17 @@ def build_sitemap(posts):
     urls += [("terms/tasks/", "0.7"), ("terms/cases/dashboard/", "0.6")]
     urls += [(f"terms/{t['slug']}/", "0.5") for t in TERMS]
     urls += [(p["path"] + "/", "0.6") for p in posts]
-    items = "".join(
-        f"<url><loc>{abs_url(u)}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>"
-        for u, pr in urls)
+    updated = {}
+    for r in READERS:
+        slug = r["slug"]
+        explicit = JOURNEYS.get("updates", {}).get(slug, {}).get("date", "")
+        note = NOTES.get(slug, {}).get("updated", "")
+        if stamp := max(explicit, note):
+            updated[f"readers/{slug}/"] = stamp
+    def entry(url, priority):
+        lastmod = f"<lastmod>{updated[url]}</lastmod>" if url in updated else ""
+        return f"<url><loc>{abs_url(url)}</loc>{lastmod}<priority>{priority}</priority></url>"
+    items = "".join(entry(url, priority) for url, priority in urls)
     return (f'<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{items}</urlset>\n')
 
@@ -689,6 +715,8 @@ def main():
     pages.append(("index.html", build_home(posts)))
     pages.append(("readers/index.html", build_readers_index()))
     pages.append(("notes/index.html", build_notes_index(posts)))
+    directory = site_search.build_index(READERS, posts, TERMS, FAMILY_NAMES)
+    pages.append(("search/index.html", build_site_search(directory, len(READERS) + len(posts) + len(TERMS))))
     search_index = build_terms_search_index(FAMILIES, TERMS)
     search_revision = hashlib.sha256(search_index.encode()).hexdigest()[:12]
     for page in range(1, max(1, (len(TERMS) + TERMS_PAGE_SIZE - 1) // TERMS_PAGE_SIZE) + 1):
@@ -726,6 +754,7 @@ def main():
         write(path, content)
 
     write(TERMS_SEARCH_PATH, search_index)
+    write(site_search.PATH, directory)
 
     print("生成", len(pages), "个页面")
     total = sum(len(c) for _, c in pages)
