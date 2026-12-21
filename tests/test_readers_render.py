@@ -64,6 +64,14 @@ class ReaderRenderHelpersTest(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit, 'Invalid chapter followup site slot'):
                 readers_render.render_one(slug, meta, "", "", page, chapter_followups={'s-missing': marker})
 
+    def test_chapter_card_style_survives_asset_extraction(self):
+        with tempfile.TemporaryDirectory() as work:
+            readers_render.write_shared_assets(Path(work))
+            mast = (Path(work) / "assets/reader/site-mast.css").read_text()
+            self.assertIn(".reader-chapter-next a{", mast)
+            self.assertIn("min-height:44px", mast.split(".reader-chapter-next a{", 1)[1].split("}", 1)[0])
+            self.assertNotIn("</style>", mast)
+
     def test_parse_stats_rejects_render_output_or_bad_payload(self):
         for output in (
             '<span>逐句对照 <i>8</i> 句</span>',
