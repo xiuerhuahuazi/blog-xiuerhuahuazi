@@ -14,8 +14,12 @@
   var retry = root.querySelector('[data-glossary-retry]');
   var indexUrl = root.dataset.index;
   var staticPager = root.querySelector('[data-glossary-static]');
-  var topicSelect = root.querySelector('[data-glossary-select]');
-  if (!indexUrl || !rowTemplate || !familyTemplate || !staticPager || !topicSelect || !window.fetch) return;
+  var topicToggle = root.querySelector('[data-glossary-toggle]');
+  var topicCurrent = root.querySelector('[data-glossary-current]');
+  var topicChoices = root.querySelector('#glossary-topic-choices');
+  if (!indexUrl || !rowTemplate || !familyTemplate || !staticPager ||
+      !topicToggle || !topicCurrent || !topicChoices || !window.fetch) return;
+  var compactTopics = window.matchMedia('(max-width: 550px)');
   var status = root.querySelector('[data-glossary-status]');
   var heading = root.querySelector('[data-glossary-label]');
   var empty = root.querySelector('[data-glossary-empty]');
@@ -169,10 +173,10 @@
     var query = normalize(input.value);
     clear.hidden = !input.value;
     buttons.forEach(function (button) {
-      button.setAttribute('aria-pressed', String(button.dataset.termFilter === active));
+      var selected = button.dataset.termFilter === active;
+      button.setAttribute('aria-pressed', String(selected));
+      if (selected) topicCurrent.textContent = button.firstElementChild.textContent;
     });
-
-    topicSelect.value = active;
 
     failure.hidden = true;
     if (!active && !query) {
@@ -265,10 +269,27 @@
   function clearQuery() { input.value = ''; resetPage(); input.focus(); }
   clear.addEventListener('click', clearQuery);
   reset.addEventListener('click', function () { active = ''; clearQuery(); });
-  buttons.forEach(function (button) {
-    button.addEventListener('click', function () { active = button.dataset.termFilter; resetPage(); });
+  function setTopics(open) { topicToggle.setAttribute('aria-expanded', String(open)); }
+  function closeTopics() {
+    setTopics(false);
+    topicToggle.focus({preventScroll: true});
+  }
+  topicToggle.addEventListener('click', function () {
+    setTopics(topicToggle.getAttribute('aria-expanded') !== 'true');
   });
-  topicSelect.addEventListener('change', function () { active = topicSelect.value; resetPage(); });
+  topicChoices.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && compactTopics.matches) {
+      event.preventDefault();
+      closeTopics();
+    }
+  });
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      active = button.dataset.termFilter;
+      resetPage();
+      if (compactTopics.matches) closeTopics();
+    });
+  });
   function turnPage(delta) {
     page += delta;
     draw();

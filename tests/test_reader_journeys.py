@@ -75,3 +75,10 @@ class ReaderJourneysTest(unittest.TestCase):
             self.assertNotIn('analysis-sentinel', doc)
             self.assertNotIn('assets/track.js', doc)
             self.assertIn('<meta name="referrer" content="no-referrer">', doc)
+
+    def test_search_choices_are_visible_controls_with_one_default(self):
+        doc = pages.build_site_search('{}', 0)
+        self.assertNotIn('<select', doc)
+        self.assertEqual(doc.count('data-search-kind='), 4)
+        self.assertEqual(doc.count('data-search-kind="" aria-pressed="true"'), 1)
+        self.assertIn('aria-labelledby="search-filter-label"', doc)

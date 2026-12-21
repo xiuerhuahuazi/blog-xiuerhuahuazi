@@ -3,7 +3,8 @@
   if (!root) return;
   const form = root.querySelector('form');
   const query = root.querySelector('input');
-  const kind = root.querySelector('select');
+  const choices = [...root.querySelectorAll('[data-search-kind]')];
+  if (!form || !query || !choices.length) return;
   const status = root.querySelector('.search-status');
   const results = root.querySelector('.search-results');
   const more = root.querySelector('.search-more');
@@ -18,18 +19,25 @@
     .replace(/([a-z0-9]) (?=\p{Script=Han})/gu, '$1')
     .replace(/(\p{Script=Han}) (?=[a-z0-9])/gu, '$1');
   let index = null, loading = false, failed = false, visible = take, composing = false;
-  form.hidden = false;
+  let kind = '';
+
+  function selectKind(value) {
+    kind = Object.hasOwn(labels, value) ? value : '';
+    choices.forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.searchKind === kind));
+    });
+  }
 
   function urlState() {
     const p = new URL(location.href).searchParams;
     query.value = (p.get('q') || '').slice(0, 120);
-    kind.value = Object.hasOwn(labels, p.get('kind')) ? p.get('kind') : '';
+    selectKind(p.get('kind'));
   }
   function save() {
     const url = new URL(location.href);
     if (query.value.trim()) url.searchParams.set('q', query.value.trim());
     else url.searchParams.delete('q');
-    if (kind.value) url.searchParams.set('kind', kind.value);
+    if (kind) url.searchParams.set('kind', kind);
     else url.searchParams.delete('kind');
     history.replaceState(null, '', url);
   }
@@ -83,7 +91,7 @@
     if (!append) results.replaceChildren();
     more.hidden = true;
     retry.hidden = true;
-    if (!q && !kind.value) {
+    if (!q && !kind) {
       status.textContent = '输入关键词，或先选一种内容。';
       return;
     }
@@ -96,7 +104,7 @@
       void load();
       return;
     }
-    const matches = index.filter(row => (!kind.value || row.kind === kind.value)
+    const matches = index.filter(row => (!kind || row.kind === kind)
       && parts.every(part => row.matchAll.includes(part) || row.matchCompact.includes(part)));
     if (q) {
       const compactQuery = compactMixed(q);
@@ -117,10 +125,15 @@
   query.addEventListener('compositionstart', () => { composing = true; });
   query.addEventListener('compositionend', () => { composing = false; refresh(); });
   query.addEventListener('input', event => { if (!composing && !event.isComposing) refresh(); });
-  kind.addEventListener('change', refresh);
+  choices.forEach(button => button.addEventListener('click', () => {
+    if (kind === button.dataset.searchKind) return;
+    selectKind(button.dataset.searchKind);
+    refresh();
+  }));
   more.addEventListener('click', () => { visible += take; draw({append: true}); });
   retry.addEventListener('click', () => { failed = false; draw(); });
   window.addEventListener('popstate', () => { visible = take; urlState(); draw(); });
   urlState();
   draw();
+  form.hidden = false;
 })();

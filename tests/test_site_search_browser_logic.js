@@ -7,27 +7,33 @@ const rootDir = process.argv[2];
 const source = fs.readFileSync(rootDir + '/src/static/assets/site-search.js', 'utf8');
 const catalog = JSON.parse(fs.readFileSync(0, 'utf8'));
 class Element {
-  constructor() { this.value = ''; this.children = []; this.handlers = {}; this.hidden = true; }
+  constructor() { this.value = ''; this.children = []; this.handlers = {}; this.attrs = {}; this.hidden = true; }
   addEventListener(type, fn) { this.handlers[type] = fn; }
   replaceChildren() { this.children = []; }
   append(...children) { this.children.push(...children); }
   querySelector(name) { return this.children.find(node => node.tag === name); }
+  setAttribute(key,val) { this.attrs[key]=val; }
   focus() {}
 }
-const selectors = ['form', 'input', 'select', '.search-status', '.search-results', '.search-more', '.search-retry'];
+const selectors = ['form', 'input', '.search-status', '.search-results', '.search-more', '.search-retry'];
 const nodes = Object.fromEntries(selectors.map(key => [key, new Element()]));
 const url = 'https://example.test/blog-xiuerhuahuazi/search/';
-const init = (data, response) => {
-  const root = {dataset: {count: String(data.rows.length), index: '../assets/site-search-index.json'}, querySelector: s => nodes[s]};
+const choices = ['', 'reader', 'note', 'term'].map(searchKind => Object.assign(new Element(), {dataset: {searchKind}}));
+const expectSelection = kind => assert.deepEqual(choices.filter(b => b.attrs['aria-pressed'] === 'true').map(b => b.dataset.searchKind), [kind]);
+let savedUrl;
+let pop;
+const init = (data, response, initial = url) => {
+  const root = {dataset: {count: String(data.rows.length), index: '../assets/site-search-index.json'}, querySelector: s => nodes[s], querySelectorAll: () => choices};
   vm.runInNewContext(source, {
     document: {baseURI: url, querySelector: () => root, createElement: tag => Object.assign(new Element(), {tag})},
-    history: {replaceState() {}}, location: {href: url}, window: {addEventListener() {}},
+    history: {replaceState(_,__,href) { savedUrl=new URL(href); }}, location: {href: initial}, window: { addEventListener(_, fn) { pop=fn; } },
     URL, fetch: async () => response()
   });
 };
 const set = async (q, kind = 'term') => {
   nodes.input.value = q;
-  nodes.select.value = kind;
+  choices.find(b => b.dataset.searchKind === kind).handlers.click();
+  expectSelection(kind);
   nodes.input.handlers.input({});
   await new Promise(resolve => setImmediate(resolve));
   return nodes['.search-results'].children.map(li => li.querySelector('a').querySelector('strong').textContent);
@@ -46,6 +52,15 @@ const set = async (q, kind = 'term') => {
   }
   assert.equal((await set('definitely_not_a_glossary_term')).length, 0);
   assert.equal((await set('Claude Code', 'reader')).length > 0, true);
+  assert.equal(savedUrl.searchParams.get('kind'), 'reader');
+  assert.equal(savedUrl.searchParams.get('q'), 'Claude Code');
+  init(catalog, () => ({ok: true, json: async () => catalog}), url+'?kind=term&q=KPI');
+  await new Promise(resolve => setImmediate(resolve));
+  expectSelection('term');
+  assert.equal(nodes.input.value, 'KPI');
+  choices[1].handlers.click();
+  pop();
+  expectSelection('term');
   const synthetic = {version: 1, rows: [
     {kind: 'term', path: 'terms/a/', title: '协作', detail: 'Human AI', summary: '反馈', keywords: '演示'},
     {kind: 'term', path: 'terms/b/', title: 'AI 辅助反馈', detail: '', summary: '', keywords: ''}

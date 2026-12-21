@@ -1,0 +1,24 @@
+/* Controls shared by search and glossary. Layout belongs to the page. */
+.ui-field,.ui-choice,.ui-action{min-height:44px;border:1px solid var(--rule-2);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;line-height:1.35;padding:6px 12px}
+.ui-field::placeholder{color:var(--ink-3);opacity:1}
+.ui-action,.ui-choice{cursor:pointer}
+.ui-action:hover,.ui-choice:hover{border-color:var(--accent-text)}
+.ui-action:focus-visible,.ui-choice:focus-visible,.ui-field:focus-visible{border-radius:8px}
+.ui-action-primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:700}
+.ui-action-primary:hover{border-color:var(--accent-ink)}
+.ui-choices{display:flex;flex-wrap:wrap;gap:8px}
+.ui-choice{display:inline-flex;align-items:center;gap:7px;color:var(--ink-2);font-size:13px;font-weight:600}
+.ui-choice[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-text);color:var(--accent-text)}
+.ui-choice::before{content:"";inline-size:8px;block-size:5px;border-inline-start:2px solid;border-block-end:2px solid;transform:rotate(-45deg) translateY(-1px);flex:none;visibility:hidden}
+.ui-choice[aria-pressed="true"]::before{visibility:visible}
+.ui-control-label{margin:0 0 6px;color:var(--ink-2);font-size:.875rem;font-weight:650}
+.site-search-form:not([hidden]){display:grid;gap:6px;max-width:740px}
+.site-search-form label{font-weight:650;font-size:.875rem;color:var(--ink-2)}
+.search-input{display:flex;gap:8px}
+.search-input input{width:100%;min-width:0;font-size:16px}
+.search-input button{flex:none}
+.search-filter{margin-top:.6rem}
+@media(max-width:360px){
+  .search-filter .ui-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .search-filter .ui-choice{justify-content:center}
+}
