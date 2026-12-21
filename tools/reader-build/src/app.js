@@ -246,9 +246,12 @@
 
   /* ---------------- 模式 / 字号 ---------------- */
   function setMode(m) {
+    if (!["both", "en", "zh"].includes(m)) return;
     document.body.setAttribute("data-mode", m);
     $$("#modeSeg button").forEach(function (b) {
-      b.classList.toggle("on", b.getAttribute("data-mode") === m);
+      var selected = b.getAttribute("data-mode") === m;
+      b.classList.toggle("on", selected);
+      b.setAttribute("aria-pressed", String(selected));
     });
     try { localStorage.setItem("mode", m); } catch (e) {}
   }

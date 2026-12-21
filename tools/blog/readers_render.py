@@ -80,7 +80,8 @@ def _read_curated():
 
 
 def render_one(slug: str, meta: dict, blurb: str, description: str,
-               out_file: Path, note: str = "") -> dict[str, int]:
+               out_file: Path, note: str = "", *,
+               chapter_followups: dict[str, str] | None = None) -> dict[str, int]:
     """将站点插槽交给共享构建器；返回版本化响应中的统计。"""
     out_file.parent.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, READER_MODE="site",
@@ -89,6 +90,7 @@ def render_one(slug: str, meta: dict, blurb: str, description: str,
                IMAGE_MODE="external", VIDEO_MODE="external", MEDIA_BASE="media/")
     request = {
         "schema": BUILD_PROTOCOL,
+        "chapterFollowups": chapter_followups or {},
         "slots": site_slots(slug, meta["title_zh"], meta.get("subtitle_zh") or blurb,
                             (meta.get("cover") or {}).get("asset") or "", description, ASSET_BASE, note),
     }
@@ -114,7 +116,9 @@ def build_catalog(out_root: Path):
         out_file = out_root / "readers" / slug / "index.html"
         note = render_note(slug, notes[slug]) if slug in notes else ""
         note += reader_journeys.render_followup(journeys, slug, titles)
-        nums = render_one(slug, meta, cur.get("blurb", ""), descriptions[slug], out_file, note)
+        chapter_followups = reader_journeys.render_chapter_followups(journeys, slug, titles)
+        nums = render_one(slug, meta, cur.get("blurb", ""), descriptions[slug], out_file, note,
+                          chapter_followups=chapter_followups)
         media_src = READER_CONTENT / slug / "media"
         if media_src.is_dir():
             shutil.copytree(media_src, out_root / "readers" / slug / "media", dirs_exist_ok=True)

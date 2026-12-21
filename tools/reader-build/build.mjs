@@ -327,6 +327,13 @@ function renderFigure(id) {
 
 /* ---------------- 正文 ---------------- */
 const toc = [];
+// Optional site-only inserts after a known main section, never inside source text.
+const chapterFollowups = site?.chapterFollowups ?? {};
+const sectionIDs = new Set(parts.filter((sec) => sec.level === 2).map((sec) => "s-" + sec.id));
+if (typeof chapterFollowups !== "object" || Array.isArray(chapterFollowups) ||
+    Object.entries(chapterFollowups).some(([id, html]) => !sectionIDs.has(id) || typeof html !== "string")) {
+  throw new Error("Invalid chapter followup site slot");
+}
 const body = parts
   .map((sec) => {
     let h = "";
@@ -349,7 +356,8 @@ const body = parts
     return (
       '<section class="sec" id="s-' + sec.id + '">\n' + h + gist + '\n<div class="reader-body">\n' +
       blocks +
-      "\n</div>\n</section>"
+      "\n</div>\n</section>" +
+      (Object.hasOwn(chapterFollowups, "s-" + sec.id) ? "\n" + chapterFollowups["s-" + sec.id] : "")
     );
   })
   .join("\n");

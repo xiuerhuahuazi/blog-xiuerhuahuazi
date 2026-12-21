@@ -104,3 +104,22 @@ def render_followup(data, slug, titles):
         'tracking': ' data-route-followup',
     }) for s in steps)
     return T.render('journey-followup.html', {'steps': rows}) if rows else ''
+
+
+def render_chapter_followups(data, slug, titles):
+    """Offer the route's second step immediately after its anchored first chapter."""
+    by_anchor = {}
+    for route in data['journeys']:
+        steps = route['steps']
+        first = steps[0]
+        anchor = first.get('anchor')
+        if len(steps) < 2 or first['reader'] != slug or not anchor:
+            continue
+        next_step = steps[1]
+        href = reader_href('../../', next_step)
+        by_anchor.setdefault(anchor, {})[href] = T.render('journey-step.html', {
+            'href': esc(href), 'label': txt(next_step['label']),
+            'title': txt(titles[next_step['reader']]), 'tracking': ' data-route-followup',
+        })
+    return {anchor: T.render('journey-chapter-next.html', {'steps': ''.join(rows.values())})
+            for anchor, rows in by_anchor.items()}

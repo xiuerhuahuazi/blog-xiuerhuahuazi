@@ -27,6 +27,19 @@ class ReaderJourneysTest(unittest.TestCase):
         self.assertIn('../../readers/shipping-with-claude-code/', next_html)
         self.assertIn('data-route-followup', next_html)
 
+    def test_chapter_followup_reuses_first_anchored_route(self):
+        curated = json.loads((pages.ROOT / 'src/content/readers_curated.json').read_text())['readers']
+        data = reader_journeys.load_journeys(set(curated))
+        titles = {slug: f'<{slug}>' for slug in curated}
+        cards = reader_journeys.render_chapter_followups(
+            data, 'rethinking-claude-code-best-practices', titles)
+        self.assertEqual(set(cards), {'s-check'})
+        self.assertIn('../../readers/shipping-with-claude-code/', cards['s-check'])
+        self.assertIn('data-route-followup', cards['s-check'])
+        self.assertIn('&lt;shipping-with-claude-code&gt;', cards['s-check'])
+        self.assertNotIn('claude-code-review/', cards['s-check'])
+        self.assertEqual(reader_journeys.render_chapter_followups(data, 'building-effective-agents', titles), {})
+
     def test_bad_config_fails_loudly(self):
         data = {'journeys': [], 'related': {'a': [{'reader': 'a', 'label': 'self'}]}, 'updates': {}}
         with patch.object(reader_journeys, 'SOURCE') as source:
