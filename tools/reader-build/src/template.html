@@ -16,9 +16,9 @@
     {{SITE_TOPBAR_START}}<a class="brand" href="#top">EN <b>/</b> 中 · 逐句对照阅读</a>
     <div class="ctrls">
       <div class="seg" id="modeSeg" role="group" aria-label="显示模式">
-        <button data-mode="both" class="on">双语</button>
-        <button data-mode="en">EN</button>
-        <button data-mode="zh">中</button>
+        <button type="button" data-mode="both" class="on" aria-pressed="true">双语</button>
+        <button type="button" data-mode="en" aria-label="EN（英文）" aria-pressed="false">EN</button>
+        <button type="button" data-mode="zh" aria-label="中文" aria-pressed="false">中</button>
       </div>
       <div class="seg" id="fontSeg" role="group" aria-label="字号">
         <button id="fMinus" aria-label="缩小字号">A−</button>

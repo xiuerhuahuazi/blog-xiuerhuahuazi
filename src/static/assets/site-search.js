@@ -10,7 +10,13 @@
   const retry = root.querySelector('.search-retry');
   const labels = {reader: '双语精读', note: '技术手记', term: '词表'};
   const take = 10;
-  const normalize = value => value.normalize('NFKC').toLowerCase().trim().replace(/\s+/g, ' ');
+  const normalize = value => value.normalize('NFKC').toLowerCase()
+    .replace(/[\u2010-\u2015]/g, '-')
+    .trim().replace(/\s+/g, ' ');
+  // Compact only inside a metadata field; keep the original token matching.
+  const compactMixed = value => value
+    .replace(/([a-z0-9]) (?=\p{Script=Han})/gu, '$1')
+    .replace(/(\p{Script=Han}) (?=[a-z0-9])/gu, '$1');
   let index = null, loading = false, failed = false, visible = take, composing = false;
   form.hidden = false;
 
@@ -44,8 +50,11 @@
           .every(k => typeof row[k] === 'string') || !/^(?:readers\/|terms\/|\d{4}\/\d{2}\/\d{2}\/)[\w%./()-]+\/$/.test(row.path)
           || row.path.includes('..') || paths.has(row.path)) throw Error('Invalid row');
         paths.add(row.path);
-        const title = normalize(row.title + ' ' + row.detail);
-        return {...row, matchTitle: title, matchAll: normalize(title + ' ' + row.summary + ' ' + row.keywords)};
+        const fields = [row.title, row.detail, row.summary, row.keywords].map(normalize);
+        const compactFields = fields.map(compactMixed);
+        return {...row, matchTitle: fields.slice(0, 2).join(' '),
+          matchCompactTitle: compactFields.slice(0, 2).join(' '),
+          matchAll: fields.join(' '), matchCompact: compactFields.join(' ')};
       });
     } catch (_) {
       failed = true;
@@ -88,8 +97,12 @@
       return;
     }
     const matches = index.filter(row => (!kind.value || row.kind === kind.value)
-      && parts.every(part => row.matchAll.includes(part)));
-    if (q) matches.sort((a,b) => Number(b.matchTitle.includes(q)) - Number(a.matchTitle.includes(q)));
+      && parts.every(part => row.matchAll.includes(part) || row.matchCompact.includes(part)));
+    if (q) {
+      const compactQuery = compactMixed(q);
+      const titleMatch = row => Number(row.matchTitle.includes(q) || row.matchCompactTitle.includes(compactQuery));
+      matches.sort((a, b) => titleMatch(b) - titleMatch(a));
+    }
     const displayed = Math.min(matches.length, visible);
     status.textContent = matches.length
       ? '找到 ' + matches.length + ' 项，显示 ' + displayed + ' 项。'

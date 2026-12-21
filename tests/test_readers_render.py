@@ -43,6 +43,27 @@ class ReaderRenderHelpersTest(unittest.TestCase):
             self.assertIn('<style id="site-note-style">', rendered)
             self.assertEqual(stats, base)
 
+    def test_chapter_slot_is_outside_source_and_rejects_unknown_anchors(self):
+        slug = "rethinking-claude-code-best-practices"
+        meta = json.loads((readers_render.READER_CONTENT / slug / "data/meta.json").read_text())
+        with tempfile.TemporaryDirectory() as work:
+            page = Path(work) / "index.html"
+            readers_render.render_one(slug, meta, "", "", page)
+            base = page.read_text()
+            marker = '<aside class="new-chapter-card"></aside>'
+            readers_render.render_one(slug, meta, "", "", page, chapter_followups={'s-check': marker})
+            updated = page.read_text()
+            self.assertEqual(updated.replace("\n" + marker, ""), base)
+            start = updated.index('<section class="sec" id="s-check">')
+            end = updated.index("</section>", start) + len("</section>")
+            self.assertTrue(updated[end:].startswith("\n" + marker))
+            self.assertIn('data-mode="both" class="on" aria-pressed="true"', updated)
+            buttons = updated.split('id="modeSeg"', 1)[1].split('</div>', 1)[0]
+            self.assertEqual(buttons.count('aria-pressed="true"'), 1)
+            self.assertEqual(buttons.count('aria-pressed="false"'), 2)
+            with self.assertRaisesRegex(SystemExit, 'Invalid chapter followup site slot'):
+                readers_render.render_one(slug, meta, "", "", page, chapter_followups={'s-missing': marker})
+
     def test_parse_stats_rejects_render_output_or_bad_payload(self):
         for output in (
             '<span>逐句对照 <i>8</i> 句</span>',
