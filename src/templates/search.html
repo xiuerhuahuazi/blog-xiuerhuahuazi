@@ -7,19 +7,27 @@
   <form class="site-search-form" hidden role="search">
     <label for="site-query">关键词</label>
     <div class="search-input">
-      <input id="site-query" name="q" type="search" placeholder="例如：Claude Code、Ollama、KPI" maxlength="120">
-      <button type="submit">搜索</button>
+      <div class="ui-field ui-field-group search-query-box">
+        <input id="site-query" name="q" type="search" placeholder="例如：Claude Code、Ollama、KPI" maxlength="120">
+        <button class="ui-clear" type="button" data-site-search-clear aria-label="清空关键词" hidden>清空</button>
+      </div>
+      <button class="ui-action ui-action-primary" type="submit">搜索</button>
     </div>
-    <label for="site-search-kind">内容类型</label>
-    <select id="site-search-kind" name="kind">
-      <option value="">全部</option><option value="reader">双语精读</option><option value="note">技术手记</option><option value="term">词表</option>
-    </select>
+    <div class="search-filter">
+      <p id="search-filter-label" class="ui-control-label">内容类型</p>
+      <div class="ui-choices" role="group" aria-labelledby="search-filter-label">
+        <button type="button" class="ui-choice" data-search-kind="" aria-pressed="true">全部</button>
+        <button type="button" class="ui-choice" data-search-kind="reader" aria-pressed="false">双语精读</button>
+        <button type="button" class="ui-choice" data-search-kind="note" aria-pressed="false">技术手记</button>
+        <button type="button" class="ui-choice" data-search-kind="term" aria-pressed="false">词表</button>
+      </div>
+    </div>
   </form>
   <noscript><p>搜索需要 JavaScript；下方目录仍可使用。</p></noscript>
   <p class="search-status" role="status" aria-live="polite"></p>
-  <button type="button" class="search-retry" hidden>重试加载</button>
+  <button type="button" class="ui-action search-retry" hidden>重试加载</button>
   <ul class="search-results"></ul>
-  <button type="button" class="search-more" hidden>显示更多</button>
+  <button type="button" class="ui-action search-more" hidden>显示更多</button>
   <p class="search-browse">直接浏览：
     <a href="../readers/">双语书架</a> · <a href="../notes/">技术手记</a> · <a href="../terms/">词表</a>
   </p>

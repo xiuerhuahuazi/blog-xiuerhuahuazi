@@ -16,15 +16,17 @@
     <aside class="glossary-sidebar" data-glossary-tools hidden>
       <div class="glossary-search" role="search" aria-label="词表搜索">
         <label for="glossary-query">查术语</label>
-        <div class="glossary-input">
+        <div class="glossary-input ui-field ui-field-group">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
           <input id="glossary-query" type="search" placeholder="例如：数据下钻、KPI" aria-describedby="glossary-hint" autocomplete="off" spellcheck="false" maxlength="100">
-          <button class="glossary-clear" type="button" data-glossary-clear hidden>清空</button>
+          <button class="ui-clear" type="button" data-glossary-clear hidden>清空</button>
         </div>
         <p id="glossary-hint">支持中文片段、英文缩写和少量拼写错误。</p>
       </div>
-      <nav class="term-filter" aria-label="按主题筛选">{{filter_buttons}}</nav>
-      <label class="glossary-mobile-filter">主题 <select data-glossary-select>{{filter_options}}</select></label>
+      <button type="button" class="ui-action glossary-filter-toggle" aria-expanded="false" aria-controls="glossary-topic-choices" data-glossary-toggle>
+        <span>按主题筛选</span><strong data-glossary-current>全部主题</strong><span class="glossary-filter-arrow" aria-hidden="true"></span>
+      </button>
+      <div class="term-filter ui-choices" id="glossary-topic-choices" role="group" aria-label="按主题筛选">{{filter_buttons}}</div>
     </aside>
     <div class="glossary-main">
       <div class="glossary-result-bar">
@@ -37,13 +39,13 @@
       <div class="glossary-empty" data-glossary-error hidden>
         <strong>搜索索引暂时无法加载</strong>
         <p>仍可用下方的静态分页浏览词条。</p>
-        <button type="button" data-glossary-retry>重试加载</button>
+        <button type="button" class="ui-action" data-glossary-retry>重试加载</button>
       </div>
       <div class="term-list glossary-matches" data-glossary-matches hidden></div>
       <div class="glossary-empty" data-glossary-empty hidden>
         <strong>没找到匹配的词</strong>
         <p>试试更短的词，或把范围切回全部主题。</p>
-        <button type="button" data-glossary-reset>清空搜索与筛选</button>
+        <button type="button" class="ui-action" data-glossary-reset>清空搜索与筛选</button>
       </div>
       <nav class="glossary-pagination" data-glossary-pagination aria-label="词表分页" hidden>
         <button type="button" data-glossary-prev>上一页</button>

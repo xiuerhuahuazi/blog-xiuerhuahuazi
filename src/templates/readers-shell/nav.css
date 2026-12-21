@@ -13,5 +13,12 @@
   .bb-full{display:none}
   .bb-short{display:inline}
 }
+/* Keep the same controls usable without horizontal page scroll at 320px. */
+@media (max-width:380px){
+  .topbar-in{gap:8px;padding-inline:8px}
+  .topbar-in>.blogback{margin-right:2px}
+  .topbar-in>.ctrls{gap:6px}
+  .topbar-in .seg button,.topbar-in .pill{padding-inline:9px}
+}
 @media print{.blogback{display:none!important}}
 </style>

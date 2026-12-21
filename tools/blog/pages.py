@@ -247,7 +247,8 @@ def build_site_search(index, count):
         "search/index.html", "搜索全站", "按标题、导读或关键词搜索精读、手记和词表。", body,
         extra='<meta name="robots" content="noindex, follow">'
               '<meta name="referrer" content="no-referrer">'
-              '<script src="../assets/site-search.js" defer></script>',
+              '<link rel="stylesheet" href="../assets/ui-controls.css">'
+              '<script src="../assets/site-search.js?v=choices-1" defer></script>',
         include_analytics=False,
     )
 
@@ -297,7 +298,7 @@ def build_terms_index(families, terms, page=1, *, search_revision=None):
             }))
         return "".join(groups)
 
-    filter_buttons, filter_options = [], []
+    filter_buttons = []
     choices = [("", "全部主题", len(terms))] + [
         (f["id"], f["name"], sum(t["family"] == f["id"] for t in terms)) for f in families
     ]
@@ -305,7 +306,6 @@ def build_terms_index(families, terms, page=1, *, search_revision=None):
         filter_buttons.append(PARTIALS.render("term-filter-button.html", {
             "id": esc(key), "label": txt(name), "pressed": "false" if key else "true", "count": count,
         }))
-        filter_options.append(f'<option value="{esc(key)}">{txt(name)}（{count}）</option>')
 
     def page_link(target, label, relation):
         if not 1 <= target <= pages:
@@ -314,7 +314,7 @@ def build_terms_index(families, terms, page=1, *, search_revision=None):
         return f'<a href="{esc(href)}" rel="{relation}">{label}</a>'
 
     body = T.render("terms.html", {
-        "root": prefix, "filter_buttons": "".join(filter_buttons), "filter_options": "".join(filter_options),
+        "root": prefix, "filter_buttons": "".join(filter_buttons),
         "groups": groups_for(visible),
         "search_index": esc(f"{prefix}{TERMS_SEARCH_PATH}?v={search_revision}"),
         "row_template": term_row(dict.fromkeys(("term", "zh", "one_line"), ""), "", ""),
@@ -329,9 +329,10 @@ def build_terms_index(families, terms, page=1, *, search_revision=None):
     })
     title = "词表" if page == 1 else f"词表 · 第 {page} 页"
     return render_page(path, title, "支持中英搜索与主题筛选的技术词表。", body, active="terms/",
-                       extra=(f'<link rel="stylesheet" href="{prefix}assets/glossary-compact.css">'
+                       extra=(f'<link rel="stylesheet" href="{prefix}assets/ui-controls.css">'
+                              f'<link rel="stylesheet" href="{prefix}assets/glossary-compact.css?v=choices-1">'
                               f'<link rel="stylesheet" href="{prefix}assets/term-practice.css">'
-                              f'<script src="{prefix}assets/glossary.js?v=async-1" defer></script>'))
+                              f'<script src="{prefix}assets/glossary.js?v=choices-1" defer></script>'))
 
 
 def term_neighbours(t, terms, limit=6):
