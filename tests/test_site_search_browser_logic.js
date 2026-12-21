@@ -15,7 +15,7 @@ class Element {
   setAttribute(key,val) { this.attrs[key]=val; }
   focus() {}
 }
-const selectors = ['form', 'input', '.search-status', '.search-results', '.search-more', '.search-retry'];
+const selectors = ['form', 'input', '[data-site-search-clear]', '.search-status', '.search-results', '.search-more', '.search-retry'];
 const nodes = Object.fromEntries(selectors.map(key => [key, new Element()]));
 const url = 'https://example.test/blog-xiuerhuahuazi/search/';
 const choices = ['', 'reader', 'note', 'term'].map(searchKind => Object.assign(new Element(), {dataset: {searchKind}}));
@@ -58,8 +58,13 @@ const set = async (q, kind = 'term') => {
   await new Promise(resolve => setImmediate(resolve));
   expectSelection('term');
   assert.equal(nodes.input.value, 'KPI');
+  assert.equal(nodes['[data-site-search-clear]'].hidden, false);
   choices[1].handlers.click();
   pop();
+  expectSelection('term');
+  nodes['[data-site-search-clear]'].handlers.click();
+  assert.equal(nodes.input.value, '');
+  assert.equal(nodes['[data-site-search-clear]'].hidden, true);
   expectSelection('term');
   const synthetic = {version: 1, rows: [
     {kind: 'term', path: 'terms/a/', title: '协作', detail: 'Human AI', summary: '反馈', keywords: '演示'},

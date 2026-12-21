@@ -470,13 +470,7 @@ html[data-theme="light"] .moonwin-frame { background: #20222e; box-shadow: var(-
 .glossary-main, .glossary-sidebar { min-width: 0; }
 .glossary-sidebar { align-self: start; padding: 17px; background: var(--card); border: 1px solid var(--rule); border-radius: 15px; }
 .glossary-search label { display: block; margin: 0 0 8px; font-size: 15px; font-weight: 700; }
-.glossary .glossary-input { display:flex; align-items:center; gap:7px; min-width:0; padding-block:0; }
-.glossary-input:focus-within { outline: 2px solid var(--accent-text); outline-offset: 2px; }
 .glossary-input svg { flex: 0 0 17px; fill: none; stroke: var(--ink-3); stroke-width: 1.75; stroke-linecap: round; }
-.glossary-input input { min-width: 0; width: 100%; min-height: 44px; border: 0; outline: 0; padding: 0; font: inherit; font-size: 16px; background: transparent; color: var(--ink); }
-.glossary-input input::placeholder { color: var(--ink-3); opacity: 1; }
-.glossary-input input::-webkit-search-cancel-button { display: none; }
-.glossary-clear { flex: none; min-height: 44px; border: 0; background: transparent; color: var(--accent-text); font: inherit; font-size: 13px; cursor: pointer; }
 .glossary-search p { margin: 9px 0 15px; font-size: 12px; line-height: 1.65; color: var(--ink-3); }
 .glossary .term-filter { display: flex; flex-wrap: wrap; gap: 6px; }
 .glossary .term-filter-btn { justify-content: space-between; }

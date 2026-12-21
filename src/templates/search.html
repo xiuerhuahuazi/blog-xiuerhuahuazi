@@ -7,7 +7,10 @@
   <form class="site-search-form" hidden role="search">
     <label for="site-query">关键词</label>
     <div class="search-input">
-      <input class="ui-field" id="site-query" name="q" type="search" placeholder="例如：Claude Code、Ollama、KPI" maxlength="120">
+      <div class="ui-field ui-field-group search-query-box">
+        <input id="site-query" name="q" type="search" placeholder="例如：Claude Code、Ollama、KPI" maxlength="120">
+        <button class="ui-clear" type="button" data-site-search-clear aria-label="清空关键词" hidden>清空</button>
+      </div>
       <button class="ui-action ui-action-primary" type="submit">搜索</button>
     </div>
     <div class="search-filter">

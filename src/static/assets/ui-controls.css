@@ -1,6 +1,13 @@
 /* Controls shared by search and glossary. Layout belongs to the page. */
 .ui-field,.ui-choice,.ui-action{min-height:44px;border:1px solid var(--rule-2);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;line-height:1.35;padding:6px 12px}
-.ui-field::placeholder{color:var(--ink-3);opacity:1}
+.ui-field-group{display:flex;align-items:center;gap:7px;min-width:0;padding-block:0}
+.ui-field-group:focus-within{outline:2px solid var(--accent-text);outline-offset:2px}
+.ui-field-group input{appearance:none;flex:1;min-width:0;width:100%;min-height:44px;padding:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px}
+.ui-field-group input:focus{outline:none}
+.ui-field-group input::placeholder{color:var(--ink-3);opacity:1}
+.ui-field-group input::-webkit-search-cancel-button{display:none}
+.ui-clear{flex:none;padding:0 2px;min-height:44px;border:0;background:transparent;color:var(--accent-text);font:inherit;font-size:13px;cursor:pointer}
+.ui-clear:hover{text-decoration:underline}
 .ui-action,.ui-choice{cursor:pointer}
 .ui-action:hover,.ui-choice:hover{border-color:var(--accent-text)}
 .ui-action:focus-visible,.ui-choice:focus-visible,.ui-field:focus-visible{border-radius:8px}
@@ -15,7 +22,7 @@
 .site-search-form:not([hidden]){display:grid;gap:6px;max-width:740px}
 .site-search-form label{font-weight:650;font-size:.875rem;color:var(--ink-2)}
 .search-input{display:flex;gap:8px}
-.search-input input{width:100%;min-width:0;font-size:16px}
+.search-query-box{flex:1}
 .search-input button{flex:none}
 .search-filter{margin-top:.6rem}
 @media(max-width:360px){

@@ -3,8 +3,9 @@
   if (!root) return;
   const form = root.querySelector('form');
   const query = root.querySelector('input');
+  const clear = root.querySelector('[data-site-search-clear]');
   const choices = [...root.querySelectorAll('[data-search-kind]')];
-  if (!form || !query || !choices.length) return;
+  if (!form || !query || !clear || !choices.length) return;
   const status = root.querySelector('.search-status');
   const results = root.querySelector('.search-results');
   const more = root.querySelector('.search-more');
@@ -87,6 +88,7 @@
   }
   function draw({append = false} = {}) {
     const q = normalize(query.value);
+    clear.hidden = !query.value;
     const parts = q.split(' ').filter(Boolean);
     if (!append) results.replaceChildren();
     more.hidden = true;
@@ -122,6 +124,11 @@
   }
   function refresh() { visible = take; save(); draw(); }
   form.addEventListener('submit', event => { event.preventDefault(); refresh(); });
+  clear.addEventListener('click', () => {
+    query.value = '';
+    query.focus();
+    refresh();
+  });
   query.addEventListener('compositionstart', () => { composing = true; });
   query.addEventListener('compositionend', () => { composing = false; refresh(); });
   query.addEventListener('input', event => { if (!composing && !event.isComposing) refresh(); });
