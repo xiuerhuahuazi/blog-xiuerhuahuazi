@@ -1,6 +1,14 @@
 {
   "entries": [
     {
+      "id": "math-inline-scroll-fix",
+      "date": "2026-12-25",
+      "kind": "fix",
+      "title": "修复短公式下方多余的滚动条",
+      "summary": "为行内公式的下标和斜体保留必要的排版空间，避免普通短公式出现多余滚动条；长公式仍能在窄屏横向查看。",
+      "links": [{"label": "看公式示例", "path": "2026/12/25/consumer-local-inference/"}]
+    },
+    {
       "id": "math-reading-navigation",
       "date": "2026-12-25",
       "kind": "feature",
