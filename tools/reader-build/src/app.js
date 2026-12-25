@@ -100,7 +100,7 @@
       html += '<p class="url">' + esc(L.site || "") + "</p>";
       if (L.what_zh) html += '<p class="body"><b>这是什么：</b>' + esc(L.what_zh) + "</p>";
       if (L.why_zh) html += '<p class="body"><b>为什么值得点：</b>' + esc(L.why_zh) + "</p>";
-      html += '<div class="foot"><i>↗</i> 点击正文里的链接会在新标签页打开原文</div>';
+      html += (el.getAttribute("target") === "_blank") ? '<div class="foot"><i>↗</i> 点击正文里的链接会在新标签页打开原文</div>' : '<div class="foot">点击正文里的链接在当前标签页阅读</div>';
     } else if (term && C.terms && C.terms[term]) {
       var T = C.terms[term];
       html += '<div class="k">术语<span class="chip">TERM</span></div>';

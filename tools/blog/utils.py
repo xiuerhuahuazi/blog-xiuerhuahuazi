@@ -39,9 +39,9 @@ def human_date(iso):
         return iso
 
 
-def nav_html(depth, active):
+def nav_html(depth, active, page_path=None):
     out = []
     for item in SITE["nav"]:
-        cls = ' class="on"' if item["href"] == active else ""
+        cls = ' class="on" aria-current="{}"'.format("page" if page_path == item["href"]+"index.html" else "location") if item["href"] == active else ""
         out.append(f'<a href="{rel(depth)}{item["href"]}"{cls}>{item["label"]}</a>')
     return "".join(out)

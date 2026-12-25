@@ -4,7 +4,7 @@
 
 ## 目标与约束
 
-- 纯静态站点：主体 Python 3 标准库生成；精读页由共享的 Node 构建器 `tools/reader-build/`（仅内置模块，无 npm 依赖）在 build 时渲染。CI 用 actions/setup-node 22。
+- 纯静态站点：主体 Python 3 标准库生成；精读页由共享的 Node 构建器 `tools/reader-build/`（仅内置模块；站点末端构建使用锁定 KaTeX）在 build 时渲染。CI 用 actions/setup-node 22。
 - 外部请求收紧：不引 CDN、外部字体、图标库；统计只有 GoatCounter 一份，`src/site.json` 的 `analytics.code` 为空时页面零外部请求。
 - 子路径部署：`https://xiuerhuahuazi.github.io/blog-xiuerhuahuazi/`。
 - URL 不变：首页、书架、精读页、手记、关于、404 的既有路径都要保持。
@@ -177,3 +177,8 @@ PR 和 main 都做内容校验、构建、链接检查与单测，只有 main �
 - **项目约定与不变量**：`AGENTS.md`。
 - **本机项目台账、原始审计报告**：仓库内 `.agents/`（gitignored，不发布）。
 - **全局记忆**（`~/.agents/identity/memory-projects-*.md`）：只放项目指针、跨会话需要的判断与可复用教训；不抄目录树、模块清单、提交哈希、检查器细目。
+
+
+### 最终 HTML 转换与公开日志（2026-12-25）
+
+`tools/blog/page_finalize.py` 在 Python 页面与共享 Node 精读均生成后统一处理真实锚点及正文文本的公式。只替换需要变化的锚点和文本节点，不解析代码/脚本/HTML 属性为公式，不重新序列化整页。Node `tools/math-render.cjs` 用 npm lock 固定的 KaTeX 生成 HTML+MathML，禁止信任命令，限制宏展开和大小；有数学的页面才加载 `assets/katex/` 本地 CSS 与字体。CI 用 npm ci（ignore-scripts）安装构建依赖；运行时仍是静态。站内/站外导航规则由 sitecheck 检查。公开更新页的数据为 `src/content/changelog.json`，模板、CSS、渐进式筛选脚本分离；不以当前构建日期伪造既往更新日期。

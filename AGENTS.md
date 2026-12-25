@@ -4,11 +4,12 @@
 
 ## 这是什么
 
-个人站点：双语精读（逐句英中对照）+ 技术手记。纯静态：主体用 Python 3 标准库生成；精读页由共享的 Node 构建器 `tools/reader-build/`（只用内置模块，无 npm 依赖）在 build 时渲染。默认零外部请求，只有显式开启统计时才加载一份 GoatCounter 脚本。部署在 GitHub Pages 子路径 `/blog-xiuerhuahuazi/`。
+个人站点：双语精读（逐句英中对照）+ 技术手记。纯静态：主体用 Python 3 标准库生成；精读页由共享的 Node 构建器 `tools/reader-build/`（只用内置模块）在 build 时渲染。构建阶段使用锁定 KaTeX 依赖；默认零外部请求，只有显式开启统计时才加载一份 GoatCounter 脚本。部署在 GitHub Pages 子路径 `/blog-xiuerhuahuazi/`。
 
 ## 目录约定
 
 - `src/` 是唯一手改区域；`dist/` 是构建产物，已 gitignore，**不要手改、不要提交**。
+- `src/content/changelog.json` 是读者可见的更新记录；新增有实际读者影响的改动时补一条或合并同日相关条目。日期为真实记录日，配站内入口或公开 PR；不要搬运内部 `CHANGELOG.md`。
 - `src/content/` 是内容唯一数据源：手记 `posts/*.json`、精读数据 `readers/<slug>/{data,media}`、精读策展 `readers_curated.json`、读后笔记 `reader_notes.json`、精读 SEO 描述 `reader_descriptions.json`。**没有 `src/readers/` 成品，也没有手写的 `readers.json`**——catalog 使用构建器返回的结构化统计，不解析页面文案。
 - `src/content/readers/<slug>/data/` 与 `media/` 由 `tools/sync_readers.py` 从 `bilingual-readers` 同步，别在博客里手改（改了会被下次同步覆盖）；改内容去源仓。
 - `src/static/` 构建时原样复制到 `dist/`；`src/templates/` 放页面模板（静态 HTML 与 `{{槽位}}`），其中 `readers-shell/` 是精读页外壳的 CSS / JS / 顶栏，build 时注入。
@@ -21,16 +22,18 @@
 ## 不变量
 
 1. **URL 不变**：`/`、`/readers/`、`/readers/<slug>/`、`/notes/`、`/<年>/<月>/<日>/<slug>/`、`/about/`、`/404.html`。
-2. **外部请求收紧**：不引 CDN、字体、图标库；统计只允许 GoatCounter 一份，且必须由 `src/site.json` 的 `analytics.code` 显式开启——空值时整页零外部请求。
-3. 只用系统字体；页面不依赖 JS 也能读。
+2. **外部请求收紧**：不引 CDN、外部字体、图标库；KaTeX 字体为构建产物本地资源；统计只允许 GoatCounter 一份，且必须由 `src/site.json` 的 `analytics.code` 显式开启——空值时整页零外部请求。
+3. 正文用系统字体，数学公式使用 KaTeX 本地字体；页面不依赖 JS 也能读。
 4. 生成结果必须通过 `python3 tools/check.py`：链接/资源存在、目录有 `index.html`、站内绝对路径带 `/blog-xiuerhuahuazi/` 前缀、同页/跨页锚点存在、canonical 等于当前页地址。
-5. 模板槽位缺失必须报错，不静默替换空串；替换值不二次扫描。
-6. `dist` 的清理前必须确认是仓库根下的 `dist/`。
-7. `tests/test_sitecheck.py` 必须通过；CI 已接入。
+5. 站内普通链接在当前标签页打开；站外 HTTP(S) 链接另开并加 noopener。构建后统一处理真实锚点，保留下载与非网页协议。数学禁止浏览器 JS 渲染与不可信外部资源。
+6. 模板槽位缺失必须报错，不静默替换空串；替换值不二次扫描。
+7. `dist` 的清理前必须确认是仓库根下的 `dist/`。
+8. `tests/test_sitecheck.py` 必须通过；CI 已接入。
 
 ## 命令
 
 ```bash
+npm ci --ignore-scripts              # 首次及锁文件变化后
 python3 tools/check_reader_content.py  # 精读章节清单、双语结构与媒体
 python3 tools/build.py          # 清空 dist 后全量生成
 python3 tools/build.py --check  # 只打印页面字符数，不写文件

@@ -350,6 +350,9 @@ body[data-mode="zh"] .principle-grid{grid-template-columns:1fr}
 .lnk-card details ul{margin:8px 0 0;padding-left:16px;font-size:12px;line-height:1.8;color:var(--ink-2)}
 .lnk-open{margin-top:auto;font:600 11.5px/1 var(--sans);color:var(--accent);text-decoration:none}
 .lnk-open:hover{text-decoration:underline}
+.lnk-open[target="_blank"]::after{content:" ↗"}
+.lnk-open:not([target="_blank"])::after{content:" →"}
+a.lnk:not([target="_blank"])::after{content:"";margin:0}
 
 /* 术语表 */
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0;

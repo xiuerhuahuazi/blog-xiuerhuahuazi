@@ -8,6 +8,8 @@ import html
 import re
 import sys
 
+from .math_syntax import formulas
+
 FENCE = "\x60\x60\x60"
 SAFE_SCHEMES = ("http://", "https://", "mailto:", "tel:", "#", "/", "./", "../")
 
@@ -30,7 +32,13 @@ def safe_url(url):
 
 
 def inline(s):
-    s = html.escape(s, quote=False)
+    # Protect explicit TeX from emphasis substitution, but not code or a link URL.
+    saved = []
+    token = "BLOGFORMULAPROTECTED"
+    while token in s:
+        token += "Z"
+    ignored = [m.span() for m in re.finditer(r"`[^`\n]+`|\]\([^\s)]+\)", s)]
+    s = html.escape(_protect_math(s, token, saved, ignored), quote=False)
     s = re.sub("\x60([^\x60\n]+)\x60", r"<code>\1</code>", s)
     s = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)",
                lambda m: f'<img src="{safe_url(m.group(2))}" alt="{html.escape(m.group(1), quote=True)}" loading="lazy">', s)
@@ -38,7 +46,21 @@ def inline(s):
                lambda m: f'<a href="{safe_url(m.group(2))}" target="_blank" rel="noopener">{m.group(1)}</a>', s)
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", s)
+    for i, tex in enumerate(saved):
+        s = s.replace(f"{token}{i}END", html.escape(tex, quote=False))
     return s
+
+
+def _protect_math(text, token, saved, ignored=()):
+    parts = []
+    pos = 0
+    for m in formulas(text, strict=True, ignored=ignored):
+        parts.append(text[pos:m.start])
+        parts.append(f"{token}{len(saved)}END")
+        saved.append(text[m.start:m.end])
+        pos = m.end
+    parts.append(text[pos:])
+    return "".join(parts)
 
 
 def convert(md, used_ids):
@@ -69,6 +91,18 @@ def convert(md, used_ids):
                 i += 1
             cls = f' class="language-{html.escape(lang, quote=True)}"' if lang else ""
             out.append(f"<pre><code{cls}>{html.escape(chr(10).join(code))}</code></pre>")
+        elif line.strip() in ("$$", r"\["):
+            flush()
+            close = "$$" if line.strip() == "$$" else r"\]"
+            source = [line.strip()]
+            i += 1
+            while i < len(lines) and lines[i].strip() != close:
+                source.append(lines[i])
+                i += 1
+            if i >= len(lines):
+                raise ValueError("数学公式块没有闭合：" + source[0])
+            source.append(close)
+            out.append('<div class="math-source-block">' + html.escape("\n".join(source), quote=False) + "</div>")
         elif re.match(r"^#{1,4}\s", line):
             flush()
             level = len(line) - len(line.lstrip("#"))

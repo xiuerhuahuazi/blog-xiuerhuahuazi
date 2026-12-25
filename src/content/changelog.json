@@ -1,0 +1,93 @@
+{
+  "entries": [
+    {
+      "id": "math-reading-navigation",
+      "date": "2026-12-25",
+      "kind": "feature",
+      "title": "公式可以直接读，站内阅读不会开出一排标签页",
+      "summary": "技术手记与双语精读支持构建时数学公式排版，分数、矩阵、求和和多行推导无需浏览器脚本。站内普通链接在当前标签页打开，站外网页另开标签页。新增本页记录读者看得见的变化。",
+      "links": [{"label": "看公式示例", "path": "2026/12/25/consumer-local-inference/"}, {"label": "技术手记", "path": "notes/"}]
+    },
+    {
+      "id": "deepinfer-research",
+      "date": "2026-12-25",
+      "kind": "content",
+      "title": "两篇推理系统研究手记上线",
+      "summary": "一篇从 DeepInfer 源码与论文理解生产推理系统，另一篇面向消费者，讲清本地推理硬件、KV 缓存、吞吐、成本和测试方法。",
+      "links": [{"label": "DeepInfer 研究", "path": "2026/12/25/deepinfer-architecture-study/"}, {"label": "个人推理站", "path": "2026/12/25/consumer-local-inference/"}],
+      "prs": [21]
+    },
+    {
+      "id": "unified-controls",
+      "date": "2026-12-21",
+      "kind": "improvement",
+      "title": "搜索和词表的筛选控件统一了",
+      "summary": "内容类型用站内风格的按钮表示，移动端词表筛选更紧凑。窄屏精读工具栏和手记相关文章更好读、也更容易点。",
+      "links": [{"label": "全站搜索", "path": "search/"}, {"label": "词表", "path": "terms/"}],
+      "prs": [20]
+    },
+    {
+      "id": "search-reader-modes",
+      "date": "2026-12-21",
+      "kind": "fix",
+      "title": "搜索不再因常见空格、横线漏掉结果",
+      "summary": "中英术语的常见空格和 Unicode 横线纳入搜索归一化，精读切换双语或单语时也会向辅助技术暴露当前状态；指定章节末可接续阅读。",
+      "links": [{"label": "全站搜索", "path": "search/"}, {"label": "双语书架", "path": "readers/"}],
+      "prs": [19]
+    },
+    {
+      "id": "reader-care",
+      "date": "2026-12-20",
+      "kind": "improvement",
+      "title": "精读中途退出，下次可以继续",
+      "summary": "阅读位置保存在当前浏览器，可继续或清除；明确章节链接仍优先。增加英文语言标记和文章纠错入口。",
+      "links": [{"label": "双语书架", "path": "readers/"}],
+      "prs": [18]
+    },
+    {
+      "id": "reader-journeys",
+      "date": "2026-12-20",
+      "kind": "feature",
+      "title": "不必先知道文章名，按问题也能找到值得读的内容",
+      "summary": "首页和书架新增问题式选读路线；全站搜索覆盖文章标题、导读和关键词，章节链接可复制，相关文章能接着读。",
+      "links": [{"label": "从首页选读", "path": ""}, {"label": "全站搜索", "path": "search/"}],
+      "prs": [17]
+    },
+    {
+      "id": "release-content-checks",
+      "date": "2026-12-18",
+      "kind": "improvement",
+      "title": "精读内容完整性检查和词表加载进一步增强",
+      "summary": "增加章节清单校验，发布前检查章节与双语块；词表改为浏览时无需反复传输完整索引，有搜索需要时再加载。",
+      "links": [{"label": "双语书架", "path": "readers/"}, {"label": "词表", "path": "terms/"}],
+      "prs": [15]
+    },
+    {
+      "id": "claude-reading-guides",
+      "date": "2026-12-18",
+      "kind": "content",
+      "title": "补充 Claude Code 与 Agent 相关资料的分节导读",
+      "summary": "当时增加了一批关于 Claude Code、智能体工程与工具实践的阅读入口，并按往期结构补充逐节导读。",
+      "links": [{"label": "双语书架", "path": "readers/"}],
+      "prs": [13,14]
+    },
+    {
+      "id": "terms-task-first",
+      "date": "2026-12-17",
+      "kind": "feature",
+      "title": "词表不止查词，也可以按任务找表达",
+      "summary": "补充经营分析、产品设计、数据可视化和 AI 协作等术语；按任务找词，并用业务看板、游戏、开发等场景解释不同含义。",
+      "links": [{"label": "按任务找词", "path": "terms/tasks/"}, {"label": "经营看板案例", "path": "terms/cases/dashboard/"}],
+      "prs": [7,11,12]
+    },
+    {
+      "id": "terms-search-pagination",
+      "date": "2026-12-17",
+      "kind": "improvement",
+      "title": "词表支持中英文模糊搜索，浏览页不再一拉到底",
+      "summary": "按中文、英文和缩写查术语，加入筛选与分页，手机默认每页显示八条。",
+      "links": [{"label": "词表", "path": "terms/"}],
+      "prs": [8,9,10]
+    }
+  ]
+}

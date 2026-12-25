@@ -11,9 +11,10 @@
 import os
 import re
 from html.parser import HTMLParser
-from urllib.parse import quote, unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit, urljoin
 
 from .config import BASE, DIST
+from .page_finalize import navigation_kind, project_relative_path
 
 SKIP_DIRS = {".git", "node_modules", "content", "tools", "assets", ".github"}
 BASE_PATH = urlsplit(BASE).path.rstrip("/") + "/"
@@ -23,6 +24,7 @@ SKIP_SCHEMES = re.compile(r"^(data:|javascript:|mailto:|tel:|blob:)")
 class Collector(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
+        self.anchors = []
         self.refs = []          # (kind, value)
         self.ids = set()
         self.title = ""
@@ -32,6 +34,8 @@ class Collector(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag=="a" and "href" in a:
+            self.anchors.append(a)
         if a.get("id"):
             self.ids.add(a["id"])
         for attr in ("href", "src", "data-src", "poster"):
@@ -64,21 +68,14 @@ class Collector(HTMLParser):
 def resolve(page, ref):
     """把引用解析成 dist 内的绝对路径；站外返回 None。"""
     parts = urlsplit(ref)
-    if parts.scheme in ("http", "https"):
-        if not ref.startswith(BASE + "/"):
-            return None
-        path = unquote(ref[len(BASE):])          # "/readers/"
-        return os.path.normpath(os.path.join(DIST, path.lstrip("/")))
-    if parts.scheme or ref.startswith("//"):
+    if parts.scheme and parts.scheme not in ("http","https"):
         return None
-    path = unquote(parts.path)
-    if not path:
-        return None
-    if path.startswith("/"):
-        # 站内绝对路径：Pages 部署在子路径下，本地按 BASE 剥掉前缀
-        relpath = path[len(BASE_PATH):] if path.startswith(BASE_PATH) else path.lstrip("/")
-        return os.path.normpath(os.path.join(DIST, relpath))
-    return os.path.normpath(os.path.join(os.path.dirname(page), path))
+    if not parts.path and not parts.netloc and not parts.scheme:
+        return page if parts.query or parts.fragment else None
+    rel_page=os.path.relpath(page,DIST)
+    url=urljoin(expected_canonical(rel_page),ref)
+    relative=project_relative_path(urlsplit(url),BASE)
+    return None if relative is None else os.path.normpath(os.path.join(DIST,relative))
 
 
 def expected_canonical(rel_page):
@@ -114,6 +111,15 @@ def main():
         p = Collector()
         with open(page, encoding="utf-8") as f:
             p.feed(f.read())
+        if rel_page.split(os.sep)[0] not in {"assets","files","img"}:
+            for a in p.anchors:
+                if "download" in a:
+                    continue
+                kind=navigation_kind(a["href"], expected_canonical(rel_page), BASE)
+                if kind=="internal" and "target" in a:
+                    problems.append(f"{rel_page}: 站内链接不得另开标签页：{a['href']}")
+                if kind=="external" and (a.get("target")!="_blank" or "noopener" not in (a.get("rel") or "").split()):
+                    problems.append(f"{rel_page}: 站外网页链接须使用新标签页及 noopener：{a['href']}")
         if not p.title.strip():
             problems.append(f"{rel_page}: 缺少 <title>")
         if rel_page != "404.html":
