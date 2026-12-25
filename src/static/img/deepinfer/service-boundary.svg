@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 570" role="img" aria-labelledby="title desc"><title id="title">DeepInfer 开源边界</title><desc id="desc">生产中的入口、视觉、预填充和解码、全局调度与缓存。实线为当前公开核心能力；虚线表示仍需生产外围系统。</desc><style>text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:#edeef4} .dim{fill:#b9bdce} .yellow{fill:#ece576} .t{font-weight:700} .small{font-size:17px} </style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#b6bfcc"/></marker></defs><rect width="720" height="570" rx="16" fill="#20222e"/>
+<text x="30" y="43" font-size="27" class="yellow t" text-anchor="start">01 / 从 API 到输出</text>
+<text x="690" y="43" font-size="18" class="dim" text-anchor="end">生产架构概念图</text>
+<rect x="45" y="75" width="630" height="62" rx="11" fill="#282c39" stroke="#73798b" stroke-width="2" stroke-dasharray="7 5" />
+<text x="360" y="114" font-size="23" class="t" text-anchor="middle">API 网关 · Recipe 协议转换 · 跨副本路由</text>
+<path d="M360 137 L360 165" stroke="#b6bfcc" stroke-width="2.7" fill="none" marker-end="url(#a)"/>
+<rect x="45" y="165" width="630" height="229" rx="11" fill="#2a303d" stroke="#ece576" stroke-width="2" />
+<text x="66" y="199" font-size="25" class="yellow t" text-anchor="start">开源核心：离线引擎 / 设备运行时</text>
+<rect x="67" y="220" width="187" height="85" rx="11" fill="#282c39" stroke="#73798b" stroke-width="2" />
+<text x="160.5" y="250" font-size="26" class="yellow t" text-anchor="middle">E</text>
+<text x="160.5" y="283" font-size="20" class="" text-anchor="middle">视觉编码</text>
+<rect x="266" y="220" width="187" height="85" rx="11" fill="#282c39" stroke="#73798b" stroke-width="2" />
+<text x="359.5" y="250" font-size="26" class="yellow t" text-anchor="middle">P</text>
+<text x="359.5" y="283" font-size="20" class="" text-anchor="middle">预填充</text>
+<rect x="465" y="220" width="187" height="85" rx="11" fill="#282c39" stroke="#73798b" stroke-width="2" />
+<text x="558.5" y="250" font-size="26" class="yellow t" text-anchor="middle">D</text>
+<text x="558.5" y="283" font-size="20" class="" text-anchor="middle">解码生成</text>
+<path d="M254 262 L264 262" stroke="#b6bfcc" stroke-width="2.7" fill="none" marker-end="url(#a)"/>
+<path d="M453 262 L463 262" stroke="#b6bfcc" stroke-width="2.7" fill="none" marker-end="url(#a)"/>
+<text x="360" y="345" font-size="22" class="" text-anchor="middle">模型 · C++ Scheduler · Device KV · EP/EPLB</text>
+<text x="360" y="373" font-size="17" class="dim" text-anchor="middle">完整 E/P/D 编排并未随核心全部开放</text>
+<path d="M360 394 L360 424" stroke="#b6bfcc" stroke-width="2.7" fill="none" marker-end="url(#a)"/>
+<rect x="45" y="424" width="630" height="80" rx="11" fill="#282c39" stroke="#73798b" stroke-width="2" stroke-dasharray="7 5" />
+<text x="360" y="457" font-size="24" class="t" text-anchor="middle">生产外部 KV 系统 / 3FS / 容灾与调度</text>
+<text x="360" y="485" font-size="18" class="dim" text-anchor="middle">长期 KV 持久化 · 热 SWA 目录 · 全局路由</text>
+<text x="42" y="546" font-size="18" class="dim" text-anchor="start">实线：公开引擎能力；虚线：完整服务还需外围组件</text>
+</svg>
