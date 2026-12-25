@@ -68,6 +68,8 @@ python3 tools/build.py          # 生成全站到 dist/
 python3 tools/build.py --check  # 只打印每个页面的字符数，不写文件
 python3 tools/check.py          # 检查 dist/ 的链接、目录索引、站内绝对路径前缀、锚点与 canonical
 python3 -m unittest discover -s tests -v
+# 公式浏览器回归（需要 Python Playwright 和 Chromium/Chrome）
+python3 tools/check_math_layout.py --browser /path/to/chromium
 ```
 
 `build.py` 会先清空 `dist/`，复制 `src/static/`，再用共享构建器把 46 篇精读从 `src/content/readers/<slug>/data` 渲染到 `dist/readers/<slug>/`（媒体从 `media/` 复制），最后写页面。**精读不再是入库的成品 HTML**；catalog 的 pairs/words/chars 在渲染后从页面里算出。

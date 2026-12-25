@@ -34,6 +34,10 @@ jobs:
       - run: python3 tools/build.py
       - run: python3 tools/check.py
       - run: python3 -m unittest discover -s tests -v
+      - name: Browser math regression
+        run: |
+          python3 -m pip install playwright==1.62.0
+          python3 tools/check_math_layout.py --browser "$(command -v google-chrome)"
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:

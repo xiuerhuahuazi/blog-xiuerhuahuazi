@@ -1,7 +1,12 @@
 /* Build-time KaTeX, local fonts. Only linked on pages with math. */
 .math-inline {
   display:inline-block;
+  /* KaTeX's italic/subscript boxes can extend beyond their measured width.
+     Reserve glyph overhang before clamping truly oversized inline formulas. */
+  box-sizing:border-box;
   max-width:100%;
+  position:relative;
+  padding-inline:.2em;
   vertical-align:middle;
   overflow-x:auto;
   overflow-y:hidden;
