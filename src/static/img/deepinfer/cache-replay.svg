@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" role="img" aria-labelledby="title desc"><title id="title">缓存生命周期</title><desc id="desc">设备上活跃状态，主机内存短寿命 SWA，3FS 提供长期全局缓存。SWA miss 时用尾部重算。</desc><style>text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:#edeef4} .dim{fill:#b9bdce} .yellow{fill:#ece576} .t{font-weight:700} .small{font-size:17px} </style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#b6bfcc"/></marker></defs><rect width="720" height="620" rx="16" fill="#20222e"/>
+<text x="30" y="43" font-size="27" class="yellow t" text-anchor="start">02 / 缓存生命周期</text>
+<text x="690" y="43" font-size="18" class="dim" text-anchor="end">生产披露</text>
+<rect x="50" y="76" width="620" height="110" rx="11" fill="#282c39" stroke="#ece576" stroke-width="2" />
+<text x="75" y="120" font-size="30" class="yellow t" text-anchor="start">设备 HBM</text>
+<text x="75" y="158" font-size="24" class="dim" text-anchor="start">当前 paged KV + state</text>
+<rect x="50" y="208" width="620" height="110" rx="11" fill="#282c39" stroke="#848ca1" stroke-width="2" />
+<text x="75" y="252" font-size="30" class="t" text-anchor="start">节点 DRAM</text>
+<text x="75" y="290" font-size="24" class="dim" text-anchor="start">SWA 热状态 / 分钟级</text>
+<rect x="50" y="340" width="620" height="110" rx="11" fill="#282c39" stroke="#848ca1" stroke-width="2" />
+<text x="75" y="384" font-size="30" class="t" text-anchor="start">独立 3FS SSD</text>
+<text x="75" y="422" font-size="24" class="dim" text-anchor="start">全局 KV / Agent 72h / Chat 7d</text>
+<path d="M360 208 L360 190" stroke="#b6bfcc" stroke-width="2.7" fill="none" marker-end="url(#a)"/>
+<path d="M360 340 L360 322" stroke="#b6bfcc" stroke-width="2.7" fill="none" marker-end="url(#a)"/>
+<rect x="50" y="481" width="620" height="101" rx="11" fill="#30333c" stroke="#ece576" stroke-width="2" />
+<text x="75" y="514" font-size="22" class="yellow t" text-anchor="start">SWA 缺失时</text>
+<text x="75" y="548" font-size="20" class="" text-anchor="start">复用全局 KV，回退一块，近似重算尾部 128 token</text>
+<text x="75" y="573" font-size="16" class="dim" text-anchor="start">注意：不是精确重建，不进入长期 prefix store（decoder）</text>
+</svg>

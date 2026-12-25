@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 510" role="img" aria-labelledby="title desc"><title id="title">32B 示例预算</title><desc id="desc">18.48GiB权重，示例运行时余量，理论剩余用于 KV。24GiB、32GiB 和双24GiB 选择。</desc><style>text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:#edeef4} .dim{fill:#b9bdce} .yellow{fill:#ece576} .t{font-weight:700} .small{font-size:17px} </style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#b6bfcc"/></marker></defs><rect width="720" height="510" rx="16" fill="#20222e"/>
+<text x="30" y="43" font-size="27" class="yellow t" text-anchor="start">01 / 32B 量化模型：容量账</text>
+<text x="30" y="77" font-size="19" class="dim" text-anchor="start">18.48 GiB 权重 + 假设的运行时占用 + KV 预算</text>
+<text x="34" y="130" font-size="22" class="t" text-anchor="start">单卡 24 GiB</text>
+<rect x="34" y="146" width="325.0" height="39" rx="4" fill="#ece576"/><rect x="34" y="146" width="250.25" height="39" rx="4" fill="#7689ba"/><rect x="284.25" y="146" width="27.083333333333332" height="39" fill="#a9aab6"/>
+<text x="690" y="130" font-size="20" class="yellow t" text-anchor="end">KV ≈ 3.52 GiB</text>
+<text x="34" y="235" font-size="22" class="t" text-anchor="start">单卡 32 GiB</text>
+<rect x="34" y="251" width="433.3333333333333" height="39" rx="4" fill="#ece576"/><rect x="34" y="251" width="250.25" height="39" rx="4" fill="#7689ba"/><rect x="284.25" y="251" width="40.625" height="39" fill="#a9aab6"/>
+<text x="690" y="235" font-size="20" class="yellow t" text-anchor="end">KV ≈ 10.52 GiB</text>
+<text x="34" y="340" font-size="22" class="t" text-anchor="start">双卡分片合计 48 GiB</text>
+<rect x="34" y="356" width="650.0" height="39" rx="4" fill="#ece576"/><rect x="34" y="356" width="250.25" height="39" rx="4" fill="#7689ba"/><rect x="284.25" y="356" width="54.166666666666664" height="39" fill="#a9aab6"/>
+<text x="690" y="340" font-size="20" class="yellow t" text-anchor="end">KV ≈ 25.52 GiB</text>
+<rect x="34" y="445" width="20" height="20" rx="3" fill="#7689ba"/>
+<text x="63" y="463" font-size="18" class="" text-anchor="start">权重</text>
+<rect x="254" y="445" width="20" height="20" rx="3" fill="#a9aab6"/>
+<text x="283" y="463" font-size="18" class="" text-anchor="start">运行时假设</text>
+<rect x="474" y="445" width="20" height="20" rx="3" fill="#ece576"/>
+<text x="503" y="463" font-size="18" class="" text-anchor="start">KV 理论余量</text>
+<text x="34" y="495" font-size="18" class="dim" text-anchor="start">只用于容量估计，不代表实际分片可用显存或最大上下文。</text>
+</svg>
