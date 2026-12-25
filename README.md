@@ -1,6 +1,6 @@
 # blog-xiuerhuahuazi
 
-个人站点：**双语精读** + **技术手记**。纯静态页面：主体 Python 生成，46 篇精读由共享的 Node 构建器 `tools/reader-build/`（只用内置模块）在 build 时用同一套模板 / CSS / JS 渲染。没有 CDN、没有第三方库；统计由 `src/site.json` 的 `analytics.code` 控制，设为空即关闭；开启时只加载一份 GoatCounter 脚本。直接托管在 GitHub Pages。
+个人站点：**双语精读** + **技术手记**。纯静态页面：主体 Python 生成，46 篇精读由共享的 Node 构建器 `tools/reader-build/`（只用内置模块）在 build 时用同一套模板 / CSS / JS 渲染。没有 CDN 或浏览器端第三方脚本；数学公式使用锁定版本的构建时 KaTeX；统计由 `src/site.json` 的 `analytics.code` 控制，设为空即关闭；开启时只加载一份 GoatCounter 脚本。直接托管在 GitHub Pages。
 
 线上地址：<https://xiuerhuahuazi.github.io/blog-xiuerhuahuazi/>
 
@@ -53,6 +53,7 @@ dist/                       构建产物，已 gitignore，不要手改、不要
 ## 本地预览
 
 ```bash
+npm ci --ignore-scripts
 python3 tools/build.py
 python3 -m http.server -d dist 8000
 # 打开 http://127.0.0.1:8000/
@@ -71,7 +72,7 @@ python3 -m unittest discover -s tests -v
 
 `build.py` 会先清空 `dist/`，复制 `src/static/`，再用共享构建器把 46 篇精读从 `src/content/readers/<slug>/data` 渲染到 `dist/readers/<slug>/`（媒体从 `media/` 复制），最后写页面。**精读不再是入库的成品 HTML**；catalog 的 pairs/words/chars 在渲染后从页面里算出。
 
-需要 Python 3.12+ 与 Node 22+（仅内置模块，无 npm 依赖）。
+需要 Python 3.12+ 与 Node 22.12+。首次及依赖变更后运行 `npm ci --ignore-scripts`（KaTeX 仅构建使用，CSS/字体本地部署）。
 
 ## 新增一篇技术手记
 
@@ -148,3 +149,10 @@ PR 与 main 都跑章节内容检查、构建、链接检查和单测；只在 m
 ## 变更记录
 
 见 [CHANGELOG.md](CHANGELOG.md)。维护者文档（目录职责、检查器覆盖、部署细节）见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+
+
+## 数学公式与公开更新日志
+
+- 手记 Markdown 以及精读的正文文本单元支持行内 `$x^2$` 或 `\(x^2\)`，独立公式 `$$...$$` 或 `\[...\]`。公式必须完整地放在同一个文本单元内，不能跨双语句对或 HTML 标签；多行块公式可使用单独的开始、结束行。美元金额用普通文本（必要时使用代码或转义美元），代码块、行内代码、URL 和外链不作公式解析。数学内容按构建期 KaTeX 的支持范围排版，解析错误中止构建，不注入不受信任的外部资源。精读数据仍应从源仓同步，勿直接改镜像来添加公式。
+- 构建完成后统一处理真实链接与正文数学：站内普通导航同标签页，站外 HTTP(S) 另开标签页并安全隔离，下载、mailto/tel 及键盘组合的原生行为不变。公式页面加载本地 CSS 与字体，无浏览器端 KaTeX 脚本。
+- `/changelog/` 的唯一公开日志数据源是 `src/content/changelog.json`，按实际记录日期倒序，稳定且唯一的 id、type、标题、读者影响说明、相关站内链接或 PR。新功能 PR 同时维护日志。开发者用的 `CHANGELOG.md` 继续独立维护，不直接发布。公开日志可以筛选类别，关闭 JS 仍显示全量。

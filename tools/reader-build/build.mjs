@@ -1,3 +1,4 @@
+import { mathRanges, protectMath } from "./math-syntax.mjs";
 /* ============================================================
    构建：data/*.json + assets/* + src/* → index.html（单文件）
    运行：node build.mjs
@@ -66,12 +67,22 @@ function wrapFirst(html, re, key) {
       continue;
     }
     if (done || aDepth || spanDepth) continue;
-    const m = re.exec(t);
+    const ranges=mathRanges(t);
+    // Leave the no-formula path byte-for-byte equivalent to the old matcher.
+    // With math, search only the surrounding prose.
+    let m=null, at=0, pos=0;
+    if(!ranges.length){m=re.exec(t);at=m?.index||0;}
+    else for(const [start,end] of [...ranges,[t.length,t.length]]) {
+      re.lastIndex=0;
+      m=re.exec(t.slice(pos,start));
+      if(m){at=pos+m.index;break;}
+      pos=end;
+    }
     if (!m) continue;
     parts[i] =
-      t.slice(0, m.index) +
+      t.slice(0, at) +
       "<span class='term' data-term='" + key + "'>" + m[0] + "</span>" +
-      t.slice(m.index + m[0].length);
+      t.slice(at + m[0].length);
     done = true;
   }
   return done ? parts.join("") : null;
@@ -146,7 +157,7 @@ const IMAGE_MODE = ((process.env.IMAGE_MODE || CONFIG.imageMode) === "external")
 const esc = (s) =>
   String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const mdInline = (s) =>
-  esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>");
+  protectMath(s, plain => esc(plain).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>"));
 
 function sp(pair, k) {
   return '<span class="s" data-k="' + k + '">' + pair + "</span>";
@@ -469,7 +480,7 @@ const linkCards = linkList
           ((L.key_points_zh || []).length ? "<ul>" + L.key_points_zh.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "") +
           "</details>"
         : "") +
-      '<a class="lnk-open" href="' + esc(L.url) + '" target="_blank" rel="noopener">打开原文 ↗</a>' +
+      '<a class="lnk-open" href="' + esc(L.url) + '" target="_blank" rel="noopener">打开原文</a>' +
       "</div>"
     );
   })

@@ -1,0 +1,25 @@
+<header class="page-head">
+  <div class="wrap">
+    <p class="kicker">夜读手账 · 变化记录</p>
+    <h1>更新日志</h1>
+    <p class="page-lede">记录对读者有用的新内容、功能、优化与修复。按记录日期倒序，开发细节另见仓库。</p>
+    <p class="change-overview"><span>最近记录 <time datetime="{{latest}}">{{latest}}</time></span><span>共 {{count}} 条</span></p>
+  </div>
+</header>
+<section class="block block-list">
+  <div class="wrap change-layout">
+    <aside class="change-rail" aria-label="日志索引">
+      <div class="change-filters" hidden data-change-filters>
+        <h2>按类型查看</h2>
+        <div class="change-filter-buttons" role="group" aria-label="更新类型">{{filters}}</div>
+        <p class="change-count" data-change-count aria-live="polite"></p>
+      </div>
+      <h2>按月份定位</h2>
+      <nav aria-label="更新月份" class="change-month-nav">{{months}}</nav>
+    </aside>
+    <div class="change-history" id="change-history">
+      {{entries}}
+      <p data-change-empty hidden class="change-empty">没有符合条件的更新。试试其他类型。</p>
+    </div>
+  </div>
+</section>

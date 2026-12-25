@@ -1,0 +1,22 @@
+/* Build-time KaTeX, local fonts. Only linked on pages with math. */
+.math-inline {
+  display:inline-block;
+  max-width:100%;
+  vertical-align:middle;
+  overflow-x:auto;
+  overflow-y:hidden;
+}
+.math-block {
+  display:block;
+  max-width:100%;
+  min-width:0;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:.25em 0;
+  margin:.7em 0;
+  color:inherit;
+}
+.math-block .katex-display { margin:.4em 0; text-align:center; }
+.math-block:focus-visible { outline:2px solid var(--accent-text, currentColor); outline-offset:2px; }
+.math-block .katex-display { display:flex; justify-content:safe center; }
+.math-block .katex-display > .katex { flex:0 0 auto; }

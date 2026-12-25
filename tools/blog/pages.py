@@ -17,7 +17,7 @@ from datetime import date
 
 from .config import (BASE, DIST, ROOT, SITE, STATIC, TEMPLATES,
                       analytics_head, analytics_note, load_terms)
-from . import reader_journeys, readers_render, site_search
+from . import reader_journeys, readers_render, site_search, changelog, page_finalize
 from .content import load_posts
 from .links import domain, load_links
 from .markdown import convert
@@ -78,7 +78,7 @@ def render_page(path, title, desc, body, *, active="", extra="", bodyclass="",
         "author": esc(SITE["author"]), "canonical": abs_url(path.replace("index.html", "")),
         "root": rel(depth), "ogtype": ogtype, "name": esc(SITE["name"]),
         "ogimage": ogimage, "twcard": "summary_large_image" if image else "summary",
-        "extra": extra, "bodyclass": bodyclass, "nav": nav_html(depth, active),
+        "extra": extra, "bodyclass": bodyclass, "nav": nav_html(depth, active, path),
         "footer_nav": nav_html(depth, ""), "tagline": txt(SITE["tagline"]),
         "year": TODAY[:4], "content": body,
         "analytics": tracking, "foot_note": analytics_note() if include_analytics else "此页不启用访问统计",
@@ -668,14 +668,24 @@ def build_404():
     return doc
 
 
-def build_sitemap(posts):
+def build_changelog(entries):
+    body = T.render("changelog.html", changelog.render(entries))
+    extra = ('<link rel="stylesheet" href="../assets/ui-controls.css">\n'
+             '<link rel="stylesheet" href="../assets/changelog.css">\n'
+             '<script src="../assets/changelog.js" defer></script>\n')
+    return render_page("changelog/index.html", "更新日志",
+                       "夜读手账面向读者的新内容、功能、优化与修复。", body,
+                       active="changelog/", extra=extra)
+
+
+def build_sitemap(posts, change_entries=None):
     urls = [("", "1.0"), ("readers/", "0.9"), ("terms/", "0.8"),
-            ("notes/", "0.7"), ("links/", "0.5"), ("about/", "0.4")]
+            ("notes/", "0.7"), ("links/", "0.5"), ("about/", "0.4"), ("changelog/", "0.5")]
     urls += [(f"readers/{r['slug']}/", "0.8") for r in READERS]
     urls += [("terms/tasks/", "0.7"), ("terms/cases/dashboard/", "0.6")]
     urls += [(f"terms/{t['slug']}/", "0.5") for t in TERMS]
     urls += [(p["path"] + "/", "0.6") for p in posts]
-    updated = {}
+    updated = {"changelog/": change_entries[0]["date"]} if change_entries else {}
     for r in READERS:
         slug = r["slug"]
         explicit = JOURNEYS.get("updates", {}).get(slug, {}).get("date", "")
@@ -695,6 +705,7 @@ def main():
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
 
+    change_entries = changelog.load_entries()
     all_posts = load_posts()
     posts = [p for p in all_posts if not is_archived(p)]
 
@@ -735,6 +746,7 @@ def main():
         pages.append((f"terms/{t['slug']}/index.html", build_term(t, FAMILIES, TERMS)))
     pages.append(("links/index.html", build_links(LINKS)))
     pages.append(("about/index.html", build_about()))
+    pages.append(("changelog/index.html", build_changelog(change_entries)))
     active_index = {p["slug"]: i for i, p in enumerate(posts)}
     for p in all_posts:
         if is_archived(p):
@@ -745,7 +757,7 @@ def main():
         nxt = posts[i - 1] if i > 0 else None
         pages.append((p["path"] + "/index.html", build_post(p, prev, nxt, posts)))
     pages.append(("404.html", build_404()))
-    pages.append(("sitemap.xml", build_sitemap(posts)))
+    pages.append(("sitemap.xml", build_sitemap(posts, change_entries)))
     pages.append(("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n"))
 
     if args.check:
@@ -759,6 +771,8 @@ def main():
 
     write(TERMS_SEARCH_PATH, search_index)
     write(site_search.PATH, directory)
+    formula_pages, unique_math = page_finalize.finalize_dist(DIST)
+    print(f"KaTeX 构建期：{formula_pages} 个公式页面 / {unique_math} 种公式")
 
     print("生成", len(pages), "个页面")
     total = sum(len(c) for _, c in pages)

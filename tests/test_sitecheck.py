@@ -116,6 +116,34 @@ class CheckerTest(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn("canonical 与当前页不符", out)
 
+    def test_navigation_policy_fails_bad_targets(self):
+        self.seed_valid()
+        self.write("index.html", self.page(BASE+"/", '<a href="about/" target="_blank">internal</a><a href="https://outside.test/">external</a>'))
+        code,out=self.run_check()
+        self.assertEqual(code,1)
+        self.assertIn("站内链接不得另开标签页",out)
+        self.assertIn("站外网页链接须使用新标签页",out)
+
+    def test_navigation_policy_accepts_query_and_external(self):
+        self.seed_valid()
+        self.write("index.html",self.page(BASE+"/",f'<a href="{BASE}/about/?q=x#ok">internal</a><a href="https://outside.test/" target="_blank" rel="noopener">external</a>'))
+        code,out=self.run_check()
+        self.assertEqual(code,0,out)
+
+    def test_normalized_absolute_links(self):
+        self.seed_valid()
+        for href in (BASE+"/../blog/about/#ok","https://example.test/x/../blog/about/#ok","//example.test/x/../blog/about/#ok"):
+            self.write("index.html",self.page(BASE+"/",f'<a href="{href}">ok</a>'))
+            code,out=self.run_check()
+            self.assertEqual(code,0,(href,out))
+
+    def test_same_page_query_anchor(self):
+        self.seed_valid()
+        self.write("index.html",self.page(BASE+"/",'<a href="?q=x#missing">bad</a>'))
+        code,out=self.run_check()
+        self.assertEqual(code,1,out)
+        self.assertIn("missing",out)
+
     def test_missing_file_fails(self):
         self.seed_valid()
         self.write("index.html", self.page(BASE + "/", '<a href="no-such-page/">bad</a>'))
