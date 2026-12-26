@@ -1,0 +1,36 @@
+{
+ "slug": "code-mode-round-trips",
+ "path": "2026/12/27/code-mode-round-trips",
+ "title": "读 OpenCode 的 Code Mode，先数一数模型要回来几趟",
+ "description": "拿六行构建记录拆开按需加载、并行调用和程序化工具调用。顺手试一次超时，看脚本会不会把未知报成通过。",
+ "date": "2026-12-27",
+ "tags": [
+  "OpenCode",
+  "Claude",
+  "DeepSeek",
+  "工具调用"
+ ],
+ "content": "<p>给你六行构建记录，问一个很小的问题。今天重跑过的检查里，哪一项还在失败？</p>\n<pre><code class=\"language-text\">检查       第几次跑    结果\nbuild         1       fail\nlinks         1       pass\nbuild         2       pass\nmobile        2       fail\nmobile        1       pass\nmath          1       timeout</code></pre>\n<p>这是我为这篇手记编的例子。里面埋了三个坑。只挑出 fail，会把已经修好的 build 报上来。拿最后收到的一条覆盖前一条，会把晚到的 mobile 第一次结果当成最新。把超时也算进失败，又答错了题，math 只跑过一次。</p>\n<p>答案是 <strong>mobile，第二次失败</strong>。要是准备拿这个结果决定能不能发版，还得另说一句，math 超时，发布条件没验完。</p>\n<p>读完 OpenCode 的 <a href=\"https://anoma.ly/notes/codemode/\" target=\"_blank\" rel=\"noopener\">Code Mode</a>，我觉得最适合交给脚本的，就是上面这几次容易看走眼、规则又说得清楚的判断。先把题答对，再谈省了多少。</p>\n<h2 id=\"每次等的是什么\">每次等的是什么</h2>\n<p>假设有两个只读工具。一个列出今天改过的项目，另一个按项目查构建记录。今天有四个项目，事先不知道它们的名字。</p>\n<p>最直白的做法是先拿名单，再查四次，查一次请模型读一次，最后给结论。把四个项目一起查，可以少等几次网络往返。可要是四份日志全交给模型，它还是得在一大堆成功记录里找出要紧的那几行。</p>\n<p>这里有三件可以分开做的事。</p>\n<ul><li><strong>按需找工具。</strong> 先找到查构建要用的接口。发消息、改工单的参数说明，这一轮都用不上。</li><li><strong>把互不依赖的请求一起发。</strong> 四个项目之间可以并行。项目名单依然要先拿到。</li><li><strong>让程序接着算。</strong> 名单交给循环，记录交给分组函数。只有函数算完的结果和没查到的项目，需要交给模型解释。</li></ul>\n<p>DeepSeek 在 <a href=\"https://api-docs.deepseek.com/zh-cn/news/news261214/\" target=\"_blank\" rel=\"noopener\">V4.1-Flash-1214 的更新说明</a>里，专门把总输出长度和等待工具的时间分开谈。并行请求可以缩短等待，即使总输出长度差不多。读到这里，我才知道比较两个工作流时，光数工具调用总次数会漏掉什么。上面三种做法都可能查了四次构建，模型参与的次数和读到的内容却差得很远。</p>\n<h2 id=\"一段脚本能替模型做多少判断\">一段脚本能替模型做多少判断</h2>\n<p>把六行记录抄进下面这段 JavaScript，就能复算。约定一次尝试只有一个最终状态，编号是正整数，同一次尝试的重复回执不能算作重跑。</p>\n<pre><code class=\"language-js\">const rows = [\n  [&quot;build&quot;, 1, &quot;fail&quot;], [&quot;links&quot;, 1, &quot;pass&quot;],\n  [&quot;build&quot;, 2, &quot;pass&quot;], [&quot;mobile&quot;, 2, &quot;fail&quot;],\n  [&quot;mobile&quot;, 1, &quot;pass&quot;], [&quot;math&quot;, 1, &quot;timeout&quot;]\n]\n\nfunction report(rows) {\n  const runs = new Map()\n  for (const [name, attempt, state] of rows) {\n    if (!runs.has(name)) runs.set(name, new Map())\n    const byAttempt = runs.get(name)\n    if (byAttempt.has(attempt) &amp;&amp; byAttempt.get(attempt) !== state) {\n      throw new Error(&quot;同一次检查有冲突回执 &quot; + name)\n    }\n    byAttempt.set(attempt, state)\n  }\n  const failed = [], unknown = []\n  for (const [name, attempts] of runs) {\n    const last = Math.max(...attempts.keys())\n    const state = attempts.get(last)\n    if (state === &quot;fail&quot; &amp;&amp; attempts.size &gt; 1) failed.push([name, last])\n    if (state !== &quot;pass&quot; &amp;&amp; state !== &quot;fail&quot;) unknown.push([name, last])\n  }\n  return { failed, unknown }\n}\nconsole.log(JSON.stringify(report(rows)))</code></pre>\n<p>这段代码只回答开头那个问题，顺带保留了未知项。给它再加一行 <code>[\"mobile\", 3, \"pass\"]</code>，失败清单应当清空，超时清单仍有 math。再把第三次的结果改成 timeout，mobile 就挪进未知清单。</p>\n<p>最危险的反例是直接删掉 math 那行。函数连这个检查存在过都不知道。要判断能不能发布，必须另拿一份本来就该跑的检查名单，先核对缺项，再逐项验收。<strong>从返回值里推不出本来该返回多少项。</strong> 分页没读完、某个项目没权限、服务只给了最近一次尝试，都会破坏这里的前提。</p>\n<h2 id=\"opencode-和-claude-各把循环放在哪儿\">OpenCode 和 Claude 各把循环放在哪儿</h2>\n<p>7 月，OpenCode 的 <a href=\"https://x.com/kitlangton/status/2074499145054695435\" target=\"_blank\" rel=\"noopener\">Kit Langton</a> 说团队在试自己写的 TypeScript 解释器。到了 12 月的工程文章，具体实现已经讲得更清楚了。模型可以先用内建的 search 找到需要的工具，再用 execute 提交 JavaScript，把这些工具当函数调用。运行它的 PsychoScript 是一台支持 JavaScript 子集的字节码虚拟机。</p>\n<p>这也解释了为什么“只调一次”容易误导人。第一次碰上陌生工具，可能得先跑一段查目录的代码，读过结果，再写处理数据的脚本。<a href=\"https://x.com/opencode/status/2135839794999496852\" target=\"_blank\" rel=\"noopener\">12 月 23 日的官方帖</a>写的是准备把 Code Mode 设为默认。仅凭这条帖，无法判定你手边的版本已经默认启用。</p>\n<p>Anthropic 的<a href=\"https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling\" target=\"_blank\" rel=\"noopener\">程序化工具调用文档</a>给了另一条具体路径。Claude 在代码执行容器里写 Python。应用通过 <code>allowed_callers</code> 标明工具可以由哪种调用方使用。脚本等到自定义工具的结果后，可以解析、循环、汇总，再把有用的输出交给模型。应用仍要处理自己那一端的工具请求。模型少读四份日志，和服务端少做四次查询，是两笔账。</p>\n<p>两家的数字也要分开看。OpenCode 报告在 113 个真实仓库任务、三个开放模型上，通过率大体持平，步骤约少 15%，读取的 token 约少 18%。Anthropic 的<a href=\"https://www.anthropic.com/research/advanced-tool-use\" target=\"_blank\" rel=\"noopener\">工程文章</a>报告，在其复杂研究任务上，平均用量从 43,588 降到 27,297 个 token。任务集、对照方式和计量对象各不相同，拿两个百分比给框架排个名次没有依据。</p>\n<h2 id=\"试着在写入之后断一次线\">试着在写入之后断一次线</h2>\n<p>假如下一步是把失败项发给同事，那么脚本刚发出消息、回执还在路上时断线了。恢复以后，能把整段再跑一遍吗？</p>\n<p><a href=\"https://github.com/anomalyco/psychoscript/blob/bca03a8c46e9bd1bd741f105be14d3f07ee90fe3/README.md\" target=\"_blank\" rel=\"noopener\">PsychoScript 的运行时说明</a>里有一个很容易漏掉的细节。标为可重复执行的调用，在恢复时可能拿着同一个 <code>call.key</code> 再跑一次。这个键要由接收方拿来识别重复请求才有用。给普通的发消息函数贴上“可重试”的标签，并不会让收件箱自己去重。</p>\n<p>我会把这个例子停在生成待发清单。读记录可以重试，写入另设一步。接收方支持幂等键，就让同一次通知沿用同一个键。没有这种保证又查不到发送记录，就把状态留成“结果未知”，等核实后再决定。</p>\n<p>要试 Code Mode，挑一段经常把几屏日志塞给模型的只读任务就够了。备好乱序、重复、超时、缺页四份输入，先对答案。然后记下工具请求数、模型接手的次数、回到模型的内容大小和总耗时。这样即使总耗时一点没降，也能看清下一步该改查询、改脚本，还是改交给模型的问题。</p>",
+ "toc": [
+  {
+   "level": 2,
+   "text": "每次等的是什么",
+   "id": "每次等的是什么"
+  },
+  {
+   "level": 2,
+   "text": "一段脚本能替模型做多少判断",
+   "id": "一段脚本能替模型做多少判断"
+  },
+  {
+   "level": 2,
+   "text": "OpenCode 和 Claude 各把循环放在哪儿",
+   "id": "opencode-和-claude-各把循环放在哪儿"
+  },
+  {
+   "level": 2,
+   "text": "试着在写入之后断一次线",
+   "id": "试着在写入之后断一次线"
+  }
+ ]
+}
