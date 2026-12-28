@@ -1,0 +1,108 @@
+{
+ "id": "s2",
+ "num": "02",
+ "level": 2,
+ "head_en": "Give Claude the whole ambitious version of your problem",
+ "head_zh": "把问题的完整、大胆版本交给 Claude",
+ "gist_zh": "别只让它修一个崩溃，而是让它消除一整类崩溃。前提是把它缺的上下文补齐——崩溃报告、版本与提交的对应关系、复现步骤；它甚至会告诉你，为了每周自动做这件事还缺哪些访问权限。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "If you tell Claude to \"fix this crash\", you will get one fixed crash.",
+     "如果你对 Claude 说「把这个崩溃修掉」，你得到的就只是这一个崩溃被修好。"
+    ],
+    [
+     "What you actually want is to have a crash-free app.",
+     "你真正想要的，是一个不再崩溃的应用。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "You can ask for that.",
+     "你可以直接这样要求。"
+    ],
+    [
+     "One caveat is that you will have to make sure that Claude sees the same things that you do.",
+     "有一个前提：你得保证 Claude 看到的信息和你看到的一样。"
+    ],
+    [
+     "Therefore, you should focus on giving it access to your crash reports, which version comes from what commit, and what steps reproduce the issue.",
+     "所以，你应当着重把几样东西交给它看：崩溃报告、每个版本对应哪个提交，以及复现问题的步骤。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig4"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In a demo project with 12 crash reports, it managed to trace 11 of them to two root causes, reproduce and fix both, and write tests for both cases.",
+     "在一个有 12 份崩溃报告的演示项目里，它把其中 11 份追到了两个根因，复现并修好了这两个问题，还为两种情况都补了测试。"
+    ],
+    [
+     "It also said that it couldn't make sense of the last crash report, and listed the access it would need to do that on a weekly basis.",
+     "它还说明，最后一份崩溃报告它看不明白，并列出如果要每周做这件事、还需要哪些访问权限。"
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "s": [
+    [
+     "Look at the crash reports in crash-reports/ and find the causes behind most of them.",
+     "看看 crash-reports/ 里的崩溃报告，找出其中大多数背后的原因。"
+    ],
+    [
+     "Reproduce each one, fix it, and show me it no longer happens.",
+     "每一个都要复现、修好，并让我看到它不再发生。"
+    ],
+    [
+     "Then tell me what access you were missing, so that you could do this every week without me.",
+     "然后告诉我你缺哪些访问权限，好让你不用我在场、每周都能做这件事。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Not sure where to begin?",
+     "不知道从哪里下手？"
+    ],
+    [
+     "Look at the last little thing you asked it for, and raise it by one level.",
+     "回想你上次让 Claude 做的那件小事，把它往上提一个层级。"
+    ],
+    [
+     "So from \"fix this test\", you go to \"fix all our flaky tests and keep them fixed\", and from \"fix this bug\" to \"go through the feedback queue, fix and verify each bug\".",
+     "比如从「把这个测试修好」，升到「把我们所有不稳定的测试都修好，并让它们保持稳定」；从「修这个 bug」，升到「把反馈队列过一遍，把每个 bug 修好并验证」。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Good to know: </b>pick a single area, and read the first couple of fixes in detail.",
+     "<b>实用提示：</b>先挑一个领域，把最开始的几个修复仔细读一遍。"
+    ],
+    [
+     "Pay attention to the answer on that last sentence of the prompt, since it's basically the list of what you should be hooking up next. (In the desktop app, click the + next to the prompt box and look for Connectors.)",
+     "要留意它对提示最后一句的回答——那基本就是一份清单，告诉你接下来该把哪些东西接进来。（在桌面应用里，点提示框旁边的 +，找 Connectors。）"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig5"
+  }
+ ]
+}

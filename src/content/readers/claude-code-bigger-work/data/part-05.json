@@ -1,0 +1,99 @@
+{
+ "id": "s5",
+ "num": "05",
+ "level": 2,
+ "head_en": "Challenge the conclusion with a second Claude",
+ "head_zh": "让第二个 Claude 来挑战结论",
+ "gist_zh": "让做分析的 Claude 自己验证，相当于让它验证自己的假设。把结论交给一个全新的、隔离的子智能体，让它实际跑代码去反驳；只留下扛过反驳的结论。成本更高，所以留给关键代码。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "When you ask Claude to verify its analysis, you're essentially asking it to verify its assumptions.",
+     "当你让 Claude 验证它自己的分析时，本质上是在让它验证自己的假设。"
+    ],
+    [
+     "Instead, send the conclusions to a new, isolated subagent and ask it to try to disprove them.",
+     "不如把结论交给一个全新的、隔离的子智能体，让它试着去推翻这些结论。"
+    ],
+    [
+     "Here's what happened on the example server from tip 1: the second subagent launched the app and sent it several bad requests.",
+     "在第一条建议里那个示例服务器上，情况是这样的：第二个子智能体启动了应用，并向它发了好几个坏请求。"
+    ],
+    [
+     "The outcome was a list of conclusions, most with the commands that were run, and a few corrected assertions from the first subagent.",
+     "结果得到一张结论清单：其中大多数都附有实际跑过的命令，还有几条是对第一个子智能体说法的更正。"
+    ],
+    [
+     "The conclusions included two ways to crash the server.",
+     "结论里包括两种能让服务器崩溃的办法。"
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "s": [
+    [
+     "Have one subagent list everything wrong with server.js.",
+     "让一个子智能体列出 server.js 里所有不对的地方。"
+    ],
+    [
+     "Then have a second, fresh subagent try to prove each finding wrong by running the code.",
+     "然后让第二个全新的子智能体实际运行代码，逐条尝试证明这些发现是错的。"
+    ],
+    [
+     "Show me only the ones that survive, with what you ran.",
+     "只把扛过反驳的那些给我，并附上你跑了什么。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig10"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Good to know: </b>using two subagents is more expensive than one, so keep this for critical code.",
+     "<b>实用提示：</b>用两个子智能体比用一个更贵，所以把它留给关键代码。"
+    ],
+    [
+     "It can also be used for writing: ask the second subagent to look for unsupported claims.",
+     "这招也能用在写作上：让第二个子智能体专门去找没有依据的说法。"
+    ],
+    [
+     "In the desktop app, the Background tasks pane shows what each of them is doing.",
+     "在桌面应用里，Background tasks（后台任务）面板会显示它们各自在做什么。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "If a bug is race condition related, such as two workers contending for the same job, then take it further and ask Claude to simulate it in TLA+, find a sequence of events that causes it, and try to reproduce it in the real code before attempting a fix.",
+     "如果 bug 和竞态条件有关——比如两个 worker 争抢同一个任务——那就再进一步：让 Claude 在 TLA+ 里把它建模，找出一条能触发问题的时序，并先在真实代码里复现，再动手修。"
+    ],
+    [
+     "See my post <a data-link='L9'>Testing for coding agents</a> for more.",
+     "更多内容见我的文章<a data-link='L9'>为编程智能体做测试</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Docs: <a data-link='L10'>Best practices</a>.",
+     "文档：<a data-link='L10'>最佳实践</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig11"
+  }
+ ]
+}

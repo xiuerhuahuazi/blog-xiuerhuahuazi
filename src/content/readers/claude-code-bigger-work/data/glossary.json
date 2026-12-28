@@ -1,0 +1,130 @@
+{
+  "terms": [
+    {
+      "key": "claude-code",
+      "en": "Claude Code",
+      "zh": "Claude Code",
+      "def_zh": "Anthropic 的编程智能体，有桌面应用、终端和云端等用法：会读代码、改文件、跑命令，也能开 PR。",
+      "analogy_zh": "像一位能自己动手、还会交作业的编程同事。"
+    },
+    {
+      "key": "skill",
+      "en": "skill",
+      "zh": "技能",
+      "def_zh": "给 Claude 的一份可复用操作说明（通常是一个带 SKILL.md 的目录），写明某套流程怎么做、用什么命令；需要时它才会读取并照着执行。",
+      "analogy_zh": "像给新同事写的一份岗位操作手册。"
+    },
+    {
+      "key": "verification",
+      "en": "verification",
+      "zh": "验证",
+      "def_zh": "用测试、构建、实际运行、截图等方式，把「做完了」变成可检查的证据；本文强调让 Claude 自己跑验证并看结果。",
+      "analogy_zh": "不是听汇报说「好了」，而是看验收单。"
+    },
+    {
+      "key": "e2e",
+      "en": "e2e test",
+      "zh": "端到端测试",
+      "def_zh": "从用户入口到最终结果，完整走一遍真实流程的自动化测试（如打开页面、下单、付款）；通常比单元测试更接近真实使用。",
+      "analogy_zh": "把顾客从进门到出门全程演一遍。"
+    },
+    {
+      "key": "feature-map",
+      "en": "feature map",
+      "zh": "功能地图",
+      "def_zh": "把应用的主要功能与对应的模块或入口列成一张清单，让智能体知道有哪些功能、一次改动会影响哪里。",
+      "analogy_zh": "一张「功能—代码位置」的导览图。"
+    },
+    {
+      "key": "property-test",
+      "en": "property test",
+      "zh": "属性测试",
+      "def_zh": "不逐条列举输入输出，而是断言某个性质对所有输入都成立（如购物车总价永不为负），由程序生成大量用例来验证。",
+      "analogy_zh": "不是抽查几道题，而是验证公式恒成立。"
+    },
+    {
+      "key": "tla-plus",
+      "en": "TLA+",
+      "zh": "TLA+",
+      "def_zh": "Leslie Lamport 提出的形式化规约语言，用来描述并发系统的状态与事件，可在模型层穷举执行序列、找出竞态等问题。",
+      "analogy_zh": "给并发流程画一张能被数学检查的状态图。"
+    },
+    {
+      "key": "lean",
+      "en": "Lean",
+      "zh": "Lean",
+      "def_zh": "一个定理证明器与编程语言，用形式化证明检验数学定理或程序性质；文中与 TLA+ 并列为尽早发现错误的验证手段。",
+      "analogy_zh": "让计算机当严苛的阅卷老师，逐行验算证明。"
+    },
+    {
+      "key": "subagent",
+      "en": "subagent",
+      "zh": "子智能体",
+      "def_zh": "由主智能体派生出来、专职某项子任务的独立智能体，有自己的上下文；文中用它来做「新鲜视角」的对抗式复核。",
+      "analogy_zh": "请一位没看过原答案的复核员。"
+    },
+    {
+      "key": "stop-hook",
+      "en": "Stop hook",
+      "zh": "Stop 钩子",
+      "def_zh": "Claude Code 的钩子机制：在 Claude 准备结束回合（Stop 事件）时自动运行指定命令；若命令以退出码 2 结束，就阻止结束、让它继续修。",
+      "analogy_zh": "交卷铃响前自动触发的一次检查。"
+    },
+    {
+      "key": "claude-md",
+      "en": "CLAUDE.md",
+      "zh": "CLAUDE.md",
+      "def_zh": "项目里的指令文件，Claude 每个新会话开始时都会读它；适合放短规则、常用命令和约定，作者建议控制在 200 行左右以内。",
+      "analogy_zh": "贴在项目门口、人人必读的告示。"
+    },
+    {
+      "key": "auto-mode",
+      "en": "auto mode",
+      "zh": "自动模式",
+      "def_zh": "Claude Code 的一种运行模式：不逐项征求批准，而是自行判断并执行操作；可用 soft_deny、allow、hard_deny 等规则约束。",
+      "analogy_zh": "把车交给自动驾驶，但得先设好限行区。"
+    },
+    {
+      "key": "soft-deny",
+      "en": "soft_deny",
+      "zh": "soft_deny",
+      "def_zh": "自动模式的「软拒绝」规则：默认拦下某类操作，但当这个具体动作被明确请求时可以覆盖。文中还可用 allow 放行常卡住的常见操作。",
+      "analogy_zh": "需上级特批就能开的门禁。"
+    },
+    {
+      "key": "hard-deny",
+      "en": "hard_deny",
+      "zh": "hard_deny",
+      "def_zh": "自动模式的「硬拒绝」规则：无论你如何请求都不会覆盖，对应的动作直接不执行。",
+      "analogy_zh": "连钥匙都没有的那种保险柜。"
+    },
+    {
+      "key": "race-condition",
+      "en": "race condition",
+      "zh": "竞态条件",
+      "def_zh": "多个执行单元（线程、worker）争抢同一份资源时，结果取决于执行时序、因而可能出错的情况；文中建议用 TLA+ 建模并找出触发序列。",
+      "analogy_zh": "两人同时抢最后一张票，谁先谁后全看时序。"
+    },
+    {
+      "key": "cloud-session",
+      "en": "cloud session",
+      "zh": "云会话",
+      "def_zh": "运行在 Anthropic 云端环境里的 Claude Code 会话：在自己的仓库副本上干活，合上笔记本仍会继续，可在 claude.ai 或手机上查看。",
+      "analogy_zh": "把活交给远程同事，不占你的机器和注意力。"
+    },
+    {
+      "key": "pr",
+      "en": "pull request",
+      "zh": "PR",
+      "def_zh": "向代码仓库提交改动的请求：说明改了什么、请人审查，检查通过并被批准后才会合并进目标分支；草稿 PR 暂不可以合并。",
+      "analogy_zh": "一份请人审核的改动申请书。"
+    },
+    {
+      "key": "ship-command",
+      "en": "/ship",
+      "zh": "/ship",
+      "def_zh": "Claude Code 的斜杠命令：自动完成提交、推送、开 PR、等检查、处理评审意见等收尾步骤，但最终合并仍由你决定。",
+      "analogy_zh": "把改动一路送到终点线前的「收尾专员」。"
+    }
+  ]
+}

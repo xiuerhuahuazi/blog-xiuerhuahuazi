@@ -1,0 +1,146 @@
+{
+ "id": "s12",
+ "num": "12",
+ "level": 2,
+ "head_en": "Determine what you will review before it's completed",
+ "head_zh": "在它完工之前，先定好你要审什么",
+ "gist_zh": "长任务产出的改动可能多到你审不过来。读代码之前，先让它列出：哪些改动一旦错了最难撤销、每项改动跑了什么检查、哪些没检查、以及做了哪些你该知道的决定。代码只精读难回滚的部分，其余交给前几条的检查。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Long-running processes may produce more changes than you have time to review.",
+     "长时间运行的任务，产出的改动可能多到你根本没时间审。"
+    ],
+    [
+     "Therefore, before reviewing the code, identify the outputs, omissions, and decisions from Claude.",
+     "所以，在审代码之前，先弄清 Claude 的产出、遗漏和决定。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig24"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "This is a prompt for that:",
+     "可以这样问它："
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "s": [
+    [
+     "Before I read the code: which of these changes would be hardest to undo if it's wrong?",
+     "在我读代码之前：这些改动里，哪些一旦错了最难撤销？"
+    ],
+    [
+     "For each change, show me what you ran to check it.",
+     "每一项改动，都告诉我你跑了什么来检查它。"
+    ],
+    [
+     "Then list what you didn't check, and any decision you made that I should know about.",
+     "然后列出你没检查的部分，以及任何我应该知道的、你做过的决定。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "For the export from tip 3, Claude indicated that it had performed a comparison of the old and new version on a single set of data.",
+     "对第 3 条里的那个导出，Claude 说明它是用同一组数据对比了新旧两个版本。"
+    ],
+    [
+     "It also noted something curious about the original code, that if two stations have the same name, it will merge their data for the same minute into one row.",
+     "它还指出原代码里一处耐人寻味的地方：如果两个站点同名，原代码会把它们同一分钟的数据合并成一行。"
+    ],
+    [
+     "This was left in as the prompt requested the same output.",
+     "这一点被保留了下来，因为提示要求输出与原来一致。"
+    ],
+    [
+     "Both are things to be aware of before merging, but note that this is still Claude's own account so it would be best to repeat one of its checks yourself.",
+     "这两点都是合并前应该知道的；但要注意，这毕竟只是 Claude 自己的说法，最好由你亲手复跑其中一项检查。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Next, click the line counts (such as +12 -1) in the Changes card to open the diff beside the conversation.",
+     "接下来，点 Changes 卡片里的行数（比如 +12 -1），在对话旁边打开 diff。"
+    ],
+    [
+     "Hover over a line and click the + to leave a comment.",
+     "把鼠标悬停在一行上，点 + 就能留评论。"
+    ],
+    [
+     "Once you've sent your comments, Claude will address them.",
+     "评论发出去之后，Claude 会逐条处理。"
+    ],
+    [
+     "Rather than reading every line of code that Claude has written, focus on changes that are difficult or expensive to rollback (such as authentication, billing, deleting data, migrations).",
+     "与其逐行读 Claude 写的所有代码，不如把注意力放在那些难以或代价高昂地回滚的改动上（例如鉴权、计费、删除数据、数据库迁移）。"
+    ],
+    [
+     "For other changes, use the checks from tips 1, 5, and 6.",
+     "其余改动，就用第 1、5、6 条里的检查办法。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Btw, if you want to ask about the work while it's still being implemented, open a side chat with Cmd+; (Ctrl+; on Windows) or type <b>/btw</b>.",
+     "顺便提一下，如果你想在活还没干完时就问点什么，可以用 Cmd+;（Windows 上是 Ctrl+;）开一个旁聊，或者输入 <b>/btw</b>。"
+    ],
+    [
+     "It can read the session so far, and its answers stay out of the main conversation.",
+     "它能读取到目前为止的会话，而它的回答不会进入主对话。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Good to know: </b>in a cloud session the diff can leave out changes that aren't pushed yet.",
+     "<b>实用提示：</b>在云会话里，diff 可能漏掉还没推送的改动。"
+    ],
+    [
+     "Ask Claude to commit and push those.",
+     "让 Claude 把这些改动提交并推送。"
+    ],
+    [
+     "In the terminal, <b>/diff </b>opens the changes in a sidebar.",
+     "在终端里，<b>/diff</b> 会在侧边栏打开这些改动。"
+    ],
+    [
+     "You need to be using a git repo, in fullscreen mode (<b>/tui</b> fullscreen), with a terminal width of at least 110 columns.",
+     "你需要在一个 git 仓库里，处于全屏模式（<b>/tui</b> fullscreen），并且终端宽度至少 110 列。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Docs: <a data-link='L24'>Review changes in the desktop app</a>, <a data-link='L25'>/diff</a>.",
+     "文档：<a data-link='L24'>在桌面应用里审查改动</a>、<a data-link='L25'>/diff</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig25"
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "id": "s3",
+ "num": "03",
+ "level": 2,
+ "head_en": "Describe the outcome and leave the steps to Claude",
+ "head_zh": "描述想要的结果，把步骤留给 Claude",
+ "gist_zh": "把「先做这个、再存成那个」的流程交给 Claude，它往往就会照着你给的流程走，哪怕有更快的路。对更大的任务，说清想要的结果、约束和验收标准，剩下的路径交给它自己找；一个能测量的数字在这里特别管用。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "It's tempting to specify the full process for Claude: do this, save that to a file, launch another agent, etc., and then give me the results.",
+     "我们很容易想把完整流程一步步规定给 Claude：做这个，把那个存成文件，再启动另一个智能体，等等，然后把结果给我。"
+    ],
+    [
+     "Typically, Claude will follow the process that you specified, even when there's a more efficient path.",
+     "Claude 通常会照着你指定的流程走——哪怕存在一条更高效的路径。"
+    ],
+    [
+     "For bigger tasks, describe the desired outcome, any constraints, and how you know you've achieved it, and then let the rest be open.",
+     "面对更大的任务，描述你想要的结果、有哪些约束、以及怎样才算达成目标，然后让其余部分保持开放。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig6"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In our example project, the CSV export below took about 3.2 seconds.",
+     "在我们的示例项目里，下面那个 CSV 导出原本要花大约 3.2 秒。"
+    ],
+    [
+     "Claude analyzed it, discovered three bottlenecks, and optimized it to take about 40 milliseconds, while verifying that the output was the same. (Note that the prompt makes no mention of what the bottlenecks are).",
+     "Claude 分析了一遍，找出三个瓶颈，并把它优化到大约 40 毫秒，同时还验证了输出结果与原来一致。（注意，提示里完全没提瓶颈在哪。）"
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "s": [
+    [
+     "The CSV export in src/export.js is too slow.",
+     "src/export.js 里的 CSV 导出太慢了。"
+    ],
+    [
+     "Get an export of 20,000 readings under 100 ms, with the same output as today and every test still passing.",
+     "把 20,000 条读数的导出做到 100 毫秒以内，输出内容和今天一样，并且所有测试仍然通过。"
+    ],
+    [
+     "How you get there is up to you.",
+     "怎么做到，由你决定。"
+    ],
+    [
+     "Show me the times before and after.",
+     "把优化前后的耗时都给我看。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Good to know: </b>the number does a lot of the heavy lifting here (because Claude can measure it and iterate until it gets there), so feel free to pick one that you think is already optimistic.",
+     "<b>实用提示：</b>这里真正扛大梁的是那个数字（因为 Claude 能测量它，并反复迭代直到达标），所以不妨大胆挑一个你本来都觉得有点乐观的目标。"
+    ],
+    [
+     "And for longer runs, use a<b> </b><a data-link='L6'>/goal,</a> so that another model can tell you if you've reached it.",
+     "对于运行时间较长的任务，可以用 <a data-link='L6'>/goal</a>，让另一个模型来告诉你是否已经达到目标。"
+    ],
+    [
+     "If you don't have a number to work with, consider some other comparison (like a failing test or a screenshot or the previous version).",
+     "如果你手上没有可用的数字，就考虑别的对照物（比如一个失败的测试、一张截图，或者上一个版本）。"
+    ],
+    [
+     "Explicitly describe any constraints (like \"don't touch these files\").",
+     "明确写出所有约束（比如「不要动这些文件」）。"
+    ],
+    [
+     "Only write down the steps if it's actually important (like for a release).",
+     "只有在步骤真的重要时（比如为了发版）才把它写下来。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Docs: <a data-link='L7'>Give Claude a check to run</a>.",
+     "文档：<a data-link='L7'>给 Claude 一个可运行的检查</a>。"
+    ],
+    [
+     "More prompts like it are in <a data-link='L8'>Getting the most out of Opus 5.6</a>.",
+     "更多类似的提示见<a data-link='L8'>充分发挥 Opus 5.6 的潜力</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig7"
+  }
+ ]
+}

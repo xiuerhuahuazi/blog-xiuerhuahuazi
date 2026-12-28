@@ -1,0 +1,151 @@
+{
+ "id": "s9",
+ "num": "09",
+ "level": 2,
+ "head_en": "Move long jobs to the cloud and close your laptop",
+ "head_zh": "把长任务搬到云端，然后合上笔记本",
+ "gist_zh": "长任务不必守在笔记本上：在云端启动，合盖之后它会在后台继续跑，你可以在 claude.ai 或手机上查看。多个会话可以并行，各自用一份仓库副本；作者说团队里很多人现在 90% 以上的工作都是这么做的。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "If you're executing a long-running task, there's no need for it to run on your laptop.",
+     "如果你在执行一个长时间任务，没必要让它一直跑在笔记本上。"
+    ],
+    [
+     "Instead, <a data-link='L15'>launch it on the cloud</a> (in the desktop app, select an environment under Cloud when you start the session) so when you shut your laptop, the task will run in the background and you can check in on it at claude.ai or on your phone.",
+     "不如<a data-link='L15'>把它发到云端运行</a>（在桌面应用里，开始会话时在 Cloud 下选一个环境），这样你合上笔记本，任务仍会在后台跑，你可以在 claude.ai 或手机上查看进度。"
+    ],
+    [
+     "If you're in the middle of executing something locally, open the ⋯ menu next to the session title and select Continue in cloud.",
+     "如果某件事正在本地执行，打开会话标题旁的 ⋯ 菜单，选择 Continue in cloud 即可。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig18"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "You can run many sessions concurrently, since each operates on its own copy of your repo.",
+     "你可以同时跑很多个会话，因为每个会话操作的都是自己那份仓库副本。"
+    ],
+    [
+     "If you want to converse with one Claude rather than manage eight different sessions, use a <a data-link='L16'>Project</a> to specify the outcome and let it launch, manage, and report on sessions (Projects are in beta and still rolling out).",
+     "如果你想只跟一个 Claude 对话、而不是管理八个不同的会话，可以用一个 <a data-link='L16'>Project</a> 指定结果，让它替你启动、管理并汇报各个会话（Projects 仍在 beta 阶段，正在逐步开放）。"
+    ],
+    [
+     "Many of us on the team now do 90%+ of our work this way.",
+     "我们团队里很多人现在 90% 以上的工作都是这么做的。"
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "text": "Fix the flaky test in auth.spec.ts",
+   "label_zh": "示例：交给云端会话的任务",
+   "note_zh": "译者说明：一条很简单的任务，用 claude --cloud 或桌面端的 Cloud 环境启动。"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Good to know: </b>you only need to connect to GitHub once.",
+     "<b>实用提示：</b>你只需要连接 GitHub 一次。"
+    ],
+    [
+     "Just push so that the cloud can pull the current branch from GitHub.",
+     "只要推送一下，云端就能从 GitHub 拉取当前分支。"
+    ],
+    [
+     "When you migrate to the cloud from the desktop app, Claude will receive a summary of the conversation.",
+     "当你从桌面应用迁移到云端时，Claude 会收到一份对话摘要。"
+    ],
+    [
+     "The dialog will indicate if files will be transferred.",
+     "对话框会提示是否有文件会被一并传输。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "If you have something that must run on your machine, but you don't need to be there to watch it, you can monitor it on your phone with Remote Control.",
+     "如果有些事必须在你自己的机器上跑，但你不需要守在那里看，可以用 Remote Control 在手机上盯着它。"
+    ],
+    [
+     "Type <b>/rc</b> in the session, which works in both the desktop app and the terminal.",
+     "在会话里输入 <b>/rc</b>，它在桌面应用和终端里都能用。"
+    ],
+    [
+     "Ensure that your laptop is running and the session is active, since it's running on your laptop.",
+     "确保笔记本开着、会话仍处于活跃状态——因为它就跑在你的笔记本上。"
+    ],
+    [
+     "Also ensure that you're logged in with your Claude account (not an API key), and if you're on Team or Enterprise, ensure that an Owner has enabled Remote Control.",
+     "还要确保你用 Claude 账号登录（不是 API key）；如果你用的是 Team 或 Enterprise，请确保有位 Owner 已经启用了 Remote Control。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In the terminal, use <b>claude --cloud \"Fix the flaky test in auth.spec.ts\"</b> to launch it, and <b>/desktop </b>to move a session to the desktop app.",
+     "在终端里，用 <b>claude --cloud \"Fix the flaky test in auth.spec.ts\"</b> 来启动，用 <b>/desktop</b> 把会话移到桌面应用。"
+    ],
+    [
+     "Use claude --teleport to migrate a cloud session back to your terminal.",
+     "用 claude --teleport 可以把云会话迁回你的终端。"
+    ],
+    [
+     "Before that, ensure that you've committed or stashed your local changes, you're in the same repo, and that Claude has pushed its branch.",
+     "迁移之前，确保你已经提交或暂存了本地改动、你处在同一个仓库里，并且 Claude 已经推送了它的分支。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Docs: <a data-link='L17'>Cloud sessions</a>, <a data-link='L18'>Desktop</a>, <a data-link='L19'>Remote Control</a>.",
+     "文档：<a data-link='L17'>云会话</a>、<a data-link='L18'>桌面应用</a>、<a data-link='L19'>远程控制（Remote Control）</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig19"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "I've been enjoying using voice to talk to Claude more than type lately.",
+     "最近我越来越喜欢用语音跟 Claude 说话，而不是打字。"
+    ],
+    [
+     "<a data-link='L20'>Claude Duet</a> and voice-support in Claude Code have been great here.",
+     "这一块 <a data-link='L20'>Claude Duet</a> 和 Claude Code 的语音支持都很好用。"
+    ],
+    [
+     "I love being able to go for a walk, line up a few ideas and have PRs and video previews ready before I return.",
+     "我很喜欢这种体验：出门散个步，排好几个想法，回来之前 PR 和视频预览就已经准备好了。"
+    ],
+    [
+     "Duet is great for proactive work and it just lets me know when things are done.",
+     "Duet 很适合做主动推进的工作，事情做完了它会主动通知我。"
+    ],
+    [
+     "Well worth a try.",
+     "很值得一试。"
+    ]
+   ]
+  }
+ ]
+}

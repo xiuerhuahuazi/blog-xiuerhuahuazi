@@ -1,0 +1,134 @@
+{
+ "id": "s7",
+ "num": "07",
+ "level": 2,
+ "head_en": "If you have to correct Claude twice, make it a rule",
+ "head_zh": "同一个问题纠正了两次，就把它变成一条规则",
+ "gist_zh": "在聊天里纠正只管当下，下周的新会话不会记得。同一个问题纠正到第二次，就让它写成 CLAUDE.md 里的一条短规则；如果缺的是你看得到、它看不到的东西，就问它「第一次要看到什么才能做对」，然后把那项资源接进来。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Making corrections in chat is fine right now, but who knows what'll happen next week in a new session?",
+     "在聊天里当场纠正，眼下当然没问题；可谁知道下周开个新会话会怎样？"
+    ],
+    [
+     "Will you be re-typing the correction?",
+     "你打算把那句纠正再打一遍吗？"
+    ],
+    [
+     "So, here's what to do when you're correcting the same issue twice: turn it into a rule.",
+     "所以，同一个问题纠正到第二次时，就这样做：把它变成一条规则。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig14"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In a simple example project, there was an old date helper.",
+     "在一个简单的示例项目里，有一个旧的日期辅助函数。"
+    ],
+    [
+     "Here's how Claude responded: in one line, it gave the name and path of the new date helper, and it found the file that still uses the old date helper (which it named as the likely source).",
+     "Claude 的回应是这样的：它用一行话给出了新日期辅助函数的名称和路径，还找出了仍在调用旧辅助函数的文件（并把它点名为最可能的来源）。"
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "s": [
+    [
+     "You used the old date helper again.",
+     "你又用了那个旧的日期辅助函数。"
+    ],
+    [
+     "Add a short rule to CLAUDE.md so this doesn't happen next time, say where the new helper is, and show me the line before you save it.<sup class='tn' data-note='N6'>6</sup>",
+     "往 CLAUDE.md 里加一条简短的规则，免得下次再犯；写清新辅助函数在哪，并在保存之前把那行给我看。<sup class='tn' data-note='N6'>6</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In some cases, a rule isn't what helps, since Claude simply didn't have something that you did have.",
+     "有些情况下，定规则起不了作用——因为 Claude 手里根本没有你有的某样东西。"
+    ],
+    [
+     "You can ask for this too:",
+     "这一点你也可以直接开口问："
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "s": [
+    [
+     "What would you have needed to see to get this right the first time?",
+     "要是第一次就想做对，你需要看到什么？"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Maybe it's a log, a ticket, or a design doc that Claude can't access.",
+     "可能是一份日志、一张工单，或一份 Claude 访问不到的设计文档。"
+    ],
+    [
+     "If you integrate the resource once, subsequent tasks in this project can benefit from it.",
+     "只要把这个资源接入一次，这个项目后续的任务都能用上它。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Good to know: </b>try to keep CLAUDE.md under ~200 lines or so (<span class='typo' data-typo='0'>longer CLAUDE.md's lose effectiveness</span>).",
+     "<b>实用提示：</b>尽量把 CLAUDE.md 控制在 200 行左右以内（更长的 CLAUDE.md 效果会变差）。"
+    ],
+    [
+     "For full processes, ask for a skill instead.",
+     "完整的流程，就改让它写成一份技能。"
+    ],
+    [
+     "Both are in your repo, so your cloud sessions get them as well.",
+     "两者都放在你的仓库里，所以云端的会话也能拿到。"
+    ],
+    [
+     "You should clean up your CLAUDE.md periodically, at least when switching to a new model.",
+     "你应当定期清理 CLAUDE.md，至少在换用新模型的时候清理一次。"
+    ],
+    [
+     "Use the <a data-link='L12'>/doctor prompt-audit</a><b> </b>CLAUDE.md command to see which lines would be deleted or rewritten, and why.",
+     "用 <a data-link='L12'>/doctor prompt-audit</a> CLAUDE.md 这条命令，看看哪些行会被删掉或改写，以及为什么。"
+    ],
+    [
+     "Nothing will change until you approve.",
+     "在你批准之前，什么都不会改动。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Read more about <a data-link='L13'>adding things to CLAUDE.md</a>.",
+     "更多内容见<a data-link='L13'>往 CLAUDE.md 里加东西</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig15"
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "id": "s1",
+ "num": "01",
+ "level": 2,
+ "head_en": "Teach Claude how to run and test your app. This helps with verification.",
+ "head_zh": "教 Claude 如何运行并测试你的应用。这对验证大有帮助。",
+ "gist_zh": "测试通过不等于应用能跑起来。先让 Claude 学会项目的启动方式，并把它写成一份技能；之后它就能在真正运行的应用里验证自己的改动，还能自己发现这类隐藏问题——原文里它就发现了请求未知端口会让服务器崩掉。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "The fact that tests pass does not mean your application actually starts.",
+     "测试通过，并不意味着你的应用真的能启动。"
+    ],
+    [
+     "Give Claude a way to test that too, but first it needs to learn how your application starts.",
+     "给 Claude 一个办法，让它也能测这一点；但首先，它得学会你的应用是怎么启动的。"
+    ],
+    [
+     "This might take a few iterations if your project is more complex (e.g. requires a token or a database to be started, or has a nonstandard startup command).",
+     "如果你的项目比较复杂（例如启动时需要 token 或先起一个数据库，或者启动命令不是标准写法），这可能会来回试上几轮。"
+    ],
+    [
+     "Moreover, a new session may have to figure it out again.",
+     "而且，每开一个新会话，它可能都得重新摸索一遍。"
+    ],
+    [
+     "Give it a one-time learning session and have it write that down as a skill.",
+     "给它一次专门用来学习的会话，让它把摸索结果写成一份技能（skill）。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig2"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "On a tiny demo server it took about half a minute for Claude to write a tiny skill describing the startup command, the token, and a basic test.",
+     "在一个很小的演示服务器上，Claude 大约花了半分钟，就写出一份很小的技能，里面写清了启动命令、token，以及一个基础测试。"
+    ],
+    [
+     "During the iterations, it even discovered that asking for an unknown port causes the entire server to fail.",
+     "在反复尝试的过程中，它甚至还发现：请求一个未知端口会让整个服务器挂掉。"
+    ],
+    [
+     "And, no one ever bothered asking it about that.",
+     "而在此之前，从来没人想到要让它去查一查这类问题。"
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "text": "/run-skill-generator",
+   "label_zh": "让 Claude 自己学一遍怎么运行你的应用",
+   "note_zh": "译者说明：在 Claude Code 里运行这条命令，Claude 会摸索启动与测试步骤，并写成一份技能。"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Good to know: </b>do remember to read Claude's skill before committing it to the repo.",
+     "<b>实用提示：</b>提交进仓库之前，一定记得先读一遍 Claude 写的技能。"
+    ],
+    [
+     "You and your team will be using it, and your Claudes will be running it, the cloud ones included.",
+     "你和你的团队会用到它，你的 Claude 也会照着它执行——云端的 Claude 同样如此。"
+    ],
+    [
+     "Once you have the startup documented, you can use <a data-link='L4'>/verify</a><b> </b>to ensure that your changes are not only working in the tests, but in the running app too.<sup class='tn' data-note='N2'>2</sup>",
+     "把启动方式写下来之后，你就可以用 <a data-link='L4'>/verify</a> 来确认：你的改动不仅在测试里能过，在真正运行的应用里也同样有效。<sup class='tn' data-note='N2'>2</sup>"
+    ],
+    [
+     "In the desktop app, Claude can also open your app in the Browser pane and click through it, and you can watch it doing so.",
+     "在桌面应用里，Claude 还可以在浏览器面板（Browser pane）里打开你的应用，自己点一遍；你可以在旁边看它操作。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Docs: <a data-link='L4'>Running and verifying your app</a>, <a data-link='L5'>Previewing your app</a>.",
+     "文档：<a data-link='L4'>运行并验证你的应用</a>、<a data-link='L5'>预览你的应用</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig3"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Verification is a big topic on its own and is where I recommend teams invest a good deal of time.",
+     "验证本身就是一个大主题，我建议团队在这里投入相当多的时间。"
+    ],
+    [
+     "This is where e2e tests, feature maps, property tests, TLA+, Lean and multi-agent adversarial reviews come in.<sup class='tn' data-note='N3'>3</sup><sup class='tn' data-note='N4'>4</sup>",
+     "端到端测试（e2e）、功能地图、属性测试、TLA+、Lean，以及多智能体对抗式评审，都是在这里派上用场的。<sup class='tn' data-note='N3'>3</sup><sup class='tn' data-note='N4'>4</sup>"
+    ],
+    [
+     "These all provide opportunities to catch errors early and fix them before things get out of hand.",
+     "它们都提供了尽早抓出错误、在局面失控之前修掉的机会。"
+    ],
+    [
+     "Give your agent a way to verify its work.",
+     "给你的智能体一个验证自己工作的办法。"
+    ],
+    [
+     "This can dramatically improve the quality of output.",
+     "这能显著提高产出的质量。"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "id": "s4",
+ "num": "04",
+ "level": 2,
+ "head_en": "Have Claude interview you before a big job",
+ "head_zh": "大活开始前，让 Claude 先采访你",
+ "gist_zh": "大任务里总有你忘了说的决定；等 Claude 替你猜完才发现猜错了，代价太大。让它先读代码，再一次问一个、按「答案对设计影响最大」的顺序采访你，并附上它的最佳猜测；最后让它总结你们定下的内容，再交出去执行。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "In a large task there are many decisions that you forgot to mention, and you'd only find out about them when Claude has already made them for you.",
+     "在一个大任务里，有许多决定你忘了交代；你往往要等 Claude 已经替你把决定都做了，才发现还有这些事。"
+    ],
+    [
+     "It's basically guessing at that point.",
+     "到了那一步，它基本就是在猜。"
+    ],
+    [
+     "With something small, who cares.",
+     "小事的话，无所谓。"
+    ],
+    [
+     "But for a run of several hours, you'd hate to find out at the very end that it was the first guess which was wrong.",
+     "但如果这一跑要几个小时，你最不想看到的就是在最后才发现：错的是最初那个猜测。"
+    ],
+    [
+     "Hence, let it ask you beforehand.",
+     "所以，让它事先来问你。"
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "s": [
+    [
+     "I want to let customers download their tide history as CSV from this project.",
+     "我想让客户能从这个项目下载他们自己的潮汐历史，格式是 CSV。"
+    ],
+    [
+     "Before you plan or write anything, look at the code, then interview me about what's still unclear.",
+     "在你开始规划或写任何东西之前，先看看代码，然后就还不清楚的地方采访我。"
+    ],
+    [
+     "Ask one question at a time, start with the ones where my answer would change the design, and give me your best guess with each.",
+     "一次只问一个问题；先问那些「我的回答会改变设计」的问题，并且每个问题都附上你的最佳猜测。"
+    ],
+    [
+     "Stop when the rest no longer matters, and sum up what we decided.",
+     "当剩下的问题都不再重要时就停下，并总结我们决定了什么。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig8"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "On the project from the previous tip, Claude went through the code, and its first question was whether the project should only generate the file, or also deal with who the customer is and how the download works.",
+     "在上一条建议提到的项目里，Claude 通读代码后，第一个问题是：这个项目是只负责生成文件，还是要连同「客户是谁、下载怎么进行」一起处理？"
+    ],
+    [
+     "It already had a best guess with it, so that's quick to answer.",
+     "它同时给出了自己的最佳猜测，所以回答起来很快。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Good to know: </b>do this while you're still at your desk, and then give the summary to a cloud session.",
+     "<b>实用提示：</b>趁你还在桌前的时候做这件事，然后把总结交给一个云会话。"
+    ],
+    [
+     "If the code is new to you, ask for a \"blind spot pass\" first, as Thariq Shihipar calls it: Claude tells you what you don't know that you don't know.",
+     "如果这份代码对你是新的，先让它做一轮 Thariq Shihipar 所说的「盲区扫描」：让 Claude 告诉你，有哪些是你「不知道自己不知道」的。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "And some questions only come up once the work has begun.",
+     "还有些问题，只有等工作开始后才会冒出来。"
+    ],
+    [
+     "You can add this to your prompt:",
+     "你可以把下面这段加进提示里："
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "s": [
+    [
+     "Keep an implementation-notes.md as you go.",
+     "边做边维护一份 implementation-notes.md。"
+    ],
+    [
+     "If you have to depart from what we agreed, take the safer option, write down what you did and why, and carry on.",
+     "如果你不得不偏离我们约定好的做法，就选更稳妥的那个方案，写下你做了什么、为什么这么做，然后继续。"
+    ],
+    [
+     "Read that file first when you come back.",
+     "等你回来时，先读这份文件。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig9"
+  }
+ ]
+}

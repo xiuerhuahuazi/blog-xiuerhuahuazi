@@ -1,0 +1,144 @@
+{
+ "id": "s10",
+ "num": "10",
+ "level": 2,
+ "head_en": "Automate recurring chores",
+ "head_zh": "把周期性杂活自动化",
+ "gist_zh": "有些杂活永远做不完：修测试、更新文档、清理死代码。同一件杂活你要是已经让 Claude 做过两次，就把它设成云端的每周任务，笔记本合着也会跑。第一件自动化挑「无聊、好审、永远做不完」的活；产出不好的 PR 就手动修，同时让它更新指令。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Some chores never end.",
+     "有些杂活永远做不完。"
+    ],
+    [
+     "Tests break, docs get out of date, and there's always more dead code to remove.",
+     "测试会坏，文档会过时，死代码也总是清不完。"
+    ],
+    [
+     "Have you already asked Claude for the same chore twice?",
+     "同一件杂活，你已经让 Claude 做过两次了吗？"
+    ],
+    [
+     "Then set it up as a weekly task in the cloud, so that it'll run while your laptop is closed.",
+     "那就把它设成云端的每周任务，这样笔记本合着的时候它也会跑。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig20"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In the desktop app you'll find this in the sidebar, under Scheduled.",
+     "在桌面应用的侧边栏里，你能在 Scheduled 下找到它。"
+    ],
+    [
+     "Click New task, then Cloud, select your repo, and set it to Monday at 9am.",
+     "点 New task，选 Cloud，选中你的仓库，再把时间设成周一上午 9 点。"
+    ],
+    [
+     "As for the prompt:",
+     "提示可以这样写："
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "s": [
+    [
+     "Go through our recent CI runs and pick the flakiest test that doesn't have an open pull request yet.",
+     "翻一遍我们最近的 CI 运行记录，挑出最不稳定、目前还没有人为它开 PR 的那个测试。"
+    ],
+    [
+     "Fix its root cause.",
+     "修掉它的根因。"
+    ],
+    [
+     "Then open a draft pull request showing that it failed before, and passes 20 times in a row now.<sup class='tn' data-note='N8'>8</sup>",
+     "然后开一个草稿 PR，用证据说明它之前会失败，而现在连续 20 次通过。<sup class='tn' data-note='N8'>8</sup>"
+    ],
+    [
+     "If you can't find one, or can't reproduce it, skip the pull request and tell me what you checked.",
+     "如果你找不到这样的测试，或者复现不出来，就不要开 PR，把你检查过什么告诉我。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "A great first chore is a boring, easily reviewable chore that never really ends.",
+     "作为第一件杂活，最理想的是那种无聊、容易审查、而且永远做不完的活。"
+    ],
+    [
+     "Begin by automating one task in one repository.",
+     "先从一个仓库里的一件事开始自动化。"
+    ],
+    [
+     "If it comes up with a bad pull request, you can fix that one by hand, but also ask Claude to update its instructions, or you'll be doing it again next week.",
+     "如果它交出的 PR 不好，你可以手动把这个修好，但也要让 Claude 更新它的指令，否则下周还得再来一次。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Good to know: </b>you don't have to merge them all!",
+     "<b>实用提示：</b>你不必把它们全都合并！"
+    ],
+    [
+     "Over a few weeks, Boris Cherny's daily chores created 388 PRs across several apps, and 180 of those got merged.",
+     "几周时间里，Boris Cherny 的日常杂活任务在好几个应用上开出了 388 个 PR，其中有 180 个被合并。"
+    ],
+    [
+     "And there were actual people reviewing them.",
+     "而且的确有真人在审这些 PR。"
+    ],
+    [
+     "You need a Claude subscription + a GitHub repository, and it counts towards your usage.",
+     "你需要一份 Claude 订阅加一个 GitHub 仓库，而且这些任务会算进你的用量。"
+    ],
+    [
+     "Anything Claude does on GitHub will be under your name.",
+     "Claude 在 GitHub 上做的任何事，都会记在你名下。"
+    ],
+    [
+     "All your connectors are included by default, so remove any not needed for the task.",
+     "你所有的连接器默认都会带上，所以把这项任务用不到的都移除。"
+    ],
+    [
+     "Note that this is still a research preview.<sup class='tn' data-note='N9'>9</sup>",
+     "注意，这仍是研究预览（research preview）功能。<sup class='tn' data-note='N9'>9</sup>"
+    ],
+    [
+     "Terminal person?",
+     "习惯用终端？"
+    ],
+    [
+     "Then it's <b>/schedule</b>.",
+     "那就用 <b>/schedule</b>。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Docs: <a data-link='L21'>Scheduled tasks</a>.",
+     "文档：<a data-link='L21'>定时任务</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig21"
+  }
+ ]
+}

@@ -1,0 +1,623 @@
+{
+ "links": [
+  {
+   "id": "L1",
+   "anchor_en": "how I use Claude Code",
+   "anchors_zh": [
+    "我怎样使用 Claude Code"
+   ],
+   "url": "https://x.com/addyosmani/status/2132737146096353512",
+   "site": "x.com",
+   "title_en": "How I use Claude Code to build apps",
+   "title_zh": "我怎样用 Claude Code 构建应用",
+   "what_zh": "Addy Osmani 的 X 长文：以自制滑雪小游戏为例，复盘他用 Claude Code 从零做应用的完整工作流。",
+   "why_zh": "本文开头说「以前写过」的就是这篇。先看那篇里的验证循环、Projects 和云端优先，再读这篇的 12 条新建议会顺得多。",
+   "tier": "必读",
+   "order": 1,
+   "access": "ok",
+   "digest_zh": "核心主张是大胆把认为「对 Claude 太难」的整个任务交给它，再给它验证自己工作的手段，比如让游戏能自己试玩：文中让 Claude 自己跑了 36 局、约 10 秒，发现四个角色里有两个只要按住上箭头就能赢。卡住时问它「缺了什么」，把它补上，下次它就能走得更远。",
+   "key_points_zh": [
+    "先给完整的大任务，再补上验证循环，让 Claude 能自己运行和检查产物",
+    "以「Shred The Halls」滑雪游戏为例：36 次自动试玩、约 10 秒，发现 2/4 角色按住上键即可获胜",
+    "遇到卡点先问 Claude 缺了什么信息或权限，补齐后写进配置",
+    "验证、Projects、尽早用云端是作者反复强调的三条主线"
+   ],
+   "access_note_zh": "X 长文（x.com/i/article/2132665966761062400），2026-12-15 发布；本机直连 x.com 超时，经 fxtwitter API 取到全文与标题，正常打开需 X 账号登录。"
+  },
+  {
+   "id": "L2",
+   "anchor_en": "testing",
+   "anchors_zh": [
+    "测试"
+   ],
+   "url": "https://x.com/addyosmani/status/2133821323004760171",
+   "site": "x.com",
+   "title_en": "Testing for coding agents",
+   "title_zh": "为编程智能体做测试",
+   "what_zh": "Addy Osmani 的 X 长文：系统讲怎样为编程智能体设计可自动运行的测试与验证，让它们自己发现错误。",
+   "why_zh": "正文第一段说「还写过智能体式测试」，指的就是这篇。它把单元测试、集成测试、端到端测试、属性测试和 TLA+ 规格串成一套验证体系。",
+   "tier": "必读",
+   "order": 2,
+   "access": "ok",
+   "digest_zh": "最有效的提效方式是给智能体一种检查自己工作的方法：能一步运行、结果明确通过或失败、失败信息有用、确定且够快。类型检查、lint 和构建先打开；单元测试容易被智能体写成顺着自己理解的测试，最好先给输入输出、先写会失败的测试；集成测试尽量用真实服务；端到端测试因为不依赖实现更适合交给智能体做大改动；属性测试用「始终为真」的规则生成用例；并发协议可先用 TLA+ 模型检查器找反例。",
+   "key_points_zh": [
+    "好的检查要满足：一步能跑、通过或失败明确、失败信息可读、确定、运行快",
+    "让智能体先写会失败的测试；修 bug 前先要一个复现测试",
+    "单元测试易被同向写错蒙混；集成测试用真实服务；端到端测试按用户旅程约定「不改测试、只让通过」",
+    "属性测试用往返、边界、幂等、一致性找不变量；并发与队列问题用 TLA+ 建模",
+    "Claude Code 团队约 90% 的代码由 Claude 编写与评审，没有验证循环只能同时跑一两个，有了可以跑几十个"
+   ],
+   "access_note_zh": "X 长文（x.com/i/article/2133335290442067968），2026-12-18 发布；同主题文章后来也发在 Substack（见 L9，2026-12-20）；本机直连 x.com 超时，经 fxtwitter API 取到全文。"
+  },
+  {
+   "id": "L3",
+   "anchor_en": "verify",
+   "anchors_zh": [
+    "验证"
+   ],
+   "url": "https://x.com/addyosmani/status/2111604705340326393",
+   "site": "x.com",
+   "title_en": "Give your agent a way to verify its work",
+   "title_zh": "给智能体一种验证自己工作的方法",
+   "what_zh": "Addy Osmani 在 X 上发的短帖：论证为什么「让 Claude 自己验证」是提效关键，并提出多层验证系统。",
+   "why_zh": "正文第二段直接化用它的核心句「给智能体一种验证自己工作的方法」，后面关于 e2e 测试、功能地图、属性测试与多智能体对抗评审的提法都出自这里。",
+   "tier": "必读",
+   "order": 3,
+   "access": "ok",
+   "digest_zh": "有了验证流程后，Claude Code 能写出自己 90% 以上的代码；当生成速度快过评审速度，瓶颈就从写代码转移到「证明它确实能用」。作者认为逐行读代码已不足以为质量把关，需要演变成多层验证系统：e2e 测试、功能地图、属性测试、多智能体对抗评审，让智能体在失败中自我纠正。人的精力应放在产品意图、风险评估与评估证据上，而不是逐行看代码。",
+   "key_points_zh": [
+    "Claude Code 有验证流程后，90%+ 的代码由它自己写出",
+    "生成速度超过评审速度时，瓶颈是「证明它能用」",
+    "代码评审要从一个人逐行读升级为多层验证系统",
+    "手段包括 e2e 测试、功能地图、属性测试、多智能体对抗评审",
+    "人负责判断、方向与担责，代码检查交给自动测试"
+   ],
+   "access_note_zh": "2026-10-17 发布的推文；本机直连 x.com 超时，经 fxtwitter API 取到完整正文。帖子还引用了 @ClaudeDevs 关于 Anthropic 如何做代码评审与验证的文章。"
+  },
+  {
+   "id": "L4",
+   "anchor_en": "/verify",
+   "anchors_zh": [
+    "/verify",
+    "运行并验证你的应用"
+   ],
+   "url": "https://code.claude.com/docs/en/skills#run-and-verify-your-app",
+   "site": "code.claude.com",
+   "title_en": "Extend Claude with skills — Run and verify your app",
+   "title_zh": "扩展 Claude 的技能：运行并验证你的应用",
+   "what_zh": "官方文档：/run、/verify、/run-skill-generator 三个内置技能怎样启动应用并验证改动。",
+   "why_zh": "正文建议先用一次学习会话生成技能，再用 /verify 确认不只是测试通过、运行中的应用也没坏；这里给出命令的准确用法与依赖。",
+   "tier": "必读",
+   "order": 4,
+   "access": "ok",
+   "digest_zh": "/run 负责启动并驱动应用看改动是否生效；/verify 会构建并运行应用，确认代码改动达到预期，而不是退回只跑测试和类型检查；/run-skill-generator 则在干净环境里跑通一次，把安装命令、环境变量、启动脚本写成项目技能（.claude/skills/run-<name>/），之后 /run、/verify 和其他智能体都按这份配方执行。项目复杂（需数据库、env 文件、图形会话或多步构建）时先跑一次 /run-skill-generator。",
+   "key_points_zh": [
+    "三个内置技能：/run 启动应用、/verify 构建并验证、/run-skill-generator 记录启动配方",
+    "/verify 直接运行应用确认改动生效，不退回只用测试或类型检查",
+    "/run-skill-generator 把安装命令、环境变量、启动脚本写进 .claude/skills/run-<name>/，团队与云端会话共享",
+    "构建或启动方式变了要重新生成；提交前先读一遍 Claude 写的技能"
+   ],
+   "access_note_zh": "2026-12-29 实测 200，无跳转；锚点落在页面「Run and verify your app」小节。"
+  },
+  {
+   "id": "L5",
+   "anchor_en": "Previewing your app",
+   "anchors_zh": [
+    "预览你的应用"
+   ],
+   "url": "https://code.claude.com/docs/en/desktop#preview-your-app",
+   "site": "code.claude.com",
+   "title_en": "Desktop application — Preview your app",
+   "title_zh": "桌面应用：预览你的应用",
+   "what_zh": "Claude Code 桌面应用文档的「预览你的应用」一节：Claude 能在内置浏览器面板里启动并检查你的应用。",
+   "why_zh": "正文说桌面应用里 Claude 可以打开浏览器面板、点来点去验证应用，你还能旁观。这一节说明浏览器面板能做什么、SSH 或 WSL 会话有什么限制。",
+   "tier": "背景",
+   "order": 5,
+   "access": "ok",
+   "digest_zh": "桌面应用中，Claude 能启动开发服务器并在 Browser 面板打开应用来验证改动：前端网页、后端 API 都能跑，Claude 会截图、检查 DOM、点击元素、填表单并修掉发现的问题；你也可以在面板里直接操作应用、启停服务器。本地会话可点回复里的 HTML/PDF/视频链接打开；SSH 会话没有这些工具，只能预览 HTML，且脚本是否运行取决于版本与组织设置。",
+   "key_points_zh": [
+    "Claude 可在 Browser 面板启动并驱动应用，截图、看 DOM、点击、填表单、修复问题",
+    "前端与后端服务都适用，可从 Dev servers 菜单启停服务器",
+    "自定义启动命令写进 .claude/launch.json",
+    "SSH/WSL 会话不支持自动验证，只能预览 HTML，脚本行为受版本与组织设置影响"
+   ],
+   "access_note_zh": "2026-12-29 实测 200，无跳转；锚点落在「Preview your app」小节。"
+  },
+  {
+   "id": "L6",
+   "anchor_en": "/goal,",
+   "anchors_zh": [
+    "/goal"
+   ],
+   "url": "https://code.claude.com/docs/en/goal",
+   "site": "code.claude.com",
+   "title_en": "Keep Claude working toward a goal",
+   "title_zh": "让 Claude 持续朝目标推进",
+   "what_zh": "Claude Code 官方文档：/goal 给会话设定完成条件，每一轮结束后由另一个模型评判是否达成、未达成继续干。",
+   "why_zh": "正文建议长任务用「/goal，这样另一个模型能告诉你有没有达标」。这里讲清条件怎么写、评估模型怎么判、何时清空以及适用边界。",
+   "tier": "必读",
+   "order": 6,
+   "access": "ok",
+   "digest_zh": "/goal 用一句话设定完成条件并立即开始一轮；每轮结束由独立评估模型对照会话内容判断条件是否成立，未成立就再开一轮，达成、判定不可能或需要你手动修复的错误发生时自动清除。条件要写成能由 Claude 输出自证的形式（如「test/auth 全部通过且 lint 干净」），最多 4000 字符，可加轮数或时间上限。目标是会话级的，与 auto mode 互补：auto mode 省掉逐工具确认，/goal 省掉逐轮催促。",
+   "key_points_zh": [
+    "每次会话只能有一个目标；/goal 无参数看状态，/goal clear 清除",
+    "评估模型只读对话里 Claude 展示的内容，不自己读文件或跑命令",
+    "有效条件三要素：可度量的终态、明确的检查方式、必须守住的约束",
+    "goal 不改变权限模式；要无人值守需配合 auto mode，或在条件里写上轮数、时间上限",
+    "与 Stop hook 的区别：/goal 是会话级快捷方式，Stop hook 写进配置对所有会话生效"
+   ],
+   "access_note_zh": "2026-12-29 实测 200，无跳转。"
+  },
+  {
+   "id": "L7",
+   "anchor_en": "Give Claude a check to run",
+   "anchors_zh": [
+    "给 Claude 一个可运行的检查"
+   ],
+   "url": "https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run",
+   "site": "code.claude.com",
+   "title_en": "Best practices for Claude Code — Give Claude a check to run",
+   "title_zh": "Claude Code 最佳实践：给 Claude 一个可运行的检查",
+   "what_zh": "Claude Code 官方最佳实践的「给 Claude 一个可运行的检查」一节：让任务有可判定的通过或失败信号。",
+   "why_zh": "正文建议用一个数字或检查来驱动 Claude 迭代，并让它自己验证；这一节把从提示词、/goal、Stop hook 到独立评审的四档做法讲全。",
+   "tier": "必读",
+   "order": 7,
+   "access": "ok",
+   "digest_zh": "Claude 在「看起来做完了」时就会停下；给它一个能返回通过或失败的东西，它才能自己闭环：改代码、跑检查、读输出、再修。这个检查可以是一款测试、构建退出码、linter、对比 fixture 的脚本，甚至对比设计稿的浏览器截图。严格程度有四个档位：写在提示词里、用 /goal、用 Stop hook（脚本 exit 2 把 Claude 打回去）、让没写过这份代码的独立评审（/code-review）来看。无论哪档，都要求 Claude 交出证据（命令与输出或截图）。",
+   "key_points_zh": [
+    "检查不一定是测试：构建退出码、linter、diff 脚本、截图对比都行",
+    "CLAUDE.md 里最有用的一行就是运行这个检查的命令",
+    "四档强度：提示词 → /goal → Stop hook → 独立子智能体评审",
+    "Stop hook 连续拦截 8 次后会覆盖一次并结束回合；上限可用 CLAUDE_CODE_STOP_HOOK_BLOCK_CAP 调高",
+    "让 Claude 给出它跑了什么、输出是什么，不要只听「测试全过」"
+   ],
+   "access_note_zh": "2026-12-29 实测 200，无跳转；与 L10 为同一页面（本链接指向页内小节）。"
+  },
+  {
+   "id": "L8",
+   "anchor_en": "Getting the most out of Opus 5.6",
+   "anchors_zh": [
+    "充分发挥 Opus 5.6 的潜力"
+   ],
+   "url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/",
+   "site": "claude.dev",
+   "title_en": "Getting the most out of Opus 5.6",
+   "title_zh": "充分发挥 Opus 5.6 的潜力",
+   "what_zh": "Addy Osmani 的 Opus 5.6 实战指南：给完整问题、给图纸截图、改需求、控制自检力度与 API 设置。",
+   "why_zh": "正文说「更多类似提示词在这一篇」。它给出大量可直接照抄的提示词范例，示范怎样把大目标连同检查方式一起交给模型，而不是逐条规定步骤。",
+   "tier": "背景",
+   "order": 8,
+   "access": "ok",
+   "digest_zh": "作者用同一批提示词横评 Opus 5.6、Opus 5.5 与 Fable 5.2：5.6 读图纸和截图更准、会用鼠标、能做更强的 3D 与动画。核心用法是先把完整问题交给它，并给它自证的方法：例如下棋引擎任务里它自己写基础引擎、自我对弈训练小神经网络来评估局面，全程没人要求。提示词很少一轮到位，重要产出要追加一轮具体反馈（而非「再改改」），必要时让全新子智能体挑毛病。5.6 自检更多、也更慢，要按产出重要性决定检查轮次，小修小改明确叫停。",
+   "key_points_zh": [
+    "给完整问题，加一个可自证的分数、测试或数字，步骤留白",
+    "直接给图纸、照片、截图，比文字描述更可靠",
+    "重要产出准备第二轮具体反馈；只想要粗稿就一开始说明",
+    "让没用过该会话的子智能体做盲评复看，并设最大轮数上限",
+    "5.6 更会自检也更费时；快速小修可提醒它何时停，另有 API 调用设置章节"
+   ],
+   "access_note_zh": "claude.dev 博客，2026-12-21 发布，作者 Addy Osmani；2026-12-29 经代理实测 200，无跳转。"
+  },
+  {
+   "id": "L9",
+   "anchor_en": "Testing for coding agents",
+   "anchors_zh": [
+    "为编程智能体做测试"
+   ],
+   "url": "https://addyo.substack.com/p/testing-for-coding-agents",
+   "site": "addyo.substack.com",
+   "title_en": "Testing for coding agents",
+   "title_zh": "为编程智能体做测试",
+   "what_zh": "Addy Osmani 在 Substack 发的长文：为编程智能体搭测试体系时该考虑哪些测试类型与陷阱。",
+   "why_zh": "正文第 5 条提到竞态类 bug 可先让 Claude 用 TLA+ 建模找反例，链接就指向这篇；它和 L2 的 X 长文同主题，但读起来更完整顺手。",
+   "tier": "背景",
+   "order": 9,
+   "access": "ok",
+   "digest_zh": "与 L2 同主题的完整长文：好的检查要能一步运行、清晰通过或失败、失败信息有用、确定且快；类型检查、linter、构建先开。单元测试容易被智能体写成同向错误；端到端测试因为不依赖实现更适合交大改动；属性测试写「永远为真」的不变量（往返、边界、幂等、一致性）；并发与队列问题先用 TLA+ 模型检查器枚举事件顺序，再在真实代码里复现。Claude Code 团队约 90% 的代码由 Claude 写，有验证循环才能同时跑几十个 Claude。",
+   "key_points_zh": [
+    "四类测试各自补位：单元、集成（尽量真服务）、端到端、属性测试",
+    "端到端测试约定「不改测试、只让通过」，按用户旅程覆盖最关键的流程",
+    "TLA+ 适合并发、队列、分布式协议，能在写代码前靠模型检查器发现反例",
+    "flaky 测试要当 bug 处理，否则智能体分不清偶发失败和真错误",
+    "验证越自动化，能安全交给智能体的工作越多"
+   ],
+   "access_note_zh": "Substack 文章，2026-12-20 发布；2026-12-29 经代理实测 200，无跳转。"
+  },
+  {
+   "id": "L10",
+   "anchor_en": "Best practices",
+   "anchors_zh": [
+    "最佳实践"
+   ],
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "site": "code.claude.com",
+   "title_en": "Best practices for Claude Code",
+   "title_zh": "Claude Code 最佳实践",
+   "what_zh": "Claude Code 官方最佳实践总览：从告诉 Claude 它看不到的信息、给它检查，到规则与钩子的整套约定。",
+   "why_zh": "正文第 5 条讲「用第二个 Claude 挑战结论」后给出的官方文档入口，适合从这里把提示词之外的工程约束系统补一遍。",
+   "tier": "背景",
+   "order": 10,
+   "access": "ok",
+   "digest_zh": "官方最佳实践汇总了提升 Claude Code 效果的几个方向：把 Claude 看不到的信息（约束、上下文、规格）显式说清；给它一个可运行的检查形成闭环；把没有例外的规则从 CLAUDE.md 移进 hook、deny 规则或托管设置，由 harness 强制执行；用自动模式、沙箱和云端长会话减少盯守。文档中的「给 Claude 一个可运行的检查」小节正是正文 L7 的出处。",
+   "key_points_zh": [
+    "告诉 Claude 它看不到的东西：约束、规格、相关上下文",
+    "给 Claude 一个能返回通过或失败的可运行检查",
+    "没有例外的规则别只写 CLAUDE.md，用钩子、deny 规则或托管设置强制执行",
+    "结合自动模式、沙箱与云端会话减少人工介入"
+   ],
+   "access_note_zh": "2026-12-29 实测 200，无跳转；与 L7 为同一页面（L7 指向页内小节）。"
+  },
+  {
+   "id": "L11",
+   "anchor_en": "Stop hooks",
+   "anchors_zh": [
+    "Stop 钩子"
+   ],
+   "url": "https://code.claude.com/docs/en/hooks#stop",
+   "site": "code.claude.com",
+   "title_en": "Hooks reference — Stop",
+   "title_zh": "钩子参考：Stop 钩子",
+   "what_zh": "官方 hooks 文档的 Stop 事件一节：Claude 结束回合时触发，可拦截停止并让它继续干。",
+   "why_zh": "正文第 6 条教你用 Stop hook 在 Claude 想收工时跑测试；这一节给出精确的输入输出字段、决策控制方式和连续拦截上限。",
+   "tier": "必读",
+   "order": 11,
+   "access": "ok",
+   "digest_zh": "Stop 在 Claude Code 主智能体结束回复时触发（用户中断不触发）。钩子可以返回 decision.block 加 reason 阻止它停下，也可以用 hookSpecificOutput.additionalContext 追加指令，或直接以退出码 2 把 stderr 作为理由让 Claude 继续。连续拦截 8 次后 Claude Code 会覆盖一次并结束回合，计数在每次调用工具时重置；可用 CLAUDE_CODE_STOP_HOOK_BLOCK_CAP 调高。输入里还包含 stop_hook_active、last_assistant_message、background_tasks 与 session_crons 等字段。",
+   "key_points_zh": [
+    "Stop 事件：主智能体结束回复时触发；用户打断或 API 错误不走这里",
+    "拦截方式：JSON 里 decision: block 加 reason，或退出码 2 把 stderr 交给 Claude",
+    "连续续跑 8 次后强制结束该回合，每次工具调用会重置计数，可用环境变量调高上限",
+    "结构化输出符合 JSON schema 时允许结束；/goal 就是会话级、提示词式的 Stop 钩子",
+    "输入字段含 stop_hook_active、last_assistant_message、background_tasks、session_crons"
+   ],
+   "access_note_zh": "2026-12-29 实测 200，无跳转；锚点落在 hooks 参考页的 Stop 一节。"
+  },
+  {
+   "id": "L12",
+   "anchor_en": "/doctor prompt-audit",
+   "anchors_zh": [
+    "/doctor prompt-audit"
+   ],
+   "url": "https://code.claude.com/docs/en/memory#audit-your-instruction-files",
+   "site": "code.claude.com",
+   "title_en": "How Claude remembers your project — Audit your instruction files",
+   "title_zh": "Claude 如何记住你的项目：审查指令文件",
+   "what_zh": "记忆文档一节：用 /doctor prompt-audit 检查 CLAUDE.md 与 skills 的过时冲突指令。",
+   "why_zh": "正文第 7 条建议定期清理 CLAUDE.md、切换新模型时更要做，并点名这个命令；这里说明它会查哪些文件、给出什么报告、何时不会改动。",
+   "tier": "背景",
+   "order": 12,
+   "access": "ok",
+   "digest_zh": "/doctor prompt-audit 在会话中让 Claude 检查指令文件里过时或互相冲突的内容，比如写给旧模型的指令、引用已不存在的文件或命令、彼此矛盾的规则。默认覆盖 CLAUDE.md、CLAUDE.local.md、AGENTS.md，以及 .claude/ 和 ~/.claude/ 下的 rules、skills、commands、subagents、output styles；也可以传入单个文件或目录。它只给出发现与修改建议，不会在你确认前改动任何文件；需要 v2.1.283 或更高版本。",
+   "key_points_zh": [
+    "用法：在 Claude Code 里运行 /doctor prompt-audit，可附加文件或目录路径",
+    "查的是过时指令、失效引用、互相冲突的规则",
+    "覆盖 CLAUDE.md、CLAUDE.local.md、AGENTS.md 及 rules、skills、commands 等",
+    "只报告建议，不改文件；需 v2.1.283+"
+   ],
+   "access_note_zh": "2026-12-29 实测 200，无跳转；锚点落在「Audit your instruction files」小节。"
+  },
+  {
+   "id": "L13",
+   "anchor_en": "adding things to CLAUDE.md",
+   "anchors_zh": [
+    "往 CLAUDE.md 里加东西"
+   ],
+   "url": "https://code.claude.com/docs/en/memory#when-to-add-to-claude-md",
+   "site": "code.claude.com",
+   "title_en": "How Claude remembers your project — When to add to CLAUDE.md",
+   "title_zh": "Claude 如何记住你的项目：何时往 CLAUDE.md 里加东西",
+   "what_zh": "记忆文档的「何时加内容」一节：什么该写进 CLAUDE.md，什么该放进 skill 或路径规则。",
+   "why_zh": "正文第 7 条说「同一件事纠正两次就写成规则」，并建议 CLAUDE.md 控制在 200 行左右；这一节给出的判断标准正好补充那些建议。",
+   "tier": "背景",
+   "order": 13,
+   "access": "ok",
+   "digest_zh": "把 CLAUDE.md 当作「否则你要反复解释」的内容存放处：Claude 第二次犯同样的错、代码评审发现它本该知道的事、你重复输入同样的纠正、或新同事也需要同样的背景时，就该写进去。只放每个会话都需要的事实（构建命令、约定、项目布局、必做规则）；多步骤流程或只对某部分代码有效的规则，移到 skill 或路径限定的 rule 里。文档还建议每个 CLAUDE.md 控制在 200 行以内，可用 /init 生成初稿。",
+   "key_points_zh": [
+    "四个加内容的时机：重犯第二次、评审发现盲区、重复纠正、新人也要知道",
+    "只放常驻事实；多步骤流程放 skill，局部规则按路径限定",
+    "目标 200 行以内：太长会占上下文并降低遵循度",
+    "文件短、有条理、前后一致；矛盾指令会让 Claude 随意选一条"
+   ],
+   "access_note_zh": "2026-12-29 实测 200，无跳转；锚点落在「When to add to CLAUDE.md」小节。"
+  },
+  {
+   "id": "L14",
+   "anchor_en": "/auto-mode-setup",
+   "anchors_zh": [
+    "/auto-mode-setup",
+    "配置自动模式"
+   ],
+   "url": "https://code.claude.com/docs/en/auto-mode-config",
+   "site": "code.claude.com",
+   "title_en": "Configure auto mode",
+   "title_zh": "配置自动模式",
+   "what_zh": "自动模式配置参考：用 autoMode 的 environment、allow 与拒绝规则告诉分类器哪些操作可信。",
+   "why_zh": "正文第 8 条让你用自然语言告诉自动模式能做什么、不能做什么，并在终端用 /auto-mode-setup 生成草稿；这一页是它背后的完整配置字段与规则。",
+   "tier": "背景",
+   "order": 14,
+   "access": "ok",
+   "digest_zh": "自动模式把工具调用交给分类器，拦下它认为不可逆、破坏性或越出环境的操作。用 autoMode 设置块告诉分类器信任哪些仓库、存储桶、域名和常用命令。soft_deny 是「默认不许、单次可申请豁免」，hard_deny 不可豁免；改的是 ~/.claude/settings.json，列表里要保留 $defaults 以免覆盖默认规则；对绝不能编辑的目录还要配合 permissions.deny 规则并提交到仓库的 .claude/settings.json。运行 /auto-mode-setup 会根据项目与近期会话起草 environment 及规则条目。",
+   "key_points_zh": [
+    "autoMode.environment、allow、soft_deny、hard_deny 四类配置",
+    "soft_deny 可在单次请求时被覆盖，hard_deny 不可覆盖",
+    "列表务必保留 $defaults；配置写在 ~/.claude/settings.json，项目设置里的会被忽略",
+    "/auto-mode-setup 读取 CLAUDE.md、README、配置、git remote 和近期会话用过的命令来起草",
+    "只靠 soft_deny 不够：文件编辑常被自动批准，要配合 permissions.deny"
+   ],
+   "access_note_zh": "2026-12-29 实测 200，无跳转；正文提到 soft_deny 与 allow，文档还补充了 hard_deny 与 environment 配置。"
+  },
+  {
+   "id": "L15",
+   "anchor_en": "launch it on the cloud",
+   "anchors_zh": [
+    "把它发到云端运行"
+   ],
+   "url": "https://claude.dev/blog/claude-code-in-the-cloud/",
+   "site": "claude.dev",
+   "title_en": "Claude Code in the cloud: a field guide to cloud sessions",
+   "title_zh": "云端 Claude Code：云会话实战指南",
+   "what_zh": "Addy Osmani 的云会话实战指南：用四个真实会话讲清云会话的工作方式、适用工作流与 GitHub 接入。",
+   "why_zh": "正文第 9 条建议长任务放到云端跑、合上笔记本，链接指向这篇指南；它把云会话与本地会话的区别、并发技巧和常见坑逐条拆开。",
+   "tier": "背景",
+   "order": 15,
+   "access": "ok",
+   "digest_zh": "云会话在一台独立虚拟机上运行 Claude Code：每个任务克隆你的仓库到新分支、按环境完成初始化，合上笔记本也会继续跑，并可在浏览器、手机、桌面端或终端跟进。优点是三件事互不干扰：不共享工作树、不用你的本机凭据、不怕睡眠或断网，适合并行开多个任务。文章用四个真实会话和小仓库 tidepool 示范了适合云端的七类工作流、GitHub 连接排错、让云会话自带验证手段、以及节省等待的日常习惯。",
+   "key_points_zh": [
+    "云会话等于每个任务一台隔离虚拟机，独立分支，关闭笔记本仍继续运行",
+    "同一仓库可并行跑多个任务，互不抢文件与端口",
+    "可从 claude.ai/code、手机、桌面端、终端或 Slack 启动",
+    "包含七类适用工作流、GitHub 接入常见问题与五分钟上手清单",
+    "会话计入套餐用量，没有单独的云虚拟机费用"
+   ],
+   "access_note_zh": "claude.dev 博客，2026-10-06 发布，作者 Addy Osmani；2026-12-29 经代理实测 200，无跳转。"
+  },
+  {
+   "id": "L16",
+   "anchor_en": "Project",
+   "anchors_zh": [
+    "Project"
+   ],
+   "url": "https://code.claude.com/docs/en/claude-projects",
+   "site": "code.claude.com",
+   "title_en": "Let Claude coordinate ongoing work with Projects",
+   "title_zh": "让 Claude 用 Projects 协调持续进行的工作",
+   "what_zh": "官方文档：Projects 让一个协调者会话把持续到来的工作拆成多个并行云会话并汇总结果。",
+   "why_zh": "正文第 9 条说想让一个 Claude 统管多个会话时就用 Project；这里讲清它的结构、适用场景与限制，并注明它仍在公测。",
+   "tier": "背景",
+   "order": 16,
+   "access": "ok",
+   "digest_zh": "项目是一个长期协调会话：你把 bug 报告、任务列表随时丢进来，Claude 作为 Project 协调者决定每件事新建还是交给某个线程，并追踪所有线程。线程是并行工作单元，每个有自己的上下文，默认运行在云端、各自开分支并提 PR；适合跨仓库大目标、持续接收反馈的领域、比单个会话更大的迁移。每个新线程都继承项目指令、文件和记忆，但不会继承你本机的 Claude Code 配置。项目目前处于公开测试阶段，还有概览面板展示哪些 PR 待审、哪些线程在等你。",
+   "key_points_zh": [
+    "Project 等于一个协调者会话加若干并行线程，线程各自独立上下文",
+    "适合持续产出任务的大目标：跨仓库统一改造、持续喂入 bug、大型迁移",
+    "新线程继承项目指令、仓库 CLAUDE.md、连接器与云端环境，但不继承本机配置",
+    "云线程默认另开分支、按需开 PR 并自动开启 auto-fix 跟 CI 失败与评审意见",
+    "Overview 面板按待审、等你回复、进行中分组；目前公开测试，消耗套餐额度更快"
+   ],
+   "access_note_zh": "2026-12-29 实测 200，无跳转；Projects 处于公开测试（public beta）。"
+  },
+  {
+   "id": "L17",
+   "anchor_en": "Cloud sessions",
+   "anchors_zh": [
+    "云会话"
+   ],
+   "url": "https://code.claude.com/docs/en/claude-code-on-the-web",
+   "site": "code.claude.com",
+   "title_en": "Use Claude Code in the cloud",
+   "title_zh": "在云端使用 Claude Code",
+   "what_zh": "云端会话官方文档：怎么启动云会话、在本地与云端间迁移，以及自动修复 PR。",
+   "why_zh": "正文第 9 条讲完把长任务放上云，末尾列出三份文档，这是云会话的主文档；要查 claude --cloud、--teleport 和自动修复的细节都从这里进。",
+   "tier": "背景",
+   "order": 17,
+   "access": "ok",
+   "digest_zh": "云会话是在云端基础设施上运行的 Claude Code 会话，合上笔记本仍继续，可从任意设备查看和接管，按套餐用量计费、不单独收虚拟机费。可从 claude.ai/code、手机 App、桌面端（环境选择器选 Cloud）或终端 claude --cloud 启动；终端还能用 /desktop 把会话移到桌面端、用 claude --teleport 把云会话迁回终端。要克隆和推送代码需连接 GitHub；安全上云会话的 shell 与文件编辑默认跑在隔离虚拟机里，网络访问默认受限可关。页面也涵盖上下文管理、子智能体、会话分享归档以及 Auto-fix 拉取请求。",
+   "key_points_zh": [
+    "启动入口：浏览器 claude.ai/code、手机 App、桌面端 Cloud 环境、终端 claude --cloud",
+    "本地与云端迁移：/desktop 移到桌面端，claude --teleport 迁回终端",
+    "隔离虚拟机运行 shell 与文件编辑，网络访问默认受限；需先连接 GitHub 才能克隆推送",
+    "支持上下文压缩、子智能体、分享与归档会话",
+    "PR 可由 Auto-fix 监听 CI 失败与评审意见（见 L23）"
+   ],
+   "access_note_zh": "2026-12-29 实测 200，无跳转；与 L23 为同一页面的不同锚点。"
+  },
+  {
+   "id": "L18",
+   "anchor_en": "Desktop",
+   "anchors_zh": [
+    "桌面应用"
+   ],
+   "url": "https://code.claude.com/docs/en/desktop",
+   "site": "code.claude.com",
+   "title_en": "Desktop application",
+   "title_zh": "桌面应用",
+   "what_zh": "Claude Code 桌面应用官方参考：Code 标签页的并行会话、差异审阅、应用预览、计算机使用、连接器与设置。",
+   "why_zh": "正文第 9 条在讲云端工作流时列出三份文档，Desktop 是其中覆盖桌面应用整体功能的一份；想弄清桌面端与终端命令的差异可以查这里。",
+   "tier": "可选",
+   "order": 18,
+   "access": "ok",
+   "digest_zh": "这是 Claude Code 桌面端 Code 标签页的功能参考：如何开始会话、选择权限模式（含自动模式可用性）、预览应用与浏览器面板、用差异视图审阅改动、监控 PR 状态、自由排布 chat、diff、browser、terminal 等面板、查看会话详情与编辑 Instructions 和 Memory。文档也列出系统要求、语音对话、文件与上下文添加方式，以及企业管控的外部浏览与脚本策略。",
+   "key_points_zh": [
+    "桌面端围绕 Code 标签页组织：会话加可拖拽面板布局",
+    "支持并行会话、差异审阅、应用预览（Browser 面板）与本地、SSH、WSL 会话",
+    "可查看并编辑本地会话的 CLAUDE.md 与 auto memory（需较新版本）",
+    "包含自动模式可用性、计算机使用、连接器等多方面参考条目"
+   ],
+   "access_note_zh": "2026-12-29 实测 200，无跳转；L5、L24 指向本页的「Preview your app」「Review changes with diff view」小节。"
+  },
+  {
+   "id": "L19",
+   "anchor_en": "Remote Control",
+   "anchors_zh": [
+    "远程控制（Remote Control）"
+   ],
+   "url": "https://code.claude.com/docs/en/remote-control",
+   "site": "code.claude.com",
+   "title_en": "Continue local sessions from any device with Remote Control",
+   "title_zh": "用 Remote Control 从任何设备继续本地会话",
+   "what_zh": "官方文档：Remote Control 让你在手机或浏览器上继续操作本机正在跑的 Claude Code 会话。",
+   "why_zh": "正文第 9 条说有些任务必须跑在自己机器上、但你不想守着，可以用手机远程盯着，并在会话里输入 /rc；这一页讲要求、连接与安全。",
+   "tier": "背景",
+   "order": 19,
+   "access": "ok",
+   "digest_zh": "Remote Control 把 claude.ai/code 或 Claude 手机 App 连接到跑在你本机的 Claude Code 会话：代码执行和文件访问始终留在本地，远程界面只是窗口，所以电脑要开机、claude 进程要保持运行。可在会话里用 /rc 或 /remote-control 启动，在终端、浏览器、手机间同步；电脑休眠或断网后会自动重连。需要 Pro、Max、Ultra、Team 或 Enterprise 订阅，不支持 API key；Team 和 Enterprise 需管理员开启，且可选 Trusted Devices。与云会话的区别是：它跑在你自己的机器上。",
+   "key_points_zh": [
+    "代码与文件访问都留在本机，网页和手机只是远程窗口；电脑必须开着且会话活跃",
+    "用 /rc 或 /remote-control 启动；需 claude.ai 订阅，不支持 API key",
+    "支持在多个设备间同步收发消息，休眠或断网后可自动重连",
+    "Team 和 Enterprise 需管理员启用 Remote Control；可开启 Trusted Devices 管理设备",
+    "与云会话互补：Cloud 在云端虚拟机跑，Remote Control 操作本地会话"
+   ],
+   "access_note_zh": "2026-12-29 实测 200，无跳转；会话内快捷命令在正文中写作 /rc，文档还提到 /remote-control。"
+  },
+  {
+   "id": "L20",
+   "anchor_en": "Claude Duet",
+   "anchors_zh": [
+    "Claude Duet"
+   ],
+   "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+   "site": "claude.com",
+   "title_en": "Work has a new rhythm with Claude Duet",
+   "title_zh": "有了 Claude Duet，工作有了新节奏",
+   "what_zh": "Anthropic 官方文章：主动型智能体 Claude Duet 退出研究预览、取消候补，并说明能力与用法。",
+   "why_zh": "正文作者提到自己最近更爱用语音跟 Claude 对话，说 Claude Duet 在主动型工作与语音支持上体验很好；这篇文章交代 Duet 到底是什么、怎么用。",
+   "tier": "可选",
+   "order": 20,
+   "access": "ok",
+   "digest_zh": "Claude Duet 是一个独立应用的「主动型工作智能体」：它会持续查看你连接的工具（邮件、日历等），不等你开口就接手任务，例如提议会议时间、做幻灯片、根据会议记录改网站原型，并把草拟内容放到你的应用里、由你决定是否发送。它有自己的云端电脑和浏览器，每早给你一份简报、持续告诉你什么紧急。自 2026-12-10 起取消候补，在 150 多个国家向 Pro、Max、Ultra、Team 开放，EEA、英国、瑞士暂不可用；默认运行 Opus 5.5。",
+   "key_points_zh": [
+    "主动型智能体：主动检查邮件、日历并前置完成任务，由你控制发送",
+    "独立应用，支持 iOS、Android、Mac 与网页；自带云端电脑与浏览器",
+    "2026-12-10 起无需候补，150+ 国家开放，EEA、英国、瑞士暂不提供",
+    "默认用 Claude Opus 5.5；可接 15,000+ 连接器并有每日简报",
+    "文章还回顾研究预览阶段的改进：少打扰、更多任务自己做"
+   ],
+   "access_note_zh": "Anthropic 官方文章，2026-12-10 发布；2026-12-29 实测 200，无跳转。页面可访问，但文中说明 Duet 在 EEA、英国、瑞士暂不可用。"
+  },
+  {
+   "id": "L21",
+   "anchor_en": "Scheduled tasks",
+   "anchors_zh": [
+    "定时任务"
+   ],
+   "url": "https://code.claude.com/docs/en/routines",
+   "site": "code.claude.com",
+   "title_en": "Automate work with scheduled tasks",
+   "title_zh": "用定时任务自动化工作",
+   "what_zh": "官方文档：定时任务（原名 routines）在云端按计划、API 调用或 GitHub 事件自动运行会话。",
+   "why_zh": "正文第 10 条建议把重复琐事设成云端每周任务，并说终端用户可以用 /schedule；这一页告诉你触发方式、权限、用量限制以及它还在研究预览阶段。",
+   "tier": "背景",
+   "order": 21,
+   "access": "ok",
+   "digest_zh": "云定时任务（前身 routines）把一个提示词、一组仓库和连接器打包成可反复自动运行的配置，跑在 Anthropic 托管的云基础设施上（或组织自托管环境），合上笔记本也会执行。触发器可以是定时（每小时、每晚、每周、一次性）、API（带 Bearer token 的 HTTP 调用）或 GitHub 事件（PR、发布等），同一任务可组合多种。可在 claude.ai/code/routines、桌面端 Scheduled 或 CLI /schedule 管理；属于个人 claude.ai 账号，不共享；计入套餐用量，且有每小时触发上限；目前是研究预览。",
+   "key_points_zh": [
+    "三种触发：定时、API 调用、GitHub 事件，也可组合；只有 API 或 GitHub 触发时不必设时间表",
+    "在云端运行，从网页、桌面端、CLI /schedule 创建，三处同步",
+    "任务属于个人账号、不共享，以你的 GitHub 身份提交 PR，消耗你自己的用量",
+    "每小时限额：定时运行 100 次、Run now 与 API 各 100 次、单个任务触发合计 30 次，无超额",
+    "文档案例：积压清理、告警分诊、定制代码评审、部署验证、文档漂移、库移植；研究预览中"
+   ],
+   "access_note_zh": "2026-12-29 实测 200，无跳转；文档说明旧名 routines 仍出现在 /routines 别名与部分界面中。"
+  },
+  {
+   "id": "L22",
+   "anchor_en": "/ship",
+   "anchors_zh": [
+    "/ship"
+   ],
+   "url": "https://code.claude.com/docs/en/ship-command",
+   "site": "code.claude.com",
+   "title_en": "Get a pull request ready with /ship and /steward",
+   "title_zh": "用 /ship 和 /steward 把拉取请求准备好",
+   "what_zh": "Claude Code 官方 /ship 文档：一条命令帮你提交推送、开 PR、评审并持续跟进失败的检查和评审意见。",
+   "why_zh": "正文第 11 条用整节介绍 /ship 从提交到可合并的流程与注意事项（先 git status、只查文件名不查内容）；这里给出完整的准备步骤、平台差异与安全限制。",
+   "tier": "必读",
+   "order": 22,
+   "access": "ok",
+   "digest_zh": "/ship 是本地会话里的命令：在你的分支上提交、推送并开 PR，用 /code-review 自审，然后进入持续的 watch——盯着失败检查、合并冲突、评审意见和自查发现并推修复，最后由你手动合并。它不提交公开仓库，也只用文件名查密钥（不看内容），所以要先自己 git status 并检查文件。支持 GitHub 要求 2.1.333+ 与 GitHub CLI，GitLab、Bitbucket、Azure DevOps 要求 2.1.348+；用 API key 或云提供商时通常只能得到评审和有限的 watch。/steward 用于跳过已有 PR 的评审直接开 watch。",
+   "key_points_zh": [
+    "/ship 四步：开 PR → /code-review 评审 → watch 持续修 CI、冲突与评论 → 你手动合并",
+    "先跑 git status 并检查密钥；/ship 会提交所有未提交改动且只按文件名查密钥",
+    "公开仓库不会替你提交；桌面端不支持向公开仓库推送",
+    "版本要求：GitHub 2.1.333+（Windows 2.1.339）、其他托管 2.1.348+；可用 /ship low 轻量评审、/ship stop 停止",
+    "云端目前没有 /ship；云会话里直接开 PR 后用 Auto-fix（见 L23）"
+   ],
+   "access_note_zh": "2026-12-29 实测 200，无跳转。"
+  },
+  {
+   "id": "L23",
+   "anchor_en": "Auto-fix",
+   "anchors_zh": [
+    "Auto-fix（自动修复）"
+   ],
+   "url": "https://code.claude.com/docs/en/claude-code-on-the-web#auto-fix-pull-requests",
+   "site": "code.claude.com",
+   "title_en": "Use Claude Code in the cloud — Auto-fix pull requests",
+   "title_zh": "在云端使用 Claude Code：自动修复拉取请求",
+   "what_zh": "云端会话文档的 Auto-fix 小节：Claude 监听 PR 的 CI 失败和评审评论，自动推送修复并回复。",
+   "why_zh": "正文第 11 条说云会话没有 /ship，开完 PR 后要从 Changes 卡打开 Auto-fix，合上电脑也能应对失败检查与评审意见；这里讲清开关方式与注意事项。",
+   "tier": "背景",
+   "order": 23,
+   "access": "ok",
+   "digest_zh": "Auto-fix 让 Claude 监听 PR 并自动响应 CI 失败与评审评论。开启方式：云会话的 Changes 卡片点 PR 标题旁 ⋯ 选 Auto-fix；终端在 PR 分支上运行 /autofix-pr；移动端直接让它 auto-fix；或把任意 PR 链接发给会话；它需要仓库安装 Claude GitHub App。遇到明确修复会自动改并推送；含义模糊或涉及架构的决定会先问你；重复或无动作事件会记录后跳过。注意它无法自动处理 base 分支前进造成的合并冲突，需要你打开会话让它 rebase。",
+   "key_points_zh": [
+    "开启：Changes 卡片的 ⋯ 菜单、/autofix-pr，或直接告诉 Claude；需装 Claude GitHub App",
+    "对明确修复直接推送，对模糊请求先确认；评论回复以你的账号发出但标注来自 Claude Code",
+    "不监听 base 分支变化引起的合并冲突，需要手动让它 rebase",
+    "会以你的名义回复评审线程，可能触发依赖评论的自动化（如 Atlantis），要谨慎",
+    "若仓库有 PR Steward 在工作，Auto-fix 不可用"
+   ],
+   "access_note_zh": "2026-12-29 实测 200，无跳转；锚点落在「Auto-fix pull requests」小节。"
+  },
+  {
+   "id": "L24",
+   "anchor_en": "Review changes in the desktop app",
+   "anchors_zh": [
+    "在桌面应用里审查改动"
+   ],
+   "url": "https://code.claude.com/docs/en/desktop#review-changes-with-diff-view",
+   "site": "code.claude.com",
+   "title_en": "Desktop application — Review changes with diff view",
+   "title_zh": "桌面应用：用差异视图审阅改动",
+   "what_zh": "桌面应用文档的差异视图一节：点击 Changes 卡片里的增删行数，在对话旁逐文件审阅改动并逐行评论。",
+   "why_zh": "正文第 12 条提醒在 Changes 卡片里点行数计数快速打开 diff、悬停某行点 + 留下评论，Claude 会照着改；这一节是这项操作的官方说明与快捷键。",
+   "tier": "背景",
+   "order": 24,
+   "access": "ok",
+   "digest_zh": "Claude 改完代码后，点击 Changes 卡片里的行数（如 +12 -1）或 Changes 即可打开 diff 视图逐文件审阅。想对某行评论，把鼠标悬停在该行、点行号旁的 + 打开评论框，输入后按 Enter 加入；多行评论攒好后 macOS 按 Cmd+Enter、Windows 按 Ctrl+Enter 一次性提交，Claude 会读取并按要求修改，改动作为新 diff 出现。文档还介绍 /code-review 的逐条走查与应用修复、PR 状态监控（Auto-fix、Merge when ready）以及自由排布窗格。",
+   "key_points_zh": [
+    "打开方式：点击 Changes 卡片里的行数或 Changes",
+    "悬停某行点 + 写评论，Cmd/Ctrl+Enter 提交整批评论，Claude 逐一处理",
+    "云会话的 diff 可能漏掉尚未推送的改动，需让它先 commit 和 push",
+    "同页还介绍 /code-review 的 Walk through、Apply fixes，以及 Merge when ready 开关"
+   ],
+   "access_note_zh": "2026-12-29 实测 200，无跳转；锚点落在「Review changes with diff view」小节。"
+  },
+  {
+   "id": "L25",
+   "anchor_en": "/diff",
+   "anchors_zh": [
+    "/diff"
+   ],
+   "url": "https://code.claude.com/docs/en/interactive-mode#review-changes-with-/diff",
+   "site": "code.claude.com",
+   "title_en": "Interactive mode — Review changes with /diff",
+   "title_zh": "交互模式：用 /diff 审阅改动",
+   "what_zh": "交互模式文档的 /diff 一节：在终端里不离开 Claude Code 就能看工作树改动与自动刷新的 diff 面板。",
+   "why_zh": "正文第 12 条说终端里用 /diff 打开侧边栏看改动，需要 git 仓库、全屏模式和至少 110 列宽；这一节给出精确条件、面板用法与版本要求。",
+   "tier": "可选",
+   "order": 25,
+   "access": "ok",
+   "digest_zh": "在终端运行 /diff 可查看工作树里 Claude 已做的编辑和其他未提交改动：全屏渲染时 diff 面板在对话旁打开并随编辑实时刷新；经典渲染器则是在输入框上方弹出对话框。面板需要全屏渲染、git 仓库、终端宽度至少 110 列以及 Claude Code v2.1.287+。终端宽度达到 144 列以上时，Claude 一开始编辑文件面板也会自动打开。面板支持按回合查看每次编辑、在当前文件 diff 旁直接提问、显示每个文件的增删行数。",
+   "key_points_zh": [
+    "用法：在会话里输入 /diff；再输一次或点 ✕ 关闭面板",
+    "面板条件：全屏渲染、git 仓库、终端至少 110 列、v2.1.287+",
+    "宽度至少 144 列时，Claude 编辑文件会自动打开面板",
+    "可切换 Current 工作树视图与按回合视图；子模块只显示为单个条目",
+    "桌面与云端的差异审阅见 L24，两者入口不同"
+   ],
+   "access_note_zh": "2026-12-29 实测 200，无跳转；锚点落在「Review changes with /diff」小节。"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+  "source": "X article 2135994655087202304 (fxtwitter API JSON: content.blocks / entityMap / media_entities)",
+  "generatedAt": "2026-12-28T20:02:01.443Z",
+  "counts": {
+    "figure": 26,
+    "img": 26,
+    "table": 0,
+    "video": 0,
+    "pre": 5,
+    "h2": 13,
+    "h3": 0,
+    "p": 90,
+    "links": 25,
+    "article": {
+      "img": 26,
+      "table": 0,
+      "pre": 5,
+      "links": 27
+    },
+    "links_total": 27,
+    "links_unique": 25
+  },
+  "notes": [
+    "原文是 X 长文（DraftJS 内容块，来自 fxtwitter API 的 article.content），不是网页 DOM；没有原始 HTML，article.md 由 134 个内容块重建（90 个段落块含斜体提示语、13 个 header-one、31 个 atomic 块 = 26 张图片 + 5 个代码块）。",
+    "entityMap 共 58 个实体：27 个 LINK（25 个唯一 URL，其中 /verify 与两篇文档同链、/auto-mode-setup 与文档同链）、26 个 MEDIA（26 张图、每块 1 张）、5 个 MARKDOWN（5 个代码块）。其中 3 个 LINK 区间与 Bold 区间重叠，第一版抽取时被丢掉，已按字符级样式重建 article.md 并补回（/verify、/goal、/doctor prompt-audit）。",
+    "26 张配图与 media_entities 一一对应，已按 original_img_url 下载原件（多数 3840×2160，界面截图为 1520 宽；fig6/fig10/fig26 为 PNG）。题图 cover.jpg 来自 article.cover_media（3000×1200），作为 meta.cover，不计入 26 张正文配图。",
+    "正文无表格、无视频；5 个代码块均为 shell/json/plaintext 片段，以 code 块保留英文原文。",
+    "斜体段落（提示词示例）按 callout 块渲染；小标题中的 \"Good to know:\" 保留为段首加粗。"
+  ]
+}

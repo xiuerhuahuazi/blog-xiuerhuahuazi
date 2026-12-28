@@ -1,0 +1,97 @@
+{
+ "id": "s6",
+ "num": "06",
+ "level": 2,
+ "head_en": "Use a Stop hook to trigger tests",
+ "head_zh": "用 Stop 钩子触发测试",
+ "gist_zh": "给 Claude 加一个 Stop 钩子：它准备收尾时自动跑测试，不过就退回去修。注意钩子不能和提示里的限制打架，否则会陷入「遵守提示」和「钩子拦截」的死循环；连续拦截 8 次后 Claude Code 会强制结束回合。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "Add a Stop hook to run tests when Claude is about to finish.<sup class='tn' data-note='N5'>5</sup>",
+     "加一个 Stop 钩子，让 Claude 准备收尾时自动跑测试。<sup class='tn' data-note='N5'>5</sup>"
+    ],
+    [
+     "If any of them fails, it'll go back to fix the problem.",
+     "只要有测试失败，它就会回去修问题。"
+    ],
+    [
+     "This prevents coming back to find a \"done\" message and a broken build.",
+     "这样就不会一回来就看到一句「做完了」和一个坏掉的构建。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Note, however, that you need to ensure that your Stop hook doesn't clash with your prompt and always start with working tests.",
+     "不过要注意：你得确保 Stop 钩子不会和你的提示互相冲突，而且加钩子之前，测试得先是全通过的。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig12"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "For example, in a simple example project, Claude was asked to modify only one file.",
+     "举个例子：在一个简单的示例项目里，Claude 被要求只修改一个文件。"
+    ],
+    [
+     "However, the fix required modifying a second file.",
+     "然而，这个修复还需要改第二个文件。"
+    ],
+    [
+     "The result was a loop between Claude adhering to the prompt and the Stop hook repeatedly blocking, which led to an intervention by Claude Code.",
+     "结果，Claude 一边遵守提示、一边被 Stop 钩子反复拦住，陷入循环，最后是 Claude Code 出手干预才结束。"
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "text": "{\n  \"hooks\": {\n    \"Stop\": [\n      {\n        \"hooks\": [\n          { \"type\": \"command\", \"command\": \"npm test >&2 || { echo 'Tests failed'; exit 2; }\" }\n        ]\n      }\n    ]\n  }\n}",
+   "label_zh": "示例：把 Stop 钩子写进 .claude/settings.json",
+   "note_zh": "译者说明：npm test 失败时以退出码 2 返回，告诉 Claude Code 测试没过、回合还不能结束。"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Good to know: </b>add it to .claude/settings.json and commit it, so that both the desktop app and a cloud session with that one repo will run it. (Threads in a Project don't, so there you rely on your CI.) After eight consecutive blocks, Claude Code overrides the next one and ends the turn, hence the picture showing 9.",
+     "<b>实用提示：</b>把它加进 .claude/settings.json 并提交，这样桌面应用和连着这个仓库的云会话都会运行它。（Project 里的线程——由 Projects 代管、在云端并行干活的会话——不会跑它；那里只能靠你的 CI。）连续拦截八次之后，Claude Code 会推翻下一次拦截并直接结束回合——所以图里显示的是 9。"
+    ],
+    [
+     "Note that the counter is reset every time Claude uses a tool.",
+     "注意，只要 Claude 用一次工具，这个计数器就会被重置。"
+    ],
+    [
+     "If your test suite is slow, add the Stop hook only for a portion of it.",
+     "如果你的测试套件很慢，就只让 Stop 钩子跑其中一部分。"
+    ],
+    [
+     "Remember that tests only cover what you've considered, so keep this in mind along with the first tip.",
+     "记住，测试只覆盖你想到的情况，所以请把这一点和第一条建议放在一起看。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Docs: <a data-link='L11'>Stop hooks</a>.",
+     "文档：<a data-link='L11'>Stop 钩子</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig13"
+  }
+ ]
+}

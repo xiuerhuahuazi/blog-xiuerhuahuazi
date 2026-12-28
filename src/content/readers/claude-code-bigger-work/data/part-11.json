@@ -1,0 +1,122 @@
+{
+ "id": "s11",
+ "num": "11",
+ "level": 2,
+ "head_en": "Let Claude get the pull requests ready to merge",
+ "head_zh": "让 Claude 把 PR 准备到可合并",
+ "gist_zh": "改动做完之后，最慢的往往是收尾：开 PR、等测试、改 typo、再等测试、回评论。/ship 负责把你从这头送到那头，合并仍由你决定。注意先跑 git status；它只按文件名查密钥，不查文件内容。云端的 /ship 还没来，但可以在会话里开 PR 后开启 Auto-fix。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "So you've made the changes.",
+     "现在，改动已经做好了。"
+    ],
+    [
+     "The slow part is often the final part, which involves making a PR, waiting on the tests, correcting a typo, waiting on tests again, responding to a review comment, etc. <b>/ship</b> gets you from here to there, then you handle the merge.",
+     "慢的往往是最后一段：开 PR、等测试、改一个拼写错误、再等测试、回复一条评审意见，如此反复。<b>/ship</b> 把你从这头送到那头，合并则由你亲自处理。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig22"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Note: run git status first, because /ship can commit all uncommitted changes, including that temp file you forgot.",
+     "注意：先跑一遍 git status，因为 /ship 会把所有未提交的改动都提交上去，包括你忘了的那个临时文件。"
+    ],
+    [
+     "Also, /ship only checks file names for secrets, not file contents. (In the desktop app, git status goes in the Terminal pane and /ship goes in the chat.)",
+     "另外，/ship 只会按文件名检查密钥，不会检查文件内容。（在桌面应用里，git status 放在 Terminal 面板里跑，/ship 放在聊天框里输入。）"
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "text": "git status\n/ship",
+   "label_zh": "示例：先看状态，再交给 /ship",
+   "note_zh": "译者说明：先 git status 确认待提交的文件，再在聊天框里输入 /ship。"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Good to know: </b>on desktop it can show a card first, and nothing gets committed or pushed until you've clicked Allow.",
+     "<b>实用提示：</b>在桌面端，它会先弹出一张卡片；在你点 Allow 之前，什么都不会被提交或推送。"
+    ],
+    [
+     "Remember that the session needs to be open, your machine awake, and the branch checked out.",
+     "记住：会话要保持打开，你的机器要处于唤醒状态，而且当前要检出在那个分支上。"
+    ],
+    [
+     "Use /ship low for a more lightweight review or /ship stop to stop.",
+     "用 /ship low 走更轻量的审查，或用 /ship stop 停下来。"
+    ],
+    [
+     "Be sure to disable auto-merge first to avoid your PR automatically merging once checks pass.",
+     "记得先关掉自动合并，以免检查一通过 PR 就被自动合并。"
+    ],
+    [
+     "While Claude Code blocks Claude's own merge commands when it works alone, it's not guaranteed.",
+     "虽然 Claude 独自工作时，Claude Code 会拦住它自己发起的合并命令，但这并不是绝对保证。"
+    ],
+    [
+     "If this is important to you, protect the branch.",
+     "如果这件事对你很重要，就给分支加上保护。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "And in the cloud?",
+     "那在云端呢？"
+    ],
+    [
+     "No /ship there just yet.",
+     "云端目前还没有 /ship。"
+    ],
+    [
+     "You create the pull request right from the session.",
+     "你在会话里直接创建 PR。"
+    ],
+    [
+     "After that you turn on Auto-fix, from the ⋯ menu next to its title in the Changes card, and Claude will react to failed checks and review comments, even with your laptop closed.",
+     "之后在 Changes 卡片里、标题旁的 ⋯ 菜单中打开 Auto-fix，Claude 就会对失败的检查和评审意见作出反应——即使你的笔记本合着也一样。"
+    ],
+    [
+     "Your repo needs to have the Claude GitHub App installed.",
+     "你的仓库需要安装 Claude GitHub App。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "For GitHub, it requires Claude Code 2.1.333 or later (2.1.339 on Windows) + the GitHub CLI, logged in. /ship won't commit in public repos, so there you'll need to commit yourself, on a branch. (And use the terminal for /ship then, because the desktop app doesn't push to a public repo.) For GitLab, Bitbucket, and Azure DevOps it's 2.1.348 or later, and if you use an API key or cloud provider, you'll only get a review and limited watching there.<sup class='tn' data-note='N10'>10</sup>",
+     "对 GitHub 来说，需要 Claude Code 2.1.333 或更高版本（Windows 上为 2.1.339），加上已登录的 GitHub CLI。/ship 不会在公开仓库里提交，所以那种情况下你得自己在分支上提交。（而且这时要在终端里用 /ship，因为桌面应用不会向公开仓库推送。）对 GitLab、Bitbucket 和 Azure DevOps，需要 2.1.348 或更高版本；如果你用的是 API key 或云服务商，在那里只能拿到一次代码审查，自动跟进（watching，盯 CI 和评审）的能力也受限。<sup class='tn' data-note='N10'>10</sup>"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Docs: <a data-link='L22'>/ship</a>, <a data-link='L23'>Auto-fix</a>.",
+     "文档：<a data-link='L22'>/ship</a>、<a data-link='L23'>Auto-fix（自动修复）</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig23"
+  }
+ ]
+}

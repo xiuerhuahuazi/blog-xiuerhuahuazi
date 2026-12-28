@@ -1,0 +1,406 @@
+{
+ "figures": [
+  {
+   "id": "fig1",
+   "alt_en": "How I work with Claude Code infographic",
+   "title_zh": "我怎样和 Claude Code 分工：提大目标、让它拆分自检、我来读证据",
+   "caption_zh": "作者自制信息图。左边 GOAL 要求便宜安卓结账两秒内、别动付款 API；中间五项任务带勾叉；右边 BENCHMARK 列前后数字，底部黑条问 What was Claude missing?。",
+   "how_to_read": [
+    "左边三栏是 GOAL、LIMIT、PROOF：结账两秒内、别动付款 API、要前后录像和基准（recording and a benchmark）。",
+    "中间 Make the images smaller 打勾，Speed up the address form 三个叉。",
+    "右边 BENCHMARK：Load time (LCP) 4.2 s → 1.6 s，Requests 84 → 31。",
+    "底部缺口区举例 It couldn't run the app 对应 A verify skill。"
+   ],
+   "takeaway_zh": "让 Claude 拆分任务并自检，人只看它交回的证据与前后基准。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig2",
+   "alt_en": "Teach Claude how to run and test your app infographic",
+   "title_zh": "教 Claude 跑应用：一次学会，之后按场景挑合适的测试自检",
+   "caption_zh": "作者自制信息图。左边黑框记着 /run-skill-generator 的启动、登录、检查，下方 FEATURE MAP；右边四张卡是 User flows、Property tests、TLA+、Lean 四种自检方式。",
+   "how_to_read": [
+    "左上 HOW TO RUN IT 写 /run-skill-generator 与 npm run dev。",
+    "左下 FEATURE MAP 把 Search、Cart、Checkout、Orders 各配一句用途。",
+    "右边 START HERE 是 User flows，配 Cart → Pay → Paid 三步图。",
+    "另三卡是 Property tests、TLA+ 与 Lean，例子有 Empty cart, 1¢ coupon。",
+    "底部 If one fails, Claude gets 列四类线索，如 A screenshot。"
+   ],
+   "takeaway_zh": "先写一次启动技能，之后按问题类型挑测试，让 Claude 自己复现失败。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig3",
+   "alt_en": "Claude Code session after /run-skill-generator",
+   "title_zh": "一次学习会话：/run-skill-generator 写出 SKILL.md 并顺手发现启动 bug",
+   "caption_zh": "Claude Code 界面截图，右上角有 Illustrative 标记，是示意界面。用户只发 /run-skill-generator，Claude 读了 2 个文件、创建 SKILL.md（+34），并报告一个未知端口的既有 bug。",
+   "how_to_read": [
+    "标题 Launch the app；右上角 Illustrative 表明是示意界面。",
+    "摘要行 Read 2 files, ran 2 commands, created a file +34。",
+    "回复写已加入 run-tide-board 技能，卡片挂 SKILL.md +34。",
+    "Existing bug 指出未知或缺失端口会抛 found[0].high 并崩掉服务器。",
+    "底部状态栏是 tide-board、Local、main 与 Sonnet 5.5 Medium。"
+   ],
+   "takeaway_zh": "一次生成技能的会话就写下跑法，还顺手发现了隐藏的崩溃 bug。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig4",
+   "alt_en": "Give Claude the whole ambitious version of your problem infographic",
+   "title_zh": "把问题放大一档：把 12 份崩溃报告整体交给 Claude 追根因",
+   "caption_zh": "作者自制信息图。左边把「修这个崩溃」抬成整类问题，并列出让它看见你所见的三样；右边 12 份崩溃报告归成两个根因、各经复现修复补测试，剩 1 份它解释不了。",
+   "how_to_read": [
+    "左上示范：Fix this crash 抬成 Fix what keeps crashing our app。",
+    "LET IT SEE WHAT YOU SEE 列 The crash reports 与版本对应的 commit。",
+    "中间 11 份报告归到 Root cause 1、2，各标 Reproduced → Fixed。",
+    "剩 1 份虚线框写 One it couldn't explain，它没有瞎猜，而是列出缺的权限。",
+    "底部 Next time, without you 指向接上权限、挂每周计划。"
+   ],
+   "takeaway_zh": "把请求放大到整类问题，再让它看到你看得见的证据，它就能追出根因。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig5",
+   "alt_en": "Claude Code session fixing 12 crash reports",
+   "title_zh": "示意会话：12 份崩溃里修好 11 份，并说明每周自动化还缺什么权限",
+   "caption_zh": "Claude Code 界面截图，右上角 Illustrative 标记。Claude 回复修好 12 份崩溃里的 11 份，改了 log.js、parse.js、crashes.test.js，并列出每周自动化还缺的三项权限。",
+   "how_to_read": [
+    "标题 Crash reports，右上角 Illustrative 标明示意界面，底部显示 Cloud。",
+    "摘要行 Read 12 files, ran 3 commands, edited 3 files +46 -5。",
+    "回复 I fixed the causes behind 11 of the 12 crash reports。",
+    "下面列 Source for older versions（2.1.0）与 Scheduling。"
+   ],
+   "takeaway_zh": "修好 11/12 并诚实留白，最后交出下次能自动化的权限清单。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig6",
+   "alt_en": "Describe the outcome and leave the steps to Claude infographic",
+   "title_zh": "只说目标与验收，让 Claude 自己找路：3.2 秒压到约 40 毫秒",
+   "caption_zh": "作者自制信息图。左边划掉可以省掉的步骤，GOAL 要 20,000 条读数 100 毫秒内导出、输出不变且测试全过；右边折线从 3.2 seconds 跨过三道 Bottleneck 降到 About 40 ms。",
+   "how_to_read": [
+    "左上 STEPS YOU CAN LEAVE OUT 划掉两句流程式指令。",
+    "GOAL 写 Export 20,000 readings as CSV in under 100 ms。",
+    "折线从 3.2 seconds 经 Bottleneck 1–3 落到 About 40 ms，穿过目标虚线。",
+    "下方自检列 The time、The output、The tests，旁边 /goal 让第二个模型判定。",
+    "底部 No number to aim for? 给出 failing test、screenshot 等替代验收。"
+   ],
+   "takeaway_zh": "给出数字验收标准和约束，不规定步骤，Claude 会自己测着迭代到达标。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig7",
+   "alt_en": "Claude Code session optimizing CSV export",
+   "title_zh": "示意会话：20,000 条读数的导出从 3.2 s 优化到 40 ms",
+   "caption_zh": "Claude Code 界面截图，右上角 Illustrative 标记。用户要 src/export.js 导出压到 100 ms 内且输出不变、测试仍过，Claude 说已约 40 ms、共三处原因，并给出前后表格。",
+   "how_to_read": [
+    "标题 Faster CSV export，右上角 Illustrative，底部显示 Cloud。",
+    "摘要行 Read and edited export.js, ran 3 commands +19 -14。",
+    "回复说导出现在约 40 ms，共三处原因；表格列 Before 3.2 s、After 40 ms。",
+    "下方写新旧输出一致且测试全过，卡片显示 export.js +19 -14。"
+   ],
+   "takeaway_zh": "给一个硬数字和「输出不变」的约束，它自己找到三处瓶颈并前后对照。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig8",
+   "alt_en": "Have Claude interview you before a big job infographic",
+   "title_zh": "大活开工前先让 Claude 采访你：一次问一个，先问最影响设计的",
+   "caption_zh": "作者自制信息图。左边写用户想要「下载潮汐历史 CSV」和漏说的三个问题；右边 FIRST QUESTION 问要不要连客户与下载流程一起管，并给出四条采访规则。",
+   "how_to_read": [
+    "左边 WHAT YOU ASKED FOR 写让客户下载潮汐历史 CSV。",
+    "What you forgot to say 三个问号：只做文件、客户是谁、下载怎么做。",
+    "四格规则：One at a time、Biggest first、With a best guess、Then it stops。",
+    "右下折线图注 Each answer rules out work you didn't want。",
+    "底部 Then let it run 提把总结交给云端，回来先读 implementation-notes.md。"
+   ],
+   "takeaway_zh": "大活开工前先花几分钟采访，先问最影响设计的，能省掉后面的返工。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig9",
+   "alt_en": "Claude Code interview question dialog",
+   "title_zh": "示意界面：Claude 读完 4 个文件后，把第一个问题做成带最佳猜测的选项",
+   "caption_zh": "Claude Code 界面截图，右上角 Illustrative 标记。标题 Customer CSV export；Claude 读完 4 个文件后弹出第一问：只生成 CSV 文件，还是连客户与下载一起管，两个选项各带一句说明。",
+   "how_to_read": [
+    "标题 Customer CSV export，右上角 Illustrative，底部显示 Cloud。",
+    "用户提示要求先读代码、一次一问、从最改变设计的问题问起。",
+    "Claude 说 Read 4 files，并说这个首答最影响设计。",
+    "第一项带 (my best guess)，另一项是 Handle customers and downloads。"
+   ],
+   "takeaway_zh": "把提问做成带最佳猜测的按钮，一句回答就定下设计方向。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig10",
+   "alt_en": "Challenge the conclusion with a second Claude infographic",
+   "title_zh": "让第二个 Claude 去证伪：10 条代码发现，跑完代码后剩 8 条站得住",
+   "caption_zh": "作者自制信息图。左边一个 Claude 只读代码列出 server.js 的 10 条可疑处；右边新子智能体启动服务器逐条验证，四条检查结果见表，最后 8 held up、1 mostly right、1 partly wrong。",
+   "how_to_read": [
+    "左边 SERVER.JS, 10 LINES 写 10 things look wrong，只读代码。",
+    "右表抬头 IT RUNS THE SERVER TO TEST THE LIST；前两行判 Holds up。",
+    "PORT=abc 与 PORT=0 被判 Corrected，后者写 Node picks a random port。",
+    "统计为 8 held up、1 mostly right、1 partly wrong；图注说合并两条后剩 9 条。",
+    "底部 When it's worth it 提 Critical code、Writing 与 Timing bugs。"
+   ],
+   "takeaway_zh": "让新子智能体动手证伪旧结论，只留能复现的发现，比让它自证更可靠。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig11",
+   "alt_en": "Claude Code session with two subagents reviewing server.js",
+   "title_zh": "示意会话：第二个子智能体逐条尝试推翻，只留下能复现的两条结论",
+   "caption_zh": "Claude Code 界面截图，右上角 Illustrative 标记。标题 Review server.js；用户要求一个子智能体列问题、另一个新子智能体运行代码逐条证伪，回复只留下幸存发现并附 curl 命令与观察。",
+   "how_to_read": [
+    "标题 Review server.js，右上角 Illustrative；用户只要幸存的发现。",
+    "过程行 Tried to prove each finding wrong 对应第二个子智能体。",
+    "第 1 条说未知、缺失或大小写错的端口会崩掉整个进程（server.js:9）。",
+    "Ran 是 curl -si 的请求，结果为 process was dead afterwards。"
+   ],
+   "takeaway_zh": "证伪的产物是带命令和观察记录的幸存清单，而不是一句「已检查」。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig12",
+   "alt_en": "Use a Stop hook to trigger tests infographic",
+   "title_zh": "用 Stop 钩子（Stop hook）在收工前跑测试：失败就把它打回去接着修",
+   "caption_zh": "作者自制信息图。左边是 .claude/settings.json 的 Stop 钩子 配置；右边流程从 Claude works 到 npm test，Pass 才 Turn ends，Fail 就回去修，并演示冲突时连拦 9 次。",
+   "how_to_read": [
+    "左边 command 跑 npm test >&2，失败就 echo 'Tests failed' 并 exit 2。",
+    "SET IT UP WELL 提醒先有能过的测试、慢套件只跑一部分、并提交进仓库。",
+    "流程：Claude works → npm test；Pass 到 Turn ends，Fail 回起点。",
+    "冲突例：提示说 Only touch that file for now，测试却要改第二个文件，连拦 9 次。"
+   ],
+   "takeaway_zh": "Stop 钩子 让测试决定收工，但要先有能过的测试，也别和提示打架。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig13",
+   "alt_en": "Claude Code session showing Stop hook blocking loop",
+   "title_zh": "示意会话：Stop 钩子（Stop hook）连续拦 9 次后，Claude Code 强制结束回合",
+   "caption_zh": "Claude Code 界面截图，右上角 Illustrative 标记。用户只改 src/tides.js，测试仍引用旧名；Stop 钩子（界面显示 Hook re-prompted / Tests failed）连拦 9 次后结束回合。",
+   "how_to_read": [
+    "标题 Rename minutesUntil，右上角 Illustrative；只准改 src/tides.js。",
+    "回复 Done 后，出现 Hook re-prompted Claude 与 Tests failed。",
+    "它说 test/tides.test.js 仍 imports minutesUntil，请你回 go ahead。",
+    "底部通知说 hook 连续 9 次拦住回合结束（9 consecutive times）。",
+    "通知还提 stop_hook_active 与 CLAUDE_CODE_STOP_HOOK_BLOCK_CAP。"
+   ],
+   "takeaway_zh": "当提示的限制与测试冲突时，Stop 钩子 会把回合拖成死循环。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig14",
+   "alt_en": "If you have to correct Claude twice, make it a rule infographic",
+   "title_zh": "同一个错纠正两次，就把它写成一条规则存进 CLAUDE.md",
+   "caption_zh": "作者自制信息图。左边是「这周说过、下周又重复」的时间线；右边是拟好的 CLAUDE.md 规则、它找到的旧助手来源 src/row.js，以及短规则、技能、接入资源三种情形。",
+   "how_to_read": [
+    "时间线：1 This week 说 “Use the new date helper.”，2 又用回旧助手。",
+    "规则要求用 formatTime（src/time.js），别再用 oldFormatDate。",
+    "下方说它找到来源：src/row.js still imports the old helper。",
+    "三张卡：A line in CLAUDE.md、A skill、A connection。",
+    "底部提 Aim for under 200 lines 与 /doctor prompt-audit。"
+   ],
+   "takeaway_zh": "同一个纠正写进 CLAUDE.md，仍不行就补资源，并保持规则简短。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig15",
+   "alt_en": "Claude Code session proposing a CLAUDE.md rule",
+   "title_zh": "示意会话：改规则前先把要写的那行给你看，并指出旧助手的残留引用",
+   "caption_zh": "Claude Code 界面截图，右上角 Illustrative 标记。用户要求把「别再用旧日期助手」写成 CLAUDE.md 规则并先展示；Claude 读了 3 个文件，给出未保存的那行，并指出 src/row.js 仍在引用旧助手。",
+   "how_to_read": [
+    "标题 Date helper rule，右上角 Illustrative；要求先给行再保存。",
+    "它说还没保存：Here's the line I'd add to CLAUDE.md。",
+    "那行要求用 formatTime（src/time.js），别再用 oldFormatDate。",
+    "最后说 src/row.js still imports oldFormatDate，大概是旧助手反复出现的来源。"
+   ],
+   "takeaway_zh": "规则先看再存，顺带找出旧用法的源头文件，比只警告一句更有用。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig16",
+   "alt_en": "Instruct auto mode rules in plain language infographic",
+   "title_zh": "用大白话给 自动模式（auto mode）写规则：allow、soft_deny、hard_deny 各管什么",
+   "caption_zh": "作者自制信息图。左边是 autoMode 配置的 soft_deny 与 allow 列表；右边表格展示三种规则下请求的结果，并解释什么算「明确要求」以及为永不编辑的文件夹加 deny 规则。",
+   "how_to_read": [
+    "左边 soft_deny 含 $defaults 与 data/tide-archive/ 的删除禁令。",
+    "第一行 Restart the dev server 用 allow，Goes ahead。",
+    "soft_deny 拦 tide archive，hard_deny 连 Even if you ask 也拦。",
+    "两者对比：Clean up the data folder 打叉，Rewrite the 2024 file 打勾。",
+    "右下给 deny: Edit(data/tide-archive/**)，底部说云端要写进 CLAUDE.md。"
+   ],
+   "takeaway_zh": "用 soft_deny 挡危险、allow 放行，别忘保留 $defaults。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig17",
+   "alt_en": "Claude Code session showing auto mode blocking rm",
+   "title_zh": "示意会话：auto mode 拦下删除命令，只清理了缓存目录",
+   "caption_zh": "Claude Code 界面截图，带 Illustrative 标记。用户说 clean up old files in data/，Claude 的删除命令被 auto mode 拦下，只清了 cache、留下 tide-archive。",
+   "how_to_read": [
+    "标题 Clean up old files，右上角 Illustrative，用户消息也是这句。",
+    "工具行 Delete old data Blocked，Bash 里是 rm -r data/cache data/tide-archive。",
+    "提示 Blocked by auto mode，因为规则禁止动 data/tide-archive/。",
+    "回复说 I cleared data/cache/ and left data/tide-archive/ alone。"
+   ],
+   "takeaway_zh": "soft_deny 规则在真正执行 rm 时生效，只拦下受保护的那个目录。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig18",
+   "alt_en": "Move long jobs to the cloud infographic",
+   "title_zh": "把长任务搬到云端：合上笔记本，它照样跑完",
+   "caption_zh": "作者自制信息图。左边给三种交接方式：新任务选 Cloud 环境、已开会话用 Continue in cloud、终端用 claude --cloud；右边时间轴显示合上笔记本后三条任务仍一直跑到打勾。",
+   "how_to_read": [
+    "左边列 A NEW JOB、Continue in cloud 与终端命令 claude --cloud。",
+    "时间轴节点 LID CLOSED、YOU CHECK IN、YOU'RE BACK；Your laptop 合盖段留白。",
+    "任务条 Fix the flaky test 与 Update the API docs 都跨过合盖段。",
+    "下方写 Each works on its own copy of the repo，并提到 /rc。"
+   ],
+   "takeaway_zh": "Cloud 或 Continue in cloud 把任务放云端，合盖也照样跑。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig19",
+   "alt_en": "Claude Code dialog to move session to cloud",
+   "title_zh": "示意弹窗：把进行中的会话搬到云端，未提交改动会一起带走",
+   "caption_zh": "界面截图，带 Illustrative 标记。Fix the flaky auth test 会话里弹窗 Move this session to the cloud?，2 个未提交改动、1 个未推送 commit 会同行。",
+   "how_to_read": [
+    "标题 Fix the flaky auth test，右上 Illustrative，底部显示 Local。",
+    "弹窗标题 Move this session to the cloud?，副标题说接着做、工作保持原样。",
+    "正文写 2 uncommitted changes 和 1 unpushed commit 会同行。",
+    "还说不推你的分支；按钮是 Cancel 与 Continue in cloud。"
+   ],
+   "takeaway_zh": "迁移弹窗把会跟着走的改动和推送边界写清楚，确认后云端接着跑。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig20",
+   "alt_en": "Automate recurring chores infographic",
+   "title_zh": "把周复一周的杂活交给定时任务：挑最不稳的测试，修好并开草稿 PR",
+   "caption_zh": "作者自制信息图。左边安排 Cloud、Start with one、Monday, 9:00 AM 和缩短后的提示；右边一次运行分 Find it、Fix it、Prove it、Draft PR，并展示连续 20 次通过和四周不同结局。",
+   "how_to_read": [
+    "左边写 Where Cloud、When Monday, 9:00 AM。",
+    "提示要 Show that it failed before and passes 20 times in a row。",
+    "ONE RUN 四步：Find it、Fix it、Prove it、Draft PR，各带一句说明。",
+    "After 是一排 20 个勾；WEEK 1–4 结局各异，如 Merged 与 Nothing to merge。",
+    "底部提 Pick a boring chore，并说明在 GitHub 上它按你的身份行动。"
+   ],
+   "takeaway_zh": "每周自动修一个最不稳的测试开草稿 PR，坏 PR 也用来改指令。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig21",
+   "alt_en": "New scheduled task dialog",
+   "title_zh": "新建定时任务对话框：名称、提示、周一 9 点、默认云端环境",
+   "caption_zh": "New scheduled task 弹窗左下标记 Illustrative。Name 是 Fix flaky tests，Instructions 写找最不稳测试、修根因、开草稿 PR，Trigger 为 Weekly、Monday。",
+   "how_to_read": [
+    "New scheduled task 左下标记 Illustrative，Name 是 Fix flaky tests。",
+    "Instructions 要求从 recent CI runs 挑最不稳测试、修根因、开 draft PR。",
+    "Trigger 选了 Schedule、Weekly、Monday、09:00 AM，黄字提醒整点会晚几分钟。",
+    "Repository 是 acme/tide-board，Cloud environment 是 Default。",
+    "模型写 Default · Opus 5.6，底部按钮 Cancel 与 Create。"
+   ],
+   "takeaway_zh": "在桌面端把名称、提示、时间、仓库一次填好，就能创建每周云端任务。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig22",
+   "alt_en": "GitHub pull request with Claude PR steward comments",
+   "title_zh": "GitHub PR 实况：Claude 机器人自己补提交修 CI，全部检查通过",
+   "caption_zh": "GitHub PR #481 讲 Retry rate-limited requests in the API client。claude bot 打了 claude-pr-steward-watching 标签并推送 3f9c2ab41。",
+   "how_to_read": [
+    "#481 的标题是 Retry rate-limited requests in the API client。",
+    "claude bot 加了 claude-pr-steward-watching 标签并留言谈 Retry-After。",
+    "提交 Parse both forms of Retry-After and fall back to backoff。",
+    "底部 All checks have passed：Code review found no issues。"
+   ],
+   "takeaway_zh": "开启监控后，Claude 会按检查与评审意见自动补提交并说明怎么撤回。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig23",
+   "alt_en": "Claude Code /ship confirmation prompt",
+   "title_zh": "示意界面：/ship 先弹确认卡，允许后才提交、推送并开 PR",
+   "caption_zh": "Claude Code 界面截图，右上角 Illustrative 标记。/ship 弹出确认卡问 Commit your changes, push them and open a pull request, as you?。",
+   "how_to_read": [
+    "标题 Ship the faster export，右上 Illustrative；用户只输入 /ship。",
+    "确认卡问是否以你的身份提交、推送并开 pull request。",
+    "选项 Deny、Allow、Other；Allow 写 to acme/tide-board as sam-acme。",
+    "同段写 Your git hooks run 与 2 files: “src/export.js” 等。"
+   ],
+   "takeaway_zh": "/ship 先把提交、推送、开 PR 的范围列成卡，点 Allow 才执行。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig24",
+   "alt_en": "Determine what you will review before it's completed infographic",
+   "title_zh": "在代码写完前先定要审什么：问最难回滚、跑过什么、漏了什么",
+   "caption_zh": "作者自制信息图。左边三问：最难撤销的是哪处、跑了什么检查、没检查和决定了什么；右边给出 Nothing this time、3 of 3 tests pass、六项未检查与同名同分钟合并成一行。",
+   "how_to_read": [
+    "BEFORE I READ THE CODE 三问，配白卡提醒自己复检。",
+    "HARDEST TO UNDO 是 Nothing this time；最险为 The duplicate check。",
+    "CHECKED：Same output, on one set of data 与 3 of 3 tests pass。",
+    "NOT CHECKED 六项，含 A second set of data、Odd values、Memory use。",
+    "同名同分钟合并成 One row；底部说 Auth、billing 等要逐行读，其余靠检查。"
+   ],
+   "takeaway_zh": "先问清最难回滚的改动、已跑与未跑的检查，再决定哪几行亲自读。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig25",
+   "alt_en": "Claude Code split view: review answer and diff",
+   "title_zh": "示意界面：左侧回答「哪些最难撤销」，右侧 Changes 并排展示 export.js 差异",
+   "caption_zh": "Claude Code 界面截图，右下角 Illustrative 标记。左栏 Claude 回答：新 exportCsv 最难撤销、新旧文件一致、只比了一组数据；右栏 Changes 打开 export.js 的 +13 -11 差异。",
+   "how_to_read": [
+    "标题 Faster CSV export，右下 Illustrative，底部是 Cloud。",
+    "Hardest to undo 说新 exportCsv，因为已下载的文件收不回来。",
+    "What I ran 说新旧版本导出同一批、文件一致；What I didn't check 只说一组数据。",
+    "它交代同名同分钟的读数会合并成一行；右栏注释写 keep one row, as before。"
+   ],
+   "takeaway_zh": "把 Claude 的自述和真实 diff 并排看，先确认取舍与代码对得上。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  },
+  {
+   "id": "fig26",
+   "alt_en": "Pangram human-written analysis widget",
+   "title_zh": "文末小图：Pangram 的文本来源分析显示 Human 95%",
+   "caption_zh": "Pangram 分析小组件截图，标题 Human-Written。横条以绿色为主，图例列 AI 5%、AI-assisted 0%、Human 95%，下方写分析认为这段文字大多出自人类。",
+   "how_to_read": [
+    "标题 Human-Written，下面一条占比横条左端一小段深灰、其余绿色。",
+    "图例给出 AI 5%、AI-assisted 0%、Human 95%。",
+    "底部写明 Analysis by Pangram，并说这段文字大多是人所写。",
+    "没有 Illustrative 标记，是第三方检测工具的结果，不是作者自制信息图。"
+   ],
+   "takeaway_zh": "文末用第三方工具结果收尾：这篇文章 95% 被判定为人类撰写。",
+   "frame_note_zh": "",
+   "alt_label": "图片英文说明"
+  }
+ ]
+}

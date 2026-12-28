@@ -1,6 +1,6 @@
 # blog-xiuerhuahuazi
 
-个人站点：**双语精读** + **技术手记**。纯静态页面：主体 Python 生成，46 篇精读由共享的 Node 构建器 `tools/reader-build/`（只用内置模块）在 build 时用同一套模板 / CSS / JS 渲染。没有 CDN 或浏览器端第三方脚本；数学公式使用锁定版本的构建时 KaTeX；统计由 `src/site.json` 的 `analytics.code` 控制，设为空即关闭；开启时只加载一份 GoatCounter 脚本。直接托管在 GitHub Pages。
+个人站点：**双语精读** + **技术手记**。纯静态页面：主体 Python 生成，47 篇精读由共享的 Node 构建器 `tools/reader-build/`（只用内置模块）在 build 时用同一套模板 / CSS / JS 渲染。没有 CDN 或浏览器端第三方脚本；数学公式使用锁定版本的构建时 KaTeX；统计由 `src/site.json` 的 `analytics.code` 控制，设为空即关闭；开启时只加载一份 GoatCounter 脚本。直接托管在 GitHub Pages。
 
 线上地址：<https://xiuerhuahuazi.github.io/blog-xiuerhuahuazi/>
 
@@ -15,7 +15,7 @@ src/
     readers/<slug>/media/   精读媒体（外置，cloud 版）
     readers_curated.json    精读策展：分类、一句话导读、本期精读（首页主推）
     reader_journeys.json    问题式选读路线、接读指向、本站实质更新
-    reader_descriptions.json 精读 meta description（46 条）
+    reader_descriptions.json 精读 meta description（47 条）
     reader_notes.json       读后笔记（build 时注入精读页）
   static/                   构建时原样复制到 dist/
     assets/site.css|js      全站样式与交互
@@ -72,7 +72,7 @@ python3 -m unittest discover -s tests -v
 python3 tools/check_math_layout.py --browser /path/to/chromium
 ```
 
-`build.py` 会先清空 `dist/`，复制 `src/static/`，再用共享构建器把 46 篇精读从 `src/content/readers/<slug>/data` 渲染到 `dist/readers/<slug>/`（媒体从 `media/` 复制），最后写页面。**精读不再是入库的成品 HTML**；catalog 的 pairs/words/chars 在渲染后从页面里算出。
+`build.py` 会先清空 `dist/`，复制 `src/static/`，再用共享构建器把 47 篇精读从 `src/content/readers/<slug>/data` 渲染到 `dist/readers/<slug>/`（媒体从 `media/` 复制），最后写页面。**精读不再是入库的成品 HTML**；catalog 的 pairs/words/chars 在渲染后从页面里算出。
 
 需要 Python 3.12+ 与 Node 22.12+。首次及依赖变更后运行 `npm ci --ignore-scripts`（KaTeX 仅构建使用，CSS/字体本地部署）。
 
@@ -117,7 +117,7 @@ python3 tools/build.py
 
 `build.py` 做的事：
 
-1. 用 `tools/reader-build/build.mjs` 对 46 篇数据各渲染一次（模板 / style / app 一份，`dist/assets/reader/` 共享 CSS/JS 外链，不再逐页内联）；
+1. 用 `tools/reader-build/build.mjs` 对 47 篇数据各渲染一次（模板 / style / app 一份，`dist/assets/reader/` 共享 CSS/JS 外链，不再逐页内联）；
 2. 通过显式模板插槽生成外壳、SEO 与可选读后笔记，直接写到 `dist`；
 3. 使用 Node 返回的结构化统计生成书架，不解析页面文案。
 

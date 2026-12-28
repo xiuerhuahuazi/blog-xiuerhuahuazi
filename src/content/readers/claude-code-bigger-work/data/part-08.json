@@ -1,0 +1,118 @@
+{
+ "id": "s8",
+ "num": "08",
+ "level": 2,
+ "head_en": "In plain language, instruct auto mode on what it can and can't do",
+ "head_zh": "用大白话告诉自动模式：它能做什么、不能做什么",
+ "gist_zh": "自动模式会自己决定动作，所以要用平常话告诉它边界。soft_deny 拦的是「通常别做、但可以特批」的事，hard_deny 不可覆盖；对于你永远不想被改的文件夹，还要再加一条权限层的 deny 规则，因为自动模式一般不会拿这些规则去检查项目内的文件编辑。",
+ "blocks": [
+  {
+   "t": "p",
+   "s": [
+    [
+     "If you're using auto mode (which decides actions on its own, and which you pick in the mode selector under the prompt box), you should inform it in plain language (like a new team member) about what it can and cannot do.",
+     "如果你在用自动模式（它自己决定采取哪些动作，可以在提示框下方的模式选择器里选到），你应该像对待一位新同事那样，用平实的语言告诉它：什么能做，什么不能做。"
+    ],
+    [
+     "For example, it doesn't know that you can't replace one of your project's folders.",
+     "比方说，它并不知道你项目里的某个文件夹是不能替换的。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig16"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "You use soft_deny to instruct auto mode about what it should not do, and allow for common actions it often gets stuck on.<sup class='tn' data-note='N7'>7</sup>",
+     "你用 soft_deny 告诉自动模式哪些事不该做，用 allow 放行那些它经常卡住的常见操作。<sup class='tn' data-note='N7'>7</sup>"
+    ],
+    [
+     "Soft rules are overridable upon request for that specific action.",
+     "软规则在针对那一个具体动作提出请求时可以被覆盖。"
+    ],
+    [
+     "Hard rules (hard_deny) are not overridable.",
+     "硬规则（hard_deny）则不可覆盖。"
+    ]
+   ]
+  },
+  {
+   "t": "code",
+   "text": "{\n  \"autoMode\": {\n    \"soft_deny\": [\n      \"$defaults\",\n      \"Deleting or rewriting anything under data/tide-archive/\"\n    ],\n    \"allow\": [\n      \"$defaults\",\n      \"Restarting the harbor-log dev server on port 4000\"\n    ]\n  }\n}",
+   "label_zh": "示例：autoMode 的 soft_deny 与 allow 列表",
+   "note_zh": "译者说明：放进 ~/.claude/settings.json；$defaults 表示保留内置默认规则。"
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "<b>Good to know: </b>always include \"$defaults\" in your lists so that you don't override the default behavior.",
+     "<b>实用提示：</b>请始终在列表里带上 \"$defaults\"，这样才不会把默认行为整个覆盖掉。"
+    ],
+    [
+     "Configure it in your ~/.claude/settings.json (not your project's settings.json, which it ignores).",
+     "把它配置在 ~/.claude/settings.json 里（不是项目里的 settings.json——那个会被忽略）。"
+    ],
+    [
+     "Both the desktop app and the terminal take it from there.",
+     "桌面应用和终端都从这里读取配置。"
+    ],
+    [
+     "A cloud session can't, as it runs on another machine, so there you'd need to write down the rule in the CLAUDE.md at the root of your repo, just as a normal sentence.",
+     "云会话读不到它，因为云会话跑在另一台机器上；所以你得把规则写成一句普通的话，写进仓库根目录的 CLAUDE.md 里。"
+    ],
+    [
+     "Auto mode takes that into account as well.",
+     "自动模式也会把 CLAUDE.md 里的这句话考虑进去。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Finally, if there's a folder that you never want edited, you probably don't want to rely on soft_deny alone.",
+     "最后，如果有哪个文件夹是你永远不希望被改动的，你大概不该只靠 soft_deny。"
+    ],
+    [
+     "Auto mode usually approves file edits inside your project without checking these rules.",
+     "自动模式审批项目内的文件编辑时，通常不会拿这些规则来检查。"
+    ],
+    [
+     "Add a permissions deny rule as well, like Edit(data/tide-archive/**) and commit it in your repo's .claude/settings.json so that cloud sessions with that repo get it too.",
+     "再补一条权限层的拒绝规则，比如 Edit(data/tide-archive/**)，并提交进仓库的 .claude/settings.json，这样连着这个仓库的云会话也能拿到它。"
+    ],
+    [
+     "Keep the soft_deny rule, since it covers shell commands such as rm.",
+     "soft_deny 那条规则要保留，因为它管的是 rm 之类的 shell 命令。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "In the terminal, you can also configure it on the Auto mode tab under /permissions, or use <a data-link='L14'>/auto-mode-setup</a> to get a first draft.",
+     "在终端里，你也可以在 /permissions 下的 Auto mode 标签页里配置，或者用 <a data-link='L14'>/auto-mode-setup</a> 先拿到一份初稿。"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "s": [
+    [
+     "Read more about <a data-link='L14'>configuring auto mode</a>.",
+     "更多内容见<a data-link='L14'>配置自动模式</a>。"
+    ]
+   ]
+  },
+  {
+   "t": "fig",
+   "fig": "fig17"
+  }
+ ]
+}
