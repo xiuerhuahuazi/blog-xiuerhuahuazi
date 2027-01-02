@@ -1,0 +1,201 @@
+{
+  "links": [
+    {
+      "id": "L1",
+      "anchor_en": "Platform spend limits",
+      "anchors_zh": [
+        "平台支出限额"
+      ],
+      "url": "https://developers.openai.com/api/docs/guides/spend-limits",
+      "site": "developers.openai.com",
+      "title_en": "Spend limits",
+      "title_zh": "平台支出限额",
+      "what_zh": "按组织、项目或 API 密钥设置的平台支出限制，作用范围和重置周期都比一张工单更大。",
+      "why_zh": "把团队一个月的开销和单张工单的重试资格分开考虑，预算才有清楚的归属。",
+      "tier": "背景",
+      "order": 1
+    },
+    {
+      "id": "L2",
+      "anchor_en": "OpenAI Cookbook checkout",
+      "anchors_zh": [
+        "OpenAI Cookbook 仓库"
+      ],
+      "url": "https://github.com/openai/openai-cookbook",
+      "site": "github.com",
+      "title_en": "OpenAI Cookbook",
+      "title_zh": "OpenAI 示例仓库",
+      "what_zh": "官方教程与示例代码的仓库。本文的控制器、测试、依赖锁文件与两幅插图都可以从这里追溯。",
+      "why_zh": "先了解示例在仓库中的位置，便于对照同一个版本的文档、脚本及授权声明。",
+      "tier": "背景",
+      "order": 2
+    },
+    {
+      "id": "L3",
+      "anchor_en": "Python controller",
+      "anchors_zh": [
+        "Python 控制器"
+      ],
+      "url": "https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/responses/run_budget/controller.py",
+      "site": "github.com",
+      "title_en": "Python controller",
+      "title_zh": "预算控制器源码",
+      "what_zh": "从 RateCard.ceiling 到 RunBudget.reserve、settle 和 block，展示预留、记账与暂停的完整状态变化。",
+      "why_zh": "重点看锁内的比较符号、句柄何时失效，以及结算金额高于预留额时如何保留已知支出。",
+      "tier": "必读",
+      "order": 3
+    },
+    {
+      "id": "L4",
+      "anchor_en": "uv",
+      "anchors_zh": [
+        "uv"
+      ],
+      "url": "https://docs.astral.sh/uv/",
+      "site": "docs.astral.sh",
+      "title_en": "uv documentation",
+      "title_zh": "uv 使用手册",
+      "what_zh": "解释 uv 如何在项目目录内运行命令，并根据项目声明与锁文件安装相应的解释器和依赖项。",
+      "why_zh": "首次离线演示仍可能下载依赖。先分清环境准备与模型调用，便于排查第一次执行失败。",
+      "tier": "可选",
+      "order": 4
+    },
+    {
+      "id": "L5",
+      "anchor_en": "examples/responses/run_budget",
+      "anchors_zh": [
+        "examples/responses/run_budget"
+      ],
+      "url": "https://github.com/openai/openai-cookbook/tree/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/responses/run_budget",
+      "site": "github.com",
+      "title_en": "Run budget example",
+      "title_zh": "示例项目目录",
+      "what_zh": "同一版本的说明、实现、测试与环境配置放在一起，可以直接核对文件名和运行目录。",
+      "why_zh": "对照 README 中的命令和测试用例，避免用不同版本的代码解释相同的金额。",
+      "tier": "必读",
+      "order": 5
+    },
+    {
+      "id": "L6",
+      "anchor_en": "count the input tokens",
+      "anchors_zh": [
+        "统计输入词元数"
+      ],
+      "url": "https://developers.openai.com/api/docs/guides/token-counting",
+      "site": "developers.openai.com",
+      "title_en": "Counting tokens",
+      "title_zh": "预先统计词元",
+      "what_zh": "说明在生成前统计实际输入词元数的办法，帮助应用按即将发送的请求准备预算。",
+      "why_zh": "当工具、指令或历史消息改变时，先找出哪些内容进入输入，再决定能否复用旧的统计值。",
+      "tier": "必读",
+      "order": 6
+    },
+    {
+      "id": "L7",
+      "anchor_en": "model",
+      "anchors_zh": [
+        "模型"
+      ],
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "site": "developers.openai.com",
+      "title_en": "GPT-6.3 Astra",
+      "title_zh": "在线示例使用的模型",
+      "what_zh": "原文在线算例所引用的模型说明，便于核对服务提供的功能、输入限制及可用选项。",
+      "why_zh": "阅读时注意离线脚本使用的是虚构模型。若要运行在线示例，务必另行核对当前模型支持情况。",
+      "tier": "可选",
+      "order": 7
+    },
+    {
+      "id": "L8",
+      "anchor_en": "pricing",
+      "anchors_zh": [
+        "价格",
+        "API 定价"
+      ],
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "site": "developers.openai.com",
+      "title_en": "Pricing",
+      "title_zh": "API 费率说明",
+      "what_zh": "列出模型和服务类别的计费信息。本文保留原稿写明日期的历史费率，读者运行前可在这里重新核对。",
+      "why_zh": "把计价单位统一为每百万词元，再对齐模型、服务层级和缓存类型，避免把不同条件的报价相加。",
+      "tier": "必读",
+      "order": 8
+    },
+    {
+      "id": "L9",
+      "anchor_en": "cache lifetime",
+      "anchors_zh": [
+        "缓存保留时间",
+        "30 分钟缓存写入费率"
+      ],
+      "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+      "site": "developers.openai.com",
+      "title_en": "Prompt caching",
+      "title_zh": "提示缓存",
+      "what_zh": "解释输入复用与缓存保留方式。示例按普通输入、命中缓存和写入缓存分别计算。",
+      "why_zh": "比较预留阶段采用的最高输入单价和结算阶段采用的用量明细，理解两次金额为什么有差异。",
+      "tier": "背景",
+      "order": 9
+    },
+    {
+      "id": "L10",
+      "anchor_en": "automatic retry",
+      "anchors_zh": [
+        "自动重试"
+      ],
+      "url": "https://github.com/openai/openai-python#retries",
+      "site": "github.com",
+      "title_en": "OpenAI Python library · Retries",
+      "title_zh": "Python SDK 的自动重试",
+      "what_zh": "Python 客户端重试设置的说明。客户端在遇到某些故障时，可能在一次应用层调用内部再次发送请求。",
+      "why_zh": "阅读 max_retries 的行为，结合超时示例，区分应用自行控制的重试和客户端发起的重复请求。",
+      "tier": "背景",
+      "order": 10
+    },
+    {
+      "id": "L11",
+      "anchor_en": "concurrency test",
+      "anchors_zh": [
+        "并发测试"
+      ],
+      "url": "https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/responses/run_budget/test_controller.py",
+      "site": "github.com",
+      "title_en": "Budget controller tests",
+      "title_zh": "控制器回归测试",
+      "what_zh": "用离线数据模拟临界余额、超时、重复结算、并发请求以及异常用量等情形。",
+      "why_zh": "先看同时在途的两笔请求。一笔费用不明时，另一笔能否照常结算，比只看成功流程更能检验设计。",
+      "tier": "必读",
+      "order": 11
+    },
+    {
+      "id": "L12",
+      "anchor_en": "Costs API",
+      "anchors_zh": [
+        "费用 API"
+      ],
+      "url": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage/methods/costs",
+      "site": "developers.openai.com",
+      "title_en": "Costs API",
+      "title_zh": "按日核对成本",
+      "what_zh": "费用汇总接口提供按时间范围检查成本的入口，应用可以用它核对一段时间内的实际支出。",
+      "why_zh": "汇总账单适合事后核对。单次请求发出前的即时限制仍由应用维护，两个时间尺度各有用途。",
+      "tier": "可选",
+      "order": 12
+    },
+    {
+      "id": "L13",
+      "anchor_en": "data controls",
+      "anchors_zh": [
+        "数据控制说明"
+      ],
+      "url": "https://developers.openai.com/api/docs/guides/your-data",
+      "site": "developers.openai.com",
+      "title_en": "Data controls",
+      "title_zh": "数据控制说明",
+      "what_zh": "解释不同端点的数据处理和保留选项，帮助查清 store 参数对指定请求的实际作用。",
+      "why_zh": "判断数据保留范围时，需分清应用记录、平台功能和请求参数，不能从一个布尔值推断全部行为。",
+      "tier": "可选",
+      "order": 13
+    }
+  ]
+}

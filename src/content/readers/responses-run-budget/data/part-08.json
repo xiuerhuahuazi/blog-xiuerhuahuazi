@@ -1,0 +1,139 @@
+{
+  "id": "s8",
+  "num": "08",
+  "level": 2,
+  "head_en": "Check a live request",
+  "head_zh": "核对一次在线请求",
+  "gist_zh": "这一节改用另一组单价。下文的报价日期要和数字一起读，在线命令会产生实际费用。只想验证逻辑可以直接跳到末节。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Use <code>examples/responses/run_budget</code> for the remaining commands.",
+          "余下命令都在 <code>examples/responses/run_budget</code> 目录下运行。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Check <a data-link='L8'>API pricing</a> against <code>STANDARD</code> in the script before using <code>--confirm-rates</code>.",
+          "使用 <code>--confirm-rates</code> 前，先把 <a data-link='L8'>API 定价</a>与脚本中的 <code>STANDARD</code> 逐项比对。"
+        ],
+        [
+          "The sample uses <code>gpt-6.3-astra</code> on the default tier.",
+          "这个示例使用默认服务层级的 <code>gpt-6.3-astra</code>。"
+        ],
+        [
+          "The controller uses the <a data-link='L9'>30-minute cache-write rate</a> as its highest input price when reserving funds.",
+          "预留资金时，控制器将 <a data-link='L9'>30 分钟缓存写入费率</a>作为最高输入单价。"
+        ],
+        [
+          "The fictional ticket is below the caching threshold, so expect ordinary input charges.",
+          "虚构工单的长度低于缓存门槛，所以预计输入按普通费率计费。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "On December 23, 2026, the corresponding prices in USD per million tokens were $8 for ordinary input, $0.40 for cached input, $10 for cache writes, and $40 for output.<sup class='tn' data-note='N7'>7</sup>",
+          "2026 年 12 月 23 日，对应的每百万词元美元单价为普通输入 8 美元、缓存读取 0.40 美元、缓存写入 10 美元、输出 40 美元。<sup class='tn' data-note='N7'>7</sup>"
+        ],
+        [
+          "If your rates differ, skip the live command until you've updated the card and tests.",
+          "如果你适用的费率不同，在更新费率表和测试之前请跳过在线命令。"
+        ],
+        [
+          "The flag records your confirmation for this invocation only.",
+          "这个选项只记录你对本次调用的确认。"
+        ],
+        [
+          "The script doesn't fetch prices.",
+          "脚本不会自行获取价格。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Set <code>OPENAI_API_KEY</code> in your environment.",
+          "在环境中设置 <code>OPENAI_API_KEY</code>。"
+        ],
+        [
+          "The live command sends the fictional ticket for a token count and makes one paid generation with at most 100 counted input tokens and 256 output tokens.",
+          "在线命令会发送虚构工单来统计词元数，随后发起一次付费生成，计入的输入词元最多 100 个，输出词元最多 256 个。"
+        ],
+        [
+          "At these rates the reservation is at most $0.01124.<sup class='tn' data-note='N8'>8</sup>",
+          "按这些费率计算，最多需要预留 0.01124 美元。<sup class='tn' data-note='N8'>8</sup>"
+        ],
+        [
+          "This estimate excludes other costs and doesn't enforce an account spending limit.",
+          "这项估算不含其他费用，也无法限制整个账户的支出。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "If you use a SOCKS proxy, add <code>--with socksio</code> immediately before <code>python controller.py</code> in the live command.",
+          "如果你使用 SOCKS 代理，请在在线命令的 <code>python controller.py</code> 前紧挨着加上 <code>--with socksio</code>。"
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "在线命令会发起付费请求",
+      "note_zh": "译者说明　仅供阅读。本页没有运行这条命令。请先核对当前费率和账户设置。",
+      "text": "uv run --no-env-file --python 3.14 --locked python controller.py --live --confirm-rates"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Look for <code>mode</code> set to <code>live</code>, a reply mentioning ORD-42 and Friday, and <code>second_request</code> set to <code>blocked</code>.",
+          "查看 <code>mode</code> 是否为 <code>live</code>，回复是否提及 ORD-42 和星期五，以及 <code>second_request</code> 是否为 <code>blocked</code>。"
+        ],
+        [
+          "This run sets the budget to one maximum reservation.",
+          "本次运行的预算只够预留一次最高费用。"
+        ],
+        [
+          "A second identical request can't fit after any positive spend.",
+          "只要实际花费大于零，余额就不足以支持第二次相同请求。"
+        ],
+        [
+          "The offline example has different prices and usage.",
+          "离线示例采用的价格和用量均与此不同。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "If you see an error, check usage before you rerun the script.",
+          "如果看到报错，先核对用量，再重新运行脚本。"
+        ],
+        [
+          "A timeout can leave a paid request in progress.",
+          "发生超时后，付费请求可能还在进行。"
+        ],
+        [
+          "Each invocation starts a fresh in-memory budget.",
+          "每次运行脚本都会在内存中新建一份预算。"
+        ],
+        [
+          "The script creates no files or remote resources that require cleanup.",
+          "脚本不会创建需要清理的文件或远程资源。"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "s5",
+  "num": "05",
+  "level": 2,
+  "head_en": "Connect the controller to the Responses API",
+  "head_zh": "把控制器接到 Responses API",
+  "gist_zh": "计数和生成要用同一份输入。重试需要单独申请预算，所以示例把客户端的自动重试次数设为零。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "The <a href='#s-s8'>live example</a> uses a separate rate card, <code>STANDARD</code>.",
+          "<a href='#s-s8'>在线示例</a>使用另一张费率表 <code>STANDARD</code>。"
+        ],
+        [
+          "Before making a paid request, check its <a data-link='L7'>model</a>, <a data-link='L8'>pricing</a> and <a data-link='L9'>cache lifetime</a>.",
+          "发起付费请求前，先核对所用<a data-link='L7'>模型</a>、<a data-link='L8'>价格</a>和<a data-link='L9'>缓存保留时间</a>。"
+        ],
+        [
+          "The live command requires <code>OPENAI_API_KEY</code> and explicit rate confirmation.",
+          "在线命令要求设置 <code>OPENAI_API_KEY</code> 并明确确认费率。"
+        ],
+        [
+          "It sets the budget to one maximum reservation and makes at most one paid generation.",
+          "它把预算设为一次请求的最高预留额，最多执行一次付费生成。"
+        ],
+        [
+          "The <code>--budget-usd</code> option works only offline.",
+          "<code>--budget-usd</code> 选项仅在离线模式下生效。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "In this excerpt, <code>request(rates)</code> supplies the same model, input and reasoning settings to both calls.",
+          "这段代码用 <code>request(rates)</code> 给两次调用传入相同的模型、输入和推理设置。"
+        ],
+        [
+          "Pass <code>max_output_tokens</code> only when generating the reply, using the same limit you priced in the reservation.",
+          "只在生成回复时传入 <code>max_output_tokens</code>，数值与计算预留额时采用的输出上限保持一致。"
+        ],
+        [
+          "The controller creates its client with <code>max_retries=0</code> so an <a data-link='L10'>automatic retry</a> can't start a second generation under one reservation.<sup class='tn' data-note='N5'>5</sup>",
+          "控制器创建客户端时设定 <code>max_retries=0</code>，防止<a data-link='L10'>自动重试</a>在同一笔预留下启动第二次生成。<sup class='tn' data-note='N5'>5</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "把计数、预留与生成接起来",
+      "note_zh": "译者说明　这段代码只展示调用顺序，不能接在前面的离线会话里直接运行。完整定义见 controller.py。",
+      "text": "responses = client.responses\ncount = responses.input_tokens.count(**request(rates)).input_tokens\nhold = budget.reserve(rates.ceiling(count))\nreply = responses.create(\n    **request(rates),\n    max_output_tokens=rates.output_limit,\n    service_tier=\"default\",\n    store=False,\n)"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The two drafts have identical inputs, so the controller can reuse the count.",
+          "两稿的输入完全相同，控制器因此可以复用计数结果。"
+        ],
+        [
+          "If you ask for a revision and include the first draft in the next prompt, count the new input before reserving funds.",
+          "如果要求模型修改第一稿，并把第一稿放进下一条提示，就要在预留资金前重新统计新输入。"
+        ],
+        [
+          "Do the same whenever instructions, tools or history change.",
+          "只要指令、工具或历史记录发生变化，都要重新计数。"
+        ]
+      ]
+    }
+  ]
+}

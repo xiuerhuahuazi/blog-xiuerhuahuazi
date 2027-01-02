@@ -1,0 +1,83 @@
+{
+  "title_en": "Build a per-run spending controller with the Responses API",
+  "title_zh": "用 Responses API 给每张工单设预算上限",
+  "subtitle_zh": "两美分的预算，第一稿只花了一美分。借助 Responses API 的示例，看看第二稿为什么可能被拦下，以及一次超时会怎样改变这笔账。",
+  "source_url": "https://developers.openai.com/cookbook/examples/responses/run_budget/readme",
+  "published": "2026-08-17",
+  "org_en": "OpenAI Cookbook · alexey-openai & Justin Beckwith",
+  "read_min": 12,
+  "overview_title_zh": "从两美分开始算",
+  "overview_zh": [
+    "**先猜一次结果。** 如果第一稿和第二稿最后各花一美分，预算两美分，程序能写完两稿吗？读到第一张表，再看自己的判断里用了哪些事后才知道的信息。",
+    "**跟着三笔数走。** 预算上限固定。已支出的钱已经结算，待结算的钱暂时不能动。剩下的部分才可分配给新请求。",
+    "**先算上限，再算实耗。** 输入先按适用的最高费率估价，输出先按上限估价。等到用量返回，再把缓存读取、写入和普通输入分开算。",
+    "**盯住一次超时。** 服务器可能仍在工作。若重试先把旧请求占用的钱释放，就可能让同一笔钱支持两次生成。",
+    "**看清控制范围。** 示例控制单张工单的模型词元费用。工具、存储、其他请求和跨进程并发都要另作处理。"
+  ],
+  "overview_foot_zh": "阅读建议　先读前四节，拿纸算一遍余额，再看第六节的超时分支。第八节涉及付费请求，只读示例也能理解。下方命令和价格按原文版本保留。",
+  "compare_zh": {
+    "left_title": "预算 0.0245 美元",
+    "left_items": [
+      "第一稿结算 0.0100 美元",
+      "还剩 0.0145 美元可用",
+      "第二稿需预留 0.0146 美元",
+      "少 0.0001 美元，第二次请求被拦下"
+    ],
+    "right_title": "预算 0.0246 美元",
+    "right_items": [
+      "第一稿同样结算 0.0100 美元",
+      "还剩 0.0146 美元可用",
+      "预留额刚好等于可用余额",
+      "第二稿完成，两稿合计支出 0.0200 美元"
+    ],
+    "foot_zh": "译者复核　用原文的 Python 控制器和离线样例复算，屏蔽了网络调用并替换 SDK 入口。这里只验证示例的记账逻辑。"
+  },
+  "notes": [
+    {
+      "id": "N1",
+      "title_zh": "先留后结，账怎么算",
+      "body_zh": "最初有 0.0200 美元，预留 0.0146 后，可用余额暂时只有 0.0054。第一稿结算为 0.0100，释放 0.0046。可用余额因此回到 0.0100，刚好等于初始预算减去已支出。"
+    },
+    {
+      "id": "N2",
+      "title_zh": "差的那万分之一美元",
+      "body_zh": "把美元换算成万分之一美元为单位，第一稿花 100 个单位，下一稿要先留 146 个单位。总共 245 个单位时差 1 个，246 个刚好可用。判断式用大于号，等于预算仍能通过。"
+    },
+    {
+      "id": "N3",
+      "title_zh": "为什么用 8 美元作输入单价",
+      "body_zh": "离线价目表里，普通输入、缓存读取、缓存写入每百万词元分别为 4、2、8 美元。算法把全部 1,200 个输入词元暂按 8 美元计算。上一稿的缓存命中率不能保证下一稿仍然命中。"
+    },
+    {
+      "id": "N4",
+      "title_zh": "并发请求怎样撞上同一笔余额",
+      "body_zh": "假设可用余额为 0.0146 美元，两个线程先后读到同一余额，各自都判断可以发请求。如果检查和预留分开执行，两者可能同时通过。用锁包住两步，后进入的线程就能看到前一笔预留。"
+    },
+    {
+      "id": "N5",
+      "title_zh": "两层重试的区别",
+      "body_zh": "控制器记录应用显式申请的每次预留。如果 SDK 在一次调用内部自动重试，应用层看见的一次调用就可能对应多次发送。关闭自动重试后，每次再次发送前都得重新判断预算。"
+    },
+    {
+      "id": "N6",
+      "title_zh": "把未知费用留在账上",
+      "body_zh": "已发出的请求可能仍在服务端执行。此时直接把预留额当作可用余额会放大风险。示例暂停新的预留，并允许其他已经发出的请求结算。核清不确定费用以后，才能决定是否重试。"
+    },
+    {
+      "id": "N7",
+      "title_zh": "日期属于报价的一部分",
+      "body_zh": "本节保留原文记录的 2026 年 12 月 23 日价格。它和前面离线演示的虚构费率分开使用。本页未运行付费命令，读者也可以只跑离线部分。"
+    },
+    {
+      "id": "N8",
+      "title_zh": "复核 0.01124 美元这个上限",
+      "body_zh": "最高输入成本是 100 × 10 ÷ 1,000,000，即 0.001 美元。最高输出成本是 256 × 40 ÷ 1,000,000，即 0.01024 美元。两项相加得 0.01124 美元。这是示例中一次请求的模型词元预留上限。"
+    }
+  ],
+  "typos": [],
+  "foot_zh": "原文及两张插图来自 OpenAI Cookbook（2026 年 8 月 17 日，按仓库版本 8ec11bf2d4 整理）。中文译文、速览、对比、术语卡、译注和读图说明为本站制作，非官方译文。文中在线费率为原稿所列历史数据。 MIT License Copyright (c) 2025 OpenAI Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+  "link_stats": {
+    "refs": 15,
+    "images": 2
+  }
+}

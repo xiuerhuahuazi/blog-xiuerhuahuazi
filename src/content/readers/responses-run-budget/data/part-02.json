@@ -1,0 +1,110 @@
+{
+  "id": "s2",
+  "num": "02",
+  "level": 2,
+  "head_en": "Estimate what a Responses API request could cost",
+  "head_zh": "这次 Responses API 请求最多会花多少",
+  "gist_zh": "先数输入，再给输出设上限。输入能不能命中缓存还未知，先按适用单价中的最高值预留。",
+  "blocks": [
+    {
+      "t": "fig",
+      "fig": "fig2"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "You can <a data-link='L6'>count the input tokens</a> in advance and set an output limit.",
+          "你可以事先<a data-link='L6'>统计输入词元数</a>，再设定输出上限。"
+        ],
+        [
+          "The price of an input token depends on whether the model reads it from cache, writes it to cache or processes it at the ordinary rate.",
+          "一个输入词元的价格取决于模型如何处理它，是从缓存读取、写入缓存，还是按普通费率处理。"
+        ],
+        [
+          "For a conservative estimate, use the highest applicable input price for every input token.",
+          "为了保守估算，每个输入词元都按适用的最高输入单价计算。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The offline example uses these fictional prices.",
+          "离线示例采用以下虚构单价。"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        [
+          "Token type",
+          "词元类别"
+        ],
+        [
+          "USD per million tokens",
+          "每百万词元的美元单价"
+        ]
+      ],
+      "rows": [
+        [
+          [
+            "Ordinary input",
+            "普通输入"
+          ],
+          [
+            "$4.00",
+            "$4.00"
+          ]
+        ],
+        [
+          [
+            "Cached input",
+            "缓存读取"
+          ],
+          [
+            "$2.00",
+            "$2.00"
+          ]
+        ],
+        [
+          [
+            "Cache writes",
+            "缓存写入"
+          ],
+          [
+            "$8.00",
+            "$8.00"
+          ]
+        ],
+        [
+          [
+            "Output",
+            "输出"
+          ],
+          [
+            "$20.00",
+            "$20.00"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "For 1,200 input tokens and up to 250 output tokens, <code>RateCard.ceiling</code> computes the reservation.<sup class='tn' data-note='N3'>3</sup>",
+          "给定 1,200 个输入词元，输出不超过 250 个词元，<code>RateCard.ceiling</code> 会算出这笔预留额。<sup class='tn' data-note='N3'>3</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "计算第一次预留的上限",
+      "note_zh": "译者说明　输入用最高适用单价，输出用允许生成的最大词元数。",
+      "text": "(1,200 × $8 + 250 × $20) / 1,000,000 = $0.0146"
+    }
+  ]
+}

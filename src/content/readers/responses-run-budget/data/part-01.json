@@ -1,0 +1,197 @@
+{
+  "id": "s1",
+  "num": "01",
+  "level": 2,
+  "head_en": "Run offline",
+  "head_zh": "离线跑一遍",
+  "gist_zh": "先看第二次请求的状态，再把预算从 0.0245 调到 0.0246 美元。两次运行只有一个数字不同，程序却走了两条路径。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "From the root of an <a data-link='L2'>OpenAI Cookbook checkout</a>, run the <a data-link='L3'>Python controller</a> with a current version of <a data-link='L4'>uv</a>.",
+          "在 <a data-link='L2'>OpenAI Cookbook 仓库</a>根目录下，用较新版本的 <a data-link='L4'>uv</a> 运行这个 <a data-link='L3'>Python 控制器</a>。"
+        ],
+        [
+          "The first run may download Python 3.14 and the locked dependencies.",
+          "首次运行可能会下载 Python 3.14 和锁定版本的依赖项。"
+        ],
+        [
+          "The example replays a fictional reply and usage data.",
+          "这个示例会重放一份虚构的回复及其用量数据。"
+        ],
+        [
+          "It needs no API key and sends nothing to a customer.",
+          "它不需要 API 密钥，也不会给客户发送任何内容。"
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "运行离线示例",
+      "note_zh": "译者说明　运行前先切换到示例目录。这里没有使用在线选项。",
+      "text": "cd examples/responses/run_budget\nuv run --no-env-file --python 3.14 --locked python controller.py"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Look for <code>\"second_request\": \"blocked\"</code>.",
+          "留意 <code>\"second_request\": \"blocked\"</code> 这个字段。"
+        ],
+        [
+          "The controller reserved $0.0146 for the first draft, recorded $0.01 in estimated spend and released $0.0046.",
+          "控制器为第一稿预留了 0.0146 美元，按估算支出记账 0.01 美元，释放了 0.0046 美元。"
+        ],
+        [
+          "That leaves $0.01 available and nothing pending.",
+          "这时可用余额为 0.01 美元，待结算金额为零。"
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "fig": "fig1"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Now give the ticket exactly enough for the first draft's cost plus the next reservation.",
+          "现在把工单的预算调到刚好够支付第一稿的费用，再加上下一次的预留额。"
+        ],
+        [
+          "Stay in <a data-link='L5'><code>examples/responses/run_budget</code></a>.",
+          "接下来的命令仍在 <a data-link='L5'><code>examples/responses/run_budget</code></a> 目录下运行。"
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "让下一笔预留刚好够用",
+      "note_zh": "译者说明　把末位从 6 改成 5，比较第二次请求的状态。",
+      "text": "uv run --no-env-file --python 3.14 --locked python controller.py --budget-usd 0.0246"
+    },
+    {
+      "t": "table",
+      "head": [
+        [
+          "Starting budget",
+          "初始预算"
+        ],
+        [
+          "Available after the first draft",
+          "第一稿结算后的可用余额"
+        ],
+        [
+          "`second_request`",
+          "第二次请求状态"
+        ],
+        [
+          "Final `spent_usd`",
+          "最终支出"
+        ]
+      ],
+      "rows": [
+        [
+          [
+            "$0.0200",
+            "$0.0200"
+          ],
+          [
+            "$0.0100",
+            "$0.0100"
+          ],
+          [
+            "`blocked`",
+            "被拦下"
+          ],
+          [
+            "`\"0.01\"`",
+            "0.01 美元"
+          ]
+        ],
+        [
+          [
+            "$0.0245",
+            "$0.0245"
+          ],
+          [
+            "$0.0145",
+            "$0.0145"
+          ],
+          [
+            "`blocked`",
+            "被拦下"
+          ],
+          [
+            "`\"0.01\"`",
+            "0.01 美元"
+          ]
+        ],
+        [
+          [
+            "$0.0246",
+            "$0.0246"
+          ],
+          [
+            "$0.0146",
+            "$0.0146"
+          ],
+          [
+            "`completed`",
+            "已完成"
+          ],
+          [
+            "`\"0.02\"`",
+            "0.02 美元"
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Both offline drafts happen to cost one cent each.",
+          "离线示例中的两份草稿碰巧都只花了一美分。"
+        ],
+        [
+          "The controller only learns that <strong>after</strong> each draft finishes.",
+          "只有在每一稿写完<strong>之后</strong>，控制器才知道实际花费。"
+        ],
+        [
+          "Try <code>--budget-usd 0.0245</code> to see how a difference of $0.0001 changes the decision.<sup class='tn' data-note='N2'>2</sup>",
+          "试试 <code>--budget-usd 0.0245</code>，看看相差 0.0001 美元会怎样改变决策。<sup class='tn' data-note='N2'>2</sup>"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "All three runs print <code>\"mode\": \"fixture\"</code> and end with <code>\"pending_usd\": \"0\"</code>.",
+          "三次运行都会打印 <code>\"mode\": \"fixture\"</code>，结束时均为 <code>\"pending_usd\": \"0\"</code>。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Use <code>--budget-usd</code> with a positive dollar amount and up to seven decimal places.",
+          "传给 <code>--budget-usd</code> 的美元金额必须为正数，最多保留七位小数。"
+        ],
+        [
+          "Below $0.0146, even the first reservation fails, so <code>reply</code> is <code>null</code> and <code>second_request</code> is <code>\"skipped\"</code>.",
+          "如果预算低于 0.0146 美元，连第一次预留都会失败，此时 <code>reply</code> 为 <code>null</code>，<code>second_request</code> 为 <code>\"skipped\"</code>。"
+        ],
+        [
+          "Custom budgets are available only offline.",
+          "只有离线模式支持自定义预算。"
+        ]
+      ]
+    }
+  ]
+}

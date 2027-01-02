@@ -1,0 +1,69 @@
+{
+  "id": "s4",
+  "num": "04",
+  "level": 2,
+  "head_en": "Settle the reservation from usage",
+  "head_zh": "根据用量结算预留额",
+  "gist_zh": "结算时撤去整笔预留，只把按用量算出的费用记入已支出。用句柄标识这笔预留，重复结算就能被发现。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "Use the offline response to see how the balance changes.",
+          "用离线响应看看余额怎样变化。"
+        ],
+        [
+          "The handle ties the reported cost to the reservation so you can settle it only once.",
+          "句柄把根据响应所报用量算出的费用与对应的预留关联起来，确保这笔款项只结算一次。"
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "按离线用量完成结算",
+      "note_zh": "译者说明　最后一次比较用于说明结果。实际应用仍要调用 reserve 完成原子检查。",
+      "text": "from controller import OfflineResponses, actual_cost\n\nreply = OfflineResponses().create()\ncost = actual_cost(reply.usage, EXAMPLE)\nbudget.settle(hold, cost)\navailable = budget.maximum - budget.spent - budget.pending\nprint(dollars(budget.spent), dollars(budget.pending), dollars(available))\n# 0.01 0 0.01\nprint(available >= reservation)  # False"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Of the 1,200 input tokens, 400 came from cache and 500 were cache writes.",
+          "在 1,200 个输入词元中，400 个来自缓存，另有 500 个写入了缓存。"
+        ],
+        [
+          "That leaves 300 at the ordinary rate.",
+          "剩下 300 个按普通费率计价。"
+        ],
+        [
+          "The 200 output tokens already include reasoning tokens, so count them once.",
+          "200 个输出词元已经包含推理词元，因此只算一次。"
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "核对第一稿的结算金额",
+      "note_zh": "译者说明　先把 1,200 个输入词元分成互不重叠的三类，再加上输出费用。",
+      "text": "(300 × $4 + 400 × $2 + 500 × $8 + 200 × $20) / 1,000,000 = $0.01"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The comparison shows why the second draft gets blocked.",
+          "这次比较解释了为什么第二稿会被拦住。"
+        ],
+        [
+          "In your application, always call <code>reserve</code> for the next attempt.",
+          "在你的应用里，应始终在下一次尝试前调用 <code>reserve</code>。"
+        ],
+        [
+          "A separate balance check could go stale while another request reserves funds.<sup class='tn' data-note='N4'>4</sup>",
+          "如果单独查余额，另一个请求可能在此期间预留资金，使查询结果随即过时。<sup class='tn' data-note='N4'>4</sup>"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "s3",
+  "num": "03",
+  "level": 2,
+  "head_en": "Reserve funds before calling the model",
+  "head_zh": "调用模型前先预留额度",
+  "gist_zh": "同一张工单的所有尝试共用一本账。把检查和预留放进同一把锁里，两个并发请求就无法同时拿走最后一笔余额。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "To inspect the first draft step by step, start Python in the sample directory and run the next two Python blocks in the same session.",
+          "想逐步查看第一稿的处理过程，可以在示例目录里启动 Python，然后在同一次会话里依次运行接下来的两段 Python 代码。"
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "打开 Python 交互会话",
+      "note_zh": "译者说明　后面两段 Python 代码复用同一个预算对象和句柄。",
+      "text": "uv run --no-env-file --python 3.14 --locked python"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Create one <code>RunBudget</code> per ticket and reuse it for every attempt.",
+          "为每张工单创建一个 <code>RunBudget</code>，这张工单的所有尝试都复用它。"
+        ],
+        [
+          "The controller uses <code>Fraction</code> to compare dollar amounts exactly, including at the $0.0246 boundary.",
+          "控制器用 <code>Fraction</code> 精确比较美元金额，在 0.0246 美元这个临界值上也一样。"
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "label_zh": "为第一稿预留额度",
+      "note_zh": "译者说明　从字符串创建 Fraction，避免在金额比较前引入二进制浮点误差。",
+      "text": "from fractions import Fraction\n\nfrom controller import EXAMPLE, RunBudget, dollars\n\nbudget = RunBudget(Fraction(\"0.02\"))\nreservation = EXAMPLE.ceiling(1200)\nhold = budget.reserve(reservation)\nprint(dollars(budget.pending))  # 0.0146"
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<code>reserve</code> checks whether <strong>spent + pending + new reservation</strong> exceeds the budget.",
+          "<code>reserve</code> 检查<strong>已支出金额 + 待结算金额 + 本次预留额</strong>的总和是否超出预算。"
+        ],
+        [
+          "If it does, <code>reserve</code> raises <code>BudgetExceeded</code> before the model call.",
+          "如果超出，<code>reserve</code> 会在调用模型前抛出 <code>BudgetExceeded</code>。"
+        ],
+        [
+          "Otherwise, it adds the reservation to <code>pending</code> and returns a handle.",
+          "否则，它将预留额计入 <code>pending</code>，并返回一个句柄。"
+        ],
+        [
+          "A lock keeps two requests in the same process from reserving the same money.",
+          "一把锁可以防止同一进程内的两个请求同时预留同一笔钱。"
+        ]
+      ]
+    }
+  ]
+}
