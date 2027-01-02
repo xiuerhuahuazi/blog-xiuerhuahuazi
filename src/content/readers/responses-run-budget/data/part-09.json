@@ -1,0 +1,25 @@
+{
+  "id": "s9",
+  "num": "09",
+  "level": 2,
+  "head_en": "Test and lint",
+  "head_zh": "运行测试与代码检查",
+  "gist_zh": "用离线测试覆盖临界值、并发和超时。换 SDK 时，除了重跑测试，还要核对费率、用量字段和支持的模型。",
+  "blocks": [
+    {
+      "t": "code",
+      "label_zh": "运行测试并检查代码格式",
+      "note_zh": "译者说明　第一行运行单元测试，后两行调用 Ruff。",
+      "text": "uv run --no-env-file --python 3.14 --locked python -m unittest discover -s . -p test_controller.py -v\nuv run --no-env-file --project ../../../ci --locked ruff check --select E4,E7,E9,F,I,B,UP --target-version py314 .\nuv run --no-env-file --project ../../../ci --locked ruff format --check ."
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "Recheck rates, cache accounting and model support when updating the SDK.",
+          "更新 SDK 时，应重新核对费率、缓存计费方式和模型支持情况。"
+        ]
+      ]
+    }
+  ]
+}

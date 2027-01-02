@@ -1,0 +1,56 @@
+{
+  "id": "s6",
+  "num": "06",
+  "level": 2,
+  "head_en": "Handle a timeout without spending twice",
+  "head_zh": "超时后，怎样避免同一笔钱花两次",
+  "gist_zh": "超时只代表调用方没及时收到结果。先看费用能否确认，再决定结算还是保留预留额。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "If a request times out, the model may still finish it.",
+          "请求超时了，模型仍有可能完成它。"
+        ],
+        [
+          "Releasing its reservation immediately could let a retry spend the same money again.",
+          "如果立刻释放预留额，重试就可能把同一笔钱再花一遍。"
+        ]
+      ]
+    },
+    {
+      "t": "ul",
+      "items": [
+        [
+          [
+            "<strong>Known cost.</strong>",
+            "<strong>费用已知。</strong>"
+          ],
+          [
+            "Validate the model, service tier and usage, then settle the reservation.",
+            "校验模型、服务层级和用量，然后结算预留额。"
+          ],
+          [
+            "If the response is incomplete or contains no reply text, record the known cost and stop the run.",
+            "如果响应不完整，或者没有回复正文，仍要记下已知费用，并停止本次运行。"
+          ]
+        ],
+        [
+          [
+            "<strong>Unknown cost.</strong>",
+            "<strong>费用未知。</strong>"
+          ],
+          [
+            "Keep the reservation pending, block new requests and reconcile usage before retrying.<sup class='tn' data-note='N6'>6</sup>",
+            "保持预留额待结算，阻止新请求，核对用量后再重试。<sup class='tn' data-note='N6'>6</sup>"
+          ],
+          [
+            "The <a data-link='L11'>concurrency test</a> shows how another request already in flight can still settle.",
+            "<a data-link='L11'>并发测试</a>展示了另一个已经发出的请求如何仍能完成结算。"
+          ]
+        ]
+      ]
+    }
+  ]
+}

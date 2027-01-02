@@ -1,0 +1,52 @@
+{
+  "id": "s7",
+  "num": "07",
+  "level": 2,
+  "head_en": "Limits and other costs",
+  "head_zh": "示例的适用范围和其他费用",
+  "gist_zh": "进程内的锁管不到另一台机器。多进程共享预算时，检查与预留都要在共享数据库的一次事务中完成。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "The sample keeps balances in memory.",
+          "这个示例把余额保存在内存中。"
+        ],
+        [
+          "A restart loses them.",
+          "一旦重启，这些记录就会丢失。"
+        ],
+        [
+          "For multiple workers, store reservations and balances in a shared database.",
+          "有多个工作进程时，把预留记录和余额放进共享数据库。"
+        ],
+        [
+          "Check the balance and reserve funds in one transaction.",
+          "检查余额和预留资金要在同一个事务里完成。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "This example estimates model-token costs for synchronous, non-streaming text requests on the default tier.",
+          "本例估算的是默认服务层级下，同步、非流式文本请求产生的模型词元费用。"
+        ],
+        [
+          "Hosted tools, storage, long contexts, regional pricing and account-specific charges need separate accounting.",
+          "托管工具、存储、长上下文、地区定价和特定账户的费用需要另行核算。"
+        ],
+        [
+          "Review daily costs with the <a data-link='L12'>Costs API</a>.",
+          "可以用<a data-link='L12'>费用 API</a>核对每日成本。"
+        ],
+        [
+          "See <a data-link='L13'>data controls</a> for what <code>store=False</code> covers.",
+          "有关 <code>store=False</code> 的适用范围，请参阅<a data-link='L13'>数据控制说明</a>。"
+        ]
+      ]
+    }
+  ]
+}

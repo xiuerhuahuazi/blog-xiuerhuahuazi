@@ -1,0 +1,61 @@
+{
+  "id": "intro",
+  "num": "",
+  "level": 0,
+  "head_en": "",
+  "head_zh": "",
+  "gist_zh": "一张工单有两美分。第一稿花掉一美分，为什么控制器会拒绝第二稿？决定能否发出请求时，只知道它最多可能花多少。",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        [
+          "A support agent has $0.02 to spend on model tokens for one ticket.",
+          "客服智能体处理一张工单时，可用于模型词元的预算是 0.02 美元。"
+        ],
+        [
+          "Its first draft costs $0.01.",
+          "写第一稿花了 0.01 美元。"
+        ],
+        [
+          "Can it afford to try again?",
+          "还够再试一次吗？"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "The next draft could cost up to $0.0146.",
+          "下一稿最多可能花掉 0.0146 美元。"
+        ],
+        [
+          "The remaining cent won't cover it.",
+          "剩下的一美分不够。"
+        ],
+        [
+          "To make that decision <strong>before sending the request</strong>, reserve the maximum estimated cost.<sup class='tn' data-note='N1'>1</sup>",
+          "要在<strong>发出请求之前</strong>做决定，就先把预计最高费用预留出来。<sup class='tn' data-note='N1'>1</sup>"
+        ],
+        [
+          "When the response arrives, record the cost of the reported usage and release the rest.",
+          "响应返回后，根据报告的用量记下费用，再释放剩余的预留额。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        [
+          "<a data-link='L1'>Platform spend limits</a> apply to an organization, project or API key over a month.",
+          "<a data-link='L1'>平台支出限额</a>按月作用于组织、项目或 API 密钥。"
+        ],
+        [
+          "Here, your application gives each ticket its own budget across requests.",
+          "这里由应用给每张工单分配独立预算，该工单的多次请求共用这笔钱。"
+        ]
+      ]
+    }
+  ]
+}
