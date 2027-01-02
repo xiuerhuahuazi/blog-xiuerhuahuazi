@@ -1,0 +1,36 @@
+{
+ "slug": "x-search-evidence",
+ "path": "2026/12/27/x-search-evidence",
+ "title": "在 X 上读 Addy 的文章，为什么我存下了 Boris 的链接？",
+ "description": "一次真实的错链复盘。沿着 X 长文、Grok 的检索范围和 DeepSeek 的正文字段，给每条结论找到能核对的出处。",
+ "date": "2026-12-27",
+ "tags": [
+  "Grok",
+  "DeepSeek",
+  "信息检索",
+  "X"
+ ],
+ "content": "<p>这次查资料，我差点把一篇十四分钟的长文记到另一个人名下。</p>\n<p>浏览器标题写的是 Addy Osmani，正文开头也是他，文章叫 <a href=\"https://x.com/addyosmani/status/2117512471930167377\" target=\"_blank\" rel=\"noopener\">Critical thinking when agents do the work</a>。我用一个很省事的办法取原帖链接，在文章区域里找第一个地址带 <code>/status/</code> 的链接。结果拿到了 <a href=\"https://x.com/bcherny/status/2007179861115511237\" target=\"_blank\" rel=\"noopener\">Boris Cherny 的一条帖</a>。</p>\n<p>更麻烦的是，点进去看，居然也讲得通。Boris 在谈怎么让 Claude 验证自己的工作，Addy 也在谈验证。要是只检查网址能否打开、正文有没有对应关键词，这条引用能一路通过。</p>\n<h2 id=\"两个都对的链接-怎么配错了作者\">两个都对的链接，怎么配错了作者</h2>\n<p>回到原页，把匹配的链接按出现顺序列出来，原因一下就明白了。下面省掉域名和无关项，顺序按这次浏览器里看到的页面记录。</p>\n<pre><code class=\"language-text\">页面地址       /addyosmani/status/2117512471930167377\n正文内的引文   /bcherny/status/2007179861115511237\n发布日期链接   /addyosmani/status/2117512471930167377\n浏览数据       /addyosmani/status/2117512471930167377/analytics</code></pre>\n<p>Addy 在行文中引用了 Boris。那句引文排在文章底部的发布日期之前。于是我拿到了作者引用的人。跟过去再看 Boris 的帖子，又碰到第二个问题。他的原帖是一个长串里的第 13 条，页面最前面展示的是这个串的开头。</p>\n<p>两个页面，各错一次，原因还不一样。一个是<strong>正文先出现了别人的链接</strong>，另一个是<strong>页面先展示了上下文</strong>。</p>\n<p>我现在给这两条材料各留一句话。Boris 建议给智能体反馈途径，举了在浏览器里改完再试的例子。Addy 又往前问了一步，假如测试和实现都误解了同一个需求，检查全绿究竟说明了什么？后一句应该引 Addy，前一句可以直接引 Boris。这才是追到原帖的用处。</p>\n<h2 id=\"给-grok-限定账号-为什么还要核作者\">给 Grok 限定账号，为什么还要核作者</h2>\n<p>假设要做一份每周简报，只收 OpenCode 和 DeepSeek 自己宣布的更新。按 <a href=\"https://docs.grok.com/developers/tools/x-search\" target=\"_blank\" rel=\"noopener\">Grok X Search 文档</a>写一段检索条件，思路很自然。</p>\n<pre><code class=\"language-json\">{\n  &quot;type&quot;: &quot;x_search&quot;,\n  &quot;allowed_x_handles&quot;: [&quot;opencode&quot;, &quot;deepseek_ai&quot;],\n  &quot;from_date&quot;: &quot;2026-12-01&quot;,\n  &quot;to_date&quot;: &quot;2026-12-26&quot;\n}</code></pre>\n<p>这是工具配置示意。真正容易漏掉的是同页的 How X search works。关键词和语义搜索都会套用账号、日期条件，取一整条讨论串的 <code>x_thread_fetch</code> 不套用这两项条件。取回父帖和回复本来就有助于理解语境，代价是你得自己区分哪句话出自官方。</p>\n<p>再看 <a href=\"https://docs.grok.com/developers/tools/citations\" target=\"_blank\" rel=\"noopener\">Citations 文档</a>。一次检索碰过的来源可以出现在总列表里，即使最终回答没有用到它。行内引用能把链接和具体句子放在一起，但模型也可能没给某句加引用。这里至少有三个不同的问题。</p>\n<ol><li>搜索时见过这个网址吗？</li><li>回答中的哪句话用了它？</li><li>点开那条原文，它真的能支持这句话吗？</li></ol>\n<p>前两个问题可以从响应里找线索。第三个问题还得回到材料本身。顺便说，<code>x_posts_fetched</code> 是抓取量，同一条帖子被两次搜索返回会重复计数。它也不适合拿来当“本周找到多少条独立消息”的计数器。</p>\n<h2 id=\"deepseek-返回了一大段文字-读到原文了吗\">DeepSeek 返回了一大段文字，读到原文了吗</h2>\n<p>DeepSeek 的<a href=\"https://x.com/deepseek_ai/status/2121247899699036516\" target=\"_blank\" rel=\"noopener\">发布帖</a>和<a href=\"https://api-docs.deepseek.com/zh-cn/news/news261113/\" target=\"_blank\" rel=\"noopener\">中文公告</a>列了两种接法。对话里开联网和链接阅读，由服务端处理工具调用与上下文拼接。要自己留阅读记录，还可以把 Search 和 Fetch 分开用。</p>\n<p>我更关心<a href=\"https://api-docs.deepseek.com/zh-cn/guides/search/\" target=\"_blank\" rel=\"noopener\">独立 Search 接口</a>给每条结果起的三个字段名。</p>\n<ul><li><code>snippet</code> 是短摘要，适合扫一眼结果列表。</li><li><code>summary</code> 是长摘要，足够像一篇条理分明的读书笔记。</li><li><code>content</code> 才是网页正文。默认的 <code>need_content</code> 为 false。即使主动设为 true，拿不到正文时这个字段仍可能为空。</li></ul>\n<p>所以我会在笔记里明确写“只读到摘要”。能拿到链接的，再用<a href=\"https://api-docs.deepseek.com/zh-cn/guides/fetch/\" target=\"_blank\" rel=\"noopener\">独立 Fetch 接口</a>取页面，或者直接在浏览器里打开。Fetch 成功会给出标题和 Markdown 正文。一个特别容易误判的情况是它返回 404。文档把访问策略、上游报错、内容类型不支持、提取不到可用正文等几种情况都归在里面。仅凭这一次返回，不能写成“作者已删文”。</p>\n<p>这里的接口行为来自两家文档。开头那次错链则来自浏览器实查。我没有拿这次网页观察去推断任何一家 API 实际返回了错误链接。</p>\n<h2 id=\"给一句话留一张能复查的便条\">给一句话留一张能复查的便条</h2>\n<p>拿 <a href=\"https://x.com/opencode/status/2135839794999496852\" target=\"_blank\" rel=\"noopener\">OpenCode 12 月 23 日的帖子</a>试一次。很容易随手写下“OpenCode 已经默认启用 Code Mode”。回头对照原帖的时态，这句话得往回收。</p>\n<pre><code class=\"language-text\">想写的话    OpenCode 已经默认启用 Code Mode\n核过的作者  @opencode\n目标帖号    2135839794999496852\n读到的范围  原帖和关联工程文章\n能写的话    12 月 23 日，团队在切换默认设置前介绍了 Code Mode\n还缺什么    哪个发行版切换了默认值，是否按模型或平台区分</code></pre>\n<p>要说明它如何工作，可以再引<a href=\"https://anoma.ly/notes/codemode/\" target=\"_blank\" rel=\"noopener\">团队的工程文章</a>。要回答我这台机器上是否默认开启，还得查具体版本和运行配置。同一个题目，问法动了几个字，够用的证据就变了。</p>\n<p>这次之后，我把引用放在它能证明的句子旁边，父帖、回复和延伸阅读另外存。回看 Addy 那篇文章时，最快的自检就是把两个链接互换一次。两页依旧能打开，关键词依旧命中，可一读到“测试也可能跟着写错”，就知道该点回哪一页了。</p>",
+ "toc": [
+  {
+   "level": 2,
+   "text": "两个都对的链接，怎么配错了作者",
+   "id": "两个都对的链接-怎么配错了作者"
+  },
+  {
+   "level": 2,
+   "text": "给 Grok 限定账号，为什么还要核作者",
+   "id": "给-grok-限定账号-为什么还要核作者"
+  },
+  {
+   "level": 2,
+   "text": "DeepSeek 返回了一大段文字，读到原文了吗",
+   "id": "deepseek-返回了一大段文字-读到原文了吗"
+  },
+  {
+   "level": 2,
+   "text": "给一句话留一张能复查的便条",
+   "id": "给一句话留一张能复查的便条"
+  }
+ ]
+}
